@@ -28,6 +28,11 @@ pub trait BpyStruct {
     }
 }
 
+pub trait HasBpyPropCollectionTargets {
+    type GetTarget: BpyPropCollectionTarget;
+    type SetTarget: BpyPropCollectionTarget;
+}
+
 pub trait BpyPropCollectionTarget {
     fn attribute_name(&self) -> String;
     fn to_pylist<'a>(&self, py: Python<'a>) -> &'a PyList;
@@ -35,9 +40,7 @@ pub trait BpyPropCollectionTarget {
 }
 
 pub trait IsBpyPropCollection: BpyStruct {
-    type Item: BpyStruct;
-    type GetTarget: BpyPropCollectionTarget;
-    type SetTarget: BpyPropCollectionTarget;
+    type Item: HasBpyPropCollectionTargets + BpyStruct;
 
     fn get(&self, key: &str) -> PyResult<Option<Self::Item>> {
         Python::with_gil(|py| {
@@ -55,7 +58,7 @@ pub trait IsBpyPropCollection: BpyStruct {
         })
     }
 
-    fn foreach_set(&mut self, target: Self::SetTarget) -> PyResult<()> {
+    fn foreach_set(&mut self, target: <Self::Item as HasBpyPropCollectionTargets>::SetTarget) -> PyResult<()> {
         Python::with_gil(|py| {
             let attr = target.attribute_name();
             let arr = target.to_pylist(py);
@@ -66,7 +69,7 @@ pub trait IsBpyPropCollection: BpyStruct {
         })
     }
 
-    fn foreach_get(&self, target: &mut Self::GetTarget) -> PyResult<()> {
+    fn foreach_get(&self, target: &mut <Self::Item as HasBpyPropCollectionTargets>::GetTarget) -> PyResult<()> {
         Python::with_gil(|py| {
             let attr = target.attribute_name();
             let arr = target.to_pylist(py);

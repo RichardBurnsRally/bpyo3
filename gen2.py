@@ -623,7 +623,35 @@ walk_struct(context)
 
 # Generate rust
 
-# TODO functions (round 2)
+# idea:
+# want: Nodes.new::<ShaderNodeMath>();
+
+# 1) parameterise Nodes (seems impossible):
+#
+# struct Nodes<T> {
+#    fn new<A: T>(&self) -> A
+# }
+# trait IsNodeTree<T> {
+#    fn get_nodes(&self) -> Nodes<T>
+# }
+# impl IsNodeTree<IsShaderNode> for ShaderNodeTree {}
+# impl IsNodeTree<IsGeometryNode> for GeometryNodeTree {}
+# impl IsNodeTree<IsCompositorNode> for CompositorNodeTree {}
+# impl IsNodeTree<IsTextureNode> for TextureNodeTree {}
+
+# 2) Nodes becomes a trait, lift 'new' out into structs:
+# 
+# trait IsNodes {}
+# struct ShaderNodes {
+#   fn new<A: IsShaderNode>(&self) -> A
+# }
+# impl IsNodes for ShaderNodes {}
+# impl BpyPropCollection for ShaderNodes {
+#   type Item = ShaderNode;
+# }
+# etc.
+
+# TODO make TypeDirectedPair take the function name? helps locating Nodes.new(&str) -> Node
 # TODO shader nodes and trees
 # TODO node get_type==CUSTOM is incorrect
 # TODO the curve situation
@@ -777,6 +805,10 @@ def generate(file: Optional[TextIO]) -> None:
             rs_name = snake_case_to_camel_case(prop.pyid)
             typ = prop.prop_type.arg_type()
             write(f"    {rs_name}(Vec<{typ}>),")
+        write(f"}}")
+        write(f"impl HasBpyPropCollectionTargets for {pyid} {{")
+        write(f"    type GetTarget = Get{pyid}Target;")
+        write(f"    type SetTarget = Set{pyid}Target;")
         write(f"}}")
 
         # generate target traits
@@ -939,8 +971,6 @@ def generate(file: Optional[TextIO]) -> None:
                 struct_name = collection.collection_type.pyid
             write(f"impl IsBpyPropCollection for {struct_name} {{")
             write(f"    type Item = {item_name};")
-            write(f"    type GetTarget = Get{collection.item_type.pyid}Target;")
-            write(f"    type SetTarget = Set{collection.item_type.pyid}Target;")
             write(f"}}")
             write()
 

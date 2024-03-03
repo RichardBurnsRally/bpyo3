@@ -299,8 +299,6 @@ impl BlendData {
 
 impl IsBpyPropCollection for BlendDataCameras {
     type Item = Camera;
-    type GetTarget = GetCameraTarget;
-    type SetTarget = SetCameraTarget;
 }
 
 
@@ -460,6 +458,10 @@ pub enum SetCameraTarget {
     FisheyePolynomialK2(Vec<f32>),
     FisheyePolynomialK3(Vec<f32>),
     FisheyePolynomialK4(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for Camera {
+    type GetTarget = GetCameraTarget;
+    type SetTarget = SetCameraTarget;
 }
 impl BpyPropCollectionTarget for GetCameraTarget {
     fn attribute_name(&self) -> String {
@@ -2124,6 +2126,10 @@ pub enum SetObjectTarget {
     UseMeshMirrorX(Vec<bool>),
     UseMeshMirrorY(Vec<bool>),
     UseMeshMirrorZ(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Object {
+    type GetTarget = GetObjectTarget;
+    type SetTarget = SetObjectTarget;
 }
 impl BpyPropCollectionTarget for GetObjectTarget {
     fn attribute_name(&self) -> String {
@@ -4703,6 +4709,10 @@ pub enum SetIDTarget {
     IsRuntimeData(Vec<bool>),
     Tag(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for ID {
+    type GetTarget = GetIDTarget;
+    type SetTarget = SetIDTarget;
+}
 impl BpyPropCollectionTarget for GetIDTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -5795,8 +5805,6 @@ impl IntoPy<Py<PyAny>> for TextCurveOverflow {
 
 impl IsBpyPropCollection for BpyPropCollection<TextBox> {
     type Item = TextBox;
-    type GetTarget = GetTextBoxTarget;
-    type SetTarget = SetTextBoxTarget;
 }
 
 
@@ -5811,6 +5819,10 @@ pub enum SetTextBoxTarget {
     Y(Vec<f32>),
     Width(Vec<f32>),
     Height(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for TextBox {
+    type GetTarget = GetTextBoxTarget;
+    type SetTarget = SetTextBoxTarget;
 }
 impl BpyPropCollectionTarget for GetTextBoxTarget {
     fn attribute_name(&self) -> String {
@@ -5963,8 +5975,6 @@ impl TextBox {
 
 impl IsBpyPropCollection for BpyPropCollection<TextCharacterFormat> {
     type Item = TextCharacterFormat;
-    type GetTarget = GetTextCharacterFormatTarget;
-    type SetTarget = SetTextCharacterFormatTarget;
 }
 
 
@@ -5983,6 +5993,10 @@ pub enum SetTextCharacterFormatTarget {
     UseSmallCaps(Vec<bool>),
     MaterialIndex(Vec<i32>),
     Kerning(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for TextCharacterFormat {
+    type GetTarget = GetTextCharacterFormatTarget;
+    type SetTarget = SetTextCharacterFormatTarget;
 }
 impl BpyPropCollectionTarget for GetTextCharacterFormatTarget {
     fn attribute_name(&self) -> String {
@@ -6182,6 +6196,10 @@ impl TextCharacterFormat {
 pub enum GetVectorFontTarget {
 }
 pub enum SetVectorFontTarget {
+}
+impl HasBpyPropCollectionTargets for VectorFont {
+    type GetTarget = GetVectorFontTarget;
+    type SetTarget = SetVectorFontTarget;
 }
 impl BpyPropCollectionTarget for GetVectorFontTarget {
     fn attribute_name(&self) -> String {
@@ -6411,6 +6429,10 @@ pub enum SetCurveTarget {
     TexspaceSize(Vec<[f32; 3]>),
     BevelFactorStart(Vec<f32>),
     BevelFactorEnd(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for Curve {
+    type GetTarget = GetCurveTarget;
+    type SetTarget = SetCurveTarget;
 }
 impl BpyPropCollectionTarget for GetCurveTarget {
     fn attribute_name(&self) -> String {
@@ -7291,6 +7313,10 @@ pub enum SetKeyTarget {
     UseRelative(Vec<bool>),
     EvalTime(Vec<f32>),
 }
+impl HasBpyPropCollectionTargets for Key {
+    type GetTarget = GetKeyTarget;
+    type SetTarget = SetKeyTarget;
+}
 impl BpyPropCollectionTarget for GetKeyTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -7431,6 +7457,10 @@ pub enum SetShapeKeyTarget {
     Mute(Vec<bool>),
     SliderMin(Vec<f32>),
     SliderMax(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for ShapeKey {
+    type GetTarget = GetShapeKeyTarget;
+    type SetTarget = SetShapeKeyTarget;
 }
 impl BpyPropCollectionTarget for GetShapeKeyTarget {
     fn attribute_name(&self) -> String {
@@ -7718,14 +7748,16 @@ impl IntoPy<Py<PyAny>> for ShapeKeyInterpolation {
 
 impl IsBpyPropCollection for BpyPropCollection<UnknownType> {
     type Item = UnknownType;
-    type GetTarget = GetUnknownTypeTarget;
-    type SetTarget = SetUnknownTypeTarget;
 }
 
 
 pub enum GetUnknownTypeTarget {
 }
 pub enum SetUnknownTypeTarget {
+}
+impl HasBpyPropCollectionTargets for UnknownType {
+    type GetTarget = GetUnknownTypeTarget;
+    type SetTarget = SetUnknownTypeTarget;
 }
 impl BpyPropCollectionTarget for GetUnknownTypeTarget {
     fn attribute_name(&self) -> String {
@@ -7780,8 +7812,6 @@ impl UnknownType {
 
 impl IsBpyPropCollection for BpyPropCollection<ShapeKey> {
     type Item = ShapeKey;
-    type GetTarget = GetShapeKeyTarget;
-    type SetTarget = SetShapeKeyTarget;
 }
 
 
@@ -7930,8 +7960,6 @@ impl AnimData {
 
 impl IsBpyPropCollection for NlaTracks {
     type Item = NlaTrack;
-    type GetTarget = GetNlaTrackTarget;
-    type SetTarget = SetNlaTrackTarget;
 }
 
 
@@ -8013,6 +8041,10 @@ pub enum SetNlaTrackTarget {
     Select(Vec<bool>),
     Mute(Vec<bool>),
     Lock(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for NlaTrack {
+    type GetTarget = GetNlaTrackTarget;
+    type SetTarget = SetNlaTrackTarget;
 }
 impl BpyPropCollectionTarget for GetNlaTrackTarget {
     fn attribute_name(&self) -> String {
@@ -8206,8 +8238,6 @@ impl NlaTrack {
 
 impl IsBpyPropCollection for NlaStrips {
     type Item = NlaStrip;
-    type GetTarget = GetNlaStripTarget;
-    type SetTarget = SetNlaStripTarget;
 }
 
 
@@ -8283,6 +8313,10 @@ pub enum SetActionTarget {
     FrameStart(Vec<f32>),
     FrameEnd(Vec<f32>),
     FrameRange(Vec<[f32; 2]>),
+}
+impl HasBpyPropCollectionTargets for Action {
+    type GetTarget = GetActionTarget;
+    type SetTarget = SetActionTarget;
 }
 impl BpyPropCollectionTarget for GetActionTarget {
     fn attribute_name(&self) -> String {
@@ -8525,8 +8559,6 @@ impl Action {
 
 impl IsBpyPropCollection for AnimDataDrivers {
     type Item = FCurve;
-    type GetTarget = GetFCurveTarget;
-    type SetTarget = SetFCurveTarget;
 }
 
 
@@ -8632,6 +8664,10 @@ pub enum SetFCurveTarget {
     Mute(Vec<bool>),
     Hide(Vec<bool>),
     IsValid(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for FCurve {
+    type GetTarget = GetFCurveTarget;
+    type SetTarget = SetFCurveTarget;
 }
 impl BpyPropCollectionTarget for GetFCurveTarget {
     fn attribute_name(&self) -> String {
@@ -9191,8 +9227,6 @@ impl IntoPy<Py<PyAny>> for DriverType {
 
 impl IsBpyPropCollection for ChannelDriverVariables {
     type Item = DriverVariable;
-    type GetTarget = GetDriverVariableTarget;
-    type SetTarget = SetDriverVariableTarget;
 }
 
 
@@ -9252,6 +9286,10 @@ pub enum GetDriverVariableTarget {
     IsNameValid(Vec<bool>),
 }
 pub enum SetDriverVariableTarget {
+}
+impl HasBpyPropCollectionTargets for DriverVariable {
+    type GetTarget = GetDriverVariableTarget;
+    type SetTarget = SetDriverVariableTarget;
 }
 impl BpyPropCollectionTarget for GetDriverVariableTarget {
     fn attribute_name(&self) -> String {
@@ -9392,14 +9430,16 @@ impl IntoPy<Py<PyAny>> for DriverVariableType {
 
 impl IsBpyPropCollection for BpyPropCollection<DriverTarget> {
     type Item = DriverTarget;
-    type GetTarget = GetDriverTargetTarget;
-    type SetTarget = SetDriverTargetTarget;
 }
 
 
 pub enum GetDriverTargetTarget {
 }
 pub enum SetDriverTargetTarget {
+}
+impl HasBpyPropCollectionTargets for DriverTarget {
+    type GetTarget = GetDriverTargetTarget;
+    type SetTarget = SetDriverTargetTarget;
 }
 impl BpyPropCollectionTarget for GetDriverTargetTarget {
     fn attribute_name(&self) -> String {
@@ -9895,6 +9935,10 @@ pub enum SetActionGroupTarget {
     ShowExpandedGraph(Vec<bool>),
     UsePin(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for ActionGroup {
+    type GetTarget = GetActionGroupTarget;
+    type SetTarget = SetActionGroupTarget;
+}
 impl BpyPropCollectionTarget for GetActionGroupTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -10242,6 +10286,10 @@ pub enum SetThemeBoneColorSetTarget {
     Active(Vec<[f32; 3]>),
     ShowColoredConstraints(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for ThemeBoneColorSet {
+    type GetTarget = GetThemeBoneColorSetTarget;
+    type SetTarget = SetThemeBoneColorSetTarget;
+}
 impl BpyPropCollectionTarget for GetThemeBoneColorSetTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -10491,8 +10539,6 @@ impl IntoPy<Py<PyAny>> for FcurveAutoSmoothingItems {
 
 impl IsBpyPropCollection for BpyPropCollection<FCurveSample> {
     type Item = FCurveSample;
-    type GetTarget = GetFCurveSampleTarget;
-    type SetTarget = SetFCurveSampleTarget;
 }
 
 
@@ -10503,6 +10549,10 @@ pub enum GetFCurveSampleTarget {
 pub enum SetFCurveSampleTarget {
     Select(Vec<bool>),
     Co(Vec<[f32; 2]>),
+}
+impl HasBpyPropCollectionTargets for FCurveSample {
+    type GetTarget = GetFCurveSampleTarget;
+    type SetTarget = SetFCurveSampleTarget;
 }
 impl BpyPropCollectionTarget for GetFCurveSampleTarget {
     fn attribute_name(&self) -> String {
@@ -10617,8 +10667,6 @@ impl FCurveSample {
 
 impl IsBpyPropCollection for FCurveKeyframePoints {
     type Item = Keyframe;
-    type GetTarget = GetKeyframeTarget;
-    type SetTarget = SetKeyframeTarget;
 }
 
 
@@ -10844,6 +10892,10 @@ pub enum SetKeyframeTarget {
     Co(Vec<[f32; 2]>),
     CoUi(Vec<[f32; 2]>),
     HandleRight(Vec<[f32; 2]>),
+}
+impl HasBpyPropCollectionTargets for Keyframe {
+    type GetTarget = GetKeyframeTarget;
+    type SetTarget = SetKeyframeTarget;
 }
 impl BpyPropCollectionTarget for GetKeyframeTarget {
     fn attribute_name(&self) -> String {
@@ -11371,8 +11423,6 @@ impl IntoPy<Py<PyAny>> for BeztripleInterpolationEasingItems {
 
 impl IsBpyPropCollection for BpyPropCollection<FModifier> {
     type Item = FModifier;
-    type GetTarget = GetFModifierTarget;
-    type SetTarget = SetFModifierTarget;
 }
 
 
@@ -11465,6 +11515,10 @@ pub enum SetFModifierTarget {
     BlendOut(Vec<f32>),
     UseInfluence(Vec<bool>),
     Influence(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for FModifier {
+    type GetTarget = GetFModifierTarget;
+    type SetTarget = SetFModifierTarget;
 }
 impl BpyPropCollectionTarget for GetFModifierTarget {
     fn attribute_name(&self) -> String {
@@ -12238,8 +12292,6 @@ impl FModifierEnvelope {
 
 impl IsBpyPropCollection for FModifierEnvelopeControlPoints {
     type Item = FModifierEnvelopeControlPoint;
-    type GetTarget = GetFModifierEnvelopeControlPointTarget;
-    type SetTarget = SetFModifierEnvelopeControlPointTarget;
 }
 
 
@@ -12306,6 +12358,10 @@ pub enum SetFModifierEnvelopeControlPointTarget {
     Min(Vec<f32>),
     Max(Vec<f32>),
     Frame(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for FModifierEnvelopeControlPoint {
+    type GetTarget = GetFModifierEnvelopeControlPointTarget;
+    type SetTarget = SetFModifierEnvelopeControlPointTarget;
 }
 impl BpyPropCollectionTarget for GetFModifierEnvelopeControlPointTarget {
     fn attribute_name(&self) -> String {
@@ -12949,8 +13005,6 @@ impl AnyType {
 
 impl IsBpyPropCollection for ActionGroups {
     type Item = ActionGroup;
-    type GetTarget = GetActionGroupTarget;
-    type SetTarget = SetActionGroupTarget;
 }
 
 
@@ -13010,8 +13064,6 @@ impl ActionGroups {
 
 impl IsBpyPropCollection for TimelineMarkers {
     type Item = TimelineMarker;
-    type GetTarget = GetTimelineMarkerTarget;
-    type SetTarget = SetTimelineMarkerTarget;
 }
 
 
@@ -13098,6 +13150,10 @@ pub enum GetTimelineMarkerTarget {
 pub enum SetTimelineMarkerTarget {
     Frame(Vec<i32>),
     Select(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for TimelineMarker {
+    type GetTarget = GetTimelineMarkerTarget;
+    type SetTarget = SetTimelineMarkerTarget;
 }
 impl BpyPropCollectionTarget for GetTimelineMarkerTarget {
     fn attribute_name(&self) -> String {
@@ -13272,6 +13328,10 @@ pub enum SetNlaStripTarget {
     Mute(Vec<bool>),
     UseReverse(Vec<bool>),
     UseSyncLength(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for NlaStrip {
+    type GetTarget = GetNlaStripTarget;
+    type SetTarget = SetNlaStripTarget;
 }
 impl BpyPropCollectionTarget for GetNlaStripTarget {
     fn attribute_name(&self) -> String {
@@ -14245,8 +14305,6 @@ impl AnimDataDrivers {
 
 impl IsBpyPropCollection for CurveSplines {
     type Item = Spline;
-    type GetTarget = GetSplineTarget;
-    type SetTarget = SetSplineTarget;
 }
 
 
@@ -14358,6 +14416,10 @@ pub enum SetSplineTarget {
     UseSmooth(Vec<bool>),
     Hide(Vec<bool>),
     MaterialIndex(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for Spline {
+    type GetTarget = GetSplineTarget;
+    type SetTarget = SetSplineTarget;
 }
 impl BpyPropCollectionTarget for GetSplineTarget {
     fn attribute_name(&self) -> String {
@@ -14824,8 +14886,6 @@ impl Spline {
 
 impl IsBpyPropCollection for SplinePoints {
     type Item = SplinePoint;
-    type GetTarget = GetSplinePointTarget;
-    type SetTarget = SetSplinePointTarget;
 }
 
 
@@ -14887,6 +14947,10 @@ pub enum SetSplinePointTarget {
     Tilt(Vec<f32>),
     WeightSoftbody(Vec<f32>),
     Radius(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for SplinePoint {
+    type GetTarget = GetSplinePointTarget;
+    type SetTarget = SetSplinePointTarget;
 }
 impl BpyPropCollectionTarget for GetSplinePointTarget {
     fn attribute_name(&self) -> String {
@@ -15116,8 +15180,6 @@ impl SplinePoint {
 
 impl IsBpyPropCollection for SplineBezierPoints {
     type Item = BezierSplinePoint;
-    type GetTarget = GetBezierSplinePointTarget;
-    type SetTarget = SetBezierSplinePointTarget;
 }
 
 
@@ -15185,6 +15247,10 @@ pub enum SetBezierSplinePointTarget {
     Tilt(Vec<f32>),
     WeightSoftbody(Vec<f32>),
     Radius(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for BezierSplinePoint {
+    type GetTarget = GetBezierSplinePointTarget;
+    type SetTarget = SetBezierSplinePointTarget;
 }
 impl BpyPropCollectionTarget for GetBezierSplinePointTarget {
     fn attribute_name(&self) -> String {
@@ -15967,8 +16033,6 @@ impl IntoPy<Py<PyAny>> for CurveProfilePreset {
 
 impl IsBpyPropCollection for BpyPropCollection<CurveProfilePoint> {
     type Item = CurveProfilePoint;
-    type GetTarget = GetCurveProfilePointTarget;
-    type SetTarget = SetCurveProfilePointTarget;
 }
 
 
@@ -16035,6 +16099,10 @@ pub enum GetCurveProfilePointTarget {
 pub enum SetCurveProfilePointTarget {
     Location(Vec<[f32; 2]>),
     Select(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for CurveProfilePoint {
+    type GetTarget = GetCurveProfilePointTarget;
+    type SetTarget = SetCurveProfilePointTarget;
 }
 impl BpyPropCollectionTarget for GetCurveProfilePointTarget {
     fn attribute_name(&self) -> String {
@@ -16473,8 +16541,6 @@ impl IntoPy<Py<PyAny>> for CurveBevelFactorMappingEnd {
 
 impl IsBpyPropCollection for BlendDataMaterials {
     type Item = Material;
-    type GetTarget = GetMaterialTarget;
-    type SetTarget = SetMaterialTarget;
 }
 
 
@@ -16583,6 +16649,10 @@ pub enum SetMaterialTarget {
     Metallic(Vec<f32>),
     LineColor(Vec<[f32; 4]>),
     LinePriority(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for Material {
+    type GetTarget = GetMaterialTarget;
+    type SetTarget = SetMaterialTarget;
 }
 impl BpyPropCollectionTarget for GetMaterialTarget {
     fn attribute_name(&self) -> String {
@@ -17300,6 +17370,10 @@ pub enum GetNodeTreeTarget {
     ViewCenter(Vec<[f32; 2]>),
 }
 pub enum SetNodeTreeTarget {
+}
+impl HasBpyPropCollectionTargets for NodeTree {
+    type GetTarget = GetNodeTreeTarget;
+    type SetTarget = SetNodeTreeTarget;
 }
 impl BpyPropCollectionTarget for GetNodeTreeTarget {
     fn attribute_name(&self) -> String {
@@ -18490,6 +18564,10 @@ pub enum SetNodeTarget {
     BlHeightDefault(Vec<f32>),
     BlHeightMin(Vec<f32>),
     BlHeightMax(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for Node {
+    type GetTarget = GetNodeTarget;
+    type SetTarget = SetNodeTarget;
 }
 impl BpyPropCollectionTarget for GetNodeTarget {
     fn attribute_name(&self) -> String {
@@ -20636,6 +20714,10 @@ pub enum SetTextTarget {
     SelectEndLineIndex(Vec<i32>),
     SelectEndCharacter(Vec<i32>),
 }
+impl HasBpyPropCollectionTargets for Text {
+    type GetTarget = GetTextTarget;
+    type SetTarget = SetTextTarget;
+}
 impl BpyPropCollectionTarget for GetTextTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -21016,14 +21098,16 @@ impl IntoPy<Py<PyAny>> for TextIndentation {
 
 impl IsBpyPropCollection for BpyPropCollection<TextLine> {
     type Item = TextLine;
-    type GetTarget = GetTextLineTarget;
-    type SetTarget = SetTextLineTarget;
 }
 
 
 pub enum GetTextLineTarget {
 }
 pub enum SetTextLineTarget {
+}
+impl HasBpyPropCollectionTargets for TextLine {
+    type GetTarget = GetTextLineTarget;
+    type SetTarget = SetTextLineTarget;
 }
 impl BpyPropCollectionTarget for GetTextLineTarget {
     fn attribute_name(&self) -> String {
@@ -24135,8 +24219,6 @@ impl GeometryNodeRepeatOutput {
 
 impl IsBpyPropCollection for NodeGeometryRepeatOutputItems {
     type Item = RepeatItem;
-    type GetTarget = GetRepeatItemTarget;
-    type SetTarget = SetRepeatItemTarget;
 }
 
 
@@ -24226,6 +24308,10 @@ pub enum GetRepeatItemTarget {
     Color(Vec<[f32; 4]>),
 }
 pub enum SetRepeatItemTarget {
+}
+impl HasBpyPropCollectionTargets for RepeatItem {
+    type GetTarget = GetRepeatItemTarget;
+    type SetTarget = SetRepeatItemTarget;
 }
 impl BpyPropCollectionTarget for GetRepeatItemTarget {
     fn attribute_name(&self) -> String {
@@ -27452,6 +27538,10 @@ pub enum SetImageTarget {
     UseHalfPrecision(Vec<bool>),
     SeamMargin(Vec<i32>),
 }
+impl HasBpyPropCollectionTargets for Image {
+    type GetTarget = GetImageTarget;
+    type SetTarget = SetImageTarget;
+}
 impl BpyPropCollectionTarget for GetImageTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -28389,8 +28479,6 @@ impl IntoPy<Py<PyAny>> for ImageType {
 
 impl IsBpyPropCollection for BpyPropCollection<ImagePackedFile> {
     type Item = ImagePackedFile;
-    type GetTarget = GetImagePackedFileTarget;
-    type SetTarget = SetImagePackedFileTarget;
 }
 
 
@@ -28399,6 +28487,10 @@ pub enum GetImagePackedFileTarget {
     TileNumber(Vec<i32>),
 }
 pub enum SetImagePackedFileTarget {
+}
+impl HasBpyPropCollectionTargets for ImagePackedFile {
+    type GetTarget = GetImagePackedFileTarget;
+    type SetTarget = SetImagePackedFileTarget;
 }
 impl BpyPropCollectionTarget for GetImagePackedFileTarget {
     fn attribute_name(&self) -> String {
@@ -28545,8 +28637,6 @@ impl IntoPy<Py<PyAny>> for ImageGeneratedTypeItems {
 
 impl IsBpyPropCollection for RenderSlots {
     type Item = RenderSlot;
-    type GetTarget = GetRenderSlotTarget;
-    type SetTarget = SetRenderSlotTarget;
 }
 
 
@@ -28616,6 +28706,10 @@ impl RenderSlots {
 pub enum GetRenderSlotTarget {
 }
 pub enum SetRenderSlotTarget {
+}
+impl HasBpyPropCollectionTargets for RenderSlot {
+    type GetTarget = GetRenderSlotTarget;
+    type SetTarget = SetRenderSlotTarget;
 }
 impl BpyPropCollectionTarget for GetRenderSlotTarget {
     fn attribute_name(&self) -> String {
@@ -28817,8 +28911,6 @@ impl ImageUser {
 
 impl IsBpyPropCollection for UDIMTiles {
     type Item = UDIMTile;
-    type GetTarget = GetUDIMTileTarget;
-    type SetTarget = SetUDIMTileTarget;
 }
 
 
@@ -28928,6 +29020,10 @@ pub enum SetUDIMTileTarget {
     GeneratedHeight(Vec<i32>),
     UseGeneratedFloat(Vec<bool>),
     GeneratedColor(Vec<[f32; 4]>),
+}
+impl HasBpyPropCollectionTargets for UDIMTile {
+    type GetTarget = GetUDIMTileTarget;
+    type SetTarget = SetUDIMTileTarget;
 }
 impl BpyPropCollectionTarget for GetUDIMTileTarget {
     fn attribute_name(&self) -> String {
@@ -29581,6 +29677,10 @@ pub enum SetSceneTarget {
     NodemarginX(Vec<i32>),
     NodemarginY(Vec<i32>),
     NodeCenter(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Scene {
+    type GetTarget = GetSceneTarget;
+    type SetTarget = SetSceneTarget;
 }
 impl BpyPropCollectionTarget for GetSceneTarget {
     fn attribute_name(&self) -> String {
@@ -30734,6 +30834,10 @@ pub enum SetWorldTarget {
     Color(Vec<[f32; 3]>),
     UseNodes(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for World {
+    type GetTarget = GetWorldTarget;
+    type SetTarget = SetWorldTarget;
+}
 impl BpyPropCollectionTarget for GetWorldTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -31365,6 +31469,10 @@ impl IntoPy<Py<PyAny>> for CyclesWorldSettingsVolumeInterpolation {
 pub enum GetPropertyGroupTarget {
 }
 pub enum SetPropertyGroupTarget {
+}
+impl HasBpyPropCollectionTargets for PropertyGroup {
+    type GetTarget = GetPropertyGroupTarget;
+    type SetTarget = SetPropertyGroupTarget;
 }
 impl BpyPropCollectionTarget for GetPropertyGroupTarget {
     fn attribute_name(&self) -> String {
@@ -32215,6 +32323,10 @@ pub enum GetRBRMaterialMapTarget {
 }
 pub enum SetRBRMaterialMapTarget {
 }
+impl HasBpyPropCollectionTargets for RBRMaterialMap {
+    type GetTarget = GetRBRMaterialMapTarget;
+    type SetTarget = SetRBRMaterialMapTarget;
+}
 impl BpyPropCollectionTarget for GetRBRMaterialMapTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
@@ -32275,14 +32387,16 @@ impl RBRMaterialMap {
 
 impl IsBpyPropCollection for BpyPropCollection<RBRMaterialMapRow> {
     type Item = RBRMaterialMapRow;
-    type GetTarget = GetRBRMaterialMapRowTarget;
-    type SetTarget = SetRBRMaterialMapRowTarget;
 }
 
 
 pub enum GetRBRMaterialMapRowTarget {
 }
 pub enum SetRBRMaterialMapRowTarget {
+}
+impl HasBpyPropCollectionTargets for RBRMaterialMapRow {
+    type GetTarget = GetRBRMaterialMapRowTarget;
+    type SetTarget = SetRBRMaterialMapRowTarget;
 }
 impl BpyPropCollectionTarget for GetRBRMaterialMapRowTarget {
     fn attribute_name(&self) -> String {
@@ -32344,8 +32458,6 @@ impl RBRMaterialMapRow {
 
 impl IsBpyPropCollection for BpyPropCollection<RBRMaterialId> {
     type Item = RBRMaterialId;
-    type GetTarget = GetRBRMaterialIdTarget;
-    type SetTarget = SetRBRMaterialIdTarget;
 }
 
 
@@ -32354,6 +32466,10 @@ pub enum GetRBRMaterialIdTarget {
 }
 pub enum SetRBRMaterialIdTarget {
     MaterialId(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for RBRMaterialId {
+    type GetTarget = GetRBRMaterialIdTarget;
+    type SetTarget = SetRBRMaterialIdTarget;
 }
 impl BpyPropCollectionTarget for GetRBRMaterialIdTarget {
     fn attribute_name(&self) -> String {
@@ -34779,6 +34895,10 @@ pub enum GetRBRPacenoteDefinitionTarget {
 pub enum SetRBRPacenoteDefinitionTarget {
     Location(Vec<f32>),
 }
+impl HasBpyPropCollectionTargets for RBRPacenoteDefinition {
+    type GetTarget = GetRBRPacenoteDefinitionTarget;
+    type SetTarget = SetRBRPacenoteDefinitionTarget;
+}
 impl BpyPropCollectionTarget for GetRBRPacenoteDefinitionTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -35343,14 +35463,16 @@ impl IntoPy<Py<PyAny>> for RBRSceneSettingsActiveSurfaceAge {
 
 impl IsBpyPropCollection for BpyPropCollection<RBRWorldWeatherPtr> {
     type Item = RBRWorldWeatherPtr;
-    type GetTarget = GetRBRWorldWeatherPtrTarget;
-    type SetTarget = SetRBRWorldWeatherPtrTarget;
 }
 
 
 pub enum GetRBRWorldWeatherPtrTarget {
 }
 pub enum SetRBRWorldWeatherPtrTarget {
+}
+impl HasBpyPropCollectionTargets for RBRWorldWeatherPtr {
+    type GetTarget = GetRBRWorldWeatherPtrTarget;
+    type SetTarget = SetRBRWorldWeatherPtrTarget;
 }
 impl BpyPropCollectionTarget for GetRBRWorldWeatherPtrTarget {
     fn attribute_name(&self) -> String {
@@ -36368,8 +36490,6 @@ impl IntoPy<Py<PyAny>> for RBRCurveSettingsCurveType {
 
 impl IsBpyPropCollection for BpyPropCollection<RBRPacenoteDefinition> {
     type Item = RBRPacenoteDefinition;
-    type GetTarget = GetRBRPacenoteDefinitionTarget;
-    type SetTarget = SetRBRPacenoteDefinitionTarget;
 }
 
 
@@ -37441,8 +37561,6 @@ impl RBRMaterialMaps {
 
 impl IsBpyPropCollection for BpyPropCollection<RBRMaterialMap> {
     type Item = RBRMaterialMap;
-    type GetTarget = GetRBRMaterialMapTarget;
-    type SetTarget = SetRBRMaterialMapTarget;
 }
 
 
@@ -37544,6 +37662,10 @@ impl CyclesVisibilitySettings {
 pub enum GetAssetHandleTarget {
 }
 pub enum SetAssetHandleTarget {
+}
+impl HasBpyPropCollectionTargets for AssetHandle {
+    type GetTarget = GetAssetHandleTarget;
+    type SetTarget = SetAssetHandleTarget;
 }
 impl BpyPropCollectionTarget for GetAssetHandleTarget {
     fn attribute_name(&self) -> String {
@@ -37768,8 +37890,6 @@ impl AssetMetaData {
 
 impl IsBpyPropCollection for AssetTags {
     type Item = AssetTag;
-    type GetTarget = GetAssetTagTarget;
-    type SetTarget = SetAssetTagTarget;
 }
 
 
@@ -37832,6 +37952,10 @@ impl AssetTags {
 pub enum GetAssetTagTarget {
 }
 pub enum SetAssetTagTarget {
+}
+impl HasBpyPropCollectionTargets for AssetTag {
+    type GetTarget = GetAssetTagTarget;
+    type SetTarget = SetAssetTagTarget;
 }
 impl BpyPropCollectionTarget for GetAssetTagTarget {
     fn attribute_name(&self) -> String {
@@ -38627,6 +38751,10 @@ impl IntoPy<Py<PyAny>> for RBRMeshSettingsWaterSplashWeather {
 pub enum GetRBRExportDirectoryTarget {
 }
 pub enum SetRBRExportDirectoryTarget {
+}
+impl HasBpyPropCollectionTargets for RBRExportDirectory {
+    type GetTarget = GetRBRExportDirectoryTarget;
+    type SetTarget = SetRBRExportDirectoryTarget;
 }
 impl BpyPropCollectionTarget for GetRBRExportDirectoryTarget {
     fn attribute_name(&self) -> String {
@@ -39849,6 +39977,10 @@ pub enum GetCyclesDeviceSettingsTarget {
 pub enum SetCyclesDeviceSettingsTarget {
     Use(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for CyclesDeviceSettings {
+    type GetTarget = GetCyclesDeviceSettingsTarget;
+    type SetTarget = SetCyclesDeviceSettingsTarget;
+}
 impl BpyPropCollectionTarget for GetCyclesDeviceSettingsTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -40322,8 +40454,6 @@ impl CyclesMeshSettings {
 
 impl IsBpyPropCollection for BlendDataObjects {
     type Item = Object;
-    type GetTarget = GetObjectTarget;
-    type SetTarget = SetObjectTarget;
 }
 
 
@@ -40641,8 +40771,6 @@ impl SequenceEditor {
 
 impl IsBpyPropCollection for BpyPropCollection<Sequence> {
     type Item = Sequence;
-    type GetTarget = GetSequenceTarget;
-    type SetTarget = SetSequenceTarget;
 }
 
 
@@ -40865,6 +40993,10 @@ pub enum SetMovieClipTarget {
     UseProxyCustomDirectory(Vec<bool>),
     FrameStart(Vec<i32>),
     FrameOffset(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for MovieClip {
+    type GetTarget = GetMovieClipTarget;
+    type SetTarget = SetMovieClipTarget;
 }
 impl BpyPropCollectionTarget for GetMovieClipTarget {
     fn attribute_name(&self) -> String {
@@ -42046,8 +42178,6 @@ impl IntoPy<Py<PyAny>> for MovieTrackingCameraUnits {
 
 impl IsBpyPropCollection for MovieTrackingTracks {
     type Item = MovieTrackingTrack;
-    type GetTarget = GetMovieTrackingTrackTarget;
-    type SetTarget = SetMovieTrackingTrackTarget;
 }
 
 
@@ -42155,6 +42285,10 @@ pub enum SetMovieTrackingTrackTarget {
     Weight(Vec<f32>),
     WeightStab(Vec<f32>),
     Offset(Vec<[f32; 2]>),
+}
+impl HasBpyPropCollectionTargets for MovieTrackingTrack {
+    type GetTarget = GetMovieTrackingTrackTarget;
+    type SetTarget = SetMovieTrackingTrackTarget;
 }
 impl BpyPropCollectionTarget for GetMovieTrackingTrackTarget {
     fn attribute_name(&self) -> String {
@@ -42907,8 +43041,6 @@ impl IntoPy<Py<PyAny>> for MovieTrackingTrackMotionModel {
 
 impl IsBpyPropCollection for MovieTrackingMarkers {
     type Item = MovieTrackingMarker;
-    type GetTarget = GetMovieTrackingMarkerTarget;
-    type SetTarget = SetMovieTrackingMarkerTarget;
 }
 
 
@@ -43001,6 +43133,10 @@ pub enum SetMovieTrackingMarkerTarget {
     SearchMin(Vec<[f32; 2]>),
     SearchMax(Vec<[f32; 2]>),
     IsKeyed(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MovieTrackingMarker {
+    type GetTarget = GetMovieTrackingMarkerTarget;
+    type SetTarget = SetMovieTrackingMarkerTarget;
 }
 impl BpyPropCollectionTarget for GetMovieTrackingMarkerTarget {
     fn attribute_name(&self) -> String {
@@ -43318,6 +43454,10 @@ pub enum SetGreasePencilTarget {
     UseOnionLoop(Vec<bool>),
     OnionFactor(Vec<f32>),
     ZdepthOffset(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for GreasePencil {
+    type GetTarget = GetGreasePencilTarget;
+    type SetTarget = SetGreasePencilTarget;
 }
 impl BpyPropCollectionTarget for GetGreasePencilTarget {
     fn attribute_name(&self) -> String {
@@ -44025,8 +44165,6 @@ impl GreasePencil {
 
 impl IsBpyPropCollection for GreasePencilLayers {
     type Item = GPencilLayer;
-    type GetTarget = GetGPencilLayerTarget;
-    type SetTarget = SetGPencilLayerTarget;
 }
 
 
@@ -44205,6 +44343,10 @@ pub enum SetGPencilLayerTarget {
     ShowPoints(Vec<bool>),
     ShowInFront(Vec<bool>),
     MatrixInverse(Vec<[f32; 16]>),
+}
+impl HasBpyPropCollectionTargets for GPencilLayer {
+    type GetTarget = GetGPencilLayerTarget;
+    type SetTarget = SetGPencilLayerTarget;
 }
 impl BpyPropCollectionTarget for GetGPencilLayerTarget {
     fn attribute_name(&self) -> String {
@@ -45224,8 +45366,6 @@ impl GPencilLayer {
 
 impl IsBpyPropCollection for GPencilFrames {
     type Item = GPencilFrame;
-    type GetTarget = GetGPencilFrameTarget;
-    type SetTarget = SetGPencilFrameTarget;
 }
 
 
@@ -45307,6 +45447,10 @@ pub enum SetGPencilFrameTarget {
     FrameNumber(Vec<i32>),
     IsEdited(Vec<bool>),
     Select(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for GPencilFrame {
+    type GetTarget = GetGPencilFrameTarget;
+    type SetTarget = SetGPencilFrameTarget;
 }
 impl BpyPropCollectionTarget for GetGPencilFrameTarget {
     fn attribute_name(&self) -> String {
@@ -45464,8 +45608,6 @@ impl GPencilFrame {
 
 impl IsBpyPropCollection for GPencilStrokes {
     type Item = GPencilStroke;
-    type GetTarget = GetGPencilStrokeTarget;
-    type SetTarget = SetGPencilStrokeTarget;
 }
 
 
@@ -45565,6 +45707,10 @@ pub enum SetGPencilStrokeTarget {
     UvScale(Vec<f32>),
     VertexColorFill(Vec<[f32; 4]>),
     SelectIndex(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for GPencilStroke {
+    type GetTarget = GetGPencilStrokeTarget;
+    type SetTarget = SetGPencilStrokeTarget;
 }
 impl BpyPropCollectionTarget for GetGPencilStrokeTarget {
     fn attribute_name(&self) -> String {
@@ -46032,8 +46178,6 @@ impl GPencilStroke {
 
 impl IsBpyPropCollection for GPencilStrokePoints {
     type Item = GPencilStrokePoint;
-    type GetTarget = GetGPencilStrokePointTarget;
-    type SetTarget = SetGPencilStrokePointTarget;
 }
 
 
@@ -46158,6 +46302,10 @@ pub enum SetGPencilStrokePointTarget {
     UvFill(Vec<[f32; 2]>),
     Select(Vec<bool>),
     VertexColor(Vec<[f32; 4]>),
+}
+impl HasBpyPropCollectionTargets for GPencilStrokePoint {
+    type GetTarget = GetGPencilStrokePointTarget;
+    type SetTarget = SetGPencilStrokePointTarget;
 }
 impl BpyPropCollectionTarget for GetGPencilStrokePointTarget {
     fn attribute_name(&self) -> String {
@@ -46438,8 +46586,6 @@ impl GPencilStrokePoint {
 
 impl IsBpyPropCollection for BpyPropCollection<GPencilTriangle> {
     type Item = GPencilTriangle;
-    type GetTarget = GetGPencilTriangleTarget;
-    type SetTarget = SetGPencilTriangleTarget;
 }
 
 
@@ -46449,6 +46595,10 @@ pub enum GetGPencilTriangleTarget {
     V3(Vec<i32>),
 }
 pub enum SetGPencilTriangleTarget {
+}
+impl HasBpyPropCollectionTargets for GPencilTriangle {
+    type GetTarget = GetGPencilTriangleTarget;
+    type SetTarget = SetGPencilTriangleTarget;
 }
 impl BpyPropCollectionTarget for GetGPencilTriangleTarget {
     fn attribute_name(&self) -> String {
@@ -46587,8 +46737,6 @@ impl GPencilEditCurve {
 
 impl IsBpyPropCollection for BpyPropCollection<GPencilEditCurvePoint> {
     type Item = GPencilEditCurvePoint;
-    type GetTarget = GetGPencilEditCurvePointTarget;
-    type SetTarget = SetGPencilEditCurvePointTarget;
 }
 
 
@@ -46620,6 +46768,10 @@ pub enum SetGPencilEditCurvePointTarget {
     UvFactor(Vec<f32>),
     UvRotation(Vec<f32>),
     VertexColor(Vec<[f32; 4]>),
+}
+impl HasBpyPropCollectionTargets for GPencilEditCurvePoint {
+    type GetTarget = GetGPencilEditCurvePointTarget;
+    type SetTarget = SetGPencilEditCurvePointTarget;
 }
 impl BpyPropCollectionTarget for GetGPencilEditCurvePointTarget {
     fn attribute_name(&self) -> String {
@@ -47151,8 +47303,6 @@ impl IntoPy<Py<PyAny>> for GPencilFrameKeyframeType {
 
 impl IsBpyPropCollection for GreasePencilMaskLayers {
     type Item = GPencilLayerMask;
-    type GetTarget = GetGPencilLayerMaskTarget;
-    type SetTarget = SetGPencilLayerMaskTarget;
 }
 
 
@@ -47228,6 +47378,10 @@ pub enum GetGPencilLayerMaskTarget {
 pub enum SetGPencilLayerMaskTarget {
     Hide(Vec<bool>),
     Invert(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for GPencilLayerMask {
+    type GetTarget = GetGPencilLayerMaskTarget;
+    type SetTarget = SetGPencilLayerMaskTarget;
 }
 impl BpyPropCollectionTarget for GetGPencilLayerMaskTarget {
     fn attribute_name(&self) -> String {
@@ -47687,8 +47841,6 @@ impl GreasePencilGrid {
 
 impl IsBpyPropCollection for MovieTrackingPlaneTracks {
     type Item = MovieTrackingPlaneTrack;
-    type GetTarget = GetMovieTrackingPlaneTrackTarget;
-    type SetTarget = SetMovieTrackingPlaneTrackTarget;
 }
 
 
@@ -47740,6 +47892,10 @@ pub enum SetMovieTrackingPlaneTrackTarget {
     Select(Vec<bool>),
     UseAutoKeying(Vec<bool>),
     ImageOpacity(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for MovieTrackingPlaneTrack {
+    type GetTarget = GetMovieTrackingPlaneTrackTarget;
+    type SetTarget = SetMovieTrackingPlaneTrackTarget;
 }
 impl BpyPropCollectionTarget for GetMovieTrackingPlaneTrackTarget {
     fn attribute_name(&self) -> String {
@@ -47897,8 +48053,6 @@ impl MovieTrackingPlaneTrack {
 
 impl IsBpyPropCollection for MovieTrackingPlaneMarkers {
     type Item = MovieTrackingPlaneMarker;
-    type GetTarget = GetMovieTrackingPlaneMarkerTarget;
-    type SetTarget = SetMovieTrackingPlaneMarkerTarget;
 }
 
 
@@ -47980,6 +48134,10 @@ pub enum SetMovieTrackingPlaneMarkerTarget {
     Frame(Vec<i32>),
     Corners(Vec<[f32; 8]>),
     Mute(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MovieTrackingPlaneMarker {
+    type GetTarget = GetMovieTrackingPlaneMarkerTarget;
+    type SetTarget = SetMovieTrackingPlaneMarkerTarget;
 }
 impl BpyPropCollectionTarget for GetMovieTrackingPlaneMarkerTarget {
     fn attribute_name(&self) -> String {
@@ -48416,8 +48574,6 @@ impl MovieTrackingReconstruction {
 
 impl IsBpyPropCollection for MovieTrackingReconstructedCameras {
     type Item = MovieReconstructedCamera;
-    type GetTarget = GetMovieReconstructedCameraTarget;
-    type SetTarget = SetMovieReconstructedCameraTarget;
 }
 
 
@@ -48481,6 +48637,10 @@ pub enum GetMovieReconstructedCameraTarget {
     AverageError(Vec<f32>),
 }
 pub enum SetMovieReconstructedCameraTarget {
+}
+impl HasBpyPropCollectionTargets for MovieReconstructedCamera {
+    type GetTarget = GetMovieReconstructedCameraTarget;
+    type SetTarget = SetMovieReconstructedCameraTarget;
 }
 impl BpyPropCollectionTarget for GetMovieReconstructedCameraTarget {
     fn attribute_name(&self) -> String {
@@ -48578,8 +48738,6 @@ impl MovieReconstructedCamera {
 
 impl IsBpyPropCollection for MovieTrackingObjects {
     type Item = MovieTrackingObject;
-    type GetTarget = GetMovieTrackingObjectTarget;
-    type SetTarget = SetMovieTrackingObjectTarget;
 }
 
 
@@ -48658,6 +48816,10 @@ pub enum SetMovieTrackingObjectTarget {
     Scale(Vec<f32>),
     KeyframeA(Vec<i32>),
     KeyframeB(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for MovieTrackingObject {
+    type GetTarget = GetMovieTrackingObjectTarget;
+    type SetTarget = SetMovieTrackingObjectTarget;
 }
 impl BpyPropCollectionTarget for GetMovieTrackingObjectTarget {
     fn attribute_name(&self) -> String {
@@ -49370,6 +49532,10 @@ pub enum SetSequenceTarget {
     UseCacheComposite(Vec<bool>),
     OverrideCacheSettings(Vec<bool>),
     ShowRetimingKeys(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Sequence {
+    type GetTarget = GetSequenceTarget;
+    type SetTarget = SetSequenceTarget;
 }
 impl BpyPropCollectionTarget for GetSequenceTarget {
     fn attribute_name(&self) -> String {
@@ -50383,8 +50549,6 @@ impl ImageSequence {
 
 impl IsBpyPropCollection for BpyPropCollection<SequenceElement> {
     type Item = SequenceElement;
-    type GetTarget = GetSequenceElementTarget;
-    type SetTarget = SetSequenceElementTarget;
 }
 
 
@@ -50448,6 +50612,10 @@ pub enum GetSequenceElementTarget {
     OrigFps(Vec<f32>),
 }
 pub enum SetSequenceElementTarget {
+}
+impl HasBpyPropCollectionTargets for SequenceElement {
+    type GetTarget = GetSequenceElementTarget;
+    type SetTarget = SetSequenceElementTarget;
 }
 impl BpyPropCollectionTarget for GetSequenceElementTarget {
     fn attribute_name(&self) -> String {
@@ -51217,6 +51385,10 @@ pub enum SetMaskTarget {
     FrameStart(Vec<i32>),
     FrameEnd(Vec<i32>),
 }
+impl HasBpyPropCollectionTargets for Mask {
+    type GetTarget = GetMaskTarget;
+    type SetTarget = SetMaskTarget;
+}
 impl BpyPropCollectionTarget for GetMaskTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -51358,8 +51530,6 @@ impl Mask {
 
 impl IsBpyPropCollection for MaskLayers {
     type Item = MaskLayer;
-    type GetTarget = GetMaskLayerTarget;
-    type SetTarget = SetMaskLayerTarget;
 }
 
 
@@ -51458,6 +51628,10 @@ pub enum SetMaskLayerTarget {
     Invert(Vec<bool>),
     UseFillHoles(Vec<bool>),
     UseFillOverlap(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MaskLayer {
+    type GetTarget = GetMaskLayerTarget;
+    type SetTarget = SetMaskLayerTarget;
 }
 impl BpyPropCollectionTarget for GetMaskLayerTarget {
     fn attribute_name(&self) -> String {
@@ -51741,8 +51915,6 @@ impl MaskLayer {
 
 impl IsBpyPropCollection for MaskSplines {
     type Item = MaskSpline;
-    type GetTarget = GetMaskSplineTarget;
-    type SetTarget = SetMaskSplineTarget;
 }
 
 
@@ -51829,6 +52001,10 @@ pub enum SetMaskSplineTarget {
     UseCyclic(Vec<bool>),
     UseFill(Vec<bool>),
     UseSelfIntersectionCheck(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MaskSpline {
+    type GetTarget = GetMaskSplineTarget;
+    type SetTarget = SetMaskSplineTarget;
 }
 impl BpyPropCollectionTarget for GetMaskSplineTarget {
     fn attribute_name(&self) -> String {
@@ -52054,8 +52230,6 @@ impl IntoPy<Py<PyAny>> for MaskSplineWeightInterpolation {
 
 impl IsBpyPropCollection for MaskSplinePoints {
     type Item = MaskSplinePoint;
-    type GetTarget = GetMaskSplinePointTarget;
-    type SetTarget = SetMaskSplinePointTarget;
 }
 
 
@@ -52126,6 +52300,10 @@ pub enum SetMaskSplinePointTarget {
     HandleRight(Vec<[f32; 2]>),
     Weight(Vec<f32>),
     Select(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MaskSplinePoint {
+    type GetTarget = GetMaskSplinePointTarget;
+    type SetTarget = SetMaskSplinePointTarget;
 }
 impl BpyPropCollectionTarget for GetMaskSplinePointTarget {
     fn attribute_name(&self) -> String {
@@ -52647,8 +52825,6 @@ impl IntoPy<Py<PyAny>> for MaskParentType {
 
 impl IsBpyPropCollection for BpyPropCollection<MaskSplinePointUW> {
     type Item = MaskSplinePointUW;
-    type GetTarget = GetMaskSplinePointUWTarget;
-    type SetTarget = SetMaskSplinePointUWTarget;
 }
 
 
@@ -52661,6 +52837,10 @@ pub enum SetMaskSplinePointUWTarget {
     U(Vec<f32>),
     Weight(Vec<f32>),
     Select(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MaskSplinePointUW {
+    type GetTarget = GetMaskSplinePointUWTarget;
+    type SetTarget = SetMaskSplinePointUWTarget;
 }
 impl BpyPropCollectionTarget for GetMaskSplinePointUWTarget {
     fn attribute_name(&self) -> String {
@@ -53570,6 +53750,10 @@ pub enum SetSoundTarget {
     UseMemoryCache(Vec<bool>),
     UseMono(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for Sound {
+    type GetTarget = GetSoundTarget;
+    type SetTarget = SetSoundTarget;
+}
 impl BpyPropCollectionTarget for GetSoundTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -54368,8 +54552,6 @@ impl IntoPy<Py<PyAny>> for SequencesMetaNewEffectType {
 
 impl IsBpyPropCollection for BpyPropCollection<SequenceTimelineChannel> {
     type Item = SequenceTimelineChannel;
-    type GetTarget = GetSequenceTimelineChannelTarget;
-    type SetTarget = SetSequenceTimelineChannelTarget;
 }
 
 
@@ -54380,6 +54562,10 @@ pub enum GetSequenceTimelineChannelTarget {
 pub enum SetSequenceTimelineChannelTarget {
     Lock(Vec<bool>),
     Mute(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for SequenceTimelineChannel {
+    type GetTarget = GetSequenceTimelineChannelTarget;
+    type SetTarget = SetSequenceTimelineChannelTarget;
 }
 impl BpyPropCollectionTarget for GetSequenceTimelineChannelTarget {
     fn attribute_name(&self) -> String {
@@ -56812,8 +56998,6 @@ impl MovieSequence {
 
 impl IsBpyPropCollection for RetimingKeys {
     type Item = RetimingKey;
-    type GetTarget = GetRetimingKeyTarget;
-    type SetTarget = SetRetimingKeyTarget;
 }
 
 
@@ -56874,6 +57058,10 @@ pub enum GetRetimingKeyTarget {
 }
 pub enum SetRetimingKeyTarget {
     TimelineFrame(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for RetimingKey {
+    type GetTarget = GetRetimingKeyTarget;
+    type SetTarget = SetRetimingKeyTarget;
 }
 impl BpyPropCollectionTarget for GetRetimingKeyTarget {
     fn attribute_name(&self) -> String {
@@ -57272,8 +57460,6 @@ impl IntoPy<Py<PyAny>> for StripColorItems {
 
 impl IsBpyPropCollection for SequenceModifiers {
     type Item = SequenceModifier;
-    type GetTarget = GetSequenceModifierTarget;
-    type SetTarget = SetSequenceModifierTarget;
 }
 
 
@@ -57403,6 +57589,10 @@ pub enum GetSequenceModifierTarget {
 pub enum SetSequenceModifierTarget {
     Mute(Vec<bool>),
     ShowExpanded(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for SequenceModifier {
+    type GetTarget = GetSequenceModifierTarget;
+    type SetTarget = SetSequenceModifierTarget;
 }
 impl BpyPropCollectionTarget for GetSequenceModifierTarget {
     fn attribute_name(&self) -> String {
@@ -57671,14 +57861,16 @@ impl SoundEqualizerModifier {
 
 impl IsBpyPropCollection for BpyPropCollection<EQCurveMappingData> {
     type Item = EQCurveMappingData;
-    type GetTarget = GetEQCurveMappingDataTarget;
-    type SetTarget = SetEQCurveMappingDataTarget;
 }
 
 
 pub enum GetEQCurveMappingDataTarget {
 }
 pub enum SetEQCurveMappingDataTarget {
+}
+impl HasBpyPropCollectionTargets for EQCurveMappingData {
+    type GetTarget = GetEQCurveMappingDataTarget;
+    type SetTarget = SetEQCurveMappingDataTarget;
 }
 impl BpyPropCollectionTarget for GetEQCurveMappingDataTarget {
     fn attribute_name(&self) -> String {
@@ -57988,14 +58180,16 @@ impl IntoPy<Py<PyAny>> for CurveMappingExtend {
 
 impl IsBpyPropCollection for BpyPropCollection<CurveMap> {
     type Item = CurveMap;
-    type GetTarget = GetCurveMapTarget;
-    type SetTarget = SetCurveMapTarget;
 }
 
 
 pub enum GetCurveMapTarget {
 }
 pub enum SetCurveMapTarget {
+}
+impl HasBpyPropCollectionTargets for CurveMap {
+    type GetTarget = GetCurveMapTarget;
+    type SetTarget = SetCurveMapTarget;
 }
 impl BpyPropCollectionTarget for GetCurveMapTarget {
     fn attribute_name(&self) -> String {
@@ -58056,8 +58250,6 @@ impl CurveMap {
 
 impl IsBpyPropCollection for CurveMapPoints {
     type Item = CurveMapPoint;
-    type GetTarget = GetCurveMapPointTarget;
-    type SetTarget = SetCurveMapPointTarget;
 }
 
 
@@ -58124,6 +58316,10 @@ pub enum GetCurveMapPointTarget {
 pub enum SetCurveMapPointTarget {
     Location(Vec<[f32; 2]>),
     Select(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for CurveMapPoint {
+    type GetTarget = GetCurveMapPointTarget;
+    type SetTarget = SetCurveMapPointTarget;
 }
 impl BpyPropCollectionTarget for GetCurveMapPointTarget {
     fn attribute_name(&self) -> String {
@@ -59235,8 +59431,6 @@ impl IntoPy<Py<PyAny>> for SequenceEditorProxyStorage {
 
 impl IsBpyPropCollection for KeyingSetsAll {
     type Item = KeyingSet;
-    type GetTarget = GetKeyingSetTarget;
-    type SetTarget = SetKeyingSetTarget;
 }
 
 
@@ -59321,6 +59515,10 @@ pub enum SetKeyingSetTarget {
     UseInsertkeyNeeded(Vec<bool>),
     UseInsertkeyVisual(Vec<bool>),
     UseInsertkeyXyzToRgb(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for KeyingSet {
+    type GetTarget = GetKeyingSetTarget;
+    type SetTarget = SetKeyingSetTarget;
 }
 impl BpyPropCollectionTarget for GetKeyingSetTarget {
     fn attribute_name(&self) -> String {
@@ -60172,6 +60370,10 @@ pub enum GetWindowManagerTarget {
 }
 pub enum SetWindowManagerTarget {
 }
+impl HasBpyPropCollectionTargets for WindowManager {
+    type GetTarget = GetWindowManagerTarget;
+    type SetTarget = SetWindowManagerTarget;
+}
 impl BpyPropCollectionTarget for GetWindowManagerTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -60416,8 +60618,6 @@ impl WindowManager {
 
 impl IsBpyPropCollection for BpyPropCollection<Operator> {
     type Item = Operator;
-    type GetTarget = GetOperatorTarget;
-    type SetTarget = SetOperatorTarget;
 }
 
 
@@ -60425,6 +60625,10 @@ pub enum GetOperatorTarget {
     HasReports(Vec<bool>),
 }
 pub enum SetOperatorTarget {
+}
+impl HasBpyPropCollectionTargets for Operator {
+    type GetTarget = GetOperatorTarget;
+    type SetTarget = SetOperatorTarget;
 }
 impl BpyPropCollectionTarget for GetOperatorTarget {
     fn attribute_name(&self) -> String {
@@ -65856,6 +66060,10 @@ pub enum SetConstraintTarget {
     Active(Vec<bool>),
     Influence(Vec<f32>),
 }
+impl HasBpyPropCollectionTargets for Constraint {
+    type GetTarget = GetConstraintTarget;
+    type SetTarget = SetConstraintTarget;
+}
 impl BpyPropCollectionTarget for GetConstraintTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -66555,8 +66763,6 @@ impl ArmatureConstraint {
 
 impl IsBpyPropCollection for ArmatureConstraintTargets {
     type Item = ConstraintTargetBone;
-    type GetTarget = GetConstraintTargetBoneTarget;
-    type SetTarget = SetConstraintTargetBoneTarget;
 }
 
 
@@ -66628,6 +66834,10 @@ pub enum GetConstraintTargetBoneTarget {
 }
 pub enum SetConstraintTargetBoneTarget {
     Weight(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for ConstraintTargetBone {
+    type GetTarget = GetConstraintTargetBoneTarget;
+    type SetTarget = SetConstraintTargetBoneTarget;
 }
 impl BpyPropCollectionTarget for GetConstraintTargetBoneTarget {
     fn attribute_name(&self) -> String {
@@ -67176,14 +67386,16 @@ impl PythonConstraint {
 
 impl IsBpyPropCollection for BpyPropCollection<ConstraintTarget> {
     type Item = ConstraintTarget;
-    type GetTarget = GetConstraintTargetTarget;
-    type SetTarget = SetConstraintTargetTarget;
 }
 
 
 pub enum GetConstraintTargetTarget {
 }
 pub enum SetConstraintTargetTarget {
+}
+impl HasBpyPropCollectionTargets for ConstraintTarget {
+    type GetTarget = GetConstraintTargetTarget;
+    type SetTarget = SetConstraintTargetTarget;
 }
 impl BpyPropCollectionTarget for GetConstraintTargetTarget {
     fn attribute_name(&self) -> String {
@@ -71111,6 +71323,10 @@ pub enum SetCacheFileTarget {
     Scale(Vec<f32>),
     ActiveIndex(Vec<i32>),
 }
+impl HasBpyPropCollectionTargets for CacheFile {
+    type GetTarget = GetCacheFileTarget;
+    type SetTarget = SetCacheFileTarget;
+}
 impl BpyPropCollectionTarget for GetCacheFileTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -71451,8 +71667,6 @@ impl CacheFile {
 
 impl IsBpyPropCollection for CacheObjectPaths {
     type Item = CacheObjectPath;
-    type GetTarget = GetCacheObjectPathTarget;
-    type SetTarget = SetCacheObjectPathTarget;
 }
 
 
@@ -71487,6 +71701,10 @@ impl CacheObjectPaths {
 pub enum GetCacheObjectPathTarget {
 }
 pub enum SetCacheObjectPathTarget {
+}
+impl HasBpyPropCollectionTargets for CacheObjectPath {
+    type GetTarget = GetCacheObjectPathTarget;
+    type SetTarget = SetCacheObjectPathTarget;
 }
 impl BpyPropCollectionTarget for GetCacheObjectPathTarget {
     fn attribute_name(&self) -> String {
@@ -71586,8 +71804,6 @@ impl IntoPy<Py<PyAny>> for VelocityUnitItems {
 
 impl IsBpyPropCollection for CacheFileLayers {
     type Item = CacheFileLayer;
-    type GetTarget = GetCacheFileLayerTarget;
-    type SetTarget = SetCacheFileLayerTarget;
 }
 
 
@@ -71661,6 +71877,10 @@ pub enum GetCacheFileLayerTarget {
 }
 pub enum SetCacheFileLayerTarget {
     HideLayer(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for CacheFileLayer {
+    type GetTarget = GetCacheFileLayerTarget;
+    type SetTarget = SetCacheFileLayerTarget;
 }
 impl BpyPropCollectionTarget for GetCacheFileLayerTarget {
     fn attribute_name(&self) -> String {
@@ -73424,6 +73644,10 @@ pub enum SetParticleSettingsTextureSlotTarget {
     RoughFactor(Vec<f32>),
     TwistFactor(Vec<f32>),
 }
+impl HasBpyPropCollectionTargets for ParticleSettingsTextureSlot {
+    type GetTarget = GetParticleSettingsTextureSlotTarget;
+    type SetTarget = SetParticleSettingsTextureSlotTarget;
+}
 impl BpyPropCollectionTarget for GetParticleSettingsTextureSlotTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -74418,6 +74642,10 @@ pub enum SetLineStyleTextureSlotTarget {
     AlphaFactor(Vec<f32>),
     DiffuseColorFactor(Vec<f32>),
 }
+impl HasBpyPropCollectionTargets for LineStyleTextureSlot {
+    type GetTarget = GetLineStyleTextureSlotTarget;
+    type SetTarget = SetLineStyleTextureSlotTarget;
+}
 impl BpyPropCollectionTarget for GetLineStyleTextureSlotTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -74846,6 +75074,10 @@ pub enum SetTextureTarget {
     FactorBlue(Vec<f32>),
     UsePreviewAlpha(Vec<bool>),
     UseNodes(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Texture {
+    type GetTarget = GetTextureTarget;
+    type SetTarget = SetTextureTarget;
 }
 impl BpyPropCollectionTarget for GetTextureTarget {
     fn attribute_name(&self) -> String {
@@ -77664,8 +77896,6 @@ impl ColorRamp {
 
 impl IsBpyPropCollection for ColorRampElements {
     type Item = ColorRampElement;
-    type GetTarget = GetColorRampElementTarget;
-    type SetTarget = SetColorRampElementTarget;
 }
 
 
@@ -77732,6 +77962,10 @@ pub enum SetColorRampElementTarget {
     Color(Vec<[f32; 4]>),
     Alpha(Vec<f32>),
     Position(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for ColorRampElement {
+    type GetTarget = GetColorRampElementTarget;
+    type SetTarget = SetColorRampElementTarget;
 }
 impl BpyPropCollectionTarget for GetColorRampElementTarget {
     fn attribute_name(&self) -> String {
@@ -79064,6 +79298,10 @@ pub enum SetNodeSocketTarget {
     ShowExpanded(Vec<bool>),
     HideValue(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for NodeSocket {
+    type GetTarget = GetNodeSocketTarget;
+    type SetTarget = SetNodeSocketTarget;
+}
 impl BpyPropCollectionTarget for GetNodeSocketTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -80144,6 +80382,10 @@ pub enum SetCollectionTarget {
     LineartIntersectionPriority(Vec<i32>),
     UseLineartIntersectionPriority(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for Collection {
+    type GetTarget = GetCollectionTarget;
+    type SetTarget = SetCollectionTarget;
+}
 impl BpyPropCollectionTarget for GetCollectionTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -80510,8 +80752,6 @@ impl CollectionObjects {
 
 impl IsBpyPropCollection for BlendDataCollections {
     type Item = Collection;
-    type GetTarget = GetCollectionTarget;
-    type SetTarget = SetCollectionTarget;
 }
 
 
@@ -80571,14 +80811,16 @@ impl CollectionChildren {
 
 impl IsBpyPropCollection for BpyPropCollection<CollectionObject> {
     type Item = CollectionObject;
-    type GetTarget = GetCollectionObjectTarget;
-    type SetTarget = SetCollectionObjectTarget;
 }
 
 
 pub enum GetCollectionObjectTarget {
 }
 pub enum SetCollectionObjectTarget {
+}
+impl HasBpyPropCollectionTargets for CollectionObject {
+    type GetTarget = GetCollectionObjectTarget;
+    type SetTarget = SetCollectionObjectTarget;
 }
 impl BpyPropCollectionTarget for GetCollectionObjectTarget {
     fn attribute_name(&self) -> String {
@@ -80712,14 +80954,16 @@ impl IntoPy<Py<PyAny>> for CollectionLightLinkingLinkState {
 
 impl IsBpyPropCollection for BpyPropCollection<CollectionChild> {
     type Item = CollectionChild;
-    type GetTarget = GetCollectionChildTarget;
-    type SetTarget = SetCollectionChildTarget;
 }
 
 
 pub enum GetCollectionChildTarget {
 }
 pub enum SetCollectionChildTarget {
+}
+impl HasBpyPropCollectionTargets for CollectionChild {
+    type GetTarget = GetCollectionChildTarget;
+    type SetTarget = SetCollectionChildTarget;
 }
 impl BpyPropCollectionTarget for GetCollectionChildTarget {
     fn attribute_name(&self) -> String {
@@ -81733,6 +81977,10 @@ pub enum SetKeyMapItemTarget {
     Repeat(Vec<bool>),
     ShowExpanded(Vec<bool>),
     Active(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for KeyMapItem {
+    type GetTarget = GetKeyMapItemTarget;
+    type SetTarget = SetKeyMapItemTarget;
 }
 impl BpyPropCollectionTarget for GetKeyMapItemTarget {
     fn attribute_name(&self) -> String {
@@ -84717,8 +84965,6 @@ impl NodeTreeInterface {
 
 impl IsBpyPropCollection for BpyPropCollection<NodeTreeInterfaceItem> {
     type Item = NodeTreeInterfaceItem;
-    type GetTarget = GetNodeTreeInterfaceItemTarget;
-    type SetTarget = SetNodeTreeInterfaceItemTarget;
 }
 
 
@@ -84727,6 +84973,10 @@ pub enum GetNodeTreeInterfaceItemTarget {
     Index(Vec<i32>),
 }
 pub enum SetNodeTreeInterfaceItemTarget {
+}
+impl HasBpyPropCollectionTargets for NodeTreeInterfaceItem {
+    type GetTarget = GetNodeTreeInterfaceItemTarget;
+    type SetTarget = SetNodeTreeInterfaceItemTarget;
 }
 impl BpyPropCollectionTarget for GetNodeTreeInterfaceItemTarget {
     fn attribute_name(&self) -> String {
@@ -88717,8 +88967,6 @@ impl OperatorOptions {
 
 impl IsBpyPropCollection for BpyPropCollection<Macro> {
     type Item = Macro;
-    type GetTarget = GetMacroTarget;
-    type SetTarget = SetMacroTarget;
 }
 
 
@@ -88726,6 +88974,10 @@ pub enum GetMacroTarget {
     HasReports(Vec<bool>),
 }
 pub enum SetMacroTarget {
+}
+impl HasBpyPropCollectionTargets for Macro {
+    type GetTarget = GetMacroTarget;
+    type SetTarget = SetMacroTarget;
 }
 impl BpyPropCollectionTarget for GetMacroTarget {
     fn attribute_name(&self) -> String {
@@ -89340,8 +89592,6 @@ impl IntoPy<Py<PyAny>> for XrEventDataType {
 
 impl IsBpyPropCollection for BpyPropCollection<Window> {
     type Item = Window;
-    type GetTarget = GetWindowTarget;
-    type SetTarget = SetWindowTarget;
 }
 
 
@@ -89352,6 +89602,10 @@ pub enum GetWindowTarget {
     Height(Vec<i32>),
 }
 pub enum SetWindowTarget {
+}
+impl HasBpyPropCollectionTargets for Window {
+    type GetTarget = GetWindowTarget;
+    type SetTarget = SetWindowTarget;
 }
 impl BpyPropCollectionTarget for GetWindowTarget {
     fn attribute_name(&self) -> String {
@@ -89602,6 +89856,10 @@ pub enum SetWorkSpaceTarget {
     UseFilterByOwner(Vec<bool>),
     ActivePoseAssetIndex(Vec<i32>),
 }
+impl HasBpyPropCollectionTargets for WorkSpace {
+    type GetTarget = GetWorkSpaceTarget;
+    type SetTarget = SetWorkSpaceTarget;
+}
 impl BpyPropCollectionTarget for GetWorkSpaceTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -89771,8 +90029,6 @@ impl WorkSpace {
 
 impl IsBpyPropCollection for BlendDataScreens {
     type Item = Screen;
-    type GetTarget = GetScreenTarget;
-    type SetTarget = SetScreenTarget;
 }
 
 
@@ -89805,6 +90061,10 @@ pub enum SetScreenTarget {
     UsePlayNodeEditors(Vec<bool>),
     UsePlayClipEditors(Vec<bool>),
     UsePlaySpreadsheetEditors(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Screen {
+    type GetTarget = GetScreenTarget;
+    type SetTarget = SetScreenTarget;
 }
 impl BpyPropCollectionTarget for GetScreenTarget {
     fn attribute_name(&self) -> String {
@@ -90184,8 +90444,6 @@ impl Screen {
 
 impl IsBpyPropCollection for BpyPropCollection<Area> {
     type Item = Area;
-    type GetTarget = GetAreaTarget;
-    type SetTarget = SetAreaTarget;
 }
 
 
@@ -90198,6 +90456,10 @@ pub enum GetAreaTarget {
 }
 pub enum SetAreaTarget {
     ShowMenus(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Area {
+    type GetTarget = GetAreaTarget;
+    type SetTarget = SetAreaTarget;
 }
 impl BpyPropCollectionTarget for GetAreaTarget {
     fn attribute_name(&self) -> String {
@@ -90387,8 +90649,6 @@ impl Area {
 
 impl IsBpyPropCollection for AreaSpaces {
     type Item = Space;
-    type GetTarget = GetSpaceTarget;
-    type SetTarget = SetSpaceTarget;
 }
 
 
@@ -90433,6 +90693,10 @@ pub enum GetSpaceTarget {
 pub enum SetSpaceTarget {
     ShowLockedTime(Vec<bool>),
     ShowRegionHeader(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Space {
+    type GetTarget = GetSpaceTarget;
+    type SetTarget = SetSpaceTarget;
 }
 impl BpyPropCollectionTarget for GetSpaceTarget {
     fn attribute_name(&self) -> String {
@@ -90793,8 +91057,6 @@ impl SpaceConsole {
 
 impl IsBpyPropCollection for BpyPropCollection<ConsoleLine> {
     type Item = ConsoleLine;
-    type GetTarget = GetConsoleLineTarget;
-    type SetTarget = SetConsoleLineTarget;
 }
 
 
@@ -90803,6 +91065,10 @@ pub enum GetConsoleLineTarget {
 }
 pub enum SetConsoleLineTarget {
     CurrentCharacter(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for ConsoleLine {
+    type GetTarget = GetConsoleLineTarget;
+    type SetTarget = SetConsoleLineTarget;
 }
 impl BpyPropCollectionTarget for GetConsoleLineTarget {
     fn attribute_name(&self) -> String {
@@ -91714,14 +91980,16 @@ impl ViewerPath {
 
 impl IsBpyPropCollection for BpyPropCollection<ViewerPathElem> {
     type Item = ViewerPathElem;
-    type GetTarget = GetViewerPathElemTarget;
-    type SetTarget = SetViewerPathElemTarget;
 }
 
 
 pub enum GetViewerPathElemTarget {
 }
 pub enum SetViewerPathElemTarget {
+}
+impl HasBpyPropCollectionTargets for ViewerPathElem {
+    type GetTarget = GetViewerPathElemTarget;
+    type SetTarget = SetViewerPathElemTarget;
 }
 impl BpyPropCollectionTarget for GetViewerPathElemTarget {
     fn attribute_name(&self) -> String {
@@ -92183,14 +92451,16 @@ impl IntoPy<Py<PyAny>> for SpaceSpreadsheetObjectEvalState {
 
 impl IsBpyPropCollection for BpyPropCollection<SpreadsheetColumn> {
     type Item = SpreadsheetColumn;
-    type GetTarget = GetSpreadsheetColumnTarget;
-    type SetTarget = SetSpreadsheetColumnTarget;
 }
 
 
 pub enum GetSpreadsheetColumnTarget {
 }
 pub enum SetSpreadsheetColumnTarget {
+}
+impl HasBpyPropCollectionTargets for SpreadsheetColumn {
+    type GetTarget = GetSpreadsheetColumnTarget;
+    type SetTarget = SetSpreadsheetColumnTarget;
 }
 impl BpyPropCollectionTarget for GetSpreadsheetColumnTarget {
     fn attribute_name(&self) -> String {
@@ -92336,8 +92606,6 @@ impl SpreadsheetColumnID {
 
 impl IsBpyPropCollection for BpyPropCollection<SpreadsheetRowFilter> {
     type Item = SpreadsheetRowFilter;
-    type GetTarget = GetSpreadsheetRowFilterTarget;
-    type SetTarget = SetSpreadsheetRowFilterTarget;
 }
 
 
@@ -92366,6 +92634,10 @@ pub enum SetSpreadsheetRowFilterTarget {
     ValueInt8(Vec<i32>),
     ValueInt2(Vec<[i32; 2]>),
     ValueBoolean(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for SpreadsheetRowFilter {
+    type GetTarget = GetSpreadsheetRowFilterTarget;
+    type SetTarget = SetSpreadsheetRowFilterTarget;
 }
 impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
     fn attribute_name(&self) -> String {
@@ -96140,6 +96412,10 @@ pub enum SetRegionView3DTarget {
     ViewCameraZoom(Vec<f32>),
     ViewCameraOffset(Vec<[f32; 2]>),
 }
+impl HasBpyPropCollectionTargets for RegionView3D {
+    type GetTarget = GetRegionView3DTarget;
+    type SetTarget = SetRegionView3DTarget;
+}
 impl BpyPropCollectionTarget for GetRegionView3DTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -96629,8 +96905,6 @@ impl IntoPy<Py<PyAny>> for RegionView3DViewPerspective {
 
 impl IsBpyPropCollection for BpyPropCollection<RegionView3D> {
     type Item = RegionView3D;
-    type GetTarget = GetRegionView3DTarget;
-    type SetTarget = SetRegionView3DTarget;
 }
 
 
@@ -97366,6 +97640,10 @@ pub enum GetStudioLightTarget {
 }
 pub enum SetStudioLightTarget {
 }
+impl HasBpyPropCollectionTargets for StudioLight {
+    type GetTarget = GetStudioLightTarget;
+    type SetTarget = SetStudioLightTarget;
+}
 impl BpyPropCollectionTarget for GetStudioLightTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -97563,8 +97841,6 @@ impl IntoPy<Py<PyAny>> for StudioLightType {
 
 impl IsBpyPropCollection for BpyPropCollection<UserSolidLight> {
     type Item = UserSolidLight;
-    type GetTarget = GetUserSolidLightTarget;
-    type SetTarget = SetUserSolidLightTarget;
 }
 
 
@@ -97581,6 +97857,10 @@ pub enum SetUserSolidLightTarget {
     Direction(Vec<[f32; 3]>),
     SpecularColor(Vec<[f32; 3]>),
     DiffuseColor(Vec<[f32; 3]>),
+}
+impl HasBpyPropCollectionTargets for UserSolidLight {
+    type GetTarget = GetUserSolidLightTarget;
+    type SetTarget = SetUserSolidLightTarget;
 }
 impl BpyPropCollectionTarget for GetUserSolidLightTarget {
     fn attribute_name(&self) -> String {
@@ -100895,8 +101175,6 @@ impl IntoPy<Py<PyAny>> for SpaceFileBrowseModeItems {
 
 impl IsBpyPropCollection for BpyPropCollection<FileBrowserFSMenuEntry> {
     type Item = FileBrowserFSMenuEntry;
-    type GetTarget = GetFileBrowserFSMenuEntryTarget;
-    type SetTarget = SetFileBrowserFSMenuEntryTarget;
 }
 
 
@@ -100907,6 +101185,10 @@ pub enum GetFileBrowserFSMenuEntryTarget {
 }
 pub enum SetFileBrowserFSMenuEntryTarget {
     Icon(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for FileBrowserFSMenuEntry {
+    type GetTarget = GetFileBrowserFSMenuEntryTarget;
+    type SetTarget = SetFileBrowserFSMenuEntryTarget;
 }
 impl BpyPropCollectionTarget for GetFileBrowserFSMenuEntryTarget {
     fn attribute_name(&self) -> String {
@@ -102034,8 +102316,6 @@ impl IntoPy<Py<PyAny>> for SpaceNodeEditorGeometryNodesType {
 
 impl IsBpyPropCollection for SpaceNodeEditorPath {
     type Item = NodeTreePath;
-    type GetTarget = GetNodeTreePathTarget;
-    type SetTarget = SetNodeTreePathTarget;
 }
 
 
@@ -102126,6 +102406,10 @@ impl SpaceNodeEditorPath {
 pub enum GetNodeTreePathTarget {
 }
 pub enum SetNodeTreePathTarget {
+}
+impl HasBpyPropCollectionTargets for NodeTreePath {
+    type GetTarget = GetNodeTreePathTarget;
+    type SetTarget = SetNodeTreePathTarget;
 }
 impl BpyPropCollectionTarget for GetNodeTreePathTarget {
     fn attribute_name(&self) -> String {
@@ -102405,8 +102689,6 @@ impl IntoPy<Py<PyAny>> for SpaceNodeOverlayPreviewShape {
 
 impl IsBpyPropCollection for BpyPropCollection<Region> {
     type Item = Region;
-    type GetTarget = GetRegionTarget;
-    type SetTarget = SetRegionTarget;
 }
 
 
@@ -102417,6 +102699,10 @@ pub enum GetRegionTarget {
     Height(Vec<i32>),
 }
 pub enum SetRegionTarget {
+}
+impl HasBpyPropCollectionTargets for Region {
+    type GetTarget = GetRegionTarget;
+    type SetTarget = SetRegionTarget;
 }
 impl BpyPropCollectionTarget for GetRegionTarget {
     fn attribute_name(&self) -> String {
@@ -102672,8 +102958,6 @@ impl IntoPy<Py<PyAny>> for RegionAlignment {
 
 impl IsBpyPropCollection for wmOwnerIDs {
     type Item = wmOwnerID;
-    type GetTarget = GetwmOwnerIDTarget;
-    type SetTarget = SetwmOwnerIDTarget;
 }
 
 
@@ -102746,6 +103030,10 @@ pub enum GetwmOwnerIDTarget {
 }
 pub enum SetwmOwnerIDTarget {
 }
+impl HasBpyPropCollectionTargets for wmOwnerID {
+    type GetTarget = GetwmOwnerIDTarget;
+    type SetTarget = SetwmOwnerIDTarget;
+}
 impl BpyPropCollectionTarget for GetwmOwnerIDTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
@@ -102810,8 +103098,6 @@ impl wmOwnerID {
 
 impl IsBpyPropCollection for wmTools {
     type Item = WorkSpaceTool;
-    type GetTarget = GetWorkSpaceToolTarget;
-    type SetTarget = SetWorkSpaceToolTarget;
 }
 
 
@@ -103007,6 +103293,10 @@ pub enum GetWorkSpaceToolTarget {
     HasDatablock(Vec<bool>),
 }
 pub enum SetWorkSpaceToolTarget {
+}
+impl HasBpyPropCollectionTargets for WorkSpaceTool {
+    type GetTarget = GetWorkSpaceToolTarget;
+    type SetTarget = SetWorkSpaceToolTarget;
 }
 impl BpyPropCollectionTarget for GetWorkSpaceToolTarget {
     fn attribute_name(&self) -> String {
@@ -103419,6 +103709,10 @@ pub enum SetViewLayerTarget {
     UsePassSubsurfaceColor(Vec<bool>),
     Use(Vec<bool>),
     UseFreestyle(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for ViewLayer {
+    type GetTarget = GetViewLayerTarget;
+    type SetTarget = SetViewLayerTarget;
 }
 impl BpyPropCollectionTarget for GetViewLayerTarget {
     fn attribute_name(&self) -> String {
@@ -104610,8 +104904,6 @@ impl ViewLayerEEVEE {
 
 impl IsBpyPropCollection for AOVs {
     type Item = AOV;
-    type GetTarget = GetAOVTarget;
-    type SetTarget = SetAOVTarget;
 }
 
 
@@ -104672,6 +104964,10 @@ pub enum GetAOVTarget {
 }
 pub enum SetAOVTarget {
     IsValid(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for AOV {
+    type GetTarget = GetAOVTarget;
+    type SetTarget = SetAOVTarget;
 }
 impl BpyPropCollectionTarget for GetAOVTarget {
     fn attribute_name(&self) -> String {
@@ -104811,8 +105107,6 @@ impl IntoPy<Py<PyAny>> for AOVType {
 
 impl IsBpyPropCollection for Lightgroups {
     type Item = Lightgroup;
-    type GetTarget = GetLightgroupTarget;
-    type SetTarget = SetLightgroupTarget;
 }
 
 
@@ -104860,6 +105154,10 @@ impl Lightgroups {
 pub enum GetLightgroupTarget {
 }
 pub enum SetLightgroupTarget {
+}
+impl HasBpyPropCollectionTargets for Lightgroup {
+    type GetTarget = GetLightgroupTarget;
+    type SetTarget = SetLightgroupTarget;
 }
 impl BpyPropCollectionTarget for GetLightgroupTarget {
     fn attribute_name(&self) -> String {
@@ -104935,6 +105233,10 @@ pub enum SetLayerCollectionTarget {
     Holdout(Vec<bool>),
     IndirectOnly(Vec<bool>),
     HideViewport(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for LayerCollection {
+    type GetTarget = GetLayerCollectionTarget;
+    type SetTarget = SetLayerCollectionTarget;
 }
 impl BpyPropCollectionTarget for GetLayerCollectionTarget {
     fn attribute_name(&self) -> String {
@@ -105152,8 +105454,6 @@ impl LayerCollection {
 
 impl IsBpyPropCollection for BpyPropCollection<LayerCollection> {
     type Item = LayerCollection;
-    type GetTarget = GetLayerCollectionTarget;
-    type SetTarget = SetLayerCollectionTarget;
 }
 
 
@@ -105365,8 +105665,6 @@ impl FreestyleSettings {
 
 impl IsBpyPropCollection for FreestyleModules {
     type Item = FreestyleModuleSettings;
-    type GetTarget = GetFreestyleModuleSettingsTarget;
-    type SetTarget = SetFreestyleModuleSettingsTarget;
 }
 
 
@@ -105427,6 +105725,10 @@ pub enum GetFreestyleModuleSettingsTarget {
 }
 pub enum SetFreestyleModuleSettingsTarget {
     Use(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for FreestyleModuleSettings {
+    type GetTarget = GetFreestyleModuleSettingsTarget;
+    type SetTarget = SetFreestyleModuleSettingsTarget;
 }
 impl BpyPropCollectionTarget for GetFreestyleModuleSettingsTarget {
     fn attribute_name(&self) -> String {
@@ -105555,8 +105857,6 @@ impl IntoPy<Py<PyAny>> for FreestyleSettingsMode {
 
 impl IsBpyPropCollection for Linesets {
     type Item = FreestyleLineSet;
-    type GetTarget = GetFreestyleLineSetTarget;
-    type SetTarget = SetFreestyleLineSetTarget;
 }
 
 
@@ -105686,6 +105986,10 @@ pub enum SetFreestyleLineSetTarget {
     ExcludeEdgeMark(Vec<bool>),
     QiStart(Vec<i32>),
     QiEnd(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for FreestyleLineSet {
+    type GetTarget = GetFreestyleLineSetTarget;
+    type SetTarget = SetFreestyleLineSetTarget;
 }
 impl BpyPropCollectionTarget for GetFreestyleLineSetTarget {
     fn attribute_name(&self) -> String {
@@ -106522,6 +106826,10 @@ pub enum SetFreestyleLineStyleTarget {
     UseTexture(Vec<bool>),
     TextureSpacing(Vec<f32>),
     UseNodes(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for FreestyleLineStyle {
+    type GetTarget = GetFreestyleLineStyleTarget;
+    type SetTarget = SetFreestyleLineStyleTarget;
 }
 impl BpyPropCollectionTarget for GetFreestyleLineStyleTarget {
     fn attribute_name(&self) -> String {
@@ -107618,8 +107926,6 @@ impl FreestyleLineStyle {
 
 impl IsBpyPropCollection for LineStyleTextureSlots {
     type Item = LineStyleTextureSlot;
-    type GetTarget = GetLineStyleTextureSlotTarget;
-    type SetTarget = SetLineStyleTextureSlotTarget;
 }
 
 
@@ -107739,8 +108045,6 @@ impl IntoPy<Py<PyAny>> for FreestyleLineStyleThicknessPosition {
 
 impl IsBpyPropCollection for LineStyleColorModifiers {
     type Item = LineStyleColorModifier;
-    type GetTarget = GetLineStyleColorModifierTarget;
-    type SetTarget = SetLineStyleColorModifierTarget;
 }
 
 
@@ -107855,6 +108159,10 @@ impl IntoPy<Py<PyAny>> for LinestyleColorModifierTypeItems {
 pub enum GetLineStyleColorModifierTarget {
 }
 pub enum SetLineStyleColorModifierTarget {
+}
+impl HasBpyPropCollectionTargets for LineStyleColorModifier {
+    type GetTarget = GetLineStyleColorModifierTarget;
+    type SetTarget = SetLineStyleColorModifierTarget;
 }
 impl BpyPropCollectionTarget for GetLineStyleColorModifierTarget {
     fn attribute_name(&self) -> String {
@@ -108179,6 +108487,10 @@ impl IntoPy<Py<PyAny>> for LinestyleGeometryModifierTypeItems {
 pub enum GetLineStyleGeometryModifierTarget {
 }
 pub enum SetLineStyleGeometryModifierTarget {
+}
+impl HasBpyPropCollectionTargets for LineStyleGeometryModifier {
+    type GetTarget = GetLineStyleGeometryModifierTarget;
+    type SetTarget = SetLineStyleGeometryModifierTarget;
 }
 impl BpyPropCollectionTarget for GetLineStyleGeometryModifierTarget {
     fn attribute_name(&self) -> String {
@@ -110904,6 +111216,10 @@ pub enum GetLineStyleThicknessModifierTarget {
 }
 pub enum SetLineStyleThicknessModifierTarget {
 }
+impl HasBpyPropCollectionTargets for LineStyleThicknessModifier {
+    type GetTarget = GetLineStyleThicknessModifierTarget;
+    type SetTarget = SetLineStyleThicknessModifierTarget;
+}
 impl BpyPropCollectionTarget for GetLineStyleThicknessModifierTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
@@ -113083,6 +113399,10 @@ pub enum GetLineStyleAlphaModifierTarget {
 }
 pub enum SetLineStyleAlphaModifierTarget {
 }
+impl HasBpyPropCollectionTargets for LineStyleAlphaModifier {
+    type GetTarget = GetLineStyleAlphaModifierTarget;
+    type SetTarget = SetLineStyleAlphaModifierTarget;
+}
 impl BpyPropCollectionTarget for GetLineStyleAlphaModifierTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
@@ -114681,8 +115001,6 @@ impl IntoPy<Py<PyAny>> for LineStyleAlphaModifier_TangentMapping {
 
 impl IsBpyPropCollection for LineStyleAlphaModifiers {
     type Item = LineStyleAlphaModifier;
-    type GetTarget = GetLineStyleAlphaModifierTarget;
-    type SetTarget = SetLineStyleAlphaModifierTarget;
 }
 
 
@@ -114744,8 +115062,6 @@ impl LineStyleAlphaModifiers {
 
 impl IsBpyPropCollection for LineStyleThicknessModifiers {
     type Item = LineStyleThicknessModifier;
-    type GetTarget = GetLineStyleThicknessModifierTarget;
-    type SetTarget = SetLineStyleThicknessModifierTarget;
 }
 
 
@@ -114807,8 +115123,6 @@ impl LineStyleThicknessModifiers {
 
 impl IsBpyPropCollection for LineStyleGeometryModifiers {
     type Item = LineStyleGeometryModifier;
-    type GetTarget = GetLineStyleGeometryModifierTarget;
-    type SetTarget = SetLineStyleGeometryModifierTarget;
 }
 
 
@@ -115468,15 +115782,11 @@ impl IntoPy<Py<PyAny>> for DepsgraphMode {
 
 impl IsBpyPropCollection for BpyPropCollection<ID> {
     type Item = ID;
-    type GetTarget = GetIDTarget;
-    type SetTarget = SetIDTarget;
 }
 
 
 impl IsBpyPropCollection for BpyPropCollection<DepsgraphObjectInstance> {
     type Item = DepsgraphObjectInstance;
-    type GetTarget = GetDepsgraphObjectInstanceTarget;
-    type SetTarget = SetDepsgraphObjectInstanceTarget;
 }
 
 
@@ -115491,6 +115801,10 @@ pub enum GetDepsgraphObjectInstanceTarget {
     Uv(Vec<[f32; 2]>),
 }
 pub enum SetDepsgraphObjectInstanceTarget {
+}
+impl HasBpyPropCollectionTargets for DepsgraphObjectInstance {
+    type GetTarget = GetDepsgraphObjectInstanceTarget;
+    type SetTarget = SetDepsgraphObjectInstanceTarget;
 }
 impl BpyPropCollectionTarget for GetDepsgraphObjectInstanceTarget {
     fn attribute_name(&self) -> String {
@@ -115728,6 +116042,10 @@ pub enum SetParticleSystemTarget {
     InvertVertexGroupRotation(Vec<bool>),
     InvertVertexGroupField(Vec<bool>),
     InvertVertexGroupTwist(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for ParticleSystem {
+    type GetTarget = GetParticleSystemTarget;
+    type SetTarget = SetParticleSystemTarget;
 }
 impl BpyPropCollectionTarget for GetParticleSystemTarget {
     fn attribute_name(&self) -> String {
@@ -116835,6 +117153,10 @@ pub enum SetParticleSettingsTarget {
     RootRadius(Vec<f32>),
     TipRadius(Vec<f32>),
     RadiusScale(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for ParticleSettings {
+    type GetTarget = GetParticleSettingsTarget;
+    type SetTarget = SetParticleSettingsTarget;
 }
 impl BpyPropCollectionTarget for GetParticleSettingsTarget {
     fn attribute_name(&self) -> String {
@@ -120302,8 +120624,6 @@ impl ParticleSettings {
 
 impl IsBpyPropCollection for ParticleSettingsTextureSlots {
     type Item = ParticleSettingsTextureSlot;
-    type GetTarget = GetParticleSettingsTextureSlotTarget;
-    type SetTarget = SetParticleSettingsTextureSlotTarget;
 }
 
 
@@ -120921,8 +121241,6 @@ impl IntoPy<Py<PyAny>> for ParticleSettingsKink {
 
 impl IsBpyPropCollection for BpyPropCollection<ParticleDupliWeight> {
     type Item = ParticleDupliWeight;
-    type GetTarget = GetParticleDupliWeightTarget;
-    type SetTarget = SetParticleDupliWeightTarget;
 }
 
 
@@ -120931,6 +121249,10 @@ pub enum GetParticleDupliWeightTarget {
 }
 pub enum SetParticleDupliWeightTarget {
     Count(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for ParticleDupliWeight {
+    type GetTarget = GetParticleDupliWeightTarget;
+    type SetTarget = SetParticleDupliWeightTarget;
 }
 impl BpyPropCollectionTarget for GetParticleDupliWeightTarget {
     fn attribute_name(&self) -> String {
@@ -121324,8 +121646,6 @@ impl BoidSettings {
 
 impl IsBpyPropCollection for BpyPropCollection<BoidState> {
     type Item = BoidState;
-    type GetTarget = GetBoidStateTarget;
-    type SetTarget = SetBoidStateTarget;
 }
 
 
@@ -121340,6 +121660,10 @@ pub enum SetBoidStateTarget {
     RuleFuzzy(Vec<f32>),
     Volume(Vec<f32>),
     Falloff(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for BoidState {
+    type GetTarget = GetBoidStateTarget;
+    type SetTarget = SetBoidStateTarget;
 }
 impl BpyPropCollectionTarget for GetBoidStateTarget {
     fn attribute_name(&self) -> String {
@@ -121563,8 +121887,6 @@ impl IntoPy<Py<PyAny>> for BoidStateRulesetType {
 
 impl IsBpyPropCollection for BpyPropCollection<BoidRule> {
     type Item = BoidRule;
-    type GetTarget = GetBoidRuleTarget;
-    type SetTarget = SetBoidRuleTarget;
 }
 
 
@@ -121575,6 +121897,10 @@ pub enum GetBoidRuleTarget {
 pub enum SetBoidRuleTarget {
     UseInAir(Vec<bool>),
     UseOnLand(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for BoidRule {
+    type GetTarget = GetBoidRuleTarget;
+    type SetTarget = SetBoidRuleTarget;
 }
 impl BpyPropCollectionTarget for GetBoidRuleTarget {
     fn attribute_name(&self) -> String {
@@ -123496,8 +123822,6 @@ impl IntoPy<Py<PyAny>> for FieldSettingsGuideKinkType {
 
 impl IsBpyPropCollection for BpyPropCollection<Particle> {
     type Item = Particle;
-    type GetTarget = GetParticleTarget;
-    type SetTarget = SetParticleTarget;
 }
 
 
@@ -123530,6 +123854,10 @@ pub enum SetParticleTarget {
     Lifetime(Vec<f32>),
     DieTime(Vec<f32>),
     Size(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for Particle {
+    type GetTarget = GetParticleTarget;
+    type SetTarget = SetParticleTarget;
 }
 impl BpyPropCollectionTarget for GetParticleTarget {
     fn attribute_name(&self) -> String {
@@ -123990,8 +124318,6 @@ impl Particle {
 
 impl IsBpyPropCollection for BpyPropCollection<ParticleHairKey> {
     type Item = ParticleHairKey;
-    type GetTarget = GetParticleHairKeyTarget;
-    type SetTarget = SetParticleHairKeyTarget;
 }
 
 
@@ -124006,6 +124332,10 @@ pub enum SetParticleHairKeyTarget {
     Weight(Vec<f32>),
     Co(Vec<[f32; 3]>),
     CoLocal(Vec<[f32; 3]>),
+}
+impl HasBpyPropCollectionTargets for ParticleHairKey {
+    type GetTarget = GetParticleHairKeyTarget;
+    type SetTarget = SetParticleHairKeyTarget;
 }
 impl BpyPropCollectionTarget for GetParticleHairKeyTarget {
     fn attribute_name(&self) -> String {
@@ -124262,6 +124592,10 @@ pub enum SetModifierTarget {
     ShowExpanded(Vec<bool>),
     IsActive(Vec<bool>),
     UseApplyOnSpline(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Modifier {
+    type GetTarget = GetModifierTarget;
+    type SetTarget = SetModifierTarget;
 }
 impl BpyPropCollectionTarget for GetModifierTarget {
     fn attribute_name(&self) -> String {
@@ -125153,8 +125487,6 @@ impl NodesModifier {
 
 impl IsBpyPropCollection for NodesModifierBakes {
     type Item = NodesModifierBake;
-    type GetTarget = GetNodesModifierBakeTarget;
-    type SetTarget = SetNodesModifierBakeTarget;
 }
 
 
@@ -125197,6 +125529,10 @@ pub enum SetNodesModifierBakeTarget {
     FrameEnd(Vec<i32>),
     UseCustomSimulationFrameRange(Vec<bool>),
     UseCustomPath(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for NodesModifierBake {
+    type GetTarget = GetNodesModifierBakeTarget;
+    type SetTarget = SetNodesModifierBakeTarget;
 }
 impl BpyPropCollectionTarget for GetNodesModifierBakeTarget {
     fn attribute_name(&self) -> String {
@@ -129690,8 +130026,6 @@ impl IntoPy<Py<PyAny>> for PointCacheCompression {
 
 impl IsBpyPropCollection for PointCaches {
     type Item = PointCacheItem;
-    type GetTarget = GetPointCacheItemTarget;
-    type SetTarget = SetPointCacheItemTarget;
 }
 
 
@@ -129755,6 +130089,10 @@ pub enum SetPointCacheItemTarget {
     UseDiskCache(Vec<bool>),
     UseExternal(Vec<bool>),
     UseLibraryPath(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for PointCacheItem {
+    type GetTarget = GetPointCacheItemTarget;
+    type SetTarget = SetPointCacheItemTarget;
 }
 impl BpyPropCollectionTarget for GetPointCacheItemTarget {
     fn attribute_name(&self) -> String {
@@ -130545,14 +130883,16 @@ impl UVProjectModifier {
 
 impl IsBpyPropCollection for BpyPropCollection<UVProjector> {
     type Item = UVProjector;
-    type GetTarget = GetUVProjectorTarget;
-    type SetTarget = SetUVProjectorTarget;
 }
 
 
 pub enum GetUVProjectorTarget {
 }
 pub enum SetUVProjectorTarget {
+}
+impl HasBpyPropCollectionTargets for UVProjector {
+    type GetTarget = GetUVProjectorTarget;
+    type SetTarget = SetUVProjectorTarget;
 }
 impl BpyPropCollectionTarget for GetUVProjectorTarget {
     fn attribute_name(&self) -> String {
@@ -135678,8 +136018,6 @@ impl DynamicPaintCanvasSettings {
 
 impl IsBpyPropCollection for DynamicPaintSurfaces {
     type Item = DynamicPaintSurface;
-    type GetTarget = GetDynamicPaintSurfaceTarget;
-    type SetTarget = SetDynamicPaintSurfaceTarget;
 }
 
 
@@ -135804,6 +136142,10 @@ pub enum SetDynamicPaintSurfaceTarget {
     WaveSpring(Vec<f32>),
     WaveSmoothness(Vec<f32>),
     UseWaveOpenBorder(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for DynamicPaintSurface {
+    type GetTarget = GetDynamicPaintSurfaceTarget;
+    type SetTarget = SetDynamicPaintSurfaceTarget;
 }
 impl BpyPropCollectionTarget for GetDynamicPaintSurfaceTarget {
     fn attribute_name(&self) -> String {
@@ -143965,8 +144307,6 @@ impl IntoPy<Py<PyAny>> for ObjectModifierTypeItems {
 
 impl IsBpyPropCollection for BpyPropCollection<ParticleKey> {
     type Item = ParticleKey;
-    type GetTarget = GetParticleKeyTarget;
-    type SetTarget = SetParticleKeyTarget;
 }
 
 
@@ -143983,6 +144323,10 @@ pub enum SetParticleKeyTarget {
     Rotation(Vec<[f32; 4]>),
     AngularVelocity(Vec<[f32; 3]>),
     Time(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for ParticleKey {
+    type GetTarget = GetParticleKeyTarget;
+    type SetTarget = SetParticleKeyTarget;
 }
 impl BpyPropCollectionTarget for GetParticleKeyTarget {
     fn attribute_name(&self) -> String {
@@ -144230,14 +144574,16 @@ impl IntoPy<Py<PyAny>> for ParticleAliveState {
 
 impl IsBpyPropCollection for BpyPropCollection<ChildParticle> {
     type Item = ChildParticle;
-    type GetTarget = GetChildParticleTarget;
-    type SetTarget = SetChildParticleTarget;
 }
 
 
 pub enum GetChildParticleTarget {
 }
 pub enum SetChildParticleTarget {
+}
+impl HasBpyPropCollectionTargets for ChildParticle {
+    type GetTarget = GetChildParticleTarget;
+    type SetTarget = SetChildParticleTarget;
 }
 impl BpyPropCollectionTarget for GetChildParticleTarget {
     fn attribute_name(&self) -> String {
@@ -144292,8 +144638,6 @@ impl ChildParticle {
 
 impl IsBpyPropCollection for BpyPropCollection<ParticleTarget> {
     type Item = ParticleTarget;
-    type GetTarget = GetParticleTargetTarget;
-    type SetTarget = SetParticleTargetTarget;
 }
 
 
@@ -144308,6 +144652,10 @@ pub enum SetParticleTargetTarget {
     Time(Vec<f32>),
     Duration(Vec<f32>),
     IsValid(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for ParticleTarget {
+    type GetTarget = GetParticleTargetTarget;
+    type SetTarget = SetParticleTargetTarget;
 }
 impl BpyPropCollectionTarget for GetParticleTargetTarget {
     fn attribute_name(&self) -> String {
@@ -144525,8 +144873,6 @@ impl IntoPy<Py<PyAny>> for ParticleTargetAlliance {
 
 impl IsBpyPropCollection for BpyPropCollection<DepsgraphUpdate> {
     type Item = DepsgraphUpdate;
-    type GetTarget = GetDepsgraphUpdateTarget;
-    type SetTarget = SetDepsgraphUpdateTarget;
 }
 
 
@@ -144536,6 +144882,10 @@ pub enum GetDepsgraphUpdateTarget {
     IsUpdatedShading(Vec<bool>),
 }
 pub enum SetDepsgraphUpdateTarget {
+}
+impl HasBpyPropCollectionTargets for DepsgraphUpdate {
+    type GetTarget = GetDepsgraphUpdateTarget;
+    type SetTarget = SetDepsgraphUpdateTarget;
 }
 impl BpyPropCollectionTarget for GetDepsgraphUpdateTarget {
     fn attribute_name(&self) -> String {
@@ -144761,8 +145111,6 @@ impl IntoPy<Py<PyAny>> for Stereo3DDisplayItems {
 
 impl IsBpyPropCollection for KeyConfigurations {
     type Item = KeyConfig;
-    type GetTarget = GetKeyConfigTarget;
-    type SetTarget = SetKeyConfigTarget;
 }
 
 
@@ -144888,6 +145236,10 @@ pub enum GetKeyConfigTarget {
 }
 pub enum SetKeyConfigTarget {
 }
+impl HasBpyPropCollectionTargets for KeyConfig {
+    type GetTarget = GetKeyConfigTarget;
+    type SetTarget = SetKeyConfigTarget;
+}
 impl BpyPropCollectionTarget for GetKeyConfigTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -144979,8 +145331,6 @@ impl KeyConfig {
 
 impl IsBpyPropCollection for KeyMaps {
     type Item = KeyMap;
-    type GetTarget = GetKeyMapTarget;
-    type SetTarget = SetKeyMapTarget;
 }
 
 
@@ -145097,6 +145447,10 @@ pub enum SetKeyMapTarget {
     IsUserModified(Vec<bool>),
     ShowExpandedItems(Vec<bool>),
     ShowExpandedChildren(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for KeyMap {
+    type GetTarget = GetKeyMapTarget;
+    type SetTarget = SetKeyMapTarget;
 }
 impl BpyPropCollectionTarget for GetKeyMapTarget {
     fn attribute_name(&self) -> String {
@@ -145314,8 +145668,6 @@ impl KeyMap {
 
 impl IsBpyPropCollection for KeyMapItems {
     type Item = KeyMapItem;
-    type GetTarget = GetKeyMapItemTarget;
-    type SetTarget = SetKeyMapItemTarget;
 }
 
 
@@ -145542,8 +145894,6 @@ impl IntoPy<Py<PyAny>> for EventTypeMaskItems {
 
 impl IsBpyPropCollection for BpyPropCollection<EnumPropertyItem> {
     type Item = EnumPropertyItem;
-    type GetTarget = GetEnumPropertyItemTarget;
-    type SetTarget = SetEnumPropertyItemTarget;
 }
 
 
@@ -145551,6 +145901,10 @@ pub enum GetEnumPropertyItemTarget {
     Value(Vec<i32>),
 }
 pub enum SetEnumPropertyItemTarget {
+}
+impl HasBpyPropCollectionTargets for EnumPropertyItem {
+    type GetTarget = GetEnumPropertyItemTarget;
+    type SetTarget = SetEnumPropertyItemTarget;
 }
 impl BpyPropCollectionTarget for GetEnumPropertyItemTarget {
     fn attribute_name(&self) -> String {
@@ -146429,8 +146783,6 @@ impl XrSessionState {
 
 impl IsBpyPropCollection for XrActionMaps {
     type Item = XrActionMap;
-    type GetTarget = GetXrActionMapTarget;
-    type SetTarget = SetXrActionMapTarget;
 }
 
 
@@ -146467,6 +146819,10 @@ pub enum GetXrActionMapTarget {
 }
 pub enum SetXrActionMapTarget {
     SelectedItem(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for XrActionMap {
+    type GetTarget = GetXrActionMapTarget;
+    type SetTarget = SetXrActionMapTarget;
 }
 impl BpyPropCollectionTarget for GetXrActionMapTarget {
     fn attribute_name(&self) -> String {
@@ -146567,8 +146923,6 @@ impl XrActionMap {
 
 impl IsBpyPropCollection for XrActionMapItems {
     type Item = XrActionMapItem;
-    type GetTarget = GetXrActionMapItemTarget;
-    type SetTarget = SetXrActionMapItemTarget;
 }
 
 
@@ -146673,6 +147027,10 @@ pub enum SetXrActionMapItemTarget {
     HapticFrequency(Vec<f32>),
     HapticAmplitude(Vec<f32>),
     SelectedBinding(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for XrActionMapItem {
+    type GetTarget = GetXrActionMapItemTarget;
+    type SetTarget = SetXrActionMapItemTarget;
 }
 impl BpyPropCollectionTarget for GetXrActionMapItemTarget {
     fn attribute_name(&self) -> String {
@@ -147047,8 +147405,6 @@ impl IntoPy<Py<PyAny>> for XrActionMapItemType {
 
 impl IsBpyPropCollection for XrUserPaths {
     type Item = XrUserPath;
-    type GetTarget = GetXrUserPathTarget;
-    type SetTarget = SetXrUserPathTarget;
 }
 
 
@@ -147122,6 +147478,10 @@ impl XrUserPaths {
 pub enum GetXrUserPathTarget {
 }
 pub enum SetXrUserPathTarget {
+}
+impl HasBpyPropCollectionTargets for XrUserPath {
+    type GetTarget = GetXrUserPathTarget;
+    type SetTarget = SetXrUserPathTarget;
 }
 impl BpyPropCollectionTarget for GetXrUserPathTarget {
     fn attribute_name(&self) -> String {
@@ -147264,8 +147624,6 @@ impl IntoPy<Py<PyAny>> for XrActionMapItemHapticMode {
 
 impl IsBpyPropCollection for XrActionMapBindings {
     type Item = XrActionMapBinding;
-    type GetTarget = GetXrActionMapBindingTarget;
-    type SetTarget = SetXrActionMapBindingTarget;
 }
 
 
@@ -147360,6 +147718,10 @@ pub enum SetXrActionMapBindingTarget {
     Threshold(Vec<f32>),
     PoseLocation(Vec<[f32; 3]>),
     PoseRotation(Vec<[f32; 3]>),
+}
+impl HasBpyPropCollectionTargets for XrActionMapBinding {
+    type GetTarget = GetXrActionMapBindingTarget;
+    type SetTarget = SetXrActionMapBindingTarget;
 }
 impl BpyPropCollectionTarget for GetXrActionMapBindingTarget {
     fn attribute_name(&self) -> String {
@@ -147555,8 +147917,6 @@ impl XrActionMapBinding {
 
 impl IsBpyPropCollection for XrComponentPaths {
     type Item = XrComponentPath;
-    type GetTarget = GetXrComponentPathTarget;
-    type SetTarget = SetXrComponentPathTarget;
 }
 
 
@@ -147630,6 +147990,10 @@ impl XrComponentPaths {
 pub enum GetXrComponentPathTarget {
 }
 pub enum SetXrComponentPathTarget {
+}
+impl HasBpyPropCollectionTargets for XrComponentPath {
+    type GetTarget = GetXrComponentPathTarget;
+    type SetTarget = SetXrComponentPathTarget;
 }
 impl BpyPropCollectionTarget for GetXrComponentPathTarget {
     fn attribute_name(&self) -> String {
@@ -147803,8 +148167,6 @@ impl IntoPy<Py<PyAny>> for WindowManagerAddonSupport {
 
 impl IsBpyPropCollection for BpyPropCollection<AssetHandle> {
     type Item = AssetHandle;
-    type GetTarget = GetAssetHandleTarget;
-    type SetTarget = SetAssetHandleTarget;
 }
 
 
@@ -148080,8 +148442,6 @@ impl IntoPy<Py<PyAny>> for GizmoGroupBlOptions {
 
 impl IsBpyPropCollection for Gizmos {
     type Item = Gizmo;
-    type GetTarget = GetGizmoTarget;
-    type SetTarget = SetGizmoTarget;
 }
 
 
@@ -148204,6 +148564,10 @@ pub enum SetGizmoTarget {
     UseEventHandleAll(Vec<bool>),
     UseTooltip(Vec<bool>),
     Select(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Gizmo {
+    type GetTarget = GetGizmoTarget;
+    type SetTarget = SetGizmoTarget;
 }
 impl BpyPropCollectionTarget for GetGizmoTarget {
     fn attribute_name(&self) -> String {
@@ -152035,6 +152399,10 @@ pub enum SetBrushTarget {
     UseCustomIcon(Vec<bool>),
     CloneAlpha(Vec<f32>),
     CloneOffset(Vec<[f32; 2]>),
+}
+impl HasBpyPropCollectionTargets for Brush {
+    type GetTarget = GetBrushTarget;
+    type SetTarget = SetBrushTarget;
 }
 impl BpyPropCollectionTarget for GetBrushTarget {
     fn attribute_name(&self) -> String {
@@ -157522,6 +157890,10 @@ pub enum GetPaintCurveTarget {
 }
 pub enum SetPaintCurveTarget {
 }
+impl HasBpyPropCollectionTargets for PaintCurve {
+    type GetTarget = GetPaintCurveTarget;
+    type SetTarget = SetPaintCurveTarget;
+}
 impl BpyPropCollectionTarget for GetPaintCurveTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
@@ -159631,14 +160003,16 @@ impl IntoPy<Py<PyAny>> for BrushCurvesSculptSettingsDensityMode {
 
 impl IsBpyPropCollection for BpyPropCollection<PaintToolSlot> {
     type Item = PaintToolSlot;
-    type GetTarget = GetPaintToolSlotTarget;
-    type SetTarget = SetPaintToolSlotTarget;
 }
 
 
 pub enum GetPaintToolSlotTarget {
 }
 pub enum SetPaintToolSlotTarget {
+}
+impl HasBpyPropCollectionTargets for PaintToolSlot {
+    type GetTarget = GetPaintToolSlotTarget;
+    type SetTarget = SetPaintToolSlotTarget;
 }
 impl BpyPropCollectionTarget for GetPaintToolSlotTarget {
     fn attribute_name(&self) -> String {
@@ -159706,6 +160080,10 @@ pub enum GetPaletteTarget {
 }
 pub enum SetPaletteTarget {
 }
+impl HasBpyPropCollectionTargets for Palette {
+    type GetTarget = GetPaletteTarget;
+    type SetTarget = SetPaletteTarget;
+}
 impl BpyPropCollectionTarget for GetPaletteTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
@@ -159766,8 +160144,6 @@ impl Palette {
 
 impl IsBpyPropCollection for PaletteColors {
     type Item = PaletteColor;
-    type GetTarget = GetPaletteColorTarget;
-    type SetTarget = SetPaletteColorTarget;
 }
 
 
@@ -159854,6 +160230,10 @@ pub enum SetPaletteColorTarget {
     Color(Vec<[f32; 3]>),
     Strength(Vec<f32>),
     Weight(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for PaletteColor {
+    type GetTarget = GetPaletteColorTarget;
+    type SetTarget = SetPaletteColorTarget;
 }
 impl BpyPropCollectionTarget for GetPaletteColorTarget {
     fn attribute_name(&self) -> String {
@@ -163158,14 +163538,16 @@ impl IntoPy<Py<PyAny>> for PreferenceSectionItems {
 
 impl IsBpyPropCollection for BpyPropCollection<Theme> {
     type Item = Theme;
-    type GetTarget = GetThemeTarget;
-    type SetTarget = SetThemeTarget;
 }
 
 
 pub enum GetThemeTarget {
 }
 pub enum SetThemeTarget {
+}
+impl HasBpyPropCollectionTargets for Theme {
+    type GetTarget = GetThemeTarget;
+    type SetTarget = SetThemeTarget;
 }
 impl BpyPropCollectionTarget for GetThemeTarget {
     fn attribute_name(&self) -> String {
@@ -169365,15 +169747,11 @@ impl ThemeSpreadsheet {
 
 impl IsBpyPropCollection for BpyPropCollection<ThemeBoneColorSet> {
     type Item = ThemeBoneColorSet;
-    type GetTarget = GetThemeBoneColorSetTarget;
-    type SetTarget = SetThemeBoneColorSetTarget;
 }
 
 
 impl IsBpyPropCollection for BpyPropCollection<ThemeCollectionColor> {
     type Item = ThemeCollectionColor;
-    type GetTarget = GetThemeCollectionColorTarget;
-    type SetTarget = SetThemeCollectionColorTarget;
 }
 
 
@@ -169382,6 +169760,10 @@ pub enum GetThemeCollectionColorTarget {
 }
 pub enum SetThemeCollectionColorTarget {
     Color(Vec<[f32; 3]>),
+}
+impl HasBpyPropCollectionTargets for ThemeCollectionColor {
+    type GetTarget = GetThemeCollectionColorTarget;
+    type SetTarget = SetThemeCollectionColorTarget;
 }
 impl BpyPropCollectionTarget for GetThemeCollectionColorTarget {
     fn attribute_name(&self) -> String {
@@ -169473,8 +169855,6 @@ impl ThemeCollectionColor {
 
 impl IsBpyPropCollection for BpyPropCollection<ThemeStripColor> {
     type Item = ThemeStripColor;
-    type GetTarget = GetThemeStripColorTarget;
-    type SetTarget = SetThemeStripColorTarget;
 }
 
 
@@ -169483,6 +169863,10 @@ pub enum GetThemeStripColorTarget {
 }
 pub enum SetThemeStripColorTarget {
     Color(Vec<[f32; 3]>),
+}
+impl HasBpyPropCollectionTargets for ThemeStripColor {
+    type GetTarget = GetThemeStripColorTarget;
+    type SetTarget = SetThemeStripColorTarget;
 }
 impl BpyPropCollectionTarget for GetThemeStripColorTarget {
     fn attribute_name(&self) -> String {
@@ -169574,14 +169958,16 @@ impl ThemeStripColor {
 
 impl IsBpyPropCollection for BpyPropCollection<ThemeStyle> {
     type Item = ThemeStyle;
-    type GetTarget = GetThemeStyleTarget;
-    type SetTarget = SetThemeStyleTarget;
 }
 
 
 pub enum GetThemeStyleTarget {
 }
 pub enum SetThemeStyleTarget {
+}
+impl HasBpyPropCollectionTargets for ThemeStyle {
+    type GetTarget = GetThemeStyleTarget;
+    type SetTarget = SetThemeStyleTarget;
 }
 impl BpyPropCollectionTarget for GetThemeStyleTarget {
     fn attribute_name(&self) -> String {
@@ -169748,8 +170134,6 @@ impl ThemeFontStyle {
 
 impl IsBpyPropCollection for Addons {
     type Item = Addon;
-    type GetTarget = GetAddonTarget;
-    type SetTarget = SetAddonTarget;
 }
 
 
@@ -169784,6 +170168,10 @@ impl Addons {
 pub enum GetAddonTarget {
 }
 pub enum SetAddonTarget {
+}
+impl HasBpyPropCollectionTargets for Addon {
+    type GetTarget = GetAddonTarget;
+    type SetTarget = SetAddonTarget;
 }
 impl BpyPropCollectionTarget for GetAddonTarget {
     fn attribute_name(&self) -> String {
@@ -169974,8 +170362,6 @@ impl RBRAddonPreferences {
 
 impl IsBpyPropCollection for BpyPropCollection<RBRExportDirectory> {
     type Item = RBRExportDirectory;
-    type GetTarget = GetRBRExportDirectoryTarget;
-    type SetTarget = SetRBRExportDirectoryTarget;
 }
 
 
@@ -170274,8 +170660,6 @@ impl CyclesPreferences {
 
 impl IsBpyPropCollection for BpyPropCollection<CyclesDeviceSettings> {
     type Item = CyclesDeviceSettings;
-    type GetTarget = GetCyclesDeviceSettingsTarget;
-    type SetTarget = SetCyclesDeviceSettingsTarget;
 }
 
 
@@ -170578,8 +170962,6 @@ impl IntoPy<Py<PyAny>> for NWNodeWranglerMergePosition {
 
 impl IsBpyPropCollection for PathCompareCollection {
     type Item = PathCompare;
-    type GetTarget = GetPathCompareTarget;
-    type SetTarget = SetPathCompareTarget;
 }
 
 
@@ -170616,6 +170998,10 @@ pub enum GetPathCompareTarget {
 }
 pub enum SetPathCompareTarget {
     UseGlob(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for PathCompare {
+    type GetTarget = GetPathCompareTarget;
+    type SetTarget = SetPathCompareTarget;
 }
 impl BpyPropCollectionTarget for GetPathCompareTarget {
     fn attribute_name(&self) -> String {
@@ -173822,8 +174208,6 @@ impl PreferencesFilePaths {
 
 impl IsBpyPropCollection for ScriptDirectoryCollection {
     type Item = ScriptDirectory;
-    type GetTarget = GetScriptDirectoryTarget;
-    type SetTarget = SetScriptDirectoryTarget;
 }
 
 
@@ -173858,6 +174242,10 @@ impl ScriptDirectoryCollection {
 pub enum GetScriptDirectoryTarget {
 }
 pub enum SetScriptDirectoryTarget {
+}
+impl HasBpyPropCollectionTargets for ScriptDirectory {
+    type GetTarget = GetScriptDirectoryTarget;
+    type SetTarget = SetScriptDirectoryTarget;
 }
 impl BpyPropCollectionTarget for GetScriptDirectoryTarget {
     fn attribute_name(&self) -> String {
@@ -174020,8 +174408,6 @@ impl IntoPy<Py<PyAny>> for PreferencesFilePathsFilePreviewType {
 
 impl IsBpyPropCollection for BpyPropCollection<UserAssetLibrary> {
     type Item = UserAssetLibrary;
-    type GetTarget = GetUserAssetLibraryTarget;
-    type SetTarget = SetUserAssetLibraryTarget;
 }
 
 
@@ -174030,6 +174416,10 @@ pub enum GetUserAssetLibraryTarget {
 }
 pub enum SetUserAssetLibraryTarget {
     UseRelativePath(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for UserAssetLibrary {
+    type GetTarget = GetUserAssetLibraryTarget;
+    type SetTarget = SetUserAssetLibraryTarget;
 }
 impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
     fn attribute_name(&self) -> String {
@@ -174183,8 +174573,6 @@ impl IntoPy<Py<PyAny>> for UserAssetLibraryImportMethod {
 
 impl IsBpyPropCollection for UserExtensionRepoCollection {
     type Item = UserExtensionRepo;
-    type GetTarget = GetUserExtensionRepoTarget;
-    type SetTarget = SetUserExtensionRepoTarget;
 }
 
 
@@ -174221,6 +174609,10 @@ pub enum GetUserExtensionRepoTarget {
 }
 pub enum SetUserExtensionRepoTarget {
     UseCache(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for UserExtensionRepo {
+    type GetTarget = GetUserExtensionRepoTarget;
+    type SetTarget = SetUserExtensionRepoTarget;
 }
 impl BpyPropCollectionTarget for GetUserExtensionRepoTarget {
     fn attribute_name(&self) -> String {
@@ -175569,8 +175961,6 @@ impl PreferencesExperimental {
 
 impl IsBpyPropCollection for StudioLights {
     type Item = StudioLight;
-    type GetTarget = GetStudioLightTarget;
-    type SetTarget = SetStudioLightTarget;
 }
 
 
@@ -175693,8 +176083,6 @@ impl IntoPy<Py<PyAny>> for StudioLightsLoadType {
 
 impl IsBpyPropCollection for KeyingSetPaths {
     type Item = KeyingSetPath;
-    type GetTarget = GetKeyingSetPathTarget;
-    type SetTarget = SetKeyingSetPathTarget;
 }
 
 
@@ -175812,6 +176200,10 @@ pub enum SetKeyingSetPathTarget {
     UseInsertkeyNeeded(Vec<bool>),
     UseInsertkeyVisual(Vec<bool>),
     UseInsertkeyXyzToRgb(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for KeyingSetPath {
+    type GetTarget = GetKeyingSetPathTarget;
+    type SetTarget = SetKeyingSetPathTarget;
 }
 impl BpyPropCollectionTarget for GetKeyingSetPathTarget {
     fn attribute_name(&self) -> String {
@@ -178404,8 +178796,6 @@ impl IntoPy<Py<PyAny>> for RenderSettingsMetadataInput {
 
 impl IsBpyPropCollection for BpyPropCollection<SceneRenderView> {
     type Item = SceneRenderView;
-    type GetTarget = GetSceneRenderViewTarget;
-    type SetTarget = SetSceneRenderViewTarget;
 }
 
 
@@ -178490,6 +178880,10 @@ pub enum GetSceneRenderViewTarget {
 }
 pub enum SetSceneRenderViewTarget {
     Use(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for SceneRenderView {
+    type GetTarget = GetSceneRenderViewTarget;
+    type SetTarget = SetSceneRenderViewTarget;
 }
 impl BpyPropCollectionTarget for GetSceneRenderViewTarget {
     fn attribute_name(&self) -> String {
@@ -179449,8 +179843,6 @@ impl TimelineMarkers {
 
 impl IsBpyPropCollection for BpyPropCollection<TransformOrientationSlot> {
     type Item = TransformOrientationSlot;
-    type GetTarget = GetTransformOrientationSlotTarget;
-    type SetTarget = SetTransformOrientationSlotTarget;
 }
 
 
@@ -179459,6 +179851,10 @@ pub enum GetTransformOrientationSlotTarget {
 }
 pub enum SetTransformOrientationSlotTarget {
     Use(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for TransformOrientationSlot {
+    type GetTarget = GetTransformOrientationSlotTarget;
+    type SetTarget = SetTransformOrientationSlotTarget;
 }
 impl BpyPropCollectionTarget for GetTransformOrientationSlotTarget {
     fn attribute_name(&self) -> String {
@@ -179892,8 +180288,6 @@ impl ColorManagedSequencerColorspaceSettings {
 
 impl IsBpyPropCollection for ViewLayers {
     type Item = ViewLayer;
-    type GetTarget = GetViewLayerTarget;
-    type SetTarget = SetViewLayerTarget;
 }
 
 
@@ -186285,8 +186679,6 @@ impl GeometryNodeSimulationOutput {
 
 impl IsBpyPropCollection for NodeGeometrySimulationOutputItems {
     type Item = SimulationStateItem;
-    type GetTarget = GetSimulationStateItemTarget;
-    type SetTarget = SetSimulationStateItemTarget;
 }
 
 
@@ -186376,6 +186768,10 @@ pub enum GetSimulationStateItemTarget {
     Color(Vec<[f32; 4]>),
 }
 pub enum SetSimulationStateItemTarget {
+}
+impl HasBpyPropCollectionTargets for SimulationStateItem {
+    type GetTarget = GetSimulationStateItemTarget;
+    type SetTarget = SetSimulationStateItemTarget;
 }
 impl BpyPropCollectionTarget for GetSimulationStateItemTarget {
     fn attribute_name(&self) -> String {
@@ -193126,8 +193522,6 @@ impl IntoPy<Py<PyAny>> for CompositorNodeCryptomatteV2LayerName {
 
 impl IsBpyPropCollection for BpyPropCollection<CryptomatteEntry> {
     type Item = CryptomatteEntry;
-    type GetTarget = GetCryptomatteEntryTarget;
-    type SetTarget = SetCryptomatteEntryTarget;
 }
 
 
@@ -193135,6 +193529,10 @@ pub enum GetCryptomatteEntryTarget {
     EncodedHash(Vec<f32>),
 }
 pub enum SetCryptomatteEntryTarget {
+}
+impl HasBpyPropCollectionTargets for CryptomatteEntry {
+    type GetTarget = GetCryptomatteEntryTarget;
+    type SetTarget = SetCryptomatteEntryTarget;
 }
 impl BpyPropCollectionTarget for GetCryptomatteEntryTarget {
     fn attribute_name(&self) -> String {
@@ -194030,8 +194428,6 @@ impl CompositorNodeOutputFile {
 
 impl IsBpyPropCollection for CompositorNodeOutputFileFileSlots {
     type Item = NodeOutputFileSlotFile;
-    type GetTarget = GetNodeOutputFileSlotFileTarget;
-    type SetTarget = SetNodeOutputFileSlotFileTarget;
 }
 
 
@@ -194122,6 +194518,10 @@ pub enum GetNodeOutputFileSlotFileTarget {
 pub enum SetNodeOutputFileSlotFileTarget {
     UseNodeFormat(Vec<bool>),
     SaveAsRender(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for NodeOutputFileSlotFile {
+    type GetTarget = GetNodeOutputFileSlotFileTarget;
+    type SetTarget = SetNodeOutputFileSlotFileTarget;
 }
 impl BpyPropCollectionTarget for GetNodeOutputFileSlotFileTarget {
     fn attribute_name(&self) -> String {
@@ -194245,8 +194645,6 @@ impl NodeOutputFileSlotFile {
 
 impl IsBpyPropCollection for CompositorNodeOutputFileLayerSlots {
     type Item = NodeOutputFileSlotLayer;
-    type GetTarget = GetNodeOutputFileSlotLayerTarget;
-    type SetTarget = SetNodeOutputFileSlotLayerTarget;
 }
 
 
@@ -194333,6 +194731,10 @@ impl CompositorNodeOutputFileLayerSlots {
 pub enum GetNodeOutputFileSlotLayerTarget {
 }
 pub enum SetNodeOutputFileSlotLayerTarget {
+}
+impl HasBpyPropCollectionTargets for NodeOutputFileSlotLayer {
+    type GetTarget = GetNodeOutputFileSlotLayerTarget;
+    type SetTarget = SetNodeOutputFileSlotLayerTarget;
 }
 impl BpyPropCollectionTarget for GetNodeOutputFileSlotLayerTarget {
     fn attribute_name(&self) -> String {
@@ -204544,8 +204946,6 @@ impl IntoPy<Py<PyAny>> for NodeType {
 
 impl IsBpyPropCollection for NodeOutputs {
     type Item = NodeSocket;
-    type GetTarget = GetNodeSocketTarget;
-    type SetTarget = SetNodeSocketTarget;
 }
 
 
@@ -204719,8 +205119,6 @@ impl NodeOutputs {
 
 impl IsBpyPropCollection for NodeLinks {
     type Item = NodeLink;
-    type GetTarget = GetNodeLinkTarget;
-    type SetTarget = SetNodeLinkTarget;
 }
 
 
@@ -204732,6 +205130,10 @@ pub enum GetNodeLinkTarget {
 pub enum SetNodeLinkTarget {
     IsValid(Vec<bool>),
     IsMuted(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for NodeLink {
+    type GetTarget = GetNodeLinkTarget;
+    type SetTarget = SetNodeLinkTarget;
 }
 impl BpyPropCollectionTarget for GetNodeLinkTarget {
     fn attribute_name(&self) -> String {
@@ -204905,8 +205307,6 @@ impl IntoPy<Py<PyAny>> for NodeBlStaticType {
 
 impl IsBpyPropCollection for Nodes {
     type Item = Node;
-    type GetTarget = GetNodeTarget;
-    type SetTarget = SetNodeTarget;
 }
 
 
@@ -205103,15 +205503,11 @@ impl IntoPy<Py<PyAny>> for NodeTreeType {
 
 impl IsBpyPropCollection for BlendDataImages {
     type Item = Image;
-    type GetTarget = GetImageTarget;
-    type SetTarget = SetImageTarget;
 }
 
 
 impl IsBpyPropCollection for BpyPropCollection<TexPaintSlot> {
     type Item = TexPaintSlot;
-    type GetTarget = GetTexPaintSlotTarget;
-    type SetTarget = SetTexPaintSlotTarget;
 }
 
 
@@ -205120,6 +205516,10 @@ pub enum GetTexPaintSlotTarget {
     IsValid(Vec<bool>),
 }
 pub enum SetTexPaintSlotTarget {
+}
+impl HasBpyPropCollectionTargets for TexPaintSlot {
+    type GetTarget = GetTexPaintSlotTarget;
+    type SetTarget = SetTexPaintSlotTarget;
 }
 impl BpyPropCollectionTarget for GetTexPaintSlotTarget {
     fn attribute_name(&self) -> String {
@@ -205833,6 +206233,10 @@ pub enum GetLibraryTarget {
 pub enum SetLibraryTarget {
     NeedsLiboverrideResync(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for Library {
+    type GetTarget = GetLibraryTarget;
+    type SetTarget = SetLibraryTarget;
+}
 impl BpyPropCollectionTarget for GetLibraryTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -206016,6 +206420,10 @@ pub enum SetMeshTarget {
     AutoTexspace(Vec<bool>),
     TexspaceLocation(Vec<[f32; 3]>),
     TexspaceSize(Vec<[f32; 3]>),
+}
+impl HasBpyPropCollectionTargets for Mesh {
+    type GetTarget = GetMeshTarget;
+    type SetTarget = SetMeshTarget;
 }
 impl BpyPropCollectionTarget for GetMeshTarget {
     fn attribute_name(&self) -> String {
@@ -207067,8 +207475,6 @@ impl Mesh {
 
 impl IsBpyPropCollection for MeshVertices {
     type Item = MeshVertex;
-    type GetTarget = GetMeshVertexTarget;
-    type SetTarget = SetMeshVertexTarget;
 }
 
 
@@ -207125,6 +207531,10 @@ pub enum SetMeshVertexTarget {
     Co(Vec<[f32; 3]>),
     Select(Vec<bool>),
     Hide(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MeshVertex {
+    type GetTarget = GetMeshVertexTarget;
+    type SetTarget = SetMeshVertexTarget;
 }
 impl BpyPropCollectionTarget for GetMeshVertexTarget {
     fn attribute_name(&self) -> String {
@@ -207312,8 +207722,6 @@ impl MeshVertex {
 
 impl IsBpyPropCollection for BpyPropCollection<VertexGroupElement> {
     type Item = VertexGroupElement;
-    type GetTarget = GetVertexGroupElementTarget;
-    type SetTarget = SetVertexGroupElementTarget;
 }
 
 
@@ -207323,6 +207731,10 @@ pub enum GetVertexGroupElementTarget {
 }
 pub enum SetVertexGroupElementTarget {
     Weight(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for VertexGroupElement {
+    type GetTarget = GetVertexGroupElementTarget;
+    type SetTarget = SetVertexGroupElementTarget;
 }
 impl BpyPropCollectionTarget for GetVertexGroupElementTarget {
     fn attribute_name(&self) -> String {
@@ -207418,8 +207830,6 @@ impl VertexGroupElement {
 
 impl IsBpyPropCollection for MeshEdges {
     type Item = MeshEdge;
-    type GetTarget = GetMeshEdgeTarget;
-    type SetTarget = SetMeshEdgeTarget;
 }
 
 
@@ -207481,6 +207891,10 @@ pub enum SetMeshEdgeTarget {
     UseSeam(Vec<bool>),
     UseEdgeSharp(Vec<bool>),
     UseFreestyleMark(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MeshEdge {
+    type GetTarget = GetMeshEdgeTarget;
+    type SetTarget = SetMeshEdgeTarget;
 }
 impl BpyPropCollectionTarget for GetMeshEdgeTarget {
     fn attribute_name(&self) -> String {
@@ -207711,8 +208125,6 @@ impl MeshEdge {
 
 impl IsBpyPropCollection for MeshLoops {
     type Item = MeshLoop;
-    type GetTarget = GetMeshLoopTarget;
-    type SetTarget = SetMeshLoopTarget;
 }
 
 
@@ -207770,6 +208182,10 @@ pub enum SetMeshLoopTarget {
     VertexIndex(Vec<i32>),
     EdgeIndex(Vec<i32>),
     Normal(Vec<[f32; 3]>),
+}
+impl HasBpyPropCollectionTargets for MeshLoop {
+    type GetTarget = GetMeshLoopTarget;
+    type SetTarget = SetMeshLoopTarget;
 }
 impl BpyPropCollectionTarget for GetMeshLoopTarget {
     fn attribute_name(&self) -> String {
@@ -207963,8 +208379,6 @@ impl MeshLoop {
 
 impl IsBpyPropCollection for MeshPolygons {
     type Item = MeshPolygon;
-    type GetTarget = GetMeshPolygonTarget;
-    type SetTarget = SetMeshPolygonTarget;
 }
 
 
@@ -208042,6 +208456,10 @@ pub enum SetMeshPolygonTarget {
     Hide(Vec<bool>),
     UseSmooth(Vec<bool>),
     UseFreestyleMark(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MeshPolygon {
+    type GetTarget = GetMeshPolygonTarget;
+    type SetTarget = SetMeshPolygonTarget;
 }
 impl BpyPropCollectionTarget for GetMeshPolygonTarget {
     fn attribute_name(&self) -> String {
@@ -208350,8 +208768,6 @@ impl MeshPolygon {
 
 impl IsBpyPropCollection for BpyPropCollection<MeshNormalValue> {
     type Item = MeshNormalValue;
-    type GetTarget = GetMeshNormalValueTarget;
-    type SetTarget = SetMeshNormalValueTarget;
 }
 
 
@@ -208359,6 +208775,10 @@ pub enum GetMeshNormalValueTarget {
     Vector(Vec<[f32; 3]>),
 }
 pub enum SetMeshNormalValueTarget {
+}
+impl HasBpyPropCollectionTargets for MeshNormalValue {
+    type GetTarget = GetMeshNormalValueTarget;
+    type SetTarget = SetMeshNormalValueTarget;
 }
 impl BpyPropCollectionTarget for GetMeshNormalValueTarget {
     fn attribute_name(&self) -> String {
@@ -208432,8 +208852,6 @@ impl MeshNormalValue {
 
 impl IsBpyPropCollection for MeshLoopTriangles {
     type Item = MeshLoopTriangle;
-    type GetTarget = GetMeshLoopTriangleTarget;
-    type SetTarget = SetMeshLoopTriangleTarget;
 }
 
 
@@ -208477,6 +208895,10 @@ pub enum GetMeshLoopTriangleTarget {
     UseSmooth(Vec<bool>),
 }
 pub enum SetMeshLoopTriangleTarget {
+}
+impl HasBpyPropCollectionTargets for MeshLoopTriangle {
+    type GetTarget = GetMeshLoopTriangleTarget;
+    type SetTarget = SetMeshLoopTriangleTarget;
 }
 impl BpyPropCollectionTarget for GetMeshLoopTriangleTarget {
     fn attribute_name(&self) -> String {
@@ -208658,8 +209080,6 @@ impl MeshLoopTriangle {
 
 impl IsBpyPropCollection for BpyPropCollection<ReadOnlyInteger> {
     type Item = ReadOnlyInteger;
-    type GetTarget = GetReadOnlyIntegerTarget;
-    type SetTarget = SetReadOnlyIntegerTarget;
 }
 
 
@@ -208667,6 +209087,10 @@ pub enum GetReadOnlyIntegerTarget {
     Value(Vec<i32>),
 }
 pub enum SetReadOnlyIntegerTarget {
+}
+impl HasBpyPropCollectionTargets for ReadOnlyInteger {
+    type GetTarget = GetReadOnlyIntegerTarget;
+    type SetTarget = SetReadOnlyIntegerTarget;
 }
 impl BpyPropCollectionTarget for GetReadOnlyIntegerTarget {
     fn attribute_name(&self) -> String {
@@ -208736,8 +209160,6 @@ impl ReadOnlyInteger {
 
 impl IsBpyPropCollection for UVLoopLayers {
     type Item = MeshUVLoopLayer;
-    type GetTarget = GetMeshUVLoopLayerTarget;
-    type SetTarget = SetMeshUVLoopLayerTarget;
 }
 
 
@@ -208828,6 +209250,10 @@ pub enum SetMeshUVLoopLayerTarget {
     Active(Vec<bool>),
     ActiveRender(Vec<bool>),
     ActiveClone(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MeshUVLoopLayer {
+    type GetTarget = GetMeshUVLoopLayerTarget;
+    type SetTarget = SetMeshUVLoopLayerTarget;
 }
 impl BpyPropCollectionTarget for GetMeshUVLoopLayerTarget {
     fn attribute_name(&self) -> String {
@@ -208998,8 +209424,6 @@ impl MeshUVLoopLayer {
 
 impl IsBpyPropCollection for BpyPropCollection<MeshUVLoop> {
     type Item = MeshUVLoop;
-    type GetTarget = GetMeshUVLoopTarget;
-    type SetTarget = SetMeshUVLoopTarget;
 }
 
 
@@ -209014,6 +209438,10 @@ pub enum SetMeshUVLoopTarget {
     PinUv(Vec<bool>),
     Select(Vec<bool>),
     SelectEdge(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MeshUVLoop {
+    type GetTarget = GetMeshUVLoopTarget;
+    type SetTarget = SetMeshUVLoopTarget;
 }
 impl BpyPropCollectionTarget for GetMeshUVLoopTarget {
     fn attribute_name(&self) -> String {
@@ -209174,8 +209602,6 @@ impl MeshUVLoop {
 
 impl IsBpyPropCollection for BpyPropCollection<Float2AttributeValue> {
     type Item = Float2AttributeValue;
-    type GetTarget = GetFloat2AttributeValueTarget;
-    type SetTarget = SetFloat2AttributeValueTarget;
 }
 
 
@@ -209184,6 +209610,10 @@ pub enum GetFloat2AttributeValueTarget {
 }
 pub enum SetFloat2AttributeValueTarget {
     Vector(Vec<[f32; 2]>),
+}
+impl HasBpyPropCollectionTargets for Float2AttributeValue {
+    type GetTarget = GetFloat2AttributeValueTarget;
+    type SetTarget = SetFloat2AttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetFloat2AttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -209275,8 +209705,6 @@ impl Float2AttributeValue {
 
 impl IsBpyPropCollection for BpyPropCollection<BoolAttributeValue> {
     type Item = BoolAttributeValue;
-    type GetTarget = GetBoolAttributeValueTarget;
-    type SetTarget = SetBoolAttributeValueTarget;
 }
 
 
@@ -209285,6 +209713,10 @@ pub enum GetBoolAttributeValueTarget {
 }
 pub enum SetBoolAttributeValueTarget {
     Value(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for BoolAttributeValue {
+    type GetTarget = GetBoolAttributeValueTarget;
+    type SetTarget = SetBoolAttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetBoolAttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -209368,8 +209800,6 @@ impl BoolAttributeValue {
 
 impl IsBpyPropCollection for LoopColors {
     type Item = MeshLoopColorLayer;
-    type GetTarget = GetMeshLoopColorLayerTarget;
-    type SetTarget = SetMeshLoopColorLayerTarget;
 }
 
 
@@ -209458,6 +209888,10 @@ pub enum GetMeshLoopColorLayerTarget {
 pub enum SetMeshLoopColorLayerTarget {
     Active(Vec<bool>),
     ActiveRender(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MeshLoopColorLayer {
+    type GetTarget = GetMeshLoopColorLayerTarget;
+    type SetTarget = SetMeshLoopColorLayerTarget;
 }
 impl BpyPropCollectionTarget for GetMeshLoopColorLayerTarget {
     fn attribute_name(&self) -> String {
@@ -209581,8 +210015,6 @@ impl MeshLoopColorLayer {
 
 impl IsBpyPropCollection for BpyPropCollection<MeshLoopColor> {
     type Item = MeshLoopColor;
-    type GetTarget = GetMeshLoopColorTarget;
-    type SetTarget = SetMeshLoopColorTarget;
 }
 
 
@@ -209591,6 +210023,10 @@ pub enum GetMeshLoopColorTarget {
 }
 pub enum SetMeshLoopColorTarget {
     Color(Vec<[f32; 4]>),
+}
+impl HasBpyPropCollectionTargets for MeshLoopColor {
+    type GetTarget = GetMeshLoopColorTarget;
+    type SetTarget = SetMeshLoopColorTarget;
 }
 impl BpyPropCollectionTarget for GetMeshLoopColorTarget {
     fn attribute_name(&self) -> String {
@@ -209682,14 +210118,16 @@ impl MeshLoopColor {
 
 impl IsBpyPropCollection for BpyPropCollection<MeshSkinVertexLayer> {
     type Item = MeshSkinVertexLayer;
-    type GetTarget = GetMeshSkinVertexLayerTarget;
-    type SetTarget = SetMeshSkinVertexLayerTarget;
 }
 
 
 pub enum GetMeshSkinVertexLayerTarget {
 }
 pub enum SetMeshSkinVertexLayerTarget {
+}
+impl HasBpyPropCollectionTargets for MeshSkinVertexLayer {
+    type GetTarget = GetMeshSkinVertexLayerTarget;
+    type SetTarget = SetMeshSkinVertexLayerTarget;
 }
 impl BpyPropCollectionTarget for GetMeshSkinVertexLayerTarget {
     fn attribute_name(&self) -> String {
@@ -209761,8 +210199,6 @@ impl MeshSkinVertexLayer {
 
 impl IsBpyPropCollection for BpyPropCollection<MeshSkinVertex> {
     type Item = MeshSkinVertex;
-    type GetTarget = GetMeshSkinVertexTarget;
-    type SetTarget = SetMeshSkinVertexTarget;
 }
 
 
@@ -209775,6 +210211,10 @@ pub enum SetMeshSkinVertexTarget {
     Radius(Vec<[f32; 2]>),
     UseRoot(Vec<bool>),
     UseLoose(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MeshSkinVertex {
+    type GetTarget = GetMeshSkinVertexTarget;
+    type SetTarget = SetMeshSkinVertexTarget;
 }
 impl BpyPropCollectionTarget for GetMeshSkinVertexTarget {
     fn attribute_name(&self) -> String {
@@ -209912,14 +210352,16 @@ impl MeshSkinVertex {
 
 impl IsBpyPropCollection for BpyPropCollection<MeshPaintMaskLayer> {
     type Item = MeshPaintMaskLayer;
-    type GetTarget = GetMeshPaintMaskLayerTarget;
-    type SetTarget = SetMeshPaintMaskLayerTarget;
 }
 
 
 pub enum GetMeshPaintMaskLayerTarget {
 }
 pub enum SetMeshPaintMaskLayerTarget {
+}
+impl HasBpyPropCollectionTargets for MeshPaintMaskLayer {
+    type GetTarget = GetMeshPaintMaskLayerTarget;
+    type SetTarget = SetMeshPaintMaskLayerTarget;
 }
 impl BpyPropCollectionTarget for GetMeshPaintMaskLayerTarget {
     fn attribute_name(&self) -> String {
@@ -209980,8 +210422,6 @@ impl MeshPaintMaskLayer {
 
 impl IsBpyPropCollection for BpyPropCollection<MeshPaintMaskProperty> {
     type Item = MeshPaintMaskProperty;
-    type GetTarget = GetMeshPaintMaskPropertyTarget;
-    type SetTarget = SetMeshPaintMaskPropertyTarget;
 }
 
 
@@ -209990,6 +210430,10 @@ pub enum GetMeshPaintMaskPropertyTarget {
 }
 pub enum SetMeshPaintMaskPropertyTarget {
     Value(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for MeshPaintMaskProperty {
+    type GetTarget = GetMeshPaintMaskPropertyTarget;
+    type SetTarget = SetMeshPaintMaskPropertyTarget;
 }
 impl BpyPropCollectionTarget for GetMeshPaintMaskPropertyTarget {
     fn attribute_name(&self) -> String {
@@ -210073,8 +210517,6 @@ impl MeshPaintMaskProperty {
 
 impl IsBpyPropCollection for AttributeGroup {
     type Item = Attribute;
-    type GetTarget = GetAttributeTarget;
-    type SetTarget = SetAttributeTarget;
 }
 
 
@@ -210217,6 +210659,10 @@ pub enum GetAttributeTarget {
     IsRequired(Vec<bool>),
 }
 pub enum SetAttributeTarget {
+}
+impl HasBpyPropCollectionTargets for Attribute {
+    type GetTarget = GetAttributeTarget;
+    type SetTarget = SetAttributeTarget;
 }
 impl BpyPropCollectionTarget for GetAttributeTarget {
     fn attribute_name(&self) -> String {
@@ -210408,8 +210854,6 @@ impl ByteColorAttribute {
 
 impl IsBpyPropCollection for BpyPropCollection<ByteColorAttributeValue> {
     type Item = ByteColorAttributeValue;
-    type GetTarget = GetByteColorAttributeValueTarget;
-    type SetTarget = SetByteColorAttributeValueTarget;
 }
 
 
@@ -210420,6 +210864,10 @@ pub enum GetByteColorAttributeValueTarget {
 pub enum SetByteColorAttributeValueTarget {
     Color(Vec<[f32; 4]>),
     ColorSrgb(Vec<[f32; 4]>),
+}
+impl HasBpyPropCollectionTargets for ByteColorAttributeValue {
+    type GetTarget = GetByteColorAttributeValueTarget;
+    type SetTarget = SetByteColorAttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetByteColorAttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -210577,8 +211025,6 @@ impl QuaternionAttribute {
 
 impl IsBpyPropCollection for BpyPropCollection<QuaternionAttributeValue> {
     type Item = QuaternionAttributeValue;
-    type GetTarget = GetQuaternionAttributeValueTarget;
-    type SetTarget = SetQuaternionAttributeValueTarget;
 }
 
 
@@ -210587,6 +211033,10 @@ pub enum GetQuaternionAttributeValueTarget {
 }
 pub enum SetQuaternionAttributeValueTarget {
     Value(Vec<[f32; 4]>),
+}
+impl HasBpyPropCollectionTargets for QuaternionAttributeValue {
+    type GetTarget = GetQuaternionAttributeValueTarget;
+    type SetTarget = SetQuaternionAttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetQuaternionAttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -210713,8 +211163,6 @@ impl Int2Attribute {
 
 impl IsBpyPropCollection for BpyPropCollection<Int2AttributeValue> {
     type Item = Int2AttributeValue;
-    type GetTarget = GetInt2AttributeValueTarget;
-    type SetTarget = SetInt2AttributeValueTarget;
 }
 
 
@@ -210723,6 +211171,10 @@ pub enum GetInt2AttributeValueTarget {
 }
 pub enum SetInt2AttributeValueTarget {
     Value(Vec<[i32; 2]>),
+}
+impl HasBpyPropCollectionTargets for Int2AttributeValue {
+    type GetTarget = GetInt2AttributeValueTarget;
+    type SetTarget = SetInt2AttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetInt2AttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -210884,8 +211336,6 @@ impl FloatVectorAttribute {
 
 impl IsBpyPropCollection for BpyPropCollection<FloatVectorAttributeValue> {
     type Item = FloatVectorAttributeValue;
-    type GetTarget = GetFloatVectorAttributeValueTarget;
-    type SetTarget = SetFloatVectorAttributeValueTarget;
 }
 
 
@@ -210894,6 +211344,10 @@ pub enum GetFloatVectorAttributeValueTarget {
 }
 pub enum SetFloatVectorAttributeValueTarget {
     Vector(Vec<[f32; 3]>),
+}
+impl HasBpyPropCollectionTargets for FloatVectorAttributeValue {
+    type GetTarget = GetFloatVectorAttributeValueTarget;
+    type SetTarget = SetFloatVectorAttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetFloatVectorAttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -211055,8 +211509,6 @@ impl ByteIntAttribute {
 
 impl IsBpyPropCollection for BpyPropCollection<ByteIntAttributeValue> {
     type Item = ByteIntAttributeValue;
-    type GetTarget = GetByteIntAttributeValueTarget;
-    type SetTarget = SetByteIntAttributeValueTarget;
 }
 
 
@@ -211065,6 +211517,10 @@ pub enum GetByteIntAttributeValueTarget {
 }
 pub enum SetByteIntAttributeValueTarget {
     Value(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for ByteIntAttributeValue {
+    type GetTarget = GetByteIntAttributeValueTarget;
+    type SetTarget = SetByteIntAttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetByteIntAttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -211183,8 +211639,6 @@ impl FloatAttribute {
 
 impl IsBpyPropCollection for BpyPropCollection<FloatAttributeValue> {
     type Item = FloatAttributeValue;
-    type GetTarget = GetFloatAttributeValueTarget;
-    type SetTarget = SetFloatAttributeValueTarget;
 }
 
 
@@ -211193,6 +211647,10 @@ pub enum GetFloatAttributeValueTarget {
 }
 pub enum SetFloatAttributeValueTarget {
     Value(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for FloatAttributeValue {
+    type GetTarget = GetFloatAttributeValueTarget;
+    type SetTarget = SetFloatAttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetFloatAttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -211311,8 +211769,6 @@ impl FloatColorAttribute {
 
 impl IsBpyPropCollection for BpyPropCollection<FloatColorAttributeValue> {
     type Item = FloatColorAttributeValue;
-    type GetTarget = GetFloatColorAttributeValueTarget;
-    type SetTarget = SetFloatColorAttributeValueTarget;
 }
 
 
@@ -211323,6 +211779,10 @@ pub enum GetFloatColorAttributeValueTarget {
 pub enum SetFloatColorAttributeValueTarget {
     Color(Vec<[f32; 4]>),
     ColorSrgb(Vec<[f32; 4]>),
+}
+impl HasBpyPropCollectionTargets for FloatColorAttributeValue {
+    type GetTarget = GetFloatColorAttributeValueTarget;
+    type SetTarget = SetFloatColorAttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetFloatColorAttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -211480,14 +211940,16 @@ impl StringAttribute {
 
 impl IsBpyPropCollection for BpyPropCollection<StringAttributeValue> {
     type Item = StringAttributeValue;
-    type GetTarget = GetStringAttributeValueTarget;
-    type SetTarget = SetStringAttributeValueTarget;
 }
 
 
 pub enum GetStringAttributeValueTarget {
 }
 pub enum SetStringAttributeValueTarget {
+}
+impl HasBpyPropCollectionTargets for StringAttributeValue {
+    type GetTarget = GetStringAttributeValueTarget;
+    type SetTarget = SetStringAttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetStringAttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -211588,8 +212050,6 @@ impl IntAttribute {
 
 impl IsBpyPropCollection for BpyPropCollection<IntAttributeValue> {
     type Item = IntAttributeValue;
-    type GetTarget = GetIntAttributeValueTarget;
-    type SetTarget = SetIntAttributeValueTarget;
 }
 
 
@@ -211598,6 +212058,10 @@ pub enum GetIntAttributeValueTarget {
 }
 pub enum SetIntAttributeValueTarget {
     Value(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for IntAttributeValue {
+    type GetTarget = GetIntAttributeValueTarget;
+    type SetTarget = SetIntAttributeValueTarget;
 }
 impl BpyPropCollectionTarget for GetIntAttributeValueTarget {
     fn attribute_name(&self) -> String {
@@ -211725,6 +212189,10 @@ pub enum SetLatticeTarget {
     PointsV(Vec<i32>),
     PointsW(Vec<i32>),
     UseOutside(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Lattice {
+    type GetTarget = GetLatticeTarget;
+    type SetTarget = SetLatticeTarget;
 }
 impl BpyPropCollectionTarget for GetLatticeTarget {
     fn attribute_name(&self) -> String {
@@ -212098,8 +212566,6 @@ impl IntoPy<Py<PyAny>> for LatticeInterpolationTypeW {
 
 impl IsBpyPropCollection for BpyPropCollection<LatticePoint> {
     type Item = LatticePoint;
-    type GetTarget = GetLatticePointTarget;
-    type SetTarget = SetLatticePointTarget;
 }
 
 
@@ -212113,6 +212579,10 @@ pub enum SetLatticePointTarget {
     Select(Vec<bool>),
     CoDeform(Vec<[f32; 3]>),
     WeightSoftbody(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for LatticePoint {
+    type GetTarget = GetLatticePointTarget;
+    type SetTarget = SetLatticePointTarget;
 }
 impl BpyPropCollectionTarget for GetLatticePointTarget {
     fn attribute_name(&self) -> String {
@@ -212339,6 +212809,10 @@ pub enum SetLightProbeTarget {
     Intensity(Vec<f32>),
     InvertVisibilityCollection(Vec<bool>),
     ShowData(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for LightProbe {
+    type GetTarget = GetLightProbeTarget;
+    type SetTarget = SetLightProbeTarget;
 }
 impl BpyPropCollectionTarget for GetLightProbeTarget {
     fn attribute_name(&self) -> String {
@@ -213381,6 +213855,10 @@ pub enum SetMetaBallTarget {
     TexspaceLocation(Vec<[f32; 3]>),
     TexspaceSize(Vec<[f32; 3]>),
 }
+impl HasBpyPropCollectionTargets for MetaBall {
+    type GetTarget = GetMetaBallTarget;
+    type SetTarget = SetMetaBallTarget;
+}
 impl BpyPropCollectionTarget for GetMetaBallTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -213666,8 +214144,6 @@ impl MetaBall {
 
 impl IsBpyPropCollection for MetaBallElements {
     type Item = MetaElement;
-    type GetTarget = GetMetaElementTarget;
-    type SetTarget = SetMetaElementTarget;
 }
 
 
@@ -213767,6 +214243,10 @@ pub enum SetMetaElementTarget {
     UseScaleStiffness(Vec<bool>),
     Select(Vec<bool>),
     Hide(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MetaElement {
+    type GetTarget = GetMetaElementTarget;
+    type SetTarget = SetMetaElementTarget;
 }
 impl BpyPropCollectionTarget for GetMetaElementTarget {
     fn attribute_name(&self) -> String {
@@ -214422,6 +214902,10 @@ pub enum SetLightTarget {
     UseCustomDistance(Vec<bool>),
     CutoffDistance(Vec<f32>),
     UseNodes(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Light {
+    type GetTarget = GetLightTarget;
+    type SetTarget = SetLightTarget;
 }
 impl BpyPropCollectionTarget for GetLightTarget {
     fn attribute_name(&self) -> String {
@@ -215345,6 +215829,10 @@ pub enum SetVolumeTarget {
     FrameOffset(Vec<i32>),
     VelocityScale(Vec<f32>),
 }
+impl HasBpyPropCollectionTargets for Volume {
+    type GetTarget = GetVolumeTarget;
+    type SetTarget = SetVolumeTarget;
+}
 impl BpyPropCollectionTarget for GetVolumeTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -215658,8 +216146,6 @@ impl IntoPy<Py<PyAny>> for VolumeSequenceMode {
 
 impl IsBpyPropCollection for VolumeGrids {
     type Item = VolumeGrid;
-    type GetTarget = GetVolumeGridTarget;
-    type SetTarget = SetVolumeGridTarget;
 }
 
 
@@ -215767,6 +216253,10 @@ pub enum GetVolumeGridTarget {
     IsLoaded(Vec<bool>),
 }
 pub enum SetVolumeGridTarget {
+}
+impl HasBpyPropCollectionTargets for VolumeGrid {
+    type GetTarget = GetVolumeGridTarget;
+    type SetTarget = SetVolumeGridTarget;
 }
 impl BpyPropCollectionTarget for GetVolumeGridTarget {
     fn attribute_name(&self) -> String {
@@ -216373,6 +216863,10 @@ pub enum SetArmatureTarget {
     ShowBoneCustomShapes(Vec<bool>),
     ShowBoneColors(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for Armature {
+    type GetTarget = GetArmatureTarget;
+    type SetTarget = SetArmatureTarget;
+}
 impl BpyPropCollectionTarget for GetArmatureTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -216653,8 +217147,6 @@ impl Armature {
 
 impl IsBpyPropCollection for ArmatureBones {
     type Item = Bone;
-    type GetTarget = GetBoneTarget;
-    type SetTarget = SetBoneTarget;
 }
 
 
@@ -216778,6 +217270,10 @@ pub enum SetBoneTarget {
     Select(Vec<bool>),
     SelectHead(Vec<bool>),
     SelectTail(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for Bone {
+    type GetTarget = GetBoneTarget;
+    type SetTarget = SetBoneTarget;
 }
 impl BpyPropCollectionTarget for GetBoneTarget {
     fn attribute_name(&self) -> String {
@@ -217930,8 +218426,6 @@ impl Bone {
 
 impl IsBpyPropCollection for BoneCollections {
     type Item = BoneCollection;
-    type GetTarget = GetBoneCollectionTarget;
-    type SetTarget = SetBoneCollectionTarget;
 }
 
 
@@ -217981,6 +218475,10 @@ pub enum GetBoneCollectionTarget {
 }
 pub enum SetBoneCollectionTarget {
     IsVisible(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for BoneCollection {
+    type GetTarget = GetBoneCollectionTarget;
+    type SetTarget = SetBoneCollectionTarget;
 }
 impl BpyPropCollectionTarget for GetBoneCollectionTarget {
     fn attribute_name(&self) -> String {
@@ -218436,8 +218934,6 @@ impl IntoPy<Py<PyAny>> for BoneBboneHandleTypeEnd {
 
 impl IsBpyPropCollection for ArmatureEditBones {
     type Item = EditBone;
-    type GetTarget = GetEditBoneTarget;
-    type SetTarget = SetEditBoneTarget;
 }
 
 
@@ -218593,6 +219089,10 @@ pub enum SetEditBoneTarget {
     SelectHead(Vec<bool>),
     SelectTail(Vec<bool>),
     Matrix(Vec<[f32; 16]>),
+}
+impl HasBpyPropCollectionTargets for EditBone {
+    type GetTarget = GetEditBoneTarget;
+    type SetTarget = SetEditBoneTarget;
 }
 impl BpyPropCollectionTarget for GetEditBoneTarget {
     fn attribute_name(&self) -> String {
@@ -220185,6 +220685,10 @@ pub enum SetSpeakerTarget {
     Volume(Vec<f32>),
     Pitch(Vec<f32>),
 }
+impl HasBpyPropCollectionTargets for Speaker {
+    type GetTarget = GetSpeakerTarget;
+    type SetTarget = SetSpeakerTarget;
+}
 impl BpyPropCollectionTarget for GetSpeakerTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -220525,6 +221029,10 @@ pub enum SetCurvesTarget {
     UseMirrorZ(Vec<bool>),
     UseSculptCollision(Vec<bool>),
 }
+impl HasBpyPropCollectionTargets for Curves {
+    type GetTarget = GetCurvesTarget;
+    type SetTarget = SetCurvesTarget;
+}
 impl BpyPropCollectionTarget for GetCurvesTarget {
     fn attribute_name(&self) -> String {
         match self {
@@ -220777,8 +221285,6 @@ impl Curves {
 
 impl IsBpyPropCollection for BpyPropCollection<CurveSlice> {
     type Item = CurveSlice;
-    type GetTarget = GetCurveSliceTarget;
-    type SetTarget = SetCurveSliceTarget;
 }
 
 
@@ -220788,6 +221294,10 @@ pub enum GetCurveSliceTarget {
     Index(Vec<i32>),
 }
 pub enum SetCurveSliceTarget {
+}
+impl HasBpyPropCollectionTargets for CurveSlice {
+    type GetTarget = GetCurveSliceTarget;
+    type SetTarget = SetCurveSliceTarget;
 }
 impl BpyPropCollectionTarget for GetCurveSliceTarget {
     fn attribute_name(&self) -> String {
@@ -220887,8 +221397,6 @@ impl CurveSlice {
 
 impl IsBpyPropCollection for BpyPropCollection<CurvePoint> {
     type Item = CurvePoint;
-    type GetTarget = GetCurvePointTarget;
-    type SetTarget = SetCurvePointTarget;
 }
 
 
@@ -220900,6 +221408,10 @@ pub enum GetCurvePointTarget {
 pub enum SetCurvePointTarget {
     Position(Vec<[f32; 3]>),
     Radius(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for CurvePoint {
+    type GetTarget = GetCurvePointTarget;
+    type SetTarget = SetCurvePointTarget;
 }
 impl BpyPropCollectionTarget for GetCurvePointTarget {
     fn attribute_name(&self) -> String {
@@ -221026,8 +221538,6 @@ impl CurvePoint {
 
 impl IsBpyPropCollection for BpyPropCollection<FloatVectorValueReadOnly> {
     type Item = FloatVectorValueReadOnly;
-    type GetTarget = GetFloatVectorValueReadOnlyTarget;
-    type SetTarget = SetFloatVectorValueReadOnlyTarget;
 }
 
 
@@ -221035,6 +221545,10 @@ pub enum GetFloatVectorValueReadOnlyTarget {
     Vector(Vec<[f32; 3]>),
 }
 pub enum SetFloatVectorValueReadOnlyTarget {
+}
+impl HasBpyPropCollectionTargets for FloatVectorValueReadOnly {
+    type GetTarget = GetFloatVectorValueReadOnlyTarget;
+    type SetTarget = SetFloatVectorValueReadOnlyTarget;
 }
 impl BpyPropCollectionTarget for GetFloatVectorValueReadOnlyTarget {
     fn attribute_name(&self) -> String {
@@ -221144,6 +221658,10 @@ pub enum GetPointCloudTarget {
 }
 pub enum SetPointCloudTarget {
 }
+impl HasBpyPropCollectionTargets for PointCloud {
+    type GetTarget = GetPointCloudTarget;
+    type SetTarget = SetPointCloudTarget;
+}
 impl BpyPropCollectionTarget for GetPointCloudTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
@@ -221228,8 +221746,6 @@ impl PointCloud {
 
 impl IsBpyPropCollection for BpyPropCollection<Point> {
     type Item = Point;
-    type GetTarget = GetPointTarget;
-    type SetTarget = SetPointTarget;
 }
 
 
@@ -221241,6 +221757,10 @@ pub enum GetPointTarget {
 pub enum SetPointTarget {
     Co(Vec<[f32; 3]>),
     Radius(Vec<f32>),
+}
+impl HasBpyPropCollectionTargets for Point {
+    type GetTarget = GetPointTarget;
+    type SetTarget = SetPointTarget;
 }
 impl BpyPropCollectionTarget for GetPointTarget {
     fn attribute_name(&self) -> String {
@@ -221535,8 +222055,6 @@ impl IDOverrideLibrary {
 
 impl IsBpyPropCollection for IDOverrideLibraryProperties {
     type Item = IDOverrideLibraryProperty;
-    type GetTarget = GetIDOverrideLibraryPropertyTarget;
-    type SetTarget = SetIDOverrideLibraryPropertyTarget;
 }
 
 
@@ -221597,6 +222115,10 @@ impl IDOverrideLibraryProperties {
 pub enum GetIDOverrideLibraryPropertyTarget {
 }
 pub enum SetIDOverrideLibraryPropertyTarget {
+}
+impl HasBpyPropCollectionTargets for IDOverrideLibraryProperty {
+    type GetTarget = GetIDOverrideLibraryPropertyTarget;
+    type SetTarget = SetIDOverrideLibraryPropertyTarget;
 }
 impl BpyPropCollectionTarget for GetIDOverrideLibraryPropertyTarget {
     fn attribute_name(&self) -> String {
@@ -221663,8 +222185,6 @@ impl IDOverrideLibraryProperty {
 
 impl IsBpyPropCollection for IDOverrideLibraryPropertyOperations {
     type Item = IDOverrideLibraryPropertyOperation;
-    type GetTarget = GetIDOverrideLibraryPropertyOperationTarget;
-    type SetTarget = SetIDOverrideLibraryPropertyOperationTarget;
 }
 
 
@@ -221790,6 +222310,10 @@ pub enum GetIDOverrideLibraryPropertyOperationTarget {
     SubitemLocalIndex(Vec<i32>),
 }
 pub enum SetIDOverrideLibraryPropertyOperationTarget {
+}
+impl HasBpyPropCollectionTargets for IDOverrideLibraryPropertyOperation {
+    type GetTarget = GetIDOverrideLibraryPropertyOperationTarget;
+    type SetTarget = SetIDOverrideLibraryPropertyOperationTarget;
 }
 impl BpyPropCollectionTarget for GetIDOverrideLibraryPropertyOperationTarget {
     fn attribute_name(&self) -> String {
@@ -222401,8 +222925,6 @@ impl IntoPy<Py<PyAny>> for ObjectUpAxis {
 
 impl IsBpyPropCollection for BpyPropCollection<MaterialSlot> {
     type Item = MaterialSlot;
-    type GetTarget = GetMaterialSlotTarget;
-    type SetTarget = SetMaterialSlotTarget;
 }
 
 
@@ -222410,6 +222932,10 @@ pub enum GetMaterialSlotTarget {
     SlotIndex(Vec<i32>),
 }
 pub enum SetMaterialSlotTarget {
+}
+impl HasBpyPropCollectionTargets for MaterialSlot {
+    type GetTarget = GetMaterialSlotTarget;
+    type SetTarget = SetMaterialSlotTarget;
 }
 impl BpyPropCollectionTarget for GetMaterialSlotTarget {
     fn attribute_name(&self) -> String {
@@ -222541,8 +223067,6 @@ impl IntoPy<Py<PyAny>> for MaterialSlotLink {
 
 impl IsBpyPropCollection for ObjectModifiers {
     type Item = Modifier;
-    type GetTarget = GetModifierTarget;
-    type SetTarget = SetModifierTarget;
 }
 
 
@@ -222641,8 +223165,6 @@ impl ObjectModifiers {
 
 impl IsBpyPropCollection for ObjectGpencilModifiers {
     type Item = GpencilModifier;
-    type GetTarget = GetGpencilModifierTarget;
-    type SetTarget = SetGpencilModifierTarget;
 }
 
 
@@ -222831,6 +223353,10 @@ pub enum SetGpencilModifierTarget {
     ShowRender(Vec<bool>),
     ShowInEditmode(Vec<bool>),
     ShowExpanded(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for GpencilModifier {
+    type GetTarget = GetGpencilModifierTarget;
+    type SetTarget = SetGpencilModifierTarget;
 }
 impl BpyPropCollectionTarget for GetGpencilModifierTarget {
     fn attribute_name(&self) -> String {
@@ -225707,8 +226233,6 @@ impl DashGpencilModifierData {
 
 impl IsBpyPropCollection for BpyPropCollection<DashGpencilModifierSegment> {
     type Item = DashGpencilModifierSegment;
-    type GetTarget = GetDashGpencilModifierSegmentTarget;
-    type SetTarget = SetDashGpencilModifierSegmentTarget;
 }
 
 
@@ -225727,6 +226251,10 @@ pub enum SetDashGpencilModifierSegmentTarget {
     Opacity(Vec<f32>),
     MaterialIndex(Vec<i32>),
     UseCyclic(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for DashGpencilModifierSegment {
+    type GetTarget = GetDashGpencilModifierSegmentTarget;
+    type SetTarget = SetDashGpencilModifierSegmentTarget;
 }
 impl BpyPropCollectionTarget for GetDashGpencilModifierSegmentTarget {
     fn attribute_name(&self) -> String {
@@ -227640,8 +228168,6 @@ impl TimeGpencilModifier {
 
 impl IsBpyPropCollection for BpyPropCollection<TimeGpencilModifierSegment> {
     type Item = TimeGpencilModifierSegment;
-    type GetTarget = GetTimeGpencilModifierSegmentTarget;
-    type SetTarget = SetTimeGpencilModifierSegmentTarget;
 }
 
 
@@ -227654,6 +228180,10 @@ pub enum SetTimeGpencilModifierSegmentTarget {
     SegStart(Vec<i32>),
     SegEnd(Vec<i32>),
     SegRepeat(Vec<i32>),
+}
+impl HasBpyPropCollectionTargets for TimeGpencilModifierSegment {
+    type GetTarget = GetTimeGpencilModifierSegmentTarget;
+    type SetTarget = SetTimeGpencilModifierSegmentTarget;
 }
 impl BpyPropCollectionTarget for GetTimeGpencilModifierSegmentTarget {
     fn attribute_name(&self) -> String {
@@ -230423,8 +230953,6 @@ impl IntoPy<Py<PyAny>> for SimplifyGpencilModifierMode {
 
 impl IsBpyPropCollection for ObjectShaderFx {
     type Item = ShaderFx;
-    type GetTarget = GetShaderFxTarget;
-    type SetTarget = SetShaderFxTarget;
 }
 
 
@@ -230561,6 +231089,10 @@ pub enum SetShaderFxTarget {
     ShowRender(Vec<bool>),
     ShowInEditmode(Vec<bool>),
     ShowExpanded(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for ShaderFx {
+    type GetTarget = GetShaderFxTarget;
+    type SetTarget = SetShaderFxTarget;
 }
 impl BpyPropCollectionTarget for GetShaderFxTarget {
     fn attribute_name(&self) -> String {
@@ -231810,8 +232342,6 @@ impl IntoPy<Py<PyAny>> for ShaderFxWaveOrientation {
 
 impl IsBpyPropCollection for ObjectConstraints {
     type Item = Constraint;
-    type GetTarget = GetConstraintTarget;
-    type SetTarget = SetConstraintTarget;
 }
 
 
@@ -231921,8 +232451,6 @@ impl ObjectConstraints {
 
 impl IsBpyPropCollection for VertexGroups {
     type Item = VertexGroup;
-    type GetTarget = GetVertexGroupTarget;
-    type SetTarget = SetVertexGroupTarget;
 }
 
 
@@ -232019,6 +232547,10 @@ pub enum GetVertexGroupTarget {
 }
 pub enum SetVertexGroupTarget {
     LockWeight(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for VertexGroup {
+    type GetTarget = GetVertexGroupTarget;
+    type SetTarget = SetVertexGroupTarget;
 }
 impl BpyPropCollectionTarget for GetVertexGroupTarget {
     fn attribute_name(&self) -> String {
@@ -232331,8 +232863,6 @@ impl IntoPy<Py<PyAny>> for ObjectEmptyImageSide {
 
 impl IsBpyPropCollection for ParticleSystems {
     type Item = ParticleSystem;
-    type GetTarget = GetParticleSystemTarget;
-    type SetTarget = SetParticleSystemTarget;
 }
 
 
@@ -233631,8 +234161,6 @@ impl Pose {
 
 impl IsBpyPropCollection for BpyPropCollection<PoseBone> {
     type Item = PoseBone;
-    type GetTarget = GetPoseBoneTarget;
-    type SetTarget = SetPoseBoneTarget;
 }
 
 
@@ -233736,6 +234264,10 @@ pub enum SetPoseBoneTarget {
     LockRotationW(Vec<bool>),
     LockRotations4D(Vec<bool>),
     LockScale(Vec<[bool; 3]>),
+}
+impl HasBpyPropCollectionTargets for PoseBone {
+    type GetTarget = GetPoseBoneTarget;
+    type SetTarget = SetPoseBoneTarget;
 }
 impl BpyPropCollectionTarget for GetPoseBoneTarget {
     fn attribute_name(&self) -> String {
@@ -235402,8 +235934,6 @@ impl MotionPath {
 
 impl IsBpyPropCollection for BpyPropCollection<MotionPathVert> {
     type Item = MotionPathVert;
-    type GetTarget = GetMotionPathVertTarget;
-    type SetTarget = SetMotionPathVertTarget;
 }
 
 
@@ -235414,6 +235944,10 @@ pub enum GetMotionPathVertTarget {
 pub enum SetMotionPathVertTarget {
     Co(Vec<[f32; 3]>),
     Select(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for MotionPathVert {
+    type GetTarget = GetMotionPathVertTarget;
+    type SetTarget = SetMotionPathVertTarget;
 }
 impl BpyPropCollectionTarget for GetMotionPathVertTarget {
     fn attribute_name(&self) -> String {
@@ -236617,8 +237151,6 @@ impl IntoPy<Py<PyAny>> for ObjectIsDeformModifiedSettings {
 
 impl IsBpyPropCollection for CameraBackgroundImages {
     type Item = CameraBackgroundImage;
-    type GetTarget = GetCameraBackgroundImageTarget;
-    type SetTarget = SetCameraBackgroundImageTarget;
 }
 
 
@@ -236709,6 +237241,10 @@ pub enum SetCameraBackgroundImageTarget {
     UseCameraClip(Vec<bool>),
     ShowBackgroundImage(Vec<bool>),
     ShowOnForeground(Vec<bool>),
+}
+impl HasBpyPropCollectionTargets for CameraBackgroundImage {
+    type GetTarget = GetCameraBackgroundImageTarget;
+    type SetTarget = SetCameraBackgroundImageTarget;
 }
 impl BpyPropCollectionTarget for GetCameraBackgroundImageTarget {
     fn attribute_name(&self) -> String {
@@ -237191,8 +237727,6 @@ impl IntoPy<Py<PyAny>> for CameraBackgroundImageFrameMethod {
 
 impl IsBpyPropCollection for BlendDataScenes {
     type Item = Scene;
-    type GetTarget = GetSceneTarget;
-    type SetTarget = SetSceneTarget;
 }
 
 
@@ -237441,8 +237975,6 @@ impl BlendDataMaterials {
 
 impl IsBpyPropCollection for BlendDataNodeTrees {
     type Item = NodeTree;
-    type GetTarget = GetNodeTreeTarget;
-    type SetTarget = SetNodeTreeTarget;
 }
 
 
@@ -237554,8 +238086,6 @@ impl IntoPy<Py<PyAny>> for BlendDataNodeTreesNewType {
 
 impl IsBpyPropCollection for BlendDataMeshes {
     type Item = Mesh;
-    type GetTarget = GetMeshTarget;
-    type SetTarget = SetMeshTarget;
 }
 
 
@@ -237651,8 +238181,6 @@ impl BlendDataMeshes {
 
 impl IsBpyPropCollection for BlendDataLights {
     type Item = Light;
-    type GetTarget = GetLightTarget;
-    type SetTarget = SetLightTarget;
 }
 
 
@@ -237733,8 +238261,6 @@ impl BlendDataLights {
 
 impl IsBpyPropCollection for BlendDataLibraries {
     type Item = Library;
-    type GetTarget = GetLibraryTarget;
-    type SetTarget = SetLibraryTarget;
 }
 
 
@@ -237841,8 +238367,6 @@ impl BlendDataScreens {
 
 impl IsBpyPropCollection for BlendDataWindowManagers {
     type Item = WindowManager;
-    type GetTarget = GetWindowManagerTarget;
-    type SetTarget = SetWindowManagerTarget;
 }
 
 
@@ -237991,8 +238515,6 @@ impl BlendDataImages {
 
 impl IsBpyPropCollection for BlendDataLattices {
     type Item = Lattice;
-    type GetTarget = GetLatticeTarget;
-    type SetTarget = SetLatticeTarget;
 }
 
 
@@ -238071,8 +238593,6 @@ impl BlendDataLattices {
 
 impl IsBpyPropCollection for BlendDataCurves {
     type Item = Curve;
-    type GetTarget = GetCurveTarget;
-    type SetTarget = SetCurveTarget;
 }
 
 
@@ -238190,8 +238710,6 @@ impl IntoPy<Py<PyAny>> for ObjectTypeCurveItems {
 
 impl IsBpyPropCollection for BlendDataMetaBalls {
     type Item = MetaBall;
-    type GetTarget = GetMetaBallTarget;
-    type SetTarget = SetMetaBallTarget;
 }
 
 
@@ -238270,8 +238788,6 @@ impl BlendDataMetaBalls {
 
 impl IsBpyPropCollection for BlendDataFonts {
     type Item = VectorFont;
-    type GetTarget = GetVectorFontTarget;
-    type SetTarget = SetVectorFontTarget;
 }
 
 
@@ -238352,8 +238868,6 @@ impl BlendDataFonts {
 
 impl IsBpyPropCollection for BlendDataTextures {
     type Item = Texture;
-    type GetTarget = GetTextureTarget;
-    type SetTarget = SetTextureTarget;
 }
 
 
@@ -238434,8 +238948,6 @@ impl BlendDataTextures {
 
 impl IsBpyPropCollection for BlendDataBrushes {
     type Item = Brush;
-    type GetTarget = GetBrushTarget;
-    type SetTarget = SetBrushTarget;
 }
 
 
@@ -238529,8 +239041,6 @@ impl BlendDataBrushes {
 
 impl IsBpyPropCollection for BlendDataWorlds {
     type Item = World;
-    type GetTarget = GetWorldTarget;
-    type SetTarget = SetWorldTarget;
 }
 
 
@@ -238682,15 +239192,11 @@ impl BlendDataCollections {
 
 impl IsBpyPropCollection for BpyPropCollection<Key> {
     type Item = Key;
-    type GetTarget = GetKeyTarget;
-    type SetTarget = SetKeyTarget;
 }
 
 
 impl IsBpyPropCollection for BlendDataTexts {
     type Item = Text;
-    type GetTarget = GetTextTarget;
-    type SetTarget = SetTextTarget;
 }
 
 
@@ -238784,8 +239290,6 @@ impl BlendDataTexts {
 
 impl IsBpyPropCollection for BlendDataSpeakers {
     type Item = Speaker;
-    type GetTarget = GetSpeakerTarget;
-    type SetTarget = SetSpeakerTarget;
 }
 
 
@@ -238864,8 +239368,6 @@ impl BlendDataSpeakers {
 
 impl IsBpyPropCollection for BlendDataSounds {
     type Item = Sound;
-    type GetTarget = GetSoundTarget;
-    type SetTarget = SetSoundTarget;
 }
 
 
@@ -238946,8 +239448,6 @@ impl BlendDataSounds {
 
 impl IsBpyPropCollection for BlendDataArmatures {
     type Item = Armature;
-    type GetTarget = GetArmatureTarget;
-    type SetTarget = SetArmatureTarget;
 }
 
 
@@ -239026,8 +239526,6 @@ impl BlendDataArmatures {
 
 impl IsBpyPropCollection for BlendDataActions {
     type Item = Action;
-    type GetTarget = GetActionTarget;
-    type SetTarget = SetActionTarget;
 }
 
 
@@ -239106,8 +239604,6 @@ impl BlendDataActions {
 
 impl IsBpyPropCollection for BlendDataParticles {
     type Item = ParticleSettings;
-    type GetTarget = GetParticleSettingsTarget;
-    type SetTarget = SetParticleSettingsTarget;
 }
 
 
@@ -239186,8 +239682,6 @@ impl BlendDataParticles {
 
 impl IsBpyPropCollection for BlendDataPalettes {
     type Item = Palette;
-    type GetTarget = GetPaletteTarget;
-    type SetTarget = SetPaletteTarget;
 }
 
 
@@ -239266,8 +239760,6 @@ impl BlendDataPalettes {
 
 impl IsBpyPropCollection for BlendDataGreasePencils {
     type Item = GreasePencil;
-    type GetTarget = GetGreasePencilTarget;
-    type SetTarget = SetGreasePencilTarget;
 }
 
 
@@ -239346,8 +239838,6 @@ impl BlendDataGreasePencils {
 
 impl IsBpyPropCollection for BlendDataMovieClips {
     type Item = MovieClip;
-    type GetTarget = GetMovieClipTarget;
-    type SetTarget = SetMovieClipTarget;
 }
 
 
@@ -239428,8 +239918,6 @@ impl BlendDataMovieClips {
 
 impl IsBpyPropCollection for BlendDataMasks {
     type Item = Mask;
-    type GetTarget = GetMaskTarget;
-    type SetTarget = SetMaskTarget;
 }
 
 
@@ -239508,8 +239996,6 @@ impl BlendDataMasks {
 
 impl IsBpyPropCollection for BlendDataLineStyles {
     type Item = FreestyleLineStyle;
-    type GetTarget = GetFreestyleLineStyleTarget;
-    type SetTarget = SetFreestyleLineStyleTarget;
 }
 
 
@@ -239588,8 +240074,6 @@ impl BlendDataLineStyles {
 
 impl IsBpyPropCollection for BlendDataCacheFiles {
     type Item = CacheFile;
-    type GetTarget = GetCacheFileTarget;
-    type SetTarget = SetCacheFileTarget;
 }
 
 
@@ -239636,8 +240120,6 @@ impl BlendDataCacheFiles {
 
 impl IsBpyPropCollection for BlendDataPaintCurves {
     type Item = PaintCurve;
-    type GetTarget = GetPaintCurveTarget;
-    type SetTarget = SetPaintCurveTarget;
 }
 
 
@@ -239684,8 +240166,6 @@ impl BlendDataPaintCurves {
 
 impl IsBpyPropCollection for BlendDataWorkSpaces {
     type Item = WorkSpace;
-    type GetTarget = GetWorkSpaceTarget;
-    type SetTarget = SetWorkSpaceTarget;
 }
 
 
@@ -239732,8 +240212,6 @@ impl BlendDataWorkSpaces {
 
 impl IsBpyPropCollection for BlendDataProbes {
     type Item = LightProbe;
-    type GetTarget = GetLightProbeTarget;
-    type SetTarget = SetLightProbeTarget;
 }
 
 
@@ -239851,8 +240329,6 @@ impl IntoPy<Py<PyAny>> for LightprobesTypeItems {
 
 impl IsBpyPropCollection for BlendDataHairCurves {
     type Item = Curves;
-    type GetTarget = GetCurvesTarget;
-    type SetTarget = SetCurvesTarget;
 }
 
 
@@ -239931,8 +240407,6 @@ impl BlendDataHairCurves {
 
 impl IsBpyPropCollection for BlendDataPointClouds {
     type Item = PointCloud;
-    type GetTarget = GetPointCloudTarget;
-    type SetTarget = SetPointCloudTarget;
 }
 
 
@@ -240011,8 +240485,6 @@ impl BlendDataPointClouds {
 
 impl IsBpyPropCollection for BlendDataVolumes {
     type Item = Volume;
-    type GetTarget = GetVolumeTarget;
-    type SetTarget = SetVolumeTarget;
 }
 
 
