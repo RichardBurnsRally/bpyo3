@@ -1,0 +1,100 @@
+use std::marker::PhantomData;
+
+use pyo3::prelude::*;
+use pyo3::types::PyList;
+use pyo3::exceptions::{PyRuntimeError, PyTypeError};
+
+
+pub trait BpyStruct {
+    const PYTHON_TYPE: &'static str;
+    fn to_py_any(&self) -> &Py<PyAny>;
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self;
+
+    fn from_py_any(raw: Py<PyAny>) -> PyResult<Self> where Self: Sized {
+        Python::with_gil(|py| {
+            let typ = raw.as_ref(py).get_type().name()?.to_string();
+            if Self::PYTHON_TYPE != typ {
+                // TODO don't panic
+                panic!("{:?}", PyTypeError::new_err(format!("Expected type '{}' but got '{}'", Self::PYTHON_TYPE, typ)));
+                Err(PyTypeError::new_err(format!("Expected type '{}' but got '{}'", Self::PYTHON_TYPE, typ)))
+            } else {
+                Ok(Self::unchecked_from_py_any(raw))
+            }
+        })
+    }
+}
+
+pub trait BpyPropCollectionTarget {
+    fn attribute_name(&self) -> String;
+    fn to_pylist<'a>(&self, py: Python<'a>) -> &'a PyList;
+    fn set_from_pylist(&mut self, py: &PyList) -> PyResult<()>;
+}
+
+pub trait IsBpyPropCollection: BpyStruct {
+    type Item: BpyStruct;
+    type GetTarget: BpyPropCollectionTarget;
+    type SetTarget: BpyPropCollectionTarget;
+
+    fn get(&self, key: &str) -> PyResult<Option<Self::Item>> {
+        Python::with_gil(|py| {
+            match self.to_py_any().call_method1(py, "get", (key,))?.extract(py)? {
+                None => Ok(None),
+                Some(i) => Ok(Some(Self::Item::from_py_any(i)?)),
+            }
+        })
+    }
+
+    fn len(&self) -> PyResult<usize> {
+        Python::with_gil(|py| {
+            let builtins = PyModule::import(py, "builtins")?;
+            builtins.call_method1("len", (self.to_py_any(),))?.extract()
+        })
+    }
+
+    fn foreach_set(&mut self, target: Self::SetTarget) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let attr = target.attribute_name();
+            let arr = target.to_pylist(py);
+            self.to_py_any().call_method1(py, "foreach_set", (&attr, arr)).map_err(|e| {
+                PyRuntimeError::new_err(format!("BpyPropCollection::foreach_set {attr}: {e}"))
+            })?;
+            Ok(())
+        })
+    }
+
+    fn foreach_get(&self, target: &mut Self::GetTarget) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let attr = target.attribute_name();
+            let arr = target.to_pylist(py);
+            self.to_py_any().call_method1(py, "foreach_get", (&attr, arr)).map_err(|e| {
+                PyRuntimeError::new_err(format!("BpyPropCollection::foreach_get {attr}: {e}"))
+            })?;
+            target.set_from_pylist(arr)?;
+            Ok(())
+        })
+    }
+}
+
+pub struct BpyPropCollection<A>(PhantomData<A>, Py<PyAny>);
+
+impl<'a, A> FromPyObject<'a> for BpyPropCollection<A> {
+    fn extract(ob: &'a PyAny) -> PyResult<Self> {
+        Ok(Self(PhantomData, ob.extract()?))
+    }
+}
+
+impl<A> ToPyObject for BpyPropCollection<A> {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.1.to_object(py)
+    }
+}
+
+impl<A> BpyStruct for BpyPropCollection<A> {
+    const PYTHON_TYPE: &'static str = "bpy_prop_collection";
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.1
+    }
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(PhantomData, raw)
+    }
+}

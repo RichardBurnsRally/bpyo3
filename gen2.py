@@ -1,0 +1,830 @@
+from __future__ import annotations
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Set, TextIO, Union
+from collections import OrderedDict
+
+import _bpy  # type: ignore
+import rna_info  # type: ignore
+
+RUST_KEYWORDS: Set[str] = set([
+    "as",
+    "break",
+    "const",
+    "continue",
+    "crate",
+    "else",
+    "enum",
+    "extern",
+    "false",
+    "fn",
+    "for",
+    "if",
+    "impl",
+    "in",
+    "let",
+    "loop",
+    "match",
+    "mod",
+    "move",
+    "mut",
+    "pub",
+    "ref",
+    "return",
+    "self",
+    "Self",
+    "static",
+    "struct",
+    "super",
+    "trait",
+    "true",
+    "type",
+    "unsafe",
+    "use",
+    "where",
+    "while",
+])
+
+# types and processed globals
+
+@dataclass
+class EnumItem:
+    pyid: str
+
+    def rs_name(self) -> str:
+        return snake_case_to_camel_case(self.pyid)
+
+    def __hash__(self):
+        return self.pyid.__hash__()
+
+@dataclass
+class Enum:
+    ptr: int
+    rs_name: str
+    items: List[EnumItem]
+
+    def arg_type(self) -> str:
+        return self.rs_name
+
+    def result_type(self) -> str:
+        return self.rs_name
+
+@dataclass
+class Prop:
+    pyid: str
+    read_only: bool
+    nullable: bool
+    prop_type: SomeType
+
+    def arg_type(self) -> str:
+        ty = self.prop_type.arg_type()
+        return "Option<" + ty + ">" if self.nullable else ty
+
+    def result_type(self) -> str:
+        ty = self.prop_type.result_type()
+        return "Option<" + ty + ">" if self.nullable else ty
+
+@dataclass
+class Arg:
+    pyid: str
+    is_required: bool
+    typ: SomeType
+
+    def arg_type(self) -> str:
+        ty = self.typ.arg_type()
+        return ty if self.is_required else "Option<" + ty + ">"
+
+@dataclass
+class Function:
+    pyid: str
+    args: List[Arg]
+    return_types: List[SomeType]
+
+    def rs_name(self) -> str:
+        if self.pyid in RUST_KEYWORDS:
+            return self.pyid + "_"
+        return self.pyid
+
+    def return_type(self) -> str:
+        ret = ", ".join([x.result_type() for x in self.return_types])
+        return "(" + ret + ")"
+
+@dataclass
+class Struct:
+    pyid: str
+    trait_pyids: List[str]
+    props: List[Prop]
+    functions: List[Function]
+
+    def arg_type(self) -> str:
+        return f"&{self.pyid}"
+
+    def result_type(self) -> str:
+        return self.pyid
+
+@dataclass
+class Trait:
+    pyid: str
+    supertrait_pyid: Optional[str]
+    concrete_impl_pyids: List[str]
+    struct: Struct
+
+    def arg_type(self) -> str:
+        return "Some" + self.struct.pyid
+
+    def result_type(self) -> str:
+        return "Some" + self.struct.pyid
+
+@dataclass
+class PrimBool:
+    pass
+
+@dataclass
+class PrimFloat:
+    pass
+
+@dataclass
+class PrimInt:
+    pass
+
+@dataclass
+class Prim:
+    ty: Union[PrimBool, PrimFloat, PrimInt]
+    array_length: int
+
+    def rs_name(self) -> str:
+        if isinstance(self.ty, PrimBool):
+            return "bool"
+        elif isinstance(self.ty, PrimFloat):
+            return "f32"
+        elif isinstance(self.ty, PrimInt):
+            return "i32"
+        else:
+            raise NotImplementedError
+
+    def arg_type(self) -> str:
+        if self.array_length == 0:
+            return self.rs_name()
+        else:
+            return f"[{self.rs_name()}; {self.array_length}]"
+
+    def result_type(self) -> str:
+        return self.arg_type()
+
+@dataclass
+class String:
+    pass
+
+    def arg_type(self) -> str:
+        return "&str"
+
+    def result_type(self) -> str:
+        return "String"
+
+@dataclass
+class Collection:
+    collection_type: Optional[Struct]
+    item_type: Union[Struct, Trait]
+
+    def arg_type(self) -> str:
+        return "&" + self.result_type()
+
+    def result_type(self) -> str:
+        if self.collection_type is None:
+            return f"BpyPropCollection<{self.item_type.result_type()}>"
+        else:
+            return self.collection_type.result_type()
+
+
+SomeType = Union[Enum, String, Struct, Trait, Prim, Collection]
+
+# Utility functions
+
+def snake_case_to_camel_case(s: str) -> str:
+    if s[0].isdigit():
+        s = "N" + s
+    return "".join(map(lambda x: x.title(), s.split("_")))
+
+def py_prim_type(prop: rna_info.InfoPropertyRNA) -> Optional[Prim]:
+    ty = None
+    if prop.type == "boolean":
+        ty = PrimBool()
+    elif prop.type == "float":
+        ty = PrimFloat()
+    elif prop.type == "int":
+        ty = PrimInt()
+    if ty is None:
+        return None
+    return Prim(ty, prop.array_length)
+
+# Collect info
+
+py_structs, py_funcs, py_ops, py_props = rna_info.BuildRNAInfo()
+
+enum_by_ptr: Dict[int, Enum] = dict()
+# Pull global enum data
+rna_enum_dict = _bpy.rna_enum_items_static()
+# these dummy enums are handled later, where we can get the pointer
+for key in ("rna_enum_dummy_NULL_items", "rna_enum_dummy_DEFAULT_items"):
+    del rna_enum_dict[key]
+for key, enum_items in rna_enum_dict.items():
+    rs_name = snake_case_to_camel_case(key.removeprefix("rna_enum_"))
+    # Headings have identifier == ""
+    item_props = [p for p in enum_items if p.identifier != ""]
+    first_prop = item_props[0]
+    # there can be duplicate items
+    items = list(OrderedDict.fromkeys([EnumItem(p.identifier) for p in item_props]))
+    ptr = first_prop.as_pointer()
+    enum_by_ptr[ptr] = Enum(ptr, rs_name, items)
+
+# Pull anonymous enum data
+extra_enums = dict()
+for struct_key in py_structs:
+    struct = py_structs[struct_key]
+    for prop in struct.properties:
+        if prop.type != "enum":
+            continue
+        assert prop.enum_pointer is not None, ("Null enum pointer!", struct.identifier, prop.identifier)
+        if prop.enum_pointer in enum_by_ptr:
+            continue
+        if prop.enum_pointer in extra_enums:
+            extra_enums[prop.enum_pointer].append((struct.identifier, prop))
+        else:
+            extra_enums[prop.enum_pointer] = [(struct.identifier, prop)]
+    for func in struct.functions:
+        for arg in func.args:
+            if arg.type != "enum":
+                continue
+            assert arg.enum_pointer is not None, ("Null enum pointer!", struct.identifier, func.identifier, arg.identifier)
+            if arg.enum_pointer in enum_by_ptr:
+                continue
+            struct_name = struct.identifier + snake_case_to_camel_case(func.identifier)
+            if arg.enum_pointer in extra_enums:
+                extra_enums[arg.enum_pointer].append((struct_name, arg))
+            else:
+                extra_enums[arg.enum_pointer] = [(struct_name, arg)]
+for ptr in extra_enums:
+    props = extra_enums[ptr]
+    if len(props) > 1:
+        if all([len(p.enum_items) == 0 for (_, p) in props]):
+            enum_by_ptr[ptr] = Enum(ptr, "DummyNullItems", [])
+            continue
+        if all([all(["DEFAULT" == i[0] for i in p.enum_items]) for (_, p) in props]):
+            enum_by_ptr[ptr] = Enum(ptr, "DummyDefaultItems", [EnumItem("DEFAULT")])
+            continue
+    assert len(props) == 1, [(s.identifier, p.identifier) for (s, p) in props]
+    [(struct_name, prop)] = props
+    rs_name = struct_name + snake_case_to_camel_case(prop.identifier)
+    items = [EnumItem(n) for (n, _, _) in prop.enum_items if n != ""]
+    items = list(OrderedDict.fromkeys(items))
+    enum_by_ptr[ptr] = Enum(ptr, rs_name, items)
+
+# all structs, by identifier
+py_struct_by_identifier = dict()
+for key in py_structs:
+    struct = py_structs[key]
+    # skip operators
+    if "_OT_" in struct.identifier:
+        continue
+    py_struct_by_identifier[struct.identifier] = struct
+
+# compute subclasses
+subclasses_by_pyid = dict()
+baseclass_by_pyid = dict()
+for id in py_struct_by_identifier:
+    subclasses_by_pyid[id] = set()
+def walk_to_root(id: str) -> None:
+    struct = py_struct_by_identifier[id]
+    if struct.base is None:
+        return
+    base_id = struct.base.identifier
+    baseclass_by_pyid[id] = base_id
+    subclasses_by_pyid[base_id].add(id)
+    walk_to_root(base_id)
+for id in py_struct_by_identifier:
+    walk_to_root(id)
+
+# reify structs and trait heirarchies
+def walk_baseclasses(id: str) -> List[str]:
+    baseclasses = []
+    while True:
+        baseclass = baseclass_by_pyid.get(id)
+        if baseclass is None:
+            return baseclasses
+        else:
+            baseclasses.append(baseclass)
+            id = baseclass
+
+def walk_trait_impls(id: str) -> List[str]:
+    subclasses = subclasses_by_pyid[id]
+    result = []
+    for subclass in subclasses:
+        if len(subclasses_by_pyid[subclass]) == 0:
+            result.append(subclass)
+        else:
+            result.extend(walk_trait_impls(subclass))
+    return result
+
+struct_by_pyid: Dict[str, Struct] = dict()
+trait_by_pyid: Dict[str, Trait] = dict()
+traits_reached_by_prop: Set[str] = set()
+
+for id in subclasses_by_pyid:
+    subclasses = subclasses_by_pyid[id]
+    traits = walk_baseclasses(id)
+    is_trait = len(subclasses) > 0
+    if is_trait:
+        traits.append(id)
+        supertrait = baseclass_by_pyid.get(id)
+        concrete_impl_pyids = walk_trait_impls(id)
+        trait_by_pyid[id] = Trait(
+            pyid=id,
+            supertrait_pyid=supertrait,
+            concrete_impl_pyids=concrete_impl_pyids,
+            struct=Struct(
+                pyid=id,
+                trait_pyids=traits,
+                props=[], # Filled in later
+                functions=[], # Filled in later
+            ),
+        )
+    else:
+        struct_by_pyid[id] = Struct(
+            pyid=id,
+            trait_pyids=traits,
+            props=[],
+            functions=[], # Filled in later
+        )
+
+collection_target_pyids: Set[str] = set()
+
+def determine_prop_type(prop: rna_info.InfoPropertyRNA) -> SomeType:
+    prim_type = py_prim_type(prop)
+    if prim_type is not None:
+        return prim_type
+    assert prop.array_length == 0
+    if prop.type == "enum":
+        enum = enum_by_ptr[prop.enum_pointer]
+        return enum
+    elif prop.type == "string":
+        return String()
+    elif prop.type == "pointer":
+        struct = struct_by_pyid.get(prop.fixed_type.identifier)
+        if struct is not None:
+            return struct
+        trait = trait_by_pyid.get(prop.fixed_type.identifier)
+        if trait is not None:
+            traits_reached_by_prop.add(trait.pyid)
+            return trait
+        raise NotImplementedError(f"can't convert pointer type {prop.type}")
+    elif prop.type == "collection":
+        item_type_pyid = prop.fixed_type.identifier
+        trait = trait_by_pyid.get(item_type_pyid)
+        if trait is not None:
+            traits_reached_by_prop.add(trait.pyid)
+        struct = struct_by_pyid.get(item_type_pyid)
+        item_type = struct if trait is None else trait
+        assert item_type is not None
+        collection_type = None
+        if prop.collection_type is not None:
+            collection_type = struct_by_pyid.get(prop.collection_type.identifier)
+        collection_target_pyids.add(item_type_pyid)
+        return Collection(
+            collection_type=collection_type,
+            item_type=item_type,
+        )
+    else:
+        raise NotImplementedError(f"can't convert type {prop.type}")
+
+# fill props
+def fill_props(pyid: str, props: List[Prop]) -> None:
+    py_struct = py_struct_by_identifier[pyid]
+    for prop in py_struct.properties:
+        optional = not (prop.is_never_none or prop.default is not None or prop.is_readonly)
+        prop_type = determine_prop_type(prop)
+        props.append(Prop(
+            pyid=prop.identifier,
+            read_only=prop.is_readonly,
+            nullable=optional,
+            prop_type=prop_type,
+        ))
+
+for struct in struct_by_pyid.values():
+    fill_props(struct.pyid, struct.props)
+
+for trait in trait_by_pyid.values():
+    fill_props(trait.pyid, trait.struct.props)
+
+# fill functions
+def fill_functions(pyid: str, functions: List[Function]) -> None:
+    py_struct = py_struct_by_identifier[pyid]
+    for func in py_struct.functions:
+        if func.is_classmethod:
+            continue
+        pyid = func.identifier
+        args = []
+        for arg in func.args:
+            arg_type = determine_prop_type(arg)
+            args.append(Arg(
+                pyid=arg.identifier,
+                is_required=arg.is_required,
+                typ=arg_type,
+            ))
+        return_types = []
+        for return_value in func.return_values:
+            ty = determine_prop_type(return_value)
+            return_types.append(ty)
+        functions.append(Function(
+            pyid=func.identifier,
+            args=args,
+            return_types=return_types,
+        ))
+
+for struct in struct_by_pyid.values():
+    fill_functions(struct.pyid, struct.functions)
+
+for trait in trait_by_pyid.values():
+    fill_functions(trait.pyid, trait.struct.functions)
+
+reachable_types: Dict[Union[int, str], SomeType] = dict()
+
+def walk_some_type(some_type: SomeType) -> None:
+    if isinstance(some_type, Enum):
+        ptr = some_type.ptr
+        enum = enum_by_ptr[ptr] 
+        reachable_types[ptr] = enum
+    elif isinstance(some_type, Struct):
+        pyid = some_type.pyid
+        struct = struct_by_pyid[pyid] 
+        walk_struct(struct)
+    elif isinstance(some_type, Trait):
+        pyid = some_type.pyid
+        trait = trait_by_pyid[pyid] 
+        walk_trait(trait)
+    elif isinstance(some_type, Collection):
+        col_type = some_type.collection_type
+        fake_id = "Collection" + some_type.item_type.pyid
+        reachable_types[fake_id] = some_type
+        if col_type is not None:
+            walk_struct(col_type)
+        item_type = some_type.item_type
+        if isinstance(item_type, Trait):
+            walk_trait(item_type)
+        elif isinstance(item_type, Struct):
+            walk_struct(item_type)
+
+def walk_prop(prop: Prop) -> None:
+    walk_some_type(prop.prop_type)
+
+def walk_function(func: Function) -> None:
+    for arg in func.args:
+        walk_some_type(arg.typ)
+    for ty in func.return_types:
+        walk_some_type(ty)
+
+def walk_struct(struct: Struct) -> None:
+    if struct.pyid in reachable_types:
+        return
+    reachable_types[struct.pyid] = struct
+    for prop in struct.props:
+        walk_prop(prop)
+    for prop in struct.props:
+        walk_prop(prop)
+    for func in struct.functions:
+        walk_function(func)
+    for trait_pyid in struct.trait_pyids:
+        trait = trait_by_pyid[trait_pyid]
+        walk_trait(trait)
+
+def walk_trait(trait: Trait) -> None:
+    if trait.pyid in reachable_types:
+        return
+    reachable_types[trait.pyid] = trait
+    if trait.supertrait_pyid is not None:
+        supertrait = trait_by_pyid[trait.supertrait_pyid]
+        walk_trait(supertrait)
+    for impl_pyid in trait.concrete_impl_pyids:
+        impl = struct_by_pyid[impl_pyid]
+        walk_struct(impl)
+    walk_struct(trait.struct)
+
+blend_data = struct_by_pyid["BlendData"]
+walk_struct(blend_data)
+
+context = struct_by_pyid["Context"]
+walk_struct(context)
+
+# Generate rust
+
+# TODO functions (round 2)
+# TODO shader nodes and trees
+# TODO node get_type==CUSTOM is incorrect
+# TODO the curve situation
+# TODO UnknownType??
+
+def generate(file: Optional[TextIO]) -> None:
+    def write(s: str = "") -> None:
+        print(s, file=file)
+
+    def impl_struct(struct: Struct) -> None:
+        write(f"impl BpyStruct for {struct.pyid} {{")
+        write(f"    const PYTHON_TYPE: &'static str = \"{struct.pyid}\";")
+        write(f"    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {{")
+        write(f"        Self(raw)")
+        write(f"    }}")
+        write(f"    fn to_py_any(&self) -> &Py<PyAny> {{")
+        write(f"        &self.0")
+        write(f"    }}")
+        write(f"}}")
+
+        write(f"impl<'a> FromPyObject<'a> for {struct.pyid} {{")
+        write(f"    fn extract(ob: &'a PyAny) -> PyResult<Self> {{")
+        write(f"        Ok(Self(ob.extract()?))")
+        write(f"    }}")
+        write(f"}}")
+
+        write(f"impl ToPyObject for {struct.pyid} {{")
+        write(f"    fn to_object(&self, py: Python<'_>) -> PyObject {{")
+        write(f"        self.0.to_object(py)")
+        write(f"    }}")
+        write(f"}}")
+
+        write(f"impl IntoPy<Py<PyAny>> for {struct.pyid} {{")
+        write(f"    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {{")
+        write(f"        self.0")
+        write(f"    }}")
+        write(f"}}")
+
+    def def_enum(enum: Enum) -> None:
+        write(f"#[derive(Clone, Copy, Debug, PartialEq)]")
+        write(f"pub enum {enum.rs_name} {{")
+        for item in enum.items:
+            write(f"    {item.rs_name()},")
+        write(f"}}")
+
+    def impl_enum(enum: Enum) -> None:
+        write(f"impl {enum.rs_name} {{")
+        write(f"    fn to_py_name(self) -> &'static str {{")
+        write(f"        match self {{")
+        for item in enum.items:
+            write(f"            Self::{item.rs_name()} => \"{item.pyid}\",")
+        write(f"        }}")
+        write(f"    }}")
+        write(f"}}")
+
+        write(f"impl<'a> FromPyObject<'a> for {enum.rs_name} {{")
+        write(f"    fn extract(ob: &'a PyAny) -> PyResult<Self> {{")
+        write(f"        let str = ob.extract()?;")
+        write(f"        match str {{")
+        for item in enum.items:
+            write(f"            \"{item.pyid}\" => Ok(Self::{item.rs_name()}),")
+        write(f"            _ => Err(PyValueError::new_err(\"invalid {enum.rs_name}\")),")
+        write(f"        }}")
+        write(f"    }}")
+        write(f"}}")
+
+        write(f"impl ToPyObject for {enum.rs_name} {{")
+        write(f"    fn to_object(&self, py: Python<'_>) -> PyObject {{")
+        write(f"        self.to_py_name().to_object(py)")
+        write(f"    }}")
+        write(f"}}")
+
+        write(f"impl IntoPy<Py<PyAny>> for {enum.rs_name} {{")
+        write(f"    fn into_py(self, py: Python<'_>) -> Py<PyAny> {{")
+        write(f"        self.to_py_name().into_py(py)")
+        write(f"    }}")
+        write(f"}}")
+
+    def fn_getter_setter(prop: Prop, visibility: bool = True) -> None:
+        pub = "pub " if visibility else ""
+        write(f"    {pub}fn get_{prop.pyid}(&self) -> PyResult<{prop.result_type()}> {{")
+        write(f"        Python::with_gil(|py| {{")
+        write(f"            let x = self.to_py_any().getattr(py, \"{prop.pyid}\")?;")
+        write(f"            x.extract(py)")
+        write(f"        }})")
+        write(f"    }}")
+        if not prop.read_only:
+            write(f"    {pub}fn set_{prop.pyid}(&mut self, v: {prop.arg_type()}) -> PyResult<()> {{")
+            write(f"        Python::with_gil(|py| {{")
+            write(f"            self.to_py_any().setattr(py, \"{prop.pyid}\", v.to_object(py))")
+            write(f"        }})")
+            write(f"    }}")
+
+    def fn_function(function: Function, visibility: bool = True) -> None:
+        write(f"    pub fn {function.rs_name()}(")
+        write(f"        &self,")
+        for arg in function.args:
+            write(f"        {arg.pyid}: {arg.arg_type()},")
+        write(f"    ) -> PyResult<{function.return_type()}> {{")
+        write(f"        Python::with_gil(|py| {{")
+        write(f"            let args = (")
+        for arg in function.args:
+            if arg.is_required:
+                write(f"                {arg.pyid},")
+        write(f"            );")
+        write(f"            let kwargs = PyDict::new(py);")
+        for arg in function.args:
+            if not arg.is_required:
+                write(f"            kwargs.set_item(\"{arg.pyid}\", {arg.pyid});")
+        write(f"            let result = self.0.call_method(py, \"{function.pyid}\", args, Some(kwargs))?;")
+        if function.return_type() == "()":
+            write(f"            Ok(())")
+        else:
+            write(f"            Ok(result.extract(py)?)")
+        write(f"        }})")
+        write(f"    }}")
+
+    def gen_targets(pyid: str, props: List[Prop]) -> None:
+        getters: List[Prop] = []
+        setters: List[Prop] = []
+        for prop in props:
+            if not(isinstance(prop.prop_type, Prim)):
+                continue
+            getters.append(prop)
+            if prop.read_only:
+                continue
+            setters.append(prop)
+
+        # generate target types
+        write(f"pub enum Get{pyid}Target {{")
+        for prop in getters:
+            rs_name = snake_case_to_camel_case(prop.pyid)
+            typ = prop.prop_type.arg_type()
+            write(f"    {rs_name}(Vec<{typ}>),")
+        write(f"}}")
+        write(f"pub enum Set{pyid}Target {{")
+        for prop in setters:
+            rs_name = snake_case_to_camel_case(prop.pyid)
+            typ = prop.prop_type.arg_type()
+            write(f"    {rs_name}(Vec<{typ}>),")
+        write(f"}}")
+
+        # generate target traits
+        def write_target_trait(prefix: str, props: List[Prop]) -> None:
+            write(f"impl BpyPropCollectionTarget for {prefix}{pyid}Target {{")
+            write(f"    fn attribute_name(&self) -> String {{")
+            if len(props) == 0:
+                write(f"        panic!(\"should be impossible\")")
+            else:
+                write(f"        match self {{")
+                for prop in props:
+                    rs_name = snake_case_to_camel_case(prop.pyid)
+                    write(f"            Self::{rs_name}(_) => \"{prop.pyid}\".into(),")
+                write(f"        }}")
+            write(f"    }}")
+
+            write(f"    fn to_pylist<'a>(&self, py: Python<'a>) -> &'a PyList {{")
+            if len(props) == 0:
+                write(f"        panic!(\"should be impossible\")")
+            else:
+                write(f"        match self {{")
+                for prop in props:
+                    rs_name = snake_case_to_camel_case(prop.pyid)
+                    prim_type = prop.prop_type
+                    assert isinstance(prim_type, Prim)
+                    if prim_type.array_length == 0:
+                        write(f"            Self::{rs_name}(v) => PyList::new(py, v),")
+                    else:
+                        write(f"            Self::{rs_name}(v) => {{")
+                        write(f"                let v: Vec<{prim_type.arg_type()}> = v.iter().flat_map(|v| *v).collect();")
+                        write(f"                PyList::new(py, v)")
+                        write(f"            }},")
+                write(f"        }}")
+            write(f"    }}")
+
+            write(f"    fn set_from_pylist(&mut self, py: &PyList) -> PyResult<()> {{")
+            if len(props) == 0:
+                write(f"        panic!(\"should be impossible\")")
+            else:
+                write(f"        match self {{")
+                for prop in props:
+                    rs_name = snake_case_to_camel_case(prop.pyid)
+                    prim_type = prop.prop_type
+                    assert isinstance(prim_type, Prim)
+                    assert prim_type is not None
+                    write(f"            Self::{rs_name}(v) => {{")
+                    if prim_type.array_length == 0:
+                        write(f"                *v = py.extract()?;")
+                    else:
+                        write(f"                let raw: Vec<{prim_type.arg_type()}> = py.extract()?;")
+                        write(f"                *v = raw.into_iter().array_chunks::<{prim_type.array_length}>().collect();")
+                    write(f"                Ok(())")
+                    write(f"            }},")
+                write(f"        }}")
+            write(f"    }}")
+            write(f"}}")
+
+        write_target_trait("Get", getters)
+        write_target_trait("Set", setters)
+        write()
+
+    def write_struct(struct: Struct) -> None:
+        write(f"pub struct {struct.pyid}(pub Py<PyAny>);")
+        impl_struct(struct)
+        for trait_pyid in struct.trait_pyids:
+            trait = reachable_types[trait_pyid]
+            assert isinstance(trait, Trait)
+            write(f"impl Is{trait.pyid} for {struct.pyid} {{}}")
+        write(f"impl {struct.pyid} {{")
+        for prop in struct.props:
+            fn_getter_setter(prop)
+        for func in struct.functions:
+            fn_function(func)
+        write(f"}}")
+
+    write(f"// THIS MODULE IS AUTOGENERATED")
+    write()
+    write(f"use pyo3::exceptions::*;")
+    write(f"use pyo3::prelude::*;")
+    write(f"use pyo3::types::{{PyDict, PyList}};")
+    write()
+    write(f"use crate::traits::*;")
+
+    for ty in reachable_types.values():
+        write()
+        if isinstance(ty, Enum):
+            enum = ty
+            # Write enums
+            if enum.rs_name == "DummyNullItems":
+                write(f"type {enum.rs_name} = String;")
+                continue
+            if enum.rs_name == "DummyDefaultItems":
+                # these can be treated as a string, except where they cannot :)
+                write(f"type {enum.rs_name} = String;")
+                continue
+
+            def_enum(enum)
+            impl_enum(enum)
+
+        elif isinstance(ty, Trait):
+            trait = ty
+            if trait.pyid in collection_target_pyids:
+                gen_targets(trait.pyid, trait.struct.props)
+            if trait.supertrait_pyid is None:
+                supertrait = "BpyStruct"
+            else:
+                supertrait = reachable_types[trait.supertrait_pyid]
+                assert isinstance(supertrait, Trait)
+                supertrait = supertrait.pyid
+            struct = Struct(
+                pyid=trait.struct.pyid,
+                trait_pyids=trait.struct.trait_pyids,
+                props=[],
+                functions=[],
+            )
+            write_struct(struct)
+            write(f"pub trait Is{trait.pyid}: {supertrait} {{")
+            for prop in trait.struct.props:
+                fn_getter_setter(prop, visibility=False)
+            for func in trait.struct.functions:
+                fn_function(func, visibility=False)
+            write(f"}}")
+            if trait.pyid in traits_reached_by_prop:
+                write(f"pub enum Some{trait.pyid} {{")
+                for impl in trait.concrete_impl_pyids:
+                    write(f"    {impl}({impl}),")
+                write(f"}}")
+                write(f"impl ToPyObject for Some{trait.pyid} {{")
+                write(f"    fn to_object(&self, py: Python<'_>) -> PyObject {{")
+                write(f"        match self {{")
+                for impl in trait.concrete_impl_pyids:
+                    write(f"            Self::{impl}(x) => x.to_object(py),")
+                write(f"        }}")
+                write(f"    }}")
+                write(f"}}")
+                write(f"impl<'a> FromPyObject<'a> for Some{trait.pyid} {{")
+                write(f"    fn extract(ob: &'a PyAny) -> PyResult<Self> {{")
+                write(f"        let tyname = ob.get_type().name()?;")
+                write(f"        match tyname {{")
+                for item in trait.concrete_impl_pyids:
+                    write(f"            \"{item}\" => Ok(Self::{item}(ob.extract()?)),")
+                write(f"            _ => Err(PyValueError::new_err(\"invalid {trait.pyid}\")),")
+                write(f"        }}")
+                write(f"    }}")
+                write(f"}}")
+
+        elif isinstance(ty, Struct):
+            struct = ty
+            if struct.pyid in collection_target_pyids:
+                gen_targets(struct.pyid, struct.props)
+            write_struct(struct)
+
+        elif isinstance(ty, Collection):
+            collection = ty
+            # write collection traits
+            item_name = collection.item_type.pyid
+            if isinstance(collection.item_type, Trait):
+                item_name = "dyn " + item_name
+            if collection.collection_type is None:
+                struct_name = "BpyPropCollection<" + item_name + ">"
+            else:
+                struct_name = collection.collection_type.pyid
+            write(f"impl IsBpyPropCollection for {struct_name} {{")
+            write(f"    type Item = {item_name};")
+            write(f"    type GetTarget = Get{collection.item_type.pyid}Target;")
+            write(f"    type SetTarget = Set{collection.item_type.pyid}Target;")
+            write(f"}}")
+            write()
+
+
+with open("C:/Users/tom/Documents/rbr/bpyo3/src/generated.rs", "w") as f:
+    generate(f)
