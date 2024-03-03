@@ -8,6 +8,7 @@ import rna_info  # type: ignore
 
 RUST_KEYWORDS: Set[str] = set([
     "as",
+    "box",
     "break",
     "const",
     "continue",
@@ -43,6 +44,61 @@ RUST_KEYWORDS: Set[str] = set([
     "where",
     "while",
 ])
+
+def sanitise_rs_arg(s: str) -> str:
+    if s in RUST_KEYWORDS:
+        return s + "_"
+    return s
+
+# magic configs
+
+# Type directed pairs turn functions from:
+# > fn with_thing(some_item: ThingItems) -> SomeThing
+# into generics
+# > fn with_thing<A: IsThingItem>() -> A
+# and creates the associated trait:
+# > trait IsThingItem {
+# >     const ITEM_VALUE: IsThingItem;
+# > }
+# which allows turning the A into a ThingItems
+# and impls for that trait:
+# > impl IsThingItem for Thing1 {
+# >     const ITEM_VALUE: IsThingItem = IsThingItem::Thing1,
+# > }
+# so users don't have to match on SomeThing.
+
+@dataclass
+class TypeDirectedItem:
+    struct_name: str
+    item_name: str
+
+@dataclass
+class TypeDirectedPair:
+    trait_type: str
+    items_type: str
+    items: List[TypeDirectedItem]
+
+ATTRIBUTE_PAIR = TypeDirectedPair(
+    trait_type="Attribute",
+    items_type="AttributeTypeItems",
+    items=[
+        TypeDirectedItem("FloatAttribute", "Float"),
+        TypeDirectedItem("IntAttribute", "Int"),
+        TypeDirectedItem("FloatVectorAttribute", "FloatVector"),
+        TypeDirectedItem("FloatColorAttribute", "FloatColor"),
+        TypeDirectedItem("ByteColorAttribute", "ByteColor"),
+        TypeDirectedItem("StringAttribute", "String"),
+        TypeDirectedItem("BoolAttribute", "Boolean"),
+        TypeDirectedItem("Float2Attribute", "Float2"),
+        TypeDirectedItem("ByteIntAttribute", "Int8"),
+        TypeDirectedItem("Int2Attribute", "Int322D"),
+        TypeDirectedItem("QuaternionAttribute", "Quaternion"),
+    ],
+)
+
+TYPE_DIRECTED_PAIRS: List[TypeDirectedPair] = [
+    ATTRIBUTE_PAIR,
+]
 
 # types and processed globals
 
@@ -94,18 +150,32 @@ class Arg:
         return ty if self.is_required else "Option<" + ty + ">"
 
 @dataclass
+class TypeDirectedOverride:
+    arg_index: int
+    generic_type_param: str
+    return_index: int
+    trait_type: str
+    items_type: str
+
+@dataclass
 class Function:
     pyid: str
     args: List[Arg]
     return_types: List[SomeType]
+    type_directed_override: Optional[TypeDirectedOverride]
 
     def rs_name(self) -> str:
-        if self.pyid in RUST_KEYWORDS:
-            return self.pyid + "_"
-        return self.pyid
+        return sanitise_rs_arg(self.pyid)
 
     def return_type(self) -> str:
-        ret = ", ".join([x.result_type() for x in self.return_types])
+        ret = []
+        for (i, x) in enumerate(self.return_types):
+            t = self.type_directed_override
+            if t is not None and t.return_index == i:
+                ret.append(t.generic_type_param)
+            else:
+                ret.append(x.result_type())
+        ret = ", ".join(ret)
         return "(" + ret + ")"
 
 @dataclass
@@ -414,6 +484,39 @@ for struct in struct_by_pyid.values():
 for trait in trait_by_pyid.values():
     fill_props(trait.pyid, trait.struct.props)
 
+def make_func_type_directed_pair(
+    func: Function,
+    pair: TypeDirectedPair,
+) -> Optional[TypeDirectedOverride]:
+    for (i, arg) in enumerate(func.args):
+        if isinstance(arg.typ, Enum):
+            arg_index = i
+            break
+    else:
+        return
+    for (i, return_type) in enumerate(func.return_types):
+        if isinstance(return_type, Trait):
+            if return_type.pyid == pair.trait_type:
+                return_type_index = i
+                break
+    else:
+        return
+    return TypeDirectedOverride(
+        arg_index=arg_index,
+        generic_type_param="A",
+        trait_type=pair.trait_type,
+        items_type=pair.items_type,
+        return_index=return_type_index,
+    )
+
+def make_func_type_directed(
+    func: Function,
+) -> Optional[TypeDirectedOverride]:
+    for pair in TYPE_DIRECTED_PAIRS:
+        override = make_func_type_directed_pair(func, pair)
+        if override is not None:
+            return override
+
 # fill functions
 def fill_functions(pyid: str, functions: List[Function]) -> None:
     py_struct = py_struct_by_identifier[pyid]
@@ -433,11 +536,14 @@ def fill_functions(pyid: str, functions: List[Function]) -> None:
         for return_value in func.return_values:
             ty = determine_prop_type(return_value)
             return_types.append(ty)
-        functions.append(Function(
+        func = Function(
             pyid=func.identifier,
             args=args,
             return_types=return_types,
-        ))
+            type_directed_override=None,
+        )
+        func.type_directed_override = make_func_type_directed(func)
+        functions.append(func)
 
 for struct in struct_by_pyid.values():
     fill_functions(struct.pyid, struct.functions)
@@ -462,7 +568,7 @@ def walk_some_type(some_type: SomeType) -> None:
         walk_trait(trait)
     elif isinstance(some_type, Collection):
         col_type = some_type.collection_type
-        fake_id = "Collection" + some_type.item_type.pyid
+        fake_id = "SomeTypeOfCollection" + some_type.item_type.pyid
         reachable_types[fake_id] = some_type
         if col_type is not None:
             walk_struct(col_type)
@@ -471,6 +577,7 @@ def walk_some_type(some_type: SomeType) -> None:
             walk_trait(item_type)
         elif isinstance(item_type, Struct):
             walk_struct(item_type)
+
 
 def walk_prop(prop: Prop) -> None:
     walk_some_type(prop.prop_type)
@@ -481,10 +588,11 @@ def walk_function(func: Function) -> None:
     for ty in func.return_types:
         walk_some_type(ty)
 
-def walk_struct(struct: Struct) -> None:
-    if struct.pyid in reachable_types:
-        return
-    reachable_types[struct.pyid] = struct
+def walk_struct(struct: Struct, skip_reachability: bool = False) -> None:
+    if not skip_reachability:
+        if struct.pyid in reachable_types:
+            return
+        reachable_types[struct.pyid] = struct
     for prop in struct.props:
         walk_prop(prop)
     for prop in struct.props:
@@ -505,7 +613,7 @@ def walk_trait(trait: Trait) -> None:
     for impl_pyid in trait.concrete_impl_pyids:
         impl = struct_by_pyid[impl_pyid]
         walk_struct(impl)
-    walk_struct(trait.struct)
+    walk_struct(trait.struct, skip_reachability=True)
 
 blend_data = struct_by_pyid["BlendData"]
 walk_struct(blend_data)
@@ -610,24 +718,37 @@ def generate(file: Optional[TextIO]) -> None:
             write(f"    }}")
 
     def fn_function(function: Function, visibility: bool = True) -> None:
-        write(f"    pub fn {function.rs_name()}(")
+        pub = "pub " if visibility else ""
+        tdo = function.type_directed_override
+        generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type} + IntoItems<{tdo.items_type}>>" if tdo is not None else ""
+        write(f"    {pub}fn {function.rs_name()}{generic}(")
         write(f"        &self,")
-        for arg in function.args:
-            write(f"        {arg.pyid}: {arg.arg_type()},")
+        for (i, arg) in enumerate(function.args):
+            if tdo is not None and tdo.arg_index == i:
+                continue
+            write(f"        {sanitise_rs_arg(arg.pyid)}: {arg.arg_type()},")
         write(f"    ) -> PyResult<{function.return_type()}> {{")
         write(f"        Python::with_gil(|py| {{")
         write(f"            let args = (")
-        for arg in function.args:
+        for (i, arg) in enumerate(function.args):
             if arg.is_required:
-                write(f"                {arg.pyid},")
+                if tdo is not None and tdo.arg_index == i:
+                    write(f"                A::INTO_ITEMS.to_object(py),")
+                    continue
+                write(f"                {sanitise_rs_arg(arg.pyid)}.to_object(py),")
         write(f"            );")
         write(f"            let kwargs = PyDict::new(py);")
-        for arg in function.args:
+        for (i, arg) in enumerate(function.args):
             if not arg.is_required:
-                write(f"            kwargs.set_item(\"{arg.pyid}\", {arg.pyid});")
-        write(f"            let result = self.0.call_method(py, \"{function.pyid}\", args, Some(kwargs))?;")
+                if tdo is not None and tdo.arg_index == i:
+                    write(f"            kwargs.set_item(\"{arg.pyid}\", A::into::<{tdo.items_type}>().to_object(py))?;")
+                    continue
+                write(f"            kwargs.set_item(\"{arg.pyid}\", {sanitise_rs_arg(arg.pyid)}.to_object(py))?;")
+        write(f"            let result = self.to_py_any().call_method(py, \"{function.pyid}\", args, Some(kwargs))?;")
         if function.return_type() == "()":
             write(f"            Ok(())")
+        elif tdo is not None:
+            write(f"            Ok(A::from_py_any(result)?)")
         else:
             write(f"            Ok(result.extract(py)?)")
         write(f"        }})")
@@ -685,7 +806,7 @@ def generate(file: Optional[TextIO]) -> None:
                         write(f"            Self::{rs_name}(v) => PyList::new(py, v),")
                     else:
                         write(f"            Self::{rs_name}(v) => {{")
-                        write(f"                let v: Vec<{prim_type.arg_type()}> = v.iter().flat_map(|v| *v).collect();")
+                        write(f"                let v: Vec<{prim_type.rs_name()}> = v.iter().flat_map(|v| *v).collect();")
                         write(f"                PyList::new(py, v)")
                         write(f"            }},")
                 write(f"        }}")
@@ -705,7 +826,7 @@ def generate(file: Optional[TextIO]) -> None:
                     if prim_type.array_length == 0:
                         write(f"                *v = py.extract()?;")
                     else:
-                        write(f"                let raw: Vec<{prim_type.arg_type()}> = py.extract()?;")
+                        write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
                         write(f"                *v = raw.into_iter().array_chunks::<{prim_type.array_length}>().collect();")
                     write(f"                Ok(())")
                     write(f"            }},")
@@ -764,7 +885,7 @@ def generate(file: Optional[TextIO]) -> None:
             else:
                 supertrait = reachable_types[trait.supertrait_pyid]
                 assert isinstance(supertrait, Trait)
-                supertrait = supertrait.pyid
+                supertrait = "Is" + supertrait.pyid
             struct = Struct(
                 pyid=trait.struct.pyid,
                 trait_pyids=trait.struct.trait_pyids,
@@ -812,8 +933,6 @@ def generate(file: Optional[TextIO]) -> None:
             collection = ty
             # write collection traits
             item_name = collection.item_type.pyid
-            if isinstance(collection.item_type, Trait):
-                item_name = "dyn " + item_name
             if collection.collection_type is None:
                 struct_name = "BpyPropCollection<" + item_name + ">"
             else:
@@ -824,6 +943,12 @@ def generate(file: Optional[TextIO]) -> None:
             write(f"    type SetTarget = Set{collection.item_type.pyid}Target;")
             write(f"}}")
             write()
+
+    for pair in TYPE_DIRECTED_PAIRS:
+        for item in pair.items:
+            write(f"impl IntoItems<{pair.items_type}> for {item.struct_name} {{")
+            write(f"    const INTO_ITEMS: {pair.items_type} = {pair.items_type}::{item.item_name};")
+            write(f"}}")
 
 
 with open("C:/Users/tom/Documents/rbr/bpyo3/src/generated.rs", "w") as f:

@@ -5,6 +5,10 @@ use pyo3::types::PyList;
 use pyo3::exceptions::{PyRuntimeError, PyTypeError};
 
 
+pub trait IntoItems<A> {
+    const INTO_ITEMS: A;
+}
+
 pub trait BpyStruct {
     const PYTHON_TYPE: &'static str;
     fn to_py_any(&self) -> &Py<PyAny>;
