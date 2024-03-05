@@ -9,7 +9,7 @@ pub trait IntoItems<A> {
     const INTO_ITEMS: A;
 }
 
-pub trait BpyStruct {
+pub trait BpyStruct: ToPyObject {
     const PYTHON_TYPE: &'static str;
     fn to_py_any(&self) -> &Py<PyAny>;
     fn unchecked_from_py_any(raw: Py<PyAny>) -> Self;

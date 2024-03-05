@@ -96,8 +96,19 @@ ATTRIBUTE_PAIR = TypeDirectedPair(
     ],
 )
 
+CURVE_PAIR = TypeDirectedPair(
+    trait_type="Curve",
+    items_type="ObjectTypeCurveItems",
+    items=[
+        TypeDirectedItem("Curve", "Curve"),
+        TypeDirectedItem("SurfaceCurve", "Surface"),
+        TypeDirectedItem("TextCurve", "Font"),
+    ],
+)
+
 TYPE_DIRECTED_PAIRS: List[TypeDirectedPair] = [
     ATTRIBUTE_PAIR,
+    CURVE_PAIR,
 ]
 
 # types and processed globals
@@ -155,7 +166,7 @@ class TypeDirectedOverride:
     generic_type_param: str
     return_index: int
     trait_type: str
-    items_type: str
+    items_type: Optional[str]
 
 @dataclass
 class Function:
@@ -179,30 +190,26 @@ class Function:
         return "(" + ret + ")"
 
 @dataclass
-class Struct:
+class Trait:
     pyid: str
-    trait_pyids: List[str]
+    supertrait_pyid: Optional[str]
+    concrete_impl_pyids: List[str] # structs which implement this trait
+    trait_pyids: List[str] # traits which the struct must implement
     props: List[Prop]
     functions: List[Function]
 
     def arg_type(self) -> str:
-        return f"&{self.pyid}"
+        if len(self.concrete_impl_pyids) > 0:
+            # return "Some" + self.pyid
+            return "&impl Is" + self.pyid
+        else:
+            return f"&{self.pyid}"
 
     def result_type(self) -> str:
-        return self.pyid
-
-@dataclass
-class Trait:
-    pyid: str
-    supertrait_pyid: Optional[str]
-    concrete_impl_pyids: List[str]
-    struct: Struct
-
-    def arg_type(self) -> str:
-        return "Some" + self.struct.pyid
-
-    def result_type(self) -> str:
-        return "Some" + self.struct.pyid
+        if len(self.concrete_impl_pyids) > 0:
+            return "Some" + self.pyid
+        else:
+            return self.pyid
 
 @dataclass
 class PrimBool:
@@ -225,14 +232,16 @@ class Prim:
         if isinstance(self.ty, PrimBool):
             return "bool"
         elif isinstance(self.ty, PrimFloat):
-            return "f32"
+            return "f64"
         elif isinstance(self.ty, PrimInt):
-            return "i32"
+            return "i64"
         else:
             raise NotImplementedError
 
     def arg_type(self) -> str:
-        if self.array_length == 0:
+        if self.array_length == -1:
+            return f"Vec<{self.rs_name()}>"
+        elif self.array_length == 0:
             return self.rs_name()
         else:
             return f"[{self.rs_name()}; {self.array_length}]"
@@ -252,8 +261,8 @@ class String:
 
 @dataclass
 class Collection:
-    collection_type: Optional[Struct]
-    item_type: Union[Struct, Trait]
+    collection_type: Optional[Trait]
+    item_type: Trait
 
     def arg_type(self) -> str:
         return "&" + self.result_type()
@@ -265,7 +274,7 @@ class Collection:
             return self.collection_type.result_type()
 
 
-SomeType = Union[Enum, String, Struct, Trait, Prim, Collection]
+SomeType = Union[Enum, String, Trait, Prim, Collection]
 
 # Utility functions
 
@@ -394,36 +403,23 @@ def walk_trait_impls(id: str) -> List[str]:
             result.extend(walk_trait_impls(subclass))
     return result
 
-struct_by_pyid: Dict[str, Struct] = dict()
-trait_by_pyid: Dict[str, Trait] = dict()
+class_by_pyid: Dict[str, Trait] = dict()
 traits_reached_by_prop: Set[str] = set()
 
 for id in subclasses_by_pyid:
     subclasses = subclasses_by_pyid[id]
     traits = walk_baseclasses(id)
-    is_trait = len(subclasses) > 0
-    if is_trait:
-        traits.append(id)
-        supertrait = baseclass_by_pyid.get(id)
-        concrete_impl_pyids = walk_trait_impls(id)
-        trait_by_pyid[id] = Trait(
-            pyid=id,
-            supertrait_pyid=supertrait,
-            concrete_impl_pyids=concrete_impl_pyids,
-            struct=Struct(
-                pyid=id,
-                trait_pyids=traits,
-                props=[], # Filled in later
-                functions=[], # Filled in later
-            ),
-        )
-    else:
-        struct_by_pyid[id] = Struct(
-            pyid=id,
-            trait_pyids=traits,
-            props=[],
-            functions=[], # Filled in later
-        )
+    traits.append(id)
+    supertrait = baseclass_by_pyid.get(id)
+    concrete_impl_pyids = walk_trait_impls(id)
+    class_by_pyid[id] = Trait(
+        pyid=id,
+        supertrait_pyid=supertrait,
+        concrete_impl_pyids=concrete_impl_pyids,
+        trait_pyids=traits,
+        props=[], # Filled in later
+        functions=[], # Filled in later
+    )
 
 collection_target_pyids: Set[str] = set()
 
@@ -438,25 +434,18 @@ def determine_prop_type(prop: rna_info.InfoPropertyRNA) -> SomeType:
     elif prop.type == "string":
         return String()
     elif prop.type == "pointer":
-        struct = struct_by_pyid.get(prop.fixed_type.identifier)
-        if struct is not None:
-            return struct
-        trait = trait_by_pyid.get(prop.fixed_type.identifier)
-        if trait is not None:
+        trait = class_by_pyid[prop.fixed_type.identifier]
+        if len(trait.concrete_impl_pyids) > 0:
             traits_reached_by_prop.add(trait.pyid)
-            return trait
-        raise NotImplementedError(f"can't convert pointer type {prop.type}")
+        return trait
     elif prop.type == "collection":
         item_type_pyid = prop.fixed_type.identifier
-        trait = trait_by_pyid.get(item_type_pyid)
-        if trait is not None:
-            traits_reached_by_prop.add(trait.pyid)
-        struct = struct_by_pyid.get(item_type_pyid)
-        item_type = struct if trait is None else trait
-        assert item_type is not None
+        item_type = class_by_pyid[item_type_pyid]
+        if len(item_type.concrete_impl_pyids):
+            traits_reached_by_prop.add(item_type.pyid)
         collection_type = None
         if prop.collection_type is not None:
-            collection_type = struct_by_pyid.get(prop.collection_type.identifier)
+            collection_type = class_by_pyid[prop.collection_type.identifier]
         collection_target_pyids.add(item_type_pyid)
         return Collection(
             collection_type=collection_type,
@@ -466,23 +455,20 @@ def determine_prop_type(prop: rna_info.InfoPropertyRNA) -> SomeType:
         raise NotImplementedError(f"can't convert type {prop.type}")
 
 # fill props
-def fill_props(pyid: str, props: List[Prop]) -> None:
-    py_struct = py_struct_by_identifier[pyid]
+def fill_props(trait: Trait) -> None:
+    py_struct = py_struct_by_identifier[trait.pyid]
     for prop in py_struct.properties:
         optional = not (prop.is_never_none or prop.default is not None or prop.is_readonly)
         prop_type = determine_prop_type(prop)
-        props.append(Prop(
+        trait.props.append(Prop(
             pyid=prop.identifier,
             read_only=prop.is_readonly,
             nullable=optional,
             prop_type=prop_type,
         ))
 
-for struct in struct_by_pyid.values():
-    fill_props(struct.pyid, struct.props)
-
-for trait in trait_by_pyid.values():
-    fill_props(trait.pyid, trait.struct.props)
+for trait in class_by_pyid.values():
+    fill_props(trait)
 
 def make_func_type_directed_pair(
     func: Function,
@@ -518,12 +504,11 @@ def make_func_type_directed(
             return override
 
 # fill functions
-def fill_functions(pyid: str, functions: List[Function]) -> None:
-    py_struct = py_struct_by_identifier[pyid]
+def fill_functions(trait: Trait) -> None:
+    py_struct = py_struct_by_identifier[trait.pyid]
     for func in py_struct.functions:
         if func.is_classmethod:
             continue
-        pyid = func.identifier
         args = []
         for arg in func.args:
             arg_type = determine_prop_type(arg)
@@ -543,13 +528,103 @@ def fill_functions(pyid: str, functions: List[Function]) -> None:
             type_directed_override=None,
         )
         func.type_directed_override = make_func_type_directed(func)
-        functions.append(func)
+        trait.functions.append(func)
 
-for struct in struct_by_pyid.values():
-    fill_functions(struct.pyid, struct.functions)
+for trait in class_by_pyid.values():
+    fill_functions(trait)
 
-for trait in trait_by_pyid.values():
-    fill_functions(trait.pyid, trait.struct.functions)
+# Hacks to improve usability
+
+class_by_pyid["ID"].concrete_impl_pyids.append("Curve")
+class_by_pyid["Curve"].concrete_impl_pyids.append("Curve")
+
+# 1. make 'Nodes.new' type directed:
+# FROM > Nodes.new(typ_: &str) -> SomeNode;
+#   TO > ShaderNodes.new::<A: IsShaderNode>() -> A;
+
+# Remove new
+nodes = class_by_pyid["Nodes"]
+nodes.functions = list(filter(lambda f: f.pyid != "new", nodes.functions))
+# TODO save the old one for below
+
+# Make concrete versions for each
+NODE_TYPES: List[str] = ["Shader", "Geometry", "Texture", "Compositor"]
+
+for node_type in NODE_TYPES:
+    pyid = f"{node_type}Nodes"
+    class_by_pyid[pyid] = Trait(
+        pyid=pyid,
+        supertrait_pyid="Nodes",
+        concrete_impl_pyids=[], # TODO needed?
+        trait_pyids=["Nodes", pyid], # TODO more needed (bpypropcollection, etc)?
+        props=[],
+        functions=[Function(
+            pyid="new",
+            args=[Arg(
+                pyid="type",
+                is_required=True,
+                typ=String(),
+            )],
+            return_types=[String()],
+            type_directed_override=TypeDirectedOverride(
+                arg_index=0,
+                return_index=0,
+                trait_type=f"{node_type}Node",
+                generic_type_param="A",
+                items_type=None,
+            ),
+        )],
+    )
+
+node_tree = class_by_pyid["NodeTree"]
+node_tree.props = list(filter(lambda p: p.pyid != "nodes", nodes.props))
+# TODO save the old one for below
+
+for node_type in NODE_TYPES:
+    pyid = f"{node_type}NodeTree"
+    this_node_tree = class_by_pyid[pyid]
+    this_node_tree.props.append(Prop(
+        pyid="nodes",
+        read_only=True, # TODO correct?
+        nullable=False,
+        prop_type=class_by_pyid[f"{node_type}Nodes"],
+    ))
+
+# 
+# 2. Concrete impls get specialised 'new'
+# struct ShaderNodes {
+#   fn new<A: IsShaderNode>(&self) -> A
+# }
+# impl IsNodes for ShaderNodes {}
+# impl BpyPropCollection for ShaderNodes {
+#   type Item = ShaderNode;
+# }
+# 3. IsNodeTree loses 'get_nodes'
+# 4. Concrete 'XNodeTree's get specialised 'get_nodes'
+# 5. get_node_tree specialised return type where necessary
+# etc.
+
+@dataclass
+class SomeProp:
+    struct_pyid: str
+    prop_pyid: str
+
+    def __hash__(self) -> int:
+        return (self.struct_pyid, self.prop_pyid).__hash__()
+
+IGNORE_ARRAY_LENGTHS: Set[SomeProp] = set([
+    SomeProp("MeshPolygon", "vertices"),
+    SomeProp("Image", "pixels"),
+])
+
+for ignore in IGNORE_ARRAY_LENGTHS:
+    trait = class_by_pyid[ignore.struct_pyid]
+    prop = next(x for x in trait.props if x.pyid == ignore.prop_pyid)
+    assert prop is not None
+    assert isinstance(prop.prop_type, Prim)
+    prop.prop_type.array_length = -1
+
+# Prune anything that isn't reachable from our targets
 
 reachable_types: Dict[Union[int, str], SomeType] = dict()
 
@@ -558,25 +633,18 @@ def walk_some_type(some_type: SomeType) -> None:
         ptr = some_type.ptr
         enum = enum_by_ptr[ptr] 
         reachable_types[ptr] = enum
-    elif isinstance(some_type, Struct):
-        pyid = some_type.pyid
-        struct = struct_by_pyid[pyid] 
-        walk_struct(struct)
     elif isinstance(some_type, Trait):
         pyid = some_type.pyid
-        trait = trait_by_pyid[pyid] 
+        trait = class_by_pyid[pyid] 
         walk_trait(trait)
     elif isinstance(some_type, Collection):
         col_type = some_type.collection_type
         fake_id = "SomeTypeOfCollection" + some_type.item_type.pyid
         reachable_types[fake_id] = some_type
         if col_type is not None:
-            walk_struct(col_type)
+            walk_trait(col_type)
         item_type = some_type.item_type
-        if isinstance(item_type, Trait):
-            walk_trait(item_type)
-        elif isinstance(item_type, Struct):
-            walk_struct(item_type)
+        walk_trait(item_type)
 
 
 def walk_prop(prop: Prop) -> None:
@@ -588,68 +656,29 @@ def walk_function(func: Function) -> None:
     for ty in func.return_types:
         walk_some_type(ty)
 
-def walk_struct(struct: Struct, skip_reachability: bool = False) -> None:
-    if not skip_reachability:
-        if struct.pyid in reachable_types:
-            return
-        reachable_types[struct.pyid] = struct
-    for prop in struct.props:
-        walk_prop(prop)
-    for prop in struct.props:
-        walk_prop(prop)
-    for func in struct.functions:
-        walk_function(func)
-    for trait_pyid in struct.trait_pyids:
-        trait = trait_by_pyid[trait_pyid]
-        walk_trait(trait)
-
 def walk_trait(trait: Trait) -> None:
     if trait.pyid in reachable_types:
         return
     reachable_types[trait.pyid] = trait
+    for prop in trait.props:
+        walk_prop(prop)
+    for func in trait.functions:
+        walk_function(func)
     if trait.supertrait_pyid is not None:
-        supertrait = trait_by_pyid[trait.supertrait_pyid]
+        supertrait = class_by_pyid[trait.supertrait_pyid]
         walk_trait(supertrait)
     for impl_pyid in trait.concrete_impl_pyids:
-        impl = struct_by_pyid[impl_pyid]
-        walk_struct(impl)
-    walk_struct(trait.struct, skip_reachability=True)
+        impl = class_by_pyid[impl_pyid]
+        walk_trait(impl)
+    for trait_pyid in trait.trait_pyids:
+        trait = class_by_pyid[trait_pyid]
+        walk_trait(trait)
 
-blend_data = struct_by_pyid["BlendData"]
-walk_struct(blend_data)
+blend_data = class_by_pyid["BlendData"]
+walk_trait(blend_data)
 
-context = struct_by_pyid["Context"]
-walk_struct(context)
-
-# Generate rust
-
-# idea:
-# want: Nodes.new::<ShaderNodeMath>();
-
-# 1) parameterise Nodes (seems impossible):
-#
-# struct Nodes<T> {
-#    fn new<A: T>(&self) -> A
-# }
-# trait IsNodeTree<T> {
-#    fn get_nodes(&self) -> Nodes<T>
-# }
-# impl IsNodeTree<IsShaderNode> for ShaderNodeTree {}
-# impl IsNodeTree<IsGeometryNode> for GeometryNodeTree {}
-# impl IsNodeTree<IsCompositorNode> for CompositorNodeTree {}
-# impl IsNodeTree<IsTextureNode> for TextureNodeTree {}
-
-# 2) Nodes becomes a trait, lift 'new' out into structs:
-# 
-# trait IsNodes {}
-# struct ShaderNodes {
-#   fn new<A: IsShaderNode>(&self) -> A
-# }
-# impl IsNodes for ShaderNodes {}
-# impl BpyPropCollection for ShaderNodes {
-#   type Item = ShaderNode;
-# }
-# etc.
+context = class_by_pyid["Context"]
+walk_trait(context)
 
 # TODO make TypeDirectedPair take the function name? helps locating Nodes.new(&str) -> Node
 # TODO shader nodes and trees
@@ -657,13 +686,15 @@ walk_struct(context)
 # TODO the curve situation
 # TODO UnknownType??
 
+# Generate rust
+
 def generate(file: Optional[TextIO]) -> None:
     def write(s: str = "") -> None:
         print(s, file=file)
 
-    def impl_struct(struct: Struct) -> None:
-        write(f"impl BpyStruct for {struct.pyid} {{")
-        write(f"    const PYTHON_TYPE: &'static str = \"{struct.pyid}\";")
+    def impl_struct(trait: Trait) -> None:
+        write(f"impl BpyStruct for {trait.pyid} {{")
+        write(f"    const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
         write(f"    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {{")
         write(f"        Self(raw)")
         write(f"    }}")
@@ -672,19 +703,19 @@ def generate(file: Optional[TextIO]) -> None:
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl<'a> FromPyObject<'a> for {struct.pyid} {{")
+        write(f"impl<'a> FromPyObject<'a> for {trait.pyid} {{")
         write(f"    fn extract(ob: &'a PyAny) -> PyResult<Self> {{")
         write(f"        Ok(Self(ob.extract()?))")
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl ToPyObject for {struct.pyid} {{")
+        write(f"impl ToPyObject for {trait.pyid} {{")
         write(f"    fn to_object(&self, py: Python<'_>) -> PyObject {{")
         write(f"        self.0.to_object(py)")
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl IntoPy<Py<PyAny>> for {struct.pyid} {{")
+        write(f"impl IntoPy<Py<PyAny>> for {trait.pyid} {{")
         write(f"    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {{")
         write(f"        self.0")
         write(f"    }}")
@@ -748,7 +779,12 @@ def generate(file: Optional[TextIO]) -> None:
     def fn_function(function: Function, visibility: bool = True) -> None:
         pub = "pub " if visibility else ""
         tdo = function.type_directed_override
-        generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type} + IntoItems<{tdo.items_type}>>" if tdo is not None else ""
+        if tdo is None:
+            generic = ""
+        elif tdo.items_type is not None:
+            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type} + IntoItems<{tdo.items_type}>>" if tdo is not None else ""
+        else:
+            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}>" if tdo is not None else ""
         write(f"    {pub}fn {function.rs_name()}{generic}(")
         write(f"        &self,")
         for (i, arg) in enumerate(function.args):
@@ -761,7 +797,10 @@ def generate(file: Optional[TextIO]) -> None:
         for (i, arg) in enumerate(function.args):
             if arg.is_required:
                 if tdo is not None and tdo.arg_index == i:
-                    write(f"                A::INTO_ITEMS.to_object(py),")
+                    if tdo.items_type is not None:
+                        write(f"                A::INTO_ITEMS.to_object(py),")
+                    else:
+                        write(f"                A::PYTHON_TYPE,")
                     continue
                 write(f"                {sanitise_rs_arg(arg.pyid)}.to_object(py),")
         write(f"            );")
@@ -769,9 +808,10 @@ def generate(file: Optional[TextIO]) -> None:
         for (i, arg) in enumerate(function.args):
             if not arg.is_required:
                 if tdo is not None and tdo.arg_index == i:
-                    write(f"            kwargs.set_item(\"{arg.pyid}\", A::into::<{tdo.items_type}>().to_object(py))?;")
-                    continue
-                write(f"            kwargs.set_item(\"{arg.pyid}\", {sanitise_rs_arg(arg.pyid)}.to_object(py))?;")
+                    raise NotImplementedError(function)
+                write(f"            if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{")
+                write(f"                kwargs.set_item(\"{arg.pyid}\", v.to_object(py))?;")
+                write(f"            }}")
         write(f"            let result = self.to_py_any().call_method(py, \"{function.pyid}\", args, Some(kwargs))?;")
         if function.return_type() == "()":
             write(f"            Ok(())")
@@ -798,12 +838,18 @@ def generate(file: Optional[TextIO]) -> None:
         for prop in getters:
             rs_name = snake_case_to_camel_case(prop.pyid)
             typ = prop.prop_type.arg_type()
+            if isinstance(prop.prop_type, Prim):
+                if prop.prop_type.array_length == -1:
+                    typ = prop.prop_type.rs_name()
             write(f"    {rs_name}(Vec<{typ}>),")
         write(f"}}")
         write(f"pub enum Set{pyid}Target {{")
         for prop in setters:
             rs_name = snake_case_to_camel_case(prop.pyid)
             typ = prop.prop_type.arg_type()
+            if isinstance(prop.prop_type, Prim):
+                if prop.prop_type.array_length == -1:
+                    typ = prop.prop_type.rs_name()
             write(f"    {rs_name}(Vec<{typ}>),")
         write(f"}}")
         write(f"impl HasBpyPropCollectionTargets for {pyid} {{")
@@ -834,7 +880,7 @@ def generate(file: Optional[TextIO]) -> None:
                     rs_name = snake_case_to_camel_case(prop.pyid)
                     prim_type = prop.prop_type
                     assert isinstance(prim_type, Prim)
-                    if prim_type.array_length == 0:
+                    if prim_type.array_length <= 0:
                         write(f"            Self::{rs_name}(v) => PyList::new(py, v),")
                     else:
                         write(f"            Self::{rs_name}(v) => {{")
@@ -855,7 +901,7 @@ def generate(file: Optional[TextIO]) -> None:
                     assert isinstance(prim_type, Prim)
                     assert prim_type is not None
                     write(f"            Self::{rs_name}(v) => {{")
-                    if prim_type.array_length == 0:
+                    if prim_type.array_length <= 0:
                         write(f"                *v = py.extract()?;")
                     else:
                         write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
@@ -870,18 +916,14 @@ def generate(file: Optional[TextIO]) -> None:
         write_target_trait("Set", setters)
         write()
 
-    def write_struct(struct: Struct) -> None:
-        write(f"pub struct {struct.pyid}(pub Py<PyAny>);")
-        impl_struct(struct)
-        for trait_pyid in struct.trait_pyids:
-            trait = reachable_types[trait_pyid]
-            assert isinstance(trait, Trait)
-            write(f"impl Is{trait.pyid} for {struct.pyid} {{}}")
-        write(f"impl {struct.pyid} {{")
-        for prop in struct.props:
-            fn_getter_setter(prop)
-        for func in struct.functions:
-            fn_function(func)
+    def write_struct(trait: Trait) -> None:
+        write(f"pub struct {trait.pyid}(pub Py<PyAny>);")
+        impl_struct(trait)
+        for trait_pyid in trait.trait_pyids:
+            other = reachable_types[trait_pyid]
+            assert isinstance(other, Trait)
+            write(f"impl Is{other.pyid} for {trait.pyid} {{}}")
+        write(f"impl {trait.pyid} {{")
         write(f"}}")
 
     write(f"// THIS MODULE IS AUTOGENERATED")
@@ -911,24 +953,18 @@ def generate(file: Optional[TextIO]) -> None:
         elif isinstance(ty, Trait):
             trait = ty
             if trait.pyid in collection_target_pyids:
-                gen_targets(trait.pyid, trait.struct.props)
+                gen_targets(trait.pyid, trait.props)
             if trait.supertrait_pyid is None:
                 supertrait = "BpyStruct"
             else:
                 supertrait = reachable_types[trait.supertrait_pyid]
                 assert isinstance(supertrait, Trait)
                 supertrait = "Is" + supertrait.pyid
-            struct = Struct(
-                pyid=trait.struct.pyid,
-                trait_pyids=trait.struct.trait_pyids,
-                props=[],
-                functions=[],
-            )
-            write_struct(struct)
+            write_struct(trait)
             write(f"pub trait Is{trait.pyid}: {supertrait} {{")
-            for prop in trait.struct.props:
+            for prop in trait.props:
                 fn_getter_setter(prop, visibility=False)
-            for func in trait.struct.functions:
+            for func in trait.functions:
                 fn_function(func, visibility=False)
             write(f"}}")
             if trait.pyid in traits_reached_by_prop:
@@ -954,12 +990,6 @@ def generate(file: Optional[TextIO]) -> None:
                 write(f"        }}")
                 write(f"    }}")
                 write(f"}}")
-
-        elif isinstance(ty, Struct):
-            struct = ty
-            if struct.pyid in collection_target_pyids:
-                gen_targets(struct.pyid, struct.props)
-            write_struct(struct)
 
         elif isinstance(ty, Collection):
             collection = ty
