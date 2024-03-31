@@ -1010,6 +1010,9 @@ def generate(file: Optional[TextIO]) -> None:
             write(f"    const INTO_ITEMS: {pair.items_type} = {pair.items_type}::{item.item_name};")
             write(f"}}")
 
-
-with open("C:/Users/tom/Documents/rbr/bpyo3/src/generated.rs", "w") as f:
+# Write file
+import bpy  # type: ignore
+import os
+cwd = bpy.path.abspath("//")
+with open(os.path.join(cwd, "src/generated.rs"), "w") as f:
     generate(f)
