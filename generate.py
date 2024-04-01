@@ -1,8 +1,10 @@
 from __future__ import annotations
+import dataclasses
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Set, TextIO, Union
 from collections import OrderedDict
 
+import bpy  # type: ignore
 import _bpy  # type: ignore
 import rna_info  # type: ignore
 
@@ -106,9 +108,86 @@ CURVE_PAIR = TypeDirectedPair(
     ],
 )
 
+OBJECT_MODIFIER_PAIR = TypeDirectedPair(
+    trait_type="Modifier",
+    items_type="ObjectModifierTypeItems",
+    items=[
+        TypeDirectedItem("ArmatureModifier", "Armature"), 
+        TypeDirectedItem("ArrayModifier", "Array"), 
+        TypeDirectedItem("BevelModifier", "Bevel"), 
+        TypeDirectedItem("BooleanModifier", "Boolean"), 
+        TypeDirectedItem("BuildModifier", "Build"), 
+        TypeDirectedItem("CastModifier", "Cast"), 
+        TypeDirectedItem("ClothModifier", "Cloth"), 
+        TypeDirectedItem("CollisionModifier", "Collision"), 
+        TypeDirectedItem("CorrectiveSmoothModifier", "CorrectiveSmooth"), 
+        TypeDirectedItem("CurveModifier", "Curve"), 
+        TypeDirectedItem("DataTransferModifier", "DataTransfer"),
+        TypeDirectedItem("DecimateModifier", "Decimate"), 
+        TypeDirectedItem("DisplaceModifier", "Displace"), 
+        TypeDirectedItem("DynamicPaintModifier", "DynamicPaint"), 
+        TypeDirectedItem("EdgeSplitModifier", "EdgeSplit"), 
+        TypeDirectedItem("ExplodeModifier", "Explode"), 
+        TypeDirectedItem("FluidModifier", "Fluid"), 
+        TypeDirectedItem("HookModifier", "Hook"), 
+        TypeDirectedItem("LaplacianDeformModifier", "Laplaciandeform"), 
+        TypeDirectedItem("LaplacianSmoothModifier", "Laplaciansmooth"), 
+        TypeDirectedItem("LatticeModifier", "Lattice"), 
+        TypeDirectedItem("MaskModifier", "Mask"), 
+        TypeDirectedItem("MeshCacheModifier", "MeshCache"), 
+        TypeDirectedItem("MeshDeformModifier", "MeshDeform"), 
+        TypeDirectedItem("MeshSequenceCacheModifier", "MeshSequenceCache"), 
+        TypeDirectedItem("MeshToVolumeModifier", "MeshToVolume"), 
+        TypeDirectedItem("MirrorModifier", "Mirror"), 
+        TypeDirectedItem("MultiresModifier", "Multires"), 
+        TypeDirectedItem("NodesModifier", "Nodes"), 
+        TypeDirectedItem("NormalEditModifier", "NormalEdit"), 
+        TypeDirectedItem("OceanModifier", "Ocean"), 
+        TypeDirectedItem("ParticleInstanceModifier", "ParticleInstance"), 
+        TypeDirectedItem("ParticleSystemModifier", "ParticleSystem"), 
+        TypeDirectedItem("RemeshModifier", "Remesh"), 
+        TypeDirectedItem("ScrewModifier", "Screw"), 
+        TypeDirectedItem("ShrinkwrapModifier", "Shrinkwrap"), 
+        TypeDirectedItem("SimpleDeformModifier", "SimpleDeform"), 
+        TypeDirectedItem("SkinModifier", "Skin"), 
+        TypeDirectedItem("SmoothModifier", "Smooth"), 
+        TypeDirectedItem("SoftBodyModifier", "SoftBody"), 
+        TypeDirectedItem("SolidifyModifier", "Solidify"), 
+        TypeDirectedItem("SubsurfModifier", "Subsurf"), 
+        TypeDirectedItem("SurfaceDeformModifier", "Surface"), 
+        TypeDirectedItem("SurfaceModifier", "SurfaceDeform"), 
+        TypeDirectedItem("TriangulateModifier", "Triangulate"), 
+        TypeDirectedItem("UVProjectModifier", "UvProject"), 
+        TypeDirectedItem("UVWarpModifier", "UvWarp"), 
+        TypeDirectedItem("VertexWeightEditModifier", "VertexWeightEdit"), 
+        TypeDirectedItem("VertexWeightMixModifier", "VertexWeightMix"), 
+        TypeDirectedItem("VertexWeightProximityModifier", "VertexWeightProximity"), 
+        TypeDirectedItem("VolumeDisplaceModifier", "VolumeDisplace"), 
+        TypeDirectedItem("VolumeToMeshModifier", "VolumeToMesh"), 
+        TypeDirectedItem("WarpModifier", "Warp"), 
+        TypeDirectedItem("WaveModifier", "Wave"), 
+        TypeDirectedItem("WeightedNormalModifier", "WeightedNormal"), 
+        TypeDirectedItem("WeldModifier", "Weld"), 
+        TypeDirectedItem("WireframeModifier", "Wireframe"), 
+    ],
+)
+
+NODE_TREES_NEW_PAIR = TypeDirectedPair(
+    trait_type="NodeTree",
+    items_type="BlendDataNodeTreesNewType",
+    items=[
+        TypeDirectedItem("CompositorNodeTree", "CompositorNodeTree"),
+        TypeDirectedItem("GeometryNodeTree", "GeometryNodeTree"),
+        TypeDirectedItem("ShaderNodeTree", "ShaderNodeTree"),
+        TypeDirectedItem("TextureNodeTree", "TextureNodeTree"),
+    ],
+)
+
 TYPE_DIRECTED_PAIRS: List[TypeDirectedPair] = [
     ATTRIBUTE_PAIR,
     CURVE_PAIR,
+    OBJECT_MODIFIER_PAIR,
+    NODE_TREES_NEW_PAIR,
 ]
 
 # types and processed globals
@@ -116,9 +195,13 @@ TYPE_DIRECTED_PAIRS: List[TypeDirectedPair] = [
 @dataclass
 class EnumItem:
     pyid: str
+    is_already_camel_case: bool = False
 
     def rs_name(self) -> str:
-        return snake_case_to_camel_case(self.pyid)
+        if self.is_already_camel_case:
+            return self.pyid
+        else:
+            return snake_case_to_camel_case(self.pyid)
 
     def __hash__(self):
         return self.pyid.__hash__()
@@ -190,6 +273,18 @@ class Function:
         return "(" + ret + ")"
 
 @dataclass
+class SocketInfo:
+    index: int
+    full_name: str
+    suffix: Optional[int]
+    typ: str
+
+    def rust_name(self) -> str:
+        n = self.full_name.replace(" ", "").replace("-", "")
+        s = self.suffix if self.suffix is not None else ""
+        return f"{n}{s}"
+
+@dataclass
 class Trait:
     pyid: str
     supertrait_pyid: Optional[str]
@@ -197,6 +292,8 @@ class Trait:
     trait_pyids: List[str] # traits which the struct must implement
     props: List[Prop]
     functions: List[Function]
+    node_socket_inputs: Dict[str, List[SocketInfo]] = dataclasses.field(default_factory=dict)
+    node_socket_outputs: Dict[str, List[SocketInfo]] = dataclasses.field(default_factory=dict)
 
     def arg_type(self) -> str:
         if len(self.concrete_impl_pyids) > 0:
@@ -283,6 +380,12 @@ def snake_case_to_camel_case(s: str) -> str:
         s = "N" + s
     return "".join(map(lambda x: x.title(), s.split("_")))
 
+import re
+camel_pattern = re.compile(r"(?<!^)(?=[A-Z])")
+
+def camel_case_to_snake_case(s: str) -> str:
+    return camel_pattern.sub('_', s).lower()
+
 def py_prim_type(prop: rna_info.InfoPropertyRNA) -> Optional[Prim]:
     ty = None
     if prop.type == "boolean":
@@ -295,10 +398,14 @@ def py_prim_type(prop: rna_info.InfoPropertyRNA) -> Optional[Prim]:
         return None
     return Prim(ty, prop.array_length)
 
+################################################################################
 # Collect info
+################################################################################
 
+# Structs
 py_structs, py_funcs, py_ops, py_props = rna_info.BuildRNAInfo()
 
+#Enums
 enum_by_ptr: Dict[int, Enum] = dict()
 # Pull global enum data
 rna_enum_dict = _bpy.rna_enum_items_static()
@@ -356,6 +463,20 @@ for ptr in extra_enums:
     items = [EnumItem(n) for (n, _, _) in prop.enum_items if n != ""]
     items = list(OrderedDict.fromkeys(items))
     enum_by_ptr[ptr] = Enum(ptr, rs_name, items)
+
+# hack some 'DUMMY' enums into useful ones
+for ptr in enum_by_ptr:
+    enum = enum_by_ptr[ptr]
+    if enum.rs_name == "BlendDataNodeTreesNewType":
+        enum.items = [
+            EnumItem("CompositorNodeTree", is_already_camel_case=True),
+            EnumItem("GeometryNodeTree", is_already_camel_case=True),
+            EnumItem("ShaderNodeTree", is_already_camel_case=True),
+            EnumItem("TextureNodeTree", is_already_camel_case=True),
+        ]
+        break
+else:
+    raise NotImplementedError("missing BlendDataNodeTreesNewType")
 
 # all structs, by identifier
 py_struct_by_identifier = dict()
@@ -544,7 +665,7 @@ class_by_pyid["Curve"].concrete_impl_pyids.append("Curve")
 
 # Remove new
 nodes = class_by_pyid["Nodes"]
-nodes.functions = list(filter(lambda f: f.pyid != "new", nodes.functions))
+nodes.functions = [f for f in nodes.functions if f.pyid != "new"]
 # TODO save the old one for below
 
 # Make concrete versions for each
@@ -576,8 +697,9 @@ for node_type in NODE_TYPES:
         )],
     )
 
+# raise NotImplementedError()
 node_tree = class_by_pyid["NodeTree"]
-node_tree.props = list(filter(lambda p: p.pyid != "nodes", nodes.props))
+node_tree.props = [p for p in node_tree.props if p.pyid != "nodes"]
 # TODO save the old one for below
 
 for node_type in NODE_TYPES:
@@ -623,6 +745,79 @@ for ignore in IGNORE_ARRAY_LENGTHS:
     assert prop is not None
     assert isinstance(prop.prop_type, Prim)
     prop.prop_type.array_length = -1
+
+# Also make some shared nodes available to all XNodeTrees
+
+node_group_input = class_by_pyid["NodeGroupInput"]
+node_group_output = class_by_pyid["NodeGroupOutput"]
+for node_type in NODE_TYPES:
+    node_name = f"{node_type}Node"
+    node = class_by_pyid[node_name]
+    node.concrete_impl_pyids.append(node_group_input.pyid)
+    node.concrete_impl_pyids.append(node_group_output.pyid)
+    node_group_input.trait_pyids.append(node_name)
+    node_group_output.trait_pyids.append(node_name)
+
+# Pull node socket information
+
+node_socket_standard = class_by_pyid["NodeSocketStandard"]
+node_socket_pyids = set(node_socket_standard.concrete_impl_pyids)
+
+for node_type in NODE_TYPES:
+    super_node_name = f"{node_type}Node"
+    super_node = class_by_pyid[super_node_name]
+    node_tree_type = f"{node_type}NodeTree"
+    # Make or find an approprite node tree
+    if node_type == "Compositor":
+        bpy.context.scene.use_nodes = True
+        node_tree = bpy.context.scene.node_tree
+    else:
+        node_tree = bpy.data.node_groups.new(node_tree_type, node_tree_type)
+    # Handle each node type for that node tree
+    for node_type in super_node.concrete_impl_pyids:
+        if "CustomGroup" in node_type:
+            continue
+        # Make the node
+        node = node_tree.nodes.new(node_type)
+        # Pull socket information about the node
+        def collect_sockets(node_sockets) -> Dict[str, List[SocketInfo]]:
+            sockets = dict()
+            for i, socket in enumerate(node_sockets):
+                socket_type = type(socket).__name__
+                if socket_type == "NodeSocketVirtual":
+                    continue
+                v = SocketInfo(
+                    index = i,
+                    full_name=socket.name,
+                    typ=socket_type,
+                    suffix=None,
+                )
+                if socket_type in sockets:
+                    sockets[socket_type].append(v)
+                else:
+                    sockets[socket_type] = [v]
+            # fixup duplicate node socket names
+            for ty in sockets:
+              vals = sockets[ty]
+              seen = set()
+              name_suffixes = dict()
+              for socket_info in vals:
+                if socket_info.full_name in seen:
+                  name_suffixes[socket_info.full_name] = 1
+                else:
+                  seen.add(socket_info.full_name)
+
+              for i, socket_info in enumerate(vals):
+                name = socket_info.full_name
+                if name in name_suffixes:
+                  suf = name_suffixes[name]
+                  name_suffixes[name] += 1
+                  socket_info.suffix = suf
+                  sockets[ty][i] = socket_info
+            return sockets
+        node_class = class_by_pyid[node_type]
+        node_class.node_socket_inputs = collect_sockets(node.inputs)
+        node_class.node_socket_outputs = collect_sockets(node.outputs)
 
 # Prune anything that isn't reachable from our targets
 
@@ -760,6 +955,31 @@ def generate(file: Optional[TextIO]) -> None:
         write(f"        self.to_py_name().into_py(py)")
         write(f"    }}")
         write(f"}}")
+
+    def make_indexed_node(trait: Trait) -> None:
+        write(f"impl IndexedNode for {trait.pyid} {{")
+        for socket_type in trait.node_socket_inputs.keys():
+            write(f"    type Input{socket_type} = {trait.pyid}Input{socket_type};")
+        for socket_type in trait.node_socket_outputs.keys():
+            write(f"    type Output{socket_type} = {trait.pyid}Output{socket_type};")
+        write(f"}}")
+
+    def make_socket_enums(inout: str, socket_infos: Dict[str, List[SocketInfo]]) -> None:
+        for typ, sockets in socket_infos.items():
+            name = f"{trait.pyid}{inout}{typ}"
+            write(f"#[derive(Clone, Copy, Debug, PartialEq)]")
+            write(f"pub enum {name} {{")
+            for socket in sockets:
+                write(f"    {socket.rust_name()},")
+            write(f"}}")
+            write(f"impl IndexedNodeSocket for {name} {{")
+            write(f"    fn socket_index(self) -> usize {{")
+            write(f"        match self {{")
+            for socket in sockets:
+                write(f"            Self::{socket.rust_name()} => {socket.index},")
+            write(f"        }}")
+            write(f"    }}")
+            write(f"}}")
 
     def fn_getter_setter(prop: Prop, visibility: bool = True) -> None:
         pub = "pub " if visibility else ""
@@ -933,6 +1153,21 @@ def generate(file: Optional[TextIO]) -> None:
     write(f"use pyo3::types::{{PyDict, PyList}};")
     write()
     write(f"use crate::traits::*;")
+    write()
+
+    write(f"")
+
+    write(f"pub trait IndexedNode: BpyStruct where Self: Sized {{")
+    for socket_pyid in node_socket_pyids:
+        write(f"    type Input{socket_pyid}: IndexedNodeSocket = NoSockets;")
+        write(f"    fn get_input_{camel_case_to_snake_case(socket_pyid)}(&self, socket: Self::Input{socket_pyid}) -> PyResult<NodeSocketInput<{socket_pyid}>> {{")
+        write(f"        unsafe_get_input_socket(self, socket)")
+        write(f"    }}")
+        write(f"    type Output{socket_pyid}: IndexedNodeSocket = NoSockets;")
+        write(f"    fn get_output_{camel_case_to_snake_case(socket_pyid)}(&self, socket: Self::Output{socket_pyid}) -> PyResult<NodeSocketOutput<{socket_pyid}>> {{")
+        write(f"        unsafe_get_output_socket(self, socket)")
+        write(f"    }}")
+    write(f"}}")
 
     for ty in reachable_types.values():
         write()
@@ -967,6 +1202,12 @@ def generate(file: Optional[TextIO]) -> None:
             for func in trait.functions:
                 fn_function(func, visibility=False)
             write(f"}}")
+            # Sockets
+            make_socket_enums("Input", trait.node_socket_inputs)
+            make_socket_enums("Output", trait.node_socket_outputs)
+            if len(trait.node_socket_inputs) > 0 or len(trait.node_socket_outputs) > 0:
+                make_indexed_node(trait)
+            # SomeX types
             if trait.pyid in traits_reached_by_prop:
                 write(f"pub enum Some{trait.pyid} {{")
                 for impl in trait.concrete_impl_pyids:

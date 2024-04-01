@@ -1,6 +1,7 @@
 use std::marker::PhantomData;
 
 use pyo3::prelude::*;
+use pyo3::types::PyDict;
 use pyo3::types::PyList;
 use pyo3::exceptions::{PyRuntimeError, PyTypeError};
 
@@ -24,6 +25,14 @@ pub trait BpyStruct: ToPyObject {
             } else {
                 Ok(Self::unchecked_from_py_any(raw))
             }
+        })
+    }
+
+    fn set_prop<V: ToPyObject>(&self, key: &str, value: V) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let obj = self.to_object(py);
+            obj.as_ref(py).set_item(key, value)?;
+            Ok(())
         })
     }
 }
@@ -104,4 +113,47 @@ impl<A> BpyStruct for BpyPropCollection<A> {
     fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
         Self(PhantomData, raw)
     }
+}
+
+pub trait IndexedNodeSocket {
+    fn socket_index(self) -> usize;
+}
+
+#[derive(Clone, Copy, Debug)]
+pub enum NoSockets {}
+
+impl IndexedNodeSocket for NoSockets {
+    fn socket_index(self) -> usize {
+        match self {}
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct NodeSocketInput<A> {
+    pub socket: A,
+}
+
+#[derive(Clone, Debug)]
+pub struct NodeSocketOutput<A> {
+    pub socket: A,
+}
+
+pub(crate) fn unsafe_get_input_socket<N: BpyStruct, T: IndexedNodeSocket, S: BpyStruct>(
+    node: &N,
+    socket: T,
+) -> PyResult<NodeSocketInput<S>> {
+    Python::with_gil(|py| {
+        let socket = node.to_py_any().getattr(py, "inputs")?.as_ref(py).get_item(socket.socket_index())?.into();
+        Ok(NodeSocketInput { socket: S::from_py_any(socket)? })
+    })
+}
+
+pub(crate) fn unsafe_get_output_socket<N: BpyStruct, T: IndexedNodeSocket, S: BpyStruct>(
+    node: &N,
+    socket: T,
+) -> PyResult<NodeSocketOutput<S>> {
+    Python::with_gil(|py| {
+        let socket = node.to_py_any().getattr(py, "outputs")?.as_ref(py).get_item(socket.socket_index())?.into();
+        Ok(NodeSocketOutput { socket: S::from_py_any(socket)? })
+    })
 }
