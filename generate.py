@@ -219,6 +219,16 @@ class Enum:
         return self.rs_name
 
 @dataclass
+class EnumSet:
+    enum: Enum
+
+    def arg_type(self) -> str:
+        return f"HashSet<{self.enum.rs_name}>"
+
+    def result_type(self) -> str:
+        return f"HashSet<{self.enum.rs_name}>"
+
+@dataclass
 class Prop:
     pyid: str
     read_only: bool
@@ -371,7 +381,7 @@ class Collection:
             return self.collection_type.result_type()
 
 
-SomeType = Union[Enum, String, Trait, Prim, Collection]
+SomeType = Union[EnumSet, Enum, String, Trait, Prim, Collection]
 
 # Utility functions
 
@@ -551,7 +561,11 @@ def determine_prop_type(prop: rna_info.InfoPropertyRNA) -> SomeType:
     assert prop.array_length == 0
     if prop.type == "enum":
         enum = enum_by_ptr[prop.enum_pointer]
-        return enum
+        # Denotes enum set for some reason
+        if prop.is_enum_flag:
+            return EnumSet(enum)
+        else:
+            return enum
     elif prop.type == "string":
         return String()
     elif prop.type == "pointer":
@@ -669,7 +683,15 @@ nodes.functions = [f for f in nodes.functions if f.pyid != "new"]
 # TODO save the old one for below
 
 # Make concrete versions for each
-NODE_TYPES: List[str] = ["Shader", "Geometry", "Texture", "Compositor"]
+NODE_TYPES: List[str] = ["Compositor", "Geometry", "Shader", "Texture"]
+
+NODE_SUB_TYPES: Dict[str, List[str]] = {
+    # So-called 'Function' nodes can be used in geometry node trees
+    "Compositor": ["NodeGroupInput", "NodeGroupOutput"],
+    "Geometry": ["FunctionNode", "NodeGroupInput", "NodeGroupOutput"],
+    "Shader": ["NodeGroupInput", "NodeGroupOutput"],
+    "Texture": ["NodeGroupInput", "NodeGroupOutput"],
+}
 
 for node_type in NODE_TYPES:
     pyid = f"{node_type}Nodes"
@@ -747,16 +769,23 @@ for ignore in IGNORE_ARRAY_LENGTHS:
     prop.prop_type.array_length = -1
 
 # Also make some shared nodes available to all XNodeTrees
-
-node_group_input = class_by_pyid["NodeGroupInput"]
-node_group_output = class_by_pyid["NodeGroupOutput"]
+# This is a hack
 for node_type in NODE_TYPES:
     node_name = f"{node_type}Node"
     node = class_by_pyid[node_name]
-    node.concrete_impl_pyids.append(node_group_input.pyid)
-    node.concrete_impl_pyids.append(node_group_output.pyid)
-    node_group_input.trait_pyids.append(node_name)
-    node_group_output.trait_pyids.append(node_name)
+    sub_types = NODE_SUB_TYPES[node_type]
+    expanded_sub_types = []
+    for sub_type in sub_types:
+        cl = class_by_pyid[sub_type]
+        if len(cl.concrete_impl_pyids) > 0:
+            # We're a super class node
+            expanded_sub_types.extend(cl.concrete_impl_pyids)
+        else:
+            # We're a real node
+            expanded_sub_types.append(sub_type)
+    for sub_type in expanded_sub_types:
+        node.concrete_impl_pyids.append(sub_type)
+        class_by_pyid[sub_type].trait_pyids.append(node_name)
 
 # Pull node socket information
 
@@ -773,10 +802,18 @@ for node_type in NODE_TYPES:
         node_tree = bpy.context.scene.node_tree
     else:
         node_tree = bpy.data.node_groups.new(node_tree_type, node_tree_type)
-    # Handle each node type for that node tree
+    # Collect concrete node classes
+    concrete_nodes = []
     for node_type in super_node.concrete_impl_pyids:
         if "CustomGroup" in node_type:
-            continue
+            # TODO this is useless, the RBR shader nodes aren't showing up in BuildRNAInfo
+            custom_group = class_by_pyid[node_type]
+            concrete_nodes.extend(custom_group.concrete_impl_pyids)
+            print(custom_group.concrete_impl_pyids)
+        else:
+            concrete_nodes.append(node_type)
+    # Handle each node type for that node tree
+    for node_type in concrete_nodes:
         # Make the node
         node = node_tree.nodes.new(node_type)
         # Pull socket information about the node
@@ -797,6 +834,7 @@ for node_type in NODE_TYPES:
                 else:
                     sockets[socket_type] = [v]
             # fixup duplicate node socket names
+            # TODO make the suffix more usefully distinguish them!
             for ty in sockets:
               vals = sockets[ty]
               seen = set()
@@ -828,6 +866,8 @@ def walk_some_type(some_type: SomeType) -> None:
         ptr = some_type.ptr
         enum = enum_by_ptr[ptr] 
         reachable_types[ptr] = enum
+    elif isinstance(some_type, EnumSet):
+        walk_some_type(some_type.enum)
     elif isinstance(some_type, Trait):
         pyid = some_type.pyid
         trait = class_by_pyid[pyid] 
@@ -840,6 +880,12 @@ def walk_some_type(some_type: SomeType) -> None:
             walk_trait(col_type)
         item_type = some_type.item_type
         walk_trait(item_type)
+    elif isinstance(some_type, String):
+        return
+    elif isinstance(some_type, Prim):
+        return
+    else:
+        raise NotImplementedError("missing case", type(some_type))
 
 
 def walk_prop(prop: Prop) -> None:
@@ -875,13 +921,9 @@ walk_trait(blend_data)
 context = class_by_pyid["Context"]
 walk_trait(context)
 
-# TODO make TypeDirectedPair take the function name? helps locating Nodes.new(&str) -> Node
-# TODO shader nodes and trees
-# TODO node get_type==CUSTOM is incorrect
-# TODO the curve situation
-# TODO UnknownType??
-
+######################################################################
 # Generate rust
+######################################################################
 
 def generate(file: Optional[TextIO]) -> None:
     def write(s: str = "") -> None:
@@ -917,7 +959,7 @@ def generate(file: Optional[TextIO]) -> None:
         write(f"}}")
 
     def def_enum(enum: Enum) -> None:
-        write(f"#[derive(Clone, Copy, Debug, PartialEq)]")
+        write(f"#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]")
         write(f"pub enum {enum.rs_name} {{")
         for item in enum.items:
             write(f"    {item.rs_name()},")
@@ -957,12 +999,10 @@ def generate(file: Optional[TextIO]) -> None:
         write(f"}}")
 
     def make_indexed_node(trait: Trait) -> None:
-        write(f"impl IndexedNode for {trait.pyid} {{")
         for socket_type in trait.node_socket_inputs.keys():
-            write(f"    type Input{socket_type} = {trait.pyid}Input{socket_type};")
+            write(f"impl HasInputSocket<{trait.pyid}Input{socket_type}> for {trait.pyid} {{}}")
         for socket_type in trait.node_socket_outputs.keys():
-            write(f"    type Output{socket_type} = {trait.pyid}Output{socket_type};")
-        write(f"}}")
+            write(f"impl HasOutputSocket<{trait.pyid}Output{socket_type}> for {trait.pyid} {{}}")
 
     def make_socket_enums(inout: str, socket_infos: Dict[str, List[SocketInfo]]) -> None:
         for typ, sockets in socket_infos.items():
@@ -973,6 +1013,7 @@ def generate(file: Optional[TextIO]) -> None:
                 write(f"    {socket.rust_name()},")
             write(f"}}")
             write(f"impl IndexedNodeSocket for {name} {{")
+            write(f"    type SocketType = {typ};")
             write(f"    fn socket_index(self) -> usize {{")
             write(f"        match self {{")
             for socket in sockets:
@@ -990,7 +1031,7 @@ def generate(file: Optional[TextIO]) -> None:
         write(f"        }})")
         write(f"    }}")
         if not prop.read_only:
-            write(f"    {pub}fn set_{prop.pyid}(&mut self, v: {prop.arg_type()}) -> PyResult<()> {{")
+            write(f"    {pub}fn set_{prop.pyid}(&self, v: {prop.arg_type()}) -> PyResult<()> {{")
             write(f"        Python::with_gil(|py| {{")
             write(f"            self.to_py_any().setattr(py, \"{prop.pyid}\", v.to_object(py))")
             write(f"        }})")
@@ -1148,6 +1189,7 @@ def generate(file: Optional[TextIO]) -> None:
 
     write(f"// THIS MODULE IS AUTOGENERATED")
     write()
+    write(f"use std::collections::HashSet;")
     write(f"use pyo3::exceptions::*;")
     write(f"use pyo3::prelude::*;")
     write(f"use pyo3::types::{{PyDict, PyList}};")
@@ -1156,18 +1198,6 @@ def generate(file: Optional[TextIO]) -> None:
     write()
 
     write(f"")
-
-    write(f"pub trait IndexedNode: BpyStruct where Self: Sized {{")
-    for socket_pyid in node_socket_pyids:
-        write(f"    type Input{socket_pyid}: IndexedNodeSocket = NoSockets;")
-        write(f"    fn get_input_{camel_case_to_snake_case(socket_pyid)}(&self, socket: Self::Input{socket_pyid}) -> PyResult<NodeSocketInput<{socket_pyid}>> {{")
-        write(f"        unsafe_get_input_socket(self, socket)")
-        write(f"    }}")
-        write(f"    type Output{socket_pyid}: IndexedNodeSocket = NoSockets;")
-        write(f"    fn get_output_{camel_case_to_snake_case(socket_pyid)}(&self, socket: Self::Output{socket_pyid}) -> PyResult<NodeSocketOutput<{socket_pyid}>> {{")
-        write(f"        unsafe_get_output_socket(self, socket)")
-        write(f"    }}")
-    write(f"}}")
 
     for ty in reachable_types.values():
         write()
