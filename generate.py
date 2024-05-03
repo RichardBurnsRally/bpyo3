@@ -292,7 +292,10 @@ class SocketInfo:
     def rust_name(self) -> str:
         n = self.full_name.replace(" ", "").replace("-", "")
         s = self.suffix if self.suffix is not None else ""
-        return f"{n}{s}"
+        r = f"{n}{s}"
+        if r[0].isdigit():
+            r = "_" + r
+        return r
 
 @dataclass
 class Trait:
