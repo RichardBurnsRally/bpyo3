@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-pyo3 = { version = "0.20" }
+pyo3 = { version = "0.20", features = ["abi3-py39"] }
