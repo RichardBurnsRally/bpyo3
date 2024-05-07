@@ -108,6 +108,17 @@ CURVE_PAIR = TypeDirectedPair(
     ],
 )
 
+LIGHT_PAIR = TypeDirectedPair(
+    trait_type="Light",
+    items_type="LightTypeItems",
+    items=[
+        TypeDirectedItem("PointLight", "Point"),
+        TypeDirectedItem("SunLight", "Sun"),
+        TypeDirectedItem("SpotLight", "Spot"),
+        TypeDirectedItem("AreaLight", "Area"),
+    ],
+)
+
 OBJECT_MODIFIER_PAIR = TypeDirectedPair(
     trait_type="Modifier",
     items_type="ObjectModifierTypeItems",
@@ -186,6 +197,7 @@ NODE_TREES_NEW_PAIR = TypeDirectedPair(
 TYPE_DIRECTED_PAIRS: List[TypeDirectedPair] = [
     ATTRIBUTE_PAIR,
     CURVE_PAIR,
+    LIGHT_PAIR,
     OBJECT_MODIFIER_PAIR,
     NODE_TREES_NEW_PAIR,
 ]
@@ -247,11 +259,12 @@ class Prop:
 class Arg:
     pyid: str
     is_required: bool
+    is_never_none: bool
     typ: SomeType
 
     def arg_type(self) -> str:
         ty = self.typ.arg_type()
-        return ty if self.is_required else "Option<" + ty + ">"
+        return ty if self.is_required and self.is_never_none else "Option<" + ty + ">"
 
 @dataclass
 class TypeDirectedOverride:
@@ -337,6 +350,7 @@ class PrimInt:
 class Prim:
     ty: Union[PrimBool, PrimFloat, PrimInt]
     array_length: int
+    outer_vec: bool
 
     def rs_name(self) -> str:
         if isinstance(self.ty, PrimBool):
@@ -349,7 +363,9 @@ class Prim:
             raise NotImplementedError
 
     def arg_type(self) -> str:
-        if self.array_length == -1:
+        if self.outer_vec:
+            return f"Vec<[{self.rs_name()}; {self.array_length}]>"
+        elif self.array_length == -1:
             return f"Vec<{self.rs_name()}>"
         elif self.array_length == 0:
             return self.rs_name()
@@ -409,7 +425,10 @@ def py_prim_type(prop: rna_info.InfoPropertyRNA) -> Optional[Prim]:
         ty = PrimInt()
     if ty is None:
         return None
-    return Prim(ty, prop.array_length)
+    # This is a horrible hack
+    (x, y, _z) = prop.array_dimensions
+    outer_vec = x == 1 and y > 1
+    return Prim(ty, prop.array_length, outer_vec)
 
 ################################################################################
 # Collect info
@@ -490,6 +509,16 @@ for ptr in enum_by_ptr:
         break
 else:
     raise NotImplementedError("missing BlendDataNodeTreesNewType")
+
+for ptr in enum_by_ptr:
+    enum = enum_by_ptr[ptr]
+    if enum.rs_name == "ColorManagedViewSettingsViewTransform":
+        enum.items = [
+            EnumItem("Standard", is_already_camel_case=True),
+        ]
+        break
+else:
+    raise NotImplementedError("missing ColorManagedViewSettingsViewTransform")
 
 # all structs, by identifier
 py_struct_by_identifier = dict()
@@ -653,6 +682,9 @@ def fill_functions(trait: Trait) -> None:
             args.append(Arg(
                 pyid=arg.identifier,
                 is_required=arg.is_required,
+                # horrific hack, but arg.is_never_none is often false when it
+                # should be true
+                is_never_none="or None" not in arg.description,
                 typ=arg_type,
             ))
         return_types = []
@@ -709,6 +741,7 @@ for node_type in NODE_TYPES:
             args=[Arg(
                 pyid="type",
                 is_required=True,
+                is_never_none=True,
                 typ=String(),
             )],
             return_types=[String()],
@@ -1181,6 +1214,7 @@ def generate(file: Optional[TextIO]) -> None:
         write()
 
     def write_struct(trait: Trait) -> None:
+        write(f"#[derive(Clone)]")
         write(f"pub struct {trait.pyid}(pub Py<PyAny>);")
         impl_struct(trait)
         for trait_pyid in trait.trait_pyids:
