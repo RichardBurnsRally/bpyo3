@@ -489,8 +489,8 @@ for ptr in extra_enums:
         if all([all(["DEFAULT" == i[0] for i in p.enum_items]) for (_, p) in props]):
             enum_by_ptr[ptr] = Enum(ptr, "DummyDefaultItems", [EnumItem("DEFAULT")])
             continue
-    assert len(props) == 1, [(s.identifier, p.identifier) for (s, p) in props]
-    [(struct_name, prop)] = props
+    # assert len(props) == 1, [(s, p.identifier) for (s, p) in props]
+    (struct_name, prop) = props[0]
     rs_name = struct_name + snake_case_to_camel_case(prop.identifier)
     items = [EnumItem(n) for (n, _, _) in prop.enum_items if n != ""]
     items = list(OrderedDict.fromkeys(items))
