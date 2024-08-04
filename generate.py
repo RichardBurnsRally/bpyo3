@@ -976,8 +976,8 @@ def generate(file: Optional[TextIO]) -> None:
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl<'a> FromPyObject<'a> for {trait.pyid} {{")
-        write(f"    fn extract(ob: &'a PyAny) -> PyResult<Self> {{")
+        write(f"impl<'py> FromPyObject<'py> for {trait.pyid} {{")
+        write(f"    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {{")
         write(f"        Ok(Self(ob.extract()?))")
         write(f"    }}")
         write(f"}}")
@@ -1011,8 +1011,8 @@ def generate(file: Optional[TextIO]) -> None:
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl<'a> FromPyObject<'a> for {enum.rs_name} {{")
-        write(f"    fn extract(ob: &'a PyAny) -> PyResult<Self> {{")
+        write(f"impl<'py> FromPyObject<'py> for {enum.rs_name} {{")
+        write(f"    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {{")
         write(f"        let str = ob.extract()?;")
         write(f"        match str {{")
         for item in enum.items:
@@ -1288,10 +1288,10 @@ def generate(file: Optional[TextIO]) -> None:
                 write(f"        }}")
                 write(f"    }}")
                 write(f"}}")
-                write(f"impl<'a> FromPyObject<'a> for Some{trait.pyid} {{")
-                write(f"    fn extract(ob: &'a PyAny) -> PyResult<Self> {{")
-                write(f"        let tyname = ob.get_type().name()?;")
-                write(f"        match tyname {{")
+                write(f"impl<'py> FromPyObject<'py> for Some{trait.pyid} {{")
+                write(f"    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {{")
+                write(f"        let ty = ob.get_type();")
+                write(f"        match ty.name()?.as_ref() {{")
                 for item in trait.concrete_impl_pyids:
                     write(f"            \"{item}\" => Ok(Self::{item}(ob.extract()?)),")
                 write(f"            _ => Err(PyValueError::new_err(\"invalid {trait.pyid}\")),")
