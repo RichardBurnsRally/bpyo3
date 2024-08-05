@@ -17,7 +17,7 @@ pub struct Bpy(Py<PyAny>);
 impl Bpy {
     pub fn import() -> PyResult<Bpy> {
         Python::with_gil(|py| {
-            let bpy = PyModule::import(py, "bpy")?.into();
+            let bpy = PyModule::import_bound(py, "bpy")?.into();
             Ok(Bpy(bpy))
         })
     }

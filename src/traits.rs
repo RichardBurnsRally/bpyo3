@@ -1,7 +1,6 @@
 use std::marker::PhantomData;
 
 use pyo3::prelude::*;
-use pyo3::types::PyDict;
 use pyo3::types::PyList;
 use pyo3::exceptions::{PyRuntimeError, PyTypeError};
 
@@ -19,7 +18,7 @@ pub trait BpyStruct: ToPyObject {
 
     fn from_py_any(raw: Py<PyAny>) -> PyResult<Self> where Self: Sized {
         Python::with_gil(|py| {
-            let typ = raw.as_ref(py).get_type().name()?.to_string();
+            let typ = raw.bind(py).get_type().name()?.to_string();
             if Self::PYTHON_TYPE != typ {
                 // TODO don't panic
                 panic!("{:?}", PyTypeError::new_err(format!("Expected type '{}' but got '{}'", Self::PYTHON_TYPE, typ)));
@@ -33,7 +32,7 @@ pub trait BpyStruct: ToPyObject {
     fn set_prop<V: ToPyObject>(&self, key: &str, value: V) -> PyResult<()> {
         Python::with_gil(|py| {
             let obj = self.to_object(py);
-            obj.as_ref(py).set_item(key, value)?;
+            obj.bind(py).set_item(key, value)?;
             Ok(())
         })
     }
@@ -46,8 +45,8 @@ pub trait HasBpyPropCollectionTargets {
 
 pub trait BpyPropCollectionTarget {
     fn attribute_name(&self) -> String;
-    fn to_pylist<'a>(&self, py: Python<'a>) -> &'a PyList;
-    fn set_from_pylist(&mut self, py: &PyList) -> PyResult<()>;
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList>;
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()>;
 }
 
 pub trait IsBpyPropCollection: BpyStruct {
@@ -64,7 +63,7 @@ pub trait IsBpyPropCollection: BpyStruct {
 
     fn len(&self) -> PyResult<usize> {
         Python::with_gil(|py| {
-            let builtins = PyModule::import(py, "builtins")?;
+            let builtins = PyModule::import_bound(py, "builtins")?;
             builtins.call_method1("len", (self.to_py_any(),))?.extract()
         })
     }
@@ -73,7 +72,7 @@ pub trait IsBpyPropCollection: BpyStruct {
         Python::with_gil(|py| {
             let attr = target.attribute_name();
             let arr = target.to_pylist(py);
-            self.to_py_any().call_method1(py, "foreach_set", (&attr, arr)).map_err(|e| {
+            self.to_py_any().call_method1(py, "foreach_set", (&attr, &arr)).map_err(|e| {
                 PyRuntimeError::new_err(format!("BpyPropCollection::foreach_set {attr}: {e}"))
             })?;
             Ok(())
@@ -84,7 +83,7 @@ pub trait IsBpyPropCollection: BpyStruct {
         Python::with_gil(|py| {
             let attr = target.attribute_name();
             let arr = target.to_pylist(py);
-            self.to_py_any().call_method1(py, "foreach_get", (&attr, arr)).map_err(|e| {
+            self.to_py_any().call_method1(py, "foreach_get", (&attr, &arr)).map_err(|e| {
                 PyRuntimeError::new_err(format!("BpyPropCollection::foreach_get {attr}: {e}"))
             })?;
             target.set_from_pylist(arr)?;
@@ -95,8 +94,8 @@ pub trait IsBpyPropCollection: BpyStruct {
 
 pub struct BpyPropCollection<A>(PhantomData<A>, Py<PyAny>);
 
-impl<'a, A> FromPyObject<'a> for BpyPropCollection<A> {
-    fn extract(ob: &'a PyAny) -> PyResult<Self> {
+impl<'py, A> FromPyObject<'py> for BpyPropCollection<A> {
+    fn extract(ob: &'py PyAny) -> PyResult<Self> {
         Ok(Self(PhantomData, ob.extract()?))
     }
 }
@@ -130,7 +129,7 @@ where
     fn get_input(&self, socket: S) -> PyResult<S::SocketType> {
         Python::with_gil(|py| {
             let inputs = self.to_py_any().getattr(py, "inputs")?;
-            let socket = inputs.as_ref(py).get_item(socket.socket_index())?;
+            let socket = inputs.bind(py).get_item(socket.socket_index())?;
             Ok(S::SocketType::unchecked_from_py_any(socket.into()))
         })
     }
@@ -144,7 +143,7 @@ where
     fn get_output(&self, socket: S) -> PyResult<S::SocketType> {
         Python::with_gil(|py| {
             let outputs = self.to_py_any().getattr(py, "outputs")?;
-            let socket = outputs.as_ref(py).get_item(socket.socket_index())?;
+            let socket = outputs.bind(py).get_item(socket.socket_index())?;
             Ok(S::SocketType::unchecked_from_py_any(socket.into()))
         })
     }

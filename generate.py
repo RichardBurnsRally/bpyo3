@@ -1013,8 +1013,8 @@ def generate(file: Optional[TextIO]) -> None:
 
         write(f"impl<'py> FromPyObject<'py> for {enum.rs_name} {{")
         write(f"    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {{")
-        write(f"        let str = ob.extract()?;")
-        write(f"        match str {{")
+        write(f"        let str = ob.extract::<PyBackedStr>()?;")
+        write(f"        match &*str {{")
         for item in enum.items:
             write(f"            \"{item.pyid}\" => Ok(Self::{item.rs_name()}),")
         write(f"            _ => Err(PyValueError::new_err(\"invalid {enum.rs_name}\")),")
@@ -1101,7 +1101,7 @@ def generate(file: Optional[TextIO]) -> None:
                     continue
                 write(f"                {sanitise_rs_arg(arg.pyid)}.to_object(py),")
         write(f"            );")
-        write(f"            let kwargs = PyDict::new(py);")
+        write(f"            let kwargs = PyDict::new_bound(py);")
         for (i, arg) in enumerate(function.args):
             if not arg.is_required:
                 if tdo is not None and tdo.arg_index == i:
@@ -1109,7 +1109,7 @@ def generate(file: Optional[TextIO]) -> None:
                 write(f"            if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{")
                 write(f"                kwargs.set_item(\"{arg.pyid}\", v.to_object(py))?;")
                 write(f"            }}")
-        write(f"            let result = self.to_py_any().call_method(py, \"{function.pyid}\", args, Some(kwargs))?;")
+        write(f"            let result = self.to_py_any().call_method_bound(py, \"{function.pyid}\", args, Some(&kwargs))?;")
         if function.return_type() == "()":
             write(f"            Ok(())")
         elif tdo is not None:
@@ -1168,7 +1168,7 @@ def generate(file: Optional[TextIO]) -> None:
                 write(f"        }}")
             write(f"    }}")
 
-            write(f"    fn to_pylist<'a>(&self, py: Python<'a>) -> &'a PyList {{")
+            write(f"    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {{")
             if len(props) == 0:
                 write(f"        panic!(\"should be impossible\")")
             else:
@@ -1178,16 +1178,16 @@ def generate(file: Optional[TextIO]) -> None:
                     prim_type = prop.prop_type
                     assert isinstance(prim_type, Prim)
                     if prim_type.array_length <= 0:
-                        write(f"            Self::{rs_name}(v) => PyList::new(py, v),")
+                        write(f"            Self::{rs_name}(v) => PyList::new_bound(py, v),")
                     else:
                         write(f"            Self::{rs_name}(v) => {{")
                         write(f"                let v: Vec<{prim_type.rs_name()}> = v.iter().flat_map(|v| *v).collect();")
-                        write(f"                PyList::new(py, v)")
+                        write(f"                PyList::new_bound(py, v)")
                         write(f"            }},")
                 write(f"        }}")
             write(f"    }}")
 
-            write(f"    fn set_from_pylist(&mut self, py: &PyList) -> PyResult<()> {{")
+            write(f"    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {{")
             if len(props) == 0:
                 write(f"        panic!(\"should be impossible\")")
             else:
@@ -1230,6 +1230,7 @@ def generate(file: Optional[TextIO]) -> None:
     write(f"use pyo3::exceptions::*;")
     write(f"use pyo3::prelude::*;")
     write(f"use pyo3::types::{{PyDict, PyList}};")
+    write(f"use pyo3::pybacked::PyBackedStr;")
     write()
     write(f"use crate::traits::*;")
     write()
