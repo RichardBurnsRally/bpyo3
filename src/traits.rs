@@ -95,8 +95,8 @@ pub trait IsBpyPropCollection: BpyStruct {
 pub struct BpyPropCollection<A>(PhantomData<A>, Py<PyAny>);
 
 impl<'py, A> FromPyObject<'py> for BpyPropCollection<A> {
-    fn extract(ob: &'py PyAny) -> PyResult<Self> {
-        Ok(Self(PhantomData, ob.extract()?))
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(PhantomData, FromPyObject::extract_bound(ob)?))
     }
 }
 

@@ -5501,7 +5501,7 @@ impl ToPyObject for SomeID {
 impl<'py> FromPyObject<'py> for SomeID {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "ParticleSettings" => Ok(Self::ParticleSettings(ob.extract()?)),
             "PointLight" => Ok(Self::PointLight(ob.extract()?)),
             "SpotLight" => Ok(Self::SpotLight(ob.extract()?)),
@@ -12679,7 +12679,7 @@ impl ToPyObject for SomeFModifier {
 impl<'py> FromPyObject<'py> for SomeFModifier {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "FModifierGenerator" => Ok(Self::FModifierGenerator(ob.extract()?)),
             "FModifierCycles" => Ok(Self::FModifierCycles(ob.extract()?)),
             "FModifierLimits" => Ok(Self::FModifierLimits(ob.extract()?)),
@@ -15436,7 +15436,7 @@ impl ToPyObject for SomeNodeTree {
 impl<'py> FromPyObject<'py> for SomeNodeTree {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "CompositorNodeTree" => Ok(Self::CompositorNodeTree(ob.extract()?)),
             "GeometryNodeTree" => Ok(Self::GeometryNodeTree(ob.extract()?)),
             "TextureNodeTree" => Ok(Self::TextureNodeTree(ob.extract()?)),
@@ -16049,7 +16049,7 @@ impl ToPyObject for SomeNodeSocket {
 impl<'py> FromPyObject<'py> for SomeNodeSocket {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "NodeSocketVector" => Ok(Self::NodeSocketVector(ob.extract()?)),
             "NodeSocketShader" => Ok(Self::NodeSocketShader(ob.extract()?)),
             "NodeSocketFloatFactor" => Ok(Self::NodeSocketFloatFactor(ob.extract()?)),
@@ -17808,7 +17808,7 @@ impl ToPyObject for SomeNode {
 impl<'py> FromPyObject<'py> for SomeNode {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "NodeCustomGroup" => Ok(Self::NodeCustomGroup(ob.extract()?)),
             "TextureNodeDecompose" => Ok(Self::TextureNodeDecompose(ob.extract()?)),
             "TextureNodeTexClouds" => Ok(Self::TextureNodeTexClouds(ob.extract()?)),
@@ -26006,7 +26006,7 @@ impl ToPyObject for SomeConstraint {
 impl<'py> FromPyObject<'py> for SomeConstraint {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "ChildOfConstraint" => Ok(Self::ChildOfConstraint(ob.extract()?)),
             "CameraSolverConstraint" => Ok(Self::CameraSolverConstraint(ob.extract()?)),
             "FloorConstraint" => Ok(Self::FloorConstraint(ob.extract()?)),
@@ -37767,7 +37767,7 @@ impl ToPyObject for SomePropertyGroup {
 impl<'py> FromPyObject<'py> for SomePropertyGroup {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "RBRMaterialPicker" => Ok(Self::RBRMaterialPicker(ob.extract()?)),
             "RBRMaterialMap" => Ok(Self::RBRMaterialMap(ob.extract()?)),
             "RBRCameraSettings" => Ok(Self::RBRCameraSettings(ob.extract()?)),
@@ -55672,7 +55672,7 @@ impl ToPyObject for SomeTextureSlot {
 impl<'py> FromPyObject<'py> for SomeTextureSlot {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "BrushTextureSlot" => Ok(Self::BrushTextureSlot(ob.extract()?)),
             "ParticleSettingsTextureSlot" => Ok(Self::ParticleSettingsTextureSlot(ob.extract()?)),
             "LineStyleTextureSlot" => Ok(Self::LineStyleTextureSlot(ob.extract()?)),
@@ -56075,7 +56075,7 @@ impl ToPyObject for SomeTexture {
 impl<'py> FromPyObject<'py> for SomeTexture {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "CloudsTexture" => Ok(Self::CloudsTexture(ob.extract()?)),
             "VoronoiTexture" => Ok(Self::VoronoiTexture(ob.extract()?)),
             "MarbleTexture" => Ok(Self::MarbleTexture(ob.extract()?)),
@@ -63877,7 +63877,7 @@ impl ToPyObject for SomeFileSelectParams {
 impl<'py> FromPyObject<'py> for SomeFileSelectParams {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "FileAssetSelectParams" => Ok(Self::FileAssetSelectParams(ob.extract()?)),
             _ => Err(PyValueError::new_err("invalid FileSelectParams")),
         }
@@ -65506,7 +65506,7 @@ impl ToPyObject for SomeNodeTreeInterfaceItem {
 impl<'py> FromPyObject<'py> for SomeNodeTreeInterfaceItem {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "NodeTreeInterfacePanel" => Ok(Self::NodeTreeInterfacePanel(ob.extract()?)),
             "NodeTreeInterfaceSocketRotation" => Ok(Self::NodeTreeInterfaceSocketRotation(ob.extract()?)),
             "NodeTreeInterfaceSocketFloat" => Ok(Self::NodeTreeInterfaceSocketFloat(ob.extract()?)),
@@ -66044,7 +66044,7 @@ impl ToPyObject for SomeNodeTreeInterfaceSocket {
 impl<'py> FromPyObject<'py> for SomeNodeTreeInterfaceSocket {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "NodeTreeInterfaceSocketRotation" => Ok(Self::NodeTreeInterfaceSocketRotation(ob.extract()?)),
             "NodeTreeInterfaceSocketFloat" => Ok(Self::NodeTreeInterfaceSocketFloat(ob.extract()?)),
             "NodeTreeInterfaceSocketIntPercentage" => Ok(Self::NodeTreeInterfaceSocketIntPercentage(ob.extract()?)),
@@ -72735,7 +72735,7 @@ impl ToPyObject for SomeSpace {
 impl<'py> FromPyObject<'py> for SomeSpace {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "SpaceGraphEditor" => Ok(Self::SpaceGraphEditor(ob.extract()?)),
             "SpaceClipEditor" => Ok(Self::SpaceClipEditor(ob.extract()?)),
             "SpaceDopeSheetEditor" => Ok(Self::SpaceDopeSheetEditor(ob.extract()?)),
@@ -84126,7 +84126,7 @@ impl ToPyObject for SomeViewerPathElem {
 impl<'py> FromPyObject<'py> for SomeViewerPathElem {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "RepeatZoneViewerPathElem" => Ok(Self::RepeatZoneViewerPathElem(ob.extract()?)),
             "ViewerNodeViewerPathElem" => Ok(Self::ViewerNodeViewerPathElem(ob.extract()?)),
             "SimulationZoneViewerPathElem" => Ok(Self::SimulationZoneViewerPathElem(ob.extract()?)),
@@ -92542,7 +92542,7 @@ impl ToPyObject for SomeLineStyleColorModifier {
 impl<'py> FromPyObject<'py> for SomeLineStyleColorModifier {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "LineStyleColorModifier_Material" => Ok(Self::LineStyleColorModifier_Material(ob.extract()?)),
             "LineStyleColorModifier_AlongStroke" => Ok(Self::LineStyleColorModifier_AlongStroke(ob.extract()?)),
             "LineStyleColorModifier_Noise" => Ok(Self::LineStyleColorModifier_Noise(ob.extract()?)),
@@ -92966,7 +92966,7 @@ impl ToPyObject for SomeLineStyleThicknessModifier {
 impl<'py> FromPyObject<'py> for SomeLineStyleThicknessModifier {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "LineStyleThicknessModifier_Tangent" => Ok(Self::LineStyleThicknessModifier_Tangent(ob.extract()?)),
             "LineStyleThicknessModifier_Material" => Ok(Self::LineStyleThicknessModifier_Material(ob.extract()?)),
             "LineStyleThicknessModifier_Calligraphy" => Ok(Self::LineStyleThicknessModifier_Calligraphy(ob.extract()?)),
@@ -96165,7 +96165,7 @@ impl ToPyObject for SomeLineStyleGeometryModifier {
 impl<'py> FromPyObject<'py> for SomeLineStyleGeometryModifier {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "LineStyleGeometryModifier_SpatialNoise" => Ok(Self::LineStyleGeometryModifier_SpatialNoise(ob.extract()?)),
             "LineStyleGeometryModifier_TipRemover" => Ok(Self::LineStyleGeometryModifier_TipRemover(ob.extract()?)),
             "LineStyleGeometryModifier_SinusDisplacement" => Ok(Self::LineStyleGeometryModifier_SinusDisplacement(ob.extract()?)),
@@ -97851,7 +97851,7 @@ impl ToPyObject for SomeLineStyleAlphaModifier {
 impl<'py> FromPyObject<'py> for SomeLineStyleAlphaModifier {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "LineStyleAlphaModifier_DistanceFromCamera" => Ok(Self::LineStyleAlphaModifier_DistanceFromCamera(ob.extract()?)),
             "LineStyleAlphaModifier_Tangent" => Ok(Self::LineStyleAlphaModifier_Tangent(ob.extract()?)),
             "LineStyleAlphaModifier_Noise" => Ok(Self::LineStyleAlphaModifier_Noise(ob.extract()?)),
@@ -106550,7 +106550,7 @@ impl ToPyObject for SomeBoidRule {
 impl<'py> FromPyObject<'py> for SomeBoidRule {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "BoidRuleFollowLeader" => Ok(Self::BoidRuleFollowLeader(ob.extract()?)),
             "BoidRuleAvoid" => Ok(Self::BoidRuleAvoid(ob.extract()?)),
             "BoidRuleAvoidCollision" => Ok(Self::BoidRuleAvoidCollision(ob.extract()?)),
@@ -109625,7 +109625,7 @@ impl ToPyObject for SomeModifier {
 impl<'py> FromPyObject<'py> for SomeModifier {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "CurveModifier" => Ok(Self::CurveModifier(ob.extract()?)),
             "SkinModifier" => Ok(Self::SkinModifier(ob.extract()?)),
             "WaveModifier" => Ok(Self::WaveModifier(ob.extract()?)),
@@ -165891,7 +165891,7 @@ impl ToPyObject for SomeAddonPreferences {
 impl<'py> FromPyObject<'py> for SomeAddonPreferences {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "CyclesPreferences" => Ok(Self::CyclesPreferences(ob.extract()?)),
             "GLTF_AddonPreferences" => Ok(Self::GLTF_AddonPreferences(ob.extract()?)),
             "RBRAddonPreferences" => Ok(Self::RBRAddonPreferences(ob.extract()?)),
@@ -175608,7 +175608,7 @@ impl ToPyObject for SomeGeometryNode {
 impl<'py> FromPyObject<'py> for SomeGeometryNode {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "GeometryNodeRotateInstances" => Ok(Self::GeometryNodeRotateInstances(ob.extract()?)),
             "GeometryNodeCurveSplineType" => Ok(Self::GeometryNodeCurveSplineType(ob.extract()?)),
             "GeometryNodeSeparateComponents" => Ok(Self::GeometryNodeSeparateComponents(ob.extract()?)),
@@ -212076,7 +212076,7 @@ impl ToPyObject for SomeShaderNode {
 impl<'py> FromPyObject<'py> for SomeShaderNode {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "ShaderNodeTexEnvironment" => Ok(Self::ShaderNodeTexEnvironment(ob.extract()?)),
             "ShaderNodeUVMap" => Ok(Self::ShaderNodeUVMap(ob.extract()?)),
             "ShaderNodeOutputLineStyle" => Ok(Self::ShaderNodeOutputLineStyle(ob.extract()?)),
@@ -228071,7 +228071,7 @@ impl ToPyObject for SomeSequence {
 impl<'py> FromPyObject<'py> for SomeSequence {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "MaskSequence" => Ok(Self::MaskSequence(ob.extract()?)),
             "SoundSequence" => Ok(Self::SoundSequence(ob.extract()?)),
             "MetaSequence" => Ok(Self::MetaSequence(ob.extract()?)),
@@ -228704,7 +228704,7 @@ impl ToPyObject for SomeSequenceModifier {
 impl<'py> FromPyObject<'py> for SomeSequenceModifier {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "HueCorrectModifier" => Ok(Self::HueCorrectModifier(ob.extract()?)),
             "CurvesModifier" => Ok(Self::CurvesModifier(ob.extract()?)),
             "SequencerTonemapModifierData" => Ok(Self::SequencerTonemapModifierData(ob.extract()?)),
@@ -229449,7 +229449,7 @@ impl ToPyObject for SomeSequenceColorBalanceData {
 impl<'py> FromPyObject<'py> for SomeSequenceColorBalanceData {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "SequenceColorBalance" => Ok(Self::SequenceColorBalance(ob.extract()?)),
             _ => Err(PyValueError::new_err("invalid SequenceColorBalanceData")),
         }
@@ -235700,7 +235700,7 @@ impl ToPyObject for SomeKeyingSetInfo {
 impl<'py> FromPyObject<'py> for SomeKeyingSetInfo {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "WholeCharacterSelected" => Ok(Self::WholeCharacterSelected(ob.extract()?)),
             "Available" => Ok(Self::Available(ob.extract()?)),
             "LocRotScaleCProp" => Ok(Self::LocRotScaleCProp(ob.extract()?)),
@@ -243097,7 +243097,7 @@ impl ToPyObject for SomeLight {
 impl<'py> FromPyObject<'py> for SomeLight {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "PointLight" => Ok(Self::PointLight(ob.extract()?)),
             "SpotLight" => Ok(Self::SpotLight(ob.extract()?)),
             "AreaLight" => Ok(Self::AreaLight(ob.extract()?)),
@@ -252732,7 +252732,7 @@ impl ToPyObject for SomeCurve {
 impl<'py> FromPyObject<'py> for SomeCurve {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "TextCurve" => Ok(Self::TextCurve(ob.extract()?)),
             "SurfaceCurve" => Ok(Self::SurfaceCurve(ob.extract()?)),
             "Curve" => Ok(Self::Curve(ob.extract()?)),
@@ -255727,7 +255727,7 @@ impl ToPyObject for SomeAttribute {
 impl<'py> FromPyObject<'py> for SomeAttribute {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "FloatVectorAttribute" => Ok(Self::FloatVectorAttribute(ob.extract()?)),
             "Int2Attribute" => Ok(Self::Int2Attribute(ob.extract()?)),
             "Float4x4Attribute" => Ok(Self::Float4x4Attribute(ob.extract()?)),
@@ -261914,7 +261914,7 @@ impl ToPyObject for SomeLightProbe {
 impl<'py> FromPyObject<'py> for SomeLightProbe {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "LightProbeVolume" => Ok(Self::LightProbeVolume(ob.extract()?)),
             "LightProbePlane" => Ok(Self::LightProbePlane(ob.extract()?)),
             "LightProbeSphere" => Ok(Self::LightProbeSphere(ob.extract()?)),
@@ -263095,7 +263095,7 @@ impl ToPyObject for SomeGpencilModifier {
 impl<'py> FromPyObject<'py> for SomeGpencilModifier {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "ShrinkwrapGpencilModifier" => Ok(Self::ShrinkwrapGpencilModifier(ob.extract()?)),
             "LatticeGpencilModifier" => Ok(Self::LatticeGpencilModifier(ob.extract()?)),
             "OpacityGpencilModifier" => Ok(Self::OpacityGpencilModifier(ob.extract()?)),
@@ -270902,7 +270902,7 @@ impl ToPyObject for SomeShaderFx {
 impl<'py> FromPyObject<'py> for SomeShaderFx {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "ShaderFxFlip" => Ok(Self::ShaderFxFlip(ob.extract()?)),
             "ShaderFxGlow" => Ok(Self::ShaderFxGlow(ob.extract()?)),
             "ShaderFxShadow" => Ok(Self::ShaderFxShadow(ob.extract()?)),
@@ -275881,7 +275881,7 @@ impl ToPyObject for SomeIKParam {
 impl<'py> FromPyObject<'py> for SomeIKParam {
     fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
         let ty = ob.get_type();
-        match ty.name()?.as_ref() {
+        match ty.name()?.extract::<String>()?.as_ref() {
             "Itasc" => Ok(Self::Itasc(ob.extract()?)),
             _ => Err(PyValueError::new_err("invalid IKParam")),
         }

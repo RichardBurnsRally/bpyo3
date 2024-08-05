@@ -1292,7 +1292,7 @@ def generate(file: Optional[TextIO]) -> None:
                 write(f"impl<'py> FromPyObject<'py> for Some{trait.pyid} {{")
                 write(f"    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {{")
                 write(f"        let ty = ob.get_type();")
-                write(f"        match ty.name()?.as_ref() {{")
+                write(f"        match ty.name()?.extract::<String>()?.as_ref() {{")
                 for item in trait.concrete_impl_pyids:
                     write(f"            \"{item}\" => Ok(Self::{item}(ob.extract()?)),")
                 write(f"            _ => Err(PyValueError::new_err(\"invalid {trait.pyid}\")),")
