@@ -2,7 +2,7 @@ use std::marker::PhantomData;
 
 use pyo3::prelude::*;
 use pyo3::types::PyList;
-use pyo3::exceptions::{PyRuntimeError, PyTypeError};
+use pyo3::exceptions::PyRuntimeError;
 
 use crate::NodeSocket;
 
@@ -18,14 +18,13 @@ pub trait BpyStruct: ToPyObject {
 
     fn from_py_any(raw: Py<PyAny>) -> PyResult<Self> where Self: Sized {
         Python::with_gil(|py| {
-            let typ = raw.bind(py).get_type().name()?.to_string();
-            if Self::PYTHON_TYPE != typ {
-                // TODO don't panic
-                panic!("{:?}", PyTypeError::new_err(format!("Expected type '{}' but got '{}'", Self::PYTHON_TYPE, typ)));
-                Err(PyTypeError::new_err(format!("Expected type '{}' but got '{}'", Self::PYTHON_TYPE, typ)))
-            } else {
+            //let typ = raw.bind(py).get_type().name()?.to_string();
+            //if Self::PYTHON_TYPE != typ {
+            //    panic!("{:?}", PyTypeError::new_err(format!("Expected type '{}' but got '{}'", Self::PYTHON_TYPE, &typ)));
+            //    Err(PyTypeError::new_err(format!("Expected type '{}' but got '{}'", Self::PYTHON_TYPE, &typ)))
+            //} else {
                 Ok(Self::unchecked_from_py_any(raw))
-            }
+            //}
         })
     }
 

@@ -194,12 +194,48 @@ NODE_TREES_NEW_PAIR = TypeDirectedPair(
     ],
 )
 
+OBJECT_CONSTRAINT_NEW_PAIR = TypeDirectedPair(
+    trait_type="Constraint",
+    items_type="ConstraintTypeItems",
+    items=[
+        TypeDirectedItem("CameraSolverConstraint", "CameraSolver"),
+        TypeDirectedItem("FollowTrackConstraint", "FollowTrack"),
+        TypeDirectedItem("ObjectSolverConstraint", "ObjectSolver"),
+        TypeDirectedItem("CopyLocationConstraint", "CopyLocation"),
+        TypeDirectedItem("CopyRotationConstraint", "CopyRotation"),
+        TypeDirectedItem("CopyScaleConstraint", "CopyScale"),
+        TypeDirectedItem("CopyTransformsConstraint", "CopyTransforms"),
+        TypeDirectedItem("LimitDistanceConstraint", "LimitDistance"),
+        TypeDirectedItem("LimitLocationConstraint", "LimitLocation"),
+        TypeDirectedItem("LimitRotationConstraint", "LimitRotation"),
+        TypeDirectedItem("LimitScaleConstraint", "LimitScale"),
+        TypeDirectedItem("MaintainVolumeConstraint", "MaintainVolume"),
+        TypeDirectedItem("TransformConstraint", "Transform"),
+        TypeDirectedItem("TransformCacheConstraint", "TransformCache"),
+        TypeDirectedItem("ClampToConstraint", "ClampTo"),
+        TypeDirectedItem("DampedTrackConstraint", "DampedTrack"),
+        TypeDirectedItem("KinematicConstraint", "Ik"),
+        TypeDirectedItem("LockedTrackConstraint", "LockedTrack"),
+        TypeDirectedItem("SplineIKConstraint", "SplineIk"),
+        TypeDirectedItem("StretchToConstraint", "StretchTo"),
+        TypeDirectedItem("TrackToConstraint", "TrackTo"),
+        TypeDirectedItem("ActionConstraint", "Action"),
+        TypeDirectedItem("ArmatureConstraint", "Armature"),
+        TypeDirectedItem("ChildOfConstraint", "ChildOf"),
+        TypeDirectedItem("FloorConstraint", "Floor"),
+        TypeDirectedItem("FollowPathConstraint", "FollowPath"),
+        TypeDirectedItem("PivotConstraint", "Pivot"),
+        TypeDirectedItem("ShrinkwrapConstraint", "Shrinkwrap"),
+    ],
+)
+
 TYPE_DIRECTED_PAIRS: List[TypeDirectedPair] = [
     ATTRIBUTE_PAIR,
     CURVE_PAIR,
     LIGHT_PAIR,
     OBJECT_MODIFIER_PAIR,
     NODE_TREES_NEW_PAIR,
+    OBJECT_CONSTRAINT_NEW_PAIR,
 ]
 
 # types and processed globals
@@ -267,6 +303,15 @@ class Arg:
         return ty if self.is_required and self.is_never_none else "Option<" + ty + ">"
 
 @dataclass
+class ReturnType:
+    typ: SomeType
+    is_never_none: bool = False
+
+    def result_type(self) -> str:
+        ty = self.typ.result_type()
+        return ty if self.is_never_none else "Option<" + ty + ">"
+
+@dataclass
 class TypeDirectedOverride:
     arg_index: int
     generic_type_param: str
@@ -278,7 +323,7 @@ class TypeDirectedOverride:
 class Function:
     pyid: str
     args: List[Arg]
-    return_types: List[SomeType]
+    return_types: List[ReturnType]
     type_directed_override: Optional[TypeDirectedOverride]
 
     def rs_name(self) -> str:
@@ -525,8 +570,8 @@ py_struct_by_identifier = dict()
 for key in py_structs:
     struct = py_structs[key]
     # skip operators
-    if "_OT_" in struct.identifier:
-        continue
+    #if "_OT_" in struct.identifier:
+    #    continue
     py_struct_by_identifier[struct.identifier] = struct
 
 # compute subclasses
@@ -627,6 +672,8 @@ def fill_props(trait: Trait) -> None:
     for prop in py_struct.properties:
         optional = not (prop.is_never_none or prop.default is not None or prop.is_readonly)
         prop_type = determine_prop_type(prop)
+        if trait.pyid == "Object" and prop.identifier == "constraints":
+            print(prop_type)
         trait.props.append(Prop(
             pyid=prop.identifier,
             read_only=prop.is_readonly,
@@ -648,8 +695,10 @@ def make_func_type_directed_pair(
     else:
         return
     for (i, return_type) in enumerate(func.return_types):
-        if isinstance(return_type, Trait):
-            if return_type.pyid == pair.trait_type:
+        if not return_type.is_never_none:
+            continue
+        if isinstance(return_type.typ, Trait):
+            if return_type.typ.pyid == pair.trait_type:
                 return_type_index = i
                 break
     else:
@@ -689,8 +738,11 @@ def fill_functions(trait: Trait) -> None:
             ))
         return_types = []
         for return_value in func.return_values:
-            ty = determine_prop_type(return_value)
-            return_types.append(ty)
+            typ = determine_prop_type(return_value)
+            return_types.append(ReturnType(
+                is_never_none="or None" not in return_value.description,
+                typ=typ,
+            ))
         func = Function(
             pyid=func.identifier,
             args=args,
@@ -744,7 +796,7 @@ for node_type in NODE_TYPES:
                 is_never_none=True,
                 typ=String(),
             )],
-            return_types=[String()],
+            return_types=[ReturnType(typ=String())],
             type_directed_override=TypeDirectedOverride(
                 arg_index=0,
                 return_index=0,
@@ -910,7 +962,10 @@ def walk_some_type(some_type: SomeType) -> None:
         walk_trait(trait)
     elif isinstance(some_type, Collection):
         col_type = some_type.collection_type
-        fake_id = "SomeTypeOfCollection" + some_type.item_type.pyid
+        if col_type is None:
+            fake_id = "SomeTypeOfCollection" + some_type.item_type.pyid
+        else:
+            fake_id = "SomeTypeOfCollection" + col_type.pyid
         reachable_types[fake_id] = some_type
         if col_type is not None:
             walk_trait(col_type)
@@ -931,7 +986,7 @@ def walk_function(func: Function) -> None:
     for arg in func.args:
         walk_some_type(arg.typ)
     for ty in func.return_types:
-        walk_some_type(ty)
+        walk_some_type(ty.typ)
 
 def walk_trait(trait: Trait) -> None:
     if trait.pyid in reachable_types:
