@@ -1,7 +1,7 @@
 from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Set, TextIO, Union
+from typing import Dict, List, Optional, Set, TextIO, Tuple, Union
 from collections import OrderedDict
 
 import bpy  # type: ignore
@@ -394,8 +394,7 @@ class PrimInt:
 @dataclass
 class Prim:
     ty: Union[PrimBool, PrimFloat, PrimInt]
-    array_length: int
-    outer_vec: bool
+    array_dimensions: Tuple[int, int, int]
 
     def rs_name(self) -> str:
         if isinstance(self.ty, PrimBool):
@@ -408,14 +407,17 @@ class Prim:
             raise NotImplementedError
 
     def arg_type(self) -> str:
-        if self.outer_vec:
-            return f"Vec<[{self.rs_name()}; {self.array_length}]>"
-        elif self.array_length == -1:
+        (x, y, _z) = self.array_dimensions
+        if x == 1 and y > 1:
+            return f"Vec<[{self.rs_name()}; {y}]>"
+        elif x == -1:
             return f"Vec<{self.rs_name()}>"
-        elif self.array_length == 0:
+        elif x == 0:
             return self.rs_name()
+        elif y > 0:
+            return f"[[{self.rs_name()}; {y}]; {x}]"
         else:
-            return f"[{self.rs_name()}; {self.array_length}]"
+            return f"[{self.rs_name()}; {x}]"
 
     def result_type(self) -> str:
         return self.arg_type()
@@ -447,6 +449,16 @@ class Collection:
 
 SomeType = Union[EnumSet, Enum, String, Trait, Prim, Collection]
 
+def type_sort_key(x: SomeType):
+    if isinstance(x, Enum):
+        return (1, x.rs_name)
+    elif isinstance(x, Trait):
+        return (2, x.pyid)
+    elif isinstance(x, Collection):
+        return (3, x.item_type.pyid)
+    else:
+        raise NotImplementedError
+
 # Utility functions
 
 def snake_case_to_camel_case(s: str) -> str:
@@ -470,10 +482,10 @@ def py_prim_type(prop: rna_info.InfoPropertyRNA) -> Optional[Prim]:
         ty = PrimInt()
     if ty is None:
         return None
-    # This is a horrible hack
-    (x, y, _z) = prop.array_dimensions
-    outer_vec = x == 1 and y > 1
-    return Prim(ty, prop.array_length, outer_vec)
+    array_dimensions = prop.array_dimensions
+    if len(array_dimensions) != 3:
+        array_dimensions = (0, 0, 0)
+    return Prim(ty, array_dimensions)
 
 ################################################################################
 # Collect info
@@ -854,7 +866,7 @@ for ignore in IGNORE_ARRAY_LENGTHS:
     prop = next(x for x in trait.props if x.pyid == ignore.prop_pyid)
     assert prop is not None
     assert isinstance(prop.prop_type, Prim)
-    prop.prop_type.array_length = -1
+    prop.prop_type.array_dimensions = (-1, 0, 0)
 
 # Also make some shared nodes available to all XNodeTrees
 # This is a hack
@@ -1191,7 +1203,7 @@ def generate(file: Optional[TextIO]) -> None:
             rs_name = snake_case_to_camel_case(prop.pyid)
             typ = prop.prop_type.arg_type()
             if isinstance(prop.prop_type, Prim):
-                if prop.prop_type.array_length == -1:
+                if prop.prop_type.array_dimensions == (-1, 0, 0):
                     typ = prop.prop_type.rs_name()
             write(f"    {rs_name}(Vec<{typ}>),")
         write(f"}}")
@@ -1200,7 +1212,7 @@ def generate(file: Optional[TextIO]) -> None:
             rs_name = snake_case_to_camel_case(prop.pyid)
             typ = prop.prop_type.arg_type()
             if isinstance(prop.prop_type, Prim):
-                if prop.prop_type.array_length == -1:
+                if prop.prop_type.array_dimensions == (-1, 0, 0):
                     typ = prop.prop_type.rs_name()
             write(f"    {rs_name}(Vec<{typ}>),")
         write(f"}}")
@@ -1232,13 +1244,16 @@ def generate(file: Optional[TextIO]) -> None:
                     rs_name = snake_case_to_camel_case(prop.pyid)
                     prim_type = prop.prop_type
                     assert isinstance(prim_type, Prim)
-                    if prim_type.array_length <= 0:
+                    (x, _y, _z) = prim_type.array_dimensions
+                    if x == 0:
                         write(f"            Self::{rs_name}(v) => PyList::new_bound(py, v),")
-                    else:
+                    elif prim_type.rs_name() == "bool":
                         write(f"            Self::{rs_name}(v) => {{")
                         write(f"                let v: Vec<{prim_type.rs_name()}> = v.iter().flat_map(|v| *v).collect();")
                         write(f"                PyList::new_bound(py, v)")
                         write(f"            }},")
+                    else:
+                        write(f"            Self::{rs_name}(v) => PyList::new_bound(py, bytemuck::cast_slice::<_, {prim_type.rs_name()}>(v)),")
                 write(f"        }}")
             write(f"    }}")
 
@@ -1253,11 +1268,15 @@ def generate(file: Optional[TextIO]) -> None:
                     assert isinstance(prim_type, Prim)
                     assert prim_type is not None
                     write(f"            Self::{rs_name}(v) => {{")
-                    if prim_type.array_length <= 0:
+                    (x, _y, _z) = prim_type.array_dimensions
+                    if x == 0:
                         write(f"                *v = py.extract()?;")
+                    elif prim_type.rs_name() == "bool":
+                        write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
+                        write(f"                *v = raw.into_iter().array_chunks::<{x}>().collect();")
                     else:
                         write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
-                        write(f"                *v = raw.into_iter().array_chunks::<{prim_type.array_length}>().collect();")
+                        write(f"                *v = bytemuck::cast_slice(&raw).to_vec();")
                     write(f"                Ok(())")
                     write(f"            }},")
                 write(f"        }}")
@@ -1286,13 +1305,14 @@ def generate(file: Optional[TextIO]) -> None:
     write(f"use pyo3::prelude::*;")
     write(f"use pyo3::types::{{PyDict, PyList}};")
     write(f"use pyo3::pybacked::PyBackedStr;")
+    write(f"use bytemuck;")
     write()
     write(f"use crate::traits::*;")
     write()
 
     write(f"")
 
-    for ty in reachable_types.values():
+    for ty in sorted(list(reachable_types.values()), key=type_sort_key):
         write()
         if isinstance(ty, Enum):
             enum = ty
@@ -1366,8 +1386,8 @@ def generate(file: Optional[TextIO]) -> None:
             write(f"impl IsBpyPropCollection for {struct_name} {{")
             write(f"    type Item = {item_name};")
             write(f"}}")
-            write()
 
+    write()
     for pair in TYPE_DIRECTED_PAIRS:
         for item in pair.items:
             write(f"impl IntoItems<{pair.items_type}> for {item.struct_name} {{")

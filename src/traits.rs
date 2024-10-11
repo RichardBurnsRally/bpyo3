@@ -2,7 +2,7 @@ use std::marker::PhantomData;
 
 use pyo3::prelude::*;
 use pyo3::types::PyList;
-use pyo3::exceptions::PyRuntimeError;
+use pyo3::exceptions::{PyIndexError, PyRuntimeError};
 
 use crate::NodeSocket;
 
@@ -56,6 +56,16 @@ pub trait IsBpyPropCollection: BpyStruct {
             match self.to_py_any().call_method1(py, "get", (key,))?.extract(py)? {
                 None => Ok(None),
                 Some(i) => Ok(Some(Self::Item::from_py_any(i)?)),
+            }
+        })
+    }
+
+    fn get_index(&self, index: usize) -> PyResult<Option<Self::Item>> {
+        Python::with_gil(|py| {
+            match self.to_py_any().call_method1(py, "__getitem__", (index,)) {
+                Ok(a) => Ok(Some(Self::Item::from_py_any(a.extract(py)?)?)),
+                Err(e) if e.is_instance_of::<PyIndexError>(py) => Ok(None),
+                Err(e) => Err(e),
             }
         })
     }
