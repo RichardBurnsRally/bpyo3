@@ -400,7 +400,7 @@ class Prim:
         if isinstance(self.ty, PrimBool):
             return "bool"
         elif isinstance(self.ty, PrimFloat):
-            return "f64"
+            return "f32"
         elif isinstance(self.ty, PrimInt):
             return "i64"
         else:
