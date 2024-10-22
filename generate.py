@@ -1353,13 +1353,13 @@ def generate(file: Optional[TextIO]) -> None:
             # SomeX types
             if trait.pyid in traits_reached_by_prop:
                 write(f"pub enum Some{trait.pyid} {{")
-                for impl in trait.concrete_impl_pyids:
+                for impl in sorted(trait.concrete_impl_pyids):
                     write(f"    {impl}({impl}),")
                 write(f"}}")
                 write(f"impl ToPyObject for Some{trait.pyid} {{")
                 write(f"    fn to_object(&self, py: Python<'_>) -> PyObject {{")
                 write(f"        match self {{")
-                for impl in trait.concrete_impl_pyids:
+                for impl in sorted(trait.concrete_impl_pyids):
                     write(f"            Self::{impl}(x) => x.to_object(py),")
                 write(f"        }}")
                 write(f"    }}")
@@ -1368,7 +1368,7 @@ def generate(file: Optional[TextIO]) -> None:
                 write(f"    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {{")
                 write(f"        let ty = ob.get_type();")
                 write(f"        match ty.name()?.extract::<String>()?.as_ref() {{")
-                for item in trait.concrete_impl_pyids:
+                for item in sorted(trait.concrete_impl_pyids):
                     write(f"            \"{item}\" => Ok(Self::{item}(ob.extract()?)),")
                 write(f"            _ => Err(PyValueError::new_err(\"invalid {trait.pyid}\")),")
                 write(f"        }}")
