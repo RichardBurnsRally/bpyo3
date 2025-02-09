@@ -772,6 +772,11 @@ for trait in class_by_pyid.values():
 class_by_pyid["ID"].concrete_impl_pyids.append("Curve")
 class_by_pyid["Curve"].concrete_impl_pyids.append("Curve")
 
+for prop in class_by_pyid["DepsgraphObjectInstance"].props:
+    if prop.pyid != "instance_object":
+        continue
+    prop.nullable = True
+
 # 1. make 'Nodes.new' type directed:
 # FROM > Nodes.new(typ_: &str) -> SomeNode;
 #   TO > ShaderNodes.new::<A: IsShaderNode>() -> A;

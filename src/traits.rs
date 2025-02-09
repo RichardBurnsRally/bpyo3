@@ -2,7 +2,7 @@ use std::marker::PhantomData;
 
 use pyo3::prelude::*;
 use pyo3::types::PyList;
-use pyo3::exceptions::{PyIndexError, PyRuntimeError};
+use pyo3::exceptions::{PyIndexError, PyRuntimeError, PyStopIteration};
 
 use crate::NodeSocket;
 
@@ -33,6 +33,26 @@ pub trait BpyStruct: ToPyObject {
             let obj = self.to_object(py);
             obj.bind(py).set_item(key, value)?;
             Ok(())
+        })
+    }
+}
+
+pub struct BpyPropCollectionIterator<A> {
+    phantom: PhantomData<A>,
+    iterator: Py<PyAny>,
+}
+
+impl<A: BpyStruct> Iterator for BpyPropCollectionIterator<A> {
+    type Item = A;
+    fn next(&mut self) -> Option<A> {
+        Python::with_gil(|py| {
+            match self.iterator.call_method0(py, "__next__") {
+                // TODO no unwrap
+                Ok(x) => Some(A::unchecked_from_py_any(x)),
+                Err(e) if e.is_instance_of::<PyStopIteration>(py) => None,
+                // TODO no panic
+                Err(e) => panic!("{e}"),
+            }
         })
     }
 }
@@ -75,6 +95,13 @@ pub trait IsBpyPropCollection: BpyStruct {
             let builtins = PyModule::import_bound(py, "builtins")?;
             builtins.call_method1("len", (self.to_py_any(),))?.extract()
         })
+    }
+
+    fn iter(&self) -> PyResult<BpyPropCollectionIterator<Self::Item>> {
+        let iterator = Python::with_gil(|py| {
+            self.to_py_any().call_method0(py, "__iter__")
+        })?;
+        Ok(BpyPropCollectionIterator { phantom: PhantomData, iterator })
     }
 
     fn foreach_set(&mut self, target: <Self::Item as HasBpyPropCollectionTargets>::SetTarget) -> PyResult<()> {

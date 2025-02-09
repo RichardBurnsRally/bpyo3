@@ -94686,7 +94686,7 @@ pub trait IsDepsgraphObjectInstance: BpyStruct {
             x.extract(py)
         })
     }
-    fn get_instance_object(&self) -> PyResult<Object> {
+    fn get_instance_object(&self) -> PyResult<Option<Object>> {
         Python::with_gil(|py| {
             let x = self.to_py_any().getattr(py, "instance_object")?;
             x.extract(py)
