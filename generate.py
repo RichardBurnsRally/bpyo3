@@ -537,6 +537,17 @@ for struct_key in py_structs:
                 extra_enums[arg.enum_pointer].append((struct_name, arg))
             else:
                 extra_enums[arg.enum_pointer] = [(struct_name, arg)]
+        for return_value in func.return_values:
+            if return_value.type != "enum":
+                continue
+            assert return_value.enum_pointer is not None, ("Null enum pointer!", struct.identifier, return_value.identifier)
+            if return_value.enum_pointer in enum_by_ptr:
+                continue
+            if return_value.enum_pointer in extra_enums:
+                extra_enums[return_value.enum_pointer].append((struct.identifier, return_value))
+            else:
+                extra_enums[return_value.enum_pointer] = [(struct.identifier, return_value)]
+
 for ptr in extra_enums:
     props = extra_enums[ptr]
     if len(props) > 1:
@@ -684,8 +695,6 @@ def fill_props(trait: Trait) -> None:
     for prop in py_struct.properties:
         optional = not (prop.is_never_none or prop.default is not None or prop.is_readonly)
         prop_type = determine_prop_type(prop)
-        if trait.pyid == "Object" and prop.identifier == "constraints":
-            print(prop_type)
         trait.props.append(Prop(
             pyid=prop.identifier,
             read_only=prop.is_readonly,
@@ -914,7 +923,6 @@ for node_type in NODE_TYPES:
             # TODO this is useless, the RBR shader nodes aren't showing up in BuildRNAInfo
             custom_group = class_by_pyid[node_type]
             concrete_nodes.extend(custom_group.concrete_impl_pyids)
-            print(custom_group.concrete_impl_pyids)
         else:
             concrete_nodes.append(node_type)
     # Handle each node type for that node tree
