@@ -674,14 +674,19 @@ def determine_prop_type(prop: rna_info.InfoPropertyRNA) -> SomeType:
             traits_reached_by_prop.add(trait.pyid)
         return trait
     elif prop.type == "collection":
-        item_type_pyid = prop.fixed_type.identifier
-        item_type = class_by_pyid[item_type_pyid]
-        if len(item_type.concrete_impl_pyids):
-            traits_reached_by_prop.add(item_type.pyid)
         collection_type = None
         if prop.collection_type is not None:
             collection_type = class_by_pyid[prop.collection_type.identifier]
-        collection_target_pyids.add(item_type_pyid)
+        if prop.fixed_type is None:
+            # hack for RBR addon CollectionProperty not having fixed_type
+            print(f"Warning: {prop.identifier} has no fixed_type")
+            item_type = class_by_pyid["ID"]
+        else:
+            item_type_pyid = prop.fixed_type.identifier
+            collection_target_pyids.add(item_type_pyid)
+            item_type = class_by_pyid[item_type_pyid]
+            if len(item_type.concrete_impl_pyids):
+                traits_reached_by_prop.add(item_type.pyid)
         return Collection(
             collection_type=collection_type,
             item_type=item_type,

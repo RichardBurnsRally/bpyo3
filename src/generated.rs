@@ -36659,6 +36659,1357 @@ impl IntoPy<Py<PyAny>> for ProportionalFalloffItems {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRAddonPreferencesLanguage {
+    En,
+}
+impl RBRAddonPreferencesLanguage {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::En => "EN",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRAddonPreferencesLanguage {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "EN" => Ok(Self::En),
+            _ => Err(PyValueError::new_err("invalid RBRAddonPreferencesLanguage")),
+        }
+    }
+}
+impl ToPyObject for RBRAddonPreferencesLanguage {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRAddonPreferencesLanguage {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRCurveSettingsCurveType {
+    None,
+    Fence,
+}
+impl RBRCurveSettingsCurveType {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::None => "NONE",
+            Self::Fence => "FENCE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRCurveSettingsCurveType {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "NONE" => Ok(Self::None),
+            "FENCE" => Ok(Self::Fence),
+            _ => Err(PyValueError::new_err("invalid RBRCurveSettingsCurveType")),
+        }
+    }
+}
+impl ToPyObject for RBRCurveSettingsCurveType {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRCurveSettingsCurveType {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRFenceSettingsFenceKind {
+    Tape,
+    Net,
+    BarbedWire,
+}
+impl RBRFenceSettingsFenceKind {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Tape => "TAPE",
+            Self::Net => "NET",
+            Self::BarbedWire => "BARBED_WIRE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRFenceSettingsFenceKind {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "TAPE" => Ok(Self::Tape),
+            "NET" => Ok(Self::Net),
+            "BARBED_WIRE" => Ok(Self::BarbedWire),
+            _ => Err(PyValueError::new_err("invalid RBRFenceSettingsFenceKind")),
+        }
+    }
+}
+impl ToPyObject for RBRFenceSettingsFenceKind {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRFenceSettingsFenceKind {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerCategory {
+    Road,
+    Ground,
+    Passthrough,
+}
+impl RBRMaterialPickerCategory {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Road => "ROAD",
+            Self::Ground => "GROUND",
+            Self::Passthrough => "PASSTHROUGH",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerCategory {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "ROAD" => Ok(Self::Road),
+            "GROUND" => Ok(Self::Ground),
+            "PASSTHROUGH" => Ok(Self::Passthrough),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerCategory")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerCategory {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerCategory {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerCobbleType {
+    Cobble,
+    Sett,
+}
+impl RBRMaterialPickerCobbleType {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Cobble => "COBBLE",
+            Self::Sett => "SETT",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerCobbleType {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "COBBLE" => Ok(Self::Cobble),
+            "SETT" => Ok(Self::Sett),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerCobbleType")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerCobbleType {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerCobbleType {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerGravelDepth {
+    Shallow,
+    Deep,
+    Deeper,
+}
+impl RBRMaterialPickerGravelDepth {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Shallow => "SHALLOW",
+            Self::Deep => "DEEP",
+            Self::Deeper => "DEEPER",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerGravelDepth {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "SHALLOW" => Ok(Self::Shallow),
+            "DEEP" => Ok(Self::Deep),
+            "DEEPER" => Ok(Self::Deeper),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerGravelDepth")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerGravelDepth {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerGravelDepth {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerGravelType {
+    Us,
+    Fine,
+    Medium,
+    Coarse,
+    Br,
+}
+impl RBRMaterialPickerGravelType {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Us => "US",
+            Self::Fine => "FINE",
+            Self::Medium => "MEDIUM",
+            Self::Coarse => "COARSE",
+            Self::Br => "BR",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerGravelType {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "US" => Ok(Self::Us),
+            "FINE" => Ok(Self::Fine),
+            "MEDIUM" => Ok(Self::Medium),
+            "COARSE" => Ok(Self::Coarse),
+            "BR" => Ok(Self::Br),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerGravelType")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerGravelType {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerGravelType {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerGroundSurface {
+    Water,
+    Grass,
+    Rough,
+    Dirt,
+}
+impl RBRMaterialPickerGroundSurface {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Water => "WATER",
+            Self::Grass => "GRASS",
+            Self::Rough => "ROUGH",
+            Self::Dirt => "DIRT",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerGroundSurface {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "WATER" => Ok(Self::Water),
+            "GRASS" => Ok(Self::Grass),
+            "ROUGH" => Ok(Self::Rough),
+            "DIRT" => Ok(Self::Dirt),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerGroundSurface")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerGroundSurface {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerGroundSurface {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerHardness {
+    Hard,
+    Medium,
+    Soft,
+}
+impl RBRMaterialPickerHardness {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Hard => "HARD",
+            Self::Medium => "MEDIUM",
+            Self::Soft => "SOFT",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerHardness {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "HARD" => Ok(Self::Hard),
+            "MEDIUM" => Ok(Self::Medium),
+            "SOFT" => Ok(Self::Soft),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerHardness")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerHardness {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerHardness {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerMetalType {
+    MetalPole,
+    MetalBarrier,
+}
+impl RBRMaterialPickerMetalType {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::MetalPole => "METAL_POLE",
+            Self::MetalBarrier => "METAL_BARRIER",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerMetalType {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "METAL_POLE" => Ok(Self::MetalPole),
+            "METAL_BARRIER" => Ok(Self::MetalBarrier),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerMetalType")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerMetalType {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerMetalType {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerRoadSurface {
+    Tarmac,
+    Gravel,
+    Snow,
+    Cobble,
+}
+impl RBRMaterialPickerRoadSurface {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Tarmac => "TARMAC",
+            Self::Gravel => "GRAVEL",
+            Self::Snow => "SNOW",
+            Self::Cobble => "COBBLE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerRoadSurface {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "TARMAC" => Ok(Self::Tarmac),
+            "GRAVEL" => Ok(Self::Gravel),
+            "SNOW" => Ok(Self::Snow),
+            "COBBLE" => Ok(Self::Cobble),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerRoadSurface")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerRoadSurface {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerRoadSurface {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerRockSize {
+    Small,
+    Medium,
+    Large,
+}
+impl RBRMaterialPickerRockSize {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Small => "SMALL",
+            Self::Medium => "MEDIUM",
+            Self::Large => "LARGE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerRockSize {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "SMALL" => Ok(Self::Small),
+            "MEDIUM" => Ok(Self::Medium),
+            "LARGE" => Ok(Self::Large),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerRockSize")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerRockSize {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerRockSize {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerRoughType {
+    Rough,
+    Veryrough,
+}
+impl RBRMaterialPickerRoughType {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Rough => "ROUGH",
+            Self::Veryrough => "VERYROUGH",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerRoughType {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "ROUGH" => Ok(Self::Rough),
+            "VERYROUGH" => Ok(Self::Veryrough),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerRoughType")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerRoughType {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerRoughType {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerSceneryType {
+    Tree,
+    Rock,
+    Metal,
+}
+impl RBRMaterialPickerSceneryType {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Tree => "TREE",
+            Self::Rock => "ROCK",
+            Self::Metal => "METAL",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerSceneryType {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "TREE" => Ok(Self::Tree),
+            "ROCK" => Ok(Self::Rock),
+            "METAL" => Ok(Self::Metal),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerSceneryType")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerSceneryType {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerSceneryType {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerSnowDepth {
+    Shallow,
+    Medium,
+    Deep,
+}
+impl RBRMaterialPickerSnowDepth {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Shallow => "SHALLOW",
+            Self::Medium => "MEDIUM",
+            Self::Deep => "DEEP",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerSnowDepth {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "SHALLOW" => Ok(Self::Shallow),
+            "MEDIUM" => Ok(Self::Medium),
+            "DEEP" => Ok(Self::Deep),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerSnowDepth")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerSnowDepth {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerSnowDepth {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerSnowSubsurface {
+    Gravel,
+    Ice,
+    Bank,
+}
+impl RBRMaterialPickerSnowSubsurface {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Gravel => "GRAVEL",
+            Self::Ice => "ICE",
+            Self::Bank => "BANK",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerSnowSubsurface {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "GRAVEL" => Ok(Self::Gravel),
+            "ICE" => Ok(Self::Ice),
+            "BANK" => Ok(Self::Bank),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerSnowSubsurface")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerSnowSubsurface {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerSnowSubsurface {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerTarmacCleanliness {
+    Clean,
+    Sprinkled,
+    Covered,
+}
+impl RBRMaterialPickerTarmacCleanliness {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Clean => "CLEAN",
+            Self::Sprinkled => "SPRINKLED",
+            Self::Covered => "COVERED",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerTarmacCleanliness {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "CLEAN" => Ok(Self::Clean),
+            "SPRINKLED" => Ok(Self::Sprinkled),
+            "COVERED" => Ok(Self::Covered),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerTarmacCleanliness")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerTarmacCleanliness {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerTarmacCleanliness {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerTarmacType {
+    Fine,
+    Medium,
+    Coarse,
+    BlackIce,
+}
+impl RBRMaterialPickerTarmacType {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Fine => "FINE",
+            Self::Medium => "MEDIUM",
+            Self::Coarse => "COARSE",
+            Self::BlackIce => "BLACK_ICE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerTarmacType {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "FINE" => Ok(Self::Fine),
+            "MEDIUM" => Ok(Self::Medium),
+            "COARSE" => Ok(Self::Coarse),
+            "BLACK_ICE" => Ok(Self::BlackIce),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerTarmacType")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerTarmacType {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerTarmacType {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerTreeSize {
+    Bendable,
+    Small,
+    Medium,
+    Large,
+}
+impl RBRMaterialPickerTreeSize {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Bendable => "BENDABLE",
+            Self::Small => "SMALL",
+            Self::Medium => "MEDIUM",
+            Self::Large => "LARGE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerTreeSize {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "BENDABLE" => Ok(Self::Bendable),
+            "SMALL" => Ok(Self::Small),
+            "MEDIUM" => Ok(Self::Medium),
+            "LARGE" => Ok(Self::Large),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerTreeSize")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerTreeSize {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerTreeSize {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerTreeTrunkSize {
+    Small,
+    Medium,
+    Large,
+}
+impl RBRMaterialPickerTreeTrunkSize {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Small => "SMALL",
+            Self::Medium => "MEDIUM",
+            Self::Large => "LARGE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerTreeTrunkSize {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "SMALL" => Ok(Self::Small),
+            "MEDIUM" => Ok(Self::Medium),
+            "LARGE" => Ok(Self::Large),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerTreeTrunkSize")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerTreeTrunkSize {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerTreeTrunkSize {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerTreeType {
+    Tree,
+    Stump,
+    Trunk,
+}
+impl RBRMaterialPickerTreeType {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Tree => "TREE",
+            Self::Stump => "STUMP",
+            Self::Trunk => "TRUNK",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerTreeType {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "TREE" => Ok(Self::Tree),
+            "STUMP" => Ok(Self::Stump),
+            "TRUNK" => Ok(Self::Trunk),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerTreeType")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerTreeType {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerTreeType {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMaterialPickerWetness {
+    Dry,
+    Damp,
+    Wet,
+}
+impl RBRMaterialPickerWetness {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Dry => "DRY",
+            Self::Damp => "DAMP",
+            Self::Wet => "WET",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPickerWetness {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "DRY" => Ok(Self::Dry),
+            "DAMP" => Ok(Self::Damp),
+            "WET" => Ok(Self::Wet),
+            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerWetness")),
+        }
+    }
+}
+impl ToPyObject for RBRMaterialPickerWetness {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPickerWetness {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMeshSettingsInteractiveObjectPhysics {
+    TrafficCone,
+    TrafficPig,
+    StreetSign,
+    BannerFence,
+    Log,
+    LogPole,
+    WoodenFenceBar,
+    WoodenFencePole,
+}
+impl RBRMeshSettingsInteractiveObjectPhysics {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::TrafficCone => "TRAFFIC_CONE",
+            Self::TrafficPig => "TRAFFIC_PIG",
+            Self::StreetSign => "STREET_SIGN",
+            Self::BannerFence => "BANNER_FENCE",
+            Self::Log => "LOG",
+            Self::LogPole => "LOG_POLE",
+            Self::WoodenFenceBar => "WOODEN_FENCE_BAR",
+            Self::WoodenFencePole => "WOODEN_FENCE_POLE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMeshSettingsInteractiveObjectPhysics {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "TRAFFIC_CONE" => Ok(Self::TrafficCone),
+            "TRAFFIC_PIG" => Ok(Self::TrafficPig),
+            "STREET_SIGN" => Ok(Self::StreetSign),
+            "BANNER_FENCE" => Ok(Self::BannerFence),
+            "LOG" => Ok(Self::Log),
+            "LOG_POLE" => Ok(Self::LogPole),
+            "WOODEN_FENCE_BAR" => Ok(Self::WoodenFenceBar),
+            "WOODEN_FENCE_POLE" => Ok(Self::WoodenFencePole),
+            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsInteractiveObjectPhysics")),
+        }
+    }
+}
+impl ToPyObject for RBRMeshSettingsInteractiveObjectPhysics {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMeshSettingsInteractiveObjectPhysics {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMeshSettingsMeshType {
+    None,
+    InteractiveObject,
+    StaticShapeCollision,
+    Fence,
+    WaterSplash,
+}
+impl RBRMeshSettingsMeshType {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::None => "NONE",
+            Self::InteractiveObject => "INTERACTIVE_OBJECT",
+            Self::StaticShapeCollision => "STATIC_SHAPE_COLLISION",
+            Self::Fence => "FENCE",
+            Self::WaterSplash => "WATER_SPLASH",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMeshSettingsMeshType {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "NONE" => Ok(Self::None),
+            "INTERACTIVE_OBJECT" => Ok(Self::InteractiveObject),
+            "STATIC_SHAPE_COLLISION" => Ok(Self::StaticShapeCollision),
+            "FENCE" => Ok(Self::Fence),
+            "WATER_SPLASH" => Ok(Self::WaterSplash),
+            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsMeshType")),
+        }
+    }
+}
+impl ToPyObject for RBRMeshSettingsMeshType {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMeshSettingsMeshType {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMeshSettingsScmPhysics {
+    Undefined,
+    Bush,
+    BendableTree,
+    Tree,
+    TreeStump,
+    TreeTrunk,
+    MetalBarrier,
+    MetalPole,
+    Rock,
+}
+impl RBRMeshSettingsScmPhysics {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Undefined => "UNDEFINED",
+            Self::Bush => "BUSH",
+            Self::BendableTree => "BENDABLE_TREE",
+            Self::Tree => "TREE",
+            Self::TreeStump => "TREE_STUMP",
+            Self::TreeTrunk => "TREE_TRUNK",
+            Self::MetalBarrier => "METAL_BARRIER",
+            Self::MetalPole => "METAL_POLE",
+            Self::Rock => "ROCK",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMeshSettingsScmPhysics {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "UNDEFINED" => Ok(Self::Undefined),
+            "BUSH" => Ok(Self::Bush),
+            "BENDABLE_TREE" => Ok(Self::BendableTree),
+            "TREE" => Ok(Self::Tree),
+            "TREE_STUMP" => Ok(Self::TreeStump),
+            "TREE_TRUNK" => Ok(Self::TreeTrunk),
+            "METAL_BARRIER" => Ok(Self::MetalBarrier),
+            "METAL_POLE" => Ok(Self::MetalPole),
+            "ROCK" => Ok(Self::Rock),
+            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsScmPhysics")),
+        }
+    }
+}
+impl ToPyObject for RBRMeshSettingsScmPhysics {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMeshSettingsScmPhysics {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMeshSettingsScmPhysicsBushDensity {
+    VerySparse,
+    Sparse,
+    Leafy,
+    Straggly,
+    Dense,
+    VeryDense,
+}
+impl RBRMeshSettingsScmPhysicsBushDensity {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::VerySparse => "VERY_SPARSE",
+            Self::Sparse => "SPARSE",
+            Self::Leafy => "LEAFY",
+            Self::Straggly => "STRAGGLY",
+            Self::Dense => "DENSE",
+            Self::VeryDense => "VERY_DENSE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMeshSettingsScmPhysicsBushDensity {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "VERY_SPARSE" => Ok(Self::VerySparse),
+            "SPARSE" => Ok(Self::Sparse),
+            "LEAFY" => Ok(Self::Leafy),
+            "STRAGGLY" => Ok(Self::Straggly),
+            "DENSE" => Ok(Self::Dense),
+            "VERY_DENSE" => Ok(Self::VeryDense),
+            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsScmPhysicsBushDensity")),
+        }
+    }
+}
+impl ToPyObject for RBRMeshSettingsScmPhysicsBushDensity {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMeshSettingsScmPhysicsBushDensity {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMeshSettingsScmPhysicsSize {
+    Small,
+    Medium,
+    Large,
+}
+impl RBRMeshSettingsScmPhysicsSize {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Small => "SMALL",
+            Self::Medium => "MEDIUM",
+            Self::Large => "LARGE",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMeshSettingsScmPhysicsSize {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "SMALL" => Ok(Self::Small),
+            "MEDIUM" => Ok(Self::Medium),
+            "LARGE" => Ok(Self::Large),
+            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsScmPhysicsSize")),
+        }
+    }
+}
+impl ToPyObject for RBRMeshSettingsScmPhysicsSize {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMeshSettingsScmPhysicsSize {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRMeshSettingsWaterSplashWeather {
+    AllWeathers,
+    WetOnly,
+}
+impl RBRMeshSettingsWaterSplashWeather {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::AllWeathers => "ALL_WEATHERS",
+            Self::WetOnly => "WET_ONLY",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMeshSettingsWaterSplashWeather {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "ALL_WEATHERS" => Ok(Self::AllWeathers),
+            "WET_ONLY" => Ok(Self::WetOnly),
+            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsWaterSplashWeather")),
+        }
+    }
+}
+impl ToPyObject for RBRMeshSettingsWaterSplashWeather {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMeshSettingsWaterSplashWeather {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRSceneSettingsActiveSurfaceAge {
+    New,
+    Normal,
+    Worn,
+}
+impl RBRSceneSettingsActiveSurfaceAge {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::New => "NEW",
+            Self::Normal => "NORMAL",
+            Self::Worn => "WORN",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRSceneSettingsActiveSurfaceAge {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "NEW" => Ok(Self::New),
+            "NORMAL" => Ok(Self::Normal),
+            "WORN" => Ok(Self::Worn),
+            _ => Err(PyValueError::new_err("invalid RBRSceneSettingsActiveSurfaceAge")),
+        }
+    }
+}
+impl ToPyObject for RBRSceneSettingsActiveSurfaceAge {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRSceneSettingsActiveSurfaceAge {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRSceneSettingsSurface {
+    Tarmac,
+    Gravel,
+    Snow,
+}
+impl RBRSceneSettingsSurface {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Tarmac => "TARMAC",
+            Self::Gravel => "GRAVEL",
+            Self::Snow => "SNOW",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRSceneSettingsSurface {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "TARMAC" => Ok(Self::Tarmac),
+            "GRAVEL" => Ok(Self::Gravel),
+            "SNOW" => Ok(Self::Snow),
+            _ => Err(PyValueError::new_err("invalid RBRSceneSettingsSurface")),
+        }
+    }
+}
+impl ToPyObject for RBRSceneSettingsSurface {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRSceneSettingsSurface {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRWorldSettingsCloudName {
+    Clear,
+    Clear02,
+    Clouded,
+    Clouded02,
+    Overcast,
+    Overcast02,
+    PartlyClouded,
+    PartlyClouded02,
+    Precipitation,
+    PrecipitationPc,
+    Precipitation02Pc,
+}
+impl RBRWorldSettingsCloudName {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Clear => "CLEAR",
+            Self::Clear02 => "CLEAR02",
+            Self::Clouded => "CLOUDED",
+            Self::Clouded02 => "CLOUDED02",
+            Self::Overcast => "OVERCAST",
+            Self::Overcast02 => "OVERCAST02",
+            Self::PartlyClouded => "PARTLY_CLOUDED",
+            Self::PartlyClouded02 => "PARTLY_CLOUDED02",
+            Self::Precipitation => "PRECIPITATION",
+            Self::PrecipitationPc => "PRECIPITATION_PC",
+            Self::Precipitation02Pc => "PRECIPITATION02_PC",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRWorldSettingsCloudName {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "CLEAR" => Ok(Self::Clear),
+            "CLEAR02" => Ok(Self::Clear02),
+            "CLOUDED" => Ok(Self::Clouded),
+            "CLOUDED02" => Ok(Self::Clouded02),
+            "OVERCAST" => Ok(Self::Overcast),
+            "OVERCAST02" => Ok(Self::Overcast02),
+            "PARTLY_CLOUDED" => Ok(Self::PartlyClouded),
+            "PARTLY_CLOUDED02" => Ok(Self::PartlyClouded02),
+            "PRECIPITATION" => Ok(Self::Precipitation),
+            "PRECIPITATION_PC" => Ok(Self::PrecipitationPc),
+            "PRECIPITATION02_PC" => Ok(Self::Precipitation02Pc),
+            _ => Err(PyValueError::new_err("invalid RBRWorldSettingsCloudName")),
+        }
+    }
+}
+impl ToPyObject for RBRWorldSettingsCloudName {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRWorldSettingsCloudName {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRWorldSettingsSky {
+    Clear,
+    PartCloud,
+    LightCloud,
+    HeavyCloud,
+}
+impl RBRWorldSettingsSky {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Clear => "CLEAR",
+            Self::PartCloud => "PART_CLOUD",
+            Self::LightCloud => "LIGHT_CLOUD",
+            Self::HeavyCloud => "HEAVY_CLOUD",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRWorldSettingsSky {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "CLEAR" => Ok(Self::Clear),
+            "PART_CLOUD" => Ok(Self::PartCloud),
+            "LIGHT_CLOUD" => Ok(Self::LightCloud),
+            "HEAVY_CLOUD" => Ok(Self::HeavyCloud),
+            _ => Err(PyValueError::new_err("invalid RBRWorldSettingsSky")),
+        }
+    }
+}
+impl ToPyObject for RBRWorldSettingsSky {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRWorldSettingsSky {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRWorldSettingsWeather {
+    Crisp,
+    Hazy,
+    LightFog,
+    HeavyFog,
+    NoRain,
+    LightRain,
+    HeavyRain,
+    NoSnow,
+    LightSnow,
+    HeavySnow,
+}
+impl RBRWorldSettingsWeather {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Crisp => "CRISP",
+            Self::Hazy => "HAZY",
+            Self::LightFog => "LIGHT_FOG",
+            Self::HeavyFog => "HEAVY_FOG",
+            Self::NoRain => "NO_RAIN",
+            Self::LightRain => "LIGHT_RAIN",
+            Self::HeavyRain => "HEAVY_RAIN",
+            Self::NoSnow => "NO_SNOW",
+            Self::LightSnow => "LIGHT_SNOW",
+            Self::HeavySnow => "HEAVY_SNOW",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRWorldSettingsWeather {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "CRISP" => Ok(Self::Crisp),
+            "HAZY" => Ok(Self::Hazy),
+            "LIGHT_FOG" => Ok(Self::LightFog),
+            "HEAVY_FOG" => Ok(Self::HeavyFog),
+            "NO_RAIN" => Ok(Self::NoRain),
+            "LIGHT_RAIN" => Ok(Self::LightRain),
+            "HEAVY_RAIN" => Ok(Self::HeavyRain),
+            "NO_SNOW" => Ok(Self::NoSnow),
+            "LIGHT_SNOW" => Ok(Self::LightSnow),
+            "HEAVY_SNOW" => Ok(Self::HeavySnow),
+            _ => Err(PyValueError::new_err("invalid RBRWorldSettingsWeather")),
+        }
+    }
+}
+impl ToPyObject for RBRWorldSettingsWeather {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRWorldSettingsWeather {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum RBRWorldWeatherPtrOvercastTimeOfDay {
+    Morning,
+    Noon,
+    Evening,
+}
+impl RBRWorldWeatherPtrOvercastTimeOfDay {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Morning => "MORNING",
+            Self::Noon => "NOON",
+            Self::Evening => "EVENING",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for RBRWorldWeatherPtrOvercastTimeOfDay {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "MORNING" => Ok(Self::Morning),
+            "NOON" => Ok(Self::Noon),
+            "EVENING" => Ok(Self::Evening),
+            _ => Err(PyValueError::new_err("invalid RBRWorldWeatherPtrOvercastTimeOfDay")),
+        }
+    }
+}
+impl ToPyObject for RBRWorldWeatherPtrOvercastTimeOfDay {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRWorldWeatherPtrOvercastTimeOfDay {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RampBlendItems {
     Mix,
     Darken,
@@ -53301,12 +54652,14 @@ pub trait IsAddonPreferences: BpyStruct {
 pub enum SomeAddonPreferences {
     CyclesPreferences(CyclesPreferences),
     GLTF_AddonPreferences(GLTF_AddonPreferences),
+    RBRAddonPreferences(RBRAddonPreferences),
 }
 impl ToPyObject for SomeAddonPreferences {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
             Self::CyclesPreferences(x) => x.to_object(py),
             Self::GLTF_AddonPreferences(x) => x.to_object(py),
+            Self::RBRAddonPreferences(x) => x.to_object(py),
         }
     }
 }
@@ -53316,6 +54669,7 @@ impl<'py> FromPyObject<'py> for SomeAddonPreferences {
         match ty.name()?.extract::<String>()?.as_ref() {
             "CyclesPreferences" => Ok(Self::CyclesPreferences(ob.extract()?)),
             "GLTF_AddonPreferences" => Ok(Self::GLTF_AddonPreferences(ob.extract()?)),
+            "RBRAddonPreferences" => Ok(Self::RBRAddonPreferences(ob.extract()?)),
             _ => Err(PyValueError::new_err("invalid AddonPreferences")),
         }
     }
@@ -72846,6 +74200,12 @@ pub trait IsCamera: IsID {
             x.extract(py)
         })
     }
+    fn get_rbr_camera_settings(&self) -> PyResult<RBRCameraSettings> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rbr_camera_settings")?;
+            x.extract(py)
+        })
+    }
     fn view_frame(
         &self,
         scene: Option<&Scene>,
@@ -91603,6 +92963,12 @@ pub trait IsCurve: IsID {
     fn get_cycles(&self) -> PyResult<CyclesMeshSettings> {
         Python::with_gil(|py| {
             let x = self.to_py_any().getattr(py, "cycles")?;
+            x.extract(py)
+        })
+    }
+    fn get_rbr_curve_settings(&self) -> PyResult<RBRCurveSettings> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rbr_curve_settings")?;
             x.extract(py)
         })
     }
@@ -170296,6 +171662,12 @@ pub trait IsMesh: IsID {
             x.extract(py)
         })
     }
+    fn get_rbr_mesh_settings(&self) -> PyResult<RBRMeshSettings> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rbr_mesh_settings")?;
+            x.extract(py)
+        })
+    }
     fn transform(
         &self,
         matrix: [[f32; 4]; 4],
@@ -202124,6 +203496,12 @@ pub trait IsObject: IsID {
             x.extract(py)
         })
     }
+    fn get_rbr_object_settings(&self) -> PyResult<RBRObjectSettings> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rbr_object_settings")?;
+            x.extract(py)
+        })
+    }
     fn select_get(
         &self,
         view_layer: Option<&ViewLayer>,
@@ -218465,6 +219843,24 @@ pub enum SomePropertyGroup {
     OperatorFileListElement(OperatorFileListElement),
     OperatorMousePath(OperatorMousePath),
     OperatorStrokeElement(OperatorStrokeElement),
+    RBRCameraSettings(RBRCameraSettings),
+    RBRContainerObject(RBRContainerObject),
+    RBRCurveSettings(RBRCurveSettings),
+    RBRExportDirectory(RBRExportDirectory),
+    RBRFallbackMaterials(RBRFallbackMaterials),
+    RBRFenceSettings(RBRFenceSettings),
+    RBRMaterialId(RBRMaterialId),
+    RBRMaterialMap(RBRMaterialMap),
+    RBRMaterialMapRow(RBRMaterialMapRow),
+    RBRMaterialMaps(RBRMaterialMaps),
+    RBRMaterialPicker(RBRMaterialPicker),
+    RBRMeshSettings(RBRMeshSettings),
+    RBRObjectSettings(RBRObjectSettings),
+    RBRPacenoteDefinition(RBRPacenoteDefinition),
+    RBRPropertyNodePointer(RBRPropertyNodePointer),
+    RBRSceneSettings(RBRSceneSettings),
+    RBRWorldSettings(RBRWorldSettings),
+    RBRWorldWeatherPtr(RBRWorldWeatherPtr),
     SelectedUvElement(SelectedUvElement),
     SelectionEntry(SelectionEntry),
     SelectionSet(SelectionSet),
@@ -218492,6 +219888,24 @@ impl ToPyObject for SomePropertyGroup {
             Self::OperatorFileListElement(x) => x.to_object(py),
             Self::OperatorMousePath(x) => x.to_object(py),
             Self::OperatorStrokeElement(x) => x.to_object(py),
+            Self::RBRCameraSettings(x) => x.to_object(py),
+            Self::RBRContainerObject(x) => x.to_object(py),
+            Self::RBRCurveSettings(x) => x.to_object(py),
+            Self::RBRExportDirectory(x) => x.to_object(py),
+            Self::RBRFallbackMaterials(x) => x.to_object(py),
+            Self::RBRFenceSettings(x) => x.to_object(py),
+            Self::RBRMaterialId(x) => x.to_object(py),
+            Self::RBRMaterialMap(x) => x.to_object(py),
+            Self::RBRMaterialMapRow(x) => x.to_object(py),
+            Self::RBRMaterialMaps(x) => x.to_object(py),
+            Self::RBRMaterialPicker(x) => x.to_object(py),
+            Self::RBRMeshSettings(x) => x.to_object(py),
+            Self::RBRObjectSettings(x) => x.to_object(py),
+            Self::RBRPacenoteDefinition(x) => x.to_object(py),
+            Self::RBRPropertyNodePointer(x) => x.to_object(py),
+            Self::RBRSceneSettings(x) => x.to_object(py),
+            Self::RBRWorldSettings(x) => x.to_object(py),
+            Self::RBRWorldWeatherPtr(x) => x.to_object(py),
             Self::SelectedUvElement(x) => x.to_object(py),
             Self::SelectionEntry(x) => x.to_object(py),
             Self::SelectionSet(x) => x.to_object(py),
@@ -218522,6 +219936,24 @@ impl<'py> FromPyObject<'py> for SomePropertyGroup {
             "OperatorFileListElement" => Ok(Self::OperatorFileListElement(ob.extract()?)),
             "OperatorMousePath" => Ok(Self::OperatorMousePath(ob.extract()?)),
             "OperatorStrokeElement" => Ok(Self::OperatorStrokeElement(ob.extract()?)),
+            "RBRCameraSettings" => Ok(Self::RBRCameraSettings(ob.extract()?)),
+            "RBRContainerObject" => Ok(Self::RBRContainerObject(ob.extract()?)),
+            "RBRCurveSettings" => Ok(Self::RBRCurveSettings(ob.extract()?)),
+            "RBRExportDirectory" => Ok(Self::RBRExportDirectory(ob.extract()?)),
+            "RBRFallbackMaterials" => Ok(Self::RBRFallbackMaterials(ob.extract()?)),
+            "RBRFenceSettings" => Ok(Self::RBRFenceSettings(ob.extract()?)),
+            "RBRMaterialId" => Ok(Self::RBRMaterialId(ob.extract()?)),
+            "RBRMaterialMap" => Ok(Self::RBRMaterialMap(ob.extract()?)),
+            "RBRMaterialMapRow" => Ok(Self::RBRMaterialMapRow(ob.extract()?)),
+            "RBRMaterialMaps" => Ok(Self::RBRMaterialMaps(ob.extract()?)),
+            "RBRMaterialPicker" => Ok(Self::RBRMaterialPicker(ob.extract()?)),
+            "RBRMeshSettings" => Ok(Self::RBRMeshSettings(ob.extract()?)),
+            "RBRObjectSettings" => Ok(Self::RBRObjectSettings(ob.extract()?)),
+            "RBRPacenoteDefinition" => Ok(Self::RBRPacenoteDefinition(ob.extract()?)),
+            "RBRPropertyNodePointer" => Ok(Self::RBRPropertyNodePointer(ob.extract()?)),
+            "RBRSceneSettings" => Ok(Self::RBRSceneSettings(ob.extract()?)),
+            "RBRWorldSettings" => Ok(Self::RBRWorldSettings(ob.extract()?)),
+            "RBRWorldWeatherPtr" => Ok(Self::RBRWorldWeatherPtr(ob.extract()?)),
             "SelectedUvElement" => Ok(Self::SelectedUvElement(ob.extract()?)),
             "SelectionEntry" => Ok(Self::SelectionEntry(ob.extract()?)),
             "SelectionSet" => Ok(Self::SelectionSet(ob.extract()?)),
@@ -218661,6 +220093,2526 @@ pub trait IsQuaternionAttributeValue: BpyStruct {
     fn set_value(&self, v: [f32; 4]) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "value", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRAddonPreferences(pub Py<PyAny>);
+impl BpyStruct for RBRAddonPreferences {
+    const PYTHON_TYPE: &'static str = "RBRAddonPreferences";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRAddonPreferences {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRAddonPreferences {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRAddonPreferences {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsAddonPreferences for RBRAddonPreferences {}
+impl IsRBRAddonPreferences for RBRAddonPreferences {}
+impl RBRAddonPreferences {
+}
+pub trait IsRBRAddonPreferences: IsAddonPreferences {
+    fn get_export_directories(&self) -> PyResult<BpyPropCollection<RBRExportDirectory>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "export_directories")?;
+            x.extract(py)
+        })
+    }
+    fn get_language(&self) -> PyResult<RBRAddonPreferencesLanguage> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "language")?;
+            x.extract(py)
+        })
+    }
+    fn set_language(&self, v: RBRAddonPreferencesLanguage) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "language", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRCameraSettings(pub Py<PyAny>);
+impl BpyStruct for RBRCameraSettings {
+    const PYTHON_TYPE: &'static str = "RBRCameraSettings";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRCameraSettings {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRCameraSettings {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRCameraSettings {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRCameraSettings {}
+impl IsRBRCameraSettings for RBRCameraSettings {}
+impl RBRCameraSettings {
+}
+pub trait IsRBRCameraSettings: IsPropertyGroup {
+    fn get_look_at_car(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "look_at_car")?;
+            x.extract(py)
+        })
+    }
+    fn set_look_at_car(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "look_at_car", v.to_object(py))
+        })
+    }
+    fn get_helicam(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "helicam")?;
+            x.extract(py)
+        })
+    }
+    fn set_helicam(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "helicam", v.to_object(py))
+        })
+    }
+    fn get_shake(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "shake")?;
+            x.extract(py)
+        })
+    }
+    fn set_shake(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "shake", v.to_object(py))
+        })
+    }
+    fn get_follow_path(&self) -> PyResult<Option<Object>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "follow_path")?;
+            x.extract(py)
+        })
+    }
+    fn set_follow_path(&self, v: Option<&Object>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "follow_path", v.to_object(py))
+        })
+    }
+}
+
+pub enum GetRBRContainerObjectTarget {
+    ContainerId(Vec<i64>),
+    Flag(Vec<i64>),
+    RandomUpperBound(Vec<i64>),
+}
+pub enum SetRBRContainerObjectTarget {
+    ContainerId(Vec<i64>),
+    Flag(Vec<i64>),
+    RandomUpperBound(Vec<i64>),
+}
+impl HasBpyPropCollectionTargets for RBRContainerObject {
+    type GetTarget = GetRBRContainerObjectTarget;
+    type SetTarget = SetRBRContainerObjectTarget;
+}
+impl BpyPropCollectionTarget for GetRBRContainerObjectTarget {
+    fn attribute_name(&self) -> String {
+        match self {
+            Self::ContainerId(_) => "container_id".into(),
+            Self::Flag(_) => "flag".into(),
+            Self::RandomUpperBound(_) => "random_upper_bound".into(),
+        }
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        match self {
+            Self::ContainerId(v) => PyList::new_bound(py, v),
+            Self::Flag(v) => PyList::new_bound(py, v),
+            Self::RandomUpperBound(v) => PyList::new_bound(py, v),
+        }
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        match self {
+            Self::ContainerId(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+            Self::Flag(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+            Self::RandomUpperBound(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+        }
+    }
+}
+impl BpyPropCollectionTarget for SetRBRContainerObjectTarget {
+    fn attribute_name(&self) -> String {
+        match self {
+            Self::ContainerId(_) => "container_id".into(),
+            Self::Flag(_) => "flag".into(),
+            Self::RandomUpperBound(_) => "random_upper_bound".into(),
+        }
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        match self {
+            Self::ContainerId(v) => PyList::new_bound(py, v),
+            Self::Flag(v) => PyList::new_bound(py, v),
+            Self::RandomUpperBound(v) => PyList::new_bound(py, v),
+        }
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        match self {
+            Self::ContainerId(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+            Self::Flag(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+            Self::RandomUpperBound(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+        }
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRContainerObject(pub Py<PyAny>);
+impl BpyStruct for RBRContainerObject {
+    const PYTHON_TYPE: &'static str = "RBRContainerObject";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRContainerObject {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRContainerObject {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRContainerObject {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRContainerObject {}
+impl IsRBRContainerObject for RBRContainerObject {}
+impl RBRContainerObject {
+}
+pub trait IsRBRContainerObject: IsPropertyGroup {
+    fn get_container_name(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "container_name")?;
+            x.extract(py)
+        })
+    }
+    fn set_container_name(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "container_name", v.to_object(py))
+        })
+    }
+    fn get_container_id(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "container_id")?;
+            x.extract(py)
+        })
+    }
+    fn set_container_id(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "container_id", v.to_object(py))
+        })
+    }
+    fn get_flag(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "flag")?;
+            x.extract(py)
+        })
+    }
+    fn set_flag(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "flag", v.to_object(py))
+        })
+    }
+    fn get_random_upper_bound(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "random_upper_bound")?;
+            x.extract(py)
+        })
+    }
+    fn set_random_upper_bound(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "random_upper_bound", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRCurveSettings(pub Py<PyAny>);
+impl BpyStruct for RBRCurveSettings {
+    const PYTHON_TYPE: &'static str = "RBRCurveSettings";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRCurveSettings {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRCurveSettings {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRCurveSettings {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRCurveSettings {}
+impl IsRBRCurveSettings for RBRCurveSettings {}
+impl RBRCurveSettings {
+}
+pub trait IsRBRCurveSettings: IsPropertyGroup {
+    fn get_curve_type(&self) -> PyResult<RBRCurveSettingsCurveType> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "curve_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_curve_type(&self, v: RBRCurveSettingsCurveType) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "curve_type", v.to_object(py))
+        })
+    }
+    fn get_fence(&self) -> PyResult<RBRFenceSettings> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "fence")?;
+            x.extract(py)
+        })
+    }
+    fn get_render_distance_scale(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "render_distance_scale")?;
+            x.extract(py)
+        })
+    }
+    fn set_render_distance_scale(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "render_distance_scale", v.to_object(py))
+        })
+    }
+    fn get_alpha_far(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "alpha_far")?;
+            x.extract(py)
+        })
+    }
+    fn set_alpha_far(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "alpha_far", v.to_object(py))
+        })
+    }
+    fn get_event_start(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "event_start")?;
+            x.extract(py)
+        })
+    }
+    fn set_event_start(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "event_start", v.to_object(py))
+        })
+    }
+    fn get_event_split_1(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "event_split_1")?;
+            x.extract(py)
+        })
+    }
+    fn set_event_split_1(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "event_split_1", v.to_object(py))
+        })
+    }
+    fn get_event_split_2(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "event_split_2")?;
+            x.extract(py)
+        })
+    }
+    fn set_event_split_2(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "event_split_2", v.to_object(py))
+        })
+    }
+    fn get_event_finish(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "event_finish")?;
+            x.extract(py)
+        })
+    }
+    fn set_event_finish(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "event_finish", v.to_object(py))
+        })
+    }
+    fn get_event_end_of_stage(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "event_end_of_stage")?;
+            x.extract(py)
+        })
+    }
+    fn set_event_end_of_stage(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "event_end_of_stage", v.to_object(py))
+        })
+    }
+    fn get_pacenotes(&self) -> PyResult<BpyPropCollection<RBRPacenoteDefinition>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "pacenotes")?;
+            x.extract(py)
+        })
+    }
+}
+
+pub enum GetRBRExportDirectoryTarget {
+}
+pub enum SetRBRExportDirectoryTarget {
+}
+impl HasBpyPropCollectionTargets for RBRExportDirectory {
+    type GetTarget = GetRBRExportDirectoryTarget;
+    type SetTarget = SetRBRExportDirectoryTarget;
+}
+impl BpyPropCollectionTarget for GetRBRExportDirectoryTarget {
+    fn attribute_name(&self) -> String {
+        panic!("should be impossible")
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        panic!("should be impossible")
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        panic!("should be impossible")
+    }
+}
+impl BpyPropCollectionTarget for SetRBRExportDirectoryTarget {
+    fn attribute_name(&self) -> String {
+        panic!("should be impossible")
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        panic!("should be impossible")
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        panic!("should be impossible")
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRExportDirectory(pub Py<PyAny>);
+impl BpyStruct for RBRExportDirectory {
+    const PYTHON_TYPE: &'static str = "RBRExportDirectory";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRExportDirectory {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRExportDirectory {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRExportDirectory {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRExportDirectory {}
+impl IsRBRExportDirectory for RBRExportDirectory {}
+impl RBRExportDirectory {
+}
+pub trait IsRBRExportDirectory: IsPropertyGroup {
+    fn get_name(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "name")?;
+            x.extract(py)
+        })
+    }
+    fn set_name(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "name", v.to_object(py))
+        })
+    }
+    fn get_directory(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "directory")?;
+            x.extract(py)
+        })
+    }
+    fn set_directory(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "directory", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRFallbackMaterials(pub Py<PyAny>);
+impl BpyStruct for RBRFallbackMaterials {
+    const PYTHON_TYPE: &'static str = "RBRFallbackMaterials";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRFallbackMaterials {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRFallbackMaterials {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRFallbackMaterials {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRFallbackMaterials {}
+impl IsRBRFallbackMaterials for RBRFallbackMaterials {}
+impl RBRFallbackMaterials {
+}
+pub trait IsRBRFallbackMaterials: IsPropertyGroup {
+    fn get_dry_new(&self) -> PyResult<RBRMaterialId> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "dry_new")?;
+            x.extract(py)
+        })
+    }
+    fn get_damp_new(&self) -> PyResult<RBRMaterialId> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "damp_new")?;
+            x.extract(py)
+        })
+    }
+    fn get_wet_new(&self) -> PyResult<RBRMaterialId> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "wet_new")?;
+            x.extract(py)
+        })
+    }
+    fn get_dry_normal(&self) -> PyResult<RBRMaterialId> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "dry_normal")?;
+            x.extract(py)
+        })
+    }
+    fn get_damp_normal(&self) -> PyResult<RBRMaterialId> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "damp_normal")?;
+            x.extract(py)
+        })
+    }
+    fn get_wet_normal(&self) -> PyResult<RBRMaterialId> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "wet_normal")?;
+            x.extract(py)
+        })
+    }
+    fn get_dry_worn(&self) -> PyResult<RBRMaterialId> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "dry_worn")?;
+            x.extract(py)
+        })
+    }
+    fn get_damp_worn(&self) -> PyResult<RBRMaterialId> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "damp_worn")?;
+            x.extract(py)
+        })
+    }
+    fn get_wet_worn(&self) -> PyResult<RBRMaterialId> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "wet_worn")?;
+            x.extract(py)
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRFenceSettings(pub Py<PyAny>);
+impl BpyStruct for RBRFenceSettings {
+    const PYTHON_TYPE: &'static str = "RBRFenceSettings";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRFenceSettings {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRFenceSettings {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRFenceSettings {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRFenceSettings {}
+impl IsRBRFenceSettings for RBRFenceSettings {}
+impl RBRFenceSettings {
+}
+pub trait IsRBRFenceSettings: IsPropertyGroup {
+    fn get_fence_kind(&self) -> PyResult<RBRFenceSettingsFenceKind> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "fence_kind")?;
+            x.extract(py)
+        })
+    }
+    fn set_fence_kind(&self, v: RBRFenceSettingsFenceKind) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "fence_kind", v.to_object(py))
+        })
+    }
+    fn get_fence_tile_texture(&self) -> PyResult<Option<Image>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "fence_tile_texture")?;
+            x.extract(py)
+        })
+    }
+    fn set_fence_tile_texture(&self, v: Option<&Image>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "fence_tile_texture", v.to_object(py))
+        })
+    }
+    fn get_fence_pole_texture(&self) -> PyResult<Option<Image>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "fence_pole_texture")?;
+            x.extract(py)
+        })
+    }
+    fn set_fence_pole_texture(&self, v: Option<&Image>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "fence_pole_texture", v.to_object(py))
+        })
+    }
+}
+
+pub enum GetRBRMaterialIdTarget {
+    MaterialId(Vec<i64>),
+}
+pub enum SetRBRMaterialIdTarget {
+    MaterialId(Vec<i64>),
+}
+impl HasBpyPropCollectionTargets for RBRMaterialId {
+    type GetTarget = GetRBRMaterialIdTarget;
+    type SetTarget = SetRBRMaterialIdTarget;
+}
+impl BpyPropCollectionTarget for GetRBRMaterialIdTarget {
+    fn attribute_name(&self) -> String {
+        match self {
+            Self::MaterialId(_) => "material_id".into(),
+        }
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        match self {
+            Self::MaterialId(v) => PyList::new_bound(py, v),
+        }
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        match self {
+            Self::MaterialId(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+        }
+    }
+}
+impl BpyPropCollectionTarget for SetRBRMaterialIdTarget {
+    fn attribute_name(&self) -> String {
+        match self {
+            Self::MaterialId(_) => "material_id".into(),
+        }
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        match self {
+            Self::MaterialId(v) => PyList::new_bound(py, v),
+        }
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        match self {
+            Self::MaterialId(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+        }
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRMaterialId(pub Py<PyAny>);
+impl BpyStruct for RBRMaterialId {
+    const PYTHON_TYPE: &'static str = "RBRMaterialId";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialId {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRMaterialId {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialId {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRMaterialId {}
+impl IsRBRMaterialId for RBRMaterialId {}
+impl RBRMaterialId {
+}
+pub trait IsRBRMaterialId: IsPropertyGroup {
+    fn get_material_id(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "material_id")?;
+            x.extract(py)
+        })
+    }
+    fn set_material_id(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "material_id", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRMaterialMap(pub Py<PyAny>);
+impl BpyStruct for RBRMaterialMap {
+    const PYTHON_TYPE: &'static str = "RBRMaterialMap";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialMap {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRMaterialMap {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialMap {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRMaterialMap {}
+impl IsRBRMaterialMap for RBRMaterialMap {}
+impl RBRMaterialMap {
+}
+pub trait IsRBRMaterialMap: IsPropertyGroup {
+    fn get_rows(&self) -> PyResult<BpyPropCollection<SomeID>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rows")?;
+            x.extract(py)
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRMaterialMapRow(pub Py<PyAny>);
+impl BpyStruct for RBRMaterialMapRow {
+    const PYTHON_TYPE: &'static str = "RBRMaterialMapRow";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialMapRow {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRMaterialMapRow {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialMapRow {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRMaterialMapRow {}
+impl IsRBRMaterialMapRow for RBRMaterialMapRow {}
+impl RBRMaterialMapRow {
+}
+pub trait IsRBRMaterialMapRow: IsPropertyGroup {
+    fn get_cols(&self) -> PyResult<BpyPropCollection<RBRMaterialId>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "cols")?;
+            x.extract(py)
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRMaterialMaps(pub Py<PyAny>);
+impl BpyStruct for RBRMaterialMaps {
+    const PYTHON_TYPE: &'static str = "RBRMaterialMaps";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialMaps {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRMaterialMaps {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialMaps {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRMaterialMaps {}
+impl IsRBRMaterialMaps for RBRMaterialMaps {}
+impl RBRMaterialMaps {
+}
+pub trait IsRBRMaterialMaps: IsPropertyGroup {
+    fn get_position_1(&self) -> PyResult<[f32; 2]> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "position_1")?;
+            x.extract(py)
+        })
+    }
+    fn set_position_1(&self, v: [f32; 2]) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "position_1", v.to_object(py))
+        })
+    }
+    fn get_position_2(&self) -> PyResult<[f32; 2]> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "position_2")?;
+            x.extract(py)
+        })
+    }
+    fn set_position_2(&self, v: [f32; 2]) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "position_2", v.to_object(py))
+        })
+    }
+    fn get_maps(&self) -> PyResult<BpyPropCollection<SomeID>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "maps")?;
+            x.extract(py)
+        })
+    }
+    fn get_repeat_x(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "repeat_x")?;
+            x.extract(py)
+        })
+    }
+    fn set_repeat_x(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "repeat_x", v.to_object(py))
+        })
+    }
+    fn get_repeat_y(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "repeat_y")?;
+            x.extract(py)
+        })
+    }
+    fn set_repeat_y(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "repeat_y", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRMaterialPicker(pub Py<PyAny>);
+impl BpyStruct for RBRMaterialPicker {
+    const PYTHON_TYPE: &'static str = "RBRMaterialPicker";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMaterialPicker {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRMaterialPicker {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMaterialPicker {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRMaterialPicker {}
+impl IsRBRMaterialPicker for RBRMaterialPicker {}
+impl RBRMaterialPicker {
+}
+pub trait IsRBRMaterialPicker: IsPropertyGroup {
+    fn get_alpha(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "alpha")?;
+            x.extract(py)
+        })
+    }
+    fn set_alpha(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "alpha", v.to_object(py))
+        })
+    }
+    fn get_material_id(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "material_id")?;
+            x.extract(py)
+        })
+    }
+    fn set_material_id(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "material_id", v.to_object(py))
+        })
+    }
+    fn get_category(&self) -> PyResult<RBRMaterialPickerCategory> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "category")?;
+            x.extract(py)
+        })
+    }
+    fn set_category(&self, v: RBRMaterialPickerCategory) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "category", v.to_object(py))
+        })
+    }
+    fn get_road_surface(&self) -> PyResult<RBRMaterialPickerRoadSurface> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "road_surface")?;
+            x.extract(py)
+        })
+    }
+    fn set_road_surface(&self, v: RBRMaterialPickerRoadSurface) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "road_surface", v.to_object(py))
+        })
+    }
+    fn get_wetness(&self) -> PyResult<RBRMaterialPickerWetness> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "wetness")?;
+            x.extract(py)
+        })
+    }
+    fn set_wetness(&self, v: RBRMaterialPickerWetness) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "wetness", v.to_object(py))
+        })
+    }
+    fn get_gravel_type(&self) -> PyResult<RBRMaterialPickerGravelType> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "gravel_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_gravel_type(&self, v: RBRMaterialPickerGravelType) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "gravel_type", v.to_object(py))
+        })
+    }
+    fn get_gravel_depth(&self) -> PyResult<RBRMaterialPickerGravelDepth> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "gravel_depth")?;
+            x.extract(py)
+        })
+    }
+    fn set_gravel_depth(&self, v: RBRMaterialPickerGravelDepth) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "gravel_depth", v.to_object(py))
+        })
+    }
+    fn get_tarmac_type(&self) -> PyResult<RBRMaterialPickerTarmacType> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tarmac_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_tarmac_type(&self, v: RBRMaterialPickerTarmacType) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tarmac_type", v.to_object(py))
+        })
+    }
+    fn get_tarmac_cleanliness(&self) -> PyResult<RBRMaterialPickerTarmacCleanliness> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tarmac_cleanliness")?;
+            x.extract(py)
+        })
+    }
+    fn set_tarmac_cleanliness(&self, v: RBRMaterialPickerTarmacCleanliness) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tarmac_cleanliness", v.to_object(py))
+        })
+    }
+    fn get_cobble_type(&self) -> PyResult<RBRMaterialPickerCobbleType> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "cobble_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_cobble_type(&self, v: RBRMaterialPickerCobbleType) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "cobble_type", v.to_object(py))
+        })
+    }
+    fn get_snow_subsurface(&self) -> PyResult<RBRMaterialPickerSnowSubsurface> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "snow_subsurface")?;
+            x.extract(py)
+        })
+    }
+    fn set_snow_subsurface(&self, v: RBRMaterialPickerSnowSubsurface) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "snow_subsurface", v.to_object(py))
+        })
+    }
+    fn get_snow_depth(&self) -> PyResult<RBRMaterialPickerSnowDepth> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "snow_depth")?;
+            x.extract(py)
+        })
+    }
+    fn set_snow_depth(&self, v: RBRMaterialPickerSnowDepth) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "snow_depth", v.to_object(py))
+        })
+    }
+    fn get_ground_surface(&self) -> PyResult<RBRMaterialPickerGroundSurface> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "ground_surface")?;
+            x.extract(py)
+        })
+    }
+    fn set_ground_surface(&self, v: RBRMaterialPickerGroundSurface) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "ground_surface", v.to_object(py))
+        })
+    }
+    fn get_hardness(&self) -> PyResult<RBRMaterialPickerHardness> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "hardness")?;
+            x.extract(py)
+        })
+    }
+    fn set_hardness(&self, v: RBRMaterialPickerHardness) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "hardness", v.to_object(py))
+        })
+    }
+    fn get_rough_type(&self) -> PyResult<RBRMaterialPickerRoughType> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rough_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_rough_type(&self, v: RBRMaterialPickerRoughType) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "rough_type", v.to_object(py))
+        })
+    }
+    fn get_scenery_type(&self) -> PyResult<RBRMaterialPickerSceneryType> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "scenery_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_scenery_type(&self, v: RBRMaterialPickerSceneryType) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "scenery_type", v.to_object(py))
+        })
+    }
+    fn get_tree_type(&self) -> PyResult<RBRMaterialPickerTreeType> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tree_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_tree_type(&self, v: RBRMaterialPickerTreeType) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tree_type", v.to_object(py))
+        })
+    }
+    fn get_tree_size(&self) -> PyResult<RBRMaterialPickerTreeSize> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tree_size")?;
+            x.extract(py)
+        })
+    }
+    fn set_tree_size(&self, v: RBRMaterialPickerTreeSize) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tree_size", v.to_object(py))
+        })
+    }
+    fn get_tree_trunk_size(&self) -> PyResult<RBRMaterialPickerTreeTrunkSize> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tree_trunk_size")?;
+            x.extract(py)
+        })
+    }
+    fn set_tree_trunk_size(&self, v: RBRMaterialPickerTreeTrunkSize) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tree_trunk_size", v.to_object(py))
+        })
+    }
+    fn get_rock_size(&self) -> PyResult<RBRMaterialPickerRockSize> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rock_size")?;
+            x.extract(py)
+        })
+    }
+    fn set_rock_size(&self, v: RBRMaterialPickerRockSize) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "rock_size", v.to_object(py))
+        })
+    }
+    fn get_metal_type(&self) -> PyResult<RBRMaterialPickerMetalType> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "metal_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_metal_type(&self, v: RBRMaterialPickerMetalType) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "metal_type", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRMeshSettings(pub Py<PyAny>);
+impl BpyStruct for RBRMeshSettings {
+    const PYTHON_TYPE: &'static str = "RBRMeshSettings";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRMeshSettings {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRMeshSettings {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRMeshSettings {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRMeshSettings {}
+impl IsRBRMeshSettings for RBRMeshSettings {}
+impl RBRMeshSettings {
+}
+pub trait IsRBRMeshSettings: IsPropertyGroup {
+    fn get_mesh_type(&self) -> PyResult<RBRMeshSettingsMeshType> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "mesh_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_mesh_type(&self, v: RBRMeshSettingsMeshType) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "mesh_type", v.to_object(py))
+        })
+    }
+    fn get_interactive_object_colmesh(&self) -> PyResult<Option<Object>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "interactive_object_colmesh")?;
+            x.extract(py)
+        })
+    }
+    fn set_interactive_object_colmesh(&self, v: Option<&Object>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "interactive_object_colmesh", v.to_object(py))
+        })
+    }
+    fn get_interactive_object_physics(&self) -> PyResult<RBRMeshSettingsInteractiveObjectPhysics> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "interactive_object_physics")?;
+            x.extract(py)
+        })
+    }
+    fn set_interactive_object_physics(&self, v: RBRMeshSettingsInteractiveObjectPhysics) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "interactive_object_physics", v.to_object(py))
+        })
+    }
+    fn get_interactive_object_apply_modifiers(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "interactive_object_apply_modifiers")?;
+            x.extract(py)
+        })
+    }
+    fn set_interactive_object_apply_modifiers(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "interactive_object_apply_modifiers", v.to_object(py))
+        })
+    }
+    fn get_scm_physics(&self) -> PyResult<RBRMeshSettingsScmPhysics> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "scm_physics")?;
+            x.extract(py)
+        })
+    }
+    fn set_scm_physics(&self, v: RBRMeshSettingsScmPhysics) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "scm_physics", v.to_object(py))
+        })
+    }
+    fn get_scm_physics_bush_density(&self) -> PyResult<RBRMeshSettingsScmPhysicsBushDensity> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "scm_physics_bush_density")?;
+            x.extract(py)
+        })
+    }
+    fn set_scm_physics_bush_density(&self, v: RBRMeshSettingsScmPhysicsBushDensity) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "scm_physics_bush_density", v.to_object(py))
+        })
+    }
+    fn get_scm_physics_size(&self) -> PyResult<RBRMeshSettingsScmPhysicsSize> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "scm_physics_size")?;
+            x.extract(py)
+        })
+    }
+    fn set_scm_physics_size(&self, v: RBRMeshSettingsScmPhysicsSize) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "scm_physics_size", v.to_object(py))
+        })
+    }
+    fn get_fence(&self) -> PyResult<RBRFenceSettings> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "fence")?;
+            x.extract(py)
+        })
+    }
+    fn get_water_splash_weather(&self) -> PyResult<RBRMeshSettingsWaterSplashWeather> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "water_splash_weather")?;
+            x.extract(py)
+        })
+    }
+    fn set_water_splash_weather(&self, v: RBRMeshSettingsWaterSplashWeather) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "water_splash_weather", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRObjectSettings(pub Py<PyAny>);
+impl BpyStruct for RBRObjectSettings {
+    const PYTHON_TYPE: &'static str = "RBRObjectSettings";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRObjectSettings {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRObjectSettings {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRObjectSettings {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRObjectSettings {}
+impl IsRBRObjectSettings for RBRObjectSettings {}
+impl RBRObjectSettings {
+}
+pub trait IsRBRObjectSettings: IsPropertyGroup {
+    fn get_contains_instances(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "contains_instances")?;
+            x.extract(py)
+        })
+    }
+    fn set_contains_instances(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "contains_instances", v.to_object(py))
+        })
+    }
+    fn get_contains_mesh_data(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "contains_mesh_data")?;
+            x.extract(py)
+        })
+    }
+    fn set_contains_mesh_data(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "contains_mesh_data", v.to_object(py))
+        })
+    }
+    fn get_tint_set_morning(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tint_set_morning")?;
+            x.extract(py)
+        })
+    }
+    fn set_tint_set_morning(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tint_set_morning", v.to_object(py))
+        })
+    }
+    fn get_tint_set_noon(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tint_set_noon")?;
+            x.extract(py)
+        })
+    }
+    fn set_tint_set_noon(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tint_set_noon", v.to_object(py))
+        })
+    }
+    fn get_tint_set_evening(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tint_set_evening")?;
+            x.extract(py)
+        })
+    }
+    fn set_tint_set_evening(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tint_set_evening", v.to_object(py))
+        })
+    }
+    fn get_tint_set_overcast(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tint_set_overcast")?;
+            x.extract(py)
+        })
+    }
+    fn set_tint_set_overcast(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tint_set_overcast", v.to_object(py))
+        })
+    }
+    fn get_anim_name(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "anim_name")?;
+            x.extract(py)
+        })
+    }
+    fn set_anim_name(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "anim_name", v.to_object(py))
+        })
+    }
+    fn get_anim_randomised(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "anim_randomised")?;
+            x.extract(py)
+        })
+    }
+    fn set_anim_randomised(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "anim_randomised", v.to_object(py))
+        })
+    }
+    fn get_anim_id(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "anim_id")?;
+            x.extract(py)
+        })
+    }
+    fn set_anim_id(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "anim_id", v.to_object(py))
+        })
+    }
+    fn get_anim_container_id(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "anim_container_id")?;
+            x.extract(py)
+        })
+    }
+    fn set_anim_container_id(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "anim_container_id", v.to_object(py))
+        })
+    }
+    fn get_anim_lua_load_script_name(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "anim_lua_load_script_name")?;
+            x.extract(py)
+        })
+    }
+    fn set_anim_lua_load_script_name(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "anim_lua_load_script_name", v.to_object(py))
+        })
+    }
+    fn get_anim_lua_run_script_name(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "anim_lua_run_script_name")?;
+            x.extract(py)
+        })
+    }
+    fn set_anim_lua_run_script_name(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "anim_lua_run_script_name", v.to_object(py))
+        })
+    }
+}
+
+pub enum GetRBRPacenoteDefinitionTarget {
+    Location(Vec<f32>),
+    Flags(Vec<i64>),
+    PacenoteId(Vec<i64>),
+}
+pub enum SetRBRPacenoteDefinitionTarget {
+    Location(Vec<f32>),
+    Flags(Vec<i64>),
+    PacenoteId(Vec<i64>),
+}
+impl HasBpyPropCollectionTargets for RBRPacenoteDefinition {
+    type GetTarget = GetRBRPacenoteDefinitionTarget;
+    type SetTarget = SetRBRPacenoteDefinitionTarget;
+}
+impl BpyPropCollectionTarget for GetRBRPacenoteDefinitionTarget {
+    fn attribute_name(&self) -> String {
+        match self {
+            Self::Location(_) => "location".into(),
+            Self::Flags(_) => "flags".into(),
+            Self::PacenoteId(_) => "pacenote_id".into(),
+        }
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        match self {
+            Self::Location(v) => PyList::new_bound(py, v),
+            Self::Flags(v) => PyList::new_bound(py, v),
+            Self::PacenoteId(v) => PyList::new_bound(py, v),
+        }
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        match self {
+            Self::Location(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+            Self::Flags(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+            Self::PacenoteId(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+        }
+    }
+}
+impl BpyPropCollectionTarget for SetRBRPacenoteDefinitionTarget {
+    fn attribute_name(&self) -> String {
+        match self {
+            Self::Location(_) => "location".into(),
+            Self::Flags(_) => "flags".into(),
+            Self::PacenoteId(_) => "pacenote_id".into(),
+        }
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        match self {
+            Self::Location(v) => PyList::new_bound(py, v),
+            Self::Flags(v) => PyList::new_bound(py, v),
+            Self::PacenoteId(v) => PyList::new_bound(py, v),
+        }
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        match self {
+            Self::Location(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+            Self::Flags(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+            Self::PacenoteId(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+        }
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRPacenoteDefinition(pub Py<PyAny>);
+impl BpyStruct for RBRPacenoteDefinition {
+    const PYTHON_TYPE: &'static str = "RBRPacenoteDefinition";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRPacenoteDefinition {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRPacenoteDefinition {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRPacenoteDefinition {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRPacenoteDefinition {}
+impl IsRBRPacenoteDefinition for RBRPacenoteDefinition {}
+impl RBRPacenoteDefinition {
+}
+pub trait IsRBRPacenoteDefinition: IsPropertyGroup {
+    fn get_location(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "location")?;
+            x.extract(py)
+        })
+    }
+    fn set_location(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "location", v.to_object(py))
+        })
+    }
+    fn get_flags(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "flags")?;
+            x.extract(py)
+        })
+    }
+    fn set_flags(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "flags", v.to_object(py))
+        })
+    }
+    fn get_pacenote_id(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "pacenote_id")?;
+            x.extract(py)
+        })
+    }
+    fn set_pacenote_id(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "pacenote_id", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRPropertyNodePointer(pub Py<PyAny>);
+impl BpyStruct for RBRPropertyNodePointer {
+    const PYTHON_TYPE: &'static str = "RBRPropertyNodePointer";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRPropertyNodePointer {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRPropertyNodePointer {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRPropertyNodePointer {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRPropertyNodePointer {}
+impl IsRBRPropertyNodePointer for RBRPropertyNodePointer {}
+impl RBRPropertyNodePointer {
+}
+pub trait IsRBRPropertyNodePointer: IsPropertyGroup {
+    fn get_node_name(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "node_name")?;
+            x.extract(py)
+        })
+    }
+    fn set_node_name(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "node_name", v.to_object(py))
+        })
+    }
+    fn get_nodetree_pointer(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "nodetree_pointer")?;
+            x.extract(py)
+        })
+    }
+    fn set_nodetree_pointer(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "nodetree_pointer", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRSceneSettings(pub Py<PyAny>);
+impl BpyStruct for RBRSceneSettings {
+    const PYTHON_TYPE: &'static str = "RBRSceneSettings";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRSceneSettings {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRSceneSettings {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRSceneSettings {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRSceneSettings {}
+impl IsRBRSceneSettings for RBRSceneSettings {}
+impl RBRSceneSettings {
+}
+pub trait IsRBRSceneSettings: IsPropertyGroup {
+    fn get_geom_block_specular_glossiness(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "geom_block_specular_glossiness")?;
+            x.extract(py)
+        })
+    }
+    fn set_geom_block_specular_glossiness(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "geom_block_specular_glossiness", v.to_object(py))
+        })
+    }
+    fn get_tint_set_morning(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tint_set_morning")?;
+            x.extract(py)
+        })
+    }
+    fn set_tint_set_morning(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tint_set_morning", v.to_object(py))
+        })
+    }
+    fn get_tint_set_noon(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tint_set_noon")?;
+            x.extract(py)
+        })
+    }
+    fn set_tint_set_noon(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tint_set_noon", v.to_object(py))
+        })
+    }
+    fn get_tint_set_evening(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tint_set_evening")?;
+            x.extract(py)
+        })
+    }
+    fn set_tint_set_evening(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tint_set_evening", v.to_object(py))
+        })
+    }
+    fn get_tint_set_overcast(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "tint_set_overcast")?;
+            x.extract(py)
+        })
+    }
+    fn set_tint_set_overcast(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "tint_set_overcast", v.to_object(py))
+        })
+    }
+    fn get_surface_type_dry(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "surface_type_dry")?;
+            x.extract(py)
+        })
+    }
+    fn set_surface_type_dry(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "surface_type_dry", v.to_object(py))
+        })
+    }
+    fn get_surface_type_damp(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "surface_type_damp")?;
+            x.extract(py)
+        })
+    }
+    fn set_surface_type_damp(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "surface_type_damp", v.to_object(py))
+        })
+    }
+    fn get_surface_type_wet(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "surface_type_wet")?;
+            x.extract(py)
+        })
+    }
+    fn set_surface_type_wet(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "surface_type_wet", v.to_object(py))
+        })
+    }
+    fn get_active_tint_set(&self) -> PyResult<DummyNullItems> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "active_tint_set")?;
+            x.extract(py)
+        })
+    }
+    fn set_active_tint_set(&self, v: DummyNullItems) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "active_tint_set", v.to_object(py))
+        })
+    }
+    fn get_active_tint_set_int(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "active_tint_set_int")?;
+            x.extract(py)
+        })
+    }
+    fn set_active_tint_set_int(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "active_tint_set_int", v.to_object(py))
+        })
+    }
+    fn get_active_surface_type(&self) -> PyResult<DummyNullItems> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "active_surface_type")?;
+            x.extract(py)
+        })
+    }
+    fn set_active_surface_type(&self, v: DummyNullItems) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "active_surface_type", v.to_object(py))
+        })
+    }
+    fn get_active_surface_age(&self) -> PyResult<RBRSceneSettingsActiveSurfaceAge> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "active_surface_age")?;
+            x.extract(py)
+        })
+    }
+    fn set_active_surface_age(&self, v: RBRSceneSettingsActiveSurfaceAge) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "active_surface_age", v.to_object(py))
+        })
+    }
+    fn get_world_weathers_morning(&self) -> PyResult<BpyPropCollection<RBRWorldWeatherPtr>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "world_weathers_morning")?;
+            x.extract(py)
+        })
+    }
+    fn get_world_weathers_noon(&self) -> PyResult<BpyPropCollection<RBRWorldWeatherPtr>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "world_weathers_noon")?;
+            x.extract(py)
+        })
+    }
+    fn get_world_weathers_evening(&self) -> PyResult<BpyPropCollection<RBRWorldWeatherPtr>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "world_weathers_evening")?;
+            x.extract(py)
+        })
+    }
+    fn get_world_weathers_overcast(&self) -> PyResult<BpyPropCollection<RBRWorldWeatherPtr>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "world_weathers_overcast")?;
+            x.extract(py)
+        })
+    }
+    fn get_active_world_weather(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "active_world_weather")?;
+            x.extract(py)
+        })
+    }
+    fn set_active_world_weather(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "active_world_weather", v.to_object(py))
+        })
+    }
+    fn get_container_objects(&self) -> PyResult<BpyPropCollection<RBRContainerObject>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "container_objects")?;
+            x.extract(py)
+        })
+    }
+    fn get_active_container_object(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "active_container_object")?;
+            x.extract(py)
+        })
+    }
+    fn set_active_container_object(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "active_container_object", v.to_object(py))
+        })
+    }
+    fn get_export_to(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "export_to")?;
+            x.extract(py)
+        })
+    }
+    fn set_export_to(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "export_to", v.to_object(py))
+        })
+    }
+    fn get_track_id(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "track_id")?;
+            x.extract(py)
+        })
+    }
+    fn set_track_id(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "track_id", v.to_object(py))
+        })
+    }
+    fn get_track_name(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "track_name")?;
+            x.extract(py)
+        })
+    }
+    fn set_track_name(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "track_name", v.to_object(py))
+        })
+    }
+    fn get_author(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "author")?;
+            x.extract(py)
+        })
+    }
+    fn set_author(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "author", v.to_object(py))
+        })
+    }
+    fn get_country_code(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "country_code")?;
+            x.extract(py)
+        })
+    }
+    fn set_country_code(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "country_code", v.to_object(py))
+        })
+    }
+    fn get_particles(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "particles")?;
+            x.extract(py)
+        })
+    }
+    fn set_particles(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "particles", v.to_object(py))
+        })
+    }
+    fn get_surface(&self) -> PyResult<RBRSceneSettingsSurface> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "surface")?;
+            x.extract(py)
+        })
+    }
+    fn set_surface(&self, v: RBRSceneSettingsSurface) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "surface", v.to_object(py))
+        })
+    }
+    fn get_driveline(&self) -> PyResult<Option<Object>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "driveline")?;
+            x.extract(py)
+        })
+    }
+    fn set_driveline(&self, v: Option<&Object>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "driveline", v.to_object(py))
+        })
+    }
+    fn get_car_location(&self) -> PyResult<Option<Object>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "car_location")?;
+            x.extract(py)
+        })
+    }
+    fn set_car_location(&self, v: Option<&Object>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "car_location", v.to_object(py))
+        })
+    }
+    fn get_brake_wall(&self) -> PyResult<Option<Object>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "brake_wall")?;
+            x.extract(py)
+        })
+    }
+    fn set_brake_wall(&self, v: Option<&Object>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "brake_wall", v.to_object(py))
+        })
+    }
+    fn get_registration_zone(&self) -> PyResult<Option<Object>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "registration_zone")?;
+            x.extract(py)
+        })
+    }
+    fn set_registration_zone(&self, v: Option<&Object>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "registration_zone", v.to_object(py))
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRWorldSettings(pub Py<PyAny>);
+impl BpyStruct for RBRWorldSettings {
+    const PYTHON_TYPE: &'static str = "RBRWorldSettings";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRWorldSettings {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRWorldSettings {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRWorldSettings {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRWorldSettings {}
+impl IsRBRWorldSettings for RBRWorldSettings {}
+impl RBRWorldSettings {
+}
+pub trait IsRBRWorldSettings: IsPropertyGroup {
+    fn get_weather(&self) -> PyResult<RBRWorldSettingsWeather> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "weather")?;
+            x.extract(py)
+        })
+    }
+    fn set_weather(&self, v: RBRWorldSettingsWeather) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "weather", v.to_object(py))
+        })
+    }
+    fn get_sky(&self) -> PyResult<RBRWorldSettingsSky> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "sky")?;
+            x.extract(py)
+        })
+    }
+    fn set_sky(&self, v: RBRWorldSettingsSky) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "sky", v.to_object(py))
+        })
+    }
+    fn get_auto_balance(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "auto_balance")?;
+            x.extract(py)
+        })
+    }
+    fn set_auto_balance(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "auto_balance", v.to_object(py))
+        })
+    }
+    fn get_sun(&self) -> PyResult<Option<Object>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "sun")?;
+            x.extract(py)
+        })
+    }
+    fn set_sun(&self, v: Option<&Object>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "sun", v.to_object(py))
+        })
+    }
+    fn get_light_direction(&self) -> PyResult<[f32; 3]> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "light_direction")?;
+            x.extract(py)
+        })
+    }
+    fn set_light_direction(&self, v: [f32; 3]) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "light_direction", v.to_object(py))
+        })
+    }
+    fn get_cloud_name(&self) -> PyResult<RBRWorldSettingsCloudName> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "cloud_name")?;
+            x.extract(py)
+        })
+    }
+    fn set_cloud_name(&self, v: RBRWorldSettingsCloudName) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "cloud_name", v.to_object(py))
+        })
+    }
+    fn get_extinction(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "extinction")?;
+            x.extract(py)
+        })
+    }
+    fn set_extinction(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "extinction", v.to_object(py))
+        })
+    }
+    fn get_terrain_reflectance_color(&self) -> PyResult<[f32; 3]> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "terrain_reflectance_color")?;
+            x.extract(py)
+        })
+    }
+    fn set_terrain_reflectance_color(&self, v: [f32; 3]) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "terrain_reflectance_color", v.to_object(py))
+        })
+    }
+    fn get_terrain_reflectance_multiplier(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "terrain_reflectance_multiplier")?;
+            x.extract(py)
+        })
+    }
+    fn set_terrain_reflectance_multiplier(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "terrain_reflectance_multiplier", v.to_object(py))
+        })
+    }
+    fn get_specular_glossiness(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "specular_glossiness")?;
+            x.extract(py)
+        })
+    }
+    fn set_specular_glossiness(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "specular_glossiness", v.to_object(py))
+        })
+    }
+    fn get_specular_alpha(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "specular_alpha")?;
+            x.extract(py)
+        })
+    }
+    fn set_specular_alpha(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "specular_alpha", v.to_object(py))
+        })
+    }
+    fn get_use_fog(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "use_fog")?;
+            x.extract(py)
+        })
+    }
+    fn set_use_fog(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "use_fog", v.to_object(py))
+        })
+    }
+    fn get_fog_color(&self) -> PyResult<[f32; 3]> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "fog_color")?;
+            x.extract(py)
+        })
+    }
+    fn set_fog_color(&self, v: [f32; 3]) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "fog_color", v.to_object(py))
+        })
+    }
+    fn get_fog_start(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "fog_start")?;
+            x.extract(py)
+        })
+    }
+    fn set_fog_start(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "fog_start", v.to_object(py))
+        })
+    }
+    fn get_fog_end(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "fog_end")?;
+            x.extract(py)
+        })
+    }
+    fn set_fog_end(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "fog_end", v.to_object(py))
+        })
+    }
+    fn get_superbowl_fog_start(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "superbowl_fog_start")?;
+            x.extract(py)
+        })
+    }
+    fn set_superbowl_fog_start(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "superbowl_fog_start", v.to_object(py))
+        })
+    }
+    fn get_superbowl_fog_end(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "superbowl_fog_end")?;
+            x.extract(py)
+        })
+    }
+    fn set_superbowl_fog_end(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "superbowl_fog_end", v.to_object(py))
+        })
+    }
+    fn get_greenstein_value(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "greenstein_value")?;
+            x.extract(py)
+        })
+    }
+    fn set_greenstein_value(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "greenstein_value", v.to_object(py))
+        })
+    }
+    fn get_inscattering(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "inscattering")?;
+            x.extract(py)
+        })
+    }
+    fn set_inscattering(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "inscattering", v.to_object(py))
+        })
+    }
+    fn get_mie_multiplier(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "mie_multiplier")?;
+            x.extract(py)
+        })
+    }
+    fn set_mie_multiplier(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "mie_multiplier", v.to_object(py))
+        })
+    }
+    fn get_rayleigh_multiplier(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rayleigh_multiplier")?;
+            x.extract(py)
+        })
+    }
+    fn set_rayleigh_multiplier(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "rayleigh_multiplier", v.to_object(py))
+        })
+    }
+    fn get_skybox_saturation(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "skybox_saturation")?;
+            x.extract(py)
+        })
+    }
+    fn set_skybox_saturation(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "skybox_saturation", v.to_object(py))
+        })
+    }
+    fn get_skybox_scale(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "skybox_scale")?;
+            x.extract(py)
+        })
+    }
+    fn set_skybox_scale(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "skybox_scale", v.to_object(py))
+        })
+    }
+    fn get_superbowl_scale(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "superbowl_scale")?;
+            x.extract(py)
+        })
+    }
+    fn set_superbowl_scale(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "superbowl_scale", v.to_object(py))
+        })
+    }
+    fn get_sun_intensity(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "sun_intensity")?;
+            x.extract(py)
+        })
+    }
+    fn set_sun_intensity(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "sun_intensity", v.to_object(py))
+        })
+    }
+    fn get_sun_offset(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "sun_offset")?;
+            x.extract(py)
+        })
+    }
+    fn set_sun_offset(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "sun_offset", v.to_object(py))
+        })
+    }
+    fn get_turbidity(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "turbidity")?;
+            x.extract(py)
+        })
+    }
+    fn set_turbidity(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "turbidity", v.to_object(py))
+        })
+    }
+    fn get_ambient(&self) -> PyResult<[f32; 3]> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "ambient")?;
+            x.extract(py)
+        })
+    }
+    fn set_ambient(&self, v: [f32; 3]) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "ambient", v.to_object(py))
+        })
+    }
+    fn get_car_ambient_lighting(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "car_ambient_lighting")?;
+            x.extract(py)
+        })
+    }
+    fn set_car_ambient_lighting(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "car_ambient_lighting", v.to_object(py))
+        })
+    }
+    fn get_car_diffuse_lighting(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "car_diffuse_lighting")?;
+            x.extract(py)
+        })
+    }
+    fn set_car_diffuse_lighting(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "car_diffuse_lighting", v.to_object(py))
+        })
+    }
+    fn get_car_deep_shadow_alpha(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "car_deep_shadow_alpha")?;
+            x.extract(py)
+        })
+    }
+    fn set_car_deep_shadow_alpha(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "car_deep_shadow_alpha", v.to_object(py))
+        })
+    }
+    fn get_car_shadow_alpha(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "car_shadow_alpha")?;
+            x.extract(py)
+        })
+    }
+    fn set_car_shadow_alpha(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "car_shadow_alpha", v.to_object(py))
+        })
+    }
+    fn get_character_lighting(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "character_lighting")?;
+            x.extract(py)
+        })
+    }
+    fn set_character_lighting(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "character_lighting", v.to_object(py))
+        })
+    }
+    fn get_cloud_scale(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "cloud_scale")?;
+            x.extract(py)
+        })
+    }
+    fn set_cloud_scale(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "cloud_scale", v.to_object(py))
+        })
+    }
+    fn get_mipmapbias(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "mipmapbias")?;
+            x.extract(py)
+        })
+    }
+    fn set_mipmapbias(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "mipmapbias", v.to_object(py))
+        })
+    }
+    fn get_particle_lighting(&self) -> PyResult<f32> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "particle_lighting")?;
+            x.extract(py)
+        })
+    }
+    fn set_particle_lighting(&self, v: f32) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "particle_lighting", v.to_object(py))
+        })
+    }
+}
+
+pub enum GetRBRWorldWeatherPtrTarget {
+}
+pub enum SetRBRWorldWeatherPtrTarget {
+}
+impl HasBpyPropCollectionTargets for RBRWorldWeatherPtr {
+    type GetTarget = GetRBRWorldWeatherPtrTarget;
+    type SetTarget = SetRBRWorldWeatherPtrTarget;
+}
+impl BpyPropCollectionTarget for GetRBRWorldWeatherPtrTarget {
+    fn attribute_name(&self) -> String {
+        panic!("should be impossible")
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        panic!("should be impossible")
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        panic!("should be impossible")
+    }
+}
+impl BpyPropCollectionTarget for SetRBRWorldWeatherPtrTarget {
+    fn attribute_name(&self) -> String {
+        panic!("should be impossible")
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        panic!("should be impossible")
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        panic!("should be impossible")
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRWorldWeatherPtr(pub Py<PyAny>);
+impl BpyStruct for RBRWorldWeatherPtr {
+    const PYTHON_TYPE: &'static str = "RBRWorldWeatherPtr";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRWorldWeatherPtr {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRWorldWeatherPtr {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRWorldWeatherPtr {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRWorldWeatherPtr {}
+impl IsRBRWorldWeatherPtr for RBRWorldWeatherPtr {}
+impl RBRWorldWeatherPtr {
+}
+pub trait IsRBRWorldWeatherPtr: IsPropertyGroup {
+    fn get_world(&self) -> PyResult<Option<World>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "world")?;
+            x.extract(py)
+        })
+    }
+    fn set_world(&self, v: Option<&World>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "world", v.to_object(py))
+        })
+    }
+    fn get_overcast_time_of_day(&self) -> PyResult<RBRWorldWeatherPtrOvercastTimeOfDay> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "overcast_time_of_day")?;
+            x.extract(py)
+        })
+    }
+    fn set_overcast_time_of_day(&self, v: RBRWorldWeatherPtrOvercastTimeOfDay) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "overcast_time_of_day", v.to_object(py))
         })
     }
 }
@@ -223560,6 +227512,23 @@ pub trait IsScene: IsID {
         Python::with_gil(|py| {
             let x = self.to_py_any().getattr(py, "cycles_curves")?;
             x.extract(py)
+        })
+    }
+    fn get_rbr_scene_settings(&self) -> PyResult<RBRSceneSettings> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rbr_scene_settings")?;
+            x.extract(py)
+        })
+    }
+    fn get_rbr_addon_version(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rbr_addon_version")?;
+            x.extract(py)
+        })
+    }
+    fn set_rbr_addon_version(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "rbr_addon_version", v.to_object(py))
         })
     }
     fn statistics(
@@ -280541,6 +284510,12 @@ pub trait IsWorld: IsID {
             x.extract(py)
         })
     }
+    fn get_rbr_world_settings(&self) -> PyResult<RBRWorldSettings> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rbr_world_settings")?;
+            x.extract(py)
+        })
+    }
 }
 
 #[derive(Clone)]
@@ -282956,15 +286931,15 @@ impl IsBpyPropCollection for AttributeGroupPointCloud {
     type Item = Attribute;
 }
 
-impl IsBpyPropCollection for AttributeGroupCurves {
-    type Item = Attribute;
-}
-
 impl IsBpyPropCollection for AttributeGroupGreasePencil {
     type Item = Attribute;
 }
 
 impl IsBpyPropCollection for AttributeGroupGreasePencilDrawing {
+    type Item = Attribute;
+}
+
+impl IsBpyPropCollection for AttributeGroupCurves {
     type Item = Attribute;
 }
 
@@ -283746,6 +287721,26 @@ impl IsBpyPropCollection for BpyPropCollection<PoseBone> {
 
 impl IsBpyPropCollection for BpyPropCollection<QuaternionAttributeValue> {
     type Item = QuaternionAttributeValue;
+}
+
+impl IsBpyPropCollection for BpyPropCollection<RBRContainerObject> {
+    type Item = RBRContainerObject;
+}
+
+impl IsBpyPropCollection for BpyPropCollection<RBRExportDirectory> {
+    type Item = RBRExportDirectory;
+}
+
+impl IsBpyPropCollection for BpyPropCollection<RBRMaterialId> {
+    type Item = RBRMaterialId;
+}
+
+impl IsBpyPropCollection for BpyPropCollection<RBRPacenoteDefinition> {
+    type Item = RBRPacenoteDefinition;
+}
+
+impl IsBpyPropCollection for BpyPropCollection<RBRWorldWeatherPtr> {
+    type Item = RBRWorldWeatherPtr;
 }
 
 impl IsBpyPropCollection for BpyPropCollection<ReadOnlyInteger> {
