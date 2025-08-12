@@ -35,6 +35,12 @@ pub trait BpyStruct: ToPyObject {
             Ok(())
         })
     }
+
+    fn as_pointer(&self) -> PyResult<usize> {
+        Python::with_gil(|py| {
+            self.to_py_any().call_method0(py, "as_pointer")?.extract(py)
+        })
+    }
 }
 
 pub struct BpyPropCollectionIterator<A> {
