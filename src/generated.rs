@@ -30531,6 +30531,77 @@ impl IntoPy<Py<PyAny>> for NDOFMotionEventDataProgress {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum NWNodeWranglerMergeHide {
+    Always,
+    NonShader,
+    Never,
+}
+impl NWNodeWranglerMergeHide {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Always => "ALWAYS",
+            Self::NonShader => "NON_SHADER",
+            Self::Never => "NEVER",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for NWNodeWranglerMergeHide {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "ALWAYS" => Ok(Self::Always),
+            "NON_SHADER" => Ok(Self::NonShader),
+            "NEVER" => Ok(Self::Never),
+            _ => Err(PyValueError::new_err("invalid NWNodeWranglerMergeHide")),
+        }
+    }
+}
+impl ToPyObject for NWNodeWranglerMergeHide {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for NWNodeWranglerMergeHide {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
+pub enum NWNodeWranglerMergePosition {
+    Center,
+    Bottom,
+}
+impl NWNodeWranglerMergePosition {
+    fn to_py_name(self) -> &'static str {
+        match self {
+            Self::Center => "CENTER",
+            Self::Bottom => "BOTTOM",
+        }
+    }
+}
+impl<'py> FromPyObject<'py> for NWNodeWranglerMergePosition {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        let str = ob.extract::<PyBackedStr>()?;
+        match &*str {
+            "CENTER" => Ok(Self::Center),
+            "BOTTOM" => Ok(Self::Bottom),
+            _ => Err(PyValueError::new_err("invalid NWNodeWranglerMergePosition")),
+        }
+    }
+}
+impl ToPyObject for NWNodeWranglerMergePosition {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.to_py_name().to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for NWNodeWranglerMergePosition {
+    fn into_py(self, py: Python<'_>) -> Py<PyAny> {
+        self.to_py_name().into_py(py)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NavigationModeItems {
     Walk,
     Fly,
@@ -54388,6 +54459,22 @@ pub trait IsActionStrip: BpyStruct {
 pub enum SomeActionStrip {
     ActionKeyframeStrip(ActionKeyframeStrip),
 }
+impl IsActionStrip for SomeActionStrip {}
+impl BpyStruct for SomeActionStrip {
+    const PYTHON_TYPE: &'static str = "ActionStrip";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == ActionKeyframeStrip::PYTHON_TYPE {
+            return Self::ActionKeyframeStrip(ActionKeyframeStrip::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::ActionKeyframeStrip(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeActionStrip {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -54652,13 +54739,49 @@ pub trait IsAddonPreferences: BpyStruct {
 pub enum SomeAddonPreferences {
     CyclesPreferences(CyclesPreferences),
     GLTF_AddonPreferences(GLTF_AddonPreferences),
+    IV_Preferences(IV_Preferences),
+    NWNodeWrangler(NWNodeWrangler),
     RBRAddonPreferences(RBRAddonPreferences),
+}
+impl IsAddonPreferences for SomeAddonPreferences {}
+impl BpyStruct for SomeAddonPreferences {
+    const PYTHON_TYPE: &'static str = "AddonPreferences";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == CyclesPreferences::PYTHON_TYPE {
+            return Self::CyclesPreferences(CyclesPreferences::unchecked_from_py_any(raw));
+        }
+        if typ == GLTF_AddonPreferences::PYTHON_TYPE {
+            return Self::GLTF_AddonPreferences(GLTF_AddonPreferences::unchecked_from_py_any(raw));
+        }
+        if typ == IV_Preferences::PYTHON_TYPE {
+            return Self::IV_Preferences(IV_Preferences::unchecked_from_py_any(raw));
+        }
+        if typ == NWNodeWrangler::PYTHON_TYPE {
+            return Self::NWNodeWrangler(NWNodeWrangler::unchecked_from_py_any(raw));
+        }
+        if typ == RBRAddonPreferences::PYTHON_TYPE {
+            return Self::RBRAddonPreferences(RBRAddonPreferences::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::CyclesPreferences(x) => x.to_py_any(),
+            Self::GLTF_AddonPreferences(x) => x.to_py_any(),
+            Self::IV_Preferences(x) => x.to_py_any(),
+            Self::NWNodeWrangler(x) => x.to_py_any(),
+            Self::RBRAddonPreferences(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeAddonPreferences {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
             Self::CyclesPreferences(x) => x.to_object(py),
             Self::GLTF_AddonPreferences(x) => x.to_object(py),
+            Self::IV_Preferences(x) => x.to_object(py),
+            Self::NWNodeWrangler(x) => x.to_object(py),
             Self::RBRAddonPreferences(x) => x.to_object(py),
         }
     }
@@ -54669,6 +54792,8 @@ impl<'py> FromPyObject<'py> for SomeAddonPreferences {
         match ty.name()?.extract::<String>()?.as_ref() {
             "CyclesPreferences" => Ok(Self::CyclesPreferences(ob.extract()?)),
             "GLTF_AddonPreferences" => Ok(Self::GLTF_AddonPreferences(ob.extract()?)),
+            "IV_Preferences" => Ok(Self::IV_Preferences(ob.extract()?)),
+            "NWNodeWrangler" => Ok(Self::NWNodeWrangler(ob.extract()?)),
             "RBRAddonPreferences" => Ok(Self::RBRAddonPreferences(ob.extract()?)),
             _ => Err(PyValueError::new_err("invalid AddonPreferences")),
         }
@@ -57203,17 +57328,17 @@ pub trait IsAssetWeakReference: BpyStruct {
     }
 }
 
-pub enum GetAttributeTarget {
+pub enum GetSomeAttributeTarget {
     IsInternal(Vec<bool>),
     IsRequired(Vec<bool>),
 }
-pub enum SetAttributeTarget {
+pub enum SetSomeAttributeTarget {
 }
-impl HasBpyPropCollectionTargets for Attribute {
-    type GetTarget = GetAttributeTarget;
-    type SetTarget = SetAttributeTarget;
+impl HasBpyPropCollectionTargets for SomeAttribute {
+    type GetTarget = GetSomeAttributeTarget;
+    type SetTarget = SetSomeAttributeTarget;
 }
-impl BpyPropCollectionTarget for GetAttributeTarget {
+impl BpyPropCollectionTarget for GetSomeAttributeTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::IsInternal(_) => "is_internal".into(),
@@ -57239,7 +57364,7 @@ impl BpyPropCollectionTarget for GetAttributeTarget {
         }
     }
 }
-impl BpyPropCollectionTarget for SetAttributeTarget {
+impl BpyPropCollectionTarget for SetSomeAttributeTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
@@ -57331,6 +57456,70 @@ pub enum SomeAttribute {
     QuaternionAttribute(QuaternionAttribute),
     Short2Attribute(Short2Attribute),
     StringAttribute(StringAttribute),
+}
+impl IsAttribute for SomeAttribute {}
+impl BpyStruct for SomeAttribute {
+    const PYTHON_TYPE: &'static str = "Attribute";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == BoolAttribute::PYTHON_TYPE {
+            return Self::BoolAttribute(BoolAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == ByteColorAttribute::PYTHON_TYPE {
+            return Self::ByteColorAttribute(ByteColorAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == ByteIntAttribute::PYTHON_TYPE {
+            return Self::ByteIntAttribute(ByteIntAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == Float2Attribute::PYTHON_TYPE {
+            return Self::Float2Attribute(Float2Attribute::unchecked_from_py_any(raw));
+        }
+        if typ == Float4x4Attribute::PYTHON_TYPE {
+            return Self::Float4x4Attribute(Float4x4Attribute::unchecked_from_py_any(raw));
+        }
+        if typ == FloatAttribute::PYTHON_TYPE {
+            return Self::FloatAttribute(FloatAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == FloatColorAttribute::PYTHON_TYPE {
+            return Self::FloatColorAttribute(FloatColorAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == FloatVectorAttribute::PYTHON_TYPE {
+            return Self::FloatVectorAttribute(FloatVectorAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == Int2Attribute::PYTHON_TYPE {
+            return Self::Int2Attribute(Int2Attribute::unchecked_from_py_any(raw));
+        }
+        if typ == IntAttribute::PYTHON_TYPE {
+            return Self::IntAttribute(IntAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == QuaternionAttribute::PYTHON_TYPE {
+            return Self::QuaternionAttribute(QuaternionAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == Short2Attribute::PYTHON_TYPE {
+            return Self::Short2Attribute(Short2Attribute::unchecked_from_py_any(raw));
+        }
+        if typ == StringAttribute::PYTHON_TYPE {
+            return Self::StringAttribute(StringAttribute::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::BoolAttribute(x) => x.to_py_any(),
+            Self::ByteColorAttribute(x) => x.to_py_any(),
+            Self::ByteIntAttribute(x) => x.to_py_any(),
+            Self::Float2Attribute(x) => x.to_py_any(),
+            Self::Float4x4Attribute(x) => x.to_py_any(),
+            Self::FloatAttribute(x) => x.to_py_any(),
+            Self::FloatColorAttribute(x) => x.to_py_any(),
+            Self::FloatVectorAttribute(x) => x.to_py_any(),
+            Self::Int2Attribute(x) => x.to_py_any(),
+            Self::IntAttribute(x) => x.to_py_any(),
+            Self::QuaternionAttribute(x) => x.to_py_any(),
+            Self::Short2Attribute(x) => x.to_py_any(),
+            Self::StringAttribute(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeAttribute {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -62726,6 +62915,42 @@ pub enum SomeBoidRule {
     BoidRuleFight(BoidRuleFight),
     BoidRuleFollowLeader(BoidRuleFollowLeader),
     BoidRuleGoal(BoidRuleGoal),
+}
+impl IsBoidRule for SomeBoidRule {}
+impl BpyStruct for SomeBoidRule {
+    const PYTHON_TYPE: &'static str = "BoidRule";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == BoidRuleAverageSpeed::PYTHON_TYPE {
+            return Self::BoidRuleAverageSpeed(BoidRuleAverageSpeed::unchecked_from_py_any(raw));
+        }
+        if typ == BoidRuleAvoid::PYTHON_TYPE {
+            return Self::BoidRuleAvoid(BoidRuleAvoid::unchecked_from_py_any(raw));
+        }
+        if typ == BoidRuleAvoidCollision::PYTHON_TYPE {
+            return Self::BoidRuleAvoidCollision(BoidRuleAvoidCollision::unchecked_from_py_any(raw));
+        }
+        if typ == BoidRuleFight::PYTHON_TYPE {
+            return Self::BoidRuleFight(BoidRuleFight::unchecked_from_py_any(raw));
+        }
+        if typ == BoidRuleFollowLeader::PYTHON_TYPE {
+            return Self::BoidRuleFollowLeader(BoidRuleFollowLeader::unchecked_from_py_any(raw));
+        }
+        if typ == BoidRuleGoal::PYTHON_TYPE {
+            return Self::BoidRuleGoal(BoidRuleGoal::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::BoidRuleAverageSpeed(x) => x.to_py_any(),
+            Self::BoidRuleAvoid(x) => x.to_py_any(),
+            Self::BoidRuleAvoidCollision(x) => x.to_py_any(),
+            Self::BoidRuleFight(x) => x.to_py_any(),
+            Self::BoidRuleFollowLeader(x) => x.to_py_any(),
+            Self::BoidRuleGoal(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeBoidRule {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -90636,7 +90861,7 @@ pub trait IsConsoleLine: BpyStruct {
     }
 }
 
-pub enum GetConstraintTarget {
+pub enum GetSomeConstraintTarget {
     IsOverrideData(Vec<bool>),
     Mute(Vec<bool>),
     Enabled(Vec<bool>),
@@ -90647,18 +90872,18 @@ pub enum GetConstraintTarget {
     ErrorLocation(Vec<f32>),
     ErrorRotation(Vec<f32>),
 }
-pub enum SetConstraintTarget {
+pub enum SetSomeConstraintTarget {
     Mute(Vec<bool>),
     Enabled(Vec<bool>),
     ShowExpanded(Vec<bool>),
     Active(Vec<bool>),
     Influence(Vec<f32>),
 }
-impl HasBpyPropCollectionTargets for Constraint {
-    type GetTarget = GetConstraintTarget;
-    type SetTarget = SetConstraintTarget;
+impl HasBpyPropCollectionTargets for SomeConstraint {
+    type GetTarget = GetSomeConstraintTarget;
+    type SetTarget = SetSomeConstraintTarget;
 }
-impl BpyPropCollectionTarget for GetConstraintTarget {
+impl BpyPropCollectionTarget for GetSomeConstraintTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::IsOverrideData(_) => "is_override_data".into(),
@@ -90726,7 +90951,7 @@ impl BpyPropCollectionTarget for GetConstraintTarget {
         }
     }
 }
-impl BpyPropCollectionTarget for SetConstraintTarget {
+impl BpyPropCollectionTarget for SetSomeConstraintTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::Mute(_) => "mute".into(),
@@ -90971,6 +91196,130 @@ pub enum SomeConstraint {
     TrackToConstraint(TrackToConstraint),
     TransformCacheConstraint(TransformCacheConstraint),
     TransformConstraint(TransformConstraint),
+}
+impl IsConstraint for SomeConstraint {}
+impl BpyStruct for SomeConstraint {
+    const PYTHON_TYPE: &'static str = "Constraint";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == ActionConstraint::PYTHON_TYPE {
+            return Self::ActionConstraint(ActionConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == ArmatureConstraint::PYTHON_TYPE {
+            return Self::ArmatureConstraint(ArmatureConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == CameraSolverConstraint::PYTHON_TYPE {
+            return Self::CameraSolverConstraint(CameraSolverConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == ChildOfConstraint::PYTHON_TYPE {
+            return Self::ChildOfConstraint(ChildOfConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == ClampToConstraint::PYTHON_TYPE {
+            return Self::ClampToConstraint(ClampToConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == CopyLocationConstraint::PYTHON_TYPE {
+            return Self::CopyLocationConstraint(CopyLocationConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == CopyRotationConstraint::PYTHON_TYPE {
+            return Self::CopyRotationConstraint(CopyRotationConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == CopyScaleConstraint::PYTHON_TYPE {
+            return Self::CopyScaleConstraint(CopyScaleConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == CopyTransformsConstraint::PYTHON_TYPE {
+            return Self::CopyTransformsConstraint(CopyTransformsConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == DampedTrackConstraint::PYTHON_TYPE {
+            return Self::DampedTrackConstraint(DampedTrackConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == FloorConstraint::PYTHON_TYPE {
+            return Self::FloorConstraint(FloorConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == FollowPathConstraint::PYTHON_TYPE {
+            return Self::FollowPathConstraint(FollowPathConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == FollowTrackConstraint::PYTHON_TYPE {
+            return Self::FollowTrackConstraint(FollowTrackConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == KinematicConstraint::PYTHON_TYPE {
+            return Self::KinematicConstraint(KinematicConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == LimitDistanceConstraint::PYTHON_TYPE {
+            return Self::LimitDistanceConstraint(LimitDistanceConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == LimitLocationConstraint::PYTHON_TYPE {
+            return Self::LimitLocationConstraint(LimitLocationConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == LimitRotationConstraint::PYTHON_TYPE {
+            return Self::LimitRotationConstraint(LimitRotationConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == LimitScaleConstraint::PYTHON_TYPE {
+            return Self::LimitScaleConstraint(LimitScaleConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == LockedTrackConstraint::PYTHON_TYPE {
+            return Self::LockedTrackConstraint(LockedTrackConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == MaintainVolumeConstraint::PYTHON_TYPE {
+            return Self::MaintainVolumeConstraint(MaintainVolumeConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == ObjectSolverConstraint::PYTHON_TYPE {
+            return Self::ObjectSolverConstraint(ObjectSolverConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == PivotConstraint::PYTHON_TYPE {
+            return Self::PivotConstraint(PivotConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == ShrinkwrapConstraint::PYTHON_TYPE {
+            return Self::ShrinkwrapConstraint(ShrinkwrapConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == SplineIKConstraint::PYTHON_TYPE {
+            return Self::SplineIKConstraint(SplineIKConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == StretchToConstraint::PYTHON_TYPE {
+            return Self::StretchToConstraint(StretchToConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == TrackToConstraint::PYTHON_TYPE {
+            return Self::TrackToConstraint(TrackToConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == TransformCacheConstraint::PYTHON_TYPE {
+            return Self::TransformCacheConstraint(TransformCacheConstraint::unchecked_from_py_any(raw));
+        }
+        if typ == TransformConstraint::PYTHON_TYPE {
+            return Self::TransformConstraint(TransformConstraint::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::ActionConstraint(x) => x.to_py_any(),
+            Self::ArmatureConstraint(x) => x.to_py_any(),
+            Self::CameraSolverConstraint(x) => x.to_py_any(),
+            Self::ChildOfConstraint(x) => x.to_py_any(),
+            Self::ClampToConstraint(x) => x.to_py_any(),
+            Self::CopyLocationConstraint(x) => x.to_py_any(),
+            Self::CopyRotationConstraint(x) => x.to_py_any(),
+            Self::CopyScaleConstraint(x) => x.to_py_any(),
+            Self::CopyTransformsConstraint(x) => x.to_py_any(),
+            Self::DampedTrackConstraint(x) => x.to_py_any(),
+            Self::FloorConstraint(x) => x.to_py_any(),
+            Self::FollowPathConstraint(x) => x.to_py_any(),
+            Self::FollowTrackConstraint(x) => x.to_py_any(),
+            Self::KinematicConstraint(x) => x.to_py_any(),
+            Self::LimitDistanceConstraint(x) => x.to_py_any(),
+            Self::LimitLocationConstraint(x) => x.to_py_any(),
+            Self::LimitRotationConstraint(x) => x.to_py_any(),
+            Self::LimitScaleConstraint(x) => x.to_py_any(),
+            Self::LockedTrackConstraint(x) => x.to_py_any(),
+            Self::MaintainVolumeConstraint(x) => x.to_py_any(),
+            Self::ObjectSolverConstraint(x) => x.to_py_any(),
+            Self::PivotConstraint(x) => x.to_py_any(),
+            Self::ShrinkwrapConstraint(x) => x.to_py_any(),
+            Self::SplineIKConstraint(x) => x.to_py_any(),
+            Self::StretchToConstraint(x) => x.to_py_any(),
+            Self::TrackToConstraint(x) => x.to_py_any(),
+            Self::TransformCacheConstraint(x) => x.to_py_any(),
+            Self::TransformConstraint(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeConstraint {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -92146,7 +92495,7 @@ pub trait IsCryptomatteEntry: BpyStruct {
     }
 }
 
-pub enum GetCurveTarget {
+pub enum GetSomeCurveTarget {
     PathDuration(Vec<i64>),
     UsePath(Vec<bool>),
     UsePathFollow(Vec<bool>),
@@ -92173,7 +92522,7 @@ pub enum GetCurveTarget {
     BevelFactorEnd(Vec<f32>),
     IsEditmode(Vec<bool>),
 }
-pub enum SetCurveTarget {
+pub enum SetSomeCurveTarget {
     PathDuration(Vec<i64>),
     UsePath(Vec<bool>),
     UsePathFollow(Vec<bool>),
@@ -92199,11 +92548,11 @@ pub enum SetCurveTarget {
     BevelFactorStart(Vec<f32>),
     BevelFactorEnd(Vec<f32>),
 }
-impl HasBpyPropCollectionTargets for Curve {
-    type GetTarget = GetCurveTarget;
-    type SetTarget = SetCurveTarget;
+impl HasBpyPropCollectionTargets for SomeCurve {
+    type GetTarget = GetSomeCurveTarget;
+    type SetTarget = SetSomeCurveTarget;
 }
-impl BpyPropCollectionTarget for GetCurveTarget {
+impl BpyPropCollectionTarget for GetSomeCurveTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::PathDuration(_) => "path_duration".into(),
@@ -92369,7 +92718,7 @@ impl BpyPropCollectionTarget for GetCurveTarget {
         }
     }
 }
-impl BpyPropCollectionTarget for SetCurveTarget {
+impl BpyPropCollectionTarget for SetSomeCurveTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::PathDuration(_) => "path_duration".into(),
@@ -93016,6 +93365,31 @@ pub enum SomeCurve {
     Curve(Curve),
     SurfaceCurve(SurfaceCurve),
     TextCurve(TextCurve),
+}
+impl IsID for SomeCurve {}
+impl IsCurve for SomeCurve {}
+impl BpyStruct for SomeCurve {
+    const PYTHON_TYPE: &'static str = "Curve";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == Curve::PYTHON_TYPE {
+            return Self::Curve(Curve::unchecked_from_py_any(raw));
+        }
+        if typ == SurfaceCurve::PYTHON_TYPE {
+            return Self::SurfaceCurve(SurfaceCurve::unchecked_from_py_any(raw));
+        }
+        if typ == TextCurve::PYTHON_TYPE {
+            return Self::TextCurve(TextCurve::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::Curve(x) => x.to_py_any(),
+            Self::SurfaceCurve(x) => x.to_py_any(),
+            Self::TextCurve(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeCurve {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -104754,6 +105128,46 @@ pub enum SomeFModifier {
     FModifierNoise(FModifierNoise),
     FModifierStepped(FModifierStepped),
 }
+impl IsFModifier for SomeFModifier {}
+impl BpyStruct for SomeFModifier {
+    const PYTHON_TYPE: &'static str = "FModifier";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == FModifierCycles::PYTHON_TYPE {
+            return Self::FModifierCycles(FModifierCycles::unchecked_from_py_any(raw));
+        }
+        if typ == FModifierEnvelope::PYTHON_TYPE {
+            return Self::FModifierEnvelope(FModifierEnvelope::unchecked_from_py_any(raw));
+        }
+        if typ == FModifierFunctionGenerator::PYTHON_TYPE {
+            return Self::FModifierFunctionGenerator(FModifierFunctionGenerator::unchecked_from_py_any(raw));
+        }
+        if typ == FModifierGenerator::PYTHON_TYPE {
+            return Self::FModifierGenerator(FModifierGenerator::unchecked_from_py_any(raw));
+        }
+        if typ == FModifierLimits::PYTHON_TYPE {
+            return Self::FModifierLimits(FModifierLimits::unchecked_from_py_any(raw));
+        }
+        if typ == FModifierNoise::PYTHON_TYPE {
+            return Self::FModifierNoise(FModifierNoise::unchecked_from_py_any(raw));
+        }
+        if typ == FModifierStepped::PYTHON_TYPE {
+            return Self::FModifierStepped(FModifierStepped::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::FModifierCycles(x) => x.to_py_any(),
+            Self::FModifierEnvelope(x) => x.to_py_any(),
+            Self::FModifierFunctionGenerator(x) => x.to_py_any(),
+            Self::FModifierGenerator(x) => x.to_py_any(),
+            Self::FModifierLimits(x) => x.to_py_any(),
+            Self::FModifierNoise(x) => x.to_py_any(),
+            Self::FModifierStepped(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeFModifier {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -107795,6 +108209,22 @@ pub trait IsFileSelectParams: BpyStruct {
 }
 pub enum SomeFileSelectParams {
     FileAssetSelectParams(FileAssetSelectParams),
+}
+impl IsFileSelectParams for SomeFileSelectParams {}
+impl BpyStruct for SomeFileSelectParams {
+    const PYTHON_TYPE: &'static str = "FileSelectParams";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == FileAssetSelectParams::PYTHON_TYPE {
+            return Self::FileAssetSelectParams(FileAssetSelectParams::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::FileAssetSelectParams(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeFileSelectParams {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -119326,6 +119756,1100 @@ pub enum SomeGeometryNode {
     GeometryNodeWarning(GeometryNodeWarning),
     NodeGroupInput(NodeGroupInput),
     NodeGroupOutput(NodeGroupOutput),
+}
+impl IsNodeInternal for SomeGeometryNode {}
+impl IsNode for SomeGeometryNode {}
+impl IsGeometryNode for SomeGeometryNode {}
+impl BpyStruct for SomeGeometryNode {
+    const PYTHON_TYPE: &'static str = "GeometryNode";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == FunctionNodeAlignEulerToVector::PYTHON_TYPE {
+            return Self::FunctionNodeAlignEulerToVector(FunctionNodeAlignEulerToVector::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeAlignRotationToVector::PYTHON_TYPE {
+            return Self::FunctionNodeAlignRotationToVector(FunctionNodeAlignRotationToVector::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeAxesToRotation::PYTHON_TYPE {
+            return Self::FunctionNodeAxesToRotation(FunctionNodeAxesToRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeAxisAngleToRotation::PYTHON_TYPE {
+            return Self::FunctionNodeAxisAngleToRotation(FunctionNodeAxisAngleToRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeBitMath::PYTHON_TYPE {
+            return Self::FunctionNodeBitMath(FunctionNodeBitMath::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeBooleanMath::PYTHON_TYPE {
+            return Self::FunctionNodeBooleanMath(FunctionNodeBooleanMath::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeCombineColor::PYTHON_TYPE {
+            return Self::FunctionNodeCombineColor(FunctionNodeCombineColor::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeCombineMatrix::PYTHON_TYPE {
+            return Self::FunctionNodeCombineMatrix(FunctionNodeCombineMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeCombineTransform::PYTHON_TYPE {
+            return Self::FunctionNodeCombineTransform(FunctionNodeCombineTransform::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeCompare::PYTHON_TYPE {
+            return Self::FunctionNodeCompare(FunctionNodeCompare::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeEulerToRotation::PYTHON_TYPE {
+            return Self::FunctionNodeEulerToRotation(FunctionNodeEulerToRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeFindInString::PYTHON_TYPE {
+            return Self::FunctionNodeFindInString(FunctionNodeFindInString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeFloatToInt::PYTHON_TYPE {
+            return Self::FunctionNodeFloatToInt(FunctionNodeFloatToInt::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeFormatString::PYTHON_TYPE {
+            return Self::FunctionNodeFormatString(FunctionNodeFormatString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeHashValue::PYTHON_TYPE {
+            return Self::FunctionNodeHashValue(FunctionNodeHashValue::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputBool::PYTHON_TYPE {
+            return Self::FunctionNodeInputBool(FunctionNodeInputBool::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputColor::PYTHON_TYPE {
+            return Self::FunctionNodeInputColor(FunctionNodeInputColor::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputInt::PYTHON_TYPE {
+            return Self::FunctionNodeInputInt(FunctionNodeInputInt::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputRotation::PYTHON_TYPE {
+            return Self::FunctionNodeInputRotation(FunctionNodeInputRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputSpecialCharacters::PYTHON_TYPE {
+            return Self::FunctionNodeInputSpecialCharacters(FunctionNodeInputSpecialCharacters::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputString::PYTHON_TYPE {
+            return Self::FunctionNodeInputString(FunctionNodeInputString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputVector::PYTHON_TYPE {
+            return Self::FunctionNodeInputVector(FunctionNodeInputVector::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeIntegerMath::PYTHON_TYPE {
+            return Self::FunctionNodeIntegerMath(FunctionNodeIntegerMath::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInvertMatrix::PYTHON_TYPE {
+            return Self::FunctionNodeInvertMatrix(FunctionNodeInvertMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInvertRotation::PYTHON_TYPE {
+            return Self::FunctionNodeInvertRotation(FunctionNodeInvertRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeMatchString::PYTHON_TYPE {
+            return Self::FunctionNodeMatchString(FunctionNodeMatchString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeMatrixDeterminant::PYTHON_TYPE {
+            return Self::FunctionNodeMatrixDeterminant(FunctionNodeMatrixDeterminant::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeMatrixMultiply::PYTHON_TYPE {
+            return Self::FunctionNodeMatrixMultiply(FunctionNodeMatrixMultiply::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeProjectPoint::PYTHON_TYPE {
+            return Self::FunctionNodeProjectPoint(FunctionNodeProjectPoint::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeQuaternionToRotation::PYTHON_TYPE {
+            return Self::FunctionNodeQuaternionToRotation(FunctionNodeQuaternionToRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRandomValue::PYTHON_TYPE {
+            return Self::FunctionNodeRandomValue(FunctionNodeRandomValue::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeReplaceString::PYTHON_TYPE {
+            return Self::FunctionNodeReplaceString(FunctionNodeReplaceString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotateEuler::PYTHON_TYPE {
+            return Self::FunctionNodeRotateEuler(FunctionNodeRotateEuler::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotateRotation::PYTHON_TYPE {
+            return Self::FunctionNodeRotateRotation(FunctionNodeRotateRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotateVector::PYTHON_TYPE {
+            return Self::FunctionNodeRotateVector(FunctionNodeRotateVector::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotationToAxisAngle::PYTHON_TYPE {
+            return Self::FunctionNodeRotationToAxisAngle(FunctionNodeRotationToAxisAngle::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotationToEuler::PYTHON_TYPE {
+            return Self::FunctionNodeRotationToEuler(FunctionNodeRotationToEuler::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotationToQuaternion::PYTHON_TYPE {
+            return Self::FunctionNodeRotationToQuaternion(FunctionNodeRotationToQuaternion::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeSeparateColor::PYTHON_TYPE {
+            return Self::FunctionNodeSeparateColor(FunctionNodeSeparateColor::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeSeparateMatrix::PYTHON_TYPE {
+            return Self::FunctionNodeSeparateMatrix(FunctionNodeSeparateMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeSeparateTransform::PYTHON_TYPE {
+            return Self::FunctionNodeSeparateTransform(FunctionNodeSeparateTransform::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeSliceString::PYTHON_TYPE {
+            return Self::FunctionNodeSliceString(FunctionNodeSliceString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeStringLength::PYTHON_TYPE {
+            return Self::FunctionNodeStringLength(FunctionNodeStringLength::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeTransformDirection::PYTHON_TYPE {
+            return Self::FunctionNodeTransformDirection(FunctionNodeTransformDirection::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeTransformPoint::PYTHON_TYPE {
+            return Self::FunctionNodeTransformPoint(FunctionNodeTransformPoint::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeTransposeMatrix::PYTHON_TYPE {
+            return Self::FunctionNodeTransposeMatrix(FunctionNodeTransposeMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeValueToString::PYTHON_TYPE {
+            return Self::FunctionNodeValueToString(FunctionNodeValueToString::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeAccumulateField::PYTHON_TYPE {
+            return Self::GeometryNodeAccumulateField(GeometryNodeAccumulateField::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeAttributeDomainSize::PYTHON_TYPE {
+            return Self::GeometryNodeAttributeDomainSize(GeometryNodeAttributeDomainSize::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeAttributeStatistic::PYTHON_TYPE {
+            return Self::GeometryNodeAttributeStatistic(GeometryNodeAttributeStatistic::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeBake::PYTHON_TYPE {
+            return Self::GeometryNodeBake(GeometryNodeBake::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeBlurAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeBlurAttribute(GeometryNodeBlurAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeBoundBox::PYTHON_TYPE {
+            return Self::GeometryNodeBoundBox(GeometryNodeBoundBox::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCameraInfo::PYTHON_TYPE {
+            return Self::GeometryNodeCameraInfo(GeometryNodeCameraInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCaptureAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeCaptureAttribute(GeometryNodeCaptureAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeClosureInput::PYTHON_TYPE {
+            return Self::GeometryNodeClosureInput(GeometryNodeClosureInput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeClosureOutput::PYTHON_TYPE {
+            return Self::GeometryNodeClosureOutput(GeometryNodeClosureOutput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCollectionInfo::PYTHON_TYPE {
+            return Self::GeometryNodeCollectionInfo(GeometryNodeCollectionInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCombineBundle::PYTHON_TYPE {
+            return Self::GeometryNodeCombineBundle(GeometryNodeCombineBundle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeConvexHull::PYTHON_TYPE {
+            return Self::GeometryNodeConvexHull(GeometryNodeConvexHull::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCornersOfEdge::PYTHON_TYPE {
+            return Self::GeometryNodeCornersOfEdge(GeometryNodeCornersOfEdge::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCornersOfFace::PYTHON_TYPE {
+            return Self::GeometryNodeCornersOfFace(GeometryNodeCornersOfFace::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCornersOfVertex::PYTHON_TYPE {
+            return Self::GeometryNodeCornersOfVertex(GeometryNodeCornersOfVertex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveArc::PYTHON_TYPE {
+            return Self::GeometryNodeCurveArc(GeometryNodeCurveArc::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveEndpointSelection::PYTHON_TYPE {
+            return Self::GeometryNodeCurveEndpointSelection(GeometryNodeCurveEndpointSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveHandleTypeSelection::PYTHON_TYPE {
+            return Self::GeometryNodeCurveHandleTypeSelection(GeometryNodeCurveHandleTypeSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveLength::PYTHON_TYPE {
+            return Self::GeometryNodeCurveLength(GeometryNodeCurveLength::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveOfPoint::PYTHON_TYPE {
+            return Self::GeometryNodeCurveOfPoint(GeometryNodeCurveOfPoint::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvePrimitiveBezierSegment::PYTHON_TYPE {
+            return Self::GeometryNodeCurvePrimitiveBezierSegment(GeometryNodeCurvePrimitiveBezierSegment::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvePrimitiveCircle::PYTHON_TYPE {
+            return Self::GeometryNodeCurvePrimitiveCircle(GeometryNodeCurvePrimitiveCircle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvePrimitiveLine::PYTHON_TYPE {
+            return Self::GeometryNodeCurvePrimitiveLine(GeometryNodeCurvePrimitiveLine::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvePrimitiveQuadrilateral::PYTHON_TYPE {
+            return Self::GeometryNodeCurvePrimitiveQuadrilateral(GeometryNodeCurvePrimitiveQuadrilateral::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveQuadraticBezier::PYTHON_TYPE {
+            return Self::GeometryNodeCurveQuadraticBezier(GeometryNodeCurveQuadraticBezier::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveSetHandles::PYTHON_TYPE {
+            return Self::GeometryNodeCurveSetHandles(GeometryNodeCurveSetHandles::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveSpiral::PYTHON_TYPE {
+            return Self::GeometryNodeCurveSpiral(GeometryNodeCurveSpiral::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveSplineType::PYTHON_TYPE {
+            return Self::GeometryNodeCurveSplineType(GeometryNodeCurveSplineType::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveStar::PYTHON_TYPE {
+            return Self::GeometryNodeCurveStar(GeometryNodeCurveStar::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveToMesh::PYTHON_TYPE {
+            return Self::GeometryNodeCurveToMesh(GeometryNodeCurveToMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveToPoints::PYTHON_TYPE {
+            return Self::GeometryNodeCurveToPoints(GeometryNodeCurveToPoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvesToGreasePencil::PYTHON_TYPE {
+            return Self::GeometryNodeCurvesToGreasePencil(GeometryNodeCurvesToGreasePencil::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCustomGroup::PYTHON_TYPE {
+            return Self::GeometryNodeCustomGroup(GeometryNodeCustomGroup::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDeformCurvesOnSurface::PYTHON_TYPE {
+            return Self::GeometryNodeDeformCurvesOnSurface(GeometryNodeDeformCurvesOnSurface::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDeleteGeometry::PYTHON_TYPE {
+            return Self::GeometryNodeDeleteGeometry(GeometryNodeDeleteGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDistributePointsInGrid::PYTHON_TYPE {
+            return Self::GeometryNodeDistributePointsInGrid(GeometryNodeDistributePointsInGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDistributePointsInVolume::PYTHON_TYPE {
+            return Self::GeometryNodeDistributePointsInVolume(GeometryNodeDistributePointsInVolume::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDistributePointsOnFaces::PYTHON_TYPE {
+            return Self::GeometryNodeDistributePointsOnFaces(GeometryNodeDistributePointsOnFaces::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDualMesh::PYTHON_TYPE {
+            return Self::GeometryNodeDualMesh(GeometryNodeDualMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDuplicateElements::PYTHON_TYPE {
+            return Self::GeometryNodeDuplicateElements(GeometryNodeDuplicateElements::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgePathsToCurves::PYTHON_TYPE {
+            return Self::GeometryNodeEdgePathsToCurves(GeometryNodeEdgePathsToCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgePathsToSelection::PYTHON_TYPE {
+            return Self::GeometryNodeEdgePathsToSelection(GeometryNodeEdgePathsToSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgesOfCorner::PYTHON_TYPE {
+            return Self::GeometryNodeEdgesOfCorner(GeometryNodeEdgesOfCorner::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgesOfVertex::PYTHON_TYPE {
+            return Self::GeometryNodeEdgesOfVertex(GeometryNodeEdgesOfVertex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgesToFaceGroups::PYTHON_TYPE {
+            return Self::GeometryNodeEdgesToFaceGroups(GeometryNodeEdgesToFaceGroups::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEvaluateClosure::PYTHON_TYPE {
+            return Self::GeometryNodeEvaluateClosure(GeometryNodeEvaluateClosure::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeExtrudeMesh::PYTHON_TYPE {
+            return Self::GeometryNodeExtrudeMesh(GeometryNodeExtrudeMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFaceOfCorner::PYTHON_TYPE {
+            return Self::GeometryNodeFaceOfCorner(GeometryNodeFaceOfCorner::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldAtIndex::PYTHON_TYPE {
+            return Self::GeometryNodeFieldAtIndex(GeometryNodeFieldAtIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldAverage::PYTHON_TYPE {
+            return Self::GeometryNodeFieldAverage(GeometryNodeFieldAverage::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldMinAndMax::PYTHON_TYPE {
+            return Self::GeometryNodeFieldMinAndMax(GeometryNodeFieldMinAndMax::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldOnDomain::PYTHON_TYPE {
+            return Self::GeometryNodeFieldOnDomain(GeometryNodeFieldOnDomain::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldVariance::PYTHON_TYPE {
+            return Self::GeometryNodeFieldVariance(GeometryNodeFieldVariance::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFillCurve::PYTHON_TYPE {
+            return Self::GeometryNodeFillCurve(GeometryNodeFillCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFilletCurve::PYTHON_TYPE {
+            return Self::GeometryNodeFilletCurve(GeometryNodeFilletCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFlipFaces::PYTHON_TYPE {
+            return Self::GeometryNodeFlipFaces(GeometryNodeFlipFaces::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeForeachGeometryElementInput::PYTHON_TYPE {
+            return Self::GeometryNodeForeachGeometryElementInput(GeometryNodeForeachGeometryElementInput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeForeachGeometryElementOutput::PYTHON_TYPE {
+            return Self::GeometryNodeForeachGeometryElementOutput(GeometryNodeForeachGeometryElementOutput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGeometryToInstance::PYTHON_TYPE {
+            return Self::GeometryNodeGeometryToInstance(GeometryNodeGeometryToInstance::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGetNamedGrid::PYTHON_TYPE {
+            return Self::GeometryNodeGetNamedGrid(GeometryNodeGetNamedGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGizmoDial::PYTHON_TYPE {
+            return Self::GeometryNodeGizmoDial(GeometryNodeGizmoDial::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGizmoLinear::PYTHON_TYPE {
+            return Self::GeometryNodeGizmoLinear(GeometryNodeGizmoLinear::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGizmoTransform::PYTHON_TYPE {
+            return Self::GeometryNodeGizmoTransform(GeometryNodeGizmoTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGreasePencilToCurves::PYTHON_TYPE {
+            return Self::GeometryNodeGreasePencilToCurves(GeometryNodeGreasePencilToCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGridInfo::PYTHON_TYPE {
+            return Self::GeometryNodeGridInfo(GeometryNodeGridInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGridToMesh::PYTHON_TYPE {
+            return Self::GeometryNodeGridToMesh(GeometryNodeGridToMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGroup::PYTHON_TYPE {
+            return Self::GeometryNodeGroup(GeometryNodeGroup::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImageInfo::PYTHON_TYPE {
+            return Self::GeometryNodeImageInfo(GeometryNodeImageInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImageTexture::PYTHON_TYPE {
+            return Self::GeometryNodeImageTexture(GeometryNodeImageTexture::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportCSV::PYTHON_TYPE {
+            return Self::GeometryNodeImportCSV(GeometryNodeImportCSV::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportOBJ::PYTHON_TYPE {
+            return Self::GeometryNodeImportOBJ(GeometryNodeImportOBJ::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportPLY::PYTHON_TYPE {
+            return Self::GeometryNodeImportPLY(GeometryNodeImportPLY::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportSTL::PYTHON_TYPE {
+            return Self::GeometryNodeImportSTL(GeometryNodeImportSTL::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportText::PYTHON_TYPE {
+            return Self::GeometryNodeImportText(GeometryNodeImportText::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportVDB::PYTHON_TYPE {
+            return Self::GeometryNodeImportVDB(GeometryNodeImportVDB::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeIndexOfNearest::PYTHON_TYPE {
+            return Self::GeometryNodeIndexOfNearest(GeometryNodeIndexOfNearest::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeIndexSwitch::PYTHON_TYPE {
+            return Self::GeometryNodeIndexSwitch(GeometryNodeIndexSwitch::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputActiveCamera::PYTHON_TYPE {
+            return Self::GeometryNodeInputActiveCamera(GeometryNodeInputActiveCamera::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputCollection::PYTHON_TYPE {
+            return Self::GeometryNodeInputCollection(GeometryNodeInputCollection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputCurveHandlePositions::PYTHON_TYPE {
+            return Self::GeometryNodeInputCurveHandlePositions(GeometryNodeInputCurveHandlePositions::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputCurveTilt::PYTHON_TYPE {
+            return Self::GeometryNodeInputCurveTilt(GeometryNodeInputCurveTilt::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputEdgeSmooth::PYTHON_TYPE {
+            return Self::GeometryNodeInputEdgeSmooth(GeometryNodeInputEdgeSmooth::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputID::PYTHON_TYPE {
+            return Self::GeometryNodeInputID(GeometryNodeInputID::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputImage::PYTHON_TYPE {
+            return Self::GeometryNodeInputImage(GeometryNodeInputImage::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputIndex::PYTHON_TYPE {
+            return Self::GeometryNodeInputIndex(GeometryNodeInputIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputInstanceBounds::PYTHON_TYPE {
+            return Self::GeometryNodeInputInstanceBounds(GeometryNodeInputInstanceBounds::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputInstanceRotation::PYTHON_TYPE {
+            return Self::GeometryNodeInputInstanceRotation(GeometryNodeInputInstanceRotation::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputInstanceScale::PYTHON_TYPE {
+            return Self::GeometryNodeInputInstanceScale(GeometryNodeInputInstanceScale::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMaterial::PYTHON_TYPE {
+            return Self::GeometryNodeInputMaterial(GeometryNodeInputMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMaterialIndex::PYTHON_TYPE {
+            return Self::GeometryNodeInputMaterialIndex(GeometryNodeInputMaterialIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshEdgeAngle::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshEdgeAngle(GeometryNodeInputMeshEdgeAngle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshEdgeNeighbors::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshEdgeNeighbors(GeometryNodeInputMeshEdgeNeighbors::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshEdgeVertices::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshEdgeVertices(GeometryNodeInputMeshEdgeVertices::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshFaceArea::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshFaceArea(GeometryNodeInputMeshFaceArea::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshFaceIsPlanar::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshFaceIsPlanar(GeometryNodeInputMeshFaceIsPlanar::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshFaceNeighbors::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshFaceNeighbors(GeometryNodeInputMeshFaceNeighbors::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshIsland::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshIsland(GeometryNodeInputMeshIsland::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshVertexNeighbors::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshVertexNeighbors(GeometryNodeInputMeshVertexNeighbors::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputNamedAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeInputNamedAttribute(GeometryNodeInputNamedAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputNamedLayerSelection::PYTHON_TYPE {
+            return Self::GeometryNodeInputNamedLayerSelection(GeometryNodeInputNamedLayerSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputNormal::PYTHON_TYPE {
+            return Self::GeometryNodeInputNormal(GeometryNodeInputNormal::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputObject::PYTHON_TYPE {
+            return Self::GeometryNodeInputObject(GeometryNodeInputObject::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputPosition::PYTHON_TYPE {
+            return Self::GeometryNodeInputPosition(GeometryNodeInputPosition::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputRadius::PYTHON_TYPE {
+            return Self::GeometryNodeInputRadius(GeometryNodeInputRadius::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputSceneTime::PYTHON_TYPE {
+            return Self::GeometryNodeInputSceneTime(GeometryNodeInputSceneTime::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputShadeSmooth::PYTHON_TYPE {
+            return Self::GeometryNodeInputShadeSmooth(GeometryNodeInputShadeSmooth::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputShortestEdgePaths::PYTHON_TYPE {
+            return Self::GeometryNodeInputShortestEdgePaths(GeometryNodeInputShortestEdgePaths::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputSplineCyclic::PYTHON_TYPE {
+            return Self::GeometryNodeInputSplineCyclic(GeometryNodeInputSplineCyclic::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputSplineResolution::PYTHON_TYPE {
+            return Self::GeometryNodeInputSplineResolution(GeometryNodeInputSplineResolution::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputTangent::PYTHON_TYPE {
+            return Self::GeometryNodeInputTangent(GeometryNodeInputTangent::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInstanceOnPoints::PYTHON_TYPE {
+            return Self::GeometryNodeInstanceOnPoints(GeometryNodeInstanceOnPoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInstanceTransform::PYTHON_TYPE {
+            return Self::GeometryNodeInstanceTransform(GeometryNodeInstanceTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInstancesToPoints::PYTHON_TYPE {
+            return Self::GeometryNodeInstancesToPoints(GeometryNodeInstancesToPoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInterpolateCurves::PYTHON_TYPE {
+            return Self::GeometryNodeInterpolateCurves(GeometryNodeInterpolateCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeIsViewport::PYTHON_TYPE {
+            return Self::GeometryNodeIsViewport(GeometryNodeIsViewport::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeJoinGeometry::PYTHON_TYPE {
+            return Self::GeometryNodeJoinGeometry(GeometryNodeJoinGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMaterialSelection::PYTHON_TYPE {
+            return Self::GeometryNodeMaterialSelection(GeometryNodeMaterialSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMenuSwitch::PYTHON_TYPE {
+            return Self::GeometryNodeMenuSwitch(GeometryNodeMenuSwitch::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMergeByDistance::PYTHON_TYPE {
+            return Self::GeometryNodeMergeByDistance(GeometryNodeMergeByDistance::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMergeLayers::PYTHON_TYPE {
+            return Self::GeometryNodeMergeLayers(GeometryNodeMergeLayers::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshBoolean::PYTHON_TYPE {
+            return Self::GeometryNodeMeshBoolean(GeometryNodeMeshBoolean::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshCircle::PYTHON_TYPE {
+            return Self::GeometryNodeMeshCircle(GeometryNodeMeshCircle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshCone::PYTHON_TYPE {
+            return Self::GeometryNodeMeshCone(GeometryNodeMeshCone::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshCube::PYTHON_TYPE {
+            return Self::GeometryNodeMeshCube(GeometryNodeMeshCube::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshCylinder::PYTHON_TYPE {
+            return Self::GeometryNodeMeshCylinder(GeometryNodeMeshCylinder::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshFaceSetBoundaries::PYTHON_TYPE {
+            return Self::GeometryNodeMeshFaceSetBoundaries(GeometryNodeMeshFaceSetBoundaries::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshGrid::PYTHON_TYPE {
+            return Self::GeometryNodeMeshGrid(GeometryNodeMeshGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshIcoSphere::PYTHON_TYPE {
+            return Self::GeometryNodeMeshIcoSphere(GeometryNodeMeshIcoSphere::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshLine::PYTHON_TYPE {
+            return Self::GeometryNodeMeshLine(GeometryNodeMeshLine::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToCurve::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToCurve(GeometryNodeMeshToCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToDensityGrid::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToDensityGrid(GeometryNodeMeshToDensityGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToPoints::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToPoints(GeometryNodeMeshToPoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToSDFGrid::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToSDFGrid(GeometryNodeMeshToSDFGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToVolume::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToVolume(GeometryNodeMeshToVolume::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshUVSphere::PYTHON_TYPE {
+            return Self::GeometryNodeMeshUVSphere(GeometryNodeMeshUVSphere::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeObjectInfo::PYTHON_TYPE {
+            return Self::GeometryNodeObjectInfo(GeometryNodeObjectInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeOffsetCornerInFace::PYTHON_TYPE {
+            return Self::GeometryNodeOffsetCornerInFace(GeometryNodeOffsetCornerInFace::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeOffsetPointInCurve::PYTHON_TYPE {
+            return Self::GeometryNodeOffsetPointInCurve(GeometryNodeOffsetPointInCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePoints::PYTHON_TYPE {
+            return Self::GeometryNodePoints(GeometryNodePoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsOfCurve::PYTHON_TYPE {
+            return Self::GeometryNodePointsOfCurve(GeometryNodePointsOfCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsToCurves::PYTHON_TYPE {
+            return Self::GeometryNodePointsToCurves(GeometryNodePointsToCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsToSDFGrid::PYTHON_TYPE {
+            return Self::GeometryNodePointsToSDFGrid(GeometryNodePointsToSDFGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsToVertices::PYTHON_TYPE {
+            return Self::GeometryNodePointsToVertices(GeometryNodePointsToVertices::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsToVolume::PYTHON_TYPE {
+            return Self::GeometryNodePointsToVolume(GeometryNodePointsToVolume::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeProximity::PYTHON_TYPE {
+            return Self::GeometryNodeProximity(GeometryNodeProximity::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRaycast::PYTHON_TYPE {
+            return Self::GeometryNodeRaycast(GeometryNodeRaycast::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRealizeInstances::PYTHON_TYPE {
+            return Self::GeometryNodeRealizeInstances(GeometryNodeRealizeInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRemoveAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeRemoveAttribute(GeometryNodeRemoveAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRepeatInput::PYTHON_TYPE {
+            return Self::GeometryNodeRepeatInput(GeometryNodeRepeatInput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRepeatOutput::PYTHON_TYPE {
+            return Self::GeometryNodeRepeatOutput(GeometryNodeRepeatOutput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeReplaceMaterial::PYTHON_TYPE {
+            return Self::GeometryNodeReplaceMaterial(GeometryNodeReplaceMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeResampleCurve::PYTHON_TYPE {
+            return Self::GeometryNodeResampleCurve(GeometryNodeResampleCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeReverseCurve::PYTHON_TYPE {
+            return Self::GeometryNodeReverseCurve(GeometryNodeReverseCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRotateInstances::PYTHON_TYPE {
+            return Self::GeometryNodeRotateInstances(GeometryNodeRotateInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSDFGridBoolean::PYTHON_TYPE {
+            return Self::GeometryNodeSDFGridBoolean(GeometryNodeSDFGridBoolean::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleCurve::PYTHON_TYPE {
+            return Self::GeometryNodeSampleCurve(GeometryNodeSampleCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleGrid::PYTHON_TYPE {
+            return Self::GeometryNodeSampleGrid(GeometryNodeSampleGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleGridIndex::PYTHON_TYPE {
+            return Self::GeometryNodeSampleGridIndex(GeometryNodeSampleGridIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleIndex::PYTHON_TYPE {
+            return Self::GeometryNodeSampleIndex(GeometryNodeSampleIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleNearest::PYTHON_TYPE {
+            return Self::GeometryNodeSampleNearest(GeometryNodeSampleNearest::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleNearestSurface::PYTHON_TYPE {
+            return Self::GeometryNodeSampleNearestSurface(GeometryNodeSampleNearestSurface::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleUVSurface::PYTHON_TYPE {
+            return Self::GeometryNodeSampleUVSurface(GeometryNodeSampleUVSurface::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeScaleElements::PYTHON_TYPE {
+            return Self::GeometryNodeScaleElements(GeometryNodeScaleElements::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeScaleInstances::PYTHON_TYPE {
+            return Self::GeometryNodeScaleInstances(GeometryNodeScaleInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSelfObject::PYTHON_TYPE {
+            return Self::GeometryNodeSelfObject(GeometryNodeSelfObject::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSeparateBundle::PYTHON_TYPE {
+            return Self::GeometryNodeSeparateBundle(GeometryNodeSeparateBundle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSeparateComponents::PYTHON_TYPE {
+            return Self::GeometryNodeSeparateComponents(GeometryNodeSeparateComponents::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSeparateGeometry::PYTHON_TYPE {
+            return Self::GeometryNodeSeparateGeometry(GeometryNodeSeparateGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetCurveHandlePositions::PYTHON_TYPE {
+            return Self::GeometryNodeSetCurveHandlePositions(GeometryNodeSetCurveHandlePositions::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetCurveNormal::PYTHON_TYPE {
+            return Self::GeometryNodeSetCurveNormal(GeometryNodeSetCurveNormal::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetCurveRadius::PYTHON_TYPE {
+            return Self::GeometryNodeSetCurveRadius(GeometryNodeSetCurveRadius::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetCurveTilt::PYTHON_TYPE {
+            return Self::GeometryNodeSetCurveTilt(GeometryNodeSetCurveTilt::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetGeometryName::PYTHON_TYPE {
+            return Self::GeometryNodeSetGeometryName(GeometryNodeSetGeometryName::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetGreasePencilColor::PYTHON_TYPE {
+            return Self::GeometryNodeSetGreasePencilColor(GeometryNodeSetGreasePencilColor::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetGreasePencilDepth::PYTHON_TYPE {
+            return Self::GeometryNodeSetGreasePencilDepth(GeometryNodeSetGreasePencilDepth::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetGreasePencilSoftness::PYTHON_TYPE {
+            return Self::GeometryNodeSetGreasePencilSoftness(GeometryNodeSetGreasePencilSoftness::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetID::PYTHON_TYPE {
+            return Self::GeometryNodeSetID(GeometryNodeSetID::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetInstanceTransform::PYTHON_TYPE {
+            return Self::GeometryNodeSetInstanceTransform(GeometryNodeSetInstanceTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetMaterial::PYTHON_TYPE {
+            return Self::GeometryNodeSetMaterial(GeometryNodeSetMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetMaterialIndex::PYTHON_TYPE {
+            return Self::GeometryNodeSetMaterialIndex(GeometryNodeSetMaterialIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetMeshNormal::PYTHON_TYPE {
+            return Self::GeometryNodeSetMeshNormal(GeometryNodeSetMeshNormal::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetPointRadius::PYTHON_TYPE {
+            return Self::GeometryNodeSetPointRadius(GeometryNodeSetPointRadius::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetPosition::PYTHON_TYPE {
+            return Self::GeometryNodeSetPosition(GeometryNodeSetPosition::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetShadeSmooth::PYTHON_TYPE {
+            return Self::GeometryNodeSetShadeSmooth(GeometryNodeSetShadeSmooth::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetSplineCyclic::PYTHON_TYPE {
+            return Self::GeometryNodeSetSplineCyclic(GeometryNodeSetSplineCyclic::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetSplineResolution::PYTHON_TYPE {
+            return Self::GeometryNodeSetSplineResolution(GeometryNodeSetSplineResolution::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSimulationInput::PYTHON_TYPE {
+            return Self::GeometryNodeSimulationInput(GeometryNodeSimulationInput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSimulationOutput::PYTHON_TYPE {
+            return Self::GeometryNodeSimulationOutput(GeometryNodeSimulationOutput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSortElements::PYTHON_TYPE {
+            return Self::GeometryNodeSortElements(GeometryNodeSortElements::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSplineLength::PYTHON_TYPE {
+            return Self::GeometryNodeSplineLength(GeometryNodeSplineLength::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSplineParameter::PYTHON_TYPE {
+            return Self::GeometryNodeSplineParameter(GeometryNodeSplineParameter::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSplitEdges::PYTHON_TYPE {
+            return Self::GeometryNodeSplitEdges(GeometryNodeSplitEdges::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSplitToInstances::PYTHON_TYPE {
+            return Self::GeometryNodeSplitToInstances(GeometryNodeSplitToInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeStoreNamedAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeStoreNamedAttribute(GeometryNodeStoreNamedAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeStoreNamedGrid::PYTHON_TYPE {
+            return Self::GeometryNodeStoreNamedGrid(GeometryNodeStoreNamedGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeStringJoin::PYTHON_TYPE {
+            return Self::GeometryNodeStringJoin(GeometryNodeStringJoin::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeStringToCurves::PYTHON_TYPE {
+            return Self::GeometryNodeStringToCurves(GeometryNodeStringToCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSubdivideCurve::PYTHON_TYPE {
+            return Self::GeometryNodeSubdivideCurve(GeometryNodeSubdivideCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSubdivideMesh::PYTHON_TYPE {
+            return Self::GeometryNodeSubdivideMesh(GeometryNodeSubdivideMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSubdivisionSurface::PYTHON_TYPE {
+            return Self::GeometryNodeSubdivisionSurface(GeometryNodeSubdivisionSurface::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSwitch::PYTHON_TYPE {
+            return Self::GeometryNodeSwitch(GeometryNodeSwitch::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTool3DCursor::PYTHON_TYPE {
+            return Self::GeometryNodeTool3DCursor(GeometryNodeTool3DCursor::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolActiveElement::PYTHON_TYPE {
+            return Self::GeometryNodeToolActiveElement(GeometryNodeToolActiveElement::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolFaceSet::PYTHON_TYPE {
+            return Self::GeometryNodeToolFaceSet(GeometryNodeToolFaceSet::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolMousePosition::PYTHON_TYPE {
+            return Self::GeometryNodeToolMousePosition(GeometryNodeToolMousePosition::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolSelection::PYTHON_TYPE {
+            return Self::GeometryNodeToolSelection(GeometryNodeToolSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolSetFaceSet::PYTHON_TYPE {
+            return Self::GeometryNodeToolSetFaceSet(GeometryNodeToolSetFaceSet::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolSetSelection::PYTHON_TYPE {
+            return Self::GeometryNodeToolSetSelection(GeometryNodeToolSetSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTransform::PYTHON_TYPE {
+            return Self::GeometryNodeTransform(GeometryNodeTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTranslateInstances::PYTHON_TYPE {
+            return Self::GeometryNodeTranslateInstances(GeometryNodeTranslateInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTriangulate::PYTHON_TYPE {
+            return Self::GeometryNodeTriangulate(GeometryNodeTriangulate::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTrimCurve::PYTHON_TYPE {
+            return Self::GeometryNodeTrimCurve(GeometryNodeTrimCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeUVPackIslands::PYTHON_TYPE {
+            return Self::GeometryNodeUVPackIslands(GeometryNodeUVPackIslands::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeUVUnwrap::PYTHON_TYPE {
+            return Self::GeometryNodeUVUnwrap(GeometryNodeUVUnwrap::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeVertexOfCorner::PYTHON_TYPE {
+            return Self::GeometryNodeVertexOfCorner(GeometryNodeVertexOfCorner::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeViewer::PYTHON_TYPE {
+            return Self::GeometryNodeViewer(GeometryNodeViewer::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeViewportTransform::PYTHON_TYPE {
+            return Self::GeometryNodeViewportTransform(GeometryNodeViewportTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeVolumeCube::PYTHON_TYPE {
+            return Self::GeometryNodeVolumeCube(GeometryNodeVolumeCube::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeVolumeToMesh::PYTHON_TYPE {
+            return Self::GeometryNodeVolumeToMesh(GeometryNodeVolumeToMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeWarning::PYTHON_TYPE {
+            return Self::GeometryNodeWarning(GeometryNodeWarning::unchecked_from_py_any(raw));
+        }
+        if typ == NodeGroupInput::PYTHON_TYPE {
+            return Self::NodeGroupInput(NodeGroupInput::unchecked_from_py_any(raw));
+        }
+        if typ == NodeGroupOutput::PYTHON_TYPE {
+            return Self::NodeGroupOutput(NodeGroupOutput::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::FunctionNodeAlignEulerToVector(x) => x.to_py_any(),
+            Self::FunctionNodeAlignRotationToVector(x) => x.to_py_any(),
+            Self::FunctionNodeAxesToRotation(x) => x.to_py_any(),
+            Self::FunctionNodeAxisAngleToRotation(x) => x.to_py_any(),
+            Self::FunctionNodeBitMath(x) => x.to_py_any(),
+            Self::FunctionNodeBooleanMath(x) => x.to_py_any(),
+            Self::FunctionNodeCombineColor(x) => x.to_py_any(),
+            Self::FunctionNodeCombineMatrix(x) => x.to_py_any(),
+            Self::FunctionNodeCombineTransform(x) => x.to_py_any(),
+            Self::FunctionNodeCompare(x) => x.to_py_any(),
+            Self::FunctionNodeEulerToRotation(x) => x.to_py_any(),
+            Self::FunctionNodeFindInString(x) => x.to_py_any(),
+            Self::FunctionNodeFloatToInt(x) => x.to_py_any(),
+            Self::FunctionNodeFormatString(x) => x.to_py_any(),
+            Self::FunctionNodeHashValue(x) => x.to_py_any(),
+            Self::FunctionNodeInputBool(x) => x.to_py_any(),
+            Self::FunctionNodeInputColor(x) => x.to_py_any(),
+            Self::FunctionNodeInputInt(x) => x.to_py_any(),
+            Self::FunctionNodeInputRotation(x) => x.to_py_any(),
+            Self::FunctionNodeInputSpecialCharacters(x) => x.to_py_any(),
+            Self::FunctionNodeInputString(x) => x.to_py_any(),
+            Self::FunctionNodeInputVector(x) => x.to_py_any(),
+            Self::FunctionNodeIntegerMath(x) => x.to_py_any(),
+            Self::FunctionNodeInvertMatrix(x) => x.to_py_any(),
+            Self::FunctionNodeInvertRotation(x) => x.to_py_any(),
+            Self::FunctionNodeMatchString(x) => x.to_py_any(),
+            Self::FunctionNodeMatrixDeterminant(x) => x.to_py_any(),
+            Self::FunctionNodeMatrixMultiply(x) => x.to_py_any(),
+            Self::FunctionNodeProjectPoint(x) => x.to_py_any(),
+            Self::FunctionNodeQuaternionToRotation(x) => x.to_py_any(),
+            Self::FunctionNodeRandomValue(x) => x.to_py_any(),
+            Self::FunctionNodeReplaceString(x) => x.to_py_any(),
+            Self::FunctionNodeRotateEuler(x) => x.to_py_any(),
+            Self::FunctionNodeRotateRotation(x) => x.to_py_any(),
+            Self::FunctionNodeRotateVector(x) => x.to_py_any(),
+            Self::FunctionNodeRotationToAxisAngle(x) => x.to_py_any(),
+            Self::FunctionNodeRotationToEuler(x) => x.to_py_any(),
+            Self::FunctionNodeRotationToQuaternion(x) => x.to_py_any(),
+            Self::FunctionNodeSeparateColor(x) => x.to_py_any(),
+            Self::FunctionNodeSeparateMatrix(x) => x.to_py_any(),
+            Self::FunctionNodeSeparateTransform(x) => x.to_py_any(),
+            Self::FunctionNodeSliceString(x) => x.to_py_any(),
+            Self::FunctionNodeStringLength(x) => x.to_py_any(),
+            Self::FunctionNodeTransformDirection(x) => x.to_py_any(),
+            Self::FunctionNodeTransformPoint(x) => x.to_py_any(),
+            Self::FunctionNodeTransposeMatrix(x) => x.to_py_any(),
+            Self::FunctionNodeValueToString(x) => x.to_py_any(),
+            Self::GeometryNodeAccumulateField(x) => x.to_py_any(),
+            Self::GeometryNodeAttributeDomainSize(x) => x.to_py_any(),
+            Self::GeometryNodeAttributeStatistic(x) => x.to_py_any(),
+            Self::GeometryNodeBake(x) => x.to_py_any(),
+            Self::GeometryNodeBlurAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeBoundBox(x) => x.to_py_any(),
+            Self::GeometryNodeCameraInfo(x) => x.to_py_any(),
+            Self::GeometryNodeCaptureAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeClosureInput(x) => x.to_py_any(),
+            Self::GeometryNodeClosureOutput(x) => x.to_py_any(),
+            Self::GeometryNodeCollectionInfo(x) => x.to_py_any(),
+            Self::GeometryNodeCombineBundle(x) => x.to_py_any(),
+            Self::GeometryNodeConvexHull(x) => x.to_py_any(),
+            Self::GeometryNodeCornersOfEdge(x) => x.to_py_any(),
+            Self::GeometryNodeCornersOfFace(x) => x.to_py_any(),
+            Self::GeometryNodeCornersOfVertex(x) => x.to_py_any(),
+            Self::GeometryNodeCurveArc(x) => x.to_py_any(),
+            Self::GeometryNodeCurveEndpointSelection(x) => x.to_py_any(),
+            Self::GeometryNodeCurveHandleTypeSelection(x) => x.to_py_any(),
+            Self::GeometryNodeCurveLength(x) => x.to_py_any(),
+            Self::GeometryNodeCurveOfPoint(x) => x.to_py_any(),
+            Self::GeometryNodeCurvePrimitiveBezierSegment(x) => x.to_py_any(),
+            Self::GeometryNodeCurvePrimitiveCircle(x) => x.to_py_any(),
+            Self::GeometryNodeCurvePrimitiveLine(x) => x.to_py_any(),
+            Self::GeometryNodeCurvePrimitiveQuadrilateral(x) => x.to_py_any(),
+            Self::GeometryNodeCurveQuadraticBezier(x) => x.to_py_any(),
+            Self::GeometryNodeCurveSetHandles(x) => x.to_py_any(),
+            Self::GeometryNodeCurveSpiral(x) => x.to_py_any(),
+            Self::GeometryNodeCurveSplineType(x) => x.to_py_any(),
+            Self::GeometryNodeCurveStar(x) => x.to_py_any(),
+            Self::GeometryNodeCurveToMesh(x) => x.to_py_any(),
+            Self::GeometryNodeCurveToPoints(x) => x.to_py_any(),
+            Self::GeometryNodeCurvesToGreasePencil(x) => x.to_py_any(),
+            Self::GeometryNodeCustomGroup(x) => x.to_py_any(),
+            Self::GeometryNodeDeformCurvesOnSurface(x) => x.to_py_any(),
+            Self::GeometryNodeDeleteGeometry(x) => x.to_py_any(),
+            Self::GeometryNodeDistributePointsInGrid(x) => x.to_py_any(),
+            Self::GeometryNodeDistributePointsInVolume(x) => x.to_py_any(),
+            Self::GeometryNodeDistributePointsOnFaces(x) => x.to_py_any(),
+            Self::GeometryNodeDualMesh(x) => x.to_py_any(),
+            Self::GeometryNodeDuplicateElements(x) => x.to_py_any(),
+            Self::GeometryNodeEdgePathsToCurves(x) => x.to_py_any(),
+            Self::GeometryNodeEdgePathsToSelection(x) => x.to_py_any(),
+            Self::GeometryNodeEdgesOfCorner(x) => x.to_py_any(),
+            Self::GeometryNodeEdgesOfVertex(x) => x.to_py_any(),
+            Self::GeometryNodeEdgesToFaceGroups(x) => x.to_py_any(),
+            Self::GeometryNodeEvaluateClosure(x) => x.to_py_any(),
+            Self::GeometryNodeExtrudeMesh(x) => x.to_py_any(),
+            Self::GeometryNodeFaceOfCorner(x) => x.to_py_any(),
+            Self::GeometryNodeFieldAtIndex(x) => x.to_py_any(),
+            Self::GeometryNodeFieldAverage(x) => x.to_py_any(),
+            Self::GeometryNodeFieldMinAndMax(x) => x.to_py_any(),
+            Self::GeometryNodeFieldOnDomain(x) => x.to_py_any(),
+            Self::GeometryNodeFieldVariance(x) => x.to_py_any(),
+            Self::GeometryNodeFillCurve(x) => x.to_py_any(),
+            Self::GeometryNodeFilletCurve(x) => x.to_py_any(),
+            Self::GeometryNodeFlipFaces(x) => x.to_py_any(),
+            Self::GeometryNodeForeachGeometryElementInput(x) => x.to_py_any(),
+            Self::GeometryNodeForeachGeometryElementOutput(x) => x.to_py_any(),
+            Self::GeometryNodeGeometryToInstance(x) => x.to_py_any(),
+            Self::GeometryNodeGetNamedGrid(x) => x.to_py_any(),
+            Self::GeometryNodeGizmoDial(x) => x.to_py_any(),
+            Self::GeometryNodeGizmoLinear(x) => x.to_py_any(),
+            Self::GeometryNodeGizmoTransform(x) => x.to_py_any(),
+            Self::GeometryNodeGreasePencilToCurves(x) => x.to_py_any(),
+            Self::GeometryNodeGridInfo(x) => x.to_py_any(),
+            Self::GeometryNodeGridToMesh(x) => x.to_py_any(),
+            Self::GeometryNodeGroup(x) => x.to_py_any(),
+            Self::GeometryNodeImageInfo(x) => x.to_py_any(),
+            Self::GeometryNodeImageTexture(x) => x.to_py_any(),
+            Self::GeometryNodeImportCSV(x) => x.to_py_any(),
+            Self::GeometryNodeImportOBJ(x) => x.to_py_any(),
+            Self::GeometryNodeImportPLY(x) => x.to_py_any(),
+            Self::GeometryNodeImportSTL(x) => x.to_py_any(),
+            Self::GeometryNodeImportText(x) => x.to_py_any(),
+            Self::GeometryNodeImportVDB(x) => x.to_py_any(),
+            Self::GeometryNodeIndexOfNearest(x) => x.to_py_any(),
+            Self::GeometryNodeIndexSwitch(x) => x.to_py_any(),
+            Self::GeometryNodeInputActiveCamera(x) => x.to_py_any(),
+            Self::GeometryNodeInputCollection(x) => x.to_py_any(),
+            Self::GeometryNodeInputCurveHandlePositions(x) => x.to_py_any(),
+            Self::GeometryNodeInputCurveTilt(x) => x.to_py_any(),
+            Self::GeometryNodeInputEdgeSmooth(x) => x.to_py_any(),
+            Self::GeometryNodeInputID(x) => x.to_py_any(),
+            Self::GeometryNodeInputImage(x) => x.to_py_any(),
+            Self::GeometryNodeInputIndex(x) => x.to_py_any(),
+            Self::GeometryNodeInputInstanceBounds(x) => x.to_py_any(),
+            Self::GeometryNodeInputInstanceRotation(x) => x.to_py_any(),
+            Self::GeometryNodeInputInstanceScale(x) => x.to_py_any(),
+            Self::GeometryNodeInputMaterial(x) => x.to_py_any(),
+            Self::GeometryNodeInputMaterialIndex(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshEdgeAngle(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshEdgeNeighbors(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshEdgeVertices(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshFaceArea(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshFaceIsPlanar(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshFaceNeighbors(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshIsland(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshVertexNeighbors(x) => x.to_py_any(),
+            Self::GeometryNodeInputNamedAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeInputNamedLayerSelection(x) => x.to_py_any(),
+            Self::GeometryNodeInputNormal(x) => x.to_py_any(),
+            Self::GeometryNodeInputObject(x) => x.to_py_any(),
+            Self::GeometryNodeInputPosition(x) => x.to_py_any(),
+            Self::GeometryNodeInputRadius(x) => x.to_py_any(),
+            Self::GeometryNodeInputSceneTime(x) => x.to_py_any(),
+            Self::GeometryNodeInputShadeSmooth(x) => x.to_py_any(),
+            Self::GeometryNodeInputShortestEdgePaths(x) => x.to_py_any(),
+            Self::GeometryNodeInputSplineCyclic(x) => x.to_py_any(),
+            Self::GeometryNodeInputSplineResolution(x) => x.to_py_any(),
+            Self::GeometryNodeInputTangent(x) => x.to_py_any(),
+            Self::GeometryNodeInstanceOnPoints(x) => x.to_py_any(),
+            Self::GeometryNodeInstanceTransform(x) => x.to_py_any(),
+            Self::GeometryNodeInstancesToPoints(x) => x.to_py_any(),
+            Self::GeometryNodeInterpolateCurves(x) => x.to_py_any(),
+            Self::GeometryNodeIsViewport(x) => x.to_py_any(),
+            Self::GeometryNodeJoinGeometry(x) => x.to_py_any(),
+            Self::GeometryNodeMaterialSelection(x) => x.to_py_any(),
+            Self::GeometryNodeMenuSwitch(x) => x.to_py_any(),
+            Self::GeometryNodeMergeByDistance(x) => x.to_py_any(),
+            Self::GeometryNodeMergeLayers(x) => x.to_py_any(),
+            Self::GeometryNodeMeshBoolean(x) => x.to_py_any(),
+            Self::GeometryNodeMeshCircle(x) => x.to_py_any(),
+            Self::GeometryNodeMeshCone(x) => x.to_py_any(),
+            Self::GeometryNodeMeshCube(x) => x.to_py_any(),
+            Self::GeometryNodeMeshCylinder(x) => x.to_py_any(),
+            Self::GeometryNodeMeshFaceSetBoundaries(x) => x.to_py_any(),
+            Self::GeometryNodeMeshGrid(x) => x.to_py_any(),
+            Self::GeometryNodeMeshIcoSphere(x) => x.to_py_any(),
+            Self::GeometryNodeMeshLine(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToCurve(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToDensityGrid(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToPoints(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToSDFGrid(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToVolume(x) => x.to_py_any(),
+            Self::GeometryNodeMeshUVSphere(x) => x.to_py_any(),
+            Self::GeometryNodeObjectInfo(x) => x.to_py_any(),
+            Self::GeometryNodeOffsetCornerInFace(x) => x.to_py_any(),
+            Self::GeometryNodeOffsetPointInCurve(x) => x.to_py_any(),
+            Self::GeometryNodePoints(x) => x.to_py_any(),
+            Self::GeometryNodePointsOfCurve(x) => x.to_py_any(),
+            Self::GeometryNodePointsToCurves(x) => x.to_py_any(),
+            Self::GeometryNodePointsToSDFGrid(x) => x.to_py_any(),
+            Self::GeometryNodePointsToVertices(x) => x.to_py_any(),
+            Self::GeometryNodePointsToVolume(x) => x.to_py_any(),
+            Self::GeometryNodeProximity(x) => x.to_py_any(),
+            Self::GeometryNodeRaycast(x) => x.to_py_any(),
+            Self::GeometryNodeRealizeInstances(x) => x.to_py_any(),
+            Self::GeometryNodeRemoveAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeRepeatInput(x) => x.to_py_any(),
+            Self::GeometryNodeRepeatOutput(x) => x.to_py_any(),
+            Self::GeometryNodeReplaceMaterial(x) => x.to_py_any(),
+            Self::GeometryNodeResampleCurve(x) => x.to_py_any(),
+            Self::GeometryNodeReverseCurve(x) => x.to_py_any(),
+            Self::GeometryNodeRotateInstances(x) => x.to_py_any(),
+            Self::GeometryNodeSDFGridBoolean(x) => x.to_py_any(),
+            Self::GeometryNodeSampleCurve(x) => x.to_py_any(),
+            Self::GeometryNodeSampleGrid(x) => x.to_py_any(),
+            Self::GeometryNodeSampleGridIndex(x) => x.to_py_any(),
+            Self::GeometryNodeSampleIndex(x) => x.to_py_any(),
+            Self::GeometryNodeSampleNearest(x) => x.to_py_any(),
+            Self::GeometryNodeSampleNearestSurface(x) => x.to_py_any(),
+            Self::GeometryNodeSampleUVSurface(x) => x.to_py_any(),
+            Self::GeometryNodeScaleElements(x) => x.to_py_any(),
+            Self::GeometryNodeScaleInstances(x) => x.to_py_any(),
+            Self::GeometryNodeSelfObject(x) => x.to_py_any(),
+            Self::GeometryNodeSeparateBundle(x) => x.to_py_any(),
+            Self::GeometryNodeSeparateComponents(x) => x.to_py_any(),
+            Self::GeometryNodeSeparateGeometry(x) => x.to_py_any(),
+            Self::GeometryNodeSetCurveHandlePositions(x) => x.to_py_any(),
+            Self::GeometryNodeSetCurveNormal(x) => x.to_py_any(),
+            Self::GeometryNodeSetCurveRadius(x) => x.to_py_any(),
+            Self::GeometryNodeSetCurveTilt(x) => x.to_py_any(),
+            Self::GeometryNodeSetGeometryName(x) => x.to_py_any(),
+            Self::GeometryNodeSetGreasePencilColor(x) => x.to_py_any(),
+            Self::GeometryNodeSetGreasePencilDepth(x) => x.to_py_any(),
+            Self::GeometryNodeSetGreasePencilSoftness(x) => x.to_py_any(),
+            Self::GeometryNodeSetID(x) => x.to_py_any(),
+            Self::GeometryNodeSetInstanceTransform(x) => x.to_py_any(),
+            Self::GeometryNodeSetMaterial(x) => x.to_py_any(),
+            Self::GeometryNodeSetMaterialIndex(x) => x.to_py_any(),
+            Self::GeometryNodeSetMeshNormal(x) => x.to_py_any(),
+            Self::GeometryNodeSetPointRadius(x) => x.to_py_any(),
+            Self::GeometryNodeSetPosition(x) => x.to_py_any(),
+            Self::GeometryNodeSetShadeSmooth(x) => x.to_py_any(),
+            Self::GeometryNodeSetSplineCyclic(x) => x.to_py_any(),
+            Self::GeometryNodeSetSplineResolution(x) => x.to_py_any(),
+            Self::GeometryNodeSimulationInput(x) => x.to_py_any(),
+            Self::GeometryNodeSimulationOutput(x) => x.to_py_any(),
+            Self::GeometryNodeSortElements(x) => x.to_py_any(),
+            Self::GeometryNodeSplineLength(x) => x.to_py_any(),
+            Self::GeometryNodeSplineParameter(x) => x.to_py_any(),
+            Self::GeometryNodeSplitEdges(x) => x.to_py_any(),
+            Self::GeometryNodeSplitToInstances(x) => x.to_py_any(),
+            Self::GeometryNodeStoreNamedAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeStoreNamedGrid(x) => x.to_py_any(),
+            Self::GeometryNodeStringJoin(x) => x.to_py_any(),
+            Self::GeometryNodeStringToCurves(x) => x.to_py_any(),
+            Self::GeometryNodeSubdivideCurve(x) => x.to_py_any(),
+            Self::GeometryNodeSubdivideMesh(x) => x.to_py_any(),
+            Self::GeometryNodeSubdivisionSurface(x) => x.to_py_any(),
+            Self::GeometryNodeSwitch(x) => x.to_py_any(),
+            Self::GeometryNodeTool3DCursor(x) => x.to_py_any(),
+            Self::GeometryNodeToolActiveElement(x) => x.to_py_any(),
+            Self::GeometryNodeToolFaceSet(x) => x.to_py_any(),
+            Self::GeometryNodeToolMousePosition(x) => x.to_py_any(),
+            Self::GeometryNodeToolSelection(x) => x.to_py_any(),
+            Self::GeometryNodeToolSetFaceSet(x) => x.to_py_any(),
+            Self::GeometryNodeToolSetSelection(x) => x.to_py_any(),
+            Self::GeometryNodeTransform(x) => x.to_py_any(),
+            Self::GeometryNodeTranslateInstances(x) => x.to_py_any(),
+            Self::GeometryNodeTriangulate(x) => x.to_py_any(),
+            Self::GeometryNodeTrimCurve(x) => x.to_py_any(),
+            Self::GeometryNodeUVPackIslands(x) => x.to_py_any(),
+            Self::GeometryNodeUVUnwrap(x) => x.to_py_any(),
+            Self::GeometryNodeVertexOfCorner(x) => x.to_py_any(),
+            Self::GeometryNodeViewer(x) => x.to_py_any(),
+            Self::GeometryNodeViewportTransform(x) => x.to_py_any(),
+            Self::GeometryNodeVolumeCube(x) => x.to_py_any(),
+            Self::GeometryNodeVolumeToMesh(x) => x.to_py_any(),
+            Self::GeometryNodeWarning(x) => x.to_py_any(),
+            Self::NodeGroupInput(x) => x.to_py_any(),
+            Self::NodeGroupOutput(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeGeometryNode {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -149248,6 +150772,26 @@ pub enum SomeGreasePencilTreeNode {
     GreasePencilLayer(GreasePencilLayer),
     GreasePencilLayerGroup(GreasePencilLayerGroup),
 }
+impl IsGreasePencilTreeNode for SomeGreasePencilTreeNode {}
+impl BpyStruct for SomeGreasePencilTreeNode {
+    const PYTHON_TYPE: &'static str = "GreasePencilTreeNode";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == GreasePencilLayer::PYTHON_TYPE {
+            return Self::GreasePencilLayer(GreasePencilLayer::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilLayerGroup::PYTHON_TYPE {
+            return Self::GreasePencilLayerGroup(GreasePencilLayerGroup::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::GreasePencilLayer(x) => x.to_py_any(),
+            Self::GreasePencilLayerGroup(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeGreasePencilTreeNode {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -151338,6 +152882,254 @@ pub enum SomeID {
     WorkSpace(WorkSpace),
     World(World),
 }
+impl IsID for SomeID {}
+impl BpyStruct for SomeID {
+    const PYTHON_TYPE: &'static str = "ID";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == Action::PYTHON_TYPE {
+            return Self::Action(Action::unchecked_from_py_any(raw));
+        }
+        if typ == AreaLight::PYTHON_TYPE {
+            return Self::AreaLight(AreaLight::unchecked_from_py_any(raw));
+        }
+        if typ == Armature::PYTHON_TYPE {
+            return Self::Armature(Armature::unchecked_from_py_any(raw));
+        }
+        if typ == BlendTexture::PYTHON_TYPE {
+            return Self::BlendTexture(BlendTexture::unchecked_from_py_any(raw));
+        }
+        if typ == Brush::PYTHON_TYPE {
+            return Self::Brush(Brush::unchecked_from_py_any(raw));
+        }
+        if typ == CacheFile::PYTHON_TYPE {
+            return Self::CacheFile(CacheFile::unchecked_from_py_any(raw));
+        }
+        if typ == Camera::PYTHON_TYPE {
+            return Self::Camera(Camera::unchecked_from_py_any(raw));
+        }
+        if typ == CloudsTexture::PYTHON_TYPE {
+            return Self::CloudsTexture(CloudsTexture::unchecked_from_py_any(raw));
+        }
+        if typ == Collection::PYTHON_TYPE {
+            return Self::Collection(Collection::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeTree::PYTHON_TYPE {
+            return Self::CompositorNodeTree(CompositorNodeTree::unchecked_from_py_any(raw));
+        }
+        if typ == Curve::PYTHON_TYPE {
+            return Self::Curve(Curve::unchecked_from_py_any(raw));
+        }
+        if typ == Curves::PYTHON_TYPE {
+            return Self::Curves(Curves::unchecked_from_py_any(raw));
+        }
+        if typ == DistortedNoiseTexture::PYTHON_TYPE {
+            return Self::DistortedNoiseTexture(DistortedNoiseTexture::unchecked_from_py_any(raw));
+        }
+        if typ == FreestyleLineStyle::PYTHON_TYPE {
+            return Self::FreestyleLineStyle(FreestyleLineStyle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTree::PYTHON_TYPE {
+            return Self::GeometryNodeTree(GeometryNodeTree::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencil::PYTHON_TYPE {
+            return Self::GreasePencil(GreasePencil::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilv3::PYTHON_TYPE {
+            return Self::GreasePencilv3(GreasePencilv3::unchecked_from_py_any(raw));
+        }
+        if typ == Image::PYTHON_TYPE {
+            return Self::Image(Image::unchecked_from_py_any(raw));
+        }
+        if typ == ImageTexture::PYTHON_TYPE {
+            return Self::ImageTexture(ImageTexture::unchecked_from_py_any(raw));
+        }
+        if typ == Key::PYTHON_TYPE {
+            return Self::Key(Key::unchecked_from_py_any(raw));
+        }
+        if typ == Lattice::PYTHON_TYPE {
+            return Self::Lattice(Lattice::unchecked_from_py_any(raw));
+        }
+        if typ == Library::PYTHON_TYPE {
+            return Self::Library(Library::unchecked_from_py_any(raw));
+        }
+        if typ == LightProbePlane::PYTHON_TYPE {
+            return Self::LightProbePlane(LightProbePlane::unchecked_from_py_any(raw));
+        }
+        if typ == LightProbeSphere::PYTHON_TYPE {
+            return Self::LightProbeSphere(LightProbeSphere::unchecked_from_py_any(raw));
+        }
+        if typ == LightProbeVolume::PYTHON_TYPE {
+            return Self::LightProbeVolume(LightProbeVolume::unchecked_from_py_any(raw));
+        }
+        if typ == MagicTexture::PYTHON_TYPE {
+            return Self::MagicTexture(MagicTexture::unchecked_from_py_any(raw));
+        }
+        if typ == MarbleTexture::PYTHON_TYPE {
+            return Self::MarbleTexture(MarbleTexture::unchecked_from_py_any(raw));
+        }
+        if typ == Mask::PYTHON_TYPE {
+            return Self::Mask(Mask::unchecked_from_py_any(raw));
+        }
+        if typ == Material::PYTHON_TYPE {
+            return Self::Material(Material::unchecked_from_py_any(raw));
+        }
+        if typ == Mesh::PYTHON_TYPE {
+            return Self::Mesh(Mesh::unchecked_from_py_any(raw));
+        }
+        if typ == MetaBall::PYTHON_TYPE {
+            return Self::MetaBall(MetaBall::unchecked_from_py_any(raw));
+        }
+        if typ == MovieClip::PYTHON_TYPE {
+            return Self::MovieClip(MovieClip::unchecked_from_py_any(raw));
+        }
+        if typ == MusgraveTexture::PYTHON_TYPE {
+            return Self::MusgraveTexture(MusgraveTexture::unchecked_from_py_any(raw));
+        }
+        if typ == NoiseTexture::PYTHON_TYPE {
+            return Self::NoiseTexture(NoiseTexture::unchecked_from_py_any(raw));
+        }
+        if typ == Object::PYTHON_TYPE {
+            return Self::Object(Object::unchecked_from_py_any(raw));
+        }
+        if typ == PaintCurve::PYTHON_TYPE {
+            return Self::PaintCurve(PaintCurve::unchecked_from_py_any(raw));
+        }
+        if typ == Palette::PYTHON_TYPE {
+            return Self::Palette(Palette::unchecked_from_py_any(raw));
+        }
+        if typ == ParticleSettings::PYTHON_TYPE {
+            return Self::ParticleSettings(ParticleSettings::unchecked_from_py_any(raw));
+        }
+        if typ == PointCloud::PYTHON_TYPE {
+            return Self::PointCloud(PointCloud::unchecked_from_py_any(raw));
+        }
+        if typ == PointLight::PYTHON_TYPE {
+            return Self::PointLight(PointLight::unchecked_from_py_any(raw));
+        }
+        if typ == Scene::PYTHON_TYPE {
+            return Self::Scene(Scene::unchecked_from_py_any(raw));
+        }
+        if typ == Screen::PYTHON_TYPE {
+            return Self::Screen(Screen::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTree::PYTHON_TYPE {
+            return Self::ShaderNodeTree(ShaderNodeTree::unchecked_from_py_any(raw));
+        }
+        if typ == Sound::PYTHON_TYPE {
+            return Self::Sound(Sound::unchecked_from_py_any(raw));
+        }
+        if typ == Speaker::PYTHON_TYPE {
+            return Self::Speaker(Speaker::unchecked_from_py_any(raw));
+        }
+        if typ == SpotLight::PYTHON_TYPE {
+            return Self::SpotLight(SpotLight::unchecked_from_py_any(raw));
+        }
+        if typ == StucciTexture::PYTHON_TYPE {
+            return Self::StucciTexture(StucciTexture::unchecked_from_py_any(raw));
+        }
+        if typ == SunLight::PYTHON_TYPE {
+            return Self::SunLight(SunLight::unchecked_from_py_any(raw));
+        }
+        if typ == SurfaceCurve::PYTHON_TYPE {
+            return Self::SurfaceCurve(SurfaceCurve::unchecked_from_py_any(raw));
+        }
+        if typ == Text::PYTHON_TYPE {
+            return Self::Text(Text::unchecked_from_py_any(raw));
+        }
+        if typ == TextCurve::PYTHON_TYPE {
+            return Self::TextCurve(TextCurve::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTree::PYTHON_TYPE {
+            return Self::TextureNodeTree(TextureNodeTree::unchecked_from_py_any(raw));
+        }
+        if typ == VectorFont::PYTHON_TYPE {
+            return Self::VectorFont(VectorFont::unchecked_from_py_any(raw));
+        }
+        if typ == Volume::PYTHON_TYPE {
+            return Self::Volume(Volume::unchecked_from_py_any(raw));
+        }
+        if typ == VoronoiTexture::PYTHON_TYPE {
+            return Self::VoronoiTexture(VoronoiTexture::unchecked_from_py_any(raw));
+        }
+        if typ == WindowManager::PYTHON_TYPE {
+            return Self::WindowManager(WindowManager::unchecked_from_py_any(raw));
+        }
+        if typ == WoodTexture::PYTHON_TYPE {
+            return Self::WoodTexture(WoodTexture::unchecked_from_py_any(raw));
+        }
+        if typ == WorkSpace::PYTHON_TYPE {
+            return Self::WorkSpace(WorkSpace::unchecked_from_py_any(raw));
+        }
+        if typ == World::PYTHON_TYPE {
+            return Self::World(World::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::Action(x) => x.to_py_any(),
+            Self::AreaLight(x) => x.to_py_any(),
+            Self::Armature(x) => x.to_py_any(),
+            Self::BlendTexture(x) => x.to_py_any(),
+            Self::Brush(x) => x.to_py_any(),
+            Self::CacheFile(x) => x.to_py_any(),
+            Self::Camera(x) => x.to_py_any(),
+            Self::CloudsTexture(x) => x.to_py_any(),
+            Self::Collection(x) => x.to_py_any(),
+            Self::CompositorNodeTree(x) => x.to_py_any(),
+            Self::Curve(x) => x.to_py_any(),
+            Self::Curves(x) => x.to_py_any(),
+            Self::DistortedNoiseTexture(x) => x.to_py_any(),
+            Self::FreestyleLineStyle(x) => x.to_py_any(),
+            Self::GeometryNodeTree(x) => x.to_py_any(),
+            Self::GreasePencil(x) => x.to_py_any(),
+            Self::GreasePencilv3(x) => x.to_py_any(),
+            Self::Image(x) => x.to_py_any(),
+            Self::ImageTexture(x) => x.to_py_any(),
+            Self::Key(x) => x.to_py_any(),
+            Self::Lattice(x) => x.to_py_any(),
+            Self::Library(x) => x.to_py_any(),
+            Self::LightProbePlane(x) => x.to_py_any(),
+            Self::LightProbeSphere(x) => x.to_py_any(),
+            Self::LightProbeVolume(x) => x.to_py_any(),
+            Self::MagicTexture(x) => x.to_py_any(),
+            Self::MarbleTexture(x) => x.to_py_any(),
+            Self::Mask(x) => x.to_py_any(),
+            Self::Material(x) => x.to_py_any(),
+            Self::Mesh(x) => x.to_py_any(),
+            Self::MetaBall(x) => x.to_py_any(),
+            Self::MovieClip(x) => x.to_py_any(),
+            Self::MusgraveTexture(x) => x.to_py_any(),
+            Self::NoiseTexture(x) => x.to_py_any(),
+            Self::Object(x) => x.to_py_any(),
+            Self::PaintCurve(x) => x.to_py_any(),
+            Self::Palette(x) => x.to_py_any(),
+            Self::ParticleSettings(x) => x.to_py_any(),
+            Self::PointCloud(x) => x.to_py_any(),
+            Self::PointLight(x) => x.to_py_any(),
+            Self::Scene(x) => x.to_py_any(),
+            Self::Screen(x) => x.to_py_any(),
+            Self::ShaderNodeTree(x) => x.to_py_any(),
+            Self::Sound(x) => x.to_py_any(),
+            Self::Speaker(x) => x.to_py_any(),
+            Self::SpotLight(x) => x.to_py_any(),
+            Self::StucciTexture(x) => x.to_py_any(),
+            Self::SunLight(x) => x.to_py_any(),
+            Self::SurfaceCurve(x) => x.to_py_any(),
+            Self::Text(x) => x.to_py_any(),
+            Self::TextCurve(x) => x.to_py_any(),
+            Self::TextureNodeTree(x) => x.to_py_any(),
+            Self::VectorFont(x) => x.to_py_any(),
+            Self::Volume(x) => x.to_py_any(),
+            Self::VoronoiTexture(x) => x.to_py_any(),
+            Self::WindowManager(x) => x.to_py_any(),
+            Self::WoodTexture(x) => x.to_py_any(),
+            Self::WorkSpace(x) => x.to_py_any(),
+            Self::World(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeID {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -152146,6 +153938,22 @@ pub trait IsIKParam: BpyStruct {
 pub enum SomeIKParam {
     Itasc(Itasc),
 }
+impl IsIKParam for SomeIKParam {}
+impl BpyStruct for SomeIKParam {
+    const PYTHON_TYPE: &'static str = "IKParam";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == Itasc::PYTHON_TYPE {
+            return Self::Itasc(Itasc::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::Itasc(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeIKParam {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -152160,6 +153968,171 @@ impl<'py> FromPyObject<'py> for SomeIKParam {
             "Itasc" => Ok(Self::Itasc(ob.extract()?)),
             _ => Err(PyValueError::new_err("invalid IKParam")),
         }
+    }
+}
+
+#[derive(Clone)]
+pub struct IV_Preferences(pub Py<PyAny>);
+impl BpyStruct for IV_Preferences {
+    const PYTHON_TYPE: &'static str = "IV_Preferences";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for IV_Preferences {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for IV_Preferences {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for IV_Preferences {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsAddonPreferences for IV_Preferences {}
+impl IsIV_Preferences for IV_Preferences {}
+impl IV_Preferences {
+}
+pub trait IsIV_Preferences: IsAddonPreferences {
+    fn get_panel_filter(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "panel_filter")?;
+            x.extract(py)
+        })
+    }
+    fn set_panel_filter(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "panel_filter", v.to_object(py))
+        })
+    }
+    fn get_show_panel_icons(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_panel_icons")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_panel_icons(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_panel_icons", v.to_object(py))
+        })
+    }
+    fn get_show_history(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_history")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_history(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_history", v.to_object(py))
+        })
+    }
+    fn get_show_brush_icons(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_brush_icons")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_brush_icons(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_brush_icons", v.to_object(py))
+        })
+    }
+    fn get_show_matcap_icons(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_matcap_icons")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_matcap_icons(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_matcap_icons", v.to_object(py))
+        })
+    }
+    fn get_show_event_icons(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_event_icons")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_event_icons(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_event_icons", v.to_object(py))
+        })
+    }
+    fn get_show_colorset_icons(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_colorset_icons")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_colorset_icons(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_colorset_icons", v.to_object(py))
+        })
+    }
+    fn get_copy_on_select(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "copy_on_select")?;
+            x.extract(py)
+        })
+    }
+    fn set_copy_on_select(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "copy_on_select", v.to_object(py))
+        })
+    }
+    fn get_close_on_select(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "close_on_select")?;
+            x.extract(py)
+        })
+    }
+    fn set_close_on_select(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "close_on_select", v.to_object(py))
+        })
+    }
+    fn get_auto_focus_filter(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "auto_focus_filter")?;
+            x.extract(py)
+        })
+    }
+    fn set_auto_focus_filter(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "auto_focus_filter", v.to_object(py))
+        })
+    }
+    fn get_show_panel(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_panel")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_panel(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_panel", v.to_object(py))
+        })
+    }
+    fn get_show_header(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_header")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_header(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_header", v.to_object(py))
+        })
     }
 }
 
@@ -157366,6 +159339,50 @@ pub enum SomeKeyingSetInfo {
     WholeCharacter(WholeCharacter),
     WholeCharacterSelected(WholeCharacterSelected),
 }
+impl IsKeyingSetInfo for SomeKeyingSetInfo {}
+impl BpyStruct for SomeKeyingSetInfo {
+    const PYTHON_TYPE: &'static str = "KeyingSetInfo";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == Available::PYTHON_TYPE {
+            return Self::Available(Available::unchecked_from_py_any(raw));
+        }
+        if typ == LocRotScale::PYTHON_TYPE {
+            return Self::LocRotScale(LocRotScale::unchecked_from_py_any(raw));
+        }
+        if typ == LocRotScaleCProp::PYTHON_TYPE {
+            return Self::LocRotScaleCProp(LocRotScaleCProp::unchecked_from_py_any(raw));
+        }
+        if typ == Location::PYTHON_TYPE {
+            return Self::Location(Location::unchecked_from_py_any(raw));
+        }
+        if typ == Rotation::PYTHON_TYPE {
+            return Self::Rotation(Rotation::unchecked_from_py_any(raw));
+        }
+        if typ == Scaling::PYTHON_TYPE {
+            return Self::Scaling(Scaling::unchecked_from_py_any(raw));
+        }
+        if typ == WholeCharacter::PYTHON_TYPE {
+            return Self::WholeCharacter(WholeCharacter::unchecked_from_py_any(raw));
+        }
+        if typ == WholeCharacterSelected::PYTHON_TYPE {
+            return Self::WholeCharacterSelected(WholeCharacterSelected::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::Available(x) => x.to_py_any(),
+            Self::LocRotScale(x) => x.to_py_any(),
+            Self::LocRotScaleCProp(x) => x.to_py_any(),
+            Self::Location(x) => x.to_py_any(),
+            Self::Rotation(x) => x.to_py_any(),
+            Self::Scaling(x) => x.to_py_any(),
+            Self::WholeCharacter(x) => x.to_py_any(),
+            Self::WholeCharacterSelected(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeKeyingSetInfo {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -159414,7 +161431,7 @@ pub trait IsLibraryWeakReference: BpyStruct {
     }
 }
 
-pub enum GetLightTarget {
+pub enum GetSomeLightTarget {
     UseTemperature(Vec<bool>),
     Color(Vec<[f32; 3]>),
     Temperature(Vec<f32>),
@@ -159430,7 +161447,7 @@ pub enum GetLightTarget {
     Normalize(Vec<bool>),
     UseNodes(Vec<bool>),
 }
-pub enum SetLightTarget {
+pub enum SetSomeLightTarget {
     UseTemperature(Vec<bool>),
     Color(Vec<[f32; 3]>),
     Temperature(Vec<f32>),
@@ -159445,11 +161462,11 @@ pub enum SetLightTarget {
     Normalize(Vec<bool>),
     UseNodes(Vec<bool>),
 }
-impl HasBpyPropCollectionTargets for Light {
-    type GetTarget = GetLightTarget;
-    type SetTarget = SetLightTarget;
+impl HasBpyPropCollectionTargets for SomeLight {
+    type GetTarget = GetSomeLightTarget;
+    type SetTarget = SetSomeLightTarget;
 }
-impl BpyPropCollectionTarget for GetLightTarget {
+impl BpyPropCollectionTarget for GetSomeLightTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::UseTemperature(_) => "use_temperature".into(),
@@ -159549,7 +161566,7 @@ impl BpyPropCollectionTarget for GetLightTarget {
         }
     }
 }
-impl BpyPropCollectionTarget for SetLightTarget {
+impl BpyPropCollectionTarget for SetSomeLightTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::UseTemperature(_) => "use_temperature".into(),
@@ -159873,6 +161890,35 @@ pub enum SomeLight {
     PointLight(PointLight),
     SpotLight(SpotLight),
     SunLight(SunLight),
+}
+impl IsID for SomeLight {}
+impl IsLight for SomeLight {}
+impl BpyStruct for SomeLight {
+    const PYTHON_TYPE: &'static str = "Light";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == AreaLight::PYTHON_TYPE {
+            return Self::AreaLight(AreaLight::unchecked_from_py_any(raw));
+        }
+        if typ == PointLight::PYTHON_TYPE {
+            return Self::PointLight(PointLight::unchecked_from_py_any(raw));
+        }
+        if typ == SpotLight::PYTHON_TYPE {
+            return Self::SpotLight(SpotLight::unchecked_from_py_any(raw));
+        }
+        if typ == SunLight::PYTHON_TYPE {
+            return Self::SunLight(SunLight::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::AreaLight(x) => x.to_py_any(),
+            Self::PointLight(x) => x.to_py_any(),
+            Self::SpotLight(x) => x.to_py_any(),
+            Self::SunLight(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeLight {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -160268,6 +162314,31 @@ pub enum SomeLightProbe {
     LightProbePlane(LightProbePlane),
     LightProbeSphere(LightProbeSphere),
     LightProbeVolume(LightProbeVolume),
+}
+impl IsID for SomeLightProbe {}
+impl IsLightProbe for SomeLightProbe {}
+impl BpyStruct for SomeLightProbe {
+    const PYTHON_TYPE: &'static str = "LightProbe";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == LightProbePlane::PYTHON_TYPE {
+            return Self::LightProbePlane(LightProbePlane::unchecked_from_py_any(raw));
+        }
+        if typ == LightProbeSphere::PYTHON_TYPE {
+            return Self::LightProbeSphere(LightProbeSphere::unchecked_from_py_any(raw));
+        }
+        if typ == LightProbeVolume::PYTHON_TYPE {
+            return Self::LightProbeVolume(LightProbeVolume::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::LightProbePlane(x) => x.to_py_any(),
+            Self::LightProbeSphere(x) => x.to_py_any(),
+            Self::LightProbeVolume(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeLightProbe {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -161534,6 +163605,51 @@ pub enum SomeLineStyleAlphaModifier {
     LineStyleAlphaModifier_Noise(LineStyleAlphaModifier_Noise),
     LineStyleAlphaModifier_Tangent(LineStyleAlphaModifier_Tangent),
 }
+impl IsLineStyleModifier for SomeLineStyleAlphaModifier {}
+impl IsLineStyleAlphaModifier for SomeLineStyleAlphaModifier {}
+impl BpyStruct for SomeLineStyleAlphaModifier {
+    const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == LineStyleAlphaModifier_AlongStroke::PYTHON_TYPE {
+            return Self::LineStyleAlphaModifier_AlongStroke(LineStyleAlphaModifier_AlongStroke::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleAlphaModifier_CreaseAngle::PYTHON_TYPE {
+            return Self::LineStyleAlphaModifier_CreaseAngle(LineStyleAlphaModifier_CreaseAngle::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleAlphaModifier_Curvature_3D::PYTHON_TYPE {
+            return Self::LineStyleAlphaModifier_Curvature_3D(LineStyleAlphaModifier_Curvature_3D::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleAlphaModifier_DistanceFromCamera::PYTHON_TYPE {
+            return Self::LineStyleAlphaModifier_DistanceFromCamera(LineStyleAlphaModifier_DistanceFromCamera::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleAlphaModifier_DistanceFromObject::PYTHON_TYPE {
+            return Self::LineStyleAlphaModifier_DistanceFromObject(LineStyleAlphaModifier_DistanceFromObject::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleAlphaModifier_Material::PYTHON_TYPE {
+            return Self::LineStyleAlphaModifier_Material(LineStyleAlphaModifier_Material::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleAlphaModifier_Noise::PYTHON_TYPE {
+            return Self::LineStyleAlphaModifier_Noise(LineStyleAlphaModifier_Noise::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleAlphaModifier_Tangent::PYTHON_TYPE {
+            return Self::LineStyleAlphaModifier_Tangent(LineStyleAlphaModifier_Tangent::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::LineStyleAlphaModifier_AlongStroke(x) => x.to_py_any(),
+            Self::LineStyleAlphaModifier_CreaseAngle(x) => x.to_py_any(),
+            Self::LineStyleAlphaModifier_Curvature_3D(x) => x.to_py_any(),
+            Self::LineStyleAlphaModifier_DistanceFromCamera(x) => x.to_py_any(),
+            Self::LineStyleAlphaModifier_DistanceFromObject(x) => x.to_py_any(),
+            Self::LineStyleAlphaModifier_Material(x) => x.to_py_any(),
+            Self::LineStyleAlphaModifier_Noise(x) => x.to_py_any(),
+            Self::LineStyleAlphaModifier_Tangent(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeLineStyleAlphaModifier {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -162748,6 +164864,51 @@ pub enum SomeLineStyleColorModifier {
     LineStyleColorModifier_Noise(LineStyleColorModifier_Noise),
     LineStyleColorModifier_Tangent(LineStyleColorModifier_Tangent),
 }
+impl IsLineStyleModifier for SomeLineStyleColorModifier {}
+impl IsLineStyleColorModifier for SomeLineStyleColorModifier {}
+impl BpyStruct for SomeLineStyleColorModifier {
+    const PYTHON_TYPE: &'static str = "LineStyleColorModifier";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == LineStyleColorModifier_AlongStroke::PYTHON_TYPE {
+            return Self::LineStyleColorModifier_AlongStroke(LineStyleColorModifier_AlongStroke::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleColorModifier_CreaseAngle::PYTHON_TYPE {
+            return Self::LineStyleColorModifier_CreaseAngle(LineStyleColorModifier_CreaseAngle::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleColorModifier_Curvature_3D::PYTHON_TYPE {
+            return Self::LineStyleColorModifier_Curvature_3D(LineStyleColorModifier_Curvature_3D::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleColorModifier_DistanceFromCamera::PYTHON_TYPE {
+            return Self::LineStyleColorModifier_DistanceFromCamera(LineStyleColorModifier_DistanceFromCamera::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleColorModifier_DistanceFromObject::PYTHON_TYPE {
+            return Self::LineStyleColorModifier_DistanceFromObject(LineStyleColorModifier_DistanceFromObject::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleColorModifier_Material::PYTHON_TYPE {
+            return Self::LineStyleColorModifier_Material(LineStyleColorModifier_Material::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleColorModifier_Noise::PYTHON_TYPE {
+            return Self::LineStyleColorModifier_Noise(LineStyleColorModifier_Noise::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleColorModifier_Tangent::PYTHON_TYPE {
+            return Self::LineStyleColorModifier_Tangent(LineStyleColorModifier_Tangent::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::LineStyleColorModifier_AlongStroke(x) => x.to_py_any(),
+            Self::LineStyleColorModifier_CreaseAngle(x) => x.to_py_any(),
+            Self::LineStyleColorModifier_Curvature_3D(x) => x.to_py_any(),
+            Self::LineStyleColorModifier_DistanceFromCamera(x) => x.to_py_any(),
+            Self::LineStyleColorModifier_DistanceFromObject(x) => x.to_py_any(),
+            Self::LineStyleColorModifier_Material(x) => x.to_py_any(),
+            Self::LineStyleColorModifier_Noise(x) => x.to_py_any(),
+            Self::LineStyleColorModifier_Tangent(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeLineStyleColorModifier {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -163802,6 +165963,75 @@ pub enum SomeLineStyleGeometryModifier {
     LineStyleGeometryModifier_SinusDisplacement(LineStyleGeometryModifier_SinusDisplacement),
     LineStyleGeometryModifier_SpatialNoise(LineStyleGeometryModifier_SpatialNoise),
     LineStyleGeometryModifier_TipRemover(LineStyleGeometryModifier_TipRemover),
+}
+impl IsLineStyleModifier for SomeLineStyleGeometryModifier {}
+impl IsLineStyleGeometryModifier for SomeLineStyleGeometryModifier {}
+impl BpyStruct for SomeLineStyleGeometryModifier {
+    const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == LineStyleGeometryModifier_2DOffset::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_2DOffset(LineStyleGeometryModifier_2DOffset::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_2DTransform::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_2DTransform(LineStyleGeometryModifier_2DTransform::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_BackboneStretcher::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_BackboneStretcher(LineStyleGeometryModifier_BackboneStretcher::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_BezierCurve::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_BezierCurve(LineStyleGeometryModifier_BezierCurve::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_Blueprint::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_Blueprint(LineStyleGeometryModifier_Blueprint::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_GuidingLines::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_GuidingLines(LineStyleGeometryModifier_GuidingLines::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_PerlinNoise1D::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_PerlinNoise1D(LineStyleGeometryModifier_PerlinNoise1D::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_PerlinNoise2D::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_PerlinNoise2D(LineStyleGeometryModifier_PerlinNoise2D::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_Polygonalization::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_Polygonalization(LineStyleGeometryModifier_Polygonalization::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_Sampling::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_Sampling(LineStyleGeometryModifier_Sampling::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_Simplification::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_Simplification(LineStyleGeometryModifier_Simplification::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_SinusDisplacement::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_SinusDisplacement(LineStyleGeometryModifier_SinusDisplacement::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_SpatialNoise::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_SpatialNoise(LineStyleGeometryModifier_SpatialNoise::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleGeometryModifier_TipRemover::PYTHON_TYPE {
+            return Self::LineStyleGeometryModifier_TipRemover(LineStyleGeometryModifier_TipRemover::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::LineStyleGeometryModifier_2DOffset(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_2DTransform(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_BackboneStretcher(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_BezierCurve(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_Blueprint(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_GuidingLines(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_PerlinNoise1D(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_PerlinNoise2D(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_Polygonalization(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_Sampling(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_Simplification(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_SinusDisplacement(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_SpatialNoise(x) => x.to_py_any(),
+            Self::LineStyleGeometryModifier_TipRemover(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeLineStyleGeometryModifier {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -165609,6 +167839,55 @@ pub enum SomeLineStyleThicknessModifier {
     LineStyleThicknessModifier_Material(LineStyleThicknessModifier_Material),
     LineStyleThicknessModifier_Noise(LineStyleThicknessModifier_Noise),
     LineStyleThicknessModifier_Tangent(LineStyleThicknessModifier_Tangent),
+}
+impl IsLineStyleModifier for SomeLineStyleThicknessModifier {}
+impl IsLineStyleThicknessModifier for SomeLineStyleThicknessModifier {}
+impl BpyStruct for SomeLineStyleThicknessModifier {
+    const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == LineStyleThicknessModifier_AlongStroke::PYTHON_TYPE {
+            return Self::LineStyleThicknessModifier_AlongStroke(LineStyleThicknessModifier_AlongStroke::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleThicknessModifier_Calligraphy::PYTHON_TYPE {
+            return Self::LineStyleThicknessModifier_Calligraphy(LineStyleThicknessModifier_Calligraphy::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleThicknessModifier_CreaseAngle::PYTHON_TYPE {
+            return Self::LineStyleThicknessModifier_CreaseAngle(LineStyleThicknessModifier_CreaseAngle::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleThicknessModifier_Curvature_3D::PYTHON_TYPE {
+            return Self::LineStyleThicknessModifier_Curvature_3D(LineStyleThicknessModifier_Curvature_3D::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleThicknessModifier_DistanceFromCamera::PYTHON_TYPE {
+            return Self::LineStyleThicknessModifier_DistanceFromCamera(LineStyleThicknessModifier_DistanceFromCamera::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleThicknessModifier_DistanceFromObject::PYTHON_TYPE {
+            return Self::LineStyleThicknessModifier_DistanceFromObject(LineStyleThicknessModifier_DistanceFromObject::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleThicknessModifier_Material::PYTHON_TYPE {
+            return Self::LineStyleThicknessModifier_Material(LineStyleThicknessModifier_Material::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleThicknessModifier_Noise::PYTHON_TYPE {
+            return Self::LineStyleThicknessModifier_Noise(LineStyleThicknessModifier_Noise::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleThicknessModifier_Tangent::PYTHON_TYPE {
+            return Self::LineStyleThicknessModifier_Tangent(LineStyleThicknessModifier_Tangent::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::LineStyleThicknessModifier_AlongStroke(x) => x.to_py_any(),
+            Self::LineStyleThicknessModifier_Calligraphy(x) => x.to_py_any(),
+            Self::LineStyleThicknessModifier_CreaseAngle(x) => x.to_py_any(),
+            Self::LineStyleThicknessModifier_Curvature_3D(x) => x.to_py_any(),
+            Self::LineStyleThicknessModifier_DistanceFromCamera(x) => x.to_py_any(),
+            Self::LineStyleThicknessModifier_DistanceFromObject(x) => x.to_py_any(),
+            Self::LineStyleThicknessModifier_Material(x) => x.to_py_any(),
+            Self::LineStyleThicknessModifier_Noise(x) => x.to_py_any(),
+            Self::LineStyleThicknessModifier_Tangent(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeLineStyleThicknessModifier {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -175980,7 +178259,7 @@ pub trait IsMirrorModifier: IsModifier {
     }
 }
 
-pub enum GetModifierTarget {
+pub enum GetSomeModifierTarget {
     ShowViewport(Vec<bool>),
     ShowRender(Vec<bool>),
     ShowInEditmode(Vec<bool>),
@@ -175993,7 +178272,7 @@ pub enum GetModifierTarget {
     ExecutionTime(Vec<f32>),
     PersistentUid(Vec<i64>),
 }
-pub enum SetModifierTarget {
+pub enum SetSomeModifierTarget {
     ShowViewport(Vec<bool>),
     ShowRender(Vec<bool>),
     ShowInEditmode(Vec<bool>),
@@ -176003,11 +178282,11 @@ pub enum SetModifierTarget {
     UsePinToLast(Vec<bool>),
     UseApplyOnSpline(Vec<bool>),
 }
-impl HasBpyPropCollectionTargets for Modifier {
-    type GetTarget = GetModifierTarget;
-    type SetTarget = SetModifierTarget;
+impl HasBpyPropCollectionTargets for SomeModifier {
+    type GetTarget = GetSomeModifierTarget;
+    type SetTarget = SetSomeModifierTarget;
 }
-impl BpyPropCollectionTarget for GetModifierTarget {
+impl BpyPropCollectionTarget for GetSomeModifierTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::ShowViewport(_) => "show_viewport".into(),
@@ -176087,7 +178366,7 @@ impl BpyPropCollectionTarget for GetModifierTarget {
         }
     }
 }
-impl BpyPropCollectionTarget for SetModifierTarget {
+impl BpyPropCollectionTarget for SetSomeModifierTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::ShowViewport(_) => "show_viewport".into(),
@@ -176388,6 +178667,350 @@ pub enum SomeModifier {
     WeightedNormalModifier(WeightedNormalModifier),
     WeldModifier(WeldModifier),
     WireframeModifier(WireframeModifier),
+}
+impl IsModifier for SomeModifier {}
+impl BpyStruct for SomeModifier {
+    const PYTHON_TYPE: &'static str = "Modifier";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == ArmatureModifier::PYTHON_TYPE {
+            return Self::ArmatureModifier(ArmatureModifier::unchecked_from_py_any(raw));
+        }
+        if typ == ArrayModifier::PYTHON_TYPE {
+            return Self::ArrayModifier(ArrayModifier::unchecked_from_py_any(raw));
+        }
+        if typ == BevelModifier::PYTHON_TYPE {
+            return Self::BevelModifier(BevelModifier::unchecked_from_py_any(raw));
+        }
+        if typ == BooleanModifier::PYTHON_TYPE {
+            return Self::BooleanModifier(BooleanModifier::unchecked_from_py_any(raw));
+        }
+        if typ == BuildModifier::PYTHON_TYPE {
+            return Self::BuildModifier(BuildModifier::unchecked_from_py_any(raw));
+        }
+        if typ == CastModifier::PYTHON_TYPE {
+            return Self::CastModifier(CastModifier::unchecked_from_py_any(raw));
+        }
+        if typ == ClothModifier::PYTHON_TYPE {
+            return Self::ClothModifier(ClothModifier::unchecked_from_py_any(raw));
+        }
+        if typ == CollisionModifier::PYTHON_TYPE {
+            return Self::CollisionModifier(CollisionModifier::unchecked_from_py_any(raw));
+        }
+        if typ == CorrectiveSmoothModifier::PYTHON_TYPE {
+            return Self::CorrectiveSmoothModifier(CorrectiveSmoothModifier::unchecked_from_py_any(raw));
+        }
+        if typ == CurveModifier::PYTHON_TYPE {
+            return Self::CurveModifier(CurveModifier::unchecked_from_py_any(raw));
+        }
+        if typ == DataTransferModifier::PYTHON_TYPE {
+            return Self::DataTransferModifier(DataTransferModifier::unchecked_from_py_any(raw));
+        }
+        if typ == DecimateModifier::PYTHON_TYPE {
+            return Self::DecimateModifier(DecimateModifier::unchecked_from_py_any(raw));
+        }
+        if typ == DisplaceModifier::PYTHON_TYPE {
+            return Self::DisplaceModifier(DisplaceModifier::unchecked_from_py_any(raw));
+        }
+        if typ == DynamicPaintModifier::PYTHON_TYPE {
+            return Self::DynamicPaintModifier(DynamicPaintModifier::unchecked_from_py_any(raw));
+        }
+        if typ == EdgeSplitModifier::PYTHON_TYPE {
+            return Self::EdgeSplitModifier(EdgeSplitModifier::unchecked_from_py_any(raw));
+        }
+        if typ == ExplodeModifier::PYTHON_TYPE {
+            return Self::ExplodeModifier(ExplodeModifier::unchecked_from_py_any(raw));
+        }
+        if typ == FluidModifier::PYTHON_TYPE {
+            return Self::FluidModifier(FluidModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilArmatureModifier::PYTHON_TYPE {
+            return Self::GreasePencilArmatureModifier(GreasePencilArmatureModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilArrayModifier::PYTHON_TYPE {
+            return Self::GreasePencilArrayModifier(GreasePencilArrayModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilBuildModifier::PYTHON_TYPE {
+            return Self::GreasePencilBuildModifier(GreasePencilBuildModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilColorModifier::PYTHON_TYPE {
+            return Self::GreasePencilColorModifier(GreasePencilColorModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilDashModifierData::PYTHON_TYPE {
+            return Self::GreasePencilDashModifierData(GreasePencilDashModifierData::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilEnvelopeModifier::PYTHON_TYPE {
+            return Self::GreasePencilEnvelopeModifier(GreasePencilEnvelopeModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilHookModifier::PYTHON_TYPE {
+            return Self::GreasePencilHookModifier(GreasePencilHookModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilLatticeModifier::PYTHON_TYPE {
+            return Self::GreasePencilLatticeModifier(GreasePencilLatticeModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilLengthModifier::PYTHON_TYPE {
+            return Self::GreasePencilLengthModifier(GreasePencilLengthModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilLineartModifier::PYTHON_TYPE {
+            return Self::GreasePencilLineartModifier(GreasePencilLineartModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilMirrorModifier::PYTHON_TYPE {
+            return Self::GreasePencilMirrorModifier(GreasePencilMirrorModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilMultiplyModifier::PYTHON_TYPE {
+            return Self::GreasePencilMultiplyModifier(GreasePencilMultiplyModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilNoiseModifier::PYTHON_TYPE {
+            return Self::GreasePencilNoiseModifier(GreasePencilNoiseModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilOffsetModifier::PYTHON_TYPE {
+            return Self::GreasePencilOffsetModifier(GreasePencilOffsetModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilOpacityModifier::PYTHON_TYPE {
+            return Self::GreasePencilOpacityModifier(GreasePencilOpacityModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilOutlineModifier::PYTHON_TYPE {
+            return Self::GreasePencilOutlineModifier(GreasePencilOutlineModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilShrinkwrapModifier::PYTHON_TYPE {
+            return Self::GreasePencilShrinkwrapModifier(GreasePencilShrinkwrapModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilSimplifyModifier::PYTHON_TYPE {
+            return Self::GreasePencilSimplifyModifier(GreasePencilSimplifyModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilSmoothModifier::PYTHON_TYPE {
+            return Self::GreasePencilSmoothModifier(GreasePencilSmoothModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilSubdivModifier::PYTHON_TYPE {
+            return Self::GreasePencilSubdivModifier(GreasePencilSubdivModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilTextureModifier::PYTHON_TYPE {
+            return Self::GreasePencilTextureModifier(GreasePencilTextureModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilThickModifierData::PYTHON_TYPE {
+            return Self::GreasePencilThickModifierData(GreasePencilThickModifierData::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilTimeModifier::PYTHON_TYPE {
+            return Self::GreasePencilTimeModifier(GreasePencilTimeModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilTintModifier::PYTHON_TYPE {
+            return Self::GreasePencilTintModifier(GreasePencilTintModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilWeightAngleModifier::PYTHON_TYPE {
+            return Self::GreasePencilWeightAngleModifier(GreasePencilWeightAngleModifier::unchecked_from_py_any(raw));
+        }
+        if typ == GreasePencilWeightProximityModifier::PYTHON_TYPE {
+            return Self::GreasePencilWeightProximityModifier(GreasePencilWeightProximityModifier::unchecked_from_py_any(raw));
+        }
+        if typ == HookModifier::PYTHON_TYPE {
+            return Self::HookModifier(HookModifier::unchecked_from_py_any(raw));
+        }
+        if typ == LaplacianDeformModifier::PYTHON_TYPE {
+            return Self::LaplacianDeformModifier(LaplacianDeformModifier::unchecked_from_py_any(raw));
+        }
+        if typ == LaplacianSmoothModifier::PYTHON_TYPE {
+            return Self::LaplacianSmoothModifier(LaplacianSmoothModifier::unchecked_from_py_any(raw));
+        }
+        if typ == LatticeModifier::PYTHON_TYPE {
+            return Self::LatticeModifier(LatticeModifier::unchecked_from_py_any(raw));
+        }
+        if typ == MaskModifier::PYTHON_TYPE {
+            return Self::MaskModifier(MaskModifier::unchecked_from_py_any(raw));
+        }
+        if typ == MeshCacheModifier::PYTHON_TYPE {
+            return Self::MeshCacheModifier(MeshCacheModifier::unchecked_from_py_any(raw));
+        }
+        if typ == MeshDeformModifier::PYTHON_TYPE {
+            return Self::MeshDeformModifier(MeshDeformModifier::unchecked_from_py_any(raw));
+        }
+        if typ == MeshSequenceCacheModifier::PYTHON_TYPE {
+            return Self::MeshSequenceCacheModifier(MeshSequenceCacheModifier::unchecked_from_py_any(raw));
+        }
+        if typ == MeshToVolumeModifier::PYTHON_TYPE {
+            return Self::MeshToVolumeModifier(MeshToVolumeModifier::unchecked_from_py_any(raw));
+        }
+        if typ == MirrorModifier::PYTHON_TYPE {
+            return Self::MirrorModifier(MirrorModifier::unchecked_from_py_any(raw));
+        }
+        if typ == MultiresModifier::PYTHON_TYPE {
+            return Self::MultiresModifier(MultiresModifier::unchecked_from_py_any(raw));
+        }
+        if typ == NodesModifier::PYTHON_TYPE {
+            return Self::NodesModifier(NodesModifier::unchecked_from_py_any(raw));
+        }
+        if typ == NormalEditModifier::PYTHON_TYPE {
+            return Self::NormalEditModifier(NormalEditModifier::unchecked_from_py_any(raw));
+        }
+        if typ == OceanModifier::PYTHON_TYPE {
+            return Self::OceanModifier(OceanModifier::unchecked_from_py_any(raw));
+        }
+        if typ == ParticleInstanceModifier::PYTHON_TYPE {
+            return Self::ParticleInstanceModifier(ParticleInstanceModifier::unchecked_from_py_any(raw));
+        }
+        if typ == ParticleSystemModifier::PYTHON_TYPE {
+            return Self::ParticleSystemModifier(ParticleSystemModifier::unchecked_from_py_any(raw));
+        }
+        if typ == RemeshModifier::PYTHON_TYPE {
+            return Self::RemeshModifier(RemeshModifier::unchecked_from_py_any(raw));
+        }
+        if typ == ScrewModifier::PYTHON_TYPE {
+            return Self::ScrewModifier(ScrewModifier::unchecked_from_py_any(raw));
+        }
+        if typ == ShrinkwrapModifier::PYTHON_TYPE {
+            return Self::ShrinkwrapModifier(ShrinkwrapModifier::unchecked_from_py_any(raw));
+        }
+        if typ == SimpleDeformModifier::PYTHON_TYPE {
+            return Self::SimpleDeformModifier(SimpleDeformModifier::unchecked_from_py_any(raw));
+        }
+        if typ == SkinModifier::PYTHON_TYPE {
+            return Self::SkinModifier(SkinModifier::unchecked_from_py_any(raw));
+        }
+        if typ == SmoothModifier::PYTHON_TYPE {
+            return Self::SmoothModifier(SmoothModifier::unchecked_from_py_any(raw));
+        }
+        if typ == SoftBodyModifier::PYTHON_TYPE {
+            return Self::SoftBodyModifier(SoftBodyModifier::unchecked_from_py_any(raw));
+        }
+        if typ == SolidifyModifier::PYTHON_TYPE {
+            return Self::SolidifyModifier(SolidifyModifier::unchecked_from_py_any(raw));
+        }
+        if typ == SubsurfModifier::PYTHON_TYPE {
+            return Self::SubsurfModifier(SubsurfModifier::unchecked_from_py_any(raw));
+        }
+        if typ == SurfaceDeformModifier::PYTHON_TYPE {
+            return Self::SurfaceDeformModifier(SurfaceDeformModifier::unchecked_from_py_any(raw));
+        }
+        if typ == SurfaceModifier::PYTHON_TYPE {
+            return Self::SurfaceModifier(SurfaceModifier::unchecked_from_py_any(raw));
+        }
+        if typ == TriangulateModifier::PYTHON_TYPE {
+            return Self::TriangulateModifier(TriangulateModifier::unchecked_from_py_any(raw));
+        }
+        if typ == UVProjectModifier::PYTHON_TYPE {
+            return Self::UVProjectModifier(UVProjectModifier::unchecked_from_py_any(raw));
+        }
+        if typ == UVWarpModifier::PYTHON_TYPE {
+            return Self::UVWarpModifier(UVWarpModifier::unchecked_from_py_any(raw));
+        }
+        if typ == VertexWeightEditModifier::PYTHON_TYPE {
+            return Self::VertexWeightEditModifier(VertexWeightEditModifier::unchecked_from_py_any(raw));
+        }
+        if typ == VertexWeightMixModifier::PYTHON_TYPE {
+            return Self::VertexWeightMixModifier(VertexWeightMixModifier::unchecked_from_py_any(raw));
+        }
+        if typ == VertexWeightProximityModifier::PYTHON_TYPE {
+            return Self::VertexWeightProximityModifier(VertexWeightProximityModifier::unchecked_from_py_any(raw));
+        }
+        if typ == VolumeDisplaceModifier::PYTHON_TYPE {
+            return Self::VolumeDisplaceModifier(VolumeDisplaceModifier::unchecked_from_py_any(raw));
+        }
+        if typ == VolumeToMeshModifier::PYTHON_TYPE {
+            return Self::VolumeToMeshModifier(VolumeToMeshModifier::unchecked_from_py_any(raw));
+        }
+        if typ == WarpModifier::PYTHON_TYPE {
+            return Self::WarpModifier(WarpModifier::unchecked_from_py_any(raw));
+        }
+        if typ == WaveModifier::PYTHON_TYPE {
+            return Self::WaveModifier(WaveModifier::unchecked_from_py_any(raw));
+        }
+        if typ == WeightedNormalModifier::PYTHON_TYPE {
+            return Self::WeightedNormalModifier(WeightedNormalModifier::unchecked_from_py_any(raw));
+        }
+        if typ == WeldModifier::PYTHON_TYPE {
+            return Self::WeldModifier(WeldModifier::unchecked_from_py_any(raw));
+        }
+        if typ == WireframeModifier::PYTHON_TYPE {
+            return Self::WireframeModifier(WireframeModifier::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::ArmatureModifier(x) => x.to_py_any(),
+            Self::ArrayModifier(x) => x.to_py_any(),
+            Self::BevelModifier(x) => x.to_py_any(),
+            Self::BooleanModifier(x) => x.to_py_any(),
+            Self::BuildModifier(x) => x.to_py_any(),
+            Self::CastModifier(x) => x.to_py_any(),
+            Self::ClothModifier(x) => x.to_py_any(),
+            Self::CollisionModifier(x) => x.to_py_any(),
+            Self::CorrectiveSmoothModifier(x) => x.to_py_any(),
+            Self::CurveModifier(x) => x.to_py_any(),
+            Self::DataTransferModifier(x) => x.to_py_any(),
+            Self::DecimateModifier(x) => x.to_py_any(),
+            Self::DisplaceModifier(x) => x.to_py_any(),
+            Self::DynamicPaintModifier(x) => x.to_py_any(),
+            Self::EdgeSplitModifier(x) => x.to_py_any(),
+            Self::ExplodeModifier(x) => x.to_py_any(),
+            Self::FluidModifier(x) => x.to_py_any(),
+            Self::GreasePencilArmatureModifier(x) => x.to_py_any(),
+            Self::GreasePencilArrayModifier(x) => x.to_py_any(),
+            Self::GreasePencilBuildModifier(x) => x.to_py_any(),
+            Self::GreasePencilColorModifier(x) => x.to_py_any(),
+            Self::GreasePencilDashModifierData(x) => x.to_py_any(),
+            Self::GreasePencilEnvelopeModifier(x) => x.to_py_any(),
+            Self::GreasePencilHookModifier(x) => x.to_py_any(),
+            Self::GreasePencilLatticeModifier(x) => x.to_py_any(),
+            Self::GreasePencilLengthModifier(x) => x.to_py_any(),
+            Self::GreasePencilLineartModifier(x) => x.to_py_any(),
+            Self::GreasePencilMirrorModifier(x) => x.to_py_any(),
+            Self::GreasePencilMultiplyModifier(x) => x.to_py_any(),
+            Self::GreasePencilNoiseModifier(x) => x.to_py_any(),
+            Self::GreasePencilOffsetModifier(x) => x.to_py_any(),
+            Self::GreasePencilOpacityModifier(x) => x.to_py_any(),
+            Self::GreasePencilOutlineModifier(x) => x.to_py_any(),
+            Self::GreasePencilShrinkwrapModifier(x) => x.to_py_any(),
+            Self::GreasePencilSimplifyModifier(x) => x.to_py_any(),
+            Self::GreasePencilSmoothModifier(x) => x.to_py_any(),
+            Self::GreasePencilSubdivModifier(x) => x.to_py_any(),
+            Self::GreasePencilTextureModifier(x) => x.to_py_any(),
+            Self::GreasePencilThickModifierData(x) => x.to_py_any(),
+            Self::GreasePencilTimeModifier(x) => x.to_py_any(),
+            Self::GreasePencilTintModifier(x) => x.to_py_any(),
+            Self::GreasePencilWeightAngleModifier(x) => x.to_py_any(),
+            Self::GreasePencilWeightProximityModifier(x) => x.to_py_any(),
+            Self::HookModifier(x) => x.to_py_any(),
+            Self::LaplacianDeformModifier(x) => x.to_py_any(),
+            Self::LaplacianSmoothModifier(x) => x.to_py_any(),
+            Self::LatticeModifier(x) => x.to_py_any(),
+            Self::MaskModifier(x) => x.to_py_any(),
+            Self::MeshCacheModifier(x) => x.to_py_any(),
+            Self::MeshDeformModifier(x) => x.to_py_any(),
+            Self::MeshSequenceCacheModifier(x) => x.to_py_any(),
+            Self::MeshToVolumeModifier(x) => x.to_py_any(),
+            Self::MirrorModifier(x) => x.to_py_any(),
+            Self::MultiresModifier(x) => x.to_py_any(),
+            Self::NodesModifier(x) => x.to_py_any(),
+            Self::NormalEditModifier(x) => x.to_py_any(),
+            Self::OceanModifier(x) => x.to_py_any(),
+            Self::ParticleInstanceModifier(x) => x.to_py_any(),
+            Self::ParticleSystemModifier(x) => x.to_py_any(),
+            Self::RemeshModifier(x) => x.to_py_any(),
+            Self::ScrewModifier(x) => x.to_py_any(),
+            Self::ShrinkwrapModifier(x) => x.to_py_any(),
+            Self::SimpleDeformModifier(x) => x.to_py_any(),
+            Self::SkinModifier(x) => x.to_py_any(),
+            Self::SmoothModifier(x) => x.to_py_any(),
+            Self::SoftBodyModifier(x) => x.to_py_any(),
+            Self::SolidifyModifier(x) => x.to_py_any(),
+            Self::SubsurfModifier(x) => x.to_py_any(),
+            Self::SurfaceDeformModifier(x) => x.to_py_any(),
+            Self::SurfaceModifier(x) => x.to_py_any(),
+            Self::TriangulateModifier(x) => x.to_py_any(),
+            Self::UVProjectModifier(x) => x.to_py_any(),
+            Self::UVWarpModifier(x) => x.to_py_any(),
+            Self::VertexWeightEditModifier(x) => x.to_py_any(),
+            Self::VertexWeightMixModifier(x) => x.to_py_any(),
+            Self::VertexWeightProximityModifier(x) => x.to_py_any(),
+            Self::VolumeDisplaceModifier(x) => x.to_py_any(),
+            Self::VolumeToMeshModifier(x) => x.to_py_any(),
+            Self::WarpModifier(x) => x.to_py_any(),
+            Self::WaveModifier(x) => x.to_py_any(),
+            Self::WeightedNormalModifier(x) => x.to_py_any(),
+            Self::WeldModifier(x) => x.to_py_any(),
+            Self::WireframeModifier(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeModifier {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -181533,6 +184156,265 @@ pub trait IsNDOFMotionEventData: BpyStruct {
     }
 }
 
+#[derive(Clone)]
+pub struct NWNodeWrangler(pub Py<PyAny>);
+impl BpyStruct for NWNodeWrangler {
+    const PYTHON_TYPE: &'static str = "NWNodeWrangler";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for NWNodeWrangler {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for NWNodeWrangler {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for NWNodeWrangler {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsAddonPreferences for NWNodeWrangler {}
+impl IsNWNodeWrangler for NWNodeWrangler {}
+impl NWNodeWrangler {
+}
+pub trait IsNWNodeWrangler: IsAddonPreferences {
+    fn get_merge_hide(&self) -> PyResult<NWNodeWranglerMergeHide> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "merge_hide")?;
+            x.extract(py)
+        })
+    }
+    fn set_merge_hide(&self, v: NWNodeWranglerMergeHide) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "merge_hide", v.to_object(py))
+        })
+    }
+    fn get_merge_position(&self) -> PyResult<NWNodeWranglerMergePosition> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "merge_position")?;
+            x.extract(py)
+        })
+    }
+    fn set_merge_position(&self, v: NWNodeWranglerMergePosition) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "merge_position", v.to_object(py))
+        })
+    }
+    fn get_show_hotkey_list(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_hotkey_list")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_hotkey_list(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_hotkey_list", v.to_object(py))
+        })
+    }
+    fn get_hotkey_list_filter(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "hotkey_list_filter")?;
+            x.extract(py)
+        })
+    }
+    fn set_hotkey_list_filter(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "hotkey_list_filter", v.to_object(py))
+        })
+    }
+    fn get_show_principled_lists(&self) -> PyResult<bool> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "show_principled_lists")?;
+            x.extract(py)
+        })
+    }
+    fn set_show_principled_lists(&self, v: bool) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "show_principled_lists", v.to_object(py))
+        })
+    }
+    fn get_principled_tags(&self) -> PyResult<NWPrincipledPreferences> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "principled_tags")?;
+            x.extract(py)
+        })
+    }
+}
+
+#[derive(Clone)]
+pub struct NWPrincipledPreferences(pub Py<PyAny>);
+impl BpyStruct for NWPrincipledPreferences {
+    const PYTHON_TYPE: &'static str = "NWPrincipledPreferences";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for NWPrincipledPreferences {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for NWPrincipledPreferences {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for NWPrincipledPreferences {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for NWPrincipledPreferences {}
+impl IsNWPrincipledPreferences for NWPrincipledPreferences {}
+impl NWPrincipledPreferences {
+}
+pub trait IsNWPrincipledPreferences: IsPropertyGroup {
+    fn get_base_color(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "base_color")?;
+            x.extract(py)
+        })
+    }
+    fn set_base_color(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "base_color", v.to_object(py))
+        })
+    }
+    fn get_metallic(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "metallic")?;
+            x.extract(py)
+        })
+    }
+    fn set_metallic(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "metallic", v.to_object(py))
+        })
+    }
+    fn get_specular(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "specular")?;
+            x.extract(py)
+        })
+    }
+    fn set_specular(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "specular", v.to_object(py))
+        })
+    }
+    fn get_normal(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "normal")?;
+            x.extract(py)
+        })
+    }
+    fn set_normal(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "normal", v.to_object(py))
+        })
+    }
+    fn get_bump(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "bump")?;
+            x.extract(py)
+        })
+    }
+    fn set_bump(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "bump", v.to_object(py))
+        })
+    }
+    fn get_rough(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "rough")?;
+            x.extract(py)
+        })
+    }
+    fn set_rough(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "rough", v.to_object(py))
+        })
+    }
+    fn get_gloss(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "gloss")?;
+            x.extract(py)
+        })
+    }
+    fn set_gloss(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "gloss", v.to_object(py))
+        })
+    }
+    fn get_displacement(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "displacement")?;
+            x.extract(py)
+        })
+    }
+    fn set_displacement(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "displacement", v.to_object(py))
+        })
+    }
+    fn get_transmission(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "transmission")?;
+            x.extract(py)
+        })
+    }
+    fn set_transmission(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "transmission", v.to_object(py))
+        })
+    }
+    fn get_emission(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "emission")?;
+            x.extract(py)
+        })
+    }
+    fn set_emission(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "emission", v.to_object(py))
+        })
+    }
+    fn get_alpha(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "alpha")?;
+            x.extract(py)
+        })
+    }
+    fn set_alpha(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "alpha", v.to_object(py))
+        })
+    }
+    fn get_ambient_occlusion(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "ambient_occlusion")?;
+            x.extract(py)
+        })
+    }
+    fn set_ambient_occlusion(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "ambient_occlusion", v.to_object(py))
+        })
+    }
+}
+
 pub enum GetNlaStripTarget {
     FrameStart(Vec<f32>),
     FrameEnd(Vec<f32>),
@@ -184010,6 +186892,2086 @@ pub enum SomeNode {
     TextureNodeValToNor(TextureNodeValToNor),
     TextureNodeValToRGB(TextureNodeValToRGB),
     TextureNodeViewer(TextureNodeViewer),
+}
+impl IsNode for SomeNode {}
+impl BpyStruct for SomeNode {
+    const PYTHON_TYPE: &'static str = "Node";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == CompositorNodeAlphaOver::PYTHON_TYPE {
+            return Self::CompositorNodeAlphaOver(CompositorNodeAlphaOver::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeAntiAliasing::PYTHON_TYPE {
+            return Self::CompositorNodeAntiAliasing(CompositorNodeAntiAliasing::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeBilateralblur::PYTHON_TYPE {
+            return Self::CompositorNodeBilateralblur(CompositorNodeBilateralblur::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeBlur::PYTHON_TYPE {
+            return Self::CompositorNodeBlur(CompositorNodeBlur::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeBokehBlur::PYTHON_TYPE {
+            return Self::CompositorNodeBokehBlur(CompositorNodeBokehBlur::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeBokehImage::PYTHON_TYPE {
+            return Self::CompositorNodeBokehImage(CompositorNodeBokehImage::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeBoxMask::PYTHON_TYPE {
+            return Self::CompositorNodeBoxMask(CompositorNodeBoxMask::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeBrightContrast::PYTHON_TYPE {
+            return Self::CompositorNodeBrightContrast(CompositorNodeBrightContrast::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeChannelMatte::PYTHON_TYPE {
+            return Self::CompositorNodeChannelMatte(CompositorNodeChannelMatte::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeChromaMatte::PYTHON_TYPE {
+            return Self::CompositorNodeChromaMatte(CompositorNodeChromaMatte::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeColorBalance::PYTHON_TYPE {
+            return Self::CompositorNodeColorBalance(CompositorNodeColorBalance::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeColorCorrection::PYTHON_TYPE {
+            return Self::CompositorNodeColorCorrection(CompositorNodeColorCorrection::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeColorMatte::PYTHON_TYPE {
+            return Self::CompositorNodeColorMatte(CompositorNodeColorMatte::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeColorSpill::PYTHON_TYPE {
+            return Self::CompositorNodeColorSpill(CompositorNodeColorSpill::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCombHSVA::PYTHON_TYPE {
+            return Self::CompositorNodeCombHSVA(CompositorNodeCombHSVA::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCombRGBA::PYTHON_TYPE {
+            return Self::CompositorNodeCombRGBA(CompositorNodeCombRGBA::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCombYCCA::PYTHON_TYPE {
+            return Self::CompositorNodeCombYCCA(CompositorNodeCombYCCA::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCombYUVA::PYTHON_TYPE {
+            return Self::CompositorNodeCombYUVA(CompositorNodeCombYUVA::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCombineColor::PYTHON_TYPE {
+            return Self::CompositorNodeCombineColor(CompositorNodeCombineColor::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCombineXYZ::PYTHON_TYPE {
+            return Self::CompositorNodeCombineXYZ(CompositorNodeCombineXYZ::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeComposite::PYTHON_TYPE {
+            return Self::CompositorNodeComposite(CompositorNodeComposite::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeConvertColorSpace::PYTHON_TYPE {
+            return Self::CompositorNodeConvertColorSpace(CompositorNodeConvertColorSpace::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCornerPin::PYTHON_TYPE {
+            return Self::CompositorNodeCornerPin(CompositorNodeCornerPin::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCrop::PYTHON_TYPE {
+            return Self::CompositorNodeCrop(CompositorNodeCrop::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCryptomatte::PYTHON_TYPE {
+            return Self::CompositorNodeCryptomatte(CompositorNodeCryptomatte::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCryptomatteV2::PYTHON_TYPE {
+            return Self::CompositorNodeCryptomatteV2(CompositorNodeCryptomatteV2::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCurveRGB::PYTHON_TYPE {
+            return Self::CompositorNodeCurveRGB(CompositorNodeCurveRGB::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCurveVec::PYTHON_TYPE {
+            return Self::CompositorNodeCurveVec(CompositorNodeCurveVec::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeCustomGroup::PYTHON_TYPE {
+            return Self::CompositorNodeCustomGroup(CompositorNodeCustomGroup::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeDBlur::PYTHON_TYPE {
+            return Self::CompositorNodeDBlur(CompositorNodeDBlur::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeDefocus::PYTHON_TYPE {
+            return Self::CompositorNodeDefocus(CompositorNodeDefocus::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeDenoise::PYTHON_TYPE {
+            return Self::CompositorNodeDenoise(CompositorNodeDenoise::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeDespeckle::PYTHON_TYPE {
+            return Self::CompositorNodeDespeckle(CompositorNodeDespeckle::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeDiffMatte::PYTHON_TYPE {
+            return Self::CompositorNodeDiffMatte(CompositorNodeDiffMatte::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeDilateErode::PYTHON_TYPE {
+            return Self::CompositorNodeDilateErode(CompositorNodeDilateErode::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeDisplace::PYTHON_TYPE {
+            return Self::CompositorNodeDisplace(CompositorNodeDisplace::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeDistanceMatte::PYTHON_TYPE {
+            return Self::CompositorNodeDistanceMatte(CompositorNodeDistanceMatte::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeDoubleEdgeMask::PYTHON_TYPE {
+            return Self::CompositorNodeDoubleEdgeMask(CompositorNodeDoubleEdgeMask::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeEllipseMask::PYTHON_TYPE {
+            return Self::CompositorNodeEllipseMask(CompositorNodeEllipseMask::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeExposure::PYTHON_TYPE {
+            return Self::CompositorNodeExposure(CompositorNodeExposure::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeFilter::PYTHON_TYPE {
+            return Self::CompositorNodeFilter(CompositorNodeFilter::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeFlip::PYTHON_TYPE {
+            return Self::CompositorNodeFlip(CompositorNodeFlip::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeGamma::PYTHON_TYPE {
+            return Self::CompositorNodeGamma(CompositorNodeGamma::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeGlare::PYTHON_TYPE {
+            return Self::CompositorNodeGlare(CompositorNodeGlare::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeGroup::PYTHON_TYPE {
+            return Self::CompositorNodeGroup(CompositorNodeGroup::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeHueCorrect::PYTHON_TYPE {
+            return Self::CompositorNodeHueCorrect(CompositorNodeHueCorrect::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeHueSat::PYTHON_TYPE {
+            return Self::CompositorNodeHueSat(CompositorNodeHueSat::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeIDMask::PYTHON_TYPE {
+            return Self::CompositorNodeIDMask(CompositorNodeIDMask::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeImage::PYTHON_TYPE {
+            return Self::CompositorNodeImage(CompositorNodeImage::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeImageCoordinates::PYTHON_TYPE {
+            return Self::CompositorNodeImageCoordinates(CompositorNodeImageCoordinates::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeImageInfo::PYTHON_TYPE {
+            return Self::CompositorNodeImageInfo(CompositorNodeImageInfo::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeInpaint::PYTHON_TYPE {
+            return Self::CompositorNodeInpaint(CompositorNodeInpaint::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeInvert::PYTHON_TYPE {
+            return Self::CompositorNodeInvert(CompositorNodeInvert::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeKeying::PYTHON_TYPE {
+            return Self::CompositorNodeKeying(CompositorNodeKeying::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeKeyingScreen::PYTHON_TYPE {
+            return Self::CompositorNodeKeyingScreen(CompositorNodeKeyingScreen::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeKuwahara::PYTHON_TYPE {
+            return Self::CompositorNodeKuwahara(CompositorNodeKuwahara::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeLensdist::PYTHON_TYPE {
+            return Self::CompositorNodeLensdist(CompositorNodeLensdist::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeLevels::PYTHON_TYPE {
+            return Self::CompositorNodeLevels(CompositorNodeLevels::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeLumaMatte::PYTHON_TYPE {
+            return Self::CompositorNodeLumaMatte(CompositorNodeLumaMatte::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeMapRange::PYTHON_TYPE {
+            return Self::CompositorNodeMapRange(CompositorNodeMapRange::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeMapUV::PYTHON_TYPE {
+            return Self::CompositorNodeMapUV(CompositorNodeMapUV::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeMapValue::PYTHON_TYPE {
+            return Self::CompositorNodeMapValue(CompositorNodeMapValue::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeMask::PYTHON_TYPE {
+            return Self::CompositorNodeMask(CompositorNodeMask::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeMath::PYTHON_TYPE {
+            return Self::CompositorNodeMath(CompositorNodeMath::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeMixRGB::PYTHON_TYPE {
+            return Self::CompositorNodeMixRGB(CompositorNodeMixRGB::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeMovieClip::PYTHON_TYPE {
+            return Self::CompositorNodeMovieClip(CompositorNodeMovieClip::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeMovieDistortion::PYTHON_TYPE {
+            return Self::CompositorNodeMovieDistortion(CompositorNodeMovieDistortion::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeNormal::PYTHON_TYPE {
+            return Self::CompositorNodeNormal(CompositorNodeNormal::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeNormalize::PYTHON_TYPE {
+            return Self::CompositorNodeNormalize(CompositorNodeNormalize::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeOutputFile::PYTHON_TYPE {
+            return Self::CompositorNodeOutputFile(CompositorNodeOutputFile::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodePixelate::PYTHON_TYPE {
+            return Self::CompositorNodePixelate(CompositorNodePixelate::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodePlaneTrackDeform::PYTHON_TYPE {
+            return Self::CompositorNodePlaneTrackDeform(CompositorNodePlaneTrackDeform::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodePosterize::PYTHON_TYPE {
+            return Self::CompositorNodePosterize(CompositorNodePosterize::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodePremulKey::PYTHON_TYPE {
+            return Self::CompositorNodePremulKey(CompositorNodePremulKey::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeRGB::PYTHON_TYPE {
+            return Self::CompositorNodeRGB(CompositorNodeRGB::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeRGBToBW::PYTHON_TYPE {
+            return Self::CompositorNodeRGBToBW(CompositorNodeRGBToBW::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeRLayers::PYTHON_TYPE {
+            return Self::CompositorNodeRLayers(CompositorNodeRLayers::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeRelativeToPixel::PYTHON_TYPE {
+            return Self::CompositorNodeRelativeToPixel(CompositorNodeRelativeToPixel::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeRotate::PYTHON_TYPE {
+            return Self::CompositorNodeRotate(CompositorNodeRotate::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeScale::PYTHON_TYPE {
+            return Self::CompositorNodeScale(CompositorNodeScale::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSceneTime::PYTHON_TYPE {
+            return Self::CompositorNodeSceneTime(CompositorNodeSceneTime::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSepHSVA::PYTHON_TYPE {
+            return Self::CompositorNodeSepHSVA(CompositorNodeSepHSVA::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSepRGBA::PYTHON_TYPE {
+            return Self::CompositorNodeSepRGBA(CompositorNodeSepRGBA::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSepYCCA::PYTHON_TYPE {
+            return Self::CompositorNodeSepYCCA(CompositorNodeSepYCCA::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSepYUVA::PYTHON_TYPE {
+            return Self::CompositorNodeSepYUVA(CompositorNodeSepYUVA::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSeparateColor::PYTHON_TYPE {
+            return Self::CompositorNodeSeparateColor(CompositorNodeSeparateColor::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSeparateXYZ::PYTHON_TYPE {
+            return Self::CompositorNodeSeparateXYZ(CompositorNodeSeparateXYZ::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSetAlpha::PYTHON_TYPE {
+            return Self::CompositorNodeSetAlpha(CompositorNodeSetAlpha::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSplit::PYTHON_TYPE {
+            return Self::CompositorNodeSplit(CompositorNodeSplit::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeStabilize::PYTHON_TYPE {
+            return Self::CompositorNodeStabilize(CompositorNodeStabilize::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSunBeams::PYTHON_TYPE {
+            return Self::CompositorNodeSunBeams(CompositorNodeSunBeams::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSwitch::PYTHON_TYPE {
+            return Self::CompositorNodeSwitch(CompositorNodeSwitch::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeSwitchView::PYTHON_TYPE {
+            return Self::CompositorNodeSwitchView(CompositorNodeSwitchView::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeTexture::PYTHON_TYPE {
+            return Self::CompositorNodeTexture(CompositorNodeTexture::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeTime::PYTHON_TYPE {
+            return Self::CompositorNodeTime(CompositorNodeTime::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeTonemap::PYTHON_TYPE {
+            return Self::CompositorNodeTonemap(CompositorNodeTonemap::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeTrackPos::PYTHON_TYPE {
+            return Self::CompositorNodeTrackPos(CompositorNodeTrackPos::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeTransform::PYTHON_TYPE {
+            return Self::CompositorNodeTransform(CompositorNodeTransform::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeTranslate::PYTHON_TYPE {
+            return Self::CompositorNodeTranslate(CompositorNodeTranslate::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeValToRGB::PYTHON_TYPE {
+            return Self::CompositorNodeValToRGB(CompositorNodeValToRGB::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeValue::PYTHON_TYPE {
+            return Self::CompositorNodeValue(CompositorNodeValue::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeVecBlur::PYTHON_TYPE {
+            return Self::CompositorNodeVecBlur(CompositorNodeVecBlur::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeViewer::PYTHON_TYPE {
+            return Self::CompositorNodeViewer(CompositorNodeViewer::unchecked_from_py_any(raw));
+        }
+        if typ == CompositorNodeZcombine::PYTHON_TYPE {
+            return Self::CompositorNodeZcombine(CompositorNodeZcombine::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeAlignEulerToVector::PYTHON_TYPE {
+            return Self::FunctionNodeAlignEulerToVector(FunctionNodeAlignEulerToVector::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeAlignRotationToVector::PYTHON_TYPE {
+            return Self::FunctionNodeAlignRotationToVector(FunctionNodeAlignRotationToVector::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeAxesToRotation::PYTHON_TYPE {
+            return Self::FunctionNodeAxesToRotation(FunctionNodeAxesToRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeAxisAngleToRotation::PYTHON_TYPE {
+            return Self::FunctionNodeAxisAngleToRotation(FunctionNodeAxisAngleToRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeBitMath::PYTHON_TYPE {
+            return Self::FunctionNodeBitMath(FunctionNodeBitMath::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeBooleanMath::PYTHON_TYPE {
+            return Self::FunctionNodeBooleanMath(FunctionNodeBooleanMath::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeCombineColor::PYTHON_TYPE {
+            return Self::FunctionNodeCombineColor(FunctionNodeCombineColor::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeCombineMatrix::PYTHON_TYPE {
+            return Self::FunctionNodeCombineMatrix(FunctionNodeCombineMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeCombineTransform::PYTHON_TYPE {
+            return Self::FunctionNodeCombineTransform(FunctionNodeCombineTransform::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeCompare::PYTHON_TYPE {
+            return Self::FunctionNodeCompare(FunctionNodeCompare::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeEulerToRotation::PYTHON_TYPE {
+            return Self::FunctionNodeEulerToRotation(FunctionNodeEulerToRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeFindInString::PYTHON_TYPE {
+            return Self::FunctionNodeFindInString(FunctionNodeFindInString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeFloatToInt::PYTHON_TYPE {
+            return Self::FunctionNodeFloatToInt(FunctionNodeFloatToInt::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeFormatString::PYTHON_TYPE {
+            return Self::FunctionNodeFormatString(FunctionNodeFormatString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeHashValue::PYTHON_TYPE {
+            return Self::FunctionNodeHashValue(FunctionNodeHashValue::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputBool::PYTHON_TYPE {
+            return Self::FunctionNodeInputBool(FunctionNodeInputBool::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputColor::PYTHON_TYPE {
+            return Self::FunctionNodeInputColor(FunctionNodeInputColor::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputInt::PYTHON_TYPE {
+            return Self::FunctionNodeInputInt(FunctionNodeInputInt::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputRotation::PYTHON_TYPE {
+            return Self::FunctionNodeInputRotation(FunctionNodeInputRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputSpecialCharacters::PYTHON_TYPE {
+            return Self::FunctionNodeInputSpecialCharacters(FunctionNodeInputSpecialCharacters::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputString::PYTHON_TYPE {
+            return Self::FunctionNodeInputString(FunctionNodeInputString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInputVector::PYTHON_TYPE {
+            return Self::FunctionNodeInputVector(FunctionNodeInputVector::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeIntegerMath::PYTHON_TYPE {
+            return Self::FunctionNodeIntegerMath(FunctionNodeIntegerMath::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInvertMatrix::PYTHON_TYPE {
+            return Self::FunctionNodeInvertMatrix(FunctionNodeInvertMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeInvertRotation::PYTHON_TYPE {
+            return Self::FunctionNodeInvertRotation(FunctionNodeInvertRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeMatchString::PYTHON_TYPE {
+            return Self::FunctionNodeMatchString(FunctionNodeMatchString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeMatrixDeterminant::PYTHON_TYPE {
+            return Self::FunctionNodeMatrixDeterminant(FunctionNodeMatrixDeterminant::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeMatrixMultiply::PYTHON_TYPE {
+            return Self::FunctionNodeMatrixMultiply(FunctionNodeMatrixMultiply::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeProjectPoint::PYTHON_TYPE {
+            return Self::FunctionNodeProjectPoint(FunctionNodeProjectPoint::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeQuaternionToRotation::PYTHON_TYPE {
+            return Self::FunctionNodeQuaternionToRotation(FunctionNodeQuaternionToRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRandomValue::PYTHON_TYPE {
+            return Self::FunctionNodeRandomValue(FunctionNodeRandomValue::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeReplaceString::PYTHON_TYPE {
+            return Self::FunctionNodeReplaceString(FunctionNodeReplaceString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotateEuler::PYTHON_TYPE {
+            return Self::FunctionNodeRotateEuler(FunctionNodeRotateEuler::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotateRotation::PYTHON_TYPE {
+            return Self::FunctionNodeRotateRotation(FunctionNodeRotateRotation::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotateVector::PYTHON_TYPE {
+            return Self::FunctionNodeRotateVector(FunctionNodeRotateVector::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotationToAxisAngle::PYTHON_TYPE {
+            return Self::FunctionNodeRotationToAxisAngle(FunctionNodeRotationToAxisAngle::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotationToEuler::PYTHON_TYPE {
+            return Self::FunctionNodeRotationToEuler(FunctionNodeRotationToEuler::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeRotationToQuaternion::PYTHON_TYPE {
+            return Self::FunctionNodeRotationToQuaternion(FunctionNodeRotationToQuaternion::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeSeparateColor::PYTHON_TYPE {
+            return Self::FunctionNodeSeparateColor(FunctionNodeSeparateColor::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeSeparateMatrix::PYTHON_TYPE {
+            return Self::FunctionNodeSeparateMatrix(FunctionNodeSeparateMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeSeparateTransform::PYTHON_TYPE {
+            return Self::FunctionNodeSeparateTransform(FunctionNodeSeparateTransform::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeSliceString::PYTHON_TYPE {
+            return Self::FunctionNodeSliceString(FunctionNodeSliceString::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeStringLength::PYTHON_TYPE {
+            return Self::FunctionNodeStringLength(FunctionNodeStringLength::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeTransformDirection::PYTHON_TYPE {
+            return Self::FunctionNodeTransformDirection(FunctionNodeTransformDirection::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeTransformPoint::PYTHON_TYPE {
+            return Self::FunctionNodeTransformPoint(FunctionNodeTransformPoint::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeTransposeMatrix::PYTHON_TYPE {
+            return Self::FunctionNodeTransposeMatrix(FunctionNodeTransposeMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == FunctionNodeValueToString::PYTHON_TYPE {
+            return Self::FunctionNodeValueToString(FunctionNodeValueToString::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeAccumulateField::PYTHON_TYPE {
+            return Self::GeometryNodeAccumulateField(GeometryNodeAccumulateField::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeAttributeDomainSize::PYTHON_TYPE {
+            return Self::GeometryNodeAttributeDomainSize(GeometryNodeAttributeDomainSize::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeAttributeStatistic::PYTHON_TYPE {
+            return Self::GeometryNodeAttributeStatistic(GeometryNodeAttributeStatistic::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeBake::PYTHON_TYPE {
+            return Self::GeometryNodeBake(GeometryNodeBake::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeBlurAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeBlurAttribute(GeometryNodeBlurAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeBoundBox::PYTHON_TYPE {
+            return Self::GeometryNodeBoundBox(GeometryNodeBoundBox::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCameraInfo::PYTHON_TYPE {
+            return Self::GeometryNodeCameraInfo(GeometryNodeCameraInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCaptureAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeCaptureAttribute(GeometryNodeCaptureAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeClosureInput::PYTHON_TYPE {
+            return Self::GeometryNodeClosureInput(GeometryNodeClosureInput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeClosureOutput::PYTHON_TYPE {
+            return Self::GeometryNodeClosureOutput(GeometryNodeClosureOutput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCollectionInfo::PYTHON_TYPE {
+            return Self::GeometryNodeCollectionInfo(GeometryNodeCollectionInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCombineBundle::PYTHON_TYPE {
+            return Self::GeometryNodeCombineBundle(GeometryNodeCombineBundle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeConvexHull::PYTHON_TYPE {
+            return Self::GeometryNodeConvexHull(GeometryNodeConvexHull::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCornersOfEdge::PYTHON_TYPE {
+            return Self::GeometryNodeCornersOfEdge(GeometryNodeCornersOfEdge::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCornersOfFace::PYTHON_TYPE {
+            return Self::GeometryNodeCornersOfFace(GeometryNodeCornersOfFace::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCornersOfVertex::PYTHON_TYPE {
+            return Self::GeometryNodeCornersOfVertex(GeometryNodeCornersOfVertex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveArc::PYTHON_TYPE {
+            return Self::GeometryNodeCurveArc(GeometryNodeCurveArc::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveEndpointSelection::PYTHON_TYPE {
+            return Self::GeometryNodeCurveEndpointSelection(GeometryNodeCurveEndpointSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveHandleTypeSelection::PYTHON_TYPE {
+            return Self::GeometryNodeCurveHandleTypeSelection(GeometryNodeCurveHandleTypeSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveLength::PYTHON_TYPE {
+            return Self::GeometryNodeCurveLength(GeometryNodeCurveLength::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveOfPoint::PYTHON_TYPE {
+            return Self::GeometryNodeCurveOfPoint(GeometryNodeCurveOfPoint::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvePrimitiveBezierSegment::PYTHON_TYPE {
+            return Self::GeometryNodeCurvePrimitiveBezierSegment(GeometryNodeCurvePrimitiveBezierSegment::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvePrimitiveCircle::PYTHON_TYPE {
+            return Self::GeometryNodeCurvePrimitiveCircle(GeometryNodeCurvePrimitiveCircle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvePrimitiveLine::PYTHON_TYPE {
+            return Self::GeometryNodeCurvePrimitiveLine(GeometryNodeCurvePrimitiveLine::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvePrimitiveQuadrilateral::PYTHON_TYPE {
+            return Self::GeometryNodeCurvePrimitiveQuadrilateral(GeometryNodeCurvePrimitiveQuadrilateral::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveQuadraticBezier::PYTHON_TYPE {
+            return Self::GeometryNodeCurveQuadraticBezier(GeometryNodeCurveQuadraticBezier::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveSetHandles::PYTHON_TYPE {
+            return Self::GeometryNodeCurveSetHandles(GeometryNodeCurveSetHandles::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveSpiral::PYTHON_TYPE {
+            return Self::GeometryNodeCurveSpiral(GeometryNodeCurveSpiral::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveSplineType::PYTHON_TYPE {
+            return Self::GeometryNodeCurveSplineType(GeometryNodeCurveSplineType::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveStar::PYTHON_TYPE {
+            return Self::GeometryNodeCurveStar(GeometryNodeCurveStar::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveToMesh::PYTHON_TYPE {
+            return Self::GeometryNodeCurveToMesh(GeometryNodeCurveToMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurveToPoints::PYTHON_TYPE {
+            return Self::GeometryNodeCurveToPoints(GeometryNodeCurveToPoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCurvesToGreasePencil::PYTHON_TYPE {
+            return Self::GeometryNodeCurvesToGreasePencil(GeometryNodeCurvesToGreasePencil::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeCustomGroup::PYTHON_TYPE {
+            return Self::GeometryNodeCustomGroup(GeometryNodeCustomGroup::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDeformCurvesOnSurface::PYTHON_TYPE {
+            return Self::GeometryNodeDeformCurvesOnSurface(GeometryNodeDeformCurvesOnSurface::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDeleteGeometry::PYTHON_TYPE {
+            return Self::GeometryNodeDeleteGeometry(GeometryNodeDeleteGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDistributePointsInGrid::PYTHON_TYPE {
+            return Self::GeometryNodeDistributePointsInGrid(GeometryNodeDistributePointsInGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDistributePointsInVolume::PYTHON_TYPE {
+            return Self::GeometryNodeDistributePointsInVolume(GeometryNodeDistributePointsInVolume::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDistributePointsOnFaces::PYTHON_TYPE {
+            return Self::GeometryNodeDistributePointsOnFaces(GeometryNodeDistributePointsOnFaces::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDualMesh::PYTHON_TYPE {
+            return Self::GeometryNodeDualMesh(GeometryNodeDualMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeDuplicateElements::PYTHON_TYPE {
+            return Self::GeometryNodeDuplicateElements(GeometryNodeDuplicateElements::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgePathsToCurves::PYTHON_TYPE {
+            return Self::GeometryNodeEdgePathsToCurves(GeometryNodeEdgePathsToCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgePathsToSelection::PYTHON_TYPE {
+            return Self::GeometryNodeEdgePathsToSelection(GeometryNodeEdgePathsToSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgesOfCorner::PYTHON_TYPE {
+            return Self::GeometryNodeEdgesOfCorner(GeometryNodeEdgesOfCorner::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgesOfVertex::PYTHON_TYPE {
+            return Self::GeometryNodeEdgesOfVertex(GeometryNodeEdgesOfVertex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEdgesToFaceGroups::PYTHON_TYPE {
+            return Self::GeometryNodeEdgesToFaceGroups(GeometryNodeEdgesToFaceGroups::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeEvaluateClosure::PYTHON_TYPE {
+            return Self::GeometryNodeEvaluateClosure(GeometryNodeEvaluateClosure::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeExtrudeMesh::PYTHON_TYPE {
+            return Self::GeometryNodeExtrudeMesh(GeometryNodeExtrudeMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFaceOfCorner::PYTHON_TYPE {
+            return Self::GeometryNodeFaceOfCorner(GeometryNodeFaceOfCorner::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldAtIndex::PYTHON_TYPE {
+            return Self::GeometryNodeFieldAtIndex(GeometryNodeFieldAtIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldAverage::PYTHON_TYPE {
+            return Self::GeometryNodeFieldAverage(GeometryNodeFieldAverage::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldMinAndMax::PYTHON_TYPE {
+            return Self::GeometryNodeFieldMinAndMax(GeometryNodeFieldMinAndMax::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldOnDomain::PYTHON_TYPE {
+            return Self::GeometryNodeFieldOnDomain(GeometryNodeFieldOnDomain::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFieldVariance::PYTHON_TYPE {
+            return Self::GeometryNodeFieldVariance(GeometryNodeFieldVariance::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFillCurve::PYTHON_TYPE {
+            return Self::GeometryNodeFillCurve(GeometryNodeFillCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFilletCurve::PYTHON_TYPE {
+            return Self::GeometryNodeFilletCurve(GeometryNodeFilletCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeFlipFaces::PYTHON_TYPE {
+            return Self::GeometryNodeFlipFaces(GeometryNodeFlipFaces::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeForeachGeometryElementInput::PYTHON_TYPE {
+            return Self::GeometryNodeForeachGeometryElementInput(GeometryNodeForeachGeometryElementInput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeForeachGeometryElementOutput::PYTHON_TYPE {
+            return Self::GeometryNodeForeachGeometryElementOutput(GeometryNodeForeachGeometryElementOutput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGeometryToInstance::PYTHON_TYPE {
+            return Self::GeometryNodeGeometryToInstance(GeometryNodeGeometryToInstance::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGetNamedGrid::PYTHON_TYPE {
+            return Self::GeometryNodeGetNamedGrid(GeometryNodeGetNamedGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGizmoDial::PYTHON_TYPE {
+            return Self::GeometryNodeGizmoDial(GeometryNodeGizmoDial::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGizmoLinear::PYTHON_TYPE {
+            return Self::GeometryNodeGizmoLinear(GeometryNodeGizmoLinear::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGizmoTransform::PYTHON_TYPE {
+            return Self::GeometryNodeGizmoTransform(GeometryNodeGizmoTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGreasePencilToCurves::PYTHON_TYPE {
+            return Self::GeometryNodeGreasePencilToCurves(GeometryNodeGreasePencilToCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGridInfo::PYTHON_TYPE {
+            return Self::GeometryNodeGridInfo(GeometryNodeGridInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGridToMesh::PYTHON_TYPE {
+            return Self::GeometryNodeGridToMesh(GeometryNodeGridToMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeGroup::PYTHON_TYPE {
+            return Self::GeometryNodeGroup(GeometryNodeGroup::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImageInfo::PYTHON_TYPE {
+            return Self::GeometryNodeImageInfo(GeometryNodeImageInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImageTexture::PYTHON_TYPE {
+            return Self::GeometryNodeImageTexture(GeometryNodeImageTexture::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportCSV::PYTHON_TYPE {
+            return Self::GeometryNodeImportCSV(GeometryNodeImportCSV::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportOBJ::PYTHON_TYPE {
+            return Self::GeometryNodeImportOBJ(GeometryNodeImportOBJ::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportPLY::PYTHON_TYPE {
+            return Self::GeometryNodeImportPLY(GeometryNodeImportPLY::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportSTL::PYTHON_TYPE {
+            return Self::GeometryNodeImportSTL(GeometryNodeImportSTL::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportText::PYTHON_TYPE {
+            return Self::GeometryNodeImportText(GeometryNodeImportText::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeImportVDB::PYTHON_TYPE {
+            return Self::GeometryNodeImportVDB(GeometryNodeImportVDB::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeIndexOfNearest::PYTHON_TYPE {
+            return Self::GeometryNodeIndexOfNearest(GeometryNodeIndexOfNearest::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeIndexSwitch::PYTHON_TYPE {
+            return Self::GeometryNodeIndexSwitch(GeometryNodeIndexSwitch::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputActiveCamera::PYTHON_TYPE {
+            return Self::GeometryNodeInputActiveCamera(GeometryNodeInputActiveCamera::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputCollection::PYTHON_TYPE {
+            return Self::GeometryNodeInputCollection(GeometryNodeInputCollection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputCurveHandlePositions::PYTHON_TYPE {
+            return Self::GeometryNodeInputCurveHandlePositions(GeometryNodeInputCurveHandlePositions::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputCurveTilt::PYTHON_TYPE {
+            return Self::GeometryNodeInputCurveTilt(GeometryNodeInputCurveTilt::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputEdgeSmooth::PYTHON_TYPE {
+            return Self::GeometryNodeInputEdgeSmooth(GeometryNodeInputEdgeSmooth::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputID::PYTHON_TYPE {
+            return Self::GeometryNodeInputID(GeometryNodeInputID::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputImage::PYTHON_TYPE {
+            return Self::GeometryNodeInputImage(GeometryNodeInputImage::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputIndex::PYTHON_TYPE {
+            return Self::GeometryNodeInputIndex(GeometryNodeInputIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputInstanceBounds::PYTHON_TYPE {
+            return Self::GeometryNodeInputInstanceBounds(GeometryNodeInputInstanceBounds::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputInstanceRotation::PYTHON_TYPE {
+            return Self::GeometryNodeInputInstanceRotation(GeometryNodeInputInstanceRotation::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputInstanceScale::PYTHON_TYPE {
+            return Self::GeometryNodeInputInstanceScale(GeometryNodeInputInstanceScale::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMaterial::PYTHON_TYPE {
+            return Self::GeometryNodeInputMaterial(GeometryNodeInputMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMaterialIndex::PYTHON_TYPE {
+            return Self::GeometryNodeInputMaterialIndex(GeometryNodeInputMaterialIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshEdgeAngle::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshEdgeAngle(GeometryNodeInputMeshEdgeAngle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshEdgeNeighbors::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshEdgeNeighbors(GeometryNodeInputMeshEdgeNeighbors::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshEdgeVertices::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshEdgeVertices(GeometryNodeInputMeshEdgeVertices::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshFaceArea::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshFaceArea(GeometryNodeInputMeshFaceArea::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshFaceIsPlanar::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshFaceIsPlanar(GeometryNodeInputMeshFaceIsPlanar::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshFaceNeighbors::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshFaceNeighbors(GeometryNodeInputMeshFaceNeighbors::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshIsland::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshIsland(GeometryNodeInputMeshIsland::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputMeshVertexNeighbors::PYTHON_TYPE {
+            return Self::GeometryNodeInputMeshVertexNeighbors(GeometryNodeInputMeshVertexNeighbors::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputNamedAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeInputNamedAttribute(GeometryNodeInputNamedAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputNamedLayerSelection::PYTHON_TYPE {
+            return Self::GeometryNodeInputNamedLayerSelection(GeometryNodeInputNamedLayerSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputNormal::PYTHON_TYPE {
+            return Self::GeometryNodeInputNormal(GeometryNodeInputNormal::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputObject::PYTHON_TYPE {
+            return Self::GeometryNodeInputObject(GeometryNodeInputObject::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputPosition::PYTHON_TYPE {
+            return Self::GeometryNodeInputPosition(GeometryNodeInputPosition::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputRadius::PYTHON_TYPE {
+            return Self::GeometryNodeInputRadius(GeometryNodeInputRadius::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputSceneTime::PYTHON_TYPE {
+            return Self::GeometryNodeInputSceneTime(GeometryNodeInputSceneTime::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputShadeSmooth::PYTHON_TYPE {
+            return Self::GeometryNodeInputShadeSmooth(GeometryNodeInputShadeSmooth::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputShortestEdgePaths::PYTHON_TYPE {
+            return Self::GeometryNodeInputShortestEdgePaths(GeometryNodeInputShortestEdgePaths::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputSplineCyclic::PYTHON_TYPE {
+            return Self::GeometryNodeInputSplineCyclic(GeometryNodeInputSplineCyclic::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputSplineResolution::PYTHON_TYPE {
+            return Self::GeometryNodeInputSplineResolution(GeometryNodeInputSplineResolution::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInputTangent::PYTHON_TYPE {
+            return Self::GeometryNodeInputTangent(GeometryNodeInputTangent::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInstanceOnPoints::PYTHON_TYPE {
+            return Self::GeometryNodeInstanceOnPoints(GeometryNodeInstanceOnPoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInstanceTransform::PYTHON_TYPE {
+            return Self::GeometryNodeInstanceTransform(GeometryNodeInstanceTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInstancesToPoints::PYTHON_TYPE {
+            return Self::GeometryNodeInstancesToPoints(GeometryNodeInstancesToPoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeInterpolateCurves::PYTHON_TYPE {
+            return Self::GeometryNodeInterpolateCurves(GeometryNodeInterpolateCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeIsViewport::PYTHON_TYPE {
+            return Self::GeometryNodeIsViewport(GeometryNodeIsViewport::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeJoinGeometry::PYTHON_TYPE {
+            return Self::GeometryNodeJoinGeometry(GeometryNodeJoinGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMaterialSelection::PYTHON_TYPE {
+            return Self::GeometryNodeMaterialSelection(GeometryNodeMaterialSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMenuSwitch::PYTHON_TYPE {
+            return Self::GeometryNodeMenuSwitch(GeometryNodeMenuSwitch::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMergeByDistance::PYTHON_TYPE {
+            return Self::GeometryNodeMergeByDistance(GeometryNodeMergeByDistance::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMergeLayers::PYTHON_TYPE {
+            return Self::GeometryNodeMergeLayers(GeometryNodeMergeLayers::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshBoolean::PYTHON_TYPE {
+            return Self::GeometryNodeMeshBoolean(GeometryNodeMeshBoolean::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshCircle::PYTHON_TYPE {
+            return Self::GeometryNodeMeshCircle(GeometryNodeMeshCircle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshCone::PYTHON_TYPE {
+            return Self::GeometryNodeMeshCone(GeometryNodeMeshCone::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshCube::PYTHON_TYPE {
+            return Self::GeometryNodeMeshCube(GeometryNodeMeshCube::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshCylinder::PYTHON_TYPE {
+            return Self::GeometryNodeMeshCylinder(GeometryNodeMeshCylinder::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshFaceSetBoundaries::PYTHON_TYPE {
+            return Self::GeometryNodeMeshFaceSetBoundaries(GeometryNodeMeshFaceSetBoundaries::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshGrid::PYTHON_TYPE {
+            return Self::GeometryNodeMeshGrid(GeometryNodeMeshGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshIcoSphere::PYTHON_TYPE {
+            return Self::GeometryNodeMeshIcoSphere(GeometryNodeMeshIcoSphere::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshLine::PYTHON_TYPE {
+            return Self::GeometryNodeMeshLine(GeometryNodeMeshLine::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToCurve::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToCurve(GeometryNodeMeshToCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToDensityGrid::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToDensityGrid(GeometryNodeMeshToDensityGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToPoints::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToPoints(GeometryNodeMeshToPoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToSDFGrid::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToSDFGrid(GeometryNodeMeshToSDFGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshToVolume::PYTHON_TYPE {
+            return Self::GeometryNodeMeshToVolume(GeometryNodeMeshToVolume::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeMeshUVSphere::PYTHON_TYPE {
+            return Self::GeometryNodeMeshUVSphere(GeometryNodeMeshUVSphere::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeObjectInfo::PYTHON_TYPE {
+            return Self::GeometryNodeObjectInfo(GeometryNodeObjectInfo::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeOffsetCornerInFace::PYTHON_TYPE {
+            return Self::GeometryNodeOffsetCornerInFace(GeometryNodeOffsetCornerInFace::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeOffsetPointInCurve::PYTHON_TYPE {
+            return Self::GeometryNodeOffsetPointInCurve(GeometryNodeOffsetPointInCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePoints::PYTHON_TYPE {
+            return Self::GeometryNodePoints(GeometryNodePoints::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsOfCurve::PYTHON_TYPE {
+            return Self::GeometryNodePointsOfCurve(GeometryNodePointsOfCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsToCurves::PYTHON_TYPE {
+            return Self::GeometryNodePointsToCurves(GeometryNodePointsToCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsToSDFGrid::PYTHON_TYPE {
+            return Self::GeometryNodePointsToSDFGrid(GeometryNodePointsToSDFGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsToVertices::PYTHON_TYPE {
+            return Self::GeometryNodePointsToVertices(GeometryNodePointsToVertices::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodePointsToVolume::PYTHON_TYPE {
+            return Self::GeometryNodePointsToVolume(GeometryNodePointsToVolume::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeProximity::PYTHON_TYPE {
+            return Self::GeometryNodeProximity(GeometryNodeProximity::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRaycast::PYTHON_TYPE {
+            return Self::GeometryNodeRaycast(GeometryNodeRaycast::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRealizeInstances::PYTHON_TYPE {
+            return Self::GeometryNodeRealizeInstances(GeometryNodeRealizeInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRemoveAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeRemoveAttribute(GeometryNodeRemoveAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRepeatInput::PYTHON_TYPE {
+            return Self::GeometryNodeRepeatInput(GeometryNodeRepeatInput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRepeatOutput::PYTHON_TYPE {
+            return Self::GeometryNodeRepeatOutput(GeometryNodeRepeatOutput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeReplaceMaterial::PYTHON_TYPE {
+            return Self::GeometryNodeReplaceMaterial(GeometryNodeReplaceMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeResampleCurve::PYTHON_TYPE {
+            return Self::GeometryNodeResampleCurve(GeometryNodeResampleCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeReverseCurve::PYTHON_TYPE {
+            return Self::GeometryNodeReverseCurve(GeometryNodeReverseCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeRotateInstances::PYTHON_TYPE {
+            return Self::GeometryNodeRotateInstances(GeometryNodeRotateInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSDFGridBoolean::PYTHON_TYPE {
+            return Self::GeometryNodeSDFGridBoolean(GeometryNodeSDFGridBoolean::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleCurve::PYTHON_TYPE {
+            return Self::GeometryNodeSampleCurve(GeometryNodeSampleCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleGrid::PYTHON_TYPE {
+            return Self::GeometryNodeSampleGrid(GeometryNodeSampleGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleGridIndex::PYTHON_TYPE {
+            return Self::GeometryNodeSampleGridIndex(GeometryNodeSampleGridIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleIndex::PYTHON_TYPE {
+            return Self::GeometryNodeSampleIndex(GeometryNodeSampleIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleNearest::PYTHON_TYPE {
+            return Self::GeometryNodeSampleNearest(GeometryNodeSampleNearest::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleNearestSurface::PYTHON_TYPE {
+            return Self::GeometryNodeSampleNearestSurface(GeometryNodeSampleNearestSurface::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSampleUVSurface::PYTHON_TYPE {
+            return Self::GeometryNodeSampleUVSurface(GeometryNodeSampleUVSurface::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeScaleElements::PYTHON_TYPE {
+            return Self::GeometryNodeScaleElements(GeometryNodeScaleElements::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeScaleInstances::PYTHON_TYPE {
+            return Self::GeometryNodeScaleInstances(GeometryNodeScaleInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSelfObject::PYTHON_TYPE {
+            return Self::GeometryNodeSelfObject(GeometryNodeSelfObject::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSeparateBundle::PYTHON_TYPE {
+            return Self::GeometryNodeSeparateBundle(GeometryNodeSeparateBundle::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSeparateComponents::PYTHON_TYPE {
+            return Self::GeometryNodeSeparateComponents(GeometryNodeSeparateComponents::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSeparateGeometry::PYTHON_TYPE {
+            return Self::GeometryNodeSeparateGeometry(GeometryNodeSeparateGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetCurveHandlePositions::PYTHON_TYPE {
+            return Self::GeometryNodeSetCurveHandlePositions(GeometryNodeSetCurveHandlePositions::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetCurveNormal::PYTHON_TYPE {
+            return Self::GeometryNodeSetCurveNormal(GeometryNodeSetCurveNormal::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetCurveRadius::PYTHON_TYPE {
+            return Self::GeometryNodeSetCurveRadius(GeometryNodeSetCurveRadius::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetCurveTilt::PYTHON_TYPE {
+            return Self::GeometryNodeSetCurveTilt(GeometryNodeSetCurveTilt::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetGeometryName::PYTHON_TYPE {
+            return Self::GeometryNodeSetGeometryName(GeometryNodeSetGeometryName::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetGreasePencilColor::PYTHON_TYPE {
+            return Self::GeometryNodeSetGreasePencilColor(GeometryNodeSetGreasePencilColor::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetGreasePencilDepth::PYTHON_TYPE {
+            return Self::GeometryNodeSetGreasePencilDepth(GeometryNodeSetGreasePencilDepth::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetGreasePencilSoftness::PYTHON_TYPE {
+            return Self::GeometryNodeSetGreasePencilSoftness(GeometryNodeSetGreasePencilSoftness::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetID::PYTHON_TYPE {
+            return Self::GeometryNodeSetID(GeometryNodeSetID::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetInstanceTransform::PYTHON_TYPE {
+            return Self::GeometryNodeSetInstanceTransform(GeometryNodeSetInstanceTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetMaterial::PYTHON_TYPE {
+            return Self::GeometryNodeSetMaterial(GeometryNodeSetMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetMaterialIndex::PYTHON_TYPE {
+            return Self::GeometryNodeSetMaterialIndex(GeometryNodeSetMaterialIndex::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetMeshNormal::PYTHON_TYPE {
+            return Self::GeometryNodeSetMeshNormal(GeometryNodeSetMeshNormal::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetPointRadius::PYTHON_TYPE {
+            return Self::GeometryNodeSetPointRadius(GeometryNodeSetPointRadius::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetPosition::PYTHON_TYPE {
+            return Self::GeometryNodeSetPosition(GeometryNodeSetPosition::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetShadeSmooth::PYTHON_TYPE {
+            return Self::GeometryNodeSetShadeSmooth(GeometryNodeSetShadeSmooth::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetSplineCyclic::PYTHON_TYPE {
+            return Self::GeometryNodeSetSplineCyclic(GeometryNodeSetSplineCyclic::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSetSplineResolution::PYTHON_TYPE {
+            return Self::GeometryNodeSetSplineResolution(GeometryNodeSetSplineResolution::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSimulationInput::PYTHON_TYPE {
+            return Self::GeometryNodeSimulationInput(GeometryNodeSimulationInput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSimulationOutput::PYTHON_TYPE {
+            return Self::GeometryNodeSimulationOutput(GeometryNodeSimulationOutput::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSortElements::PYTHON_TYPE {
+            return Self::GeometryNodeSortElements(GeometryNodeSortElements::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSplineLength::PYTHON_TYPE {
+            return Self::GeometryNodeSplineLength(GeometryNodeSplineLength::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSplineParameter::PYTHON_TYPE {
+            return Self::GeometryNodeSplineParameter(GeometryNodeSplineParameter::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSplitEdges::PYTHON_TYPE {
+            return Self::GeometryNodeSplitEdges(GeometryNodeSplitEdges::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSplitToInstances::PYTHON_TYPE {
+            return Self::GeometryNodeSplitToInstances(GeometryNodeSplitToInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeStoreNamedAttribute::PYTHON_TYPE {
+            return Self::GeometryNodeStoreNamedAttribute(GeometryNodeStoreNamedAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeStoreNamedGrid::PYTHON_TYPE {
+            return Self::GeometryNodeStoreNamedGrid(GeometryNodeStoreNamedGrid::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeStringJoin::PYTHON_TYPE {
+            return Self::GeometryNodeStringJoin(GeometryNodeStringJoin::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeStringToCurves::PYTHON_TYPE {
+            return Self::GeometryNodeStringToCurves(GeometryNodeStringToCurves::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSubdivideCurve::PYTHON_TYPE {
+            return Self::GeometryNodeSubdivideCurve(GeometryNodeSubdivideCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSubdivideMesh::PYTHON_TYPE {
+            return Self::GeometryNodeSubdivideMesh(GeometryNodeSubdivideMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSubdivisionSurface::PYTHON_TYPE {
+            return Self::GeometryNodeSubdivisionSurface(GeometryNodeSubdivisionSurface::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeSwitch::PYTHON_TYPE {
+            return Self::GeometryNodeSwitch(GeometryNodeSwitch::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTool3DCursor::PYTHON_TYPE {
+            return Self::GeometryNodeTool3DCursor(GeometryNodeTool3DCursor::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolActiveElement::PYTHON_TYPE {
+            return Self::GeometryNodeToolActiveElement(GeometryNodeToolActiveElement::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolFaceSet::PYTHON_TYPE {
+            return Self::GeometryNodeToolFaceSet(GeometryNodeToolFaceSet::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolMousePosition::PYTHON_TYPE {
+            return Self::GeometryNodeToolMousePosition(GeometryNodeToolMousePosition::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolSelection::PYTHON_TYPE {
+            return Self::GeometryNodeToolSelection(GeometryNodeToolSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolSetFaceSet::PYTHON_TYPE {
+            return Self::GeometryNodeToolSetFaceSet(GeometryNodeToolSetFaceSet::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeToolSetSelection::PYTHON_TYPE {
+            return Self::GeometryNodeToolSetSelection(GeometryNodeToolSetSelection::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTransform::PYTHON_TYPE {
+            return Self::GeometryNodeTransform(GeometryNodeTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTranslateInstances::PYTHON_TYPE {
+            return Self::GeometryNodeTranslateInstances(GeometryNodeTranslateInstances::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTriangulate::PYTHON_TYPE {
+            return Self::GeometryNodeTriangulate(GeometryNodeTriangulate::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTrimCurve::PYTHON_TYPE {
+            return Self::GeometryNodeTrimCurve(GeometryNodeTrimCurve::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeUVPackIslands::PYTHON_TYPE {
+            return Self::GeometryNodeUVPackIslands(GeometryNodeUVPackIslands::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeUVUnwrap::PYTHON_TYPE {
+            return Self::GeometryNodeUVUnwrap(GeometryNodeUVUnwrap::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeVertexOfCorner::PYTHON_TYPE {
+            return Self::GeometryNodeVertexOfCorner(GeometryNodeVertexOfCorner::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeViewer::PYTHON_TYPE {
+            return Self::GeometryNodeViewer(GeometryNodeViewer::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeViewportTransform::PYTHON_TYPE {
+            return Self::GeometryNodeViewportTransform(GeometryNodeViewportTransform::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeVolumeCube::PYTHON_TYPE {
+            return Self::GeometryNodeVolumeCube(GeometryNodeVolumeCube::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeVolumeToMesh::PYTHON_TYPE {
+            return Self::GeometryNodeVolumeToMesh(GeometryNodeVolumeToMesh::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeWarning::PYTHON_TYPE {
+            return Self::GeometryNodeWarning(GeometryNodeWarning::unchecked_from_py_any(raw));
+        }
+        if typ == NodeCustomGroup::PYTHON_TYPE {
+            return Self::NodeCustomGroup(NodeCustomGroup::unchecked_from_py_any(raw));
+        }
+        if typ == NodeFrame::PYTHON_TYPE {
+            return Self::NodeFrame(NodeFrame::unchecked_from_py_any(raw));
+        }
+        if typ == NodeGroup::PYTHON_TYPE {
+            return Self::NodeGroup(NodeGroup::unchecked_from_py_any(raw));
+        }
+        if typ == NodeGroupInput::PYTHON_TYPE {
+            return Self::NodeGroupInput(NodeGroupInput::unchecked_from_py_any(raw));
+        }
+        if typ == NodeGroupOutput::PYTHON_TYPE {
+            return Self::NodeGroupOutput(NodeGroupOutput::unchecked_from_py_any(raw));
+        }
+        if typ == NodeReroute::PYTHON_TYPE {
+            return Self::NodeReroute(NodeReroute::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeAddShader::PYTHON_TYPE {
+            return Self::ShaderNodeAddShader(ShaderNodeAddShader::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeAmbientOcclusion::PYTHON_TYPE {
+            return Self::ShaderNodeAmbientOcclusion(ShaderNodeAmbientOcclusion::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeAttribute::PYTHON_TYPE {
+            return Self::ShaderNodeAttribute(ShaderNodeAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBackground::PYTHON_TYPE {
+            return Self::ShaderNodeBackground(ShaderNodeBackground::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBevel::PYTHON_TYPE {
+            return Self::ShaderNodeBevel(ShaderNodeBevel::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBlackbody::PYTHON_TYPE {
+            return Self::ShaderNodeBlackbody(ShaderNodeBlackbody::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBrightContrast::PYTHON_TYPE {
+            return Self::ShaderNodeBrightContrast(ShaderNodeBrightContrast::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfAnisotropic::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfAnisotropic(ShaderNodeBsdfAnisotropic::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfDiffuse::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfDiffuse(ShaderNodeBsdfDiffuse::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfGlass::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfGlass(ShaderNodeBsdfGlass::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfHair::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfHair(ShaderNodeBsdfHair::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfHairPrincipled::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfHairPrincipled(ShaderNodeBsdfHairPrincipled::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfMetallic::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfMetallic(ShaderNodeBsdfMetallic::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfPrincipled::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfPrincipled(ShaderNodeBsdfPrincipled::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfRayPortal::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfRayPortal(ShaderNodeBsdfRayPortal::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfRefraction::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfRefraction(ShaderNodeBsdfRefraction::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfSheen::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfSheen(ShaderNodeBsdfSheen::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfToon::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfToon(ShaderNodeBsdfToon::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfTranslucent::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfTranslucent(ShaderNodeBsdfTranslucent::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfTransparent::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfTransparent(ShaderNodeBsdfTransparent::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBump::PYTHON_TYPE {
+            return Self::ShaderNodeBump(ShaderNodeBump::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCameraData::PYTHON_TYPE {
+            return Self::ShaderNodeCameraData(ShaderNodeCameraData::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeClamp::PYTHON_TYPE {
+            return Self::ShaderNodeClamp(ShaderNodeClamp::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCombineColor::PYTHON_TYPE {
+            return Self::ShaderNodeCombineColor(ShaderNodeCombineColor::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCombineHSV::PYTHON_TYPE {
+            return Self::ShaderNodeCombineHSV(ShaderNodeCombineHSV::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCombineRGB::PYTHON_TYPE {
+            return Self::ShaderNodeCombineRGB(ShaderNodeCombineRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCombineXYZ::PYTHON_TYPE {
+            return Self::ShaderNodeCombineXYZ(ShaderNodeCombineXYZ::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCustomGroup::PYTHON_TYPE {
+            return Self::ShaderNodeCustomGroup(ShaderNodeCustomGroup::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeDisplacement::PYTHON_TYPE {
+            return Self::ShaderNodeDisplacement(ShaderNodeDisplacement::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeEeveeSpecular::PYTHON_TYPE {
+            return Self::ShaderNodeEeveeSpecular(ShaderNodeEeveeSpecular::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeEmission::PYTHON_TYPE {
+            return Self::ShaderNodeEmission(ShaderNodeEmission::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeFloatCurve::PYTHON_TYPE {
+            return Self::ShaderNodeFloatCurve(ShaderNodeFloatCurve::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeFresnel::PYTHON_TYPE {
+            return Self::ShaderNodeFresnel(ShaderNodeFresnel::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeGamma::PYTHON_TYPE {
+            return Self::ShaderNodeGamma(ShaderNodeGamma::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeGroup::PYTHON_TYPE {
+            return Self::ShaderNodeGroup(ShaderNodeGroup::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeHairInfo::PYTHON_TYPE {
+            return Self::ShaderNodeHairInfo(ShaderNodeHairInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeHoldout::PYTHON_TYPE {
+            return Self::ShaderNodeHoldout(ShaderNodeHoldout::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeHueSaturation::PYTHON_TYPE {
+            return Self::ShaderNodeHueSaturation(ShaderNodeHueSaturation::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeInvert::PYTHON_TYPE {
+            return Self::ShaderNodeInvert(ShaderNodeInvert::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeLayerWeight::PYTHON_TYPE {
+            return Self::ShaderNodeLayerWeight(ShaderNodeLayerWeight::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeLightFalloff::PYTHON_TYPE {
+            return Self::ShaderNodeLightFalloff(ShaderNodeLightFalloff::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeLightPath::PYTHON_TYPE {
+            return Self::ShaderNodeLightPath(ShaderNodeLightPath::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMapRange::PYTHON_TYPE {
+            return Self::ShaderNodeMapRange(ShaderNodeMapRange::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMapping::PYTHON_TYPE {
+            return Self::ShaderNodeMapping(ShaderNodeMapping::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMath::PYTHON_TYPE {
+            return Self::ShaderNodeMath(ShaderNodeMath::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMix::PYTHON_TYPE {
+            return Self::ShaderNodeMix(ShaderNodeMix::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMixRGB::PYTHON_TYPE {
+            return Self::ShaderNodeMixRGB(ShaderNodeMixRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMixShader::PYTHON_TYPE {
+            return Self::ShaderNodeMixShader(ShaderNodeMixShader::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeNewGeometry::PYTHON_TYPE {
+            return Self::ShaderNodeNewGeometry(ShaderNodeNewGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeNormal::PYTHON_TYPE {
+            return Self::ShaderNodeNormal(ShaderNodeNormal::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeNormalMap::PYTHON_TYPE {
+            return Self::ShaderNodeNormalMap(ShaderNodeNormalMap::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeObjectInfo::PYTHON_TYPE {
+            return Self::ShaderNodeObjectInfo(ShaderNodeObjectInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputAOV::PYTHON_TYPE {
+            return Self::ShaderNodeOutputAOV(ShaderNodeOutputAOV::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputLight::PYTHON_TYPE {
+            return Self::ShaderNodeOutputLight(ShaderNodeOutputLight::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputLineStyle::PYTHON_TYPE {
+            return Self::ShaderNodeOutputLineStyle(ShaderNodeOutputLineStyle::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputMaterial::PYTHON_TYPE {
+            return Self::ShaderNodeOutputMaterial(ShaderNodeOutputMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputWorld::PYTHON_TYPE {
+            return Self::ShaderNodeOutputWorld(ShaderNodeOutputWorld::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeParticleInfo::PYTHON_TYPE {
+            return Self::ShaderNodeParticleInfo(ShaderNodeParticleInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodePointInfo::PYTHON_TYPE {
+            return Self::ShaderNodePointInfo(ShaderNodePointInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeRGB::PYTHON_TYPE {
+            return Self::ShaderNodeRGB(ShaderNodeRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeRGBCurve::PYTHON_TYPE {
+            return Self::ShaderNodeRGBCurve(ShaderNodeRGBCurve::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeRGBToBW::PYTHON_TYPE {
+            return Self::ShaderNodeRGBToBW(ShaderNodeRGBToBW::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeScript::PYTHON_TYPE {
+            return Self::ShaderNodeScript(ShaderNodeScript::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSeparateColor::PYTHON_TYPE {
+            return Self::ShaderNodeSeparateColor(ShaderNodeSeparateColor::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSeparateHSV::PYTHON_TYPE {
+            return Self::ShaderNodeSeparateHSV(ShaderNodeSeparateHSV::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSeparateRGB::PYTHON_TYPE {
+            return Self::ShaderNodeSeparateRGB(ShaderNodeSeparateRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSeparateXYZ::PYTHON_TYPE {
+            return Self::ShaderNodeSeparateXYZ(ShaderNodeSeparateXYZ::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeShaderToRGB::PYTHON_TYPE {
+            return Self::ShaderNodeShaderToRGB(ShaderNodeShaderToRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSqueeze::PYTHON_TYPE {
+            return Self::ShaderNodeSqueeze(ShaderNodeSqueeze::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSubsurfaceScattering::PYTHON_TYPE {
+            return Self::ShaderNodeSubsurfaceScattering(ShaderNodeSubsurfaceScattering::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTangent::PYTHON_TYPE {
+            return Self::ShaderNodeTangent(ShaderNodeTangent::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexBrick::PYTHON_TYPE {
+            return Self::ShaderNodeTexBrick(ShaderNodeTexBrick::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexChecker::PYTHON_TYPE {
+            return Self::ShaderNodeTexChecker(ShaderNodeTexChecker::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexCoord::PYTHON_TYPE {
+            return Self::ShaderNodeTexCoord(ShaderNodeTexCoord::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexEnvironment::PYTHON_TYPE {
+            return Self::ShaderNodeTexEnvironment(ShaderNodeTexEnvironment::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexGabor::PYTHON_TYPE {
+            return Self::ShaderNodeTexGabor(ShaderNodeTexGabor::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexGradient::PYTHON_TYPE {
+            return Self::ShaderNodeTexGradient(ShaderNodeTexGradient::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexIES::PYTHON_TYPE {
+            return Self::ShaderNodeTexIES(ShaderNodeTexIES::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexImage::PYTHON_TYPE {
+            return Self::ShaderNodeTexImage(ShaderNodeTexImage::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexMagic::PYTHON_TYPE {
+            return Self::ShaderNodeTexMagic(ShaderNodeTexMagic::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexNoise::PYTHON_TYPE {
+            return Self::ShaderNodeTexNoise(ShaderNodeTexNoise::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexPointDensity::PYTHON_TYPE {
+            return Self::ShaderNodeTexPointDensity(ShaderNodeTexPointDensity::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexSky::PYTHON_TYPE {
+            return Self::ShaderNodeTexSky(ShaderNodeTexSky::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexVoronoi::PYTHON_TYPE {
+            return Self::ShaderNodeTexVoronoi(ShaderNodeTexVoronoi::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexWave::PYTHON_TYPE {
+            return Self::ShaderNodeTexWave(ShaderNodeTexWave::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexWhiteNoise::PYTHON_TYPE {
+            return Self::ShaderNodeTexWhiteNoise(ShaderNodeTexWhiteNoise::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeUVAlongStroke::PYTHON_TYPE {
+            return Self::ShaderNodeUVAlongStroke(ShaderNodeUVAlongStroke::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeUVMap::PYTHON_TYPE {
+            return Self::ShaderNodeUVMap(ShaderNodeUVMap::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeValToRGB::PYTHON_TYPE {
+            return Self::ShaderNodeValToRGB(ShaderNodeValToRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeValue::PYTHON_TYPE {
+            return Self::ShaderNodeValue(ShaderNodeValue::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorCurve::PYTHON_TYPE {
+            return Self::ShaderNodeVectorCurve(ShaderNodeVectorCurve::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorDisplacement::PYTHON_TYPE {
+            return Self::ShaderNodeVectorDisplacement(ShaderNodeVectorDisplacement::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorMath::PYTHON_TYPE {
+            return Self::ShaderNodeVectorMath(ShaderNodeVectorMath::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorRotate::PYTHON_TYPE {
+            return Self::ShaderNodeVectorRotate(ShaderNodeVectorRotate::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorTransform::PYTHON_TYPE {
+            return Self::ShaderNodeVectorTransform(ShaderNodeVectorTransform::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVertexColor::PYTHON_TYPE {
+            return Self::ShaderNodeVertexColor(ShaderNodeVertexColor::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumeAbsorption::PYTHON_TYPE {
+            return Self::ShaderNodeVolumeAbsorption(ShaderNodeVolumeAbsorption::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumeCoefficients::PYTHON_TYPE {
+            return Self::ShaderNodeVolumeCoefficients(ShaderNodeVolumeCoefficients::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumeInfo::PYTHON_TYPE {
+            return Self::ShaderNodeVolumeInfo(ShaderNodeVolumeInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumePrincipled::PYTHON_TYPE {
+            return Self::ShaderNodeVolumePrincipled(ShaderNodeVolumePrincipled::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumeScatter::PYTHON_TYPE {
+            return Self::ShaderNodeVolumeScatter(ShaderNodeVolumeScatter::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeWavelength::PYTHON_TYPE {
+            return Self::ShaderNodeWavelength(ShaderNodeWavelength::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeWireframe::PYTHON_TYPE {
+            return Self::ShaderNodeWireframe(ShaderNodeWireframe::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeAt::PYTHON_TYPE {
+            return Self::TextureNodeAt(TextureNodeAt::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeBricks::PYTHON_TYPE {
+            return Self::TextureNodeBricks(TextureNodeBricks::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeChecker::PYTHON_TYPE {
+            return Self::TextureNodeChecker(TextureNodeChecker::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeCombineColor::PYTHON_TYPE {
+            return Self::TextureNodeCombineColor(TextureNodeCombineColor::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeCompose::PYTHON_TYPE {
+            return Self::TextureNodeCompose(TextureNodeCompose::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeCoordinates::PYTHON_TYPE {
+            return Self::TextureNodeCoordinates(TextureNodeCoordinates::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeCurveRGB::PYTHON_TYPE {
+            return Self::TextureNodeCurveRGB(TextureNodeCurveRGB::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeCurveTime::PYTHON_TYPE {
+            return Self::TextureNodeCurveTime(TextureNodeCurveTime::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeDecompose::PYTHON_TYPE {
+            return Self::TextureNodeDecompose(TextureNodeDecompose::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeDistance::PYTHON_TYPE {
+            return Self::TextureNodeDistance(TextureNodeDistance::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeGroup::PYTHON_TYPE {
+            return Self::TextureNodeGroup(TextureNodeGroup::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeHueSaturation::PYTHON_TYPE {
+            return Self::TextureNodeHueSaturation(TextureNodeHueSaturation::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeImage::PYTHON_TYPE {
+            return Self::TextureNodeImage(TextureNodeImage::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeInvert::PYTHON_TYPE {
+            return Self::TextureNodeInvert(TextureNodeInvert::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeMath::PYTHON_TYPE {
+            return Self::TextureNodeMath(TextureNodeMath::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeMixRGB::PYTHON_TYPE {
+            return Self::TextureNodeMixRGB(TextureNodeMixRGB::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeOutput::PYTHON_TYPE {
+            return Self::TextureNodeOutput(TextureNodeOutput::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeRGBToBW::PYTHON_TYPE {
+            return Self::TextureNodeRGBToBW(TextureNodeRGBToBW::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeRotate::PYTHON_TYPE {
+            return Self::TextureNodeRotate(TextureNodeRotate::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeScale::PYTHON_TYPE {
+            return Self::TextureNodeScale(TextureNodeScale::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeSeparateColor::PYTHON_TYPE {
+            return Self::TextureNodeSeparateColor(TextureNodeSeparateColor::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexBlend::PYTHON_TYPE {
+            return Self::TextureNodeTexBlend(TextureNodeTexBlend::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexClouds::PYTHON_TYPE {
+            return Self::TextureNodeTexClouds(TextureNodeTexClouds::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexDistNoise::PYTHON_TYPE {
+            return Self::TextureNodeTexDistNoise(TextureNodeTexDistNoise::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexMagic::PYTHON_TYPE {
+            return Self::TextureNodeTexMagic(TextureNodeTexMagic::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexMarble::PYTHON_TYPE {
+            return Self::TextureNodeTexMarble(TextureNodeTexMarble::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexMusgrave::PYTHON_TYPE {
+            return Self::TextureNodeTexMusgrave(TextureNodeTexMusgrave::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexNoise::PYTHON_TYPE {
+            return Self::TextureNodeTexNoise(TextureNodeTexNoise::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexStucci::PYTHON_TYPE {
+            return Self::TextureNodeTexStucci(TextureNodeTexStucci::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexVoronoi::PYTHON_TYPE {
+            return Self::TextureNodeTexVoronoi(TextureNodeTexVoronoi::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexWood::PYTHON_TYPE {
+            return Self::TextureNodeTexWood(TextureNodeTexWood::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTexture::PYTHON_TYPE {
+            return Self::TextureNodeTexture(TextureNodeTexture::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTranslate::PYTHON_TYPE {
+            return Self::TextureNodeTranslate(TextureNodeTranslate::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeValToNor::PYTHON_TYPE {
+            return Self::TextureNodeValToNor(TextureNodeValToNor::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeValToRGB::PYTHON_TYPE {
+            return Self::TextureNodeValToRGB(TextureNodeValToRGB::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeViewer::PYTHON_TYPE {
+            return Self::TextureNodeViewer(TextureNodeViewer::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::CompositorNodeAlphaOver(x) => x.to_py_any(),
+            Self::CompositorNodeAntiAliasing(x) => x.to_py_any(),
+            Self::CompositorNodeBilateralblur(x) => x.to_py_any(),
+            Self::CompositorNodeBlur(x) => x.to_py_any(),
+            Self::CompositorNodeBokehBlur(x) => x.to_py_any(),
+            Self::CompositorNodeBokehImage(x) => x.to_py_any(),
+            Self::CompositorNodeBoxMask(x) => x.to_py_any(),
+            Self::CompositorNodeBrightContrast(x) => x.to_py_any(),
+            Self::CompositorNodeChannelMatte(x) => x.to_py_any(),
+            Self::CompositorNodeChromaMatte(x) => x.to_py_any(),
+            Self::CompositorNodeColorBalance(x) => x.to_py_any(),
+            Self::CompositorNodeColorCorrection(x) => x.to_py_any(),
+            Self::CompositorNodeColorMatte(x) => x.to_py_any(),
+            Self::CompositorNodeColorSpill(x) => x.to_py_any(),
+            Self::CompositorNodeCombHSVA(x) => x.to_py_any(),
+            Self::CompositorNodeCombRGBA(x) => x.to_py_any(),
+            Self::CompositorNodeCombYCCA(x) => x.to_py_any(),
+            Self::CompositorNodeCombYUVA(x) => x.to_py_any(),
+            Self::CompositorNodeCombineColor(x) => x.to_py_any(),
+            Self::CompositorNodeCombineXYZ(x) => x.to_py_any(),
+            Self::CompositorNodeComposite(x) => x.to_py_any(),
+            Self::CompositorNodeConvertColorSpace(x) => x.to_py_any(),
+            Self::CompositorNodeCornerPin(x) => x.to_py_any(),
+            Self::CompositorNodeCrop(x) => x.to_py_any(),
+            Self::CompositorNodeCryptomatte(x) => x.to_py_any(),
+            Self::CompositorNodeCryptomatteV2(x) => x.to_py_any(),
+            Self::CompositorNodeCurveRGB(x) => x.to_py_any(),
+            Self::CompositorNodeCurveVec(x) => x.to_py_any(),
+            Self::CompositorNodeCustomGroup(x) => x.to_py_any(),
+            Self::CompositorNodeDBlur(x) => x.to_py_any(),
+            Self::CompositorNodeDefocus(x) => x.to_py_any(),
+            Self::CompositorNodeDenoise(x) => x.to_py_any(),
+            Self::CompositorNodeDespeckle(x) => x.to_py_any(),
+            Self::CompositorNodeDiffMatte(x) => x.to_py_any(),
+            Self::CompositorNodeDilateErode(x) => x.to_py_any(),
+            Self::CompositorNodeDisplace(x) => x.to_py_any(),
+            Self::CompositorNodeDistanceMatte(x) => x.to_py_any(),
+            Self::CompositorNodeDoubleEdgeMask(x) => x.to_py_any(),
+            Self::CompositorNodeEllipseMask(x) => x.to_py_any(),
+            Self::CompositorNodeExposure(x) => x.to_py_any(),
+            Self::CompositorNodeFilter(x) => x.to_py_any(),
+            Self::CompositorNodeFlip(x) => x.to_py_any(),
+            Self::CompositorNodeGamma(x) => x.to_py_any(),
+            Self::CompositorNodeGlare(x) => x.to_py_any(),
+            Self::CompositorNodeGroup(x) => x.to_py_any(),
+            Self::CompositorNodeHueCorrect(x) => x.to_py_any(),
+            Self::CompositorNodeHueSat(x) => x.to_py_any(),
+            Self::CompositorNodeIDMask(x) => x.to_py_any(),
+            Self::CompositorNodeImage(x) => x.to_py_any(),
+            Self::CompositorNodeImageCoordinates(x) => x.to_py_any(),
+            Self::CompositorNodeImageInfo(x) => x.to_py_any(),
+            Self::CompositorNodeInpaint(x) => x.to_py_any(),
+            Self::CompositorNodeInvert(x) => x.to_py_any(),
+            Self::CompositorNodeKeying(x) => x.to_py_any(),
+            Self::CompositorNodeKeyingScreen(x) => x.to_py_any(),
+            Self::CompositorNodeKuwahara(x) => x.to_py_any(),
+            Self::CompositorNodeLensdist(x) => x.to_py_any(),
+            Self::CompositorNodeLevels(x) => x.to_py_any(),
+            Self::CompositorNodeLumaMatte(x) => x.to_py_any(),
+            Self::CompositorNodeMapRange(x) => x.to_py_any(),
+            Self::CompositorNodeMapUV(x) => x.to_py_any(),
+            Self::CompositorNodeMapValue(x) => x.to_py_any(),
+            Self::CompositorNodeMask(x) => x.to_py_any(),
+            Self::CompositorNodeMath(x) => x.to_py_any(),
+            Self::CompositorNodeMixRGB(x) => x.to_py_any(),
+            Self::CompositorNodeMovieClip(x) => x.to_py_any(),
+            Self::CompositorNodeMovieDistortion(x) => x.to_py_any(),
+            Self::CompositorNodeNormal(x) => x.to_py_any(),
+            Self::CompositorNodeNormalize(x) => x.to_py_any(),
+            Self::CompositorNodeOutputFile(x) => x.to_py_any(),
+            Self::CompositorNodePixelate(x) => x.to_py_any(),
+            Self::CompositorNodePlaneTrackDeform(x) => x.to_py_any(),
+            Self::CompositorNodePosterize(x) => x.to_py_any(),
+            Self::CompositorNodePremulKey(x) => x.to_py_any(),
+            Self::CompositorNodeRGB(x) => x.to_py_any(),
+            Self::CompositorNodeRGBToBW(x) => x.to_py_any(),
+            Self::CompositorNodeRLayers(x) => x.to_py_any(),
+            Self::CompositorNodeRelativeToPixel(x) => x.to_py_any(),
+            Self::CompositorNodeRotate(x) => x.to_py_any(),
+            Self::CompositorNodeScale(x) => x.to_py_any(),
+            Self::CompositorNodeSceneTime(x) => x.to_py_any(),
+            Self::CompositorNodeSepHSVA(x) => x.to_py_any(),
+            Self::CompositorNodeSepRGBA(x) => x.to_py_any(),
+            Self::CompositorNodeSepYCCA(x) => x.to_py_any(),
+            Self::CompositorNodeSepYUVA(x) => x.to_py_any(),
+            Self::CompositorNodeSeparateColor(x) => x.to_py_any(),
+            Self::CompositorNodeSeparateXYZ(x) => x.to_py_any(),
+            Self::CompositorNodeSetAlpha(x) => x.to_py_any(),
+            Self::CompositorNodeSplit(x) => x.to_py_any(),
+            Self::CompositorNodeStabilize(x) => x.to_py_any(),
+            Self::CompositorNodeSunBeams(x) => x.to_py_any(),
+            Self::CompositorNodeSwitch(x) => x.to_py_any(),
+            Self::CompositorNodeSwitchView(x) => x.to_py_any(),
+            Self::CompositorNodeTexture(x) => x.to_py_any(),
+            Self::CompositorNodeTime(x) => x.to_py_any(),
+            Self::CompositorNodeTonemap(x) => x.to_py_any(),
+            Self::CompositorNodeTrackPos(x) => x.to_py_any(),
+            Self::CompositorNodeTransform(x) => x.to_py_any(),
+            Self::CompositorNodeTranslate(x) => x.to_py_any(),
+            Self::CompositorNodeValToRGB(x) => x.to_py_any(),
+            Self::CompositorNodeValue(x) => x.to_py_any(),
+            Self::CompositorNodeVecBlur(x) => x.to_py_any(),
+            Self::CompositorNodeViewer(x) => x.to_py_any(),
+            Self::CompositorNodeZcombine(x) => x.to_py_any(),
+            Self::FunctionNodeAlignEulerToVector(x) => x.to_py_any(),
+            Self::FunctionNodeAlignRotationToVector(x) => x.to_py_any(),
+            Self::FunctionNodeAxesToRotation(x) => x.to_py_any(),
+            Self::FunctionNodeAxisAngleToRotation(x) => x.to_py_any(),
+            Self::FunctionNodeBitMath(x) => x.to_py_any(),
+            Self::FunctionNodeBooleanMath(x) => x.to_py_any(),
+            Self::FunctionNodeCombineColor(x) => x.to_py_any(),
+            Self::FunctionNodeCombineMatrix(x) => x.to_py_any(),
+            Self::FunctionNodeCombineTransform(x) => x.to_py_any(),
+            Self::FunctionNodeCompare(x) => x.to_py_any(),
+            Self::FunctionNodeEulerToRotation(x) => x.to_py_any(),
+            Self::FunctionNodeFindInString(x) => x.to_py_any(),
+            Self::FunctionNodeFloatToInt(x) => x.to_py_any(),
+            Self::FunctionNodeFormatString(x) => x.to_py_any(),
+            Self::FunctionNodeHashValue(x) => x.to_py_any(),
+            Self::FunctionNodeInputBool(x) => x.to_py_any(),
+            Self::FunctionNodeInputColor(x) => x.to_py_any(),
+            Self::FunctionNodeInputInt(x) => x.to_py_any(),
+            Self::FunctionNodeInputRotation(x) => x.to_py_any(),
+            Self::FunctionNodeInputSpecialCharacters(x) => x.to_py_any(),
+            Self::FunctionNodeInputString(x) => x.to_py_any(),
+            Self::FunctionNodeInputVector(x) => x.to_py_any(),
+            Self::FunctionNodeIntegerMath(x) => x.to_py_any(),
+            Self::FunctionNodeInvertMatrix(x) => x.to_py_any(),
+            Self::FunctionNodeInvertRotation(x) => x.to_py_any(),
+            Self::FunctionNodeMatchString(x) => x.to_py_any(),
+            Self::FunctionNodeMatrixDeterminant(x) => x.to_py_any(),
+            Self::FunctionNodeMatrixMultiply(x) => x.to_py_any(),
+            Self::FunctionNodeProjectPoint(x) => x.to_py_any(),
+            Self::FunctionNodeQuaternionToRotation(x) => x.to_py_any(),
+            Self::FunctionNodeRandomValue(x) => x.to_py_any(),
+            Self::FunctionNodeReplaceString(x) => x.to_py_any(),
+            Self::FunctionNodeRotateEuler(x) => x.to_py_any(),
+            Self::FunctionNodeRotateRotation(x) => x.to_py_any(),
+            Self::FunctionNodeRotateVector(x) => x.to_py_any(),
+            Self::FunctionNodeRotationToAxisAngle(x) => x.to_py_any(),
+            Self::FunctionNodeRotationToEuler(x) => x.to_py_any(),
+            Self::FunctionNodeRotationToQuaternion(x) => x.to_py_any(),
+            Self::FunctionNodeSeparateColor(x) => x.to_py_any(),
+            Self::FunctionNodeSeparateMatrix(x) => x.to_py_any(),
+            Self::FunctionNodeSeparateTransform(x) => x.to_py_any(),
+            Self::FunctionNodeSliceString(x) => x.to_py_any(),
+            Self::FunctionNodeStringLength(x) => x.to_py_any(),
+            Self::FunctionNodeTransformDirection(x) => x.to_py_any(),
+            Self::FunctionNodeTransformPoint(x) => x.to_py_any(),
+            Self::FunctionNodeTransposeMatrix(x) => x.to_py_any(),
+            Self::FunctionNodeValueToString(x) => x.to_py_any(),
+            Self::GeometryNodeAccumulateField(x) => x.to_py_any(),
+            Self::GeometryNodeAttributeDomainSize(x) => x.to_py_any(),
+            Self::GeometryNodeAttributeStatistic(x) => x.to_py_any(),
+            Self::GeometryNodeBake(x) => x.to_py_any(),
+            Self::GeometryNodeBlurAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeBoundBox(x) => x.to_py_any(),
+            Self::GeometryNodeCameraInfo(x) => x.to_py_any(),
+            Self::GeometryNodeCaptureAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeClosureInput(x) => x.to_py_any(),
+            Self::GeometryNodeClosureOutput(x) => x.to_py_any(),
+            Self::GeometryNodeCollectionInfo(x) => x.to_py_any(),
+            Self::GeometryNodeCombineBundle(x) => x.to_py_any(),
+            Self::GeometryNodeConvexHull(x) => x.to_py_any(),
+            Self::GeometryNodeCornersOfEdge(x) => x.to_py_any(),
+            Self::GeometryNodeCornersOfFace(x) => x.to_py_any(),
+            Self::GeometryNodeCornersOfVertex(x) => x.to_py_any(),
+            Self::GeometryNodeCurveArc(x) => x.to_py_any(),
+            Self::GeometryNodeCurveEndpointSelection(x) => x.to_py_any(),
+            Self::GeometryNodeCurveHandleTypeSelection(x) => x.to_py_any(),
+            Self::GeometryNodeCurveLength(x) => x.to_py_any(),
+            Self::GeometryNodeCurveOfPoint(x) => x.to_py_any(),
+            Self::GeometryNodeCurvePrimitiveBezierSegment(x) => x.to_py_any(),
+            Self::GeometryNodeCurvePrimitiveCircle(x) => x.to_py_any(),
+            Self::GeometryNodeCurvePrimitiveLine(x) => x.to_py_any(),
+            Self::GeometryNodeCurvePrimitiveQuadrilateral(x) => x.to_py_any(),
+            Self::GeometryNodeCurveQuadraticBezier(x) => x.to_py_any(),
+            Self::GeometryNodeCurveSetHandles(x) => x.to_py_any(),
+            Self::GeometryNodeCurveSpiral(x) => x.to_py_any(),
+            Self::GeometryNodeCurveSplineType(x) => x.to_py_any(),
+            Self::GeometryNodeCurveStar(x) => x.to_py_any(),
+            Self::GeometryNodeCurveToMesh(x) => x.to_py_any(),
+            Self::GeometryNodeCurveToPoints(x) => x.to_py_any(),
+            Self::GeometryNodeCurvesToGreasePencil(x) => x.to_py_any(),
+            Self::GeometryNodeCustomGroup(x) => x.to_py_any(),
+            Self::GeometryNodeDeformCurvesOnSurface(x) => x.to_py_any(),
+            Self::GeometryNodeDeleteGeometry(x) => x.to_py_any(),
+            Self::GeometryNodeDistributePointsInGrid(x) => x.to_py_any(),
+            Self::GeometryNodeDistributePointsInVolume(x) => x.to_py_any(),
+            Self::GeometryNodeDistributePointsOnFaces(x) => x.to_py_any(),
+            Self::GeometryNodeDualMesh(x) => x.to_py_any(),
+            Self::GeometryNodeDuplicateElements(x) => x.to_py_any(),
+            Self::GeometryNodeEdgePathsToCurves(x) => x.to_py_any(),
+            Self::GeometryNodeEdgePathsToSelection(x) => x.to_py_any(),
+            Self::GeometryNodeEdgesOfCorner(x) => x.to_py_any(),
+            Self::GeometryNodeEdgesOfVertex(x) => x.to_py_any(),
+            Self::GeometryNodeEdgesToFaceGroups(x) => x.to_py_any(),
+            Self::GeometryNodeEvaluateClosure(x) => x.to_py_any(),
+            Self::GeometryNodeExtrudeMesh(x) => x.to_py_any(),
+            Self::GeometryNodeFaceOfCorner(x) => x.to_py_any(),
+            Self::GeometryNodeFieldAtIndex(x) => x.to_py_any(),
+            Self::GeometryNodeFieldAverage(x) => x.to_py_any(),
+            Self::GeometryNodeFieldMinAndMax(x) => x.to_py_any(),
+            Self::GeometryNodeFieldOnDomain(x) => x.to_py_any(),
+            Self::GeometryNodeFieldVariance(x) => x.to_py_any(),
+            Self::GeometryNodeFillCurve(x) => x.to_py_any(),
+            Self::GeometryNodeFilletCurve(x) => x.to_py_any(),
+            Self::GeometryNodeFlipFaces(x) => x.to_py_any(),
+            Self::GeometryNodeForeachGeometryElementInput(x) => x.to_py_any(),
+            Self::GeometryNodeForeachGeometryElementOutput(x) => x.to_py_any(),
+            Self::GeometryNodeGeometryToInstance(x) => x.to_py_any(),
+            Self::GeometryNodeGetNamedGrid(x) => x.to_py_any(),
+            Self::GeometryNodeGizmoDial(x) => x.to_py_any(),
+            Self::GeometryNodeGizmoLinear(x) => x.to_py_any(),
+            Self::GeometryNodeGizmoTransform(x) => x.to_py_any(),
+            Self::GeometryNodeGreasePencilToCurves(x) => x.to_py_any(),
+            Self::GeometryNodeGridInfo(x) => x.to_py_any(),
+            Self::GeometryNodeGridToMesh(x) => x.to_py_any(),
+            Self::GeometryNodeGroup(x) => x.to_py_any(),
+            Self::GeometryNodeImageInfo(x) => x.to_py_any(),
+            Self::GeometryNodeImageTexture(x) => x.to_py_any(),
+            Self::GeometryNodeImportCSV(x) => x.to_py_any(),
+            Self::GeometryNodeImportOBJ(x) => x.to_py_any(),
+            Self::GeometryNodeImportPLY(x) => x.to_py_any(),
+            Self::GeometryNodeImportSTL(x) => x.to_py_any(),
+            Self::GeometryNodeImportText(x) => x.to_py_any(),
+            Self::GeometryNodeImportVDB(x) => x.to_py_any(),
+            Self::GeometryNodeIndexOfNearest(x) => x.to_py_any(),
+            Self::GeometryNodeIndexSwitch(x) => x.to_py_any(),
+            Self::GeometryNodeInputActiveCamera(x) => x.to_py_any(),
+            Self::GeometryNodeInputCollection(x) => x.to_py_any(),
+            Self::GeometryNodeInputCurveHandlePositions(x) => x.to_py_any(),
+            Self::GeometryNodeInputCurveTilt(x) => x.to_py_any(),
+            Self::GeometryNodeInputEdgeSmooth(x) => x.to_py_any(),
+            Self::GeometryNodeInputID(x) => x.to_py_any(),
+            Self::GeometryNodeInputImage(x) => x.to_py_any(),
+            Self::GeometryNodeInputIndex(x) => x.to_py_any(),
+            Self::GeometryNodeInputInstanceBounds(x) => x.to_py_any(),
+            Self::GeometryNodeInputInstanceRotation(x) => x.to_py_any(),
+            Self::GeometryNodeInputInstanceScale(x) => x.to_py_any(),
+            Self::GeometryNodeInputMaterial(x) => x.to_py_any(),
+            Self::GeometryNodeInputMaterialIndex(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshEdgeAngle(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshEdgeNeighbors(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshEdgeVertices(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshFaceArea(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshFaceIsPlanar(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshFaceNeighbors(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshIsland(x) => x.to_py_any(),
+            Self::GeometryNodeInputMeshVertexNeighbors(x) => x.to_py_any(),
+            Self::GeometryNodeInputNamedAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeInputNamedLayerSelection(x) => x.to_py_any(),
+            Self::GeometryNodeInputNormal(x) => x.to_py_any(),
+            Self::GeometryNodeInputObject(x) => x.to_py_any(),
+            Self::GeometryNodeInputPosition(x) => x.to_py_any(),
+            Self::GeometryNodeInputRadius(x) => x.to_py_any(),
+            Self::GeometryNodeInputSceneTime(x) => x.to_py_any(),
+            Self::GeometryNodeInputShadeSmooth(x) => x.to_py_any(),
+            Self::GeometryNodeInputShortestEdgePaths(x) => x.to_py_any(),
+            Self::GeometryNodeInputSplineCyclic(x) => x.to_py_any(),
+            Self::GeometryNodeInputSplineResolution(x) => x.to_py_any(),
+            Self::GeometryNodeInputTangent(x) => x.to_py_any(),
+            Self::GeometryNodeInstanceOnPoints(x) => x.to_py_any(),
+            Self::GeometryNodeInstanceTransform(x) => x.to_py_any(),
+            Self::GeometryNodeInstancesToPoints(x) => x.to_py_any(),
+            Self::GeometryNodeInterpolateCurves(x) => x.to_py_any(),
+            Self::GeometryNodeIsViewport(x) => x.to_py_any(),
+            Self::GeometryNodeJoinGeometry(x) => x.to_py_any(),
+            Self::GeometryNodeMaterialSelection(x) => x.to_py_any(),
+            Self::GeometryNodeMenuSwitch(x) => x.to_py_any(),
+            Self::GeometryNodeMergeByDistance(x) => x.to_py_any(),
+            Self::GeometryNodeMergeLayers(x) => x.to_py_any(),
+            Self::GeometryNodeMeshBoolean(x) => x.to_py_any(),
+            Self::GeometryNodeMeshCircle(x) => x.to_py_any(),
+            Self::GeometryNodeMeshCone(x) => x.to_py_any(),
+            Self::GeometryNodeMeshCube(x) => x.to_py_any(),
+            Self::GeometryNodeMeshCylinder(x) => x.to_py_any(),
+            Self::GeometryNodeMeshFaceSetBoundaries(x) => x.to_py_any(),
+            Self::GeometryNodeMeshGrid(x) => x.to_py_any(),
+            Self::GeometryNodeMeshIcoSphere(x) => x.to_py_any(),
+            Self::GeometryNodeMeshLine(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToCurve(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToDensityGrid(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToPoints(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToSDFGrid(x) => x.to_py_any(),
+            Self::GeometryNodeMeshToVolume(x) => x.to_py_any(),
+            Self::GeometryNodeMeshUVSphere(x) => x.to_py_any(),
+            Self::GeometryNodeObjectInfo(x) => x.to_py_any(),
+            Self::GeometryNodeOffsetCornerInFace(x) => x.to_py_any(),
+            Self::GeometryNodeOffsetPointInCurve(x) => x.to_py_any(),
+            Self::GeometryNodePoints(x) => x.to_py_any(),
+            Self::GeometryNodePointsOfCurve(x) => x.to_py_any(),
+            Self::GeometryNodePointsToCurves(x) => x.to_py_any(),
+            Self::GeometryNodePointsToSDFGrid(x) => x.to_py_any(),
+            Self::GeometryNodePointsToVertices(x) => x.to_py_any(),
+            Self::GeometryNodePointsToVolume(x) => x.to_py_any(),
+            Self::GeometryNodeProximity(x) => x.to_py_any(),
+            Self::GeometryNodeRaycast(x) => x.to_py_any(),
+            Self::GeometryNodeRealizeInstances(x) => x.to_py_any(),
+            Self::GeometryNodeRemoveAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeRepeatInput(x) => x.to_py_any(),
+            Self::GeometryNodeRepeatOutput(x) => x.to_py_any(),
+            Self::GeometryNodeReplaceMaterial(x) => x.to_py_any(),
+            Self::GeometryNodeResampleCurve(x) => x.to_py_any(),
+            Self::GeometryNodeReverseCurve(x) => x.to_py_any(),
+            Self::GeometryNodeRotateInstances(x) => x.to_py_any(),
+            Self::GeometryNodeSDFGridBoolean(x) => x.to_py_any(),
+            Self::GeometryNodeSampleCurve(x) => x.to_py_any(),
+            Self::GeometryNodeSampleGrid(x) => x.to_py_any(),
+            Self::GeometryNodeSampleGridIndex(x) => x.to_py_any(),
+            Self::GeometryNodeSampleIndex(x) => x.to_py_any(),
+            Self::GeometryNodeSampleNearest(x) => x.to_py_any(),
+            Self::GeometryNodeSampleNearestSurface(x) => x.to_py_any(),
+            Self::GeometryNodeSampleUVSurface(x) => x.to_py_any(),
+            Self::GeometryNodeScaleElements(x) => x.to_py_any(),
+            Self::GeometryNodeScaleInstances(x) => x.to_py_any(),
+            Self::GeometryNodeSelfObject(x) => x.to_py_any(),
+            Self::GeometryNodeSeparateBundle(x) => x.to_py_any(),
+            Self::GeometryNodeSeparateComponents(x) => x.to_py_any(),
+            Self::GeometryNodeSeparateGeometry(x) => x.to_py_any(),
+            Self::GeometryNodeSetCurveHandlePositions(x) => x.to_py_any(),
+            Self::GeometryNodeSetCurveNormal(x) => x.to_py_any(),
+            Self::GeometryNodeSetCurveRadius(x) => x.to_py_any(),
+            Self::GeometryNodeSetCurveTilt(x) => x.to_py_any(),
+            Self::GeometryNodeSetGeometryName(x) => x.to_py_any(),
+            Self::GeometryNodeSetGreasePencilColor(x) => x.to_py_any(),
+            Self::GeometryNodeSetGreasePencilDepth(x) => x.to_py_any(),
+            Self::GeometryNodeSetGreasePencilSoftness(x) => x.to_py_any(),
+            Self::GeometryNodeSetID(x) => x.to_py_any(),
+            Self::GeometryNodeSetInstanceTransform(x) => x.to_py_any(),
+            Self::GeometryNodeSetMaterial(x) => x.to_py_any(),
+            Self::GeometryNodeSetMaterialIndex(x) => x.to_py_any(),
+            Self::GeometryNodeSetMeshNormal(x) => x.to_py_any(),
+            Self::GeometryNodeSetPointRadius(x) => x.to_py_any(),
+            Self::GeometryNodeSetPosition(x) => x.to_py_any(),
+            Self::GeometryNodeSetShadeSmooth(x) => x.to_py_any(),
+            Self::GeometryNodeSetSplineCyclic(x) => x.to_py_any(),
+            Self::GeometryNodeSetSplineResolution(x) => x.to_py_any(),
+            Self::GeometryNodeSimulationInput(x) => x.to_py_any(),
+            Self::GeometryNodeSimulationOutput(x) => x.to_py_any(),
+            Self::GeometryNodeSortElements(x) => x.to_py_any(),
+            Self::GeometryNodeSplineLength(x) => x.to_py_any(),
+            Self::GeometryNodeSplineParameter(x) => x.to_py_any(),
+            Self::GeometryNodeSplitEdges(x) => x.to_py_any(),
+            Self::GeometryNodeSplitToInstances(x) => x.to_py_any(),
+            Self::GeometryNodeStoreNamedAttribute(x) => x.to_py_any(),
+            Self::GeometryNodeStoreNamedGrid(x) => x.to_py_any(),
+            Self::GeometryNodeStringJoin(x) => x.to_py_any(),
+            Self::GeometryNodeStringToCurves(x) => x.to_py_any(),
+            Self::GeometryNodeSubdivideCurve(x) => x.to_py_any(),
+            Self::GeometryNodeSubdivideMesh(x) => x.to_py_any(),
+            Self::GeometryNodeSubdivisionSurface(x) => x.to_py_any(),
+            Self::GeometryNodeSwitch(x) => x.to_py_any(),
+            Self::GeometryNodeTool3DCursor(x) => x.to_py_any(),
+            Self::GeometryNodeToolActiveElement(x) => x.to_py_any(),
+            Self::GeometryNodeToolFaceSet(x) => x.to_py_any(),
+            Self::GeometryNodeToolMousePosition(x) => x.to_py_any(),
+            Self::GeometryNodeToolSelection(x) => x.to_py_any(),
+            Self::GeometryNodeToolSetFaceSet(x) => x.to_py_any(),
+            Self::GeometryNodeToolSetSelection(x) => x.to_py_any(),
+            Self::GeometryNodeTransform(x) => x.to_py_any(),
+            Self::GeometryNodeTranslateInstances(x) => x.to_py_any(),
+            Self::GeometryNodeTriangulate(x) => x.to_py_any(),
+            Self::GeometryNodeTrimCurve(x) => x.to_py_any(),
+            Self::GeometryNodeUVPackIslands(x) => x.to_py_any(),
+            Self::GeometryNodeUVUnwrap(x) => x.to_py_any(),
+            Self::GeometryNodeVertexOfCorner(x) => x.to_py_any(),
+            Self::GeometryNodeViewer(x) => x.to_py_any(),
+            Self::GeometryNodeViewportTransform(x) => x.to_py_any(),
+            Self::GeometryNodeVolumeCube(x) => x.to_py_any(),
+            Self::GeometryNodeVolumeToMesh(x) => x.to_py_any(),
+            Self::GeometryNodeWarning(x) => x.to_py_any(),
+            Self::NodeCustomGroup(x) => x.to_py_any(),
+            Self::NodeFrame(x) => x.to_py_any(),
+            Self::NodeGroup(x) => x.to_py_any(),
+            Self::NodeGroupInput(x) => x.to_py_any(),
+            Self::NodeGroupOutput(x) => x.to_py_any(),
+            Self::NodeReroute(x) => x.to_py_any(),
+            Self::ShaderNodeAddShader(x) => x.to_py_any(),
+            Self::ShaderNodeAmbientOcclusion(x) => x.to_py_any(),
+            Self::ShaderNodeAttribute(x) => x.to_py_any(),
+            Self::ShaderNodeBackground(x) => x.to_py_any(),
+            Self::ShaderNodeBevel(x) => x.to_py_any(),
+            Self::ShaderNodeBlackbody(x) => x.to_py_any(),
+            Self::ShaderNodeBrightContrast(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfAnisotropic(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfDiffuse(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfGlass(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfHair(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfHairPrincipled(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfMetallic(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfPrincipled(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfRayPortal(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfRefraction(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfSheen(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfToon(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfTranslucent(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfTransparent(x) => x.to_py_any(),
+            Self::ShaderNodeBump(x) => x.to_py_any(),
+            Self::ShaderNodeCameraData(x) => x.to_py_any(),
+            Self::ShaderNodeClamp(x) => x.to_py_any(),
+            Self::ShaderNodeCombineColor(x) => x.to_py_any(),
+            Self::ShaderNodeCombineHSV(x) => x.to_py_any(),
+            Self::ShaderNodeCombineRGB(x) => x.to_py_any(),
+            Self::ShaderNodeCombineXYZ(x) => x.to_py_any(),
+            Self::ShaderNodeCustomGroup(x) => x.to_py_any(),
+            Self::ShaderNodeDisplacement(x) => x.to_py_any(),
+            Self::ShaderNodeEeveeSpecular(x) => x.to_py_any(),
+            Self::ShaderNodeEmission(x) => x.to_py_any(),
+            Self::ShaderNodeFloatCurve(x) => x.to_py_any(),
+            Self::ShaderNodeFresnel(x) => x.to_py_any(),
+            Self::ShaderNodeGamma(x) => x.to_py_any(),
+            Self::ShaderNodeGroup(x) => x.to_py_any(),
+            Self::ShaderNodeHairInfo(x) => x.to_py_any(),
+            Self::ShaderNodeHoldout(x) => x.to_py_any(),
+            Self::ShaderNodeHueSaturation(x) => x.to_py_any(),
+            Self::ShaderNodeInvert(x) => x.to_py_any(),
+            Self::ShaderNodeLayerWeight(x) => x.to_py_any(),
+            Self::ShaderNodeLightFalloff(x) => x.to_py_any(),
+            Self::ShaderNodeLightPath(x) => x.to_py_any(),
+            Self::ShaderNodeMapRange(x) => x.to_py_any(),
+            Self::ShaderNodeMapping(x) => x.to_py_any(),
+            Self::ShaderNodeMath(x) => x.to_py_any(),
+            Self::ShaderNodeMix(x) => x.to_py_any(),
+            Self::ShaderNodeMixRGB(x) => x.to_py_any(),
+            Self::ShaderNodeMixShader(x) => x.to_py_any(),
+            Self::ShaderNodeNewGeometry(x) => x.to_py_any(),
+            Self::ShaderNodeNormal(x) => x.to_py_any(),
+            Self::ShaderNodeNormalMap(x) => x.to_py_any(),
+            Self::ShaderNodeObjectInfo(x) => x.to_py_any(),
+            Self::ShaderNodeOutputAOV(x) => x.to_py_any(),
+            Self::ShaderNodeOutputLight(x) => x.to_py_any(),
+            Self::ShaderNodeOutputLineStyle(x) => x.to_py_any(),
+            Self::ShaderNodeOutputMaterial(x) => x.to_py_any(),
+            Self::ShaderNodeOutputWorld(x) => x.to_py_any(),
+            Self::ShaderNodeParticleInfo(x) => x.to_py_any(),
+            Self::ShaderNodePointInfo(x) => x.to_py_any(),
+            Self::ShaderNodeRGB(x) => x.to_py_any(),
+            Self::ShaderNodeRGBCurve(x) => x.to_py_any(),
+            Self::ShaderNodeRGBToBW(x) => x.to_py_any(),
+            Self::ShaderNodeScript(x) => x.to_py_any(),
+            Self::ShaderNodeSeparateColor(x) => x.to_py_any(),
+            Self::ShaderNodeSeparateHSV(x) => x.to_py_any(),
+            Self::ShaderNodeSeparateRGB(x) => x.to_py_any(),
+            Self::ShaderNodeSeparateXYZ(x) => x.to_py_any(),
+            Self::ShaderNodeShaderToRGB(x) => x.to_py_any(),
+            Self::ShaderNodeSqueeze(x) => x.to_py_any(),
+            Self::ShaderNodeSubsurfaceScattering(x) => x.to_py_any(),
+            Self::ShaderNodeTangent(x) => x.to_py_any(),
+            Self::ShaderNodeTexBrick(x) => x.to_py_any(),
+            Self::ShaderNodeTexChecker(x) => x.to_py_any(),
+            Self::ShaderNodeTexCoord(x) => x.to_py_any(),
+            Self::ShaderNodeTexEnvironment(x) => x.to_py_any(),
+            Self::ShaderNodeTexGabor(x) => x.to_py_any(),
+            Self::ShaderNodeTexGradient(x) => x.to_py_any(),
+            Self::ShaderNodeTexIES(x) => x.to_py_any(),
+            Self::ShaderNodeTexImage(x) => x.to_py_any(),
+            Self::ShaderNodeTexMagic(x) => x.to_py_any(),
+            Self::ShaderNodeTexNoise(x) => x.to_py_any(),
+            Self::ShaderNodeTexPointDensity(x) => x.to_py_any(),
+            Self::ShaderNodeTexSky(x) => x.to_py_any(),
+            Self::ShaderNodeTexVoronoi(x) => x.to_py_any(),
+            Self::ShaderNodeTexWave(x) => x.to_py_any(),
+            Self::ShaderNodeTexWhiteNoise(x) => x.to_py_any(),
+            Self::ShaderNodeUVAlongStroke(x) => x.to_py_any(),
+            Self::ShaderNodeUVMap(x) => x.to_py_any(),
+            Self::ShaderNodeValToRGB(x) => x.to_py_any(),
+            Self::ShaderNodeValue(x) => x.to_py_any(),
+            Self::ShaderNodeVectorCurve(x) => x.to_py_any(),
+            Self::ShaderNodeVectorDisplacement(x) => x.to_py_any(),
+            Self::ShaderNodeVectorMath(x) => x.to_py_any(),
+            Self::ShaderNodeVectorRotate(x) => x.to_py_any(),
+            Self::ShaderNodeVectorTransform(x) => x.to_py_any(),
+            Self::ShaderNodeVertexColor(x) => x.to_py_any(),
+            Self::ShaderNodeVolumeAbsorption(x) => x.to_py_any(),
+            Self::ShaderNodeVolumeCoefficients(x) => x.to_py_any(),
+            Self::ShaderNodeVolumeInfo(x) => x.to_py_any(),
+            Self::ShaderNodeVolumePrincipled(x) => x.to_py_any(),
+            Self::ShaderNodeVolumeScatter(x) => x.to_py_any(),
+            Self::ShaderNodeWavelength(x) => x.to_py_any(),
+            Self::ShaderNodeWireframe(x) => x.to_py_any(),
+            Self::TextureNodeAt(x) => x.to_py_any(),
+            Self::TextureNodeBricks(x) => x.to_py_any(),
+            Self::TextureNodeChecker(x) => x.to_py_any(),
+            Self::TextureNodeCombineColor(x) => x.to_py_any(),
+            Self::TextureNodeCompose(x) => x.to_py_any(),
+            Self::TextureNodeCoordinates(x) => x.to_py_any(),
+            Self::TextureNodeCurveRGB(x) => x.to_py_any(),
+            Self::TextureNodeCurveTime(x) => x.to_py_any(),
+            Self::TextureNodeDecompose(x) => x.to_py_any(),
+            Self::TextureNodeDistance(x) => x.to_py_any(),
+            Self::TextureNodeGroup(x) => x.to_py_any(),
+            Self::TextureNodeHueSaturation(x) => x.to_py_any(),
+            Self::TextureNodeImage(x) => x.to_py_any(),
+            Self::TextureNodeInvert(x) => x.to_py_any(),
+            Self::TextureNodeMath(x) => x.to_py_any(),
+            Self::TextureNodeMixRGB(x) => x.to_py_any(),
+            Self::TextureNodeOutput(x) => x.to_py_any(),
+            Self::TextureNodeRGBToBW(x) => x.to_py_any(),
+            Self::TextureNodeRotate(x) => x.to_py_any(),
+            Self::TextureNodeScale(x) => x.to_py_any(),
+            Self::TextureNodeSeparateColor(x) => x.to_py_any(),
+            Self::TextureNodeTexBlend(x) => x.to_py_any(),
+            Self::TextureNodeTexClouds(x) => x.to_py_any(),
+            Self::TextureNodeTexDistNoise(x) => x.to_py_any(),
+            Self::TextureNodeTexMagic(x) => x.to_py_any(),
+            Self::TextureNodeTexMarble(x) => x.to_py_any(),
+            Self::TextureNodeTexMusgrave(x) => x.to_py_any(),
+            Self::TextureNodeTexNoise(x) => x.to_py_any(),
+            Self::TextureNodeTexStucci(x) => x.to_py_any(),
+            Self::TextureNodeTexVoronoi(x) => x.to_py_any(),
+            Self::TextureNodeTexWood(x) => x.to_py_any(),
+            Self::TextureNodeTexture(x) => x.to_py_any(),
+            Self::TextureNodeTranslate(x) => x.to_py_any(),
+            Self::TextureNodeValToNor(x) => x.to_py_any(),
+            Self::TextureNodeValToRGB(x) => x.to_py_any(),
+            Self::TextureNodeViewer(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeNode {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -189049,6 +194011,254 @@ pub enum SomeNodeSocket {
     NodeSocketVectorXYZ4D(NodeSocketVectorXYZ4D),
     NodeSocketVirtual(NodeSocketVirtual),
 }
+impl IsNodeSocket for SomeNodeSocket {}
+impl BpyStruct for SomeNodeSocket {
+    const PYTHON_TYPE: &'static str = "NodeSocket";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == NodeSocketBool::PYTHON_TYPE {
+            return Self::NodeSocketBool(NodeSocketBool::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketBundle::PYTHON_TYPE {
+            return Self::NodeSocketBundle(NodeSocketBundle::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketClosure::PYTHON_TYPE {
+            return Self::NodeSocketClosure(NodeSocketClosure::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketCollection::PYTHON_TYPE {
+            return Self::NodeSocketCollection(NodeSocketCollection::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketColor::PYTHON_TYPE {
+            return Self::NodeSocketColor(NodeSocketColor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloat::PYTHON_TYPE {
+            return Self::NodeSocketFloat(NodeSocketFloat::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatAngle::PYTHON_TYPE {
+            return Self::NodeSocketFloatAngle(NodeSocketFloatAngle::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatColorTemperature::PYTHON_TYPE {
+            return Self::NodeSocketFloatColorTemperature(NodeSocketFloatColorTemperature::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatDistance::PYTHON_TYPE {
+            return Self::NodeSocketFloatDistance(NodeSocketFloatDistance::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatFactor::PYTHON_TYPE {
+            return Self::NodeSocketFloatFactor(NodeSocketFloatFactor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatFrequency::PYTHON_TYPE {
+            return Self::NodeSocketFloatFrequency(NodeSocketFloatFrequency::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatPercentage::PYTHON_TYPE {
+            return Self::NodeSocketFloatPercentage(NodeSocketFloatPercentage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatTime::PYTHON_TYPE {
+            return Self::NodeSocketFloatTime(NodeSocketFloatTime::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatTimeAbsolute::PYTHON_TYPE {
+            return Self::NodeSocketFloatTimeAbsolute(NodeSocketFloatTimeAbsolute::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatUnsigned::PYTHON_TYPE {
+            return Self::NodeSocketFloatUnsigned(NodeSocketFloatUnsigned::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketFloatWavelength::PYTHON_TYPE {
+            return Self::NodeSocketFloatWavelength(NodeSocketFloatWavelength::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketGeometry::PYTHON_TYPE {
+            return Self::NodeSocketGeometry(NodeSocketGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketImage::PYTHON_TYPE {
+            return Self::NodeSocketImage(NodeSocketImage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketInt::PYTHON_TYPE {
+            return Self::NodeSocketInt(NodeSocketInt::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketIntFactor::PYTHON_TYPE {
+            return Self::NodeSocketIntFactor(NodeSocketIntFactor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketIntPercentage::PYTHON_TYPE {
+            return Self::NodeSocketIntPercentage(NodeSocketIntPercentage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketIntUnsigned::PYTHON_TYPE {
+            return Self::NodeSocketIntUnsigned(NodeSocketIntUnsigned::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketMaterial::PYTHON_TYPE {
+            return Self::NodeSocketMaterial(NodeSocketMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketMatrix::PYTHON_TYPE {
+            return Self::NodeSocketMatrix(NodeSocketMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketMenu::PYTHON_TYPE {
+            return Self::NodeSocketMenu(NodeSocketMenu::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketObject::PYTHON_TYPE {
+            return Self::NodeSocketObject(NodeSocketObject::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketRotation::PYTHON_TYPE {
+            return Self::NodeSocketRotation(NodeSocketRotation::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketShader::PYTHON_TYPE {
+            return Self::NodeSocketShader(NodeSocketShader::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketString::PYTHON_TYPE {
+            return Self::NodeSocketString(NodeSocketString::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketStringFilePath::PYTHON_TYPE {
+            return Self::NodeSocketStringFilePath(NodeSocketStringFilePath::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketTexture::PYTHON_TYPE {
+            return Self::NodeSocketTexture(NodeSocketTexture::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVector::PYTHON_TYPE {
+            return Self::NodeSocketVector(NodeSocketVector::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVector2D::PYTHON_TYPE {
+            return Self::NodeSocketVector2D(NodeSocketVector2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVector4D::PYTHON_TYPE {
+            return Self::NodeSocketVector4D(NodeSocketVector4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorAcceleration::PYTHON_TYPE {
+            return Self::NodeSocketVectorAcceleration(NodeSocketVectorAcceleration::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorAcceleration2D::PYTHON_TYPE {
+            return Self::NodeSocketVectorAcceleration2D(NodeSocketVectorAcceleration2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorAcceleration4D::PYTHON_TYPE {
+            return Self::NodeSocketVectorAcceleration4D(NodeSocketVectorAcceleration4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorDirection::PYTHON_TYPE {
+            return Self::NodeSocketVectorDirection(NodeSocketVectorDirection::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorDirection2D::PYTHON_TYPE {
+            return Self::NodeSocketVectorDirection2D(NodeSocketVectorDirection2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorDirection4D::PYTHON_TYPE {
+            return Self::NodeSocketVectorDirection4D(NodeSocketVectorDirection4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorEuler::PYTHON_TYPE {
+            return Self::NodeSocketVectorEuler(NodeSocketVectorEuler::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorEuler2D::PYTHON_TYPE {
+            return Self::NodeSocketVectorEuler2D(NodeSocketVectorEuler2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorEuler4D::PYTHON_TYPE {
+            return Self::NodeSocketVectorEuler4D(NodeSocketVectorEuler4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorFactor::PYTHON_TYPE {
+            return Self::NodeSocketVectorFactor(NodeSocketVectorFactor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorFactor2D::PYTHON_TYPE {
+            return Self::NodeSocketVectorFactor2D(NodeSocketVectorFactor2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorFactor4D::PYTHON_TYPE {
+            return Self::NodeSocketVectorFactor4D(NodeSocketVectorFactor4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorPercentage::PYTHON_TYPE {
+            return Self::NodeSocketVectorPercentage(NodeSocketVectorPercentage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorPercentage2D::PYTHON_TYPE {
+            return Self::NodeSocketVectorPercentage2D(NodeSocketVectorPercentage2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorPercentage4D::PYTHON_TYPE {
+            return Self::NodeSocketVectorPercentage4D(NodeSocketVectorPercentage4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorTranslation::PYTHON_TYPE {
+            return Self::NodeSocketVectorTranslation(NodeSocketVectorTranslation::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorTranslation2D::PYTHON_TYPE {
+            return Self::NodeSocketVectorTranslation2D(NodeSocketVectorTranslation2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorTranslation4D::PYTHON_TYPE {
+            return Self::NodeSocketVectorTranslation4D(NodeSocketVectorTranslation4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorVelocity::PYTHON_TYPE {
+            return Self::NodeSocketVectorVelocity(NodeSocketVectorVelocity::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorVelocity2D::PYTHON_TYPE {
+            return Self::NodeSocketVectorVelocity2D(NodeSocketVectorVelocity2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorVelocity4D::PYTHON_TYPE {
+            return Self::NodeSocketVectorVelocity4D(NodeSocketVectorVelocity4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorXYZ::PYTHON_TYPE {
+            return Self::NodeSocketVectorXYZ(NodeSocketVectorXYZ::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorXYZ2D::PYTHON_TYPE {
+            return Self::NodeSocketVectorXYZ2D(NodeSocketVectorXYZ2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVectorXYZ4D::PYTHON_TYPE {
+            return Self::NodeSocketVectorXYZ4D(NodeSocketVectorXYZ4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSocketVirtual::PYTHON_TYPE {
+            return Self::NodeSocketVirtual(NodeSocketVirtual::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::NodeSocketBool(x) => x.to_py_any(),
+            Self::NodeSocketBundle(x) => x.to_py_any(),
+            Self::NodeSocketClosure(x) => x.to_py_any(),
+            Self::NodeSocketCollection(x) => x.to_py_any(),
+            Self::NodeSocketColor(x) => x.to_py_any(),
+            Self::NodeSocketFloat(x) => x.to_py_any(),
+            Self::NodeSocketFloatAngle(x) => x.to_py_any(),
+            Self::NodeSocketFloatColorTemperature(x) => x.to_py_any(),
+            Self::NodeSocketFloatDistance(x) => x.to_py_any(),
+            Self::NodeSocketFloatFactor(x) => x.to_py_any(),
+            Self::NodeSocketFloatFrequency(x) => x.to_py_any(),
+            Self::NodeSocketFloatPercentage(x) => x.to_py_any(),
+            Self::NodeSocketFloatTime(x) => x.to_py_any(),
+            Self::NodeSocketFloatTimeAbsolute(x) => x.to_py_any(),
+            Self::NodeSocketFloatUnsigned(x) => x.to_py_any(),
+            Self::NodeSocketFloatWavelength(x) => x.to_py_any(),
+            Self::NodeSocketGeometry(x) => x.to_py_any(),
+            Self::NodeSocketImage(x) => x.to_py_any(),
+            Self::NodeSocketInt(x) => x.to_py_any(),
+            Self::NodeSocketIntFactor(x) => x.to_py_any(),
+            Self::NodeSocketIntPercentage(x) => x.to_py_any(),
+            Self::NodeSocketIntUnsigned(x) => x.to_py_any(),
+            Self::NodeSocketMaterial(x) => x.to_py_any(),
+            Self::NodeSocketMatrix(x) => x.to_py_any(),
+            Self::NodeSocketMenu(x) => x.to_py_any(),
+            Self::NodeSocketObject(x) => x.to_py_any(),
+            Self::NodeSocketRotation(x) => x.to_py_any(),
+            Self::NodeSocketShader(x) => x.to_py_any(),
+            Self::NodeSocketString(x) => x.to_py_any(),
+            Self::NodeSocketStringFilePath(x) => x.to_py_any(),
+            Self::NodeSocketTexture(x) => x.to_py_any(),
+            Self::NodeSocketVector(x) => x.to_py_any(),
+            Self::NodeSocketVector2D(x) => x.to_py_any(),
+            Self::NodeSocketVector4D(x) => x.to_py_any(),
+            Self::NodeSocketVectorAcceleration(x) => x.to_py_any(),
+            Self::NodeSocketVectorAcceleration2D(x) => x.to_py_any(),
+            Self::NodeSocketVectorAcceleration4D(x) => x.to_py_any(),
+            Self::NodeSocketVectorDirection(x) => x.to_py_any(),
+            Self::NodeSocketVectorDirection2D(x) => x.to_py_any(),
+            Self::NodeSocketVectorDirection4D(x) => x.to_py_any(),
+            Self::NodeSocketVectorEuler(x) => x.to_py_any(),
+            Self::NodeSocketVectorEuler2D(x) => x.to_py_any(),
+            Self::NodeSocketVectorEuler4D(x) => x.to_py_any(),
+            Self::NodeSocketVectorFactor(x) => x.to_py_any(),
+            Self::NodeSocketVectorFactor2D(x) => x.to_py_any(),
+            Self::NodeSocketVectorFactor4D(x) => x.to_py_any(),
+            Self::NodeSocketVectorPercentage(x) => x.to_py_any(),
+            Self::NodeSocketVectorPercentage2D(x) => x.to_py_any(),
+            Self::NodeSocketVectorPercentage4D(x) => x.to_py_any(),
+            Self::NodeSocketVectorTranslation(x) => x.to_py_any(),
+            Self::NodeSocketVectorTranslation2D(x) => x.to_py_any(),
+            Self::NodeSocketVectorTranslation4D(x) => x.to_py_any(),
+            Self::NodeSocketVectorVelocity(x) => x.to_py_any(),
+            Self::NodeSocketVectorVelocity2D(x) => x.to_py_any(),
+            Self::NodeSocketVectorVelocity4D(x) => x.to_py_any(),
+            Self::NodeSocketVectorXYZ(x) => x.to_py_any(),
+            Self::NodeSocketVectorXYZ2D(x) => x.to_py_any(),
+            Self::NodeSocketVectorXYZ4D(x) => x.to_py_any(),
+            Self::NodeSocketVirtual(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeNodeSocket {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -191838,20 +197048,20 @@ impl NodeSocketVirtual {
 pub trait IsNodeSocketVirtual: IsNodeSocketStandard {
 }
 
-pub enum GetNodeTreeTarget {
+pub enum GetSomeNodeTreeTarget {
     DefaultGroupNodeWidth(Vec<i64>),
     ViewCenter(Vec<[f32; 2]>),
     BlUseGroupInterface(Vec<bool>),
 }
-pub enum SetNodeTreeTarget {
+pub enum SetSomeNodeTreeTarget {
     DefaultGroupNodeWidth(Vec<i64>),
     BlUseGroupInterface(Vec<bool>),
 }
-impl HasBpyPropCollectionTargets for NodeTree {
-    type GetTarget = GetNodeTreeTarget;
-    type SetTarget = SetNodeTreeTarget;
+impl HasBpyPropCollectionTargets for SomeNodeTree {
+    type GetTarget = GetSomeNodeTreeTarget;
+    type SetTarget = SetSomeNodeTreeTarget;
 }
-impl BpyPropCollectionTarget for GetNodeTreeTarget {
+impl BpyPropCollectionTarget for GetSomeNodeTreeTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::DefaultGroupNodeWidth(_) => "default_group_node_width".into(),
@@ -191884,7 +197094,7 @@ impl BpyPropCollectionTarget for GetNodeTreeTarget {
         }
     }
 }
-impl BpyPropCollectionTarget for SetNodeTreeTarget {
+impl BpyPropCollectionTarget for SetSomeNodeTreeTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::DefaultGroupNodeWidth(_) => "default_group_node_width".into(),
@@ -192125,6 +197335,35 @@ pub enum SomeNodeTree {
     GeometryNodeTree(GeometryNodeTree),
     ShaderNodeTree(ShaderNodeTree),
     TextureNodeTree(TextureNodeTree),
+}
+impl IsID for SomeNodeTree {}
+impl IsNodeTree for SomeNodeTree {}
+impl BpyStruct for SomeNodeTree {
+    const PYTHON_TYPE: &'static str = "NodeTree";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == CompositorNodeTree::PYTHON_TYPE {
+            return Self::CompositorNodeTree(CompositorNodeTree::unchecked_from_py_any(raw));
+        }
+        if typ == GeometryNodeTree::PYTHON_TYPE {
+            return Self::GeometryNodeTree(GeometryNodeTree::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTree::PYTHON_TYPE {
+            return Self::ShaderNodeTree(ShaderNodeTree::unchecked_from_py_any(raw));
+        }
+        if typ == TextureNodeTree::PYTHON_TYPE {
+            return Self::TextureNodeTree(TextureNodeTree::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::CompositorNodeTree(x) => x.to_py_any(),
+            Self::GeometryNodeTree(x) => x.to_py_any(),
+            Self::ShaderNodeTree(x) => x.to_py_any(),
+            Self::TextureNodeTree(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeNodeTree {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -192495,6 +197734,254 @@ pub enum SomeNodeTreeInterfaceItem {
     NodeTreeInterfaceSocketVectorXYZ(NodeTreeInterfaceSocketVectorXYZ),
     NodeTreeInterfaceSocketVectorXYZ2D(NodeTreeInterfaceSocketVectorXYZ2D),
     NodeTreeInterfaceSocketVectorXYZ4D(NodeTreeInterfaceSocketVectorXYZ4D),
+}
+impl IsNodeTreeInterfaceItem for SomeNodeTreeInterfaceItem {}
+impl BpyStruct for SomeNodeTreeInterfaceItem {
+    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceItem";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == NodeTreeInterfacePanel::PYTHON_TYPE {
+            return Self::NodeTreeInterfacePanel(NodeTreeInterfacePanel::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketBool::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketBool(NodeTreeInterfaceSocketBool::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketBundle::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketBundle(NodeTreeInterfaceSocketBundle::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketClosure::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketClosure(NodeTreeInterfaceSocketClosure::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketCollection::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketCollection(NodeTreeInterfaceSocketCollection::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketColor::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketColor(NodeTreeInterfaceSocketColor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloat::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloat(NodeTreeInterfaceSocketFloat::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatAngle::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatAngle(NodeTreeInterfaceSocketFloatAngle::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatColorTemperature::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatColorTemperature(NodeTreeInterfaceSocketFloatColorTemperature::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatDistance::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatDistance(NodeTreeInterfaceSocketFloatDistance::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatFactor::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatFactor(NodeTreeInterfaceSocketFloatFactor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatFrequency::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatFrequency(NodeTreeInterfaceSocketFloatFrequency::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatPercentage::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatPercentage(NodeTreeInterfaceSocketFloatPercentage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatTime::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatTime(NodeTreeInterfaceSocketFloatTime::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatTimeAbsolute::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatTimeAbsolute(NodeTreeInterfaceSocketFloatTimeAbsolute::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatUnsigned::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatUnsigned(NodeTreeInterfaceSocketFloatUnsigned::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatWavelength::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatWavelength(NodeTreeInterfaceSocketFloatWavelength::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketGeometry::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketGeometry(NodeTreeInterfaceSocketGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketImage::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketImage(NodeTreeInterfaceSocketImage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketInt::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketInt(NodeTreeInterfaceSocketInt::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketIntFactor::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketIntFactor(NodeTreeInterfaceSocketIntFactor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketIntPercentage::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketIntPercentage(NodeTreeInterfaceSocketIntPercentage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketIntUnsigned::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketIntUnsigned(NodeTreeInterfaceSocketIntUnsigned::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketMaterial::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketMaterial(NodeTreeInterfaceSocketMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketMatrix::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketMatrix(NodeTreeInterfaceSocketMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketMenu::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketMenu(NodeTreeInterfaceSocketMenu::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketObject::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketObject(NodeTreeInterfaceSocketObject::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketRotation::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketRotation(NodeTreeInterfaceSocketRotation::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketShader::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketShader(NodeTreeInterfaceSocketShader::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketString::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketString(NodeTreeInterfaceSocketString::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketStringFilePath::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketStringFilePath(NodeTreeInterfaceSocketStringFilePath::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketTexture::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketTexture(NodeTreeInterfaceSocketTexture::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVector::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVector(NodeTreeInterfaceSocketVector::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVector2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVector2D(NodeTreeInterfaceSocketVector2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVector4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVector4D(NodeTreeInterfaceSocketVector4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorAcceleration::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorAcceleration(NodeTreeInterfaceSocketVectorAcceleration::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorAcceleration2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorAcceleration2D(NodeTreeInterfaceSocketVectorAcceleration2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorAcceleration4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorAcceleration4D(NodeTreeInterfaceSocketVectorAcceleration4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorDirection::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorDirection(NodeTreeInterfaceSocketVectorDirection::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorDirection2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorDirection2D(NodeTreeInterfaceSocketVectorDirection2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorDirection4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorDirection4D(NodeTreeInterfaceSocketVectorDirection4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorEuler::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorEuler(NodeTreeInterfaceSocketVectorEuler::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorEuler2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorEuler2D(NodeTreeInterfaceSocketVectorEuler2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorEuler4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorEuler4D(NodeTreeInterfaceSocketVectorEuler4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorFactor::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorFactor(NodeTreeInterfaceSocketVectorFactor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorFactor2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorFactor2D(NodeTreeInterfaceSocketVectorFactor2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorFactor4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorFactor4D(NodeTreeInterfaceSocketVectorFactor4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorPercentage::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorPercentage(NodeTreeInterfaceSocketVectorPercentage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorPercentage2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorPercentage2D(NodeTreeInterfaceSocketVectorPercentage2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorPercentage4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorPercentage4D(NodeTreeInterfaceSocketVectorPercentage4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorTranslation::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorTranslation(NodeTreeInterfaceSocketVectorTranslation::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorTranslation2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorTranslation2D(NodeTreeInterfaceSocketVectorTranslation2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorTranslation4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorTranslation4D(NodeTreeInterfaceSocketVectorTranslation4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorVelocity::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorVelocity(NodeTreeInterfaceSocketVectorVelocity::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorVelocity2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorVelocity2D(NodeTreeInterfaceSocketVectorVelocity2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorVelocity4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorVelocity4D(NodeTreeInterfaceSocketVectorVelocity4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorXYZ::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorXYZ(NodeTreeInterfaceSocketVectorXYZ::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorXYZ2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorXYZ2D(NodeTreeInterfaceSocketVectorXYZ2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorXYZ4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorXYZ4D(NodeTreeInterfaceSocketVectorXYZ4D::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::NodeTreeInterfacePanel(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketBool(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketBundle(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketClosure(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketCollection(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketColor(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloat(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatAngle(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatColorTemperature(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatDistance(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatFactor(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatFrequency(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatPercentage(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatTime(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatTimeAbsolute(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatUnsigned(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatWavelength(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketGeometry(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketImage(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketInt(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketIntFactor(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketIntPercentage(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketIntUnsigned(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketMaterial(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketMatrix(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketMenu(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketObject(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketRotation(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketShader(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketString(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketStringFilePath(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketTexture(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVector(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVector2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVector4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorAcceleration(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorAcceleration2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorAcceleration4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorDirection(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorDirection2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorDirection4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorEuler(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorEuler2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorEuler4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorFactor(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorFactor2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorFactor4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorPercentage(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorPercentage2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorPercentage4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorTranslation(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorTranslation2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorTranslation4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorVelocity(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorVelocity2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorVelocity4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorXYZ(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorXYZ2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorXYZ4D(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeNodeTreeInterfaceItem {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -193022,6 +198509,251 @@ pub enum SomeNodeTreeInterfaceSocket {
     NodeTreeInterfaceSocketVectorXYZ(NodeTreeInterfaceSocketVectorXYZ),
     NodeTreeInterfaceSocketVectorXYZ2D(NodeTreeInterfaceSocketVectorXYZ2D),
     NodeTreeInterfaceSocketVectorXYZ4D(NodeTreeInterfaceSocketVectorXYZ4D),
+}
+impl IsNodeTreeInterfaceItem for SomeNodeTreeInterfaceSocket {}
+impl IsNodeTreeInterfaceSocket for SomeNodeTreeInterfaceSocket {}
+impl BpyStruct for SomeNodeTreeInterfaceSocket {
+    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocket";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == NodeTreeInterfaceSocketBool::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketBool(NodeTreeInterfaceSocketBool::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketBundle::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketBundle(NodeTreeInterfaceSocketBundle::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketClosure::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketClosure(NodeTreeInterfaceSocketClosure::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketCollection::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketCollection(NodeTreeInterfaceSocketCollection::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketColor::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketColor(NodeTreeInterfaceSocketColor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloat::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloat(NodeTreeInterfaceSocketFloat::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatAngle::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatAngle(NodeTreeInterfaceSocketFloatAngle::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatColorTemperature::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatColorTemperature(NodeTreeInterfaceSocketFloatColorTemperature::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatDistance::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatDistance(NodeTreeInterfaceSocketFloatDistance::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatFactor::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatFactor(NodeTreeInterfaceSocketFloatFactor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatFrequency::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatFrequency(NodeTreeInterfaceSocketFloatFrequency::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatPercentage::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatPercentage(NodeTreeInterfaceSocketFloatPercentage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatTime::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatTime(NodeTreeInterfaceSocketFloatTime::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatTimeAbsolute::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatTimeAbsolute(NodeTreeInterfaceSocketFloatTimeAbsolute::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatUnsigned::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatUnsigned(NodeTreeInterfaceSocketFloatUnsigned::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketFloatWavelength::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketFloatWavelength(NodeTreeInterfaceSocketFloatWavelength::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketGeometry::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketGeometry(NodeTreeInterfaceSocketGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketImage::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketImage(NodeTreeInterfaceSocketImage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketInt::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketInt(NodeTreeInterfaceSocketInt::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketIntFactor::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketIntFactor(NodeTreeInterfaceSocketIntFactor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketIntPercentage::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketIntPercentage(NodeTreeInterfaceSocketIntPercentage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketIntUnsigned::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketIntUnsigned(NodeTreeInterfaceSocketIntUnsigned::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketMaterial::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketMaterial(NodeTreeInterfaceSocketMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketMatrix::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketMatrix(NodeTreeInterfaceSocketMatrix::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketMenu::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketMenu(NodeTreeInterfaceSocketMenu::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketObject::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketObject(NodeTreeInterfaceSocketObject::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketRotation::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketRotation(NodeTreeInterfaceSocketRotation::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketShader::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketShader(NodeTreeInterfaceSocketShader::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketString::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketString(NodeTreeInterfaceSocketString::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketStringFilePath::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketStringFilePath(NodeTreeInterfaceSocketStringFilePath::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketTexture::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketTexture(NodeTreeInterfaceSocketTexture::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVector::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVector(NodeTreeInterfaceSocketVector::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVector2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVector2D(NodeTreeInterfaceSocketVector2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVector4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVector4D(NodeTreeInterfaceSocketVector4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorAcceleration::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorAcceleration(NodeTreeInterfaceSocketVectorAcceleration::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorAcceleration2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorAcceleration2D(NodeTreeInterfaceSocketVectorAcceleration2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorAcceleration4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorAcceleration4D(NodeTreeInterfaceSocketVectorAcceleration4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorDirection::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorDirection(NodeTreeInterfaceSocketVectorDirection::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorDirection2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorDirection2D(NodeTreeInterfaceSocketVectorDirection2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorDirection4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorDirection4D(NodeTreeInterfaceSocketVectorDirection4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorEuler::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorEuler(NodeTreeInterfaceSocketVectorEuler::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorEuler2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorEuler2D(NodeTreeInterfaceSocketVectorEuler2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorEuler4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorEuler4D(NodeTreeInterfaceSocketVectorEuler4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorFactor::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorFactor(NodeTreeInterfaceSocketVectorFactor::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorFactor2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorFactor2D(NodeTreeInterfaceSocketVectorFactor2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorFactor4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorFactor4D(NodeTreeInterfaceSocketVectorFactor4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorPercentage::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorPercentage(NodeTreeInterfaceSocketVectorPercentage::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorPercentage2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorPercentage2D(NodeTreeInterfaceSocketVectorPercentage2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorPercentage4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorPercentage4D(NodeTreeInterfaceSocketVectorPercentage4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorTranslation::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorTranslation(NodeTreeInterfaceSocketVectorTranslation::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorTranslation2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorTranslation2D(NodeTreeInterfaceSocketVectorTranslation2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorTranslation4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorTranslation4D(NodeTreeInterfaceSocketVectorTranslation4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorVelocity::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorVelocity(NodeTreeInterfaceSocketVectorVelocity::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorVelocity2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorVelocity2D(NodeTreeInterfaceSocketVectorVelocity2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorVelocity4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorVelocity4D(NodeTreeInterfaceSocketVectorVelocity4D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorXYZ::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorXYZ(NodeTreeInterfaceSocketVectorXYZ::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorXYZ2D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorXYZ2D(NodeTreeInterfaceSocketVectorXYZ2D::unchecked_from_py_any(raw));
+        }
+        if typ == NodeTreeInterfaceSocketVectorXYZ4D::PYTHON_TYPE {
+            return Self::NodeTreeInterfaceSocketVectorXYZ4D(NodeTreeInterfaceSocketVectorXYZ4D::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::NodeTreeInterfaceSocketBool(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketBundle(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketClosure(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketCollection(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketColor(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloat(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatAngle(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatColorTemperature(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatDistance(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatFactor(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatFrequency(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatPercentage(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatTime(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatTimeAbsolute(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatUnsigned(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketFloatWavelength(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketGeometry(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketImage(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketInt(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketIntFactor(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketIntPercentage(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketIntUnsigned(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketMaterial(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketMatrix(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketMenu(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketObject(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketRotation(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketShader(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketString(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketStringFilePath(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketTexture(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVector(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVector2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVector4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorAcceleration(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorAcceleration2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorAcceleration4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorDirection(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorDirection2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorDirection4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorEuler(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorEuler2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorEuler4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorFactor(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorFactor2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorFactor4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorPercentage(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorPercentage2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorPercentage4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorTranslation(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorTranslation2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorTranslation4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorVelocity(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorVelocity2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorVelocity4D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorXYZ(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorXYZ2D(x) => x.to_py_any(),
+            Self::NodeTreeInterfaceSocketVectorXYZ4D(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeNodeTreeInterfaceSocket {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -219839,6 +225571,7 @@ pub enum SomePropertyGroup {
     CyclesVisibilitySettings(CyclesVisibilitySettings),
     CyclesWorldSettings(CyclesWorldSettings),
     GLTF2_filter_action(GLTF2_filter_action),
+    NWPrincipledPreferences(NWPrincipledPreferences),
     NodeSetting(NodeSetting),
     OperatorFileListElement(OperatorFileListElement),
     OperatorMousePath(OperatorMousePath),
@@ -219847,6 +225580,7 @@ pub enum SomePropertyGroup {
     RBRContainerObject(RBRContainerObject),
     RBRCurveSettings(RBRCurveSettings),
     RBRExportDirectory(RBRExportDirectory),
+    RBRExportMessage(RBRExportMessage),
     RBRFallbackMaterials(RBRFallbackMaterials),
     RBRFenceSettings(RBRFenceSettings),
     RBRMaterialId(RBRMaterialId),
@@ -219864,6 +225598,190 @@ pub enum SomePropertyGroup {
     SelectedUvElement(SelectedUvElement),
     SelectionEntry(SelectionEntry),
     SelectionSet(SelectionSet),
+}
+impl IsPropertyGroup for SomePropertyGroup {}
+impl BpyStruct for SomePropertyGroup {
+    const PYTHON_TYPE: &'static str = "PropertyGroup";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == AssetHandle::PYTHON_TYPE {
+            return Self::AssetHandle(AssetHandle::unchecked_from_py_any(raw));
+        }
+        if typ == BatchRenameAction::PYTHON_TYPE {
+            return Self::BatchRenameAction(BatchRenameAction::unchecked_from_py_any(raw));
+        }
+        if typ == BlExtDummyGroup::PYTHON_TYPE {
+            return Self::BlExtDummyGroup(BlExtDummyGroup::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesCurveRenderSettings::PYTHON_TYPE {
+            return Self::CyclesCurveRenderSettings(CyclesCurveRenderSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesCustomCameraSettings::PYTHON_TYPE {
+            return Self::CyclesCustomCameraSettings(CyclesCustomCameraSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesDeviceSettings::PYTHON_TYPE {
+            return Self::CyclesDeviceSettings(CyclesDeviceSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesLightSettings::PYTHON_TYPE {
+            return Self::CyclesLightSettings(CyclesLightSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesMaterialSettings::PYTHON_TYPE {
+            return Self::CyclesMaterialSettings(CyclesMaterialSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesMeshSettings::PYTHON_TYPE {
+            return Self::CyclesMeshSettings(CyclesMeshSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesObjectSettings::PYTHON_TYPE {
+            return Self::CyclesObjectSettings(CyclesObjectSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesRenderLayerSettings::PYTHON_TYPE {
+            return Self::CyclesRenderLayerSettings(CyclesRenderLayerSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesRenderSettings::PYTHON_TYPE {
+            return Self::CyclesRenderSettings(CyclesRenderSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesView3DShadingSettings::PYTHON_TYPE {
+            return Self::CyclesView3DShadingSettings(CyclesView3DShadingSettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesVisibilitySettings::PYTHON_TYPE {
+            return Self::CyclesVisibilitySettings(CyclesVisibilitySettings::unchecked_from_py_any(raw));
+        }
+        if typ == CyclesWorldSettings::PYTHON_TYPE {
+            return Self::CyclesWorldSettings(CyclesWorldSettings::unchecked_from_py_any(raw));
+        }
+        if typ == GLTF2_filter_action::PYTHON_TYPE {
+            return Self::GLTF2_filter_action(GLTF2_filter_action::unchecked_from_py_any(raw));
+        }
+        if typ == NWPrincipledPreferences::PYTHON_TYPE {
+            return Self::NWPrincipledPreferences(NWPrincipledPreferences::unchecked_from_py_any(raw));
+        }
+        if typ == NodeSetting::PYTHON_TYPE {
+            return Self::NodeSetting(NodeSetting::unchecked_from_py_any(raw));
+        }
+        if typ == OperatorFileListElement::PYTHON_TYPE {
+            return Self::OperatorFileListElement(OperatorFileListElement::unchecked_from_py_any(raw));
+        }
+        if typ == OperatorMousePath::PYTHON_TYPE {
+            return Self::OperatorMousePath(OperatorMousePath::unchecked_from_py_any(raw));
+        }
+        if typ == OperatorStrokeElement::PYTHON_TYPE {
+            return Self::OperatorStrokeElement(OperatorStrokeElement::unchecked_from_py_any(raw));
+        }
+        if typ == RBRCameraSettings::PYTHON_TYPE {
+            return Self::RBRCameraSettings(RBRCameraSettings::unchecked_from_py_any(raw));
+        }
+        if typ == RBRContainerObject::PYTHON_TYPE {
+            return Self::RBRContainerObject(RBRContainerObject::unchecked_from_py_any(raw));
+        }
+        if typ == RBRCurveSettings::PYTHON_TYPE {
+            return Self::RBRCurveSettings(RBRCurveSettings::unchecked_from_py_any(raw));
+        }
+        if typ == RBRExportDirectory::PYTHON_TYPE {
+            return Self::RBRExportDirectory(RBRExportDirectory::unchecked_from_py_any(raw));
+        }
+        if typ == RBRExportMessage::PYTHON_TYPE {
+            return Self::RBRExportMessage(RBRExportMessage::unchecked_from_py_any(raw));
+        }
+        if typ == RBRFallbackMaterials::PYTHON_TYPE {
+            return Self::RBRFallbackMaterials(RBRFallbackMaterials::unchecked_from_py_any(raw));
+        }
+        if typ == RBRFenceSettings::PYTHON_TYPE {
+            return Self::RBRFenceSettings(RBRFenceSettings::unchecked_from_py_any(raw));
+        }
+        if typ == RBRMaterialId::PYTHON_TYPE {
+            return Self::RBRMaterialId(RBRMaterialId::unchecked_from_py_any(raw));
+        }
+        if typ == RBRMaterialMap::PYTHON_TYPE {
+            return Self::RBRMaterialMap(RBRMaterialMap::unchecked_from_py_any(raw));
+        }
+        if typ == RBRMaterialMapRow::PYTHON_TYPE {
+            return Self::RBRMaterialMapRow(RBRMaterialMapRow::unchecked_from_py_any(raw));
+        }
+        if typ == RBRMaterialMaps::PYTHON_TYPE {
+            return Self::RBRMaterialMaps(RBRMaterialMaps::unchecked_from_py_any(raw));
+        }
+        if typ == RBRMaterialPicker::PYTHON_TYPE {
+            return Self::RBRMaterialPicker(RBRMaterialPicker::unchecked_from_py_any(raw));
+        }
+        if typ == RBRMeshSettings::PYTHON_TYPE {
+            return Self::RBRMeshSettings(RBRMeshSettings::unchecked_from_py_any(raw));
+        }
+        if typ == RBRObjectSettings::PYTHON_TYPE {
+            return Self::RBRObjectSettings(RBRObjectSettings::unchecked_from_py_any(raw));
+        }
+        if typ == RBRPacenoteDefinition::PYTHON_TYPE {
+            return Self::RBRPacenoteDefinition(RBRPacenoteDefinition::unchecked_from_py_any(raw));
+        }
+        if typ == RBRPropertyNodePointer::PYTHON_TYPE {
+            return Self::RBRPropertyNodePointer(RBRPropertyNodePointer::unchecked_from_py_any(raw));
+        }
+        if typ == RBRSceneSettings::PYTHON_TYPE {
+            return Self::RBRSceneSettings(RBRSceneSettings::unchecked_from_py_any(raw));
+        }
+        if typ == RBRWorldSettings::PYTHON_TYPE {
+            return Self::RBRWorldSettings(RBRWorldSettings::unchecked_from_py_any(raw));
+        }
+        if typ == RBRWorldWeatherPtr::PYTHON_TYPE {
+            return Self::RBRWorldWeatherPtr(RBRWorldWeatherPtr::unchecked_from_py_any(raw));
+        }
+        if typ == SelectedUvElement::PYTHON_TYPE {
+            return Self::SelectedUvElement(SelectedUvElement::unchecked_from_py_any(raw));
+        }
+        if typ == SelectionEntry::PYTHON_TYPE {
+            return Self::SelectionEntry(SelectionEntry::unchecked_from_py_any(raw));
+        }
+        if typ == SelectionSet::PYTHON_TYPE {
+            return Self::SelectionSet(SelectionSet::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::AssetHandle(x) => x.to_py_any(),
+            Self::BatchRenameAction(x) => x.to_py_any(),
+            Self::BlExtDummyGroup(x) => x.to_py_any(),
+            Self::CyclesCurveRenderSettings(x) => x.to_py_any(),
+            Self::CyclesCustomCameraSettings(x) => x.to_py_any(),
+            Self::CyclesDeviceSettings(x) => x.to_py_any(),
+            Self::CyclesLightSettings(x) => x.to_py_any(),
+            Self::CyclesMaterialSettings(x) => x.to_py_any(),
+            Self::CyclesMeshSettings(x) => x.to_py_any(),
+            Self::CyclesObjectSettings(x) => x.to_py_any(),
+            Self::CyclesRenderLayerSettings(x) => x.to_py_any(),
+            Self::CyclesRenderSettings(x) => x.to_py_any(),
+            Self::CyclesView3DShadingSettings(x) => x.to_py_any(),
+            Self::CyclesVisibilitySettings(x) => x.to_py_any(),
+            Self::CyclesWorldSettings(x) => x.to_py_any(),
+            Self::GLTF2_filter_action(x) => x.to_py_any(),
+            Self::NWPrincipledPreferences(x) => x.to_py_any(),
+            Self::NodeSetting(x) => x.to_py_any(),
+            Self::OperatorFileListElement(x) => x.to_py_any(),
+            Self::OperatorMousePath(x) => x.to_py_any(),
+            Self::OperatorStrokeElement(x) => x.to_py_any(),
+            Self::RBRCameraSettings(x) => x.to_py_any(),
+            Self::RBRContainerObject(x) => x.to_py_any(),
+            Self::RBRCurveSettings(x) => x.to_py_any(),
+            Self::RBRExportDirectory(x) => x.to_py_any(),
+            Self::RBRExportMessage(x) => x.to_py_any(),
+            Self::RBRFallbackMaterials(x) => x.to_py_any(),
+            Self::RBRFenceSettings(x) => x.to_py_any(),
+            Self::RBRMaterialId(x) => x.to_py_any(),
+            Self::RBRMaterialMap(x) => x.to_py_any(),
+            Self::RBRMaterialMapRow(x) => x.to_py_any(),
+            Self::RBRMaterialMaps(x) => x.to_py_any(),
+            Self::RBRMaterialPicker(x) => x.to_py_any(),
+            Self::RBRMeshSettings(x) => x.to_py_any(),
+            Self::RBRObjectSettings(x) => x.to_py_any(),
+            Self::RBRPacenoteDefinition(x) => x.to_py_any(),
+            Self::RBRPropertyNodePointer(x) => x.to_py_any(),
+            Self::RBRSceneSettings(x) => x.to_py_any(),
+            Self::RBRWorldSettings(x) => x.to_py_any(),
+            Self::RBRWorldWeatherPtr(x) => x.to_py_any(),
+            Self::SelectedUvElement(x) => x.to_py_any(),
+            Self::SelectionEntry(x) => x.to_py_any(),
+            Self::SelectionSet(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomePropertyGroup {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -219884,6 +225802,7 @@ impl ToPyObject for SomePropertyGroup {
             Self::CyclesVisibilitySettings(x) => x.to_object(py),
             Self::CyclesWorldSettings(x) => x.to_object(py),
             Self::GLTF2_filter_action(x) => x.to_object(py),
+            Self::NWPrincipledPreferences(x) => x.to_object(py),
             Self::NodeSetting(x) => x.to_object(py),
             Self::OperatorFileListElement(x) => x.to_object(py),
             Self::OperatorMousePath(x) => x.to_object(py),
@@ -219892,6 +225811,7 @@ impl ToPyObject for SomePropertyGroup {
             Self::RBRContainerObject(x) => x.to_object(py),
             Self::RBRCurveSettings(x) => x.to_object(py),
             Self::RBRExportDirectory(x) => x.to_object(py),
+            Self::RBRExportMessage(x) => x.to_object(py),
             Self::RBRFallbackMaterials(x) => x.to_object(py),
             Self::RBRFenceSettings(x) => x.to_object(py),
             Self::RBRMaterialId(x) => x.to_object(py),
@@ -219932,6 +225852,7 @@ impl<'py> FromPyObject<'py> for SomePropertyGroup {
             "CyclesVisibilitySettings" => Ok(Self::CyclesVisibilitySettings(ob.extract()?)),
             "CyclesWorldSettings" => Ok(Self::CyclesWorldSettings(ob.extract()?)),
             "GLTF2_filter_action" => Ok(Self::GLTF2_filter_action(ob.extract()?)),
+            "NWPrincipledPreferences" => Ok(Self::NWPrincipledPreferences(ob.extract()?)),
             "NodeSetting" => Ok(Self::NodeSetting(ob.extract()?)),
             "OperatorFileListElement" => Ok(Self::OperatorFileListElement(ob.extract()?)),
             "OperatorMousePath" => Ok(Self::OperatorMousePath(ob.extract()?)),
@@ -219940,6 +225861,7 @@ impl<'py> FromPyObject<'py> for SomePropertyGroup {
             "RBRContainerObject" => Ok(Self::RBRContainerObject(ob.extract()?)),
             "RBRCurveSettings" => Ok(Self::RBRCurveSettings(ob.extract()?)),
             "RBRExportDirectory" => Ok(Self::RBRExportDirectory(ob.extract()?)),
+            "RBRExportMessage" => Ok(Self::RBRExportMessage(ob.extract()?)),
             "RBRFallbackMaterials" => Ok(Self::RBRFallbackMaterials(ob.extract()?)),
             "RBRFenceSettings" => Ok(Self::RBRFenceSettings(ob.extract()?)),
             "RBRMaterialId" => Ok(Self::RBRMaterialId(ob.extract()?)),
@@ -220595,6 +226517,114 @@ pub trait IsRBRExportDirectory: IsPropertyGroup {
     fn set_directory(&self, v: &str) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "directory", v.to_object(py))
+        })
+    }
+}
+
+pub enum GetRBRExportMessageTarget {
+}
+pub enum SetRBRExportMessageTarget {
+}
+impl HasBpyPropCollectionTargets for RBRExportMessage {
+    type GetTarget = GetRBRExportMessageTarget;
+    type SetTarget = SetRBRExportMessageTarget;
+}
+impl BpyPropCollectionTarget for GetRBRExportMessageTarget {
+    fn attribute_name(&self) -> String {
+        panic!("should be impossible")
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        panic!("should be impossible")
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        panic!("should be impossible")
+    }
+}
+impl BpyPropCollectionTarget for SetRBRExportMessageTarget {
+    fn attribute_name(&self) -> String {
+        panic!("should be impossible")
+    }
+    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
+        panic!("should be impossible")
+    }
+    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+        panic!("should be impossible")
+    }
+}
+
+#[derive(Clone)]
+pub struct RBRExportMessage(pub Py<PyAny>);
+impl BpyStruct for RBRExportMessage {
+    const PYTHON_TYPE: &'static str = "RBRExportMessage";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for RBRExportMessage {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for RBRExportMessage {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for RBRExportMessage {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsPropertyGroup for RBRExportMessage {}
+impl IsRBRExportMessage for RBRExportMessage {}
+impl RBRExportMessage {
+}
+pub trait IsRBRExportMessage: IsPropertyGroup {
+    fn get_message(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "message")?;
+            x.extract(py)
+        })
+    }
+    fn set_message(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "message", v.to_object(py))
+        })
+    }
+    fn get_object(&self) -> PyResult<Option<Object>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "object")?;
+            x.extract(py)
+        })
+    }
+    fn set_object(&self, v: Option<&Object>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "object", v.to_object(py))
+        })
+    }
+    fn get_material(&self) -> PyResult<Option<Material>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "material")?;
+            x.extract(py)
+        })
+    }
+    fn set_material(&self, v: Option<&Material>) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "material", v.to_object(py))
+        })
+    }
+    fn get_node_name(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "node_name")?;
+            x.extract(py)
+        })
+    }
+    fn set_node_name(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "node_name", v.to_object(py))
         })
     }
 }
@@ -222054,6 +228084,18 @@ pub trait IsRBRSceneSettings: IsPropertyGroup {
     fn set_surface(&self, v: RBRSceneSettingsSurface) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "surface", v.to_object(py))
+        })
+    }
+    fn get_export_errors(&self) -> PyResult<BpyPropCollection<RBRExportMessage>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "export_errors")?;
+            x.extract(py)
+        })
+    }
+    fn get_export_warnings(&self) -> PyResult<BpyPropCollection<RBRExportMessage>> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "export_warnings")?;
+            x.extract(py)
         })
     }
     fn get_driveline(&self) -> PyResult<Option<Object>> {
@@ -226631,6 +232673,7 @@ pub enum GetSceneTarget {
     AudioDopplerSpeed(Vec<f32>),
     AudioDopplerFactor(Vec<f32>),
     AudioVolume(Vec<f32>),
+    Nwsourcesocket(Vec<i64>),
 }
 pub enum SetSceneTarget {
     FrameCurrent(Vec<i64>),
@@ -226656,6 +232699,7 @@ pub enum SetSceneTarget {
     AudioDopplerSpeed(Vec<f32>),
     AudioDopplerFactor(Vec<f32>),
     AudioVolume(Vec<f32>),
+    Nwsourcesocket(Vec<i64>),
 }
 impl HasBpyPropCollectionTargets for Scene {
     type GetTarget = GetSceneTarget;
@@ -226689,6 +232733,7 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::AudioDopplerSpeed(_) => "audio_doppler_speed".into(),
             Self::AudioDopplerFactor(_) => "audio_doppler_factor".into(),
             Self::AudioVolume(_) => "audio_volume".into(),
+            Self::Nwsourcesocket(_) => "NWSourceSocket".into(),
         }
     }
     fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
@@ -226718,6 +232763,7 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::AudioDopplerSpeed(v) => PyList::new_bound(py, v),
             Self::AudioDopplerFactor(v) => PyList::new_bound(py, v),
             Self::AudioVolume(v) => PyList::new_bound(py, v),
+            Self::Nwsourcesocket(v) => PyList::new_bound(py, v),
         }
     }
     fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
@@ -226823,6 +232869,10 @@ impl BpyPropCollectionTarget for GetSceneTarget {
                 *v = py.extract()?;
                 Ok(())
             },
+            Self::Nwsourcesocket(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
         }
     }
 }
@@ -226852,6 +232902,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::AudioDopplerSpeed(_) => "audio_doppler_speed".into(),
             Self::AudioDopplerFactor(_) => "audio_doppler_factor".into(),
             Self::AudioVolume(_) => "audio_volume".into(),
+            Self::Nwsourcesocket(_) => "NWSourceSocket".into(),
         }
     }
     fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {
@@ -226879,6 +232930,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::AudioDopplerSpeed(v) => PyList::new_bound(py, v),
             Self::AudioDopplerFactor(v) => PyList::new_bound(py, v),
             Self::AudioVolume(v) => PyList::new_bound(py, v),
+            Self::Nwsourcesocket(v) => PyList::new_bound(py, v),
         }
     }
     fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
@@ -226973,6 +233025,10 @@ impl BpyPropCollectionTarget for SetSceneTarget {
                 Ok(())
             },
             Self::AudioVolume(v) => {
+                *v = py.extract()?;
+                Ok(())
+            },
+            Self::Nwsourcesocket(v) => {
                 *v = py.extract()?;
                 Ok(())
             },
@@ -227529,6 +233585,50 @@ pub trait IsScene: IsID {
     fn set_rbr_addon_version(&self, v: &str) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "rbr_addon_version", v.to_object(py))
+        })
+    }
+    fn get_NWBusyDrawing(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "NWBusyDrawing")?;
+            x.extract(py)
+        })
+    }
+    fn set_NWBusyDrawing(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "NWBusyDrawing", v.to_object(py))
+        })
+    }
+    fn get_NWLazySource(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "NWLazySource")?;
+            x.extract(py)
+        })
+    }
+    fn set_NWLazySource(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "NWLazySource", v.to_object(py))
+        })
+    }
+    fn get_NWLazyTarget(&self) -> PyResult<String> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "NWLazyTarget")?;
+            x.extract(py)
+        })
+    }
+    fn set_NWLazyTarget(&self, v: &str) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "NWLazyTarget", v.to_object(py))
+        })
+    }
+    fn get_NWSourceSocket(&self) -> PyResult<i64> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "NWSourceSocket")?;
+            x.extract(py)
+        })
+    }
+    fn set_NWSourceSocket(&self, v: i64) -> PyResult<()> {
+        Python::with_gil(|py| {
+            self.to_py_any().setattr(py, "NWSourceSocket", v.to_object(py))
         })
     }
     fn statistics(
@@ -231636,6 +237736,54 @@ pub enum SomeShaderFx {
     ShaderFxSwirl(ShaderFxSwirl),
     ShaderFxWave(ShaderFxWave),
 }
+impl IsShaderFx for SomeShaderFx {}
+impl BpyStruct for SomeShaderFx {
+    const PYTHON_TYPE: &'static str = "ShaderFx";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == ShaderFxBlur::PYTHON_TYPE {
+            return Self::ShaderFxBlur(ShaderFxBlur::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderFxColorize::PYTHON_TYPE {
+            return Self::ShaderFxColorize(ShaderFxColorize::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderFxFlip::PYTHON_TYPE {
+            return Self::ShaderFxFlip(ShaderFxFlip::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderFxGlow::PYTHON_TYPE {
+            return Self::ShaderFxGlow(ShaderFxGlow::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderFxPixel::PYTHON_TYPE {
+            return Self::ShaderFxPixel(ShaderFxPixel::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderFxRim::PYTHON_TYPE {
+            return Self::ShaderFxRim(ShaderFxRim::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderFxShadow::PYTHON_TYPE {
+            return Self::ShaderFxShadow(ShaderFxShadow::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderFxSwirl::PYTHON_TYPE {
+            return Self::ShaderFxSwirl(ShaderFxSwirl::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderFxWave::PYTHON_TYPE {
+            return Self::ShaderFxWave(ShaderFxWave::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::ShaderFxBlur(x) => x.to_py_any(),
+            Self::ShaderFxColorize(x) => x.to_py_any(),
+            Self::ShaderFxFlip(x) => x.to_py_any(),
+            Self::ShaderFxGlow(x) => x.to_py_any(),
+            Self::ShaderFxPixel(x) => x.to_py_any(),
+            Self::ShaderFxRim(x) => x.to_py_any(),
+            Self::ShaderFxShadow(x) => x.to_py_any(),
+            Self::ShaderFxSwirl(x) => x.to_py_any(),
+            Self::ShaderFxWave(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeShaderFx {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -232644,6 +238792,440 @@ pub enum SomeShaderNode {
     ShaderNodeVolumeScatter(ShaderNodeVolumeScatter),
     ShaderNodeWavelength(ShaderNodeWavelength),
     ShaderNodeWireframe(ShaderNodeWireframe),
+}
+impl IsNodeInternal for SomeShaderNode {}
+impl IsNode for SomeShaderNode {}
+impl IsShaderNode for SomeShaderNode {}
+impl BpyStruct for SomeShaderNode {
+    const PYTHON_TYPE: &'static str = "ShaderNode";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == NodeGroupInput::PYTHON_TYPE {
+            return Self::NodeGroupInput(NodeGroupInput::unchecked_from_py_any(raw));
+        }
+        if typ == NodeGroupOutput::PYTHON_TYPE {
+            return Self::NodeGroupOutput(NodeGroupOutput::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeAddShader::PYTHON_TYPE {
+            return Self::ShaderNodeAddShader(ShaderNodeAddShader::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeAmbientOcclusion::PYTHON_TYPE {
+            return Self::ShaderNodeAmbientOcclusion(ShaderNodeAmbientOcclusion::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeAttribute::PYTHON_TYPE {
+            return Self::ShaderNodeAttribute(ShaderNodeAttribute::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBackground::PYTHON_TYPE {
+            return Self::ShaderNodeBackground(ShaderNodeBackground::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBevel::PYTHON_TYPE {
+            return Self::ShaderNodeBevel(ShaderNodeBevel::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBlackbody::PYTHON_TYPE {
+            return Self::ShaderNodeBlackbody(ShaderNodeBlackbody::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBrightContrast::PYTHON_TYPE {
+            return Self::ShaderNodeBrightContrast(ShaderNodeBrightContrast::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfAnisotropic::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfAnisotropic(ShaderNodeBsdfAnisotropic::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfDiffuse::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfDiffuse(ShaderNodeBsdfDiffuse::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfGlass::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfGlass(ShaderNodeBsdfGlass::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfHair::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfHair(ShaderNodeBsdfHair::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfHairPrincipled::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfHairPrincipled(ShaderNodeBsdfHairPrincipled::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfMetallic::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfMetallic(ShaderNodeBsdfMetallic::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfPrincipled::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfPrincipled(ShaderNodeBsdfPrincipled::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfRayPortal::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfRayPortal(ShaderNodeBsdfRayPortal::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfRefraction::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfRefraction(ShaderNodeBsdfRefraction::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfSheen::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfSheen(ShaderNodeBsdfSheen::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfToon::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfToon(ShaderNodeBsdfToon::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfTranslucent::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfTranslucent(ShaderNodeBsdfTranslucent::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBsdfTransparent::PYTHON_TYPE {
+            return Self::ShaderNodeBsdfTransparent(ShaderNodeBsdfTransparent::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeBump::PYTHON_TYPE {
+            return Self::ShaderNodeBump(ShaderNodeBump::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCameraData::PYTHON_TYPE {
+            return Self::ShaderNodeCameraData(ShaderNodeCameraData::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeClamp::PYTHON_TYPE {
+            return Self::ShaderNodeClamp(ShaderNodeClamp::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCombineColor::PYTHON_TYPE {
+            return Self::ShaderNodeCombineColor(ShaderNodeCombineColor::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCombineHSV::PYTHON_TYPE {
+            return Self::ShaderNodeCombineHSV(ShaderNodeCombineHSV::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCombineRGB::PYTHON_TYPE {
+            return Self::ShaderNodeCombineRGB(ShaderNodeCombineRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCombineXYZ::PYTHON_TYPE {
+            return Self::ShaderNodeCombineXYZ(ShaderNodeCombineXYZ::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeCustomGroup::PYTHON_TYPE {
+            return Self::ShaderNodeCustomGroup(ShaderNodeCustomGroup::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeDisplacement::PYTHON_TYPE {
+            return Self::ShaderNodeDisplacement(ShaderNodeDisplacement::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeEeveeSpecular::PYTHON_TYPE {
+            return Self::ShaderNodeEeveeSpecular(ShaderNodeEeveeSpecular::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeEmission::PYTHON_TYPE {
+            return Self::ShaderNodeEmission(ShaderNodeEmission::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeFloatCurve::PYTHON_TYPE {
+            return Self::ShaderNodeFloatCurve(ShaderNodeFloatCurve::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeFresnel::PYTHON_TYPE {
+            return Self::ShaderNodeFresnel(ShaderNodeFresnel::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeGamma::PYTHON_TYPE {
+            return Self::ShaderNodeGamma(ShaderNodeGamma::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeGroup::PYTHON_TYPE {
+            return Self::ShaderNodeGroup(ShaderNodeGroup::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeHairInfo::PYTHON_TYPE {
+            return Self::ShaderNodeHairInfo(ShaderNodeHairInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeHoldout::PYTHON_TYPE {
+            return Self::ShaderNodeHoldout(ShaderNodeHoldout::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeHueSaturation::PYTHON_TYPE {
+            return Self::ShaderNodeHueSaturation(ShaderNodeHueSaturation::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeInvert::PYTHON_TYPE {
+            return Self::ShaderNodeInvert(ShaderNodeInvert::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeLayerWeight::PYTHON_TYPE {
+            return Self::ShaderNodeLayerWeight(ShaderNodeLayerWeight::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeLightFalloff::PYTHON_TYPE {
+            return Self::ShaderNodeLightFalloff(ShaderNodeLightFalloff::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeLightPath::PYTHON_TYPE {
+            return Self::ShaderNodeLightPath(ShaderNodeLightPath::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMapRange::PYTHON_TYPE {
+            return Self::ShaderNodeMapRange(ShaderNodeMapRange::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMapping::PYTHON_TYPE {
+            return Self::ShaderNodeMapping(ShaderNodeMapping::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMath::PYTHON_TYPE {
+            return Self::ShaderNodeMath(ShaderNodeMath::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMix::PYTHON_TYPE {
+            return Self::ShaderNodeMix(ShaderNodeMix::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMixRGB::PYTHON_TYPE {
+            return Self::ShaderNodeMixRGB(ShaderNodeMixRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeMixShader::PYTHON_TYPE {
+            return Self::ShaderNodeMixShader(ShaderNodeMixShader::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeNewGeometry::PYTHON_TYPE {
+            return Self::ShaderNodeNewGeometry(ShaderNodeNewGeometry::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeNormal::PYTHON_TYPE {
+            return Self::ShaderNodeNormal(ShaderNodeNormal::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeNormalMap::PYTHON_TYPE {
+            return Self::ShaderNodeNormalMap(ShaderNodeNormalMap::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeObjectInfo::PYTHON_TYPE {
+            return Self::ShaderNodeObjectInfo(ShaderNodeObjectInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputAOV::PYTHON_TYPE {
+            return Self::ShaderNodeOutputAOV(ShaderNodeOutputAOV::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputLight::PYTHON_TYPE {
+            return Self::ShaderNodeOutputLight(ShaderNodeOutputLight::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputLineStyle::PYTHON_TYPE {
+            return Self::ShaderNodeOutputLineStyle(ShaderNodeOutputLineStyle::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputMaterial::PYTHON_TYPE {
+            return Self::ShaderNodeOutputMaterial(ShaderNodeOutputMaterial::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeOutputWorld::PYTHON_TYPE {
+            return Self::ShaderNodeOutputWorld(ShaderNodeOutputWorld::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeParticleInfo::PYTHON_TYPE {
+            return Self::ShaderNodeParticleInfo(ShaderNodeParticleInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodePointInfo::PYTHON_TYPE {
+            return Self::ShaderNodePointInfo(ShaderNodePointInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeRGB::PYTHON_TYPE {
+            return Self::ShaderNodeRGB(ShaderNodeRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeRGBCurve::PYTHON_TYPE {
+            return Self::ShaderNodeRGBCurve(ShaderNodeRGBCurve::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeRGBToBW::PYTHON_TYPE {
+            return Self::ShaderNodeRGBToBW(ShaderNodeRGBToBW::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeScript::PYTHON_TYPE {
+            return Self::ShaderNodeScript(ShaderNodeScript::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSeparateColor::PYTHON_TYPE {
+            return Self::ShaderNodeSeparateColor(ShaderNodeSeparateColor::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSeparateHSV::PYTHON_TYPE {
+            return Self::ShaderNodeSeparateHSV(ShaderNodeSeparateHSV::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSeparateRGB::PYTHON_TYPE {
+            return Self::ShaderNodeSeparateRGB(ShaderNodeSeparateRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSeparateXYZ::PYTHON_TYPE {
+            return Self::ShaderNodeSeparateXYZ(ShaderNodeSeparateXYZ::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeShaderToRGB::PYTHON_TYPE {
+            return Self::ShaderNodeShaderToRGB(ShaderNodeShaderToRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSqueeze::PYTHON_TYPE {
+            return Self::ShaderNodeSqueeze(ShaderNodeSqueeze::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeSubsurfaceScattering::PYTHON_TYPE {
+            return Self::ShaderNodeSubsurfaceScattering(ShaderNodeSubsurfaceScattering::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTangent::PYTHON_TYPE {
+            return Self::ShaderNodeTangent(ShaderNodeTangent::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexBrick::PYTHON_TYPE {
+            return Self::ShaderNodeTexBrick(ShaderNodeTexBrick::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexChecker::PYTHON_TYPE {
+            return Self::ShaderNodeTexChecker(ShaderNodeTexChecker::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexCoord::PYTHON_TYPE {
+            return Self::ShaderNodeTexCoord(ShaderNodeTexCoord::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexEnvironment::PYTHON_TYPE {
+            return Self::ShaderNodeTexEnvironment(ShaderNodeTexEnvironment::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexGabor::PYTHON_TYPE {
+            return Self::ShaderNodeTexGabor(ShaderNodeTexGabor::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexGradient::PYTHON_TYPE {
+            return Self::ShaderNodeTexGradient(ShaderNodeTexGradient::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexIES::PYTHON_TYPE {
+            return Self::ShaderNodeTexIES(ShaderNodeTexIES::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexImage::PYTHON_TYPE {
+            return Self::ShaderNodeTexImage(ShaderNodeTexImage::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexMagic::PYTHON_TYPE {
+            return Self::ShaderNodeTexMagic(ShaderNodeTexMagic::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexNoise::PYTHON_TYPE {
+            return Self::ShaderNodeTexNoise(ShaderNodeTexNoise::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexPointDensity::PYTHON_TYPE {
+            return Self::ShaderNodeTexPointDensity(ShaderNodeTexPointDensity::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexSky::PYTHON_TYPE {
+            return Self::ShaderNodeTexSky(ShaderNodeTexSky::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexVoronoi::PYTHON_TYPE {
+            return Self::ShaderNodeTexVoronoi(ShaderNodeTexVoronoi::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexWave::PYTHON_TYPE {
+            return Self::ShaderNodeTexWave(ShaderNodeTexWave::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeTexWhiteNoise::PYTHON_TYPE {
+            return Self::ShaderNodeTexWhiteNoise(ShaderNodeTexWhiteNoise::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeUVAlongStroke::PYTHON_TYPE {
+            return Self::ShaderNodeUVAlongStroke(ShaderNodeUVAlongStroke::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeUVMap::PYTHON_TYPE {
+            return Self::ShaderNodeUVMap(ShaderNodeUVMap::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeValToRGB::PYTHON_TYPE {
+            return Self::ShaderNodeValToRGB(ShaderNodeValToRGB::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeValue::PYTHON_TYPE {
+            return Self::ShaderNodeValue(ShaderNodeValue::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorCurve::PYTHON_TYPE {
+            return Self::ShaderNodeVectorCurve(ShaderNodeVectorCurve::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorDisplacement::PYTHON_TYPE {
+            return Self::ShaderNodeVectorDisplacement(ShaderNodeVectorDisplacement::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorMath::PYTHON_TYPE {
+            return Self::ShaderNodeVectorMath(ShaderNodeVectorMath::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorRotate::PYTHON_TYPE {
+            return Self::ShaderNodeVectorRotate(ShaderNodeVectorRotate::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVectorTransform::PYTHON_TYPE {
+            return Self::ShaderNodeVectorTransform(ShaderNodeVectorTransform::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVertexColor::PYTHON_TYPE {
+            return Self::ShaderNodeVertexColor(ShaderNodeVertexColor::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumeAbsorption::PYTHON_TYPE {
+            return Self::ShaderNodeVolumeAbsorption(ShaderNodeVolumeAbsorption::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumeCoefficients::PYTHON_TYPE {
+            return Self::ShaderNodeVolumeCoefficients(ShaderNodeVolumeCoefficients::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumeInfo::PYTHON_TYPE {
+            return Self::ShaderNodeVolumeInfo(ShaderNodeVolumeInfo::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumePrincipled::PYTHON_TYPE {
+            return Self::ShaderNodeVolumePrincipled(ShaderNodeVolumePrincipled::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeVolumeScatter::PYTHON_TYPE {
+            return Self::ShaderNodeVolumeScatter(ShaderNodeVolumeScatter::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeWavelength::PYTHON_TYPE {
+            return Self::ShaderNodeWavelength(ShaderNodeWavelength::unchecked_from_py_any(raw));
+        }
+        if typ == ShaderNodeWireframe::PYTHON_TYPE {
+            return Self::ShaderNodeWireframe(ShaderNodeWireframe::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::NodeGroupInput(x) => x.to_py_any(),
+            Self::NodeGroupOutput(x) => x.to_py_any(),
+            Self::ShaderNodeAddShader(x) => x.to_py_any(),
+            Self::ShaderNodeAmbientOcclusion(x) => x.to_py_any(),
+            Self::ShaderNodeAttribute(x) => x.to_py_any(),
+            Self::ShaderNodeBackground(x) => x.to_py_any(),
+            Self::ShaderNodeBevel(x) => x.to_py_any(),
+            Self::ShaderNodeBlackbody(x) => x.to_py_any(),
+            Self::ShaderNodeBrightContrast(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfAnisotropic(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfDiffuse(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfGlass(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfHair(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfHairPrincipled(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfMetallic(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfPrincipled(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfRayPortal(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfRefraction(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfSheen(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfToon(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfTranslucent(x) => x.to_py_any(),
+            Self::ShaderNodeBsdfTransparent(x) => x.to_py_any(),
+            Self::ShaderNodeBump(x) => x.to_py_any(),
+            Self::ShaderNodeCameraData(x) => x.to_py_any(),
+            Self::ShaderNodeClamp(x) => x.to_py_any(),
+            Self::ShaderNodeCombineColor(x) => x.to_py_any(),
+            Self::ShaderNodeCombineHSV(x) => x.to_py_any(),
+            Self::ShaderNodeCombineRGB(x) => x.to_py_any(),
+            Self::ShaderNodeCombineXYZ(x) => x.to_py_any(),
+            Self::ShaderNodeCustomGroup(x) => x.to_py_any(),
+            Self::ShaderNodeDisplacement(x) => x.to_py_any(),
+            Self::ShaderNodeEeveeSpecular(x) => x.to_py_any(),
+            Self::ShaderNodeEmission(x) => x.to_py_any(),
+            Self::ShaderNodeFloatCurve(x) => x.to_py_any(),
+            Self::ShaderNodeFresnel(x) => x.to_py_any(),
+            Self::ShaderNodeGamma(x) => x.to_py_any(),
+            Self::ShaderNodeGroup(x) => x.to_py_any(),
+            Self::ShaderNodeHairInfo(x) => x.to_py_any(),
+            Self::ShaderNodeHoldout(x) => x.to_py_any(),
+            Self::ShaderNodeHueSaturation(x) => x.to_py_any(),
+            Self::ShaderNodeInvert(x) => x.to_py_any(),
+            Self::ShaderNodeLayerWeight(x) => x.to_py_any(),
+            Self::ShaderNodeLightFalloff(x) => x.to_py_any(),
+            Self::ShaderNodeLightPath(x) => x.to_py_any(),
+            Self::ShaderNodeMapRange(x) => x.to_py_any(),
+            Self::ShaderNodeMapping(x) => x.to_py_any(),
+            Self::ShaderNodeMath(x) => x.to_py_any(),
+            Self::ShaderNodeMix(x) => x.to_py_any(),
+            Self::ShaderNodeMixRGB(x) => x.to_py_any(),
+            Self::ShaderNodeMixShader(x) => x.to_py_any(),
+            Self::ShaderNodeNewGeometry(x) => x.to_py_any(),
+            Self::ShaderNodeNormal(x) => x.to_py_any(),
+            Self::ShaderNodeNormalMap(x) => x.to_py_any(),
+            Self::ShaderNodeObjectInfo(x) => x.to_py_any(),
+            Self::ShaderNodeOutputAOV(x) => x.to_py_any(),
+            Self::ShaderNodeOutputLight(x) => x.to_py_any(),
+            Self::ShaderNodeOutputLineStyle(x) => x.to_py_any(),
+            Self::ShaderNodeOutputMaterial(x) => x.to_py_any(),
+            Self::ShaderNodeOutputWorld(x) => x.to_py_any(),
+            Self::ShaderNodeParticleInfo(x) => x.to_py_any(),
+            Self::ShaderNodePointInfo(x) => x.to_py_any(),
+            Self::ShaderNodeRGB(x) => x.to_py_any(),
+            Self::ShaderNodeRGBCurve(x) => x.to_py_any(),
+            Self::ShaderNodeRGBToBW(x) => x.to_py_any(),
+            Self::ShaderNodeScript(x) => x.to_py_any(),
+            Self::ShaderNodeSeparateColor(x) => x.to_py_any(),
+            Self::ShaderNodeSeparateHSV(x) => x.to_py_any(),
+            Self::ShaderNodeSeparateRGB(x) => x.to_py_any(),
+            Self::ShaderNodeSeparateXYZ(x) => x.to_py_any(),
+            Self::ShaderNodeShaderToRGB(x) => x.to_py_any(),
+            Self::ShaderNodeSqueeze(x) => x.to_py_any(),
+            Self::ShaderNodeSubsurfaceScattering(x) => x.to_py_any(),
+            Self::ShaderNodeTangent(x) => x.to_py_any(),
+            Self::ShaderNodeTexBrick(x) => x.to_py_any(),
+            Self::ShaderNodeTexChecker(x) => x.to_py_any(),
+            Self::ShaderNodeTexCoord(x) => x.to_py_any(),
+            Self::ShaderNodeTexEnvironment(x) => x.to_py_any(),
+            Self::ShaderNodeTexGabor(x) => x.to_py_any(),
+            Self::ShaderNodeTexGradient(x) => x.to_py_any(),
+            Self::ShaderNodeTexIES(x) => x.to_py_any(),
+            Self::ShaderNodeTexImage(x) => x.to_py_any(),
+            Self::ShaderNodeTexMagic(x) => x.to_py_any(),
+            Self::ShaderNodeTexNoise(x) => x.to_py_any(),
+            Self::ShaderNodeTexPointDensity(x) => x.to_py_any(),
+            Self::ShaderNodeTexSky(x) => x.to_py_any(),
+            Self::ShaderNodeTexVoronoi(x) => x.to_py_any(),
+            Self::ShaderNodeTexWave(x) => x.to_py_any(),
+            Self::ShaderNodeTexWhiteNoise(x) => x.to_py_any(),
+            Self::ShaderNodeUVAlongStroke(x) => x.to_py_any(),
+            Self::ShaderNodeUVMap(x) => x.to_py_any(),
+            Self::ShaderNodeValToRGB(x) => x.to_py_any(),
+            Self::ShaderNodeValue(x) => x.to_py_any(),
+            Self::ShaderNodeVectorCurve(x) => x.to_py_any(),
+            Self::ShaderNodeVectorDisplacement(x) => x.to_py_any(),
+            Self::ShaderNodeVectorMath(x) => x.to_py_any(),
+            Self::ShaderNodeVectorRotate(x) => x.to_py_any(),
+            Self::ShaderNodeVectorTransform(x) => x.to_py_any(),
+            Self::ShaderNodeVertexColor(x) => x.to_py_any(),
+            Self::ShaderNodeVolumeAbsorption(x) => x.to_py_any(),
+            Self::ShaderNodeVolumeCoefficients(x) => x.to_py_any(),
+            Self::ShaderNodeVolumeInfo(x) => x.to_py_any(),
+            Self::ShaderNodeVolumePrincipled(x) => x.to_py_any(),
+            Self::ShaderNodeVolumeScatter(x) => x.to_py_any(),
+            Self::ShaderNodeWavelength(x) => x.to_py_any(),
+            Self::ShaderNodeWireframe(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeShaderNode {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -245598,6 +252180,82 @@ pub enum SomeSpace {
     SpaceTextEditor(SpaceTextEditor),
     SpaceView3D(SpaceView3D),
 }
+impl IsSpace for SomeSpace {}
+impl BpyStruct for SomeSpace {
+    const PYTHON_TYPE: &'static str = "Space";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == SpaceClipEditor::PYTHON_TYPE {
+            return Self::SpaceClipEditor(SpaceClipEditor::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceConsole::PYTHON_TYPE {
+            return Self::SpaceConsole(SpaceConsole::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceDopeSheetEditor::PYTHON_TYPE {
+            return Self::SpaceDopeSheetEditor(SpaceDopeSheetEditor::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceFileBrowser::PYTHON_TYPE {
+            return Self::SpaceFileBrowser(SpaceFileBrowser::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceGraphEditor::PYTHON_TYPE {
+            return Self::SpaceGraphEditor(SpaceGraphEditor::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceImageEditor::PYTHON_TYPE {
+            return Self::SpaceImageEditor(SpaceImageEditor::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceInfo::PYTHON_TYPE {
+            return Self::SpaceInfo(SpaceInfo::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceNLA::PYTHON_TYPE {
+            return Self::SpaceNLA(SpaceNLA::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceNodeEditor::PYTHON_TYPE {
+            return Self::SpaceNodeEditor(SpaceNodeEditor::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceOutliner::PYTHON_TYPE {
+            return Self::SpaceOutliner(SpaceOutliner::unchecked_from_py_any(raw));
+        }
+        if typ == SpacePreferences::PYTHON_TYPE {
+            return Self::SpacePreferences(SpacePreferences::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceProperties::PYTHON_TYPE {
+            return Self::SpaceProperties(SpaceProperties::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceSequenceEditor::PYTHON_TYPE {
+            return Self::SpaceSequenceEditor(SpaceSequenceEditor::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceSpreadsheet::PYTHON_TYPE {
+            return Self::SpaceSpreadsheet(SpaceSpreadsheet::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceTextEditor::PYTHON_TYPE {
+            return Self::SpaceTextEditor(SpaceTextEditor::unchecked_from_py_any(raw));
+        }
+        if typ == SpaceView3D::PYTHON_TYPE {
+            return Self::SpaceView3D(SpaceView3D::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::SpaceClipEditor(x) => x.to_py_any(),
+            Self::SpaceConsole(x) => x.to_py_any(),
+            Self::SpaceDopeSheetEditor(x) => x.to_py_any(),
+            Self::SpaceFileBrowser(x) => x.to_py_any(),
+            Self::SpaceGraphEditor(x) => x.to_py_any(),
+            Self::SpaceImageEditor(x) => x.to_py_any(),
+            Self::SpaceInfo(x) => x.to_py_any(),
+            Self::SpaceNLA(x) => x.to_py_any(),
+            Self::SpaceNodeEditor(x) => x.to_py_any(),
+            Self::SpaceOutliner(x) => x.to_py_any(),
+            Self::SpacePreferences(x) => x.to_py_any(),
+            Self::SpaceProperties(x) => x.to_py_any(),
+            Self::SpaceSequenceEditor(x) => x.to_py_any(),
+            Self::SpaceSpreadsheet(x) => x.to_py_any(),
+            Self::SpaceTextEditor(x) => x.to_py_any(),
+            Self::SpaceView3D(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeSpace {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -253245,6 +259903,22 @@ pub trait IsSpreadsheetTableID: BpyStruct {
 pub enum SomeSpreadsheetTableID {
     SpreadsheetTableIDGeometry(SpreadsheetTableIDGeometry),
 }
+impl IsSpreadsheetTableID for SomeSpreadsheetTableID {}
+impl BpyStruct for SomeSpreadsheetTableID {
+    const PYTHON_TYPE: &'static str = "SpreadsheetTableID";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == SpreadsheetTableIDGeometry::PYTHON_TYPE {
+            return Self::SpreadsheetTableIDGeometry(SpreadsheetTableIDGeometry::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::SpreadsheetTableIDGeometry(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeSpreadsheetTableID {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -254492,6 +261166,114 @@ pub enum SomeStrip {
     TransformStrip(TransformStrip),
     WipeStrip(WipeStrip),
 }
+impl IsStrip for SomeStrip {}
+impl BpyStruct for SomeStrip {
+    const PYTHON_TYPE: &'static str = "Strip";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == AddStrip::PYTHON_TYPE {
+            return Self::AddStrip(AddStrip::unchecked_from_py_any(raw));
+        }
+        if typ == AdjustmentStrip::PYTHON_TYPE {
+            return Self::AdjustmentStrip(AdjustmentStrip::unchecked_from_py_any(raw));
+        }
+        if typ == AlphaOverStrip::PYTHON_TYPE {
+            return Self::AlphaOverStrip(AlphaOverStrip::unchecked_from_py_any(raw));
+        }
+        if typ == AlphaUnderStrip::PYTHON_TYPE {
+            return Self::AlphaUnderStrip(AlphaUnderStrip::unchecked_from_py_any(raw));
+        }
+        if typ == ColorMixStrip::PYTHON_TYPE {
+            return Self::ColorMixStrip(ColorMixStrip::unchecked_from_py_any(raw));
+        }
+        if typ == ColorStrip::PYTHON_TYPE {
+            return Self::ColorStrip(ColorStrip::unchecked_from_py_any(raw));
+        }
+        if typ == CrossStrip::PYTHON_TYPE {
+            return Self::CrossStrip(CrossStrip::unchecked_from_py_any(raw));
+        }
+        if typ == GammaCrossStrip::PYTHON_TYPE {
+            return Self::GammaCrossStrip(GammaCrossStrip::unchecked_from_py_any(raw));
+        }
+        if typ == GaussianBlurStrip::PYTHON_TYPE {
+            return Self::GaussianBlurStrip(GaussianBlurStrip::unchecked_from_py_any(raw));
+        }
+        if typ == GlowStrip::PYTHON_TYPE {
+            return Self::GlowStrip(GlowStrip::unchecked_from_py_any(raw));
+        }
+        if typ == ImageStrip::PYTHON_TYPE {
+            return Self::ImageStrip(ImageStrip::unchecked_from_py_any(raw));
+        }
+        if typ == MaskStrip::PYTHON_TYPE {
+            return Self::MaskStrip(MaskStrip::unchecked_from_py_any(raw));
+        }
+        if typ == MetaStrip::PYTHON_TYPE {
+            return Self::MetaStrip(MetaStrip::unchecked_from_py_any(raw));
+        }
+        if typ == MovieClipStrip::PYTHON_TYPE {
+            return Self::MovieClipStrip(MovieClipStrip::unchecked_from_py_any(raw));
+        }
+        if typ == MovieStrip::PYTHON_TYPE {
+            return Self::MovieStrip(MovieStrip::unchecked_from_py_any(raw));
+        }
+        if typ == MulticamStrip::PYTHON_TYPE {
+            return Self::MulticamStrip(MulticamStrip::unchecked_from_py_any(raw));
+        }
+        if typ == MultiplyStrip::PYTHON_TYPE {
+            return Self::MultiplyStrip(MultiplyStrip::unchecked_from_py_any(raw));
+        }
+        if typ == SceneStrip::PYTHON_TYPE {
+            return Self::SceneStrip(SceneStrip::unchecked_from_py_any(raw));
+        }
+        if typ == SoundStrip::PYTHON_TYPE {
+            return Self::SoundStrip(SoundStrip::unchecked_from_py_any(raw));
+        }
+        if typ == SpeedControlStrip::PYTHON_TYPE {
+            return Self::SpeedControlStrip(SpeedControlStrip::unchecked_from_py_any(raw));
+        }
+        if typ == SubtractStrip::PYTHON_TYPE {
+            return Self::SubtractStrip(SubtractStrip::unchecked_from_py_any(raw));
+        }
+        if typ == TextStrip::PYTHON_TYPE {
+            return Self::TextStrip(TextStrip::unchecked_from_py_any(raw));
+        }
+        if typ == TransformStrip::PYTHON_TYPE {
+            return Self::TransformStrip(TransformStrip::unchecked_from_py_any(raw));
+        }
+        if typ == WipeStrip::PYTHON_TYPE {
+            return Self::WipeStrip(WipeStrip::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::AddStrip(x) => x.to_py_any(),
+            Self::AdjustmentStrip(x) => x.to_py_any(),
+            Self::AlphaOverStrip(x) => x.to_py_any(),
+            Self::AlphaUnderStrip(x) => x.to_py_any(),
+            Self::ColorMixStrip(x) => x.to_py_any(),
+            Self::ColorStrip(x) => x.to_py_any(),
+            Self::CrossStrip(x) => x.to_py_any(),
+            Self::GammaCrossStrip(x) => x.to_py_any(),
+            Self::GaussianBlurStrip(x) => x.to_py_any(),
+            Self::GlowStrip(x) => x.to_py_any(),
+            Self::ImageStrip(x) => x.to_py_any(),
+            Self::MaskStrip(x) => x.to_py_any(),
+            Self::MetaStrip(x) => x.to_py_any(),
+            Self::MovieClipStrip(x) => x.to_py_any(),
+            Self::MovieStrip(x) => x.to_py_any(),
+            Self::MulticamStrip(x) => x.to_py_any(),
+            Self::MultiplyStrip(x) => x.to_py_any(),
+            Self::SceneStrip(x) => x.to_py_any(),
+            Self::SoundStrip(x) => x.to_py_any(),
+            Self::SpeedControlStrip(x) => x.to_py_any(),
+            Self::SubtractStrip(x) => x.to_py_any(),
+            Self::TextStrip(x) => x.to_py_any(),
+            Self::TransformStrip(x) => x.to_py_any(),
+            Self::WipeStrip(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeStrip {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -254764,6 +261546,22 @@ pub trait IsStripColorBalanceData: BpyStruct {
 }
 pub enum SomeStripColorBalanceData {
     StripColorBalance(StripColorBalance),
+}
+impl IsStripColorBalanceData for SomeStripColorBalanceData {}
+impl BpyStruct for SomeStripColorBalanceData {
+    const PYTHON_TYPE: &'static str = "StripColorBalanceData";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == StripColorBalance::PYTHON_TYPE {
+            return Self::StripColorBalance(StripColorBalance::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::StripColorBalance(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeStripColorBalanceData {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -255219,6 +262017,46 @@ pub enum SomeStripModifier {
     SequencerTonemapModifierData(SequencerTonemapModifierData),
     SoundEqualizerModifier(SoundEqualizerModifier),
     WhiteBalanceModifier(WhiteBalanceModifier),
+}
+impl IsStripModifier for SomeStripModifier {}
+impl BpyStruct for SomeStripModifier {
+    const PYTHON_TYPE: &'static str = "StripModifier";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == BrightContrastModifier::PYTHON_TYPE {
+            return Self::BrightContrastModifier(BrightContrastModifier::unchecked_from_py_any(raw));
+        }
+        if typ == ColorBalanceModifier::PYTHON_TYPE {
+            return Self::ColorBalanceModifier(ColorBalanceModifier::unchecked_from_py_any(raw));
+        }
+        if typ == CurvesModifier::PYTHON_TYPE {
+            return Self::CurvesModifier(CurvesModifier::unchecked_from_py_any(raw));
+        }
+        if typ == HueCorrectModifier::PYTHON_TYPE {
+            return Self::HueCorrectModifier(HueCorrectModifier::unchecked_from_py_any(raw));
+        }
+        if typ == SequencerTonemapModifierData::PYTHON_TYPE {
+            return Self::SequencerTonemapModifierData(SequencerTonemapModifierData::unchecked_from_py_any(raw));
+        }
+        if typ == SoundEqualizerModifier::PYTHON_TYPE {
+            return Self::SoundEqualizerModifier(SoundEqualizerModifier::unchecked_from_py_any(raw));
+        }
+        if typ == WhiteBalanceModifier::PYTHON_TYPE {
+            return Self::WhiteBalanceModifier(WhiteBalanceModifier::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::BrightContrastModifier(x) => x.to_py_any(),
+            Self::ColorBalanceModifier(x) => x.to_py_any(),
+            Self::CurvesModifier(x) => x.to_py_any(),
+            Self::HueCorrectModifier(x) => x.to_py_any(),
+            Self::SequencerTonemapModifierData(x) => x.to_py_any(),
+            Self::SoundEqualizerModifier(x) => x.to_py_any(),
+            Self::WhiteBalanceModifier(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeStripModifier {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -259003,6 +265841,63 @@ pub enum SomeTexture {
     VoronoiTexture(VoronoiTexture),
     WoodTexture(WoodTexture),
 }
+impl IsID for SomeTexture {}
+impl IsTexture for SomeTexture {}
+impl BpyStruct for SomeTexture {
+    const PYTHON_TYPE: &'static str = "Texture";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == BlendTexture::PYTHON_TYPE {
+            return Self::BlendTexture(BlendTexture::unchecked_from_py_any(raw));
+        }
+        if typ == CloudsTexture::PYTHON_TYPE {
+            return Self::CloudsTexture(CloudsTexture::unchecked_from_py_any(raw));
+        }
+        if typ == DistortedNoiseTexture::PYTHON_TYPE {
+            return Self::DistortedNoiseTexture(DistortedNoiseTexture::unchecked_from_py_any(raw));
+        }
+        if typ == ImageTexture::PYTHON_TYPE {
+            return Self::ImageTexture(ImageTexture::unchecked_from_py_any(raw));
+        }
+        if typ == MagicTexture::PYTHON_TYPE {
+            return Self::MagicTexture(MagicTexture::unchecked_from_py_any(raw));
+        }
+        if typ == MarbleTexture::PYTHON_TYPE {
+            return Self::MarbleTexture(MarbleTexture::unchecked_from_py_any(raw));
+        }
+        if typ == MusgraveTexture::PYTHON_TYPE {
+            return Self::MusgraveTexture(MusgraveTexture::unchecked_from_py_any(raw));
+        }
+        if typ == NoiseTexture::PYTHON_TYPE {
+            return Self::NoiseTexture(NoiseTexture::unchecked_from_py_any(raw));
+        }
+        if typ == StucciTexture::PYTHON_TYPE {
+            return Self::StucciTexture(StucciTexture::unchecked_from_py_any(raw));
+        }
+        if typ == VoronoiTexture::PYTHON_TYPE {
+            return Self::VoronoiTexture(VoronoiTexture::unchecked_from_py_any(raw));
+        }
+        if typ == WoodTexture::PYTHON_TYPE {
+            return Self::WoodTexture(WoodTexture::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::BlendTexture(x) => x.to_py_any(),
+            Self::CloudsTexture(x) => x.to_py_any(),
+            Self::DistortedNoiseTexture(x) => x.to_py_any(),
+            Self::ImageTexture(x) => x.to_py_any(),
+            Self::MagicTexture(x) => x.to_py_any(),
+            Self::MarbleTexture(x) => x.to_py_any(),
+            Self::MusgraveTexture(x) => x.to_py_any(),
+            Self::NoiseTexture(x) => x.to_py_any(),
+            Self::StucciTexture(x) => x.to_py_any(),
+            Self::VoronoiTexture(x) => x.to_py_any(),
+            Self::WoodTexture(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeTexture {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -261958,6 +268853,30 @@ pub enum SomeTextureSlot {
     BrushTextureSlot(BrushTextureSlot),
     LineStyleTextureSlot(LineStyleTextureSlot),
     ParticleSettingsTextureSlot(ParticleSettingsTextureSlot),
+}
+impl IsTextureSlot for SomeTextureSlot {}
+impl BpyStruct for SomeTextureSlot {
+    const PYTHON_TYPE: &'static str = "TextureSlot";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == BrushTextureSlot::PYTHON_TYPE {
+            return Self::BrushTextureSlot(BrushTextureSlot::unchecked_from_py_any(raw));
+        }
+        if typ == LineStyleTextureSlot::PYTHON_TYPE {
+            return Self::LineStyleTextureSlot(LineStyleTextureSlot::unchecked_from_py_any(raw));
+        }
+        if typ == ParticleSettingsTextureSlot::PYTHON_TYPE {
+            return Self::ParticleSettingsTextureSlot(ParticleSettingsTextureSlot::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::BrushTextureSlot(x) => x.to_py_any(),
+            Self::LineStyleTextureSlot(x) => x.to_py_any(),
+            Self::ParticleSettingsTextureSlot(x) => x.to_py_any(),
+        }
+    }
 }
 impl ToPyObject for SomeTextureSlot {
     fn to_object(&self, py: Python<'_>) -> PyObject {
@@ -280589,6 +287508,50 @@ pub enum SomeViewerPathElem {
     SimulationZoneViewerPathElem(SimulationZoneViewerPathElem),
     ViewerNodeViewerPathElem(ViewerNodeViewerPathElem),
 }
+impl IsViewerPathElem for SomeViewerPathElem {}
+impl BpyStruct for SomeViewerPathElem {
+    const PYTHON_TYPE: &'static str = "ViewerPathElem";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());
+        if typ == EvaluateClosureNodeViewerPathElem::PYTHON_TYPE {
+            return Self::EvaluateClosureNodeViewerPathElem(EvaluateClosureNodeViewerPathElem::unchecked_from_py_any(raw));
+        }
+        if typ == ForeachGeometryElementZoneViewerPathElem::PYTHON_TYPE {
+            return Self::ForeachGeometryElementZoneViewerPathElem(ForeachGeometryElementZoneViewerPathElem::unchecked_from_py_any(raw));
+        }
+        if typ == GroupNodeViewerPathElem::PYTHON_TYPE {
+            return Self::GroupNodeViewerPathElem(GroupNodeViewerPathElem::unchecked_from_py_any(raw));
+        }
+        if typ == IDViewerPathElem::PYTHON_TYPE {
+            return Self::IDViewerPathElem(IDViewerPathElem::unchecked_from_py_any(raw));
+        }
+        if typ == ModifierViewerPathElem::PYTHON_TYPE {
+            return Self::ModifierViewerPathElem(ModifierViewerPathElem::unchecked_from_py_any(raw));
+        }
+        if typ == RepeatZoneViewerPathElem::PYTHON_TYPE {
+            return Self::RepeatZoneViewerPathElem(RepeatZoneViewerPathElem::unchecked_from_py_any(raw));
+        }
+        if typ == SimulationZoneViewerPathElem::PYTHON_TYPE {
+            return Self::SimulationZoneViewerPathElem(SimulationZoneViewerPathElem::unchecked_from_py_any(raw));
+        }
+        if typ == ViewerNodeViewerPathElem::PYTHON_TYPE {
+            return Self::ViewerNodeViewerPathElem(ViewerNodeViewerPathElem::unchecked_from_py_any(raw));
+        }
+        panic!();
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        match self {
+            Self::EvaluateClosureNodeViewerPathElem(x) => x.to_py_any(),
+            Self::ForeachGeometryElementZoneViewerPathElem(x) => x.to_py_any(),
+            Self::GroupNodeViewerPathElem(x) => x.to_py_any(),
+            Self::IDViewerPathElem(x) => x.to_py_any(),
+            Self::ModifierViewerPathElem(x) => x.to_py_any(),
+            Self::RepeatZoneViewerPathElem(x) => x.to_py_any(),
+            Self::SimulationZoneViewerPathElem(x) => x.to_py_any(),
+            Self::ViewerNodeViewerPathElem(x) => x.to_py_any(),
+        }
+    }
+}
 impl ToPyObject for SomeViewerPathElem {
     fn to_object(&self, py: Python<'_>) -> PyObject {
         match self {
@@ -286924,23 +293887,23 @@ impl IsBpyPropCollection for AssetTags {
 }
 
 impl IsBpyPropCollection for AttributeGroupMesh {
-    type Item = Attribute;
+    type Item = SomeAttribute;
 }
 
 impl IsBpyPropCollection for AttributeGroupPointCloud {
-    type Item = Attribute;
-}
-
-impl IsBpyPropCollection for AttributeGroupGreasePencil {
-    type Item = Attribute;
-}
-
-impl IsBpyPropCollection for AttributeGroupGreasePencilDrawing {
-    type Item = Attribute;
+    type Item = SomeAttribute;
 }
 
 impl IsBpyPropCollection for AttributeGroupCurves {
-    type Item = Attribute;
+    type Item = SomeAttribute;
+}
+
+impl IsBpyPropCollection for AttributeGroupGreasePencil {
+    type Item = SomeAttribute;
+}
+
+impl IsBpyPropCollection for AttributeGroupGreasePencilDrawing {
+    type Item = SomeAttribute;
 }
 
 impl IsBpyPropCollection for SplineBezierPoints {
@@ -287044,11 +294007,11 @@ impl IsBpyPropCollection for BpyPropCollection<ConsoleLine> {
 }
 
 impl IsBpyPropCollection for ObjectConstraints {
-    type Item = Constraint;
+    type Item = SomeConstraint;
 }
 
 impl IsBpyPropCollection for PoseBoneConstraints {
-    type Item = Constraint;
+    type Item = SomeConstraint;
 }
 
 impl IsBpyPropCollection for ArmatureConstraintTargets {
@@ -287060,7 +294023,7 @@ impl IsBpyPropCollection for BpyPropCollection<CryptomatteEntry> {
 }
 
 impl IsBpyPropCollection for BlendDataCurves {
-    type Item = Curve;
+    type Item = SomeCurve;
 }
 
 impl IsBpyPropCollection for BpyPropCollection<CurveMap> {
@@ -287352,7 +294315,7 @@ impl IsBpyPropCollection for BlendDataLibraries {
 }
 
 impl IsBpyPropCollection for BlendDataLights {
-    type Item = Light;
+    type Item = SomeLight;
 }
 
 impl IsBpyPropCollection for BlendDataProbes {
@@ -287480,7 +294443,7 @@ impl IsBpyPropCollection for MetaBallElements {
 }
 
 impl IsBpyPropCollection for ObjectModifiers {
-    type Item = Modifier;
+    type Item = SomeModifier;
 }
 
 impl IsBpyPropCollection for BpyPropCollection<MotionPathVert> {
@@ -287604,7 +294567,7 @@ impl IsBpyPropCollection for NodeOutputs {
 }
 
 impl IsBpyPropCollection for BlendDataNodeTrees {
-    type Item = NodeTree;
+    type Item = SomeNodeTree;
 }
 
 impl IsBpyPropCollection for BpyPropCollection<NodeTreeInterfaceItem> {
@@ -287729,6 +294692,10 @@ impl IsBpyPropCollection for BpyPropCollection<RBRContainerObject> {
 
 impl IsBpyPropCollection for BpyPropCollection<RBRExportDirectory> {
     type Item = RBRExportDirectory;
+}
+
+impl IsBpyPropCollection for BpyPropCollection<RBRExportMessage> {
+    type Item = RBRExportMessage;
 }
 
 impl IsBpyPropCollection for BpyPropCollection<RBRMaterialId> {
@@ -287871,11 +294838,11 @@ impl IsBpyPropCollection for BpyPropCollection<Strip> {
     type Item = Strip;
 }
 
-impl IsBpyPropCollection for StripElements {
+impl IsBpyPropCollection for BpyPropCollection<StripElement> {
     type Item = StripElement;
 }
 
-impl IsBpyPropCollection for BpyPropCollection<StripElement> {
+impl IsBpyPropCollection for StripElements {
     type Item = StripElement;
 }
 

@@ -238,6 +238,13 @@ TYPE_DIRECTED_PAIRS: List[TypeDirectedPair] = [
     OBJECT_CONSTRAINT_NEW_PAIR,
 ]
 
+def substitute_item_type_directed_pair(item_name: str) -> str:
+    """Return SomeX for types which have it, else return X"""
+    for pair in TYPE_DIRECTED_PAIRS:
+        if pair.trait_type == item_name:
+            return f"Some{item_name}"
+    return item_name
+
 # types and processed globals
 
 @dataclass
@@ -1349,7 +1356,8 @@ def generate(file: Optional[TextIO]) -> None:
         elif isinstance(ty, Trait):
             trait = ty
             if trait.pyid in collection_target_pyids:
-                gen_targets(trait.pyid, trait.props)
+                pyid = substitute_item_type_directed_pair(trait.pyid)
+                gen_targets(pyid, trait.props)
             if trait.supertrait_pyid is None:
                 supertrait = "BpyStruct"
             else:
@@ -1374,6 +1382,29 @@ def generate(file: Optional[TextIO]) -> None:
                 for impl in sorted(trait.concrete_impl_pyids):
                     write(f"    {impl}({impl}),")
                 write(f"}}")
+                for trait_pyid in trait.trait_pyids:
+                    other = reachable_types[trait_pyid]
+                    assert isinstance(other, Trait)
+                    write(f"impl Is{other.pyid} for Some{trait.pyid} {{}}")
+                # write(f"impl Is{trait.pyid} for Some{trait.pyid} {{}}")
+                write(f"impl BpyStruct for Some{trait.pyid} {{")
+                write(f"    const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
+                write(f"    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {{")
+                # TODO unwraps
+                write(f"        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());")
+                for impl in sorted(trait.concrete_impl_pyids):
+                    write(f"        if typ == {impl}::PYTHON_TYPE {{")
+                    write(f"            return Self::{impl}({impl}::unchecked_from_py_any(raw));")
+                    write(f"        }}")
+                write(f"        panic!();")
+                write(f"    }}")
+                write(f"    fn to_py_any(&self) -> &Py<PyAny> {{")
+                write(f"        match self {{")
+                for impl in sorted(trait.concrete_impl_pyids):
+                    write(f"            Self::{impl}(x) => x.to_py_any(),")
+                write(f"        }}")
+                write(f"    }}")
+                write(f"}}")
                 write(f"impl ToPyObject for Some{trait.pyid} {{")
                 write(f"    fn to_object(&self, py: Python<'_>) -> PyObject {{")
                 write(f"        match self {{")
@@ -1396,7 +1427,7 @@ def generate(file: Optional[TextIO]) -> None:
         elif isinstance(ty, Collection):
             collection = ty
             # write collection traits
-            item_name = collection.item_type.pyid
+            item_name = substitute_item_type_directed_pair(collection.item_type.pyid)
             if collection.collection_type is None:
                 struct_name = "BpyPropCollection<" + item_name + ">"
             else:
