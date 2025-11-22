@@ -183,17 +183,6 @@ OBJECT_MODIFIER_PAIR = TypeDirectedPair(
     ],
 )
 
-NODE_TREES_NEW_PAIR = TypeDirectedPair(
-    trait_type="NodeTree",
-    items_type="BlendDataNodeTreesNewType",
-    items=[
-        TypeDirectedItem("CompositorNodeTree", "CompositorNodeTree"),
-        TypeDirectedItem("GeometryNodeTree", "GeometryNodeTree"),
-        TypeDirectedItem("ShaderNodeTree", "ShaderNodeTree"),
-        TypeDirectedItem("TextureNodeTree", "TextureNodeTree"),
-    ],
-)
-
 OBJECT_CONSTRAINT_NEW_PAIR = TypeDirectedPair(
     trait_type="Constraint",
     items_type="ConstraintTypeItems",
@@ -234,7 +223,6 @@ TYPE_DIRECTED_PAIRS: List[TypeDirectedPair] = [
     CURVE_PAIR,
     LIGHT_PAIR,
     OBJECT_MODIFIER_PAIR,
-    NODE_TREES_NEW_PAIR,
     OBJECT_CONSTRAINT_NEW_PAIR,
 ]
 
@@ -573,19 +561,6 @@ for ptr in extra_enums:
     enum_by_ptr[ptr] = Enum(ptr, rs_name, items)
 
 # hack some 'DUMMY' enums into useful ones
-for ptr in enum_by_ptr:
-    enum = enum_by_ptr[ptr]
-    if enum.rs_name == "BlendDataNodeTreesNewType":
-        enum.items = [
-            EnumItem("CompositorNodeTree", is_already_camel_case=True),
-            EnumItem("GeometryNodeTree", is_already_camel_case=True),
-            EnumItem("ShaderNodeTree", is_already_camel_case=True),
-            EnumItem("TextureNodeTree", is_already_camel_case=True),
-        ]
-        break
-else:
-    raise NotImplementedError("missing BlendDataNodeTreesNewType")
-
 for ptr in enum_by_ptr:
     enum = enum_by_ptr[ptr]
     if enum.rs_name == "ColorManagedViewSettingsViewTransform":
