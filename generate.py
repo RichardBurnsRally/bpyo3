@@ -898,12 +898,8 @@ for node_type in NODE_TYPES:
     super_node_name = f"{node_type}Node"
     super_node = class_by_pyid[super_node_name]
     node_tree_type = f"{node_type}NodeTree"
-    # Make or find an approprite node tree
-    if node_type == "Compositor":
-        bpy.context.scene.use_nodes = True
-        node_tree = bpy.context.scene.node_tree
-    else:
-        node_tree = bpy.data.node_groups.new(node_tree_type, node_tree_type)
+    # Make an approprite node tree
+    node_tree = bpy.data.node_groups.new(node_tree_type, node_tree_type)
     # Collect concrete node classes
     concrete_nodes = []
     for node_type in super_node.concrete_impl_pyids:
