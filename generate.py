@@ -784,14 +784,13 @@ nodes.functions = [f for f in nodes.functions if f.pyid != "new"]
 # TODO save the old one for below
 
 # Make concrete versions for each
-NODE_TYPES: List[str] = ["Compositor", "Geometry", "Shader", "Texture"]
+NODE_TYPES: List[str] = ["Compositor", "Geometry", "Shader"]
 
 NODE_SUB_TYPES: Dict[str, List[str]] = {
     # So-called 'Function' nodes can be used in geometry node trees
     "Compositor": ["NodeGroupInput", "NodeGroupOutput"],
     "Geometry": ["FunctionNode", "NodeGroupInput", "NodeGroupOutput"],
     "Shader": ["NodeGroupInput", "NodeGroupOutput"],
-    "Texture": ["NodeGroupInput", "NodeGroupOutput"],
 }
 
 for node_type in NODE_TYPES:
