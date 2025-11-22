@@ -893,6 +893,13 @@ for node_type in NODE_TYPES:
 node_socket_standard = class_by_pyid["NodeSocketStandard"]
 node_socket_pyids = set(node_socket_standard.concrete_impl_pyids)
 
+# Some nodes can't be created directly and defer to other types of nodes, seems
+# like a blender bug. Probably part of the big node unification?
+def fixup_awkward_node_types(node_type):
+    if node_type == "CompositorNodeGamma":
+        return "ShaderNodeGamma"
+    return node_type
+
 for node_type in NODE_TYPES:
     super_node_name = f"{node_type}Node"
     super_node = class_by_pyid[super_node_name]
@@ -911,6 +918,7 @@ for node_type in NODE_TYPES:
     # Handle each node type for that node tree
     for node_type in concrete_nodes:
         # Make the node
+        node_type = fixup_awkward_node_types(node_type)
         node = node_tree.nodes.new(node_type)
         # Pull socket information about the node
         def collect_sockets(node_sockets) -> Dict[str, List[SocketInfo]]:

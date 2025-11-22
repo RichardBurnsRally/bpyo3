@@ -289989,15 +289989,15 @@ impl IsBpyPropCollection for AttributeGroupMesh {
     type Item = SomeAttribute;
 }
 
+impl IsBpyPropCollection for AttributeGroupPointCloud {
+    type Item = SomeAttribute;
+}
+
 impl IsBpyPropCollection for AttributeGroupGreasePencil {
     type Item = SomeAttribute;
 }
 
 impl IsBpyPropCollection for AttributeGroupGreasePencilDrawing {
-    type Item = SomeAttribute;
-}
-
-impl IsBpyPropCollection for AttributeGroupPointCloud {
     type Item = SomeAttribute;
 }
 
