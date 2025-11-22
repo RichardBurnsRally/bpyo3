@@ -471,6 +471,7 @@ def type_sort_key(x: SomeType):
 def snake_case_to_camel_case(s: str) -> str:
     if s[0].isdigit():
         s = "N" + s
+    s = s.replace(" ", "_").replace(".", "_").replace("@", "_")
     return "".join(map(lambda x: x.title(), s.split("_")))
 
 import re
