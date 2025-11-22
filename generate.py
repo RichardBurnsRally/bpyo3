@@ -1292,7 +1292,7 @@ def generate(file: Optional[TextIO]) -> None:
         write()
 
     def write_struct(trait: Trait) -> None:
-        write(f"#[derive(Clone)]")
+        write(f"#[derive(Clone, Debug)]")
         write(f"pub struct {trait.pyid}(pub Py<PyAny>);")
         impl_struct(trait)
         for trait_pyid in trait.trait_pyids:
