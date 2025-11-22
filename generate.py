@@ -6,7 +6,7 @@ from collections import OrderedDict
 
 import bpy  # type: ignore
 import _bpy  # type: ignore
-import rna_info  # type: ignore
+import _rna_info  # type: ignore
 
 RUST_KEYWORDS: Set[str] = set([
     "as",
@@ -479,7 +479,7 @@ camel_pattern = re.compile(r"(?<!^)(?=[A-Z])")
 def camel_case_to_snake_case(s: str) -> str:
     return camel_pattern.sub('_', s).lower()
 
-def py_prim_type(prop: rna_info.InfoPropertyRNA) -> Optional[Prim]:
+def py_prim_type(prop: _rna_info.InfoPropertyRNA) -> Optional[Prim]:
     ty = None
     if prop.type == "boolean":
         ty = PrimBool()
@@ -499,7 +499,7 @@ def py_prim_type(prop: rna_info.InfoPropertyRNA) -> Optional[Prim]:
 ################################################################################
 
 # Structs
-py_structs, py_funcs, py_ops, py_props = rna_info.BuildRNAInfo()
+py_structs, py_funcs, py_ops, py_props = _rna_info.BuildRNAInfo()
 
 #Enums
 enum_by_ptr: Dict[int, Enum] = dict()
@@ -661,7 +661,7 @@ for id in subclasses_by_pyid:
 
 collection_target_pyids: Set[str] = set()
 
-def determine_prop_type(prop: rna_info.InfoPropertyRNA) -> SomeType:
+def determine_prop_type(prop: _rna_info.InfoPropertyRNA) -> SomeType:
     prim_type = py_prim_type(prop)
     if prim_type is not None:
         return prim_type
