@@ -2,6 +2,7 @@ from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Set, TextIO, Tuple, Union
+from types import MethodType
 from collections import OrderedDict
 
 import bpy  # type: ignore
@@ -728,6 +729,20 @@ def make_func_type_directed(
         if override is not None:
             return override
 
+
+def pyfunc_is_inherited_method(py_func, identifier):
+    assert type(py_func) == MethodType
+    # Exclude Mix-in classes (after the first), because these don't get their own documentation.
+    cls = py_func.__self__
+    if (py_func_base := getattr(cls.__base__, identifier, None)) is not None:  # type: ignore
+        if type(py_func_base) == MethodType:
+            if py_func.__func__ == py_func_base.__func__:
+                return True
+        elif type(py_func_base) == bpy.types.bpy_func:
+            return True
+    return False
+
+
 # fill functions
 def fill_functions(trait: Trait) -> None:
     py_struct = py_struct_by_identifier[trait.pyid]
@@ -760,6 +775,50 @@ def fill_functions(trait: Trait) -> None:
         )
         func.type_directed_override = make_func_type_directed(func)
         trait.functions.append(func)
+    # there are also functions under this which don't exist in the regular
+    # functions list
+    for identifier, py_func in py_struct.get_py_functions():
+        if type(py_func) == MethodType:
+            # Including methods means every operators "poll" function example
+            # would be listed in documentation which isn't useful.
+            #
+            # However, excluding all of them is also incorrect as it means class methods defined
+            # in `_bpy_types.py` for example are excluded, making some utility functions entirely hidden.
+            if (bl_rna := getattr(py_func.__self__, "bl_rna", None)) is not None:
+                if bl_rna.functions.get(identifier) is not None:
+                    continue
+            del bl_rna
+
+            # Only inline the method if it's not inherited from another class.
+            if pyfunc_is_inherited_method(py_func, identifier):
+                continue
+
+        import inspect
+        signature = inspect.signature(py_func)
+        arg_str = str(signature)
+
+        if not (arg_str.startswith("(self, ") or arg_str == "(self)"):
+            continue
+
+        arg_str = "()" if (arg_str == "(self)") else ("(" + arg_str[7:])
+        if arg_str == "()":
+            used_functions = set()
+            for f in trait.functions:
+                used_functions.add(f.pyid)
+            for p in trait.props:
+                used_functions.add(f"get_{p.pyid}")
+                used_functions.add(f"set_{p.pyid}")
+            if py_func.__name__ in used_functions:
+                continue
+            func = Function(
+                pyid=py_func.__name__,
+                args=[],
+                return_types=[],
+                type_directed_override=None,
+            )
+            trait.functions.append(func)
+
+
 
 for trait in class_by_pyid.values():
     fill_functions(trait)
@@ -773,6 +832,32 @@ for prop in class_by_pyid["DepsgraphObjectInstance"].props:
     if prop.pyid != "instance_object":
         continue
     prop.nullable = True
+
+# InlineShaderNodes is special for some reason: it doesn't appear in the bpy.types stuff
+# https://projects.blender.org/blender/blender/src/commit/4961ed3befbd723cfa8c5dbc1f0f18ba39a9be7b/doc/python_api/sphinx_doc_gen.py#L2192
+inline_shader_nodes = Trait(
+    pyid="InlineShaderNodes",
+    supertrait_pyid=None,
+    concrete_impl_pyids=[],
+    trait_pyids=["InlineShaderNodes"],
+    props=[
+        Prop(
+            pyid="node_tree",
+            read_only=True,
+            nullable=False,
+            prop_type=class_by_pyid["NodeTree"],
+        )],
+    functions=[],
+)
+class_by_pyid["InlineShaderNodes"] = inline_shader_nodes
+# And fix the function to get it...
+for func in class_by_pyid["Material"].functions:
+    if func.pyid != "inline_shader_nodes":
+        continue
+    func.return_types = [ReturnType(typ=inline_shader_nodes, is_never_none=True)]
+    break
+else:
+    raise AssertionError("Missing inline_shader_nodes")
 
 # 1. make 'Nodes.new' type directed:
 # FROM > Nodes.new(typ_: &str) -> SomeNode;
