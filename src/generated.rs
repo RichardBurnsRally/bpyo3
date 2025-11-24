@@ -49941,7 +49941,7 @@ impl BpyPropCollectionTarget for SetAOVTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AOV(pub Py<PyAny>);
 impl BpyStruct for AOV {
     const PYTHON_TYPE: &'static str = "AOV";
@@ -50006,7 +50006,7 @@ pub trait IsAOV: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AOVs(pub Py<PyAny>);
 impl BpyStruct for AOVs {
     const PYTHON_TYPE: &'static str = "AOVs";
@@ -50200,7 +50200,7 @@ impl BpyPropCollectionTarget for SetActionTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Action(pub Py<PyAny>);
 impl BpyStruct for Action {
     const PYTHON_TYPE: &'static str = "Action";
@@ -50418,7 +50418,7 @@ impl BpyPropCollectionTarget for SetActionChannelbagTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionChannelbag(pub Py<PyAny>);
 impl BpyStruct for ActionChannelbag {
     const PYTHON_TYPE: &'static str = "ActionChannelbag";
@@ -50474,7 +50474,7 @@ pub trait IsActionChannelbag: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionChannelbagFCurves(pub Py<PyAny>);
 impl BpyStruct for ActionChannelbagFCurves {
     const PYTHON_TYPE: &'static str = "ActionChannelbagFCurves";
@@ -50606,7 +50606,7 @@ pub trait IsActionChannelbagFCurves: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionChannelbagGroups(pub Py<PyAny>);
 impl BpyStruct for ActionChannelbagGroups {
     const PYTHON_TYPE: &'static str = "ActionChannelbagGroups";
@@ -50664,7 +50664,7 @@ pub trait IsActionChannelbagGroups: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionChannelbags(pub Py<PyAny>);
 impl BpyStruct for ActionChannelbags {
     const PYTHON_TYPE: &'static str = "ActionChannelbags";
@@ -50722,7 +50722,7 @@ pub trait IsActionChannelbags: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionConstraint(pub Py<PyAny>);
 impl BpyStruct for ActionConstraint {
     const PYTHON_TYPE: &'static str = "ActionConstraint";
@@ -51054,7 +51054,7 @@ impl BpyPropCollectionTarget for SetActionGroupTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionGroup(pub Py<PyAny>);
 impl BpyStruct for ActionGroup {
     const PYTHON_TYPE: &'static str = "ActionGroup";
@@ -51192,7 +51192,7 @@ pub trait IsActionGroup: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionKeyframeStrip(pub Py<PyAny>);
 impl BpyStruct for ActionKeyframeStrip {
     const PYTHON_TYPE: &'static str = "ActionKeyframeStrip";
@@ -51300,7 +51300,7 @@ impl BpyPropCollectionTarget for SetActionLayerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionLayer(pub Py<PyAny>);
 impl BpyStruct for ActionLayer {
     const PYTHON_TYPE: &'static str = "ActionLayer";
@@ -51349,7 +51349,7 @@ pub trait IsActionLayer: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionLayers(pub Py<PyAny>);
 impl BpyStruct for ActionLayers {
     const PYTHON_TYPE: &'static str = "ActionLayers";
@@ -51407,7 +51407,7 @@ pub trait IsActionLayers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionPoseMarkers(pub Py<PyAny>);
 impl BpyStruct for ActionPoseMarkers {
     const PYTHON_TYPE: &'static str = "ActionPoseMarkers";
@@ -51573,7 +51573,7 @@ impl BpyPropCollectionTarget for SetActionSlotTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionSlot(pub Py<PyAny>);
 impl BpyStruct for ActionSlot {
     const PYTHON_TYPE: &'static str = "ActionSlot";
@@ -51700,7 +51700,7 @@ pub trait IsActionSlot: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionSlots(pub Py<PyAny>);
 impl BpyStruct for ActionSlots {
     const PYTHON_TYPE: &'static str = "ActionSlots";
@@ -51802,7 +51802,7 @@ impl BpyPropCollectionTarget for SetActionStripTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionStrip(pub Py<PyAny>);
 impl BpyStruct for ActionStrip {
     const PYTHON_TYPE: &'static str = "ActionStrip";
@@ -51875,7 +51875,7 @@ impl<'py> FromPyObject<'py> for SomeActionStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ActionStrips(pub Py<PyAny>);
 impl BpyStruct for ActionStrips {
     const PYTHON_TYPE: &'static str = "ActionStrips";
@@ -51935,7 +51935,7 @@ pub trait IsActionStrips: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AddStrip(pub Py<PyAny>);
 impl BpyStruct for AddStrip {
     const PYTHON_TYPE: &'static str = "AddStrip";
@@ -52028,7 +52028,7 @@ impl BpyPropCollectionTarget for SetAddonTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Addon(pub Py<PyAny>);
 impl BpyStruct for Addon {
     const PYTHON_TYPE: &'static str = "Addon";
@@ -52077,7 +52077,7 @@ pub trait IsAddon: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AddonPreferences(pub Py<PyAny>);
 impl BpyStruct for AddonPreferences {
     const PYTHON_TYPE: &'static str = "AddonPreferences";
@@ -52198,7 +52198,7 @@ impl<'py> FromPyObject<'py> for SomeAddonPreferences {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Addons(pub Py<PyAny>);
 impl BpyStruct for Addons {
     const PYTHON_TYPE: &'static str = "Addons";
@@ -52230,7 +52230,7 @@ impl Addons {
 pub trait IsAddons: BpyStruct {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AdjustmentStrip(pub Py<PyAny>);
 impl BpyStruct for AdjustmentStrip {
     const PYTHON_TYPE: &'static str = "AdjustmentStrip";
@@ -52292,7 +52292,7 @@ pub trait IsAdjustmentStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AlphaOverStrip(pub Py<PyAny>);
 impl BpyStruct for AlphaOverStrip {
     const PYTHON_TYPE: &'static str = "AlphaOverStrip";
@@ -52354,7 +52354,7 @@ pub trait IsAlphaOverStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AlphaUnderStrip(pub Py<PyAny>);
 impl BpyStruct for AlphaUnderStrip {
     const PYTHON_TYPE: &'static str = "AlphaUnderStrip";
@@ -52416,7 +52416,7 @@ pub trait IsAlphaUnderStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnimData(pub Py<PyAny>);
 impl BpyStruct for AnimData {
     const PYTHON_TYPE: &'static str = "AnimData";
@@ -52638,7 +52638,7 @@ pub trait IsAnimData: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnimDataDrivers(pub Py<PyAny>);
 impl BpyStruct for AnimDataDrivers {
     const PYTHON_TYPE: &'static str = "AnimDataDrivers";
@@ -52732,7 +52732,7 @@ pub trait IsAnimDataDrivers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnimViz(pub Py<PyAny>);
 impl BpyStruct for AnimViz {
     const PYTHON_TYPE: &'static str = "AnimViz";
@@ -52770,7 +52770,7 @@ pub trait IsAnimViz: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnimVizMotionPaths(pub Py<PyAny>);
 impl BpyStruct for AnimVizMotionPaths {
     const PYTHON_TYPE: &'static str = "AnimVizMotionPaths";
@@ -52982,7 +52982,7 @@ impl BpyPropCollectionTarget for SetAnnotationTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Annotation(pub Py<PyAny>);
 impl BpyStruct for Annotation {
     const PYTHON_TYPE: &'static str = "Annotation";
@@ -53092,7 +53092,7 @@ impl BpyPropCollectionTarget for SetAnnotationFrameTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnnotationFrame(pub Py<PyAny>);
 impl BpyStruct for AnnotationFrame {
     const PYTHON_TYPE: &'static str = "AnnotationFrame";
@@ -53152,7 +53152,7 @@ pub trait IsAnnotationFrame: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnnotationFrames(pub Py<PyAny>);
 impl BpyStruct for AnnotationFrames {
     const PYTHON_TYPE: &'static str = "AnnotationFrames";
@@ -53473,7 +53473,7 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnnotationLayer(pub Py<PyAny>);
 impl BpyStruct for AnnotationLayer {
     const PYTHON_TYPE: &'static str = "AnnotationLayer";
@@ -53688,7 +53688,7 @@ pub trait IsAnnotationLayer: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnnotationLayers(pub Py<PyAny>);
 impl BpyStruct for AnnotationLayers {
     const PYTHON_TYPE: &'static str = "AnnotationLayers";
@@ -53803,7 +53803,7 @@ impl BpyPropCollectionTarget for SetAnnotationStrokeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnnotationStroke(pub Py<PyAny>);
 impl BpyStruct for AnnotationStroke {
     const PYTHON_TYPE: &'static str = "AnnotationStroke";
@@ -53894,7 +53894,7 @@ impl BpyPropCollectionTarget for SetAnnotationStrokePointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnnotationStrokePoint(pub Py<PyAny>);
 impl BpyStruct for AnnotationStrokePoint {
     const PYTHON_TYPE: &'static str = "AnnotationStrokePoint";
@@ -53937,7 +53937,7 @@ pub trait IsAnnotationStrokePoint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AnyType(pub Py<PyAny>);
 impl BpyStruct for AnyType {
     const PYTHON_TYPE: &'static str = "AnyType";
@@ -54048,7 +54048,7 @@ impl BpyPropCollectionTarget for SetAreaTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Area(pub Py<PyAny>);
 impl BpyStruct for Area {
     const PYTHON_TYPE: &'static str = "Area";
@@ -54173,7 +54173,7 @@ pub trait IsArea: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AreaLight(pub Py<PyAny>);
 impl BpyStruct for AreaLight {
     const PYTHON_TYPE: &'static str = "AreaLight";
@@ -54337,9 +54337,20 @@ pub trait IsAreaLight: IsLight {
             self.to_py_any().setattr(py, "spread", v.to_object(py))
         })
     }
+    fn inline_shader_nodes(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "inline_shader_nodes", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AreaSpaces(pub Py<PyAny>);
 impl BpyStruct for AreaSpaces {
     const PYTHON_TYPE: &'static str = "AreaSpaces";
@@ -54505,7 +54516,7 @@ impl BpyPropCollectionTarget for SetArmatureTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Armature(pub Py<PyAny>);
 impl BpyStruct for Armature {
     const PYTHON_TYPE: &'static str = "Armature";
@@ -54691,7 +54702,7 @@ pub trait IsArmature: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ArmatureBones(pub Py<PyAny>);
 impl BpyStruct for ArmatureBones {
     const PYTHON_TYPE: &'static str = "ArmatureBones";
@@ -54734,7 +54745,7 @@ pub trait IsArmatureBones: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ArmatureConstraint(pub Py<PyAny>);
 impl BpyStruct for ArmatureConstraint {
     const PYTHON_TYPE: &'static str = "ArmatureConstraint";
@@ -54806,7 +54817,7 @@ pub trait IsArmatureConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ArmatureConstraintTargets(pub Py<PyAny>);
 impl BpyStruct for ArmatureConstraintTargets {
     const PYTHON_TYPE: &'static str = "ArmatureConstraintTargets";
@@ -54873,7 +54884,7 @@ pub trait IsArmatureConstraintTargets: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ArmatureEditBones(pub Py<PyAny>);
 impl BpyStruct for ArmatureEditBones {
     const PYTHON_TYPE: &'static str = "ArmatureEditBones";
@@ -54942,7 +54953,7 @@ pub trait IsArmatureEditBones: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ArmatureModifier(pub Py<PyAny>);
 impl BpyStruct for ArmatureModifier {
     const PYTHON_TYPE: &'static str = "ArmatureModifier";
@@ -55052,7 +55063,7 @@ pub trait IsArmatureModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ArrayModifier(pub Py<PyAny>);
 impl BpyStruct for ArrayModifier {
     const PYTHON_TYPE: &'static str = "ArrayModifier";
@@ -55272,7 +55283,7 @@ pub trait IsArrayModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AssetLibraryCollection(pub Py<PyAny>);
 impl BpyStruct for AssetLibraryCollection {
     const PYTHON_TYPE: &'static str = "AssetLibraryCollection";
@@ -55304,7 +55315,7 @@ impl AssetLibraryCollection {
 pub trait IsAssetLibraryCollection: BpyStruct {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AssetMetaData(pub Py<PyAny>);
 impl BpyStruct for AssetMetaData {
     const PYTHON_TYPE: &'static str = "AssetMetaData";
@@ -55414,7 +55425,7 @@ pub trait IsAssetMetaData: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AssetRepresentation(pub Py<PyAny>);
 impl BpyStruct for AssetRepresentation {
     const PYTHON_TYPE: &'static str = "AssetRepresentation";
@@ -55513,7 +55524,7 @@ impl BpyPropCollectionTarget for SetAssetTagTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AssetTag(pub Py<PyAny>);
 impl BpyStruct for AssetTag {
     const PYTHON_TYPE: &'static str = "AssetTag";
@@ -55556,7 +55567,7 @@ pub trait IsAssetTag: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AssetTags(pub Py<PyAny>);
 impl BpyStruct for AssetTags {
     const PYTHON_TYPE: &'static str = "AssetTags";
@@ -55618,7 +55629,7 @@ pub trait IsAssetTags: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AssetWeakReference(pub Py<PyAny>);
 impl BpyStruct for AssetWeakReference {
     const PYTHON_TYPE: &'static str = "AssetWeakReference";
@@ -55716,7 +55727,7 @@ impl BpyPropCollectionTarget for SetSomeAttributeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Attribute(pub Py<PyAny>);
 impl BpyStruct for Attribute {
     const PYTHON_TYPE: &'static str = "Attribute";
@@ -55908,7 +55919,7 @@ impl<'py> FromPyObject<'py> for SomeAttribute {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AttributeGroupCurves(pub Py<PyAny>);
 impl BpyStruct for AttributeGroupCurves {
     const PYTHON_TYPE: &'static str = "AttributeGroupCurves";
@@ -56004,7 +56015,7 @@ pub trait IsAttributeGroupCurves: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AttributeGroupGreasePencil(pub Py<PyAny>);
 impl BpyStruct for AttributeGroupGreasePencil {
     const PYTHON_TYPE: &'static str = "AttributeGroupGreasePencil";
@@ -56100,7 +56111,7 @@ pub trait IsAttributeGroupGreasePencil: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AttributeGroupGreasePencilDrawing(pub Py<PyAny>);
 impl BpyStruct for AttributeGroupGreasePencilDrawing {
     const PYTHON_TYPE: &'static str = "AttributeGroupGreasePencilDrawing";
@@ -56196,7 +56207,7 @@ pub trait IsAttributeGroupGreasePencilDrawing: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AttributeGroupMesh(pub Py<PyAny>);
 impl BpyStruct for AttributeGroupMesh {
     const PYTHON_TYPE: &'static str = "AttributeGroupMesh";
@@ -56347,7 +56358,7 @@ pub trait IsAttributeGroupMesh: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct AttributeGroupPointCloud(pub Py<PyAny>);
 impl BpyStruct for AttributeGroupPointCloud {
     const PYTHON_TYPE: &'static str = "AttributeGroupPointCloud";
@@ -56443,7 +56454,7 @@ pub trait IsAttributeGroupPointCloud: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Available(pub Py<PyAny>);
 impl BpyStruct for Available {
     const PYTHON_TYPE: &'static str = "Available";
@@ -56476,7 +56487,7 @@ impl Available {
 pub trait IsAvailable: IsKeyingSetInfo {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BakeSettings(pub Py<PyAny>);
 impl BpyStruct for BakeSettings {
     const PYTHON_TYPE: &'static str = "BakeSettings";
@@ -56861,7 +56872,7 @@ pub trait IsBakeSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BatchRenameAction(pub Py<PyAny>);
 impl BpyStruct for BatchRenameAction {
     const PYTHON_TYPE: &'static str = "BatchRenameAction";
@@ -57037,7 +57048,7 @@ pub trait IsBatchRenameAction: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BevelModifier(pub Py<PyAny>);
 impl BpyStruct for BevelModifier {
     const PYTHON_TYPE: &'static str = "BevelModifier";
@@ -57523,7 +57534,7 @@ impl BpyPropCollectionTarget for SetBezierSplinePointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BezierSplinePoint(pub Py<PyAny>);
 impl BpyStruct for BezierSplinePoint {
     const PYTHON_TYPE: &'static str = "BezierSplinePoint";
@@ -57738,7 +57749,7 @@ impl BpyPropCollectionTarget for SetBlExtDummyGroupTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlExtDummyGroup(pub Py<PyAny>);
 impl BpyStruct for BlExtDummyGroup {
     const PYTHON_TYPE: &'static str = "BlExtDummyGroup";
@@ -57793,7 +57804,7 @@ pub trait IsBlExtDummyGroup: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendData(pub Py<PyAny>);
 impl BpyStruct for BlendData {
     const PYTHON_TYPE: &'static str = "BlendData";
@@ -58113,7 +58124,7 @@ pub trait IsBlendData: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataActions(pub Py<PyAny>);
 impl BpyStruct for BlendDataActions {
     const PYTHON_TYPE: &'static str = "BlendDataActions";
@@ -58196,7 +58207,7 @@ pub trait IsBlendDataActions: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataAnnotations(pub Py<PyAny>);
 impl BpyStruct for BlendDataAnnotations {
     const PYTHON_TYPE: &'static str = "BlendDataAnnotations";
@@ -58279,7 +58290,7 @@ pub trait IsBlendDataAnnotations: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataArmatures(pub Py<PyAny>);
 impl BpyStruct for BlendDataArmatures {
     const PYTHON_TYPE: &'static str = "BlendDataArmatures";
@@ -58362,7 +58373,7 @@ pub trait IsBlendDataArmatures: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataBrushes(pub Py<PyAny>);
 impl BpyStruct for BlendDataBrushes {
     const PYTHON_TYPE: &'static str = "BlendDataBrushes";
@@ -58462,7 +58473,7 @@ pub trait IsBlendDataBrushes: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataCacheFiles(pub Py<PyAny>);
 impl BpyStruct for BlendDataCacheFiles {
     const PYTHON_TYPE: &'static str = "BlendDataCacheFiles";
@@ -58507,7 +58518,7 @@ pub trait IsBlendDataCacheFiles: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataCameras(pub Py<PyAny>);
 impl BpyStruct for BlendDataCameras {
     const PYTHON_TYPE: &'static str = "BlendDataCameras";
@@ -58590,7 +58601,7 @@ pub trait IsBlendDataCameras: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataCollections(pub Py<PyAny>);
 impl BpyStruct for BlendDataCollections {
     const PYTHON_TYPE: &'static str = "BlendDataCollections";
@@ -58673,7 +58684,7 @@ pub trait IsBlendDataCollections: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataCurves(pub Py<PyAny>);
 impl BpyStruct for BlendDataCurves {
     const PYTHON_TYPE: &'static str = "BlendDataCurves";
@@ -58757,7 +58768,7 @@ pub trait IsBlendDataCurves: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataFonts(pub Py<PyAny>);
 impl BpyStruct for BlendDataFonts {
     const PYTHON_TYPE: &'static str = "BlendDataFonts";
@@ -58844,7 +58855,7 @@ pub trait IsBlendDataFonts: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataGreasePencilsV3(pub Py<PyAny>);
 impl BpyStruct for BlendDataGreasePencilsV3 {
     const PYTHON_TYPE: &'static str = "BlendDataGreasePencilsV3";
@@ -58927,7 +58938,7 @@ pub trait IsBlendDataGreasePencilsV3: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataHairCurves(pub Py<PyAny>);
 impl BpyStruct for BlendDataHairCurves {
     const PYTHON_TYPE: &'static str = "BlendDataHairCurves";
@@ -59010,7 +59021,7 @@ pub trait IsBlendDataHairCurves: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataImages(pub Py<PyAny>);
 impl BpyStruct for BlendDataImages {
     const PYTHON_TYPE: &'static str = "BlendDataImages";
@@ -59134,7 +59145,7 @@ pub trait IsBlendDataImages: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataLattices(pub Py<PyAny>);
 impl BpyStruct for BlendDataLattices {
     const PYTHON_TYPE: &'static str = "BlendDataLattices";
@@ -59217,7 +59228,7 @@ pub trait IsBlendDataLattices: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataLibraries(pub Py<PyAny>);
 impl BpyStruct for BlendDataLibraries {
     const PYTHON_TYPE: &'static str = "BlendDataLibraries";
@@ -59287,7 +59298,7 @@ pub trait IsBlendDataLibraries: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataLights(pub Py<PyAny>);
 impl BpyStruct for BlendDataLights {
     const PYTHON_TYPE: &'static str = "BlendDataLights";
@@ -59371,7 +59382,7 @@ pub trait IsBlendDataLights: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataLineStyles(pub Py<PyAny>);
 impl BpyStruct for BlendDataLineStyles {
     const PYTHON_TYPE: &'static str = "BlendDataLineStyles";
@@ -59454,7 +59465,7 @@ pub trait IsBlendDataLineStyles: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataMasks(pub Py<PyAny>);
 impl BpyStruct for BlendDataMasks {
     const PYTHON_TYPE: &'static str = "BlendDataMasks";
@@ -59537,7 +59548,7 @@ pub trait IsBlendDataMasks: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataMaterials(pub Py<PyAny>);
 impl BpyStruct for BlendDataMaterials {
     const PYTHON_TYPE: &'static str = "BlendDataMaterials";
@@ -59646,7 +59657,7 @@ pub trait IsBlendDataMaterials: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataMeshes(pub Py<PyAny>);
 impl BpyStruct for BlendDataMeshes {
     const PYTHON_TYPE: &'static str = "BlendDataMeshes";
@@ -59750,7 +59761,7 @@ pub trait IsBlendDataMeshes: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataMetaBalls(pub Py<PyAny>);
 impl BpyStruct for BlendDataMetaBalls {
     const PYTHON_TYPE: &'static str = "BlendDataMetaBalls";
@@ -59833,7 +59844,7 @@ pub trait IsBlendDataMetaBalls: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataMovieClips(pub Py<PyAny>);
 impl BpyStruct for BlendDataMovieClips {
     const PYTHON_TYPE: &'static str = "BlendDataMovieClips";
@@ -59920,7 +59931,7 @@ pub trait IsBlendDataMovieClips: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataNodeTrees(pub Py<PyAny>);
 impl BpyStruct for BlendDataNodeTrees {
     const PYTHON_TYPE: &'static str = "BlendDataNodeTrees";
@@ -60005,7 +60016,7 @@ pub trait IsBlendDataNodeTrees: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataObjects(pub Py<PyAny>);
 impl BpyStruct for BlendDataObjects {
     const PYTHON_TYPE: &'static str = "BlendDataObjects";
@@ -60090,7 +60101,7 @@ pub trait IsBlendDataObjects: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataPaintCurves(pub Py<PyAny>);
 impl BpyStruct for BlendDataPaintCurves {
     const PYTHON_TYPE: &'static str = "BlendDataPaintCurves";
@@ -60135,7 +60146,7 @@ pub trait IsBlendDataPaintCurves: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataPalettes(pub Py<PyAny>);
 impl BpyStruct for BlendDataPalettes {
     const PYTHON_TYPE: &'static str = "BlendDataPalettes";
@@ -60218,7 +60229,7 @@ pub trait IsBlendDataPalettes: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataParticles(pub Py<PyAny>);
 impl BpyStruct for BlendDataParticles {
     const PYTHON_TYPE: &'static str = "BlendDataParticles";
@@ -60301,7 +60312,7 @@ pub trait IsBlendDataParticles: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataPointClouds(pub Py<PyAny>);
 impl BpyStruct for BlendDataPointClouds {
     const PYTHON_TYPE: &'static str = "BlendDataPointClouds";
@@ -60384,7 +60395,7 @@ pub trait IsBlendDataPointClouds: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataProbes(pub Py<PyAny>);
 impl BpyStruct for BlendDataProbes {
     const PYTHON_TYPE: &'static str = "BlendDataProbes";
@@ -60469,7 +60480,7 @@ pub trait IsBlendDataProbes: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataScenes(pub Py<PyAny>);
 impl BpyStruct for BlendDataScenes {
     const PYTHON_TYPE: &'static str = "BlendDataScenes";
@@ -60544,7 +60555,7 @@ pub trait IsBlendDataScenes: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataScreens(pub Py<PyAny>);
 impl BpyStruct for BlendDataScreens {
     const PYTHON_TYPE: &'static str = "BlendDataScreens";
@@ -60589,7 +60600,7 @@ pub trait IsBlendDataScreens: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataSounds(pub Py<PyAny>);
 impl BpyStruct for BlendDataSounds {
     const PYTHON_TYPE: &'static str = "BlendDataSounds";
@@ -60676,7 +60687,7 @@ pub trait IsBlendDataSounds: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataSpeakers(pub Py<PyAny>);
 impl BpyStruct for BlendDataSpeakers {
     const PYTHON_TYPE: &'static str = "BlendDataSpeakers";
@@ -60759,7 +60770,7 @@ pub trait IsBlendDataSpeakers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataTexts(pub Py<PyAny>);
 impl BpyStruct for BlendDataTexts {
     const PYTHON_TYPE: &'static str = "BlendDataTexts";
@@ -60859,7 +60870,7 @@ pub trait IsBlendDataTexts: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataTextures(pub Py<PyAny>);
 impl BpyStruct for BlendDataTextures {
     const PYTHON_TYPE: &'static str = "BlendDataTextures";
@@ -60944,7 +60955,7 @@ pub trait IsBlendDataTextures: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataVolumes(pub Py<PyAny>);
 impl BpyStruct for BlendDataVolumes {
     const PYTHON_TYPE: &'static str = "BlendDataVolumes";
@@ -61027,7 +61038,7 @@ pub trait IsBlendDataVolumes: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataWindowManagers(pub Py<PyAny>);
 impl BpyStruct for BlendDataWindowManagers {
     const PYTHON_TYPE: &'static str = "BlendDataWindowManagers";
@@ -61072,7 +61083,7 @@ pub trait IsBlendDataWindowManagers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataWorkSpaces(pub Py<PyAny>);
 impl BpyStruct for BlendDataWorkSpaces {
     const PYTHON_TYPE: &'static str = "BlendDataWorkSpaces";
@@ -61117,7 +61128,7 @@ pub trait IsBlendDataWorkSpaces: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendDataWorlds(pub Py<PyAny>);
 impl BpyStruct for BlendDataWorlds {
     const PYTHON_TYPE: &'static str = "BlendDataWorlds";
@@ -61200,7 +61211,7 @@ pub trait IsBlendDataWorlds: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendFileColorspace(pub Py<PyAny>);
 impl BpyStruct for BlendFileColorspace {
     const PYTHON_TYPE: &'static str = "BlendFileColorspace";
@@ -61250,7 +61261,7 @@ pub trait IsBlendFileColorspace: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BlendTexture(pub Py<PyAny>);
 impl BpyStruct for BlendTexture {
     const PYTHON_TYPE: &'static str = "BlendTexture";
@@ -61371,7 +61382,7 @@ impl BpyPropCollectionTarget for SetBoidRuleTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoidRule(pub Py<PyAny>);
 impl BpyStruct for BoidRule {
     const PYTHON_TYPE: &'static str = "BoidRule";
@@ -61512,7 +61523,7 @@ impl<'py> FromPyObject<'py> for SomeBoidRule {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoidRuleAverageSpeed(pub Py<PyAny>);
 impl BpyStruct for BoidRuleAverageSpeed {
     const PYTHON_TYPE: &'static str = "BoidRuleAverageSpeed";
@@ -61578,7 +61589,7 @@ pub trait IsBoidRuleAverageSpeed: IsBoidRule {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoidRuleAvoid(pub Py<PyAny>);
 impl BpyStruct for BoidRuleAvoid {
     const PYTHON_TYPE: &'static str = "BoidRuleAvoid";
@@ -61644,7 +61655,7 @@ pub trait IsBoidRuleAvoid: IsBoidRule {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoidRuleAvoidCollision(pub Py<PyAny>);
 impl BpyStruct for BoidRuleAvoidCollision {
     const PYTHON_TYPE: &'static str = "BoidRuleAvoidCollision";
@@ -61710,7 +61721,7 @@ pub trait IsBoidRuleAvoidCollision: IsBoidRule {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoidRuleFight(pub Py<PyAny>);
 impl BpyStruct for BoidRuleFight {
     const PYTHON_TYPE: &'static str = "BoidRuleFight";
@@ -61765,7 +61776,7 @@ pub trait IsBoidRuleFight: IsBoidRule {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoidRuleFollowLeader(pub Py<PyAny>);
 impl BpyStruct for BoidRuleFollowLeader {
     const PYTHON_TYPE: &'static str = "BoidRuleFollowLeader";
@@ -61842,7 +61853,7 @@ pub trait IsBoidRuleFollowLeader: IsBoidRule {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoidRuleGoal(pub Py<PyAny>);
 impl BpyStruct for BoidRuleGoal {
     const PYTHON_TYPE: &'static str = "BoidRuleGoal";
@@ -61897,7 +61908,7 @@ pub trait IsBoidRuleGoal: IsBoidRule {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoidSettings(pub Py<PyAny>);
 impl BpyStruct for BoidSettings {
     const PYTHON_TYPE: &'static str = "BoidSettings";
@@ -62298,7 +62309,7 @@ impl BpyPropCollectionTarget for SetBoidStateTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoidState(pub Py<PyAny>);
 impl BpyStruct for BoidState {
     const PYTHON_TYPE: &'static str = "BoidState";
@@ -62975,7 +62986,7 @@ impl BpyPropCollectionTarget for SetBoneTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Bone(pub Py<PyAny>);
 impl BpyStruct for Bone {
     const PYTHON_TYPE: &'static str = "Bone";
@@ -63702,7 +63713,7 @@ impl BpyPropCollectionTarget for SetBoneCollectionTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoneCollection(pub Py<PyAny>);
 impl BpyStruct for BoneCollection {
     const PYTHON_TYPE: &'static str = "BoneCollection";
@@ -63883,7 +63894,7 @@ pub trait IsBoneCollection: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoneCollectionMemberships(pub Py<PyAny>);
 impl BpyStruct for BoneCollectionMemberships {
     const PYTHON_TYPE: &'static str = "BoneCollectionMemberships";
@@ -63926,7 +63937,7 @@ pub trait IsBoneCollectionMemberships: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoneCollections(pub Py<PyAny>);
 impl BpyStruct for BoneCollections {
     const PYTHON_TYPE: &'static str = "BoneCollections";
@@ -64042,7 +64053,7 @@ pub trait IsBoneCollections: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoneColor(pub Py<PyAny>);
 impl BpyStruct for BoneColor {
     const PYTHON_TYPE: &'static str = "BoneColor";
@@ -64097,7 +64108,7 @@ pub trait IsBoneColor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoolAttribute(pub Py<PyAny>);
 impl BpyStruct for BoolAttribute {
     const PYTHON_TYPE: &'static str = "BoolAttribute";
@@ -64187,7 +64198,7 @@ impl BpyPropCollectionTarget for SetBoolAttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BoolAttributeValue(pub Py<PyAny>);
 impl BpyStruct for BoolAttributeValue {
     const PYTHON_TYPE: &'static str = "BoolAttributeValue";
@@ -64230,7 +64241,7 @@ pub trait IsBoolAttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BooleanModifier(pub Py<PyAny>);
 impl BpyStruct for BooleanModifier {
     const PYTHON_TYPE: &'static str = "BooleanModifier";
@@ -64373,7 +64384,7 @@ pub trait IsBooleanModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BrightContrastModifier(pub Py<PyAny>);
 impl BpyStruct for BrightContrastModifier {
     const PYTHON_TYPE: &'static str = "BrightContrastModifier";
@@ -66683,7 +66694,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Brush(pub Py<PyAny>);
 impl BpyStruct for Brush {
     const PYTHON_TYPE: &'static str = "Brush";
@@ -68997,7 +69008,7 @@ pub trait IsBrush: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BrushCapabilities(pub Py<PyAny>);
 impl BpyStruct for BrushCapabilities {
     const PYTHON_TYPE: &'static str = "BrushCapabilities";
@@ -69053,7 +69064,7 @@ pub trait IsBrushCapabilities: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BrushCapabilitiesImagePaint(pub Py<PyAny>);
 impl BpyStruct for BrushCapabilitiesImagePaint {
     const PYTHON_TYPE: &'static str = "BrushCapabilitiesImagePaint";
@@ -69109,7 +69120,7 @@ pub trait IsBrushCapabilitiesImagePaint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BrushCapabilitiesSculpt(pub Py<PyAny>);
 impl BpyStruct for BrushCapabilitiesSculpt {
     const PYTHON_TYPE: &'static str = "BrushCapabilitiesSculpt";
@@ -69297,7 +69308,7 @@ pub trait IsBrushCapabilitiesSculpt: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BrushCapabilitiesVertexPaint(pub Py<PyAny>);
 impl BpyStruct for BrushCapabilitiesVertexPaint {
     const PYTHON_TYPE: &'static str = "BrushCapabilitiesVertexPaint";
@@ -69335,7 +69346,7 @@ pub trait IsBrushCapabilitiesVertexPaint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BrushCapabilitiesWeightPaint(pub Py<PyAny>);
 impl BpyStruct for BrushCapabilitiesWeightPaint {
     const PYTHON_TYPE: &'static str = "BrushCapabilitiesWeightPaint";
@@ -69373,7 +69384,7 @@ pub trait IsBrushCapabilitiesWeightPaint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BrushCurvesSculptSettings(pub Py<PyAny>);
 impl BpyStruct for BrushCurvesSculptSettings {
     const PYTHON_TYPE: &'static str = "BrushCurvesSculptSettings";
@@ -69554,7 +69565,7 @@ pub trait IsBrushCurvesSculptSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BrushGpencilSettings(pub Py<PyAny>);
 impl BpyStruct for BrushGpencilSettings {
     const PYTHON_TYPE: &'static str = "BrushGpencilSettings";
@@ -70454,7 +70465,7 @@ pub trait IsBrushGpencilSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BrushTextureSlot(pub Py<PyAny>);
 impl BpyStruct for BrushTextureSlot {
     const PYTHON_TYPE: &'static str = "BrushTextureSlot";
@@ -70571,7 +70582,7 @@ pub trait IsBrushTextureSlot: IsTextureSlot {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct BuildModifier(pub Py<PyAny>);
 impl BpyStruct for BuildModifier {
     const PYTHON_TYPE: &'static str = "BuildModifier";
@@ -70659,7 +70670,7 @@ pub trait IsBuildModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ByteColorAttribute(pub Py<PyAny>);
 impl BpyStruct for ByteColorAttribute {
     const PYTHON_TYPE: &'static str = "ByteColorAttribute";
@@ -70767,7 +70778,7 @@ impl BpyPropCollectionTarget for SetByteColorAttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ByteColorAttributeValue(pub Py<PyAny>);
 impl BpyStruct for ByteColorAttributeValue {
     const PYTHON_TYPE: &'static str = "ByteColorAttributeValue";
@@ -70821,7 +70832,7 @@ pub trait IsByteColorAttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ByteIntAttribute(pub Py<PyAny>);
 impl BpyStruct for ByteIntAttribute {
     const PYTHON_TYPE: &'static str = "ByteIntAttribute";
@@ -70911,7 +70922,7 @@ impl BpyPropCollectionTarget for SetByteIntAttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ByteIntAttributeValue(pub Py<PyAny>);
 impl BpyStruct for ByteIntAttributeValue {
     const PYTHON_TYPE: &'static str = "ByteIntAttributeValue";
@@ -71075,7 +71086,7 @@ impl BpyPropCollectionTarget for SetCacheFileTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CacheFile(pub Py<PyAny>);
 impl BpyStruct for CacheFile {
     const PYTHON_TYPE: &'static str = "CacheFile";
@@ -71298,7 +71309,7 @@ impl BpyPropCollectionTarget for SetCacheFileLayerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CacheFileLayer(pub Py<PyAny>);
 impl BpyStruct for CacheFileLayer {
     const PYTHON_TYPE: &'static str = "CacheFileLayer";
@@ -71352,7 +71363,7 @@ pub trait IsCacheFileLayer: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CacheFileLayers(pub Py<PyAny>);
 impl BpyStruct for CacheFileLayers {
     const PYTHON_TYPE: &'static str = "CacheFileLayers";
@@ -71452,7 +71463,7 @@ impl BpyPropCollectionTarget for SetCacheObjectPathTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CacheObjectPath(pub Py<PyAny>);
 impl BpyStruct for CacheObjectPath {
     const PYTHON_TYPE: &'static str = "CacheObjectPath";
@@ -71495,7 +71506,7 @@ pub trait IsCacheObjectPath: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CacheObjectPaths(pub Py<PyAny>);
 impl BpyStruct for CacheObjectPaths {
     const PYTHON_TYPE: &'static str = "CacheObjectPaths";
@@ -72210,7 +72221,7 @@ impl BpyPropCollectionTarget for SetCameraTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Camera(pub Py<PyAny>);
 impl BpyStruct for Camera {
     const PYTHON_TYPE: &'static str = "Camera";
@@ -73085,7 +73096,7 @@ impl BpyPropCollectionTarget for SetCameraBackgroundImageTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CameraBackgroundImage(pub Py<PyAny>);
 impl BpyStruct for CameraBackgroundImage {
     const PYTHON_TYPE: &'static str = "CameraBackgroundImage";
@@ -73300,7 +73311,7 @@ pub trait IsCameraBackgroundImage: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CameraBackgroundImages(pub Py<PyAny>);
 impl BpyStruct for CameraBackgroundImages {
     const PYTHON_TYPE: &'static str = "CameraBackgroundImages";
@@ -73367,7 +73378,7 @@ pub trait IsCameraBackgroundImages: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CameraDOFSettings(pub Py<PyAny>);
 impl BpyStruct for CameraDOFSettings {
     const PYTHON_TYPE: &'static str = "CameraDOFSettings";
@@ -73487,7 +73498,7 @@ pub trait IsCameraDOFSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CameraSolverConstraint(pub Py<PyAny>);
 impl BpyStruct for CameraSolverConstraint {
     const PYTHON_TYPE: &'static str = "CameraSolverConstraint";
@@ -73542,7 +73553,7 @@ pub trait IsCameraSolverConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CameraStereoData(pub Py<PyAny>);
 impl BpyStruct for CameraStereoData {
     const PYTHON_TYPE: &'static str = "CameraStereoData";
@@ -73662,7 +73673,7 @@ pub trait IsCameraStereoData: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CastModifier(pub Py<PyAny>);
 impl BpyStruct for CastModifier {
     const PYTHON_TYPE: &'static str = "CastModifier";
@@ -73827,7 +73838,7 @@ pub trait IsCastModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ChannelDriverVariables(pub Py<PyAny>);
 impl BpyStruct for ChannelDriverVariables {
     const PYTHON_TYPE: &'static str = "ChannelDriverVariables";
@@ -73883,7 +73894,7 @@ pub trait IsChannelDriverVariables: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ChildOfConstraint(pub Py<PyAny>);
 impl BpyStruct for ChildOfConstraint {
     const PYTHON_TYPE: &'static str = "ChildOfConstraint";
@@ -74090,7 +74101,7 @@ impl BpyPropCollectionTarget for SetChildParticleTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ChildParticle(pub Py<PyAny>);
 impl BpyStruct for ChildParticle {
     const PYTHON_TYPE: &'static str = "ChildParticle";
@@ -74122,7 +74133,7 @@ impl ChildParticle {
 pub trait IsChildParticle: BpyStruct {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ClampToConstraint(pub Py<PyAny>);
 impl BpyStruct for ClampToConstraint {
     const PYTHON_TYPE: &'static str = "ClampToConstraint";
@@ -74188,7 +74199,7 @@ pub trait IsClampToConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ClothCollisionSettings(pub Py<PyAny>);
 impl BpyStruct for ClothCollisionSettings {
     const PYTHON_TYPE: &'static str = "ClothCollisionSettings";
@@ -74363,7 +74374,7 @@ pub trait IsClothCollisionSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ClothModifier(pub Py<PyAny>);
 impl BpyStruct for ClothModifier {
     const PYTHON_TYPE: &'static str = "ClothModifier";
@@ -74438,7 +74449,7 @@ pub trait IsClothModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ClothSettings(pub Py<PyAny>);
 impl BpyStruct for ClothSettings {
     const PYTHON_TYPE: &'static str = "ClothSettings";
@@ -75092,7 +75103,7 @@ pub trait IsClothSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ClothSolverResult(pub Py<PyAny>);
 impl BpyStruct for ClothSolverResult {
     const PYTHON_TYPE: &'static str = "ClothSolverResult";
@@ -75166,7 +75177,7 @@ pub trait IsClothSolverResult: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CloudsTexture(pub Py<PyAny>);
 impl BpyStruct for CloudsTexture {
     const PYTHON_TYPE: &'static str = "CloudsTexture";
@@ -75439,7 +75450,7 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Collection(pub Py<PyAny>);
 impl BpyStruct for Collection {
     const PYTHON_TYPE: &'static str = "Collection";
@@ -75660,7 +75671,7 @@ impl BpyPropCollectionTarget for SetCollectionChildTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CollectionChild(pub Py<PyAny>);
 impl BpyStruct for CollectionChild {
     const PYTHON_TYPE: &'static str = "CollectionChild";
@@ -75698,7 +75709,7 @@ pub trait IsCollectionChild: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CollectionChildren(pub Py<PyAny>);
 impl BpyStruct for CollectionChildren {
     const PYTHON_TYPE: &'static str = "CollectionChildren";
@@ -75807,7 +75818,7 @@ impl BpyPropCollectionTarget for SetCollectionExportTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CollectionExport(pub Py<PyAny>);
 impl BpyStruct for CollectionExport {
     const PYTHON_TYPE: &'static str = "CollectionExport";
@@ -75878,7 +75889,7 @@ pub trait IsCollectionExport: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CollectionExports(pub Py<PyAny>);
 impl BpyStruct for CollectionExports {
     const PYTHON_TYPE: &'static str = "CollectionExports";
@@ -75955,7 +75966,7 @@ pub trait IsCollectionExports: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CollectionLightLinking(pub Py<PyAny>);
 impl BpyStruct for CollectionLightLinking {
     const PYTHON_TYPE: &'static str = "CollectionLightLinking";
@@ -76029,7 +76040,7 @@ impl BpyPropCollectionTarget for SetCollectionObjectTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CollectionObject(pub Py<PyAny>);
 impl BpyStruct for CollectionObject {
     const PYTHON_TYPE: &'static str = "CollectionObject";
@@ -76067,7 +76078,7 @@ pub trait IsCollectionObject: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CollectionObjects(pub Py<PyAny>);
 impl BpyStruct for CollectionObjects {
     const PYTHON_TYPE: &'static str = "CollectionObjects";
@@ -76125,7 +76136,7 @@ pub trait IsCollectionObjects: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CollisionModifier(pub Py<PyAny>);
 impl BpyStruct for CollisionModifier {
     const PYTHON_TYPE: &'static str = "CollisionModifier";
@@ -76164,7 +76175,7 @@ pub trait IsCollisionModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CollisionSettings(pub Py<PyAny>);
 impl BpyStruct for CollisionSettings {
     const PYTHON_TYPE: &'static str = "CollisionSettings";
@@ -76361,7 +76372,7 @@ pub trait IsCollisionSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorBalanceModifier(pub Py<PyAny>);
 impl BpyStruct for ColorBalanceModifier {
     const PYTHON_TYPE: &'static str = "ColorBalanceModifier";
@@ -76422,7 +76433,7 @@ pub trait IsColorBalanceModifier: IsStripModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorManagedDisplaySettings(pub Py<PyAny>);
 impl BpyStruct for ColorManagedDisplaySettings {
     const PYTHON_TYPE: &'static str = "ColorManagedDisplaySettings";
@@ -76476,7 +76487,7 @@ pub trait IsColorManagedDisplaySettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorManagedInputColorspaceSettings(pub Py<PyAny>);
 impl BpyStruct for ColorManagedInputColorspaceSettings {
     const PYTHON_TYPE: &'static str = "ColorManagedInputColorspaceSettings";
@@ -76530,7 +76541,7 @@ pub trait IsColorManagedInputColorspaceSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorManagedSequencerColorspaceSettings(pub Py<PyAny>);
 impl BpyStruct for ColorManagedSequencerColorspaceSettings {
     const PYTHON_TYPE: &'static str = "ColorManagedSequencerColorspaceSettings";
@@ -76573,7 +76584,7 @@ pub trait IsColorManagedSequencerColorspaceSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorManagedViewSettings(pub Py<PyAny>);
 impl BpyStruct for ColorManagedViewSettings {
     const PYTHON_TYPE: &'static str = "ColorManagedViewSettings";
@@ -76722,7 +76733,7 @@ pub trait IsColorManagedViewSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorMapping(pub Py<PyAny>);
 impl BpyStruct for ColorMapping {
     const PYTHON_TYPE: &'static str = "ColorMapping";
@@ -76837,7 +76848,7 @@ pub trait IsColorMapping: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorMixStrip(pub Py<PyAny>);
 impl BpyStruct for ColorMixStrip {
     const PYTHON_TYPE: &'static str = "ColorMixStrip";
@@ -76921,7 +76932,7 @@ pub trait IsColorMixStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorRamp(pub Py<PyAny>);
 impl BpyStruct for ColorRamp {
     const PYTHON_TYPE: &'static str = "ColorRamp";
@@ -77086,7 +77097,7 @@ impl BpyPropCollectionTarget for SetColorRampElementTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorRampElement(pub Py<PyAny>);
 impl BpyStruct for ColorRampElement {
     const PYTHON_TYPE: &'static str = "ColorRampElement";
@@ -77151,7 +77162,7 @@ pub trait IsColorRampElement: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorRampElements(pub Py<PyAny>);
 impl BpyStruct for ColorRampElements {
     const PYTHON_TYPE: &'static str = "ColorRampElements";
@@ -77209,7 +77220,7 @@ pub trait IsColorRampElements: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ColorStrip(pub Py<PyAny>);
 impl BpyStruct for ColorStrip {
     const PYTHON_TYPE: &'static str = "ColorStrip";
@@ -77260,7 +77271,7 @@ pub trait IsColorStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNode(pub Py<PyAny>);
 impl BpyStruct for CompositorNode {
     const PYTHON_TYPE: &'static str = "CompositorNode";
@@ -77303,9 +77314,20 @@ pub trait IsCompositorNode: IsNodeInternal {
             Ok(())
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeAlphaOver(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeAlphaOver {
     const PYTHON_TYPE: &'static str = "CompositorNodeAlphaOver";
@@ -77338,6 +77360,17 @@ impl IsCompositorNodeAlphaOver for CompositorNodeAlphaOver {}
 impl CompositorNodeAlphaOver {
 }
 pub trait IsCompositorNodeAlphaOver: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeAlphaOverInputNodeSocketColor {
@@ -77407,7 +77440,7 @@ impl HasInputSocket<CompositorNodeAlphaOverInputNodeSocketMenu> for CompositorNo
 impl HasInputSocket<CompositorNodeAlphaOverInputNodeSocketBool> for CompositorNodeAlphaOver {}
 impl HasOutputSocket<CompositorNodeAlphaOverOutputNodeSocketColor> for CompositorNodeAlphaOver {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeAntiAliasing(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeAntiAliasing {
     const PYTHON_TYPE: &'static str = "CompositorNodeAntiAliasing";
@@ -77440,6 +77473,17 @@ impl IsCompositorNodeAntiAliasing for CompositorNodeAntiAliasing {}
 impl CompositorNodeAntiAliasing {
 }
 pub trait IsCompositorNodeAntiAliasing: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeAntiAliasingInputNodeSocketColor {
@@ -77496,7 +77540,7 @@ impl HasInputSocket<CompositorNodeAntiAliasingInputNodeSocketFloatFactor> for Co
 impl HasInputSocket<CompositorNodeAntiAliasingInputNodeSocketFloat> for CompositorNodeAntiAliasing {}
 impl HasOutputSocket<CompositorNodeAntiAliasingOutputNodeSocketColor> for CompositorNodeAntiAliasing {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeBilateralblur(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeBilateralblur {
     const PYTHON_TYPE: &'static str = "CompositorNodeBilateralblur";
@@ -77529,6 +77573,17 @@ impl IsCompositorNodeBilateralblur for CompositorNodeBilateralblur {}
 impl CompositorNodeBilateralblur {
 }
 pub trait IsCompositorNodeBilateralblur: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeBilateralblurInputNodeSocketColor {
@@ -77585,7 +77640,7 @@ impl HasInputSocket<CompositorNodeBilateralblurInputNodeSocketInt> for Composito
 impl HasInputSocket<CompositorNodeBilateralblurInputNodeSocketFloat> for CompositorNodeBilateralblur {}
 impl HasOutputSocket<CompositorNodeBilateralblurOutputNodeSocketColor> for CompositorNodeBilateralblur {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeBlur(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeBlur {
     const PYTHON_TYPE: &'static str = "CompositorNodeBlur";
@@ -77618,6 +77673,17 @@ impl IsCompositorNodeBlur for CompositorNodeBlur {}
 impl CompositorNodeBlur {
 }
 pub trait IsCompositorNodeBlur: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeBlurInputNodeSocketColor {
@@ -77687,7 +77753,7 @@ impl HasInputSocket<CompositorNodeBlurInputNodeSocketMenu> for CompositorNodeBlu
 impl HasInputSocket<CompositorNodeBlurInputNodeSocketBool> for CompositorNodeBlur {}
 impl HasOutputSocket<CompositorNodeBlurOutputNodeSocketColor> for CompositorNodeBlur {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeBokehBlur(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeBokehBlur {
     const PYTHON_TYPE: &'static str = "CompositorNodeBokehBlur";
@@ -77720,6 +77786,17 @@ impl IsCompositorNodeBokehBlur for CompositorNodeBokehBlur {}
 impl CompositorNodeBokehBlur {
 }
 pub trait IsCompositorNodeBokehBlur: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeBokehBlurInputNodeSocketColor {
@@ -77778,7 +77855,7 @@ impl HasInputSocket<CompositorNodeBokehBlurInputNodeSocketFloat> for CompositorN
 impl HasInputSocket<CompositorNodeBokehBlurInputNodeSocketBool> for CompositorNodeBokehBlur {}
 impl HasOutputSocket<CompositorNodeBokehBlurOutputNodeSocketColor> for CompositorNodeBokehBlur {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeBokehImage(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeBokehImage {
     const PYTHON_TYPE: &'static str = "CompositorNodeBokehImage";
@@ -77811,6 +77888,17 @@ impl IsCompositorNodeBokehImage for CompositorNodeBokehImage {}
 impl CompositorNodeBokehImage {
 }
 pub trait IsCompositorNodeBokehImage: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeBokehImageInputNodeSocketInt {
@@ -77869,7 +77957,7 @@ impl HasInputSocket<CompositorNodeBokehImageInputNodeSocketFloatAngle> for Compo
 impl HasInputSocket<CompositorNodeBokehImageInputNodeSocketFloatFactor> for CompositorNodeBokehImage {}
 impl HasOutputSocket<CompositorNodeBokehImageOutputNodeSocketColor> for CompositorNodeBokehImage {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeBoxMask(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeBoxMask {
     const PYTHON_TYPE: &'static str = "CompositorNodeBoxMask";
@@ -77902,6 +77990,17 @@ impl IsCompositorNodeBoxMask for CompositorNodeBoxMask {}
 impl CompositorNodeBoxMask {
 }
 pub trait IsCompositorNodeBoxMask: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeBoxMaskInputNodeSocketMenu {
@@ -77973,7 +78072,7 @@ impl HasInputSocket<CompositorNodeBoxMaskInputNodeSocketVectorFactor2D> for Comp
 impl HasInputSocket<CompositorNodeBoxMaskInputNodeSocketFloatAngle> for CompositorNodeBoxMask {}
 impl HasOutputSocket<CompositorNodeBoxMaskOutputNodeSocketFloat> for CompositorNodeBoxMask {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeBrightContrast(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeBrightContrast {
     const PYTHON_TYPE: &'static str = "CompositorNodeBrightContrast";
@@ -78006,6 +78105,17 @@ impl IsCompositorNodeBrightContrast for CompositorNodeBrightContrast {}
 impl CompositorNodeBrightContrast {
 }
 pub trait IsCompositorNodeBrightContrast: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeBrightContrastInputNodeSocketColor {
@@ -78049,7 +78159,7 @@ impl HasInputSocket<CompositorNodeBrightContrastInputNodeSocketColor> for Compos
 impl HasInputSocket<CompositorNodeBrightContrastInputNodeSocketFloat> for CompositorNodeBrightContrast {}
 impl HasOutputSocket<CompositorNodeBrightContrastOutputNodeSocketColor> for CompositorNodeBrightContrast {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeChannelMatte(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeChannelMatte {
     const PYTHON_TYPE: &'static str = "CompositorNodeChannelMatte";
@@ -78082,6 +78192,17 @@ impl IsCompositorNodeChannelMatte for CompositorNodeChannelMatte {}
 impl CompositorNodeChannelMatte {
 }
 pub trait IsCompositorNodeChannelMatte: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeChannelMatteInputNodeSocketColor {
@@ -78169,7 +78290,7 @@ impl HasInputSocket<CompositorNodeChannelMatteInputNodeSocketMenu> for Composito
 impl HasOutputSocket<CompositorNodeChannelMatteOutputNodeSocketColor> for CompositorNodeChannelMatte {}
 impl HasOutputSocket<CompositorNodeChannelMatteOutputNodeSocketFloat> for CompositorNodeChannelMatte {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeChromaMatte(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeChromaMatte {
     const PYTHON_TYPE: &'static str = "CompositorNodeChromaMatte";
@@ -78202,6 +78323,17 @@ impl IsCompositorNodeChromaMatte for CompositorNodeChromaMatte {}
 impl CompositorNodeChromaMatte {
 }
 pub trait IsCompositorNodeChromaMatte: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeChromaMatteInputNodeSocketColor {
@@ -78273,7 +78405,7 @@ impl HasInputSocket<CompositorNodeChromaMatteInputNodeSocketFloatFactor> for Com
 impl HasOutputSocket<CompositorNodeChromaMatteOutputNodeSocketColor> for CompositorNodeChromaMatte {}
 impl HasOutputSocket<CompositorNodeChromaMatteOutputNodeSocketFloat> for CompositorNodeChromaMatte {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeColorBalance(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeColorBalance {
     const PYTHON_TYPE: &'static str = "CompositorNodeColorBalance";
@@ -78326,6 +78458,17 @@ pub trait IsCompositorNodeColorBalance: IsCompositorNode {
     fn set_output_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "output_whitepoint", v.to_object(py))
+        })
+    }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
         })
     }
 }
@@ -78425,7 +78568,7 @@ impl HasInputSocket<CompositorNodeColorBalanceInputNodeSocketMenu> for Composito
 impl HasInputSocket<CompositorNodeColorBalanceInputNodeSocketFloatColorTemperature> for CompositorNodeColorBalance {}
 impl HasOutputSocket<CompositorNodeColorBalanceOutputNodeSocketColor> for CompositorNodeColorBalance {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeColorCorrection(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeColorCorrection {
     const PYTHON_TYPE: &'static str = "CompositorNodeColorCorrection";
@@ -78458,6 +78601,17 @@ impl IsCompositorNodeColorCorrection for CompositorNodeColorCorrection {}
 impl CompositorNodeColorCorrection {
 }
 pub trait IsCompositorNodeColorCorrection: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeColorCorrectionInputNodeSocketColor {
@@ -78571,7 +78725,7 @@ impl HasInputSocket<CompositorNodeColorCorrectionInputNodeSocketFloatFactor> for
 impl HasInputSocket<CompositorNodeColorCorrectionInputNodeSocketBool> for CompositorNodeColorCorrection {}
 impl HasOutputSocket<CompositorNodeColorCorrectionOutputNodeSocketColor> for CompositorNodeColorCorrection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeColorMatte(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeColorMatte {
     const PYTHON_TYPE: &'static str = "CompositorNodeColorMatte";
@@ -78604,6 +78758,17 @@ impl IsCompositorNodeColorMatte for CompositorNodeColorMatte {}
 impl CompositorNodeColorMatte {
 }
 pub trait IsCompositorNodeColorMatte: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeColorMatteInputNodeSocketColor {
@@ -78664,7 +78829,7 @@ impl HasInputSocket<CompositorNodeColorMatteInputNodeSocketFloatFactor> for Comp
 impl HasOutputSocket<CompositorNodeColorMatteOutputNodeSocketColor> for CompositorNodeColorMatte {}
 impl HasOutputSocket<CompositorNodeColorMatteOutputNodeSocketFloat> for CompositorNodeColorMatte {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeColorSpill(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeColorSpill {
     const PYTHON_TYPE: &'static str = "CompositorNodeColorSpill";
@@ -78697,6 +78862,17 @@ impl IsCompositorNodeColorSpill for CompositorNodeColorSpill {}
 impl CompositorNodeColorSpill {
 }
 pub trait IsCompositorNodeColorSpill: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeColorSpillInputNodeSocketColor {
@@ -78772,7 +78948,7 @@ impl HasInputSocket<CompositorNodeColorSpillInputNodeSocketMenu> for CompositorN
 impl HasInputSocket<CompositorNodeColorSpillInputNodeSocketBool> for CompositorNodeColorSpill {}
 impl HasOutputSocket<CompositorNodeColorSpillOutputNodeSocketColor> for CompositorNodeColorSpill {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeCombineColor(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeCombineColor {
     const PYTHON_TYPE: &'static str = "CompositorNodeCombineColor";
@@ -78827,6 +79003,17 @@ pub trait IsCompositorNodeCombineColor: IsCompositorNode {
             self.to_py_any().setattr(py, "ycc_mode", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeCombineColorInputNodeSocketFloatFactor {
@@ -78861,7 +79048,7 @@ impl IndexedNodeSocket for CompositorNodeCombineColorOutputNodeSocketColor {
 impl HasInputSocket<CompositorNodeCombineColorInputNodeSocketFloatFactor> for CompositorNodeCombineColor {}
 impl HasOutputSocket<CompositorNodeCombineColorOutputNodeSocketColor> for CompositorNodeCombineColor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeConvertColorSpace(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeConvertColorSpace {
     const PYTHON_TYPE: &'static str = "CompositorNodeConvertColorSpace";
@@ -78916,6 +79103,17 @@ pub trait IsCompositorNodeConvertColorSpace: IsCompositorNode {
             self.to_py_any().setattr(py, "to_color_space", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeConvertColorSpaceInputNodeSocketColor {
@@ -78944,7 +79142,7 @@ impl IndexedNodeSocket for CompositorNodeConvertColorSpaceOutputNodeSocketColor 
 impl HasInputSocket<CompositorNodeConvertColorSpaceInputNodeSocketColor> for CompositorNodeConvertColorSpace {}
 impl HasOutputSocket<CompositorNodeConvertColorSpaceOutputNodeSocketColor> for CompositorNodeConvertColorSpace {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeConvertToDisplay(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeConvertToDisplay {
     const PYTHON_TYPE: &'static str = "CompositorNodeConvertToDisplay";
@@ -78989,6 +79187,17 @@ pub trait IsCompositorNodeConvertToDisplay: IsCompositorNode {
             x.extract(py)
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeConvertToDisplayInputNodeSocketColor {
@@ -79030,7 +79239,7 @@ impl HasInputSocket<CompositorNodeConvertToDisplayInputNodeSocketColor> for Comp
 impl HasInputSocket<CompositorNodeConvertToDisplayInputNodeSocketBool> for CompositorNodeConvertToDisplay {}
 impl HasOutputSocket<CompositorNodeConvertToDisplayOutputNodeSocketColor> for CompositorNodeConvertToDisplay {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeConvolve(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeConvolve {
     const PYTHON_TYPE: &'static str = "CompositorNodeConvolve";
@@ -79063,6 +79272,17 @@ impl IsCompositorNodeConvolve for CompositorNodeConvolve {}
 impl CompositorNodeConvolve {
 }
 pub trait IsCompositorNodeConvolve: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeConvolveInputNodeSocketColor {
@@ -79132,7 +79352,7 @@ impl HasInputSocket<CompositorNodeConvolveInputNodeSocketFloat> for CompositorNo
 impl HasInputSocket<CompositorNodeConvolveInputNodeSocketBool> for CompositorNodeConvolve {}
 impl HasOutputSocket<CompositorNodeConvolveOutputNodeSocketColor> for CompositorNodeConvolve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeCornerPin(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeCornerPin {
     const PYTHON_TYPE: &'static str = "CompositorNodeCornerPin";
@@ -79165,6 +79385,17 @@ impl IsCompositorNodeCornerPin for CompositorNodeCornerPin {}
 impl CompositorNodeCornerPin {
 }
 pub trait IsCompositorNodeCornerPin: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeCornerPinInputNodeSocketColor {
@@ -79242,7 +79473,7 @@ impl HasInputSocket<CompositorNodeCornerPinInputNodeSocketMenu> for CompositorNo
 impl HasOutputSocket<CompositorNodeCornerPinOutputNodeSocketColor> for CompositorNodeCornerPin {}
 impl HasOutputSocket<CompositorNodeCornerPinOutputNodeSocketFloat> for CompositorNodeCornerPin {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeCrop(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeCrop {
     const PYTHON_TYPE: &'static str = "CompositorNodeCrop";
@@ -79275,6 +79506,17 @@ impl IsCompositorNodeCrop for CompositorNodeCrop {}
 impl CompositorNodeCrop {
 }
 pub trait IsCompositorNodeCrop: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeCropInputNodeSocketColor {
@@ -79335,7 +79577,7 @@ impl HasInputSocket<CompositorNodeCropInputNodeSocketInt> for CompositorNodeCrop
 impl HasInputSocket<CompositorNodeCropInputNodeSocketBool> for CompositorNodeCrop {}
 impl HasOutputSocket<CompositorNodeCropOutputNodeSocketColor> for CompositorNodeCrop {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeCryptomatte(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeCryptomatte {
     const PYTHON_TYPE: &'static str = "CompositorNodeCryptomatte";
@@ -79401,6 +79643,17 @@ pub trait IsCompositorNodeCryptomatte: IsCompositorNode {
             self.to_py_any().setattr(py, "remove", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeCryptomatteInputNodeSocketColor {
@@ -79450,7 +79703,7 @@ impl HasInputSocket<CompositorNodeCryptomatteInputNodeSocketColor> for Composito
 impl HasOutputSocket<CompositorNodeCryptomatteOutputNodeSocketColor> for CompositorNodeCryptomatte {}
 impl HasOutputSocket<CompositorNodeCryptomatteOutputNodeSocketFloat> for CompositorNodeCryptomatte {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeCryptomatteV2(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeCryptomatteV2 {
     const PYTHON_TYPE: &'static str = "CompositorNodeCryptomatteV2";
@@ -79655,6 +79908,17 @@ pub trait IsCompositorNodeCryptomatteV2: IsCompositorNode {
             x.extract(py)
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeCryptomatteV2InputNodeSocketColor {
@@ -79698,7 +79962,7 @@ impl HasInputSocket<CompositorNodeCryptomatteV2InputNodeSocketColor> for Composi
 impl HasOutputSocket<CompositorNodeCryptomatteV2OutputNodeSocketColor> for CompositorNodeCryptomatteV2 {}
 impl HasOutputSocket<CompositorNodeCryptomatteV2OutputNodeSocketFloat> for CompositorNodeCryptomatteV2 {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeCurveRGB(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeCurveRGB {
     const PYTHON_TYPE: &'static str = "CompositorNodeCurveRGB";
@@ -79735,6 +79999,17 @@ pub trait IsCompositorNodeCurveRGB: IsCompositorNode {
         Python::with_gil(|py| {
             let x = self.to_py_any().getattr(py, "mapping")?;
             x.extract(py)
+        })
+    }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
         })
     }
 }
@@ -79782,7 +80057,7 @@ impl HasInputSocket<CompositorNodeCurveRGBInputNodeSocketColor> for CompositorNo
 impl HasInputSocket<CompositorNodeCurveRGBInputNodeSocketFloatFactor> for CompositorNodeCurveRGB {}
 impl HasOutputSocket<CompositorNodeCurveRGBOutputNodeSocketColor> for CompositorNodeCurveRGB {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeCustomGroup(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeCustomGroup {
     const PYTHON_TYPE: &'static str = "CompositorNodeCustomGroup";
@@ -79826,9 +80101,20 @@ pub trait IsCompositorNodeCustomGroup: IsCompositorNode {
             self.to_py_any().setattr(py, "node_tree", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeDBlur(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeDBlur {
     const PYTHON_TYPE: &'static str = "CompositorNodeDBlur";
@@ -79861,6 +80147,17 @@ impl IsCompositorNodeDBlur for CompositorNodeDBlur {}
 impl CompositorNodeDBlur {
 }
 pub trait IsCompositorNodeDBlur: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDBlurInputNodeSocketColor {
@@ -79956,7 +80253,7 @@ impl HasInputSocket<CompositorNodeDBlurInputNodeSocketFloat> for CompositorNodeD
 impl HasInputSocket<CompositorNodeDBlurInputNodeSocketFloatFactor> for CompositorNodeDBlur {}
 impl HasOutputSocket<CompositorNodeDBlurOutputNodeSocketColor> for CompositorNodeDBlur {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeDefocus(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeDefocus {
     const PYTHON_TYPE: &'static str = "CompositorNodeDefocus";
@@ -80066,6 +80363,17 @@ pub trait IsCompositorNodeDefocus: IsCompositorNode {
             self.to_py_any().setattr(py, "z_scale", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDefocusInputNodeSocketColor {
@@ -80107,7 +80415,7 @@ impl HasInputSocket<CompositorNodeDefocusInputNodeSocketColor> for CompositorNod
 impl HasInputSocket<CompositorNodeDefocusInputNodeSocketFloat> for CompositorNodeDefocus {}
 impl HasOutputSocket<CompositorNodeDefocusOutputNodeSocketColor> for CompositorNodeDefocus {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeDenoise(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeDenoise {
     const PYTHON_TYPE: &'static str = "CompositorNodeDenoise";
@@ -80140,6 +80448,17 @@ impl IsCompositorNodeDenoise for CompositorNodeDenoise {}
 impl CompositorNodeDenoise {
 }
 pub trait IsCompositorNodeDenoise: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDenoiseInputNodeSocketColor {
@@ -80211,7 +80530,7 @@ impl HasInputSocket<CompositorNodeDenoiseInputNodeSocketBool> for CompositorNode
 impl HasInputSocket<CompositorNodeDenoiseInputNodeSocketMenu> for CompositorNodeDenoise {}
 impl HasOutputSocket<CompositorNodeDenoiseOutputNodeSocketColor> for CompositorNodeDenoise {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeDespeckle(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeDespeckle {
     const PYTHON_TYPE: &'static str = "CompositorNodeDespeckle";
@@ -80244,6 +80563,17 @@ impl IsCompositorNodeDespeckle for CompositorNodeDespeckle {}
 impl CompositorNodeDespeckle {
 }
 pub trait IsCompositorNodeDespeckle: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDespeckleInputNodeSocketColor {
@@ -80300,7 +80630,7 @@ impl HasInputSocket<CompositorNodeDespeckleInputNodeSocketFloatFactor> for Compo
 impl HasInputSocket<CompositorNodeDespeckleInputNodeSocketFloat> for CompositorNodeDespeckle {}
 impl HasOutputSocket<CompositorNodeDespeckleOutputNodeSocketColor> for CompositorNodeDespeckle {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeDiffMatte(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeDiffMatte {
     const PYTHON_TYPE: &'static str = "CompositorNodeDiffMatte";
@@ -80333,6 +80663,17 @@ impl IsCompositorNodeDiffMatte for CompositorNodeDiffMatte {}
 impl CompositorNodeDiffMatte {
 }
 pub trait IsCompositorNodeDiffMatte: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDiffMatteInputNodeSocketColor {
@@ -80391,7 +80732,7 @@ impl HasInputSocket<CompositorNodeDiffMatteInputNodeSocketFloatFactor> for Compo
 impl HasOutputSocket<CompositorNodeDiffMatteOutputNodeSocketColor> for CompositorNodeDiffMatte {}
 impl HasOutputSocket<CompositorNodeDiffMatteOutputNodeSocketFloat> for CompositorNodeDiffMatte {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeDilateErode(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeDilateErode {
     const PYTHON_TYPE: &'static str = "CompositorNodeDilateErode";
@@ -80424,6 +80765,17 @@ impl IsCompositorNodeDilateErode for CompositorNodeDilateErode {}
 impl CompositorNodeDilateErode {
 }
 pub trait IsCompositorNodeDilateErode: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDilateErodeInputNodeSocketFloat {
@@ -80482,7 +80834,7 @@ impl HasInputSocket<CompositorNodeDilateErodeInputNodeSocketInt> for CompositorN
 impl HasInputSocket<CompositorNodeDilateErodeInputNodeSocketMenu> for CompositorNodeDilateErode {}
 impl HasOutputSocket<CompositorNodeDilateErodeOutputNodeSocketFloat> for CompositorNodeDilateErode {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeDisplace(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeDisplace {
     const PYTHON_TYPE: &'static str = "CompositorNodeDisplace";
@@ -80515,6 +80867,17 @@ impl IsCompositorNodeDisplace for CompositorNodeDisplace {}
 impl CompositorNodeDisplace {
 }
 pub trait IsCompositorNodeDisplace: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDisplaceInputNodeSocketColor {
@@ -80573,7 +80936,7 @@ impl HasInputSocket<CompositorNodeDisplaceInputNodeSocketVector2D> for Composito
 impl HasInputSocket<CompositorNodeDisplaceInputNodeSocketMenu> for CompositorNodeDisplace {}
 impl HasOutputSocket<CompositorNodeDisplaceOutputNodeSocketColor> for CompositorNodeDisplace {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeDistanceMatte(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeDistanceMatte {
     const PYTHON_TYPE: &'static str = "CompositorNodeDistanceMatte";
@@ -80606,6 +80969,17 @@ impl IsCompositorNodeDistanceMatte for CompositorNodeDistanceMatte {}
 impl CompositorNodeDistanceMatte {
 }
 pub trait IsCompositorNodeDistanceMatte: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDistanceMatteInputNodeSocketColor {
@@ -80677,7 +81051,7 @@ impl HasInputSocket<CompositorNodeDistanceMatteInputNodeSocketFloatFactor> for C
 impl HasOutputSocket<CompositorNodeDistanceMatteOutputNodeSocketColor> for CompositorNodeDistanceMatte {}
 impl HasOutputSocket<CompositorNodeDistanceMatteOutputNodeSocketFloat> for CompositorNodeDistanceMatte {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeDoubleEdgeMask(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeDoubleEdgeMask {
     const PYTHON_TYPE: &'static str = "CompositorNodeDoubleEdgeMask";
@@ -80710,6 +81084,17 @@ impl IsCompositorNodeDoubleEdgeMask for CompositorNodeDoubleEdgeMask {}
 impl CompositorNodeDoubleEdgeMask {
 }
 pub trait IsCompositorNodeDoubleEdgeMask: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDoubleEdgeMaskInputNodeSocketFloat {
@@ -80755,7 +81140,7 @@ impl HasInputSocket<CompositorNodeDoubleEdgeMaskInputNodeSocketFloat> for Compos
 impl HasInputSocket<CompositorNodeDoubleEdgeMaskInputNodeSocketBool> for CompositorNodeDoubleEdgeMask {}
 impl HasOutputSocket<CompositorNodeDoubleEdgeMaskOutputNodeSocketFloat> for CompositorNodeDoubleEdgeMask {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeEllipseMask(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeEllipseMask {
     const PYTHON_TYPE: &'static str = "CompositorNodeEllipseMask";
@@ -80788,6 +81173,17 @@ impl IsCompositorNodeEllipseMask for CompositorNodeEllipseMask {}
 impl CompositorNodeEllipseMask {
 }
 pub trait IsCompositorNodeEllipseMask: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeEllipseMaskInputNodeSocketMenu {
@@ -80859,7 +81255,7 @@ impl HasInputSocket<CompositorNodeEllipseMaskInputNodeSocketVectorFactor2D> for 
 impl HasInputSocket<CompositorNodeEllipseMaskInputNodeSocketFloatAngle> for CompositorNodeEllipseMask {}
 impl HasOutputSocket<CompositorNodeEllipseMaskOutputNodeSocketFloat> for CompositorNodeEllipseMask {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeExposure(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeExposure {
     const PYTHON_TYPE: &'static str = "CompositorNodeExposure";
@@ -80892,6 +81288,17 @@ impl IsCompositorNodeExposure for CompositorNodeExposure {}
 impl CompositorNodeExposure {
 }
 pub trait IsCompositorNodeExposure: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeExposureInputNodeSocketColor {
@@ -80933,7 +81340,7 @@ impl HasInputSocket<CompositorNodeExposureInputNodeSocketColor> for CompositorNo
 impl HasInputSocket<CompositorNodeExposureInputNodeSocketFloat> for CompositorNodeExposure {}
 impl HasOutputSocket<CompositorNodeExposureOutputNodeSocketColor> for CompositorNodeExposure {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeFilter(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeFilter {
     const PYTHON_TYPE: &'static str = "CompositorNodeFilter";
@@ -80966,6 +81373,17 @@ impl IsCompositorNodeFilter for CompositorNodeFilter {}
 impl CompositorNodeFilter {
 }
 pub trait IsCompositorNodeFilter: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeFilterInputNodeSocketColor {
@@ -81020,7 +81438,7 @@ impl HasInputSocket<CompositorNodeFilterInputNodeSocketFloatFactor> for Composit
 impl HasInputSocket<CompositorNodeFilterInputNodeSocketMenu> for CompositorNodeFilter {}
 impl HasOutputSocket<CompositorNodeFilterOutputNodeSocketColor> for CompositorNodeFilter {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeFlip(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeFlip {
     const PYTHON_TYPE: &'static str = "CompositorNodeFlip";
@@ -81053,6 +81471,17 @@ impl IsCompositorNodeFlip for CompositorNodeFlip {}
 impl CompositorNodeFlip {
 }
 pub trait IsCompositorNodeFlip: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeFlipInputNodeSocketColor {
@@ -81096,7 +81525,7 @@ impl HasInputSocket<CompositorNodeFlipInputNodeSocketColor> for CompositorNodeFl
 impl HasInputSocket<CompositorNodeFlipInputNodeSocketBool> for CompositorNodeFlip {}
 impl HasOutputSocket<CompositorNodeFlipOutputNodeSocketColor> for CompositorNodeFlip {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeGamma(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeGamma {
     const PYTHON_TYPE: &'static str = "CompositorNodeGamma";
@@ -81129,9 +81558,20 @@ impl IsCompositorNodeGamma for CompositorNodeGamma {}
 impl CompositorNodeGamma {
 }
 pub trait IsCompositorNodeGamma: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeGlare(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeGlare {
     const PYTHON_TYPE: &'static str = "CompositorNodeGlare";
@@ -81164,6 +81604,17 @@ impl IsCompositorNodeGlare for CompositorNodeGlare {}
 impl CompositorNodeGlare {
 }
 pub trait IsCompositorNodeGlare: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeGlareInputNodeSocketColor {
@@ -81315,7 +81766,7 @@ impl HasInputSocket<CompositorNodeGlareInputNodeSocketFloatAngle> for Compositor
 impl HasInputSocket<CompositorNodeGlareInputNodeSocketVectorFactor2D> for CompositorNodeGlare {}
 impl HasOutputSocket<CompositorNodeGlareOutputNodeSocketColor> for CompositorNodeGlare {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeGroup(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeGroup {
     const PYTHON_TYPE: &'static str = "CompositorNodeGroup";
@@ -81359,9 +81810,20 @@ pub trait IsCompositorNodeGroup: IsCompositorNode {
             self.to_py_any().setattr(py, "node_tree", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeHueCorrect(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeHueCorrect {
     const PYTHON_TYPE: &'static str = "CompositorNodeHueCorrect";
@@ -81398,6 +81860,17 @@ pub trait IsCompositorNodeHueCorrect: IsCompositorNode {
         Python::with_gil(|py| {
             let x = self.to_py_any().getattr(py, "mapping")?;
             x.extract(py)
+        })
+    }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
         })
     }
 }
@@ -81441,7 +81914,7 @@ impl HasInputSocket<CompositorNodeHueCorrectInputNodeSocketColor> for Compositor
 impl HasInputSocket<CompositorNodeHueCorrectInputNodeSocketFloatFactor> for CompositorNodeHueCorrect {}
 impl HasOutputSocket<CompositorNodeHueCorrectOutputNodeSocketColor> for CompositorNodeHueCorrect {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeHueSat(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeHueSat {
     const PYTHON_TYPE: &'static str = "CompositorNodeHueSat";
@@ -81474,6 +81947,17 @@ impl IsCompositorNodeHueSat for CompositorNodeHueSat {}
 impl CompositorNodeHueSat {
 }
 pub trait IsCompositorNodeHueSat: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeHueSatInputNodeSocketColor {
@@ -81521,7 +82005,7 @@ impl HasInputSocket<CompositorNodeHueSatInputNodeSocketColor> for CompositorNode
 impl HasInputSocket<CompositorNodeHueSatInputNodeSocketFloatFactor> for CompositorNodeHueSat {}
 impl HasOutputSocket<CompositorNodeHueSatOutputNodeSocketColor> for CompositorNodeHueSat {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeIDMask(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeIDMask {
     const PYTHON_TYPE: &'static str = "CompositorNodeIDMask";
@@ -81554,6 +82038,17 @@ impl IsCompositorNodeIDMask for CompositorNodeIDMask {}
 impl CompositorNodeIDMask {
 }
 pub trait IsCompositorNodeIDMask: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeIDMaskInputNodeSocketFloat {
@@ -81608,7 +82103,7 @@ impl HasInputSocket<CompositorNodeIDMaskInputNodeSocketInt> for CompositorNodeID
 impl HasInputSocket<CompositorNodeIDMaskInputNodeSocketBool> for CompositorNodeIDMask {}
 impl HasOutputSocket<CompositorNodeIDMaskOutputNodeSocketFloat> for CompositorNodeIDMask {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeImage(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeImage {
     const PYTHON_TYPE: &'static str = "CompositorNodeImage";
@@ -81741,6 +82236,17 @@ pub trait IsCompositorNodeImage: IsCompositorNode {
             x.extract(py)
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeImageOutputNodeSocketColor {
@@ -81769,7 +82275,7 @@ impl IndexedNodeSocket for CompositorNodeImageOutputNodeSocketFloat {
 impl HasOutputSocket<CompositorNodeImageOutputNodeSocketColor> for CompositorNodeImage {}
 impl HasOutputSocket<CompositorNodeImageOutputNodeSocketFloat> for CompositorNodeImage {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeImageCoordinates(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeImageCoordinates {
     const PYTHON_TYPE: &'static str = "CompositorNodeImageCoordinates";
@@ -81802,6 +82308,17 @@ impl IsCompositorNodeImageCoordinates for CompositorNodeImageCoordinates {}
 impl CompositorNodeImageCoordinates {
 }
 pub trait IsCompositorNodeImageCoordinates: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeImageCoordinatesInputNodeSocketColor {
@@ -81834,7 +82351,7 @@ impl IndexedNodeSocket for CompositorNodeImageCoordinatesOutputNodeSocketVector2
 impl HasInputSocket<CompositorNodeImageCoordinatesInputNodeSocketColor> for CompositorNodeImageCoordinates {}
 impl HasOutputSocket<CompositorNodeImageCoordinatesOutputNodeSocketVector2D> for CompositorNodeImageCoordinates {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeImageInfo(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeImageInfo {
     const PYTHON_TYPE: &'static str = "CompositorNodeImageInfo";
@@ -81867,6 +82384,17 @@ impl IsCompositorNodeImageInfo for CompositorNodeImageInfo {}
 impl CompositorNodeImageInfo {
 }
 pub trait IsCompositorNodeImageInfo: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeImageInfoInputNodeSocketColor {
@@ -81914,7 +82442,7 @@ impl HasInputSocket<CompositorNodeImageInfoInputNodeSocketColor> for CompositorN
 impl HasOutputSocket<CompositorNodeImageInfoOutputNodeSocketVector2D> for CompositorNodeImageInfo {}
 impl HasOutputSocket<CompositorNodeImageInfoOutputNodeSocketFloat> for CompositorNodeImageInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeInpaint(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeInpaint {
     const PYTHON_TYPE: &'static str = "CompositorNodeInpaint";
@@ -81947,6 +82475,17 @@ impl IsCompositorNodeInpaint for CompositorNodeInpaint {}
 impl CompositorNodeInpaint {
 }
 pub trait IsCompositorNodeInpaint: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeInpaintInputNodeSocketColor {
@@ -81988,7 +82527,7 @@ impl HasInputSocket<CompositorNodeInpaintInputNodeSocketColor> for CompositorNod
 impl HasInputSocket<CompositorNodeInpaintInputNodeSocketInt> for CompositorNodeInpaint {}
 impl HasOutputSocket<CompositorNodeInpaintOutputNodeSocketColor> for CompositorNodeInpaint {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeInvert(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeInvert {
     const PYTHON_TYPE: &'static str = "CompositorNodeInvert";
@@ -82021,6 +82560,17 @@ impl IsCompositorNodeInvert for CompositorNodeInvert {}
 impl CompositorNodeInvert {
 }
 pub trait IsCompositorNodeInvert: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeInvertInputNodeSocketColor {
@@ -82077,7 +82627,7 @@ impl HasInputSocket<CompositorNodeInvertInputNodeSocketFloatFactor> for Composit
 impl HasInputSocket<CompositorNodeInvertInputNodeSocketBool> for CompositorNodeInvert {}
 impl HasOutputSocket<CompositorNodeInvertOutputNodeSocketColor> for CompositorNodeInvert {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeKeying(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeKeying {
     const PYTHON_TYPE: &'static str = "CompositorNodeKeying";
@@ -82110,6 +82660,17 @@ impl IsCompositorNodeKeying for CompositorNodeKeying {}
 impl CompositorNodeKeying {
 }
 pub trait IsCompositorNodeKeying: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeKeyingInputNodeSocketColor {
@@ -82216,7 +82777,7 @@ impl HasInputSocket<CompositorNodeKeyingInputNodeSocketMenu> for CompositorNodeK
 impl HasOutputSocket<CompositorNodeKeyingOutputNodeSocketColor> for CompositorNodeKeying {}
 impl HasOutputSocket<CompositorNodeKeyingOutputNodeSocketFloat> for CompositorNodeKeying {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeKeyingScreen(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeKeyingScreen {
     const PYTHON_TYPE: &'static str = "CompositorNodeKeyingScreen";
@@ -82271,6 +82832,17 @@ pub trait IsCompositorNodeKeyingScreen: IsCompositorNode {
             self.to_py_any().setattr(py, "tracking_object", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeKeyingScreenInputNodeSocketFloatFactor {
@@ -82299,7 +82871,7 @@ impl IndexedNodeSocket for CompositorNodeKeyingScreenOutputNodeSocketColor {
 impl HasInputSocket<CompositorNodeKeyingScreenInputNodeSocketFloatFactor> for CompositorNodeKeyingScreen {}
 impl HasOutputSocket<CompositorNodeKeyingScreenOutputNodeSocketColor> for CompositorNodeKeyingScreen {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeKuwahara(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeKuwahara {
     const PYTHON_TYPE: &'static str = "CompositorNodeKuwahara";
@@ -82332,6 +82904,17 @@ impl IsCompositorNodeKuwahara for CompositorNodeKuwahara {}
 impl CompositorNodeKuwahara {
 }
 pub trait IsCompositorNodeKuwahara: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeKuwaharaInputNodeSocketColor {
@@ -82427,7 +83010,7 @@ impl HasInputSocket<CompositorNodeKuwaharaInputNodeSocketFloatFactor> for Compos
 impl HasInputSocket<CompositorNodeKuwaharaInputNodeSocketBool> for CompositorNodeKuwahara {}
 impl HasOutputSocket<CompositorNodeKuwaharaOutputNodeSocketColor> for CompositorNodeKuwahara {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeLensdist(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeLensdist {
     const PYTHON_TYPE: &'static str = "CompositorNodeLensdist";
@@ -82460,6 +83043,17 @@ impl IsCompositorNodeLensdist for CompositorNodeLensdist {}
 impl CompositorNodeLensdist {
 }
 pub trait IsCompositorNodeLensdist: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeLensdistInputNodeSocketColor {
@@ -82531,7 +83125,7 @@ impl HasInputSocket<CompositorNodeLensdistInputNodeSocketFloatFactor> for Compos
 impl HasInputSocket<CompositorNodeLensdistInputNodeSocketBool> for CompositorNodeLensdist {}
 impl HasOutputSocket<CompositorNodeLensdistOutputNodeSocketColor> for CompositorNodeLensdist {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeLevels(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeLevels {
     const PYTHON_TYPE: &'static str = "CompositorNodeLevels";
@@ -82564,6 +83158,17 @@ impl IsCompositorNodeLevels for CompositorNodeLevels {}
 impl CompositorNodeLevels {
 }
 pub trait IsCompositorNodeLevels: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeLevelsInputNodeSocketColor {
@@ -82607,7 +83212,7 @@ impl HasInputSocket<CompositorNodeLevelsInputNodeSocketColor> for CompositorNode
 impl HasInputSocket<CompositorNodeLevelsInputNodeSocketMenu> for CompositorNodeLevels {}
 impl HasOutputSocket<CompositorNodeLevelsOutputNodeSocketFloat> for CompositorNodeLevels {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeLumaMatte(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeLumaMatte {
     const PYTHON_TYPE: &'static str = "CompositorNodeLumaMatte";
@@ -82640,6 +83245,17 @@ impl IsCompositorNodeLumaMatte for CompositorNodeLumaMatte {}
 impl CompositorNodeLumaMatte {
 }
 pub trait IsCompositorNodeLumaMatte: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeLumaMatteInputNodeSocketColor {
@@ -82696,7 +83312,7 @@ impl HasInputSocket<CompositorNodeLumaMatteInputNodeSocketFloatFactor> for Compo
 impl HasOutputSocket<CompositorNodeLumaMatteOutputNodeSocketColor> for CompositorNodeLumaMatte {}
 impl HasOutputSocket<CompositorNodeLumaMatteOutputNodeSocketFloat> for CompositorNodeLumaMatte {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeMapUV(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeMapUV {
     const PYTHON_TYPE: &'static str = "CompositorNodeMapUV";
@@ -82729,6 +83345,17 @@ impl IsCompositorNodeMapUV for CompositorNodeMapUV {}
 impl CompositorNodeMapUV {
 }
 pub trait IsCompositorNodeMapUV: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeMapUVInputNodeSocketColor {
@@ -82787,7 +83414,7 @@ impl HasInputSocket<CompositorNodeMapUVInputNodeSocketVector> for CompositorNode
 impl HasInputSocket<CompositorNodeMapUVInputNodeSocketMenu> for CompositorNodeMapUV {}
 impl HasOutputSocket<CompositorNodeMapUVOutputNodeSocketColor> for CompositorNodeMapUV {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeMask(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeMask {
     const PYTHON_TYPE: &'static str = "CompositorNodeMask";
@@ -82829,6 +83456,17 @@ pub trait IsCompositorNodeMask: IsCompositorNode {
     fn set_mask(&self, v: Option<&Mask>) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "mask", v.to_object(py))
+        })
+    }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
         })
     }
 }
@@ -82904,7 +83542,7 @@ impl HasInputSocket<CompositorNodeMaskInputNodeSocketBool> for CompositorNodeMas
 impl HasInputSocket<CompositorNodeMaskInputNodeSocketFloatFactor> for CompositorNodeMask {}
 impl HasOutputSocket<CompositorNodeMaskOutputNodeSocketFloat> for CompositorNodeMask {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeMovieClip(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeMovieClip {
     const PYTHON_TYPE: &'static str = "CompositorNodeMovieClip";
@@ -82948,6 +83586,17 @@ pub trait IsCompositorNodeMovieClip: IsCompositorNode {
             self.to_py_any().setattr(py, "clip", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeMovieClipOutputNodeSocketColor {
@@ -82984,7 +83633,7 @@ impl IndexedNodeSocket for CompositorNodeMovieClipOutputNodeSocketFloat {
 impl HasOutputSocket<CompositorNodeMovieClipOutputNodeSocketColor> for CompositorNodeMovieClip {}
 impl HasOutputSocket<CompositorNodeMovieClipOutputNodeSocketFloat> for CompositorNodeMovieClip {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeMovieDistortion(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeMovieDistortion {
     const PYTHON_TYPE: &'static str = "CompositorNodeMovieDistortion";
@@ -83028,6 +83677,17 @@ pub trait IsCompositorNodeMovieDistortion: IsCompositorNode {
             self.to_py_any().setattr(py, "clip", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeMovieDistortionInputNodeSocketColor {
@@ -83069,7 +83729,7 @@ impl HasInputSocket<CompositorNodeMovieDistortionInputNodeSocketColor> for Compo
 impl HasInputSocket<CompositorNodeMovieDistortionInputNodeSocketMenu> for CompositorNodeMovieDistortion {}
 impl HasOutputSocket<CompositorNodeMovieDistortionOutputNodeSocketColor> for CompositorNodeMovieDistortion {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeNormal(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeNormal {
     const PYTHON_TYPE: &'static str = "CompositorNodeNormal";
@@ -83102,6 +83762,17 @@ impl IsCompositorNodeNormal for CompositorNodeNormal {}
 impl CompositorNodeNormal {
 }
 pub trait IsCompositorNodeNormal: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeNormalOutputNodeSocketVectorDirection {
@@ -83117,7 +83788,7 @@ impl IndexedNodeSocket for CompositorNodeNormalOutputNodeSocketVectorDirection {
 }
 impl HasOutputSocket<CompositorNodeNormalOutputNodeSocketVectorDirection> for CompositorNodeNormal {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeNormalize(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeNormalize {
     const PYTHON_TYPE: &'static str = "CompositorNodeNormalize";
@@ -83150,6 +83821,17 @@ impl IsCompositorNodeNormalize for CompositorNodeNormalize {}
 impl CompositorNodeNormalize {
 }
 pub trait IsCompositorNodeNormalize: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeNormalizeInputNodeSocketFloat {
@@ -83178,7 +83860,7 @@ impl IndexedNodeSocket for CompositorNodeNormalizeOutputNodeSocketFloat {
 impl HasInputSocket<CompositorNodeNormalizeInputNodeSocketFloat> for CompositorNodeNormalize {}
 impl HasOutputSocket<CompositorNodeNormalizeOutputNodeSocketFloat> for CompositorNodeNormalize {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeOutputFile(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeOutputFile {
     const PYTHON_TYPE: &'static str = "CompositorNodeOutputFile";
@@ -83267,9 +83949,20 @@ pub trait IsCompositorNodeOutputFile: IsCompositorNode {
             self.to_py_any().setattr(py, "save_as_render", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodePixelate(pub Py<PyAny>);
 impl BpyStruct for CompositorNodePixelate {
     const PYTHON_TYPE: &'static str = "CompositorNodePixelate";
@@ -83302,6 +83995,17 @@ impl IsCompositorNodePixelate for CompositorNodePixelate {}
 impl CompositorNodePixelate {
 }
 pub trait IsCompositorNodePixelate: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodePixelateInputNodeSocketColor {
@@ -83343,7 +84047,7 @@ impl HasInputSocket<CompositorNodePixelateInputNodeSocketColor> for CompositorNo
 impl HasInputSocket<CompositorNodePixelateInputNodeSocketInt> for CompositorNodePixelate {}
 impl HasOutputSocket<CompositorNodePixelateOutputNodeSocketColor> for CompositorNodePixelate {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodePlaneTrackDeform(pub Py<PyAny>);
 impl BpyStruct for CompositorNodePlaneTrackDeform {
     const PYTHON_TYPE: &'static str = "CompositorNodePlaneTrackDeform";
@@ -83407,6 +84111,17 @@ pub trait IsCompositorNodePlaneTrackDeform: IsCompositorNode {
     fn set_plane_track_name(&self, v: &str) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "plane_track_name", v.to_object(py))
+        })
+    }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
         })
     }
 }
@@ -83489,7 +84204,7 @@ impl HasInputSocket<CompositorNodePlaneTrackDeformInputNodeSocketFloatFactor> fo
 impl HasOutputSocket<CompositorNodePlaneTrackDeformOutputNodeSocketColor> for CompositorNodePlaneTrackDeform {}
 impl HasOutputSocket<CompositorNodePlaneTrackDeformOutputNodeSocketFloat> for CompositorNodePlaneTrackDeform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodePosterize(pub Py<PyAny>);
 impl BpyStruct for CompositorNodePosterize {
     const PYTHON_TYPE: &'static str = "CompositorNodePosterize";
@@ -83522,6 +84237,17 @@ impl IsCompositorNodePosterize for CompositorNodePosterize {}
 impl CompositorNodePosterize {
 }
 pub trait IsCompositorNodePosterize: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodePosterizeInputNodeSocketColor {
@@ -83563,7 +84289,7 @@ impl HasInputSocket<CompositorNodePosterizeInputNodeSocketColor> for CompositorN
 impl HasInputSocket<CompositorNodePosterizeInputNodeSocketFloat> for CompositorNodePosterize {}
 impl HasOutputSocket<CompositorNodePosterizeOutputNodeSocketColor> for CompositorNodePosterize {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodePremulKey(pub Py<PyAny>);
 impl BpyStruct for CompositorNodePremulKey {
     const PYTHON_TYPE: &'static str = "CompositorNodePremulKey";
@@ -83596,6 +84322,17 @@ impl IsCompositorNodePremulKey for CompositorNodePremulKey {}
 impl CompositorNodePremulKey {
 }
 pub trait IsCompositorNodePremulKey: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodePremulKeyInputNodeSocketColor {
@@ -83637,7 +84374,7 @@ impl HasInputSocket<CompositorNodePremulKeyInputNodeSocketColor> for CompositorN
 impl HasInputSocket<CompositorNodePremulKeyInputNodeSocketMenu> for CompositorNodePremulKey {}
 impl HasOutputSocket<CompositorNodePremulKeyOutputNodeSocketColor> for CompositorNodePremulKey {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeRGB(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeRGB {
     const PYTHON_TYPE: &'static str = "CompositorNodeRGB";
@@ -83670,6 +84407,17 @@ impl IsCompositorNodeRGB for CompositorNodeRGB {}
 impl CompositorNodeRGB {
 }
 pub trait IsCompositorNodeRGB: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeRGBOutputNodeSocketColor {
@@ -83685,7 +84433,7 @@ impl IndexedNodeSocket for CompositorNodeRGBOutputNodeSocketColor {
 }
 impl HasOutputSocket<CompositorNodeRGBOutputNodeSocketColor> for CompositorNodeRGB {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeRGBToBW(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeRGBToBW {
     const PYTHON_TYPE: &'static str = "CompositorNodeRGBToBW";
@@ -83718,6 +84466,17 @@ impl IsCompositorNodeRGBToBW for CompositorNodeRGBToBW {}
 impl CompositorNodeRGBToBW {
 }
 pub trait IsCompositorNodeRGBToBW: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeRGBToBWInputNodeSocketColor {
@@ -83746,7 +84505,7 @@ impl IndexedNodeSocket for CompositorNodeRGBToBWOutputNodeSocketFloat {
 impl HasInputSocket<CompositorNodeRGBToBWInputNodeSocketColor> for CompositorNodeRGBToBW {}
 impl HasOutputSocket<CompositorNodeRGBToBWOutputNodeSocketFloat> for CompositorNodeRGBToBW {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeRLayers(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeRLayers {
     const PYTHON_TYPE: &'static str = "CompositorNodeRLayers";
@@ -83799,6 +84558,17 @@ pub trait IsCompositorNodeRLayers: IsCompositorNode {
     fn set_layer(&self, v: CompositorNodeRLayersLayer) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "layer", v.to_object(py))
+        })
+    }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
         })
     }
 }
@@ -83898,7 +84668,7 @@ impl HasOutputSocket<CompositorNodeRLayersOutputNodeSocketColor> for CompositorN
 impl HasOutputSocket<CompositorNodeRLayersOutputNodeSocketFloat> for CompositorNodeRLayers {}
 impl HasOutputSocket<CompositorNodeRLayersOutputNodeSocketVector> for CompositorNodeRLayers {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeRelativeToPixel(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeRelativeToPixel {
     const PYTHON_TYPE: &'static str = "CompositorNodeRelativeToPixel";
@@ -83951,6 +84721,17 @@ pub trait IsCompositorNodeRelativeToPixel: IsCompositorNode {
     fn set_reference_dimension(&self, v: CompositorNodeRelativeToPixelReferenceDimension) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "reference_dimension", v.to_object(py))
+        })
+    }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
         })
     }
 }
@@ -84020,7 +84801,7 @@ impl HasInputSocket<CompositorNodeRelativeToPixelInputNodeSocketColor> for Compo
 impl HasOutputSocket<CompositorNodeRelativeToPixelOutputNodeSocketFloat> for CompositorNodeRelativeToPixel {}
 impl HasOutputSocket<CompositorNodeRelativeToPixelOutputNodeSocketVector2D> for CompositorNodeRelativeToPixel {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeRotate(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeRotate {
     const PYTHON_TYPE: &'static str = "CompositorNodeRotate";
@@ -84053,6 +84834,17 @@ impl IsCompositorNodeRotate for CompositorNodeRotate {}
 impl CompositorNodeRotate {
 }
 pub trait IsCompositorNodeRotate: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeRotateInputNodeSocketColor {
@@ -84111,7 +84903,7 @@ impl HasInputSocket<CompositorNodeRotateInputNodeSocketFloatAngle> for Composito
 impl HasInputSocket<CompositorNodeRotateInputNodeSocketMenu> for CompositorNodeRotate {}
 impl HasOutputSocket<CompositorNodeRotateOutputNodeSocketColor> for CompositorNodeRotate {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeScale(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeScale {
     const PYTHON_TYPE: &'static str = "CompositorNodeScale";
@@ -84144,6 +84936,17 @@ impl IsCompositorNodeScale for CompositorNodeScale {}
 impl CompositorNodeScale {
 }
 pub trait IsCompositorNodeScale: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeScaleInputNodeSocketColor {
@@ -84208,7 +85011,7 @@ impl HasInputSocket<CompositorNodeScaleInputNodeSocketMenu> for CompositorNodeSc
 impl HasInputSocket<CompositorNodeScaleInputNodeSocketFloat> for CompositorNodeScale {}
 impl HasOutputSocket<CompositorNodeScaleOutputNodeSocketColor> for CompositorNodeScale {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeSceneTime(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeSceneTime {
     const PYTHON_TYPE: &'static str = "CompositorNodeSceneTime";
@@ -84241,6 +85044,17 @@ impl IsCompositorNodeSceneTime for CompositorNodeSceneTime {}
 impl CompositorNodeSceneTime {
 }
 pub trait IsCompositorNodeSceneTime: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeSceneTimeOutputNodeSocketFloat {
@@ -84258,7 +85072,7 @@ impl IndexedNodeSocket for CompositorNodeSceneTimeOutputNodeSocketFloat {
 }
 impl HasOutputSocket<CompositorNodeSceneTimeOutputNodeSocketFloat> for CompositorNodeSceneTime {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeSeparateColor(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeSeparateColor {
     const PYTHON_TYPE: &'static str = "CompositorNodeSeparateColor";
@@ -84313,6 +85127,17 @@ pub trait IsCompositorNodeSeparateColor: IsCompositorNode {
             self.to_py_any().setattr(py, "ycc_mode", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeSeparateColorInputNodeSocketColor {
@@ -84347,7 +85172,7 @@ impl IndexedNodeSocket for CompositorNodeSeparateColorOutputNodeSocketFloat {
 impl HasInputSocket<CompositorNodeSeparateColorInputNodeSocketColor> for CompositorNodeSeparateColor {}
 impl HasOutputSocket<CompositorNodeSeparateColorOutputNodeSocketFloat> for CompositorNodeSeparateColor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeSetAlpha(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeSetAlpha {
     const PYTHON_TYPE: &'static str = "CompositorNodeSetAlpha";
@@ -84380,6 +85205,17 @@ impl IsCompositorNodeSetAlpha for CompositorNodeSetAlpha {}
 impl CompositorNodeSetAlpha {
 }
 pub trait IsCompositorNodeSetAlpha: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeSetAlphaInputNodeSocketColor {
@@ -84434,7 +85270,7 @@ impl HasInputSocket<CompositorNodeSetAlphaInputNodeSocketFloat> for CompositorNo
 impl HasInputSocket<CompositorNodeSetAlphaInputNodeSocketMenu> for CompositorNodeSetAlpha {}
 impl HasOutputSocket<CompositorNodeSetAlphaOutputNodeSocketColor> for CompositorNodeSetAlpha {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeSplit(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeSplit {
     const PYTHON_TYPE: &'static str = "CompositorNodeSplit";
@@ -84467,6 +85303,17 @@ impl IsCompositorNodeSplit for CompositorNodeSplit {}
 impl CompositorNodeSplit {
 }
 pub trait IsCompositorNodeSplit: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeSplitInputNodeSocketVectorFactor2D {
@@ -84523,7 +85370,7 @@ impl HasInputSocket<CompositorNodeSplitInputNodeSocketFloatAngle> for Compositor
 impl HasInputSocket<CompositorNodeSplitInputNodeSocketColor> for CompositorNodeSplit {}
 impl HasOutputSocket<CompositorNodeSplitOutputNodeSocketColor> for CompositorNodeSplit {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeStabilize(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeStabilize {
     const PYTHON_TYPE: &'static str = "CompositorNodeStabilize";
@@ -84565,6 +85412,17 @@ pub trait IsCompositorNodeStabilize: IsCompositorNode {
     fn set_clip(&self, v: Option<&MovieClip>) -> PyResult<()> {
         Python::with_gil(|py| {
             self.to_py_any().setattr(py, "clip", v.to_object(py))
+        })
+    }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
         })
     }
 }
@@ -84625,7 +85483,7 @@ impl HasInputSocket<CompositorNodeStabilizeInputNodeSocketBool> for CompositorNo
 impl HasInputSocket<CompositorNodeStabilizeInputNodeSocketMenu> for CompositorNodeStabilize {}
 impl HasOutputSocket<CompositorNodeStabilizeOutputNodeSocketColor> for CompositorNodeStabilize {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeSwitch(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeSwitch {
     const PYTHON_TYPE: &'static str = "CompositorNodeSwitch";
@@ -84658,6 +85516,17 @@ impl IsCompositorNodeSwitch for CompositorNodeSwitch {}
 impl CompositorNodeSwitch {
 }
 pub trait IsCompositorNodeSwitch: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeSwitchInputNodeSocketBool {
@@ -84701,7 +85570,7 @@ impl HasInputSocket<CompositorNodeSwitchInputNodeSocketBool> for CompositorNodeS
 impl HasInputSocket<CompositorNodeSwitchInputNodeSocketColor> for CompositorNodeSwitch {}
 impl HasOutputSocket<CompositorNodeSwitchOutputNodeSocketColor> for CompositorNodeSwitch {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeSwitchView(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeSwitchView {
     const PYTHON_TYPE: &'static str = "CompositorNodeSwitchView";
@@ -84734,6 +85603,17 @@ impl IsCompositorNodeSwitchView for CompositorNodeSwitchView {}
 impl CompositorNodeSwitchView {
 }
 pub trait IsCompositorNodeSwitchView: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeSwitchViewInputNodeSocketColor {
@@ -84764,7 +85644,7 @@ impl IndexedNodeSocket for CompositorNodeSwitchViewOutputNodeSocketColor {
 impl HasInputSocket<CompositorNodeSwitchViewInputNodeSocketColor> for CompositorNodeSwitchView {}
 impl HasOutputSocket<CompositorNodeSwitchViewOutputNodeSocketColor> for CompositorNodeSwitchView {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeTime(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeTime {
     const PYTHON_TYPE: &'static str = "CompositorNodeTime";
@@ -84803,6 +85683,17 @@ pub trait IsCompositorNodeTime: IsCompositorNode {
             x.extract(py)
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeTimeInputNodeSocketInt {
@@ -84833,7 +85724,7 @@ impl IndexedNodeSocket for CompositorNodeTimeOutputNodeSocketFloat {
 impl HasInputSocket<CompositorNodeTimeInputNodeSocketInt> for CompositorNodeTime {}
 impl HasOutputSocket<CompositorNodeTimeOutputNodeSocketFloat> for CompositorNodeTime {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeTonemap(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeTonemap {
     const PYTHON_TYPE: &'static str = "CompositorNodeTonemap";
@@ -84866,6 +85757,17 @@ impl IsCompositorNodeTonemap for CompositorNodeTonemap {}
 impl CompositorNodeTonemap {
 }
 pub trait IsCompositorNodeTonemap: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeTonemapInputNodeSocketColor {
@@ -84943,7 +85845,7 @@ impl HasInputSocket<CompositorNodeTonemapInputNodeSocketFloat> for CompositorNod
 impl HasInputSocket<CompositorNodeTonemapInputNodeSocketFloatFactor> for CompositorNodeTonemap {}
 impl HasOutputSocket<CompositorNodeTonemapOutputNodeSocketColor> for CompositorNodeTonemap {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeTrackPos(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeTrackPos {
     const PYTHON_TYPE: &'static str = "CompositorNodeTrackPos";
@@ -85009,6 +85911,17 @@ pub trait IsCompositorNodeTrackPos: IsCompositorNode {
             self.to_py_any().setattr(py, "track_name", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeTrackPosInputNodeSocketMenu {
@@ -85065,7 +85978,7 @@ impl HasInputSocket<CompositorNodeTrackPosInputNodeSocketInt> for CompositorNode
 impl HasOutputSocket<CompositorNodeTrackPosOutputNodeSocketFloat> for CompositorNodeTrackPos {}
 impl HasOutputSocket<CompositorNodeTrackPosOutputNodeSocketVectorVelocity4D> for CompositorNodeTrackPos {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeTransform(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeTransform {
     const PYTHON_TYPE: &'static str = "CompositorNodeTransform";
@@ -85098,6 +86011,17 @@ impl IsCompositorNodeTransform for CompositorNodeTransform {}
 impl CompositorNodeTransform {
 }
 pub trait IsCompositorNodeTransform: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeTransformInputNodeSocketColor {
@@ -85173,7 +86097,7 @@ impl HasInputSocket<CompositorNodeTransformInputNodeSocketFloatAngle> for Compos
 impl HasInputSocket<CompositorNodeTransformInputNodeSocketMenu> for CompositorNodeTransform {}
 impl HasOutputSocket<CompositorNodeTransformOutputNodeSocketColor> for CompositorNodeTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeTranslate(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeTranslate {
     const PYTHON_TYPE: &'static str = "CompositorNodeTranslate";
@@ -85206,6 +86130,17 @@ impl IsCompositorNodeTranslate for CompositorNodeTranslate {}
 impl CompositorNodeTranslate {
 }
 pub trait IsCompositorNodeTranslate: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeTranslateInputNodeSocketColor {
@@ -85266,7 +86201,7 @@ impl HasInputSocket<CompositorNodeTranslateInputNodeSocketFloat> for CompositorN
 impl HasInputSocket<CompositorNodeTranslateInputNodeSocketMenu> for CompositorNodeTranslate {}
 impl HasOutputSocket<CompositorNodeTranslateOutputNodeSocketColor> for CompositorNodeTranslate {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeTree(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeTree {
     const PYTHON_TYPE: &'static str = "CompositorNodeTree";
@@ -85317,7 +86252,7 @@ pub trait IsCompositorNodeTree: IsNodeTree {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeVecBlur(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeVecBlur {
     const PYTHON_TYPE: &'static str = "CompositorNodeVecBlur";
@@ -85350,6 +86285,17 @@ impl IsCompositorNodeVecBlur for CompositorNodeVecBlur {}
 impl CompositorNodeVecBlur {
 }
 pub trait IsCompositorNodeVecBlur: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeVecBlurInputNodeSocketColor {
@@ -85419,7 +86365,7 @@ impl HasInputSocket<CompositorNodeVecBlurInputNodeSocketFloat> for CompositorNod
 impl HasInputSocket<CompositorNodeVecBlurInputNodeSocketInt> for CompositorNodeVecBlur {}
 impl HasOutputSocket<CompositorNodeVecBlurOutputNodeSocketColor> for CompositorNodeVecBlur {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeViewer(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeViewer {
     const PYTHON_TYPE: &'static str = "CompositorNodeViewer";
@@ -85463,6 +86409,17 @@ pub trait IsCompositorNodeViewer: IsCompositorNode {
             self.to_py_any().setattr(py, "ui_shortcut", v.to_object(py))
         })
     }
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeViewerInputNodeSocketColor {
@@ -85478,7 +86435,7 @@ impl IndexedNodeSocket for CompositorNodeViewerInputNodeSocketColor {
 }
 impl HasInputSocket<CompositorNodeViewerInputNodeSocketColor> for CompositorNodeViewer {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodeZcombine(pub Py<PyAny>);
 impl BpyStruct for CompositorNodeZcombine {
     const PYTHON_TYPE: &'static str = "CompositorNodeZcombine";
@@ -85511,6 +86468,17 @@ impl IsCompositorNodeZcombine for CompositorNodeZcombine {}
 impl CompositorNodeZcombine {
 }
 pub trait IsCompositorNodeZcombine: IsCompositorNode {
+    fn update(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "update", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeZcombineInputNodeSocketColor {
@@ -85584,7 +86552,7 @@ impl HasInputSocket<CompositorNodeZcombineInputNodeSocketBool> for CompositorNod
 impl HasOutputSocket<CompositorNodeZcombineOutputNodeSocketColor> for CompositorNodeZcombine {}
 impl HasOutputSocket<CompositorNodeZcombineOutputNodeSocketFloat> for CompositorNodeZcombine {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CompositorNodes(pub Py<PyAny>);
 impl BpyStruct for CompositorNodes {
     const PYTHON_TYPE: &'static str = "CompositorNodes";
@@ -85680,7 +86648,7 @@ impl BpyPropCollectionTarget for SetConsoleLineTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ConsoleLine(pub Py<PyAny>);
 impl BpyStruct for ConsoleLine {
     const PYTHON_TYPE: &'static str = "ConsoleLine";
@@ -85880,7 +86848,7 @@ impl BpyPropCollectionTarget for SetSomeConstraintTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Constraint(pub Py<PyAny>);
 impl BpyStruct for Constraint {
     const PYTHON_TYPE: &'static str = "Constraint";
@@ -86334,7 +87302,7 @@ impl BpyPropCollectionTarget for SetConstraintTargetBoneTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ConstraintTargetBone(pub Py<PyAny>);
 impl BpyStruct for ConstraintTargetBone {
     const PYTHON_TYPE: &'static str = "ConstraintTargetBone";
@@ -86399,7 +87367,7 @@ pub trait IsConstraintTargetBone: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Context(pub Py<PyAny>);
 impl BpyStruct for Context {
     const PYTHON_TYPE: &'static str = "Context";
@@ -86560,9 +87528,20 @@ pub trait IsContext: BpyStruct {
             Ok(result.extract(py)?)
         })
     }
+    fn copy(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "copy", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CopyLocationConstraint(pub Py<PyAny>);
 impl BpyStruct for CopyLocationConstraint {
     const PYTHON_TYPE: &'static str = "CopyLocationConstraint";
@@ -86716,7 +87695,7 @@ pub trait IsCopyLocationConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CopyRotationConstraint(pub Py<PyAny>);
 impl BpyStruct for CopyRotationConstraint {
     const PYTHON_TYPE: &'static str = "CopyRotationConstraint";
@@ -86870,7 +87849,7 @@ pub trait IsCopyRotationConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CopyScaleConstraint(pub Py<PyAny>);
 impl BpyStruct for CopyScaleConstraint {
     const PYTHON_TYPE: &'static str = "CopyScaleConstraint";
@@ -87002,7 +87981,7 @@ pub trait IsCopyScaleConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CopyTransformsConstraint(pub Py<PyAny>);
 impl BpyStruct for CopyTransformsConstraint {
     const PYTHON_TYPE: &'static str = "CopyTransformsConstraint";
@@ -87101,7 +88080,7 @@ pub trait IsCopyTransformsConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CorrectiveSmoothModifier(pub Py<PyAny>);
 impl BpyStruct for CorrectiveSmoothModifier {
     const PYTHON_TYPE: &'static str = "CorrectiveSmoothModifier";
@@ -87239,7 +88218,7 @@ pub trait IsCorrectiveSmoothModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CrossStrip(pub Py<PyAny>);
 impl BpyStruct for CrossStrip {
     const PYTHON_TYPE: &'static str = "CrossStrip";
@@ -87342,7 +88321,7 @@ impl BpyPropCollectionTarget for SetCryptomatteEntryTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CryptomatteEntry(pub Py<PyAny>);
 impl BpyStruct for CryptomatteEntry {
     const PYTHON_TYPE: &'static str = "CryptomatteEntry";
@@ -87770,7 +88749,7 @@ impl BpyPropCollectionTarget for SetSomeCurveTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Curve(pub Py<PyAny>);
 impl BpyStruct for Curve {
     const PYTHON_TYPE: &'static str = "Curve";
@@ -88334,7 +89313,7 @@ impl BpyPropCollectionTarget for SetCurveMapTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveMap(pub Py<PyAny>);
 impl BpyStruct for CurveMap {
     const PYTHON_TYPE: &'static str = "CurveMap";
@@ -88439,7 +89418,7 @@ impl BpyPropCollectionTarget for SetCurveMapPointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveMapPoint(pub Py<PyAny>);
 impl BpyStruct for CurveMapPoint {
     const PYTHON_TYPE: &'static str = "CurveMapPoint";
@@ -88504,7 +89483,7 @@ pub trait IsCurveMapPoint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveMapPoints(pub Py<PyAny>);
 impl BpyStruct for CurveMapPoints {
     const PYTHON_TYPE: &'static str = "CurveMapPoints";
@@ -88564,7 +89543,7 @@ pub trait IsCurveMapPoints: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveMapping(pub Py<PyAny>);
 impl BpyStruct for CurveMapping {
     const PYTHON_TYPE: &'static str = "CurveMapping";
@@ -88749,7 +89728,7 @@ pub trait IsCurveMapping: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveModifier(pub Py<PyAny>);
 impl BpyStruct for CurveModifier {
     const PYTHON_TYPE: &'static str = "CurveModifier";
@@ -88826,7 +89805,7 @@ pub trait IsCurveModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurvePaintSettings(pub Py<PyAny>);
 impl BpyStruct for CurvePaintSettings {
     const PYTHON_TYPE: &'static str = "CurvePaintSettings";
@@ -89108,7 +90087,7 @@ impl BpyPropCollectionTarget for SetCurvePointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurvePoint(pub Py<PyAny>);
 impl BpyStruct for CurvePoint {
     const PYTHON_TYPE: &'static str = "CurvePoint";
@@ -89168,7 +90147,7 @@ pub trait IsCurvePoint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveProfile(pub Py<PyAny>);
 impl BpyStruct for CurveProfile {
     const PYTHON_TYPE: &'static str = "CurveProfile";
@@ -89371,7 +90350,7 @@ impl BpyPropCollectionTarget for SetCurveProfilePointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveProfilePoint(pub Py<PyAny>);
 impl BpyStruct for CurveProfilePoint {
     const PYTHON_TYPE: &'static str = "CurveProfilePoint";
@@ -89447,7 +90426,7 @@ pub trait IsCurveProfilePoint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveProfilePoints(pub Py<PyAny>);
 impl BpyStruct for CurveProfilePoints {
     const PYTHON_TYPE: &'static str = "CurveProfilePoints";
@@ -89562,7 +90541,7 @@ impl BpyPropCollectionTarget for SetCurveSliceTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveSlice(pub Py<PyAny>);
 impl BpyStruct for CurveSlice {
     const PYTHON_TYPE: &'static str = "CurveSlice";
@@ -89618,7 +90597,7 @@ pub trait IsCurveSlice: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurveSplines(pub Py<PyAny>);
 impl BpyStruct for CurveSplines {
     const PYTHON_TYPE: &'static str = "CurveSplines";
@@ -89805,7 +90784,7 @@ impl BpyPropCollectionTarget for SetCurvesTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Curves(pub Py<PyAny>);
 impl BpyStruct for Curves {
     const PYTHON_TYPE: &'static str = "Curves";
@@ -90076,7 +91055,7 @@ pub trait IsCurves: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurvesModifier(pub Py<PyAny>);
 impl BpyStruct for CurvesModifier {
     const PYTHON_TYPE: &'static str = "CurvesModifier";
@@ -90126,7 +91105,7 @@ pub trait IsCurvesModifier: IsStripModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CurvesSculpt(pub Py<PyAny>);
 impl BpyStruct for CurvesSculpt {
     const PYTHON_TYPE: &'static str = "CurvesSculpt";
@@ -90159,7 +91138,7 @@ impl CurvesSculpt {
 pub trait IsCurvesSculpt: IsPaint {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesCurveRenderSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesCurveRenderSettings {
     const PYTHON_TYPE: &'static str = "CyclesCurveRenderSettings";
@@ -90214,7 +91193,7 @@ pub trait IsCyclesCurveRenderSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesCustomCameraSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesCustomCameraSettings {
     const PYTHON_TYPE: &'static str = "CyclesCustomCameraSettings";
@@ -90298,7 +91277,7 @@ impl BpyPropCollectionTarget for SetCyclesDeviceSettingsTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesDeviceSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesDeviceSettings {
     const PYTHON_TYPE: &'static str = "CyclesDeviceSettings";
@@ -90375,7 +91354,7 @@ pub trait IsCyclesDeviceSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesLightSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesLightSettings {
     const PYTHON_TYPE: &'static str = "CyclesLightSettings";
@@ -90452,7 +91431,7 @@ pub trait IsCyclesLightSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesMaterialSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesMaterialSettings {
     const PYTHON_TYPE: &'static str = "CyclesMaterialSettings";
@@ -90540,7 +91519,7 @@ pub trait IsCyclesMaterialSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesMeshSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesMeshSettings {
     const PYTHON_TYPE: &'static str = "CyclesMeshSettings";
@@ -90573,7 +91552,7 @@ impl CyclesMeshSettings {
 pub trait IsCyclesMeshSettings: IsPropertyGroup {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesObjectSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesObjectSettings {
     const PYTHON_TYPE: &'static str = "CyclesObjectSettings";
@@ -90716,7 +91695,7 @@ pub trait IsCyclesObjectSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesPreferences(pub Py<PyAny>);
 impl BpyStruct for CyclesPreferences {
     const PYTHON_TYPE: &'static str = "CyclesPreferences";
@@ -90819,9 +91798,75 @@ pub trait IsCyclesPreferences: IsAddonPreferences {
             self.to_py_any().setattr(py, "kernel_optimization_level", v.to_object(py))
         })
     }
+    fn get_num_gpu_devices(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "get_num_gpu_devices", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn has_active_device(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "has_active_device", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn has_multi_device(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "has_multi_device", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn has_oidn_gpu_devices(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "has_oidn_gpu_devices", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn has_optixdenoiser_gpu_devices(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "has_optixdenoiser_gpu_devices", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn refresh_devices(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "refresh_devices", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesRenderLayerSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesRenderLayerSettings {
     const PYTHON_TYPE: &'static str = "CyclesRenderLayerSettings";
@@ -90964,7 +92009,7 @@ pub trait IsCyclesRenderLayerSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesRenderSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesRenderSettings {
     const PYTHON_TYPE: &'static str = "CyclesRenderSettings";
@@ -92141,7 +93186,7 @@ pub trait IsCyclesRenderSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesView3DShadingSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesView3DShadingSettings {
     const PYTHON_TYPE: &'static str = "CyclesView3DShadingSettings";
@@ -92196,7 +93241,7 @@ pub trait IsCyclesView3DShadingSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesVisibilitySettings(pub Py<PyAny>);
 impl BpyStruct for CyclesVisibilitySettings {
     const PYTHON_TYPE: &'static str = "CyclesVisibilitySettings";
@@ -92295,7 +93340,7 @@ pub trait IsCyclesVisibilitySettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct CyclesWorldSettings(pub Py<PyAny>);
 impl BpyStruct for CyclesWorldSettings {
     const PYTHON_TYPE: &'static str = "CyclesWorldSettings";
@@ -92405,7 +93450,7 @@ pub trait IsCyclesWorldSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DampedTrackConstraint(pub Py<PyAny>);
 impl BpyStruct for DampedTrackConstraint {
     const PYTHON_TYPE: &'static str = "DampedTrackConstraint";
@@ -92493,7 +93538,7 @@ pub trait IsDampedTrackConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DataTransferModifier(pub Py<PyAny>);
 impl BpyStruct for DataTransferModifier {
     const PYTHON_TYPE: &'static str = "DataTransferModifier";
@@ -92856,7 +93901,7 @@ pub trait IsDataTransferModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DecimateModifier(pub Py<PyAny>);
 impl BpyStruct for DecimateModifier {
     const PYTHON_TYPE: &'static str = "DecimateModifier";
@@ -93027,7 +94072,7 @@ pub trait IsDecimateModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Depsgraph(pub Py<PyAny>);
 impl BpyStruct for Depsgraph {
     const PYTHON_TYPE: &'static str = "Depsgraph";
@@ -93296,7 +94341,7 @@ impl BpyPropCollectionTarget for SetDepsgraphObjectInstanceTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DepsgraphObjectInstance(pub Py<PyAny>);
 impl BpyStruct for DepsgraphObjectInstance {
     const PYTHON_TYPE: &'static str = "DepsgraphObjectInstance";
@@ -93455,7 +94500,7 @@ impl BpyPropCollectionTarget for SetDepsgraphUpdateTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DepsgraphUpdate(pub Py<PyAny>);
 impl BpyStruct for DepsgraphUpdate {
     const PYTHON_TYPE: &'static str = "DepsgraphUpdate";
@@ -93511,7 +94556,7 @@ pub trait IsDepsgraphUpdate: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DisplaceModifier(pub Py<PyAny>);
 impl BpyStruct for DisplaceModifier {
     const PYTHON_TYPE: &'static str = "DisplaceModifier";
@@ -93665,7 +94710,7 @@ pub trait IsDisplaceModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DisplaySafeAreas(pub Py<PyAny>);
 impl BpyStruct for DisplaySafeAreas {
     const PYTHON_TYPE: &'static str = "DisplaySafeAreas";
@@ -93741,7 +94786,7 @@ pub trait IsDisplaySafeAreas: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DistortedNoiseTexture(pub Py<PyAny>);
 impl BpyStruct for DistortedNoiseTexture {
     const PYTHON_TYPE: &'static str = "DistortedNoiseTexture";
@@ -93830,7 +94875,7 @@ pub trait IsDistortedNoiseTexture: IsTexture {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DopeSheet(pub Py<PyAny>);
 impl BpyStruct for DopeSheet {
     const PYTHON_TYPE: &'static str = "DopeSheet";
@@ -94308,7 +95353,7 @@ pub trait IsDopeSheet: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Driver(pub Py<PyAny>);
 impl BpyStruct for Driver {
     const PYTHON_TYPE: &'static str = "Driver";
@@ -94468,7 +95513,7 @@ impl BpyPropCollectionTarget for SetDriverTargetTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DriverTarget(pub Py<PyAny>);
 impl BpyStruct for DriverTarget {
     const PYTHON_TYPE: &'static str = "DriverTarget";
@@ -94657,7 +95702,7 @@ impl BpyPropCollectionTarget for SetDriverVariableTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DriverVariable(pub Py<PyAny>);
 impl BpyStruct for DriverVariable {
     const PYTHON_TYPE: &'static str = "DriverVariable";
@@ -94723,7 +95768,7 @@ pub trait IsDriverVariable: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DynamicPaintBrushSettings(pub Py<PyAny>);
 impl BpyStruct for DynamicPaintBrushSettings {
     const PYTHON_TYPE: &'static str = "DynamicPaintBrushSettings";
@@ -95053,7 +96098,7 @@ pub trait IsDynamicPaintBrushSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DynamicPaintCanvasSettings(pub Py<PyAny>);
 impl BpyStruct for DynamicPaintCanvasSettings {
     const PYTHON_TYPE: &'static str = "DynamicPaintCanvasSettings";
@@ -95091,7 +96136,7 @@ pub trait IsDynamicPaintCanvasSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DynamicPaintModifier(pub Py<PyAny>);
 impl BpyStruct for DynamicPaintModifier {
     const PYTHON_TYPE: &'static str = "DynamicPaintModifier";
@@ -95697,7 +96742,7 @@ impl BpyPropCollectionTarget for SetDynamicPaintSurfaceTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DynamicPaintSurface(pub Py<PyAny>);
 impl BpyStruct for DynamicPaintSurface {
     const PYTHON_TYPE: &'static str = "DynamicPaintSurface";
@@ -96312,7 +97357,7 @@ pub trait IsDynamicPaintSurface: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct DynamicPaintSurfaces(pub Py<PyAny>);
 impl BpyStruct for DynamicPaintSurfaces {
     const PYTHON_TYPE: &'static str = "DynamicPaintSurfaces";
@@ -96392,7 +97437,7 @@ impl BpyPropCollectionTarget for SetEQCurveMappingDataTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct EQCurveMappingData(pub Py<PyAny>);
 impl BpyStruct for EQCurveMappingData {
     const PYTHON_TYPE: &'static str = "EQCurveMappingData";
@@ -96430,7 +97475,7 @@ pub trait IsEQCurveMappingData: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct EdgeSplitModifier(pub Py<PyAny>);
 impl BpyStruct for EdgeSplitModifier {
     const PYTHON_TYPE: &'static str = "EdgeSplitModifier";
@@ -97147,7 +98192,7 @@ impl BpyPropCollectionTarget for SetEditBoneTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct EditBone(pub Py<PyAny>);
 impl BpyStruct for EditBone {
     const PYTHON_TYPE: &'static str = "EditBone";
@@ -97780,7 +98825,7 @@ pub trait IsEditBone: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct EffectStrip(pub Py<PyAny>);
 impl BpyStruct for EffectStrip {
     const PYTHON_TYPE: &'static str = "EffectStrip";
@@ -97952,7 +98997,7 @@ pub trait IsEffectStrip: IsStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct EffectorWeights(pub Py<PyAny>);
 impl BpyStruct for EffectorWeights {
     const PYTHON_TYPE: &'static str = "EffectorWeights";
@@ -98212,7 +99257,7 @@ impl BpyPropCollectionTarget for SetEnumPropertyItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct EnumPropertyItem(pub Py<PyAny>);
 impl BpyStruct for EnumPropertyItem {
     const PYTHON_TYPE: &'static str = "EnumPropertyItem";
@@ -98274,7 +99319,7 @@ pub trait IsEnumPropertyItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct EvaluateClosureNodeViewerPathElem(pub Py<PyAny>);
 impl BpyStruct for EvaluateClosureNodeViewerPathElem {
     const PYTHON_TYPE: &'static str = "EvaluateClosureNodeViewerPathElem";
@@ -98335,7 +99380,7 @@ pub trait IsEvaluateClosureNodeViewerPathElem: IsViewerPathElem {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Event(pub Py<PyAny>);
 impl BpyStruct for Event {
     const PYTHON_TYPE: &'static str = "Event";
@@ -98535,7 +99580,7 @@ pub trait IsEvent: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ExplodeModifier(pub Py<PyAny>);
 impl BpyStruct for ExplodeModifier {
     const PYTHON_TYPE: &'static str = "ExplodeModifier";
@@ -98811,7 +99856,7 @@ impl BpyPropCollectionTarget for SetFCurveTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FCurve(pub Py<PyAny>);
 impl BpyStruct for FCurve {
     const PYTHON_TYPE: &'static str = "FCurve";
@@ -99106,7 +100151,7 @@ pub trait IsFCurve: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FCurveKeyframePoints(pub Py<PyAny>);
 impl BpyStruct for FCurveKeyframePoints {
     const PYTHON_TYPE: &'static str = "FCurveKeyframePoints";
@@ -99235,7 +100280,7 @@ pub trait IsFCurveKeyframePoints: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FCurveModifiers(pub Py<PyAny>);
 impl BpyStruct for FCurveModifiers {
     const PYTHON_TYPE: &'static str = "FCurveModifiers";
@@ -99371,7 +100416,7 @@ impl BpyPropCollectionTarget for SetFCurveSampleTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FCurveSample(pub Py<PyAny>);
 impl BpyStruct for FCurveSample {
     const PYTHON_TYPE: &'static str = "FCurveSample";
@@ -99425,7 +100470,7 @@ pub trait IsFCurveSample: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FFmpegSettings(pub Py<PyAny>);
 impl BpyStruct for FFmpegSettings {
     const PYTHON_TYPE: &'static str = "FFmpegSettings";
@@ -99872,7 +100917,7 @@ impl BpyPropCollectionTarget for SetFModifierTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifier(pub Py<PyAny>);
 impl BpyStruct for FModifier {
     const PYTHON_TYPE: &'static str = "FModifier";
@@ -100114,7 +101159,7 @@ impl<'py> FromPyObject<'py> for SomeFModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifierCycles(pub Py<PyAny>);
 impl BpyStruct for FModifierCycles {
     const PYTHON_TYPE: &'static str = "FModifierCycles";
@@ -100191,7 +101236,7 @@ pub trait IsFModifierCycles: IsFModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifierEnvelope(pub Py<PyAny>);
 impl BpyStruct for FModifierEnvelope {
     const PYTHON_TYPE: &'static str = "FModifierEnvelope";
@@ -100342,7 +101387,7 @@ impl BpyPropCollectionTarget for SetFModifierEnvelopeControlPointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifierEnvelopeControlPoint(pub Py<PyAny>);
 impl BpyStruct for FModifierEnvelopeControlPoint {
     const PYTHON_TYPE: &'static str = "FModifierEnvelopeControlPoint";
@@ -100407,7 +101452,7 @@ pub trait IsFModifierEnvelopeControlPoint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifierEnvelopeControlPoints(pub Py<PyAny>);
 impl BpyStruct for FModifierEnvelopeControlPoints {
     const PYTHON_TYPE: &'static str = "FModifierEnvelopeControlPoints";
@@ -100465,7 +101510,7 @@ pub trait IsFModifierEnvelopeControlPoints: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifierFunctionGenerator(pub Py<PyAny>);
 impl BpyStruct for FModifierFunctionGenerator {
     const PYTHON_TYPE: &'static str = "FModifierFunctionGenerator";
@@ -100564,7 +101609,7 @@ pub trait IsFModifierFunctionGenerator: IsFModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifierGenerator(pub Py<PyAny>);
 impl BpyStruct for FModifierGenerator {
     const PYTHON_TYPE: &'static str = "FModifierGenerator";
@@ -100641,7 +101686,7 @@ pub trait IsFModifierGenerator: IsFModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifierLimits(pub Py<PyAny>);
 impl BpyStruct for FModifierLimits {
     const PYTHON_TYPE: &'static str = "FModifierLimits";
@@ -100762,7 +101807,7 @@ pub trait IsFModifierLimits: IsFModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifierNoise(pub Py<PyAny>);
 impl BpyStruct for FModifierNoise {
     const PYTHON_TYPE: &'static str = "FModifierNoise";
@@ -100894,7 +101939,7 @@ pub trait IsFModifierNoise: IsFModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FModifierStepped(pub Py<PyAny>);
 impl BpyStruct for FModifierStepped {
     const PYTHON_TYPE: &'static str = "FModifierStepped";
@@ -100993,7 +102038,7 @@ pub trait IsFModifierStepped: IsFModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FieldSettings(pub Py<PyAny>);
 impl BpyStruct for FieldSettings {
     const PYTHON_TYPE: &'static str = "FieldSettings";
@@ -101575,7 +102620,7 @@ pub trait IsFieldSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FileAssetSelectIDFilter(pub Py<PyAny>);
 impl BpyStruct for FileAssetSelectIDFilter {
     const PYTHON_TYPE: &'static str = "FileAssetSelectIDFilter";
@@ -101992,7 +103037,7 @@ pub trait IsFileAssetSelectIDFilter: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FileAssetSelectParams(pub Py<PyAny>);
 impl BpyStruct for FileAssetSelectParams {
     const PYTHON_TYPE: &'static str = "FileAssetSelectParams";
@@ -102144,7 +103189,7 @@ impl BpyPropCollectionTarget for SetFileBrowserFSMenuEntryTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FileBrowserFSMenuEntry(pub Py<PyAny>);
 impl BpyStruct for FileBrowserFSMenuEntry {
     const PYTHON_TYPE: &'static str = "FileBrowserFSMenuEntry";
@@ -102215,7 +103260,7 @@ pub trait IsFileBrowserFSMenuEntry: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FileSelectIDFilter(pub Py<PyAny>);
 impl BpyStruct for FileSelectIDFilter {
     const PYTHON_TYPE: &'static str = "FileSelectIDFilter";
@@ -102720,7 +103765,7 @@ pub trait IsFileSelectIDFilter: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FileSelectParams(pub Py<PyAny>);
 impl BpyStruct for FileSelectParams {
     const PYTHON_TYPE: &'static str = "FileSelectParams";
@@ -103113,7 +104158,7 @@ impl<'py> FromPyObject<'py> for SomeFileSelectParams {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Float2Attribute(pub Py<PyAny>);
 impl BpyStruct for Float2Attribute {
     const PYTHON_TYPE: &'static str = "Float2Attribute";
@@ -103205,7 +104250,7 @@ impl BpyPropCollectionTarget for SetFloat2AttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Float2AttributeValue(pub Py<PyAny>);
 impl BpyStruct for Float2AttributeValue {
     const PYTHON_TYPE: &'static str = "Float2AttributeValue";
@@ -103248,7 +104293,7 @@ pub trait IsFloat2AttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Float4x4Attribute(pub Py<PyAny>);
 impl BpyStruct for Float4x4Attribute {
     const PYTHON_TYPE: &'static str = "Float4x4Attribute";
@@ -103340,7 +104385,7 @@ impl BpyPropCollectionTarget for SetFloat4x4AttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Float4x4AttributeValue(pub Py<PyAny>);
 impl BpyStruct for Float4x4AttributeValue {
     const PYTHON_TYPE: &'static str = "Float4x4AttributeValue";
@@ -103383,7 +104428,7 @@ pub trait IsFloat4x4AttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FloatAttribute(pub Py<PyAny>);
 impl BpyStruct for FloatAttribute {
     const PYTHON_TYPE: &'static str = "FloatAttribute";
@@ -103473,7 +104518,7 @@ impl BpyPropCollectionTarget for SetFloatAttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FloatAttributeValue(pub Py<PyAny>);
 impl BpyStruct for FloatAttributeValue {
     const PYTHON_TYPE: &'static str = "FloatAttributeValue";
@@ -103516,7 +104561,7 @@ pub trait IsFloatAttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FloatColorAttribute(pub Py<PyAny>);
 impl BpyStruct for FloatColorAttribute {
     const PYTHON_TYPE: &'static str = "FloatColorAttribute";
@@ -103624,7 +104669,7 @@ impl BpyPropCollectionTarget for SetFloatColorAttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FloatColorAttributeValue(pub Py<PyAny>);
 impl BpyStruct for FloatColorAttributeValue {
     const PYTHON_TYPE: &'static str = "FloatColorAttributeValue";
@@ -103678,7 +104723,7 @@ pub trait IsFloatColorAttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FloatVectorAttribute(pub Py<PyAny>);
 impl BpyStruct for FloatVectorAttribute {
     const PYTHON_TYPE: &'static str = "FloatVectorAttribute";
@@ -103770,7 +104815,7 @@ impl BpyPropCollectionTarget for SetFloatVectorAttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FloatVectorAttributeValue(pub Py<PyAny>);
 impl BpyStruct for FloatVectorAttributeValue {
     const PYTHON_TYPE: &'static str = "FloatVectorAttributeValue";
@@ -103855,7 +104900,7 @@ impl BpyPropCollectionTarget for SetFloatVectorValueReadOnlyTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FloatVectorValueReadOnly(pub Py<PyAny>);
 impl BpyStruct for FloatVectorValueReadOnly {
     const PYTHON_TYPE: &'static str = "FloatVectorValueReadOnly";
@@ -103893,7 +104938,7 @@ pub trait IsFloatVectorValueReadOnly: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FloorConstraint(pub Py<PyAny>);
 impl BpyStruct for FloorConstraint {
     const PYTHON_TYPE: &'static str = "FloorConstraint";
@@ -103981,7 +105026,7 @@ pub trait IsFloorConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FluidDomainSettings(pub Py<PyAny>);
 impl BpyStruct for FluidDomainSettings {
     const PYTHON_TYPE: &'static str = "FluidDomainSettings";
@@ -105729,7 +106774,7 @@ pub trait IsFluidDomainSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FluidEffectorSettings(pub Py<PyAny>);
 impl BpyStruct for FluidEffectorSettings {
     const PYTHON_TYPE: &'static str = "FluidEffectorSettings";
@@ -105838,7 +106883,7 @@ pub trait IsFluidEffectorSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FluidFlowSettings(pub Py<PyAny>);
 impl BpyStruct for FluidFlowSettings {
     const PYTHON_TYPE: &'static str = "FluidFlowSettings";
@@ -106178,7 +107223,7 @@ pub trait IsFluidFlowSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FluidModifier(pub Py<PyAny>);
 impl BpyStruct for FluidModifier {
     const PYTHON_TYPE: &'static str = "FluidModifier";
@@ -106240,7 +107285,7 @@ pub trait IsFluidModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FollowPathConstraint(pub Py<PyAny>);
 impl BpyStruct for FollowPathConstraint {
     const PYTHON_TYPE: &'static str = "FollowPathConstraint";
@@ -106361,7 +107406,7 @@ pub trait IsFollowPathConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FollowTrackConstraint(pub Py<PyAny>);
 impl BpyStruct for FollowTrackConstraint {
     const PYTHON_TYPE: &'static str = "FollowTrackConstraint";
@@ -106535,7 +107580,7 @@ impl BpyPropCollectionTarget for SetForeachGeometryElementGenerationItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ForeachGeometryElementGenerationItem(pub Py<PyAny>);
 impl BpyStruct for ForeachGeometryElementGenerationItem {
     const PYTHON_TYPE: &'static str = "ForeachGeometryElementGenerationItem";
@@ -106648,7 +107693,7 @@ impl BpyPropCollectionTarget for SetForeachGeometryElementInputItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ForeachGeometryElementInputItem(pub Py<PyAny>);
 impl BpyStruct for ForeachGeometryElementInputItem {
     const PYTHON_TYPE: &'static str = "ForeachGeometryElementInputItem";
@@ -106750,7 +107795,7 @@ impl BpyPropCollectionTarget for SetForeachGeometryElementMainItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ForeachGeometryElementMainItem(pub Py<PyAny>);
 impl BpyStruct for ForeachGeometryElementMainItem {
     const PYTHON_TYPE: &'static str = "ForeachGeometryElementMainItem";
@@ -106810,7 +107855,7 @@ pub trait IsForeachGeometryElementMainItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ForeachGeometryElementZoneViewerPathElem(pub Py<PyAny>);
 impl BpyStruct for ForeachGeometryElementZoneViewerPathElem {
     const PYTHON_TYPE: &'static str = "ForeachGeometryElementZoneViewerPathElem";
@@ -107255,7 +108300,7 @@ impl BpyPropCollectionTarget for SetFreestyleLineSetTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FreestyleLineSet(pub Py<PyAny>);
 impl BpyStruct for FreestyleLineSet {
     const PYTHON_TYPE: &'static str = "FreestyleLineSet";
@@ -108257,7 +109302,7 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FreestyleLineStyle(pub Py<PyAny>);
 impl BpyStruct for FreestyleLineStyle {
     const PYTHON_TYPE: &'static str = "FreestyleLineStyle";
@@ -108900,7 +109945,7 @@ impl BpyPropCollectionTarget for SetFreestyleModuleSettingsTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FreestyleModuleSettings(pub Py<PyAny>);
 impl BpyStruct for FreestyleModuleSettings {
     const PYTHON_TYPE: &'static str = "FreestyleModuleSettings";
@@ -108954,7 +109999,7 @@ pub trait IsFreestyleModuleSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FreestyleModules(pub Py<PyAny>);
 impl BpyStruct for FreestyleModules {
     const PYTHON_TYPE: &'static str = "FreestyleModules";
@@ -109010,7 +110055,7 @@ pub trait IsFreestyleModules: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FreestyleSettings(pub Py<PyAny>);
 impl BpyStruct for FreestyleSettings {
     const PYTHON_TYPE: &'static str = "FreestyleSettings";
@@ -109175,7 +110220,7 @@ pub trait IsFreestyleSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNode(pub Py<PyAny>);
 impl BpyStruct for FunctionNode {
     const PYTHON_TYPE: &'static str = "FunctionNode";
@@ -109209,7 +110254,7 @@ impl FunctionNode {
 pub trait IsFunctionNode: IsNodeInternal {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeAlignEulerToVector(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeAlignEulerToVector {
     const PYTHON_TYPE: &'static str = "FunctionNodeAlignEulerToVector";
@@ -109319,7 +110364,7 @@ impl HasInputSocket<FunctionNodeAlignEulerToVectorInputNodeSocketFloatFactor> fo
 impl HasInputSocket<FunctionNodeAlignEulerToVectorInputNodeSocketVector> for FunctionNodeAlignEulerToVector {}
 impl HasOutputSocket<FunctionNodeAlignEulerToVectorOutputNodeSocketVectorEuler> for FunctionNodeAlignEulerToVector {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeAlignRotationToVector(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeAlignRotationToVector {
     const PYTHON_TYPE: &'static str = "FunctionNodeAlignRotationToVector";
@@ -109429,7 +110474,7 @@ impl HasInputSocket<FunctionNodeAlignRotationToVectorInputNodeSocketFloatFactor>
 impl HasInputSocket<FunctionNodeAlignRotationToVectorInputNodeSocketVectorXYZ> for FunctionNodeAlignRotationToVector {}
 impl HasOutputSocket<FunctionNodeAlignRotationToVectorOutputNodeSocketRotation> for FunctionNodeAlignRotationToVector {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeAxesToRotation(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeAxesToRotation {
     const PYTHON_TYPE: &'static str = "FunctionNodeAxesToRotation";
@@ -109515,7 +110560,7 @@ impl IndexedNodeSocket for FunctionNodeAxesToRotationOutputNodeSocketRotation {
 impl HasInputSocket<FunctionNodeAxesToRotationInputNodeSocketVector> for FunctionNodeAxesToRotation {}
 impl HasOutputSocket<FunctionNodeAxesToRotationOutputNodeSocketRotation> for FunctionNodeAxesToRotation {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeAxisAngleToRotation(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeAxisAngleToRotation {
     const PYTHON_TYPE: &'static str = "FunctionNodeAxisAngleToRotation";
@@ -109590,7 +110635,7 @@ impl HasInputSocket<FunctionNodeAxisAngleToRotationInputNodeSocketVector> for Fu
 impl HasInputSocket<FunctionNodeAxisAngleToRotationInputNodeSocketFloatAngle> for FunctionNodeAxisAngleToRotation {}
 impl HasOutputSocket<FunctionNodeAxisAngleToRotationOutputNodeSocketRotation> for FunctionNodeAxisAngleToRotation {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeBitMath(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeBitMath {
     const PYTHON_TYPE: &'static str = "FunctionNodeBitMath";
@@ -109667,7 +110712,7 @@ impl IndexedNodeSocket for FunctionNodeBitMathOutputNodeSocketInt {
 impl HasInputSocket<FunctionNodeBitMathInputNodeSocketInt> for FunctionNodeBitMath {}
 impl HasOutputSocket<FunctionNodeBitMathOutputNodeSocketInt> for FunctionNodeBitMath {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeBooleanMath(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeBooleanMath {
     const PYTHON_TYPE: &'static str = "FunctionNodeBooleanMath";
@@ -109742,7 +110787,7 @@ impl IndexedNodeSocket for FunctionNodeBooleanMathOutputNodeSocketBool {
 impl HasInputSocket<FunctionNodeBooleanMathInputNodeSocketBool> for FunctionNodeBooleanMath {}
 impl HasOutputSocket<FunctionNodeBooleanMathOutputNodeSocketBool> for FunctionNodeBooleanMath {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeCombineColor(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeCombineColor {
     const PYTHON_TYPE: &'static str = "FunctionNodeCombineColor";
@@ -109821,7 +110866,7 @@ impl IndexedNodeSocket for FunctionNodeCombineColorOutputNodeSocketColor {
 impl HasInputSocket<FunctionNodeCombineColorInputNodeSocketFloatFactor> for FunctionNodeCombineColor {}
 impl HasOutputSocket<FunctionNodeCombineColorOutputNodeSocketColor> for FunctionNodeCombineColor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeCombineMatrix(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeCombineMatrix {
     const PYTHON_TYPE: &'static str = "FunctionNodeCombineMatrix";
@@ -109913,7 +110958,7 @@ impl IndexedNodeSocket for FunctionNodeCombineMatrixOutputNodeSocketMatrix {
 impl HasInputSocket<FunctionNodeCombineMatrixInputNodeSocketFloat> for FunctionNodeCombineMatrix {}
 impl HasOutputSocket<FunctionNodeCombineMatrixOutputNodeSocketMatrix> for FunctionNodeCombineMatrix {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeCombineTransform(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeCombineTransform {
     const PYTHON_TYPE: &'static str = "FunctionNodeCombineTransform";
@@ -110001,7 +111046,7 @@ impl HasInputSocket<FunctionNodeCombineTransformInputNodeSocketRotation> for Fun
 impl HasInputSocket<FunctionNodeCombineTransformInputNodeSocketVectorXYZ> for FunctionNodeCombineTransform {}
 impl HasOutputSocket<FunctionNodeCombineTransformOutputNodeSocketMatrix> for FunctionNodeCombineTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeCompare(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeCompare {
     const PYTHON_TYPE: &'static str = "FunctionNodeCompare";
@@ -110175,7 +111220,7 @@ impl HasInputSocket<FunctionNodeCompareInputNodeSocketString> for FunctionNodeCo
 impl HasInputSocket<FunctionNodeCompareInputNodeSocketFloatAngle> for FunctionNodeCompare {}
 impl HasOutputSocket<FunctionNodeCompareOutputNodeSocketBool> for FunctionNodeCompare {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeEulerToRotation(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeEulerToRotation {
     const PYTHON_TYPE: &'static str = "FunctionNodeEulerToRotation";
@@ -110237,7 +111282,7 @@ impl IndexedNodeSocket for FunctionNodeEulerToRotationOutputNodeSocketRotation {
 impl HasInputSocket<FunctionNodeEulerToRotationInputNodeSocketVectorEuler> for FunctionNodeEulerToRotation {}
 impl HasOutputSocket<FunctionNodeEulerToRotationOutputNodeSocketRotation> for FunctionNodeEulerToRotation {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeFindInString(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeFindInString {
     const PYTHON_TYPE: &'static str = "FunctionNodeFindInString";
@@ -110303,7 +111348,7 @@ impl IndexedNodeSocket for FunctionNodeFindInStringOutputNodeSocketInt {
 impl HasInputSocket<FunctionNodeFindInStringInputNodeSocketString> for FunctionNodeFindInString {}
 impl HasOutputSocket<FunctionNodeFindInStringOutputNodeSocketInt> for FunctionNodeFindInString {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeFloatToInt(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeFloatToInt {
     const PYTHON_TYPE: &'static str = "FunctionNodeFloatToInt";
@@ -110376,7 +111421,7 @@ impl IndexedNodeSocket for FunctionNodeFloatToIntOutputNodeSocketInt {
 impl HasInputSocket<FunctionNodeFloatToIntInputNodeSocketFloat> for FunctionNodeFloatToInt {}
 impl HasOutputSocket<FunctionNodeFloatToIntOutputNodeSocketInt> for FunctionNodeFloatToInt {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeFormatString(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeFormatString {
     const PYTHON_TYPE: &'static str = "FunctionNodeFormatString";
@@ -110455,7 +111500,7 @@ impl IndexedNodeSocket for FunctionNodeFormatStringOutputNodeSocketString {
 impl HasInputSocket<FunctionNodeFormatStringInputNodeSocketString> for FunctionNodeFormatString {}
 impl HasOutputSocket<FunctionNodeFormatStringOutputNodeSocketString> for FunctionNodeFormatString {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeHashValue(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeHashValue {
     const PYTHON_TYPE: &'static str = "FunctionNodeHashValue";
@@ -110530,7 +111575,7 @@ impl IndexedNodeSocket for FunctionNodeHashValueOutputNodeSocketInt {
 impl HasInputSocket<FunctionNodeHashValueInputNodeSocketInt> for FunctionNodeHashValue {}
 impl HasOutputSocket<FunctionNodeHashValueOutputNodeSocketInt> for FunctionNodeHashValue {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeInputBool(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeInputBool {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputBool";
@@ -110590,7 +111635,7 @@ impl IndexedNodeSocket for FunctionNodeInputBoolOutputNodeSocketBool {
 }
 impl HasOutputSocket<FunctionNodeInputBoolOutputNodeSocketBool> for FunctionNodeInputBool {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeInputColor(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeInputColor {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputColor";
@@ -110650,7 +111695,7 @@ impl IndexedNodeSocket for FunctionNodeInputColorOutputNodeSocketColor {
 }
 impl HasOutputSocket<FunctionNodeInputColorOutputNodeSocketColor> for FunctionNodeInputColor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeInputInt(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeInputInt {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputInt";
@@ -110710,7 +111755,7 @@ impl IndexedNodeSocket for FunctionNodeInputIntOutputNodeSocketInt {
 }
 impl HasOutputSocket<FunctionNodeInputIntOutputNodeSocketInt> for FunctionNodeInputInt {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeInputRotation(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeInputRotation {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputRotation";
@@ -110770,7 +111815,7 @@ impl IndexedNodeSocket for FunctionNodeInputRotationOutputNodeSocketRotation {
 }
 impl HasOutputSocket<FunctionNodeInputRotationOutputNodeSocketRotation> for FunctionNodeInputRotation {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeInputSpecialCharacters(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeInputSpecialCharacters {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputSpecialCharacters";
@@ -110821,7 +111866,7 @@ impl IndexedNodeSocket for FunctionNodeInputSpecialCharactersOutputNodeSocketStr
 }
 impl HasOutputSocket<FunctionNodeInputSpecialCharactersOutputNodeSocketString> for FunctionNodeInputSpecialCharacters {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeInputString(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeInputString {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputString";
@@ -110881,7 +111926,7 @@ impl IndexedNodeSocket for FunctionNodeInputStringOutputNodeSocketString {
 }
 impl HasOutputSocket<FunctionNodeInputStringOutputNodeSocketString> for FunctionNodeInputString {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeInputVector(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeInputVector {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputVector";
@@ -110941,7 +111986,7 @@ impl IndexedNodeSocket for FunctionNodeInputVectorOutputNodeSocketVector {
 }
 impl HasOutputSocket<FunctionNodeInputVectorOutputNodeSocketVector> for FunctionNodeInputVector {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeIntegerMath(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeIntegerMath {
     const PYTHON_TYPE: &'static str = "FunctionNodeIntegerMath";
@@ -111018,7 +112063,7 @@ impl IndexedNodeSocket for FunctionNodeIntegerMathOutputNodeSocketInt {
 impl HasInputSocket<FunctionNodeIntegerMathInputNodeSocketInt> for FunctionNodeIntegerMath {}
 impl HasOutputSocket<FunctionNodeIntegerMathOutputNodeSocketInt> for FunctionNodeIntegerMath {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeInvertMatrix(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeInvertMatrix {
     const PYTHON_TYPE: &'static str = "FunctionNodeInvertMatrix";
@@ -111093,7 +112138,7 @@ impl HasInputSocket<FunctionNodeInvertMatrixInputNodeSocketMatrix> for FunctionN
 impl HasOutputSocket<FunctionNodeInvertMatrixOutputNodeSocketMatrix> for FunctionNodeInvertMatrix {}
 impl HasOutputSocket<FunctionNodeInvertMatrixOutputNodeSocketBool> for FunctionNodeInvertMatrix {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeInvertRotation(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeInvertRotation {
     const PYTHON_TYPE: &'static str = "FunctionNodeInvertRotation";
@@ -111155,7 +112200,7 @@ impl IndexedNodeSocket for FunctionNodeInvertRotationOutputNodeSocketRotation {
 impl HasInputSocket<FunctionNodeInvertRotationInputNodeSocketRotation> for FunctionNodeInvertRotation {}
 impl HasOutputSocket<FunctionNodeInvertRotationOutputNodeSocketRotation> for FunctionNodeInvertRotation {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeMatchString(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeMatchString {
     const PYTHON_TYPE: &'static str = "FunctionNodeMatchString";
@@ -111232,7 +112277,7 @@ impl HasInputSocket<FunctionNodeMatchStringInputNodeSocketString> for FunctionNo
 impl HasInputSocket<FunctionNodeMatchStringInputNodeSocketMenu> for FunctionNodeMatchString {}
 impl HasOutputSocket<FunctionNodeMatchStringOutputNodeSocketBool> for FunctionNodeMatchString {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeMatrixDeterminant(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeMatrixDeterminant {
     const PYTHON_TYPE: &'static str = "FunctionNodeMatrixDeterminant";
@@ -111294,7 +112339,7 @@ impl IndexedNodeSocket for FunctionNodeMatrixDeterminantOutputNodeSocketFloat {
 impl HasInputSocket<FunctionNodeMatrixDeterminantInputNodeSocketMatrix> for FunctionNodeMatrixDeterminant {}
 impl HasOutputSocket<FunctionNodeMatrixDeterminantOutputNodeSocketFloat> for FunctionNodeMatrixDeterminant {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeMatrixMultiply(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeMatrixMultiply {
     const PYTHON_TYPE: &'static str = "FunctionNodeMatrixMultiply";
@@ -111358,7 +112403,7 @@ impl IndexedNodeSocket for FunctionNodeMatrixMultiplyOutputNodeSocketMatrix {
 impl HasInputSocket<FunctionNodeMatrixMultiplyInputNodeSocketMatrix> for FunctionNodeMatrixMultiply {}
 impl HasOutputSocket<FunctionNodeMatrixMultiplyOutputNodeSocketMatrix> for FunctionNodeMatrixMultiply {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeProjectPoint(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeProjectPoint {
     const PYTHON_TYPE: &'static str = "FunctionNodeProjectPoint";
@@ -111433,7 +112478,7 @@ impl HasInputSocket<FunctionNodeProjectPointInputNodeSocketVectorXYZ> for Functi
 impl HasInputSocket<FunctionNodeProjectPointInputNodeSocketMatrix> for FunctionNodeProjectPoint {}
 impl HasOutputSocket<FunctionNodeProjectPointOutputNodeSocketVectorXYZ> for FunctionNodeProjectPoint {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeQuaternionToRotation(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeQuaternionToRotation {
     const PYTHON_TYPE: &'static str = "FunctionNodeQuaternionToRotation";
@@ -111501,7 +112546,7 @@ impl IndexedNodeSocket for FunctionNodeQuaternionToRotationOutputNodeSocketRotat
 impl HasInputSocket<FunctionNodeQuaternionToRotationInputNodeSocketFloat> for FunctionNodeQuaternionToRotation {}
 impl HasOutputSocket<FunctionNodeQuaternionToRotationOutputNodeSocketRotation> for FunctionNodeQuaternionToRotation {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeRandomValue(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeRandomValue {
     const PYTHON_TYPE: &'static str = "FunctionNodeRandomValue";
@@ -111662,7 +112707,7 @@ impl HasOutputSocket<FunctionNodeRandomValueOutputNodeSocketFloat> for FunctionN
 impl HasOutputSocket<FunctionNodeRandomValueOutputNodeSocketInt> for FunctionNodeRandomValue {}
 impl HasOutputSocket<FunctionNodeRandomValueOutputNodeSocketBool> for FunctionNodeRandomValue {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeReplaceString(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeReplaceString {
     const PYTHON_TYPE: &'static str = "FunctionNodeReplaceString";
@@ -111728,7 +112773,7 @@ impl IndexedNodeSocket for FunctionNodeReplaceStringOutputNodeSocketString {
 impl HasInputSocket<FunctionNodeReplaceStringInputNodeSocketString> for FunctionNodeReplaceString {}
 impl HasOutputSocket<FunctionNodeReplaceStringOutputNodeSocketString> for FunctionNodeReplaceString {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeRotateEuler(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeRotateEuler {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotateEuler";
@@ -111840,7 +112885,7 @@ impl HasInputSocket<FunctionNodeRotateEulerInputNodeSocketVectorXYZ> for Functio
 impl HasInputSocket<FunctionNodeRotateEulerInputNodeSocketFloatAngle> for FunctionNodeRotateEuler {}
 impl HasOutputSocket<FunctionNodeRotateEulerOutputNodeSocketVector> for FunctionNodeRotateEuler {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeRotateRotation(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeRotateRotation {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotateRotation";
@@ -111915,7 +112960,7 @@ impl IndexedNodeSocket for FunctionNodeRotateRotationOutputNodeSocketRotation {
 impl HasInputSocket<FunctionNodeRotateRotationInputNodeSocketRotation> for FunctionNodeRotateRotation {}
 impl HasOutputSocket<FunctionNodeRotateRotationOutputNodeSocketRotation> for FunctionNodeRotateRotation {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeRotateVector(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeRotateVector {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotateVector";
@@ -111990,7 +113035,7 @@ impl HasInputSocket<FunctionNodeRotateVectorInputNodeSocketVector> for FunctionN
 impl HasInputSocket<FunctionNodeRotateVectorInputNodeSocketRotation> for FunctionNodeRotateVector {}
 impl HasOutputSocket<FunctionNodeRotateVectorOutputNodeSocketVector> for FunctionNodeRotateVector {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeRotationToAxisAngle(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeRotationToAxisAngle {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotationToAxisAngle";
@@ -112065,7 +113110,7 @@ impl HasInputSocket<FunctionNodeRotationToAxisAngleInputNodeSocketRotation> for 
 impl HasOutputSocket<FunctionNodeRotationToAxisAngleOutputNodeSocketVector> for FunctionNodeRotationToAxisAngle {}
 impl HasOutputSocket<FunctionNodeRotationToAxisAngleOutputNodeSocketFloatAngle> for FunctionNodeRotationToAxisAngle {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeRotationToEuler(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeRotationToEuler {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotationToEuler";
@@ -112127,7 +113172,7 @@ impl IndexedNodeSocket for FunctionNodeRotationToEulerOutputNodeSocketVectorEule
 impl HasInputSocket<FunctionNodeRotationToEulerInputNodeSocketRotation> for FunctionNodeRotationToEuler {}
 impl HasOutputSocket<FunctionNodeRotationToEulerOutputNodeSocketVectorEuler> for FunctionNodeRotationToEuler {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeRotationToQuaternion(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeRotationToQuaternion {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotationToQuaternion";
@@ -112195,7 +113240,7 @@ impl IndexedNodeSocket for FunctionNodeRotationToQuaternionOutputNodeSocketFloat
 impl HasInputSocket<FunctionNodeRotationToQuaternionInputNodeSocketRotation> for FunctionNodeRotationToQuaternion {}
 impl HasOutputSocket<FunctionNodeRotationToQuaternionOutputNodeSocketFloat> for FunctionNodeRotationToQuaternion {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeSeparateColor(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeSeparateColor {
     const PYTHON_TYPE: &'static str = "FunctionNodeSeparateColor";
@@ -112274,7 +113319,7 @@ impl IndexedNodeSocket for FunctionNodeSeparateColorOutputNodeSocketFloat {
 impl HasInputSocket<FunctionNodeSeparateColorInputNodeSocketColor> for FunctionNodeSeparateColor {}
 impl HasOutputSocket<FunctionNodeSeparateColorOutputNodeSocketFloat> for FunctionNodeSeparateColor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeSeparateMatrix(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeSeparateMatrix {
     const PYTHON_TYPE: &'static str = "FunctionNodeSeparateMatrix";
@@ -112366,7 +113411,7 @@ impl IndexedNodeSocket for FunctionNodeSeparateMatrixOutputNodeSocketFloat {
 impl HasInputSocket<FunctionNodeSeparateMatrixInputNodeSocketMatrix> for FunctionNodeSeparateMatrix {}
 impl HasOutputSocket<FunctionNodeSeparateMatrixOutputNodeSocketFloat> for FunctionNodeSeparateMatrix {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeSeparateTransform(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeSeparateTransform {
     const PYTHON_TYPE: &'static str = "FunctionNodeSeparateTransform";
@@ -112454,7 +113499,7 @@ impl HasOutputSocket<FunctionNodeSeparateTransformOutputNodeSocketVectorTranslat
 impl HasOutputSocket<FunctionNodeSeparateTransformOutputNodeSocketRotation> for FunctionNodeSeparateTransform {}
 impl HasOutputSocket<FunctionNodeSeparateTransformOutputNodeSocketVectorXYZ> for FunctionNodeSeparateTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeSliceString(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeSliceString {
     const PYTHON_TYPE: &'static str = "FunctionNodeSliceString";
@@ -112531,7 +113576,7 @@ impl HasInputSocket<FunctionNodeSliceStringInputNodeSocketString> for FunctionNo
 impl HasInputSocket<FunctionNodeSliceStringInputNodeSocketInt> for FunctionNodeSliceString {}
 impl HasOutputSocket<FunctionNodeSliceStringOutputNodeSocketString> for FunctionNodeSliceString {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeStringLength(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeStringLength {
     const PYTHON_TYPE: &'static str = "FunctionNodeStringLength";
@@ -112593,7 +113638,7 @@ impl IndexedNodeSocket for FunctionNodeStringLengthOutputNodeSocketInt {
 impl HasInputSocket<FunctionNodeStringLengthInputNodeSocketString> for FunctionNodeStringLength {}
 impl HasOutputSocket<FunctionNodeStringLengthOutputNodeSocketInt> for FunctionNodeStringLength {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeStringToValue(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeStringToValue {
     const PYTHON_TYPE: &'static str = "FunctionNodeStringToValue";
@@ -112679,7 +113724,7 @@ impl HasInputSocket<FunctionNodeStringToValueInputNodeSocketString> for Function
 impl HasOutputSocket<FunctionNodeStringToValueOutputNodeSocketFloat> for FunctionNodeStringToValue {}
 impl HasOutputSocket<FunctionNodeStringToValueOutputNodeSocketInt> for FunctionNodeStringToValue {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeTransformDirection(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeTransformDirection {
     const PYTHON_TYPE: &'static str = "FunctionNodeTransformDirection";
@@ -112754,7 +113799,7 @@ impl HasInputSocket<FunctionNodeTransformDirectionInputNodeSocketVectorXYZ> for 
 impl HasInputSocket<FunctionNodeTransformDirectionInputNodeSocketMatrix> for FunctionNodeTransformDirection {}
 impl HasOutputSocket<FunctionNodeTransformDirectionOutputNodeSocketVectorXYZ> for FunctionNodeTransformDirection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeTransformPoint(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeTransformPoint {
     const PYTHON_TYPE: &'static str = "FunctionNodeTransformPoint";
@@ -112829,7 +113874,7 @@ impl HasInputSocket<FunctionNodeTransformPointInputNodeSocketVectorXYZ> for Func
 impl HasInputSocket<FunctionNodeTransformPointInputNodeSocketMatrix> for FunctionNodeTransformPoint {}
 impl HasOutputSocket<FunctionNodeTransformPointOutputNodeSocketVectorXYZ> for FunctionNodeTransformPoint {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeTransposeMatrix(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeTransposeMatrix {
     const PYTHON_TYPE: &'static str = "FunctionNodeTransposeMatrix";
@@ -112891,7 +113936,7 @@ impl IndexedNodeSocket for FunctionNodeTransposeMatrixOutputNodeSocketMatrix {
 impl HasInputSocket<FunctionNodeTransposeMatrixInputNodeSocketMatrix> for FunctionNodeTransposeMatrix {}
 impl HasOutputSocket<FunctionNodeTransposeMatrixOutputNodeSocketMatrix> for FunctionNodeTransposeMatrix {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct FunctionNodeValueToString(pub Py<PyAny>);
 impl BpyStruct for FunctionNodeValueToString {
     const PYTHON_TYPE: &'static str = "FunctionNodeValueToString";
@@ -112977,7 +114022,7 @@ impl HasInputSocket<FunctionNodeValueToStringInputNodeSocketFloat> for FunctionN
 impl HasInputSocket<FunctionNodeValueToStringInputNodeSocketInt> for FunctionNodeValueToString {}
 impl HasOutputSocket<FunctionNodeValueToStringOutputNodeSocketString> for FunctionNodeValueToString {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GLTF2_filter_action(pub Py<PyAny>);
 impl BpyStruct for GLTF2_filter_action {
     const PYTHON_TYPE: &'static str = "GLTF2_filter_action";
@@ -113032,7 +114077,7 @@ pub trait IsGLTF2_filter_action: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GLTF_AddonPreferences(pub Py<PyAny>);
 impl BpyStruct for GLTF_AddonPreferences {
     const PYTHON_TYPE: &'static str = "GLTF_AddonPreferences";
@@ -113120,7 +114165,7 @@ pub trait IsGLTF_AddonPreferences: IsAddonPreferences {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GPencilInterpolateSettings(pub Py<PyAny>);
 impl BpyStruct for GPencilInterpolateSettings {
     const PYTHON_TYPE: &'static str = "GPencilInterpolateSettings";
@@ -113158,7 +114203,7 @@ pub trait IsGPencilInterpolateSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GPencilSculptGuide(pub Py<PyAny>);
 impl BpyStruct for GPencilSculptGuide {
     const PYTHON_TYPE: &'static str = "GPencilSculptGuide";
@@ -113289,7 +114334,7 @@ pub trait IsGPencilSculptGuide: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GPencilSculptSettings(pub Py<PyAny>);
 impl BpyStruct for GPencilSculptSettings {
     const PYTHON_TYPE: &'static str = "GPencilSculptSettings";
@@ -113449,7 +114494,7 @@ pub trait IsGPencilSculptSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GammaCrossStrip(pub Py<PyAny>);
 impl BpyStruct for GammaCrossStrip {
     const PYTHON_TYPE: &'static str = "GammaCrossStrip";
@@ -113511,7 +114556,7 @@ pub trait IsGammaCrossStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GaussianBlurStrip(pub Py<PyAny>);
 impl BpyStruct for GaussianBlurStrip {
     const PYTHON_TYPE: &'static str = "GaussianBlurStrip";
@@ -113584,7 +114629,7 @@ pub trait IsGaussianBlurStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryAttributeConstraint(pub Py<PyAny>);
 impl BpyStruct for GeometryAttributeConstraint {
     const PYTHON_TYPE: &'static str = "GeometryAttributeConstraint";
@@ -113727,7 +114772,7 @@ pub trait IsGeometryAttributeConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNode(pub Py<PyAny>);
 impl BpyStruct for GeometryNode {
     const PYTHON_TYPE: &'static str = "GeometryNode";
@@ -113761,7 +114806,7 @@ impl GeometryNode {
 pub trait IsGeometryNode: IsNodeInternal {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeAccumulateField(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeAccumulateField {
     const PYTHON_TYPE: &'static str = "GeometryNodeAccumulateField";
@@ -113861,7 +114906,7 @@ impl HasInputSocket<GeometryNodeAccumulateFieldInputNodeSocketFloat> for Geometr
 impl HasInputSocket<GeometryNodeAccumulateFieldInputNodeSocketInt> for GeometryNodeAccumulateField {}
 impl HasOutputSocket<GeometryNodeAccumulateFieldOutputNodeSocketFloat> for GeometryNodeAccumulateField {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeAttributeDomainSize(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeAttributeDomainSize {
     const PYTHON_TYPE: &'static str = "GeometryNodeAttributeDomainSize";
@@ -113945,7 +114990,7 @@ impl IndexedNodeSocket for GeometryNodeAttributeDomainSizeOutputNodeSocketInt {
 impl HasInputSocket<GeometryNodeAttributeDomainSizeInputNodeSocketGeometry> for GeometryNodeAttributeDomainSize {}
 impl HasOutputSocket<GeometryNodeAttributeDomainSizeOutputNodeSocketInt> for GeometryNodeAttributeDomainSize {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeAttributeStatistic(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeAttributeStatistic {
     const PYTHON_TYPE: &'static str = "GeometryNodeAttributeStatistic";
@@ -114068,7 +115113,7 @@ impl HasInputSocket<GeometryNodeAttributeStatisticInputNodeSocketBool> for Geome
 impl HasInputSocket<GeometryNodeAttributeStatisticInputNodeSocketFloat> for GeometryNodeAttributeStatistic {}
 impl HasOutputSocket<GeometryNodeAttributeStatisticOutputNodeSocketFloat> for GeometryNodeAttributeStatistic {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeBake(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeBake {
     const PYTHON_TYPE: &'static str = "GeometryNodeBake";
@@ -114131,7 +115176,7 @@ pub trait IsGeometryNodeBake: IsGeometryNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeBlurAttribute(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeBlurAttribute {
     const PYTHON_TYPE: &'static str = "GeometryNodeBlurAttribute";
@@ -114229,7 +115274,7 @@ impl HasInputSocket<GeometryNodeBlurAttributeInputNodeSocketInt> for GeometryNod
 impl HasInputSocket<GeometryNodeBlurAttributeInputNodeSocketFloatFactor> for GeometryNodeBlurAttribute {}
 impl HasOutputSocket<GeometryNodeBlurAttributeOutputNodeSocketFloat> for GeometryNodeBlurAttribute {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeBoundBox(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeBoundBox {
     const PYTHON_TYPE: &'static str = "GeometryNodeBoundBox";
@@ -114318,7 +115363,7 @@ impl HasInputSocket<GeometryNodeBoundBoxInputNodeSocketBool> for GeometryNodeBou
 impl HasOutputSocket<GeometryNodeBoundBoxOutputNodeSocketGeometry> for GeometryNodeBoundBox {}
 impl HasOutputSocket<GeometryNodeBoundBoxOutputNodeSocketVector> for GeometryNodeBoundBox {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCameraInfo(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCameraInfo {
     const PYTHON_TYPE: &'static str = "GeometryNodeCameraInfo";
@@ -114428,7 +115473,7 @@ impl HasOutputSocket<GeometryNodeCameraInfoOutputNodeSocketFloat> for GeometryNo
 impl HasOutputSocket<GeometryNodeCameraInfoOutputNodeSocketVector> for GeometryNodeCameraInfo {}
 impl HasOutputSocket<GeometryNodeCameraInfoOutputNodeSocketBool> for GeometryNodeCameraInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCaptureAttribute(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCaptureAttribute {
     const PYTHON_TYPE: &'static str = "GeometryNodeCaptureAttribute";
@@ -114528,7 +115573,7 @@ impl IndexedNodeSocket for GeometryNodeCaptureAttributeOutputNodeSocketGeometry 
 impl HasInputSocket<GeometryNodeCaptureAttributeInputNodeSocketGeometry> for GeometryNodeCaptureAttribute {}
 impl HasOutputSocket<GeometryNodeCaptureAttributeOutputNodeSocketGeometry> for GeometryNodeCaptureAttribute {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCollectionInfo(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCollectionInfo {
     const PYTHON_TYPE: &'static str = "GeometryNodeCollectionInfo";
@@ -114615,7 +115660,7 @@ impl HasInputSocket<GeometryNodeCollectionInfoInputNodeSocketCollection> for Geo
 impl HasInputSocket<GeometryNodeCollectionInfoInputNodeSocketBool> for GeometryNodeCollectionInfo {}
 impl HasOutputSocket<GeometryNodeCollectionInfoOutputNodeSocketGeometry> for GeometryNodeCollectionInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeConvexHull(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeConvexHull {
     const PYTHON_TYPE: &'static str = "GeometryNodeConvexHull";
@@ -114676,7 +115721,7 @@ impl IndexedNodeSocket for GeometryNodeConvexHullOutputNodeSocketGeometry {
 impl HasInputSocket<GeometryNodeConvexHullInputNodeSocketGeometry> for GeometryNodeConvexHull {}
 impl HasOutputSocket<GeometryNodeConvexHullOutputNodeSocketGeometry> for GeometryNodeConvexHull {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCornersOfEdge(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCornersOfEdge {
     const PYTHON_TYPE: &'static str = "GeometryNodeCornersOfEdge";
@@ -114754,7 +115799,7 @@ impl HasInputSocket<GeometryNodeCornersOfEdgeInputNodeSocketInt> for GeometryNod
 impl HasInputSocket<GeometryNodeCornersOfEdgeInputNodeSocketFloat> for GeometryNodeCornersOfEdge {}
 impl HasOutputSocket<GeometryNodeCornersOfEdgeOutputNodeSocketInt> for GeometryNodeCornersOfEdge {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCornersOfFace(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCornersOfFace {
     const PYTHON_TYPE: &'static str = "GeometryNodeCornersOfFace";
@@ -114832,7 +115877,7 @@ impl HasInputSocket<GeometryNodeCornersOfFaceInputNodeSocketInt> for GeometryNod
 impl HasInputSocket<GeometryNodeCornersOfFaceInputNodeSocketFloat> for GeometryNodeCornersOfFace {}
 impl HasOutputSocket<GeometryNodeCornersOfFaceOutputNodeSocketInt> for GeometryNodeCornersOfFace {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCornersOfVertex(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCornersOfVertex {
     const PYTHON_TYPE: &'static str = "GeometryNodeCornersOfVertex";
@@ -114910,7 +115955,7 @@ impl HasInputSocket<GeometryNodeCornersOfVertexInputNodeSocketInt> for GeometryN
 impl HasInputSocket<GeometryNodeCornersOfVertexInputNodeSocketFloat> for GeometryNodeCornersOfVertex {}
 impl HasOutputSocket<GeometryNodeCornersOfVertexOutputNodeSocketInt> for GeometryNodeCornersOfVertex {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveArc(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveArc {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveArc";
@@ -115072,7 +116117,7 @@ impl HasOutputSocket<GeometryNodeCurveArcOutputNodeSocketGeometry> for GeometryN
 impl HasOutputSocket<GeometryNodeCurveArcOutputNodeSocketVector> for GeometryNodeCurveArc {}
 impl HasOutputSocket<GeometryNodeCurveArcOutputNodeSocketFloat> for GeometryNodeCurveArc {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveEndpointSelection(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveEndpointSelection {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveEndpointSelection";
@@ -115135,7 +116180,7 @@ impl IndexedNodeSocket for GeometryNodeCurveEndpointSelectionOutputNodeSocketBoo
 impl HasInputSocket<GeometryNodeCurveEndpointSelectionInputNodeSocketInt> for GeometryNodeCurveEndpointSelection {}
 impl HasOutputSocket<GeometryNodeCurveEndpointSelectionOutputNodeSocketBool> for GeometryNodeCurveEndpointSelection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveHandleTypeSelection(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveHandleTypeSelection {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveHandleTypeSelection";
@@ -115205,7 +116250,7 @@ impl IndexedNodeSocket for GeometryNodeCurveHandleTypeSelectionOutputNodeSocketB
 }
 impl HasOutputSocket<GeometryNodeCurveHandleTypeSelectionOutputNodeSocketBool> for GeometryNodeCurveHandleTypeSelection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveLength(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveLength {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveLength";
@@ -115266,7 +116311,7 @@ impl IndexedNodeSocket for GeometryNodeCurveLengthOutputNodeSocketFloat {
 impl HasInputSocket<GeometryNodeCurveLengthInputNodeSocketGeometry> for GeometryNodeCurveLength {}
 impl HasOutputSocket<GeometryNodeCurveLengthOutputNodeSocketFloat> for GeometryNodeCurveLength {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveOfPoint(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveOfPoint {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveOfPoint";
@@ -115329,7 +116374,7 @@ impl IndexedNodeSocket for GeometryNodeCurveOfPointOutputNodeSocketInt {
 impl HasInputSocket<GeometryNodeCurveOfPointInputNodeSocketInt> for GeometryNodeCurveOfPoint {}
 impl HasOutputSocket<GeometryNodeCurveOfPointOutputNodeSocketInt> for GeometryNodeCurveOfPoint {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurvePrimitiveBezierSegment(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurvePrimitiveBezierSegment {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurvePrimitiveBezierSegment";
@@ -115420,7 +116465,7 @@ impl HasInputSocket<GeometryNodeCurvePrimitiveBezierSegmentInputNodeSocketIntUns
 impl HasInputSocket<GeometryNodeCurvePrimitiveBezierSegmentInputNodeSocketVectorTranslation> for GeometryNodeCurvePrimitiveBezierSegment {}
 impl HasOutputSocket<GeometryNodeCurvePrimitiveBezierSegmentOutputNodeSocketGeometry> for GeometryNodeCurvePrimitiveBezierSegment {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurvePrimitiveCircle(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurvePrimitiveCircle {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurvePrimitiveCircle";
@@ -115535,7 +116580,7 @@ impl HasInputSocket<GeometryNodeCurvePrimitiveCircleInputNodeSocketFloatDistance
 impl HasOutputSocket<GeometryNodeCurvePrimitiveCircleOutputNodeSocketGeometry> for GeometryNodeCurvePrimitiveCircle {}
 impl HasOutputSocket<GeometryNodeCurvePrimitiveCircleOutputNodeSocketVector> for GeometryNodeCurvePrimitiveCircle {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurvePrimitiveLine(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurvePrimitiveLine {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurvePrimitiveLine";
@@ -115635,7 +116680,7 @@ impl HasInputSocket<GeometryNodeCurvePrimitiveLineInputNodeSocketVector> for Geo
 impl HasInputSocket<GeometryNodeCurvePrimitiveLineInputNodeSocketFloatDistance> for GeometryNodeCurvePrimitiveLine {}
 impl HasOutputSocket<GeometryNodeCurvePrimitiveLineOutputNodeSocketGeometry> for GeometryNodeCurvePrimitiveLine {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurvePrimitiveQuadrilateral(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurvePrimitiveQuadrilateral {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurvePrimitiveQuadrilateral";
@@ -115738,7 +116783,7 @@ impl HasInputSocket<GeometryNodeCurvePrimitiveQuadrilateralInputNodeSocketFloatD
 impl HasInputSocket<GeometryNodeCurvePrimitiveQuadrilateralInputNodeSocketVectorTranslation> for GeometryNodeCurvePrimitiveQuadrilateral {}
 impl HasOutputSocket<GeometryNodeCurvePrimitiveQuadrilateralOutputNodeSocketGeometry> for GeometryNodeCurvePrimitiveQuadrilateral {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveQuadraticBezier(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveQuadraticBezier {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveQuadraticBezier";
@@ -115816,7 +116861,7 @@ impl HasInputSocket<GeometryNodeCurveQuadraticBezierInputNodeSocketIntUnsigned> 
 impl HasInputSocket<GeometryNodeCurveQuadraticBezierInputNodeSocketVectorTranslation> for GeometryNodeCurveQuadraticBezier {}
 impl HasOutputSocket<GeometryNodeCurveQuadraticBezierOutputNodeSocketGeometry> for GeometryNodeCurveQuadraticBezier {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveSetHandles(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveSetHandles {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveSetHandles";
@@ -115912,7 +116957,7 @@ impl HasInputSocket<GeometryNodeCurveSetHandlesInputNodeSocketGeometry> for Geom
 impl HasInputSocket<GeometryNodeCurveSetHandlesInputNodeSocketBool> for GeometryNodeCurveSetHandles {}
 impl HasOutputSocket<GeometryNodeCurveSetHandlesOutputNodeSocketGeometry> for GeometryNodeCurveSetHandles {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveSpiral(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveSpiral {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveSpiral";
@@ -116016,7 +117061,7 @@ impl HasInputSocket<GeometryNodeCurveSpiralInputNodeSocketFloatDistance> for Geo
 impl HasInputSocket<GeometryNodeCurveSpiralInputNodeSocketBool> for GeometryNodeCurveSpiral {}
 impl HasOutputSocket<GeometryNodeCurveSpiralOutputNodeSocketGeometry> for GeometryNodeCurveSpiral {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveSplineType(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveSplineType {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveSplineType";
@@ -116101,7 +117146,7 @@ impl HasInputSocket<GeometryNodeCurveSplineTypeInputNodeSocketGeometry> for Geom
 impl HasInputSocket<GeometryNodeCurveSplineTypeInputNodeSocketBool> for GeometryNodeCurveSplineType {}
 impl HasOutputSocket<GeometryNodeCurveSplineTypeOutputNodeSocketGeometry> for GeometryNodeCurveSplineType {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveStar(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveStar {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveStar";
@@ -116203,7 +117248,7 @@ impl HasInputSocket<GeometryNodeCurveStarInputNodeSocketFloatAngle> for Geometry
 impl HasOutputSocket<GeometryNodeCurveStarOutputNodeSocketGeometry> for GeometryNodeCurveStar {}
 impl HasOutputSocket<GeometryNodeCurveStarOutputNodeSocketBool> for GeometryNodeCurveStar {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveToMesh(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveToMesh {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveToMesh";
@@ -116292,7 +117337,7 @@ impl HasInputSocket<GeometryNodeCurveToMeshInputNodeSocketFloat> for GeometryNod
 impl HasInputSocket<GeometryNodeCurveToMeshInputNodeSocketBool> for GeometryNodeCurveToMesh {}
 impl HasOutputSocket<GeometryNodeCurveToMeshOutputNodeSocketGeometry> for GeometryNodeCurveToMesh {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurveToPoints(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurveToPoints {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveToPoints";
@@ -116418,7 +117463,7 @@ impl HasOutputSocket<GeometryNodeCurveToPointsOutputNodeSocketGeometry> for Geom
 impl HasOutputSocket<GeometryNodeCurveToPointsOutputNodeSocketVector> for GeometryNodeCurveToPoints {}
 impl HasOutputSocket<GeometryNodeCurveToPointsOutputNodeSocketRotation> for GeometryNodeCurveToPoints {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCurvesToGreasePencil(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCurvesToGreasePencil {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurvesToGreasePencil";
@@ -116494,7 +117539,7 @@ impl HasInputSocket<GeometryNodeCurvesToGreasePencilInputNodeSocketGeometry> for
 impl HasInputSocket<GeometryNodeCurvesToGreasePencilInputNodeSocketBool> for GeometryNodeCurvesToGreasePencil {}
 impl HasOutputSocket<GeometryNodeCurvesToGreasePencilOutputNodeSocketGeometry> for GeometryNodeCurvesToGreasePencil {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeCustomGroup(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeCustomGroup {
     const PYTHON_TYPE: &'static str = "GeometryNodeCustomGroup";
@@ -116540,7 +117585,7 @@ pub trait IsGeometryNodeCustomGroup: IsGeometryNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeDeformCurvesOnSurface(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeDeformCurvesOnSurface {
     const PYTHON_TYPE: &'static str = "GeometryNodeDeformCurvesOnSurface";
@@ -116601,7 +117646,7 @@ impl IndexedNodeSocket for GeometryNodeDeformCurvesOnSurfaceOutputNodeSocketGeom
 impl HasInputSocket<GeometryNodeDeformCurvesOnSurfaceInputNodeSocketGeometry> for GeometryNodeDeformCurvesOnSurface {}
 impl HasOutputSocket<GeometryNodeDeformCurvesOnSurfaceOutputNodeSocketGeometry> for GeometryNodeDeformCurvesOnSurface {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeDeleteGeometry(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeDeleteGeometry {
     const PYTHON_TYPE: &'static str = "GeometryNodeDeleteGeometry";
@@ -116697,7 +117742,7 @@ impl HasInputSocket<GeometryNodeDeleteGeometryInputNodeSocketGeometry> for Geome
 impl HasInputSocket<GeometryNodeDeleteGeometryInputNodeSocketBool> for GeometryNodeDeleteGeometry {}
 impl HasOutputSocket<GeometryNodeDeleteGeometryOutputNodeSocketGeometry> for GeometryNodeDeleteGeometry {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeDistributePointsInGrid(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeDistributePointsInGrid {
     const PYTHON_TYPE: &'static str = "GeometryNodeDistributePointsInGrid";
@@ -116799,7 +117844,7 @@ impl HasInputSocket<GeometryNodeDistributePointsInGridInputNodeSocketInt> for Ge
 impl HasInputSocket<GeometryNodeDistributePointsInGridInputNodeSocketVectorXYZ> for GeometryNodeDistributePointsInGrid {}
 impl HasOutputSocket<GeometryNodeDistributePointsInGridOutputNodeSocketGeometry> for GeometryNodeDistributePointsInGrid {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeDistributePointsInVolume(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeDistributePointsInVolume {
     const PYTHON_TYPE: &'static str = "GeometryNodeDistributePointsInVolume";
@@ -116914,7 +117959,7 @@ impl HasInputSocket<GeometryNodeDistributePointsInVolumeInputNodeSocketInt> for 
 impl HasInputSocket<GeometryNodeDistributePointsInVolumeInputNodeSocketVectorXYZ> for GeometryNodeDistributePointsInVolume {}
 impl HasOutputSocket<GeometryNodeDistributePointsInVolumeOutputNodeSocketGeometry> for GeometryNodeDistributePointsInVolume {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeDistributePointsOnFaces(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeDistributePointsOnFaces {
     const PYTHON_TYPE: &'static str = "GeometryNodeDistributePointsOnFaces";
@@ -117090,7 +118135,7 @@ impl HasOutputSocket<GeometryNodeDistributePointsOnFacesOutputNodeSocketGeometry
 impl HasOutputSocket<GeometryNodeDistributePointsOnFacesOutputNodeSocketVector> for GeometryNodeDistributePointsOnFaces {}
 impl HasOutputSocket<GeometryNodeDistributePointsOnFacesOutputNodeSocketRotation> for GeometryNodeDistributePointsOnFaces {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeDualMesh(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeDualMesh {
     const PYTHON_TYPE: &'static str = "GeometryNodeDualMesh";
@@ -117164,7 +118209,7 @@ impl HasInputSocket<GeometryNodeDualMeshInputNodeSocketGeometry> for GeometryNod
 impl HasInputSocket<GeometryNodeDualMeshInputNodeSocketBool> for GeometryNodeDualMesh {}
 impl HasOutputSocket<GeometryNodeDualMeshOutputNodeSocketGeometry> for GeometryNodeDualMesh {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeDuplicateElements(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeDuplicateElements {
     const PYTHON_TYPE: &'static str = "GeometryNodeDuplicateElements";
@@ -117275,7 +118320,7 @@ impl HasInputSocket<GeometryNodeDuplicateElementsInputNodeSocketInt> for Geometr
 impl HasOutputSocket<GeometryNodeDuplicateElementsOutputNodeSocketGeometry> for GeometryNodeDuplicateElements {}
 impl HasOutputSocket<GeometryNodeDuplicateElementsOutputNodeSocketInt> for GeometryNodeDuplicateElements {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeEdgePathsToCurves(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeEdgePathsToCurves {
     const PYTHON_TYPE: &'static str = "GeometryNodeEdgePathsToCurves";
@@ -117362,7 +118407,7 @@ impl HasInputSocket<GeometryNodeEdgePathsToCurvesInputNodeSocketBool> for Geomet
 impl HasInputSocket<GeometryNodeEdgePathsToCurvesInputNodeSocketInt> for GeometryNodeEdgePathsToCurves {}
 impl HasOutputSocket<GeometryNodeEdgePathsToCurvesOutputNodeSocketGeometry> for GeometryNodeEdgePathsToCurves {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeEdgePathsToSelection(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeEdgePathsToSelection {
     const PYTHON_TYPE: &'static str = "GeometryNodeEdgePathsToSelection";
@@ -117436,7 +118481,7 @@ impl HasInputSocket<GeometryNodeEdgePathsToSelectionInputNodeSocketBool> for Geo
 impl HasInputSocket<GeometryNodeEdgePathsToSelectionInputNodeSocketInt> for GeometryNodeEdgePathsToSelection {}
 impl HasOutputSocket<GeometryNodeEdgePathsToSelectionOutputNodeSocketBool> for GeometryNodeEdgePathsToSelection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeEdgesOfCorner(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeEdgesOfCorner {
     const PYTHON_TYPE: &'static str = "GeometryNodeEdgesOfCorner";
@@ -117499,7 +118544,7 @@ impl IndexedNodeSocket for GeometryNodeEdgesOfCornerOutputNodeSocketInt {
 impl HasInputSocket<GeometryNodeEdgesOfCornerInputNodeSocketInt> for GeometryNodeEdgesOfCorner {}
 impl HasOutputSocket<GeometryNodeEdgesOfCornerOutputNodeSocketInt> for GeometryNodeEdgesOfCorner {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeEdgesOfVertex(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeEdgesOfVertex {
     const PYTHON_TYPE: &'static str = "GeometryNodeEdgesOfVertex";
@@ -117577,7 +118622,7 @@ impl HasInputSocket<GeometryNodeEdgesOfVertexInputNodeSocketInt> for GeometryNod
 impl HasInputSocket<GeometryNodeEdgesOfVertexInputNodeSocketFloat> for GeometryNodeEdgesOfVertex {}
 impl HasOutputSocket<GeometryNodeEdgesOfVertexOutputNodeSocketInt> for GeometryNodeEdgesOfVertex {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeEdgesToFaceGroups(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeEdgesToFaceGroups {
     const PYTHON_TYPE: &'static str = "GeometryNodeEdgesToFaceGroups";
@@ -117638,7 +118683,7 @@ impl IndexedNodeSocket for GeometryNodeEdgesToFaceGroupsOutputNodeSocketInt {
 impl HasInputSocket<GeometryNodeEdgesToFaceGroupsInputNodeSocketBool> for GeometryNodeEdgesToFaceGroups {}
 impl HasOutputSocket<GeometryNodeEdgesToFaceGroupsOutputNodeSocketInt> for GeometryNodeEdgesToFaceGroups {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeExtrudeMesh(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeExtrudeMesh {
     const PYTHON_TYPE: &'static str = "GeometryNodeExtrudeMesh";
@@ -117766,7 +118811,7 @@ impl HasInputSocket<GeometryNodeExtrudeMeshInputNodeSocketFloat> for GeometryNod
 impl HasOutputSocket<GeometryNodeExtrudeMeshOutputNodeSocketGeometry> for GeometryNodeExtrudeMesh {}
 impl HasOutputSocket<GeometryNodeExtrudeMeshOutputNodeSocketBool> for GeometryNodeExtrudeMesh {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFaceOfCorner(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFaceOfCorner {
     const PYTHON_TYPE: &'static str = "GeometryNodeFaceOfCorner";
@@ -117829,7 +118874,7 @@ impl IndexedNodeSocket for GeometryNodeFaceOfCornerOutputNodeSocketInt {
 impl HasInputSocket<GeometryNodeFaceOfCornerInputNodeSocketInt> for GeometryNodeFaceOfCorner {}
 impl HasOutputSocket<GeometryNodeFaceOfCornerOutputNodeSocketInt> for GeometryNodeFaceOfCorner {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFieldAtIndex(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFieldAtIndex {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldAtIndex";
@@ -117925,7 +118970,7 @@ impl HasInputSocket<GeometryNodeFieldAtIndexInputNodeSocketFloat> for GeometryNo
 impl HasInputSocket<GeometryNodeFieldAtIndexInputNodeSocketInt> for GeometryNodeFieldAtIndex {}
 impl HasOutputSocket<GeometryNodeFieldAtIndexOutputNodeSocketFloat> for GeometryNodeFieldAtIndex {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFieldAverage(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFieldAverage {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldAverage";
@@ -118023,7 +119068,7 @@ impl HasInputSocket<GeometryNodeFieldAverageInputNodeSocketFloat> for GeometryNo
 impl HasInputSocket<GeometryNodeFieldAverageInputNodeSocketInt> for GeometryNodeFieldAverage {}
 impl HasOutputSocket<GeometryNodeFieldAverageOutputNodeSocketFloat> for GeometryNodeFieldAverage {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFieldMinAndMax(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFieldMinAndMax {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldMinAndMax";
@@ -118121,7 +119166,7 @@ impl HasInputSocket<GeometryNodeFieldMinAndMaxInputNodeSocketFloat> for Geometry
 impl HasInputSocket<GeometryNodeFieldMinAndMaxInputNodeSocketInt> for GeometryNodeFieldMinAndMax {}
 impl HasOutputSocket<GeometryNodeFieldMinAndMaxOutputNodeSocketFloat> for GeometryNodeFieldMinAndMax {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFieldOnDomain(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFieldOnDomain {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldOnDomain";
@@ -118204,7 +119249,7 @@ impl IndexedNodeSocket for GeometryNodeFieldOnDomainOutputNodeSocketFloat {
 impl HasInputSocket<GeometryNodeFieldOnDomainInputNodeSocketFloat> for GeometryNodeFieldOnDomain {}
 impl HasOutputSocket<GeometryNodeFieldOnDomainOutputNodeSocketFloat> for GeometryNodeFieldOnDomain {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFieldToGrid(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFieldToGrid {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldToGrid";
@@ -118340,7 +119385,7 @@ impl BpyPropCollectionTarget for SetGeometryNodeFieldToGridItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFieldToGridItem(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFieldToGridItem {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldToGridItem";
@@ -118406,7 +119451,7 @@ pub trait IsGeometryNodeFieldToGridItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFieldToGridItems(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFieldToGridItems {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldToGridItems";
@@ -118492,7 +119537,7 @@ pub trait IsGeometryNodeFieldToGridItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFieldVariance(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFieldVariance {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldVariance";
@@ -118590,7 +119635,7 @@ impl HasInputSocket<GeometryNodeFieldVarianceInputNodeSocketFloat> for GeometryN
 impl HasInputSocket<GeometryNodeFieldVarianceInputNodeSocketInt> for GeometryNodeFieldVariance {}
 impl HasOutputSocket<GeometryNodeFieldVarianceOutputNodeSocketFloat> for GeometryNodeFieldVariance {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFillCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFillCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodeFillCurve";
@@ -118677,7 +119722,7 @@ impl HasInputSocket<GeometryNodeFillCurveInputNodeSocketInt> for GeometryNodeFil
 impl HasInputSocket<GeometryNodeFillCurveInputNodeSocketMenu> for GeometryNodeFillCurve {}
 impl HasOutputSocket<GeometryNodeFillCurveOutputNodeSocketGeometry> for GeometryNodeFillCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFilletCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFilletCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodeFilletCurve";
@@ -118790,7 +119835,7 @@ impl HasInputSocket<GeometryNodeFilletCurveInputNodeSocketMenu> for GeometryNode
 impl HasInputSocket<GeometryNodeFilletCurveInputNodeSocketInt> for GeometryNodeFilletCurve {}
 impl HasOutputSocket<GeometryNodeFilletCurveOutputNodeSocketGeometry> for GeometryNodeFilletCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeFlipFaces(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeFlipFaces {
     const PYTHON_TYPE: &'static str = "GeometryNodeFlipFaces";
@@ -118864,7 +119909,7 @@ impl HasInputSocket<GeometryNodeFlipFacesInputNodeSocketGeometry> for GeometryNo
 impl HasInputSocket<GeometryNodeFlipFacesInputNodeSocketBool> for GeometryNodeFlipFaces {}
 impl HasOutputSocket<GeometryNodeFlipFacesOutputNodeSocketGeometry> for GeometryNodeFlipFaces {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeForeachGeometryElementInput(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeForeachGeometryElementInput {
     const PYTHON_TYPE: &'static str = "GeometryNodeForeachGeometryElementInput";
@@ -118970,7 +120015,7 @@ impl HasInputSocket<GeometryNodeForeachGeometryElementInputInputNodeSocketBool> 
 impl HasOutputSocket<GeometryNodeForeachGeometryElementInputOutputNodeSocketInt> for GeometryNodeForeachGeometryElementInput {}
 impl HasOutputSocket<GeometryNodeForeachGeometryElementInputOutputNodeSocketGeometry> for GeometryNodeForeachGeometryElementInput {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeForeachGeometryElementOutput(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeForeachGeometryElementOutput {
     const PYTHON_TYPE: &'static str = "GeometryNodeForeachGeometryElementOutput";
@@ -119106,7 +120151,7 @@ impl IndexedNodeSocket for GeometryNodeForeachGeometryElementOutputOutputNodeSoc
 impl HasInputSocket<GeometryNodeForeachGeometryElementOutputInputNodeSocketGeometry> for GeometryNodeForeachGeometryElementOutput {}
 impl HasOutputSocket<GeometryNodeForeachGeometryElementOutputOutputNodeSocketGeometry> for GeometryNodeForeachGeometryElementOutput {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGeometryToInstance(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGeometryToInstance {
     const PYTHON_TYPE: &'static str = "GeometryNodeGeometryToInstance";
@@ -119167,7 +120212,7 @@ impl IndexedNodeSocket for GeometryNodeGeometryToInstanceOutputNodeSocketGeometr
 impl HasInputSocket<GeometryNodeGeometryToInstanceInputNodeSocketGeometry> for GeometryNodeGeometryToInstance {}
 impl HasOutputSocket<GeometryNodeGeometryToInstanceOutputNodeSocketGeometry> for GeometryNodeGeometryToInstance {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGetNamedGrid(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGetNamedGrid {
     const PYTHON_TYPE: &'static str = "GeometryNodeGetNamedGrid";
@@ -119278,7 +120323,7 @@ impl HasInputSocket<GeometryNodeGetNamedGridInputNodeSocketBool> for GeometryNod
 impl HasOutputSocket<GeometryNodeGetNamedGridOutputNodeSocketGeometry> for GeometryNodeGetNamedGrid {}
 impl HasOutputSocket<GeometryNodeGetNamedGridOutputNodeSocketFloat> for GeometryNodeGetNamedGrid {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGizmoDial(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGizmoDial {
     const PYTHON_TYPE: &'static str = "GeometryNodeGizmoDial";
@@ -119391,7 +120436,7 @@ impl HasInputSocket<GeometryNodeGizmoDialInputNodeSocketVectorXYZ> for GeometryN
 impl HasInputSocket<GeometryNodeGizmoDialInputNodeSocketBool> for GeometryNodeGizmoDial {}
 impl HasOutputSocket<GeometryNodeGizmoDialOutputNodeSocketGeometry> for GeometryNodeGizmoDial {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGizmoLinear(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGizmoLinear {
     const PYTHON_TYPE: &'static str = "GeometryNodeGizmoLinear";
@@ -119500,7 +120545,7 @@ impl HasInputSocket<GeometryNodeGizmoLinearInputNodeSocketVectorTranslation> for
 impl HasInputSocket<GeometryNodeGizmoLinearInputNodeSocketVectorXYZ> for GeometryNodeGizmoLinear {}
 impl HasOutputSocket<GeometryNodeGizmoLinearOutputNodeSocketGeometry> for GeometryNodeGizmoLinear {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGizmoTransform(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGizmoTransform {
     const PYTHON_TYPE: &'static str = "GeometryNodeGizmoTransform";
@@ -119686,7 +120731,7 @@ impl HasInputSocket<GeometryNodeGizmoTransformInputNodeSocketVectorTranslation> 
 impl HasInputSocket<GeometryNodeGizmoTransformInputNodeSocketRotation> for GeometryNodeGizmoTransform {}
 impl HasOutputSocket<GeometryNodeGizmoTransformOutputNodeSocketGeometry> for GeometryNodeGizmoTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGreasePencilToCurves(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGreasePencilToCurves {
     const PYTHON_TYPE: &'static str = "GeometryNodeGreasePencilToCurves";
@@ -119762,7 +120807,7 @@ impl HasInputSocket<GeometryNodeGreasePencilToCurvesInputNodeSocketGeometry> for
 impl HasInputSocket<GeometryNodeGreasePencilToCurvesInputNodeSocketBool> for GeometryNodeGreasePencilToCurves {}
 impl HasOutputSocket<GeometryNodeGreasePencilToCurvesOutputNodeSocketGeometry> for GeometryNodeGreasePencilToCurves {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGridAdvect(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGridAdvect {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridAdvect";
@@ -119875,7 +120920,7 @@ impl HasInputSocket<GeometryNodeGridAdvectInputNodeSocketFloatTimeAbsolute> for 
 impl HasInputSocket<GeometryNodeGridAdvectInputNodeSocketMenu> for GeometryNodeGridAdvect {}
 impl HasOutputSocket<GeometryNodeGridAdvectOutputNodeSocketFloat> for GeometryNodeGridAdvect {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGridCurl(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGridCurl {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridCurl";
@@ -119936,7 +120981,7 @@ impl IndexedNodeSocket for GeometryNodeGridCurlOutputNodeSocketVector {
 impl HasInputSocket<GeometryNodeGridCurlInputNodeSocketVector> for GeometryNodeGridCurl {}
 impl HasOutputSocket<GeometryNodeGridCurlOutputNodeSocketVector> for GeometryNodeGridCurl {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGridDivergence(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGridDivergence {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridDivergence";
@@ -119997,7 +121042,7 @@ impl IndexedNodeSocket for GeometryNodeGridDivergenceOutputNodeSocketFloat {
 impl HasInputSocket<GeometryNodeGridDivergenceInputNodeSocketVector> for GeometryNodeGridDivergence {}
 impl HasOutputSocket<GeometryNodeGridDivergenceOutputNodeSocketFloat> for GeometryNodeGridDivergence {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGridGradient(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGridGradient {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridGradient";
@@ -120058,7 +121103,7 @@ impl IndexedNodeSocket for GeometryNodeGridGradientOutputNodeSocketVector {
 impl HasInputSocket<GeometryNodeGridGradientInputNodeSocketFloat> for GeometryNodeGridGradient {}
 impl HasOutputSocket<GeometryNodeGridGradientOutputNodeSocketVector> for GeometryNodeGridGradient {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGridInfo(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGridInfo {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridInfo";
@@ -120143,7 +121188,7 @@ impl HasInputSocket<GeometryNodeGridInfoInputNodeSocketFloat> for GeometryNodeGr
 impl HasOutputSocket<GeometryNodeGridInfoOutputNodeSocketMatrix> for GeometryNodeGridInfo {}
 impl HasOutputSocket<GeometryNodeGridInfoOutputNodeSocketFloat> for GeometryNodeGridInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGridLaplacian(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGridLaplacian {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridLaplacian";
@@ -120204,7 +121249,7 @@ impl IndexedNodeSocket for GeometryNodeGridLaplacianOutputNodeSocketFloat {
 impl HasInputSocket<GeometryNodeGridLaplacianInputNodeSocketFloat> for GeometryNodeGridLaplacian {}
 impl HasOutputSocket<GeometryNodeGridLaplacianOutputNodeSocketFloat> for GeometryNodeGridLaplacian {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGridPrune(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGridPrune {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridPrune";
@@ -120291,7 +121336,7 @@ impl HasInputSocket<GeometryNodeGridPruneInputNodeSocketFloat> for GeometryNodeG
 impl HasInputSocket<GeometryNodeGridPruneInputNodeSocketMenu> for GeometryNodeGridPrune {}
 impl HasOutputSocket<GeometryNodeGridPruneOutputNodeSocketFloat> for GeometryNodeGridPrune {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGridToMesh(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGridToMesh {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridToMesh";
@@ -120367,7 +121412,7 @@ impl HasInputSocket<GeometryNodeGridToMeshInputNodeSocketFloat> for GeometryNode
 impl HasInputSocket<GeometryNodeGridToMeshInputNodeSocketFloatFactor> for GeometryNodeGridToMesh {}
 impl HasOutputSocket<GeometryNodeGridToMeshOutputNodeSocketGeometry> for GeometryNodeGridToMesh {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGridVoxelize(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGridVoxelize {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridVoxelize";
@@ -120439,7 +121484,7 @@ impl IndexedNodeSocket for GeometryNodeGridVoxelizeOutputNodeSocketFloat {
 impl HasInputSocket<GeometryNodeGridVoxelizeInputNodeSocketFloat> for GeometryNodeGridVoxelize {}
 impl HasOutputSocket<GeometryNodeGridVoxelizeOutputNodeSocketFloat> for GeometryNodeGridVoxelize {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeGroup(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeGroup {
     const PYTHON_TYPE: &'static str = "GeometryNodeGroup";
@@ -120485,7 +121530,7 @@ pub trait IsGeometryNodeGroup: IsGeometryNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeImageInfo(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeImageInfo {
     const PYTHON_TYPE: &'static str = "GeometryNodeImageInfo";
@@ -120589,7 +121634,7 @@ impl HasOutputSocket<GeometryNodeImageInfoOutputNodeSocketInt> for GeometryNodeI
 impl HasOutputSocket<GeometryNodeImageInfoOutputNodeSocketBool> for GeometryNodeImageInfo {}
 impl HasOutputSocket<GeometryNodeImageInfoOutputNodeSocketFloat> for GeometryNodeImageInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeImageTexture(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeImageTexture {
     const PYTHON_TYPE: &'static str = "GeometryNodeImageTexture";
@@ -120711,7 +121756,7 @@ impl HasInputSocket<GeometryNodeImageTextureInputNodeSocketInt> for GeometryNode
 impl HasOutputSocket<GeometryNodeImageTextureOutputNodeSocketColor> for GeometryNodeImageTexture {}
 impl HasOutputSocket<GeometryNodeImageTextureOutputNodeSocketFloat> for GeometryNodeImageTexture {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeImportCSV(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeImportCSV {
     const PYTHON_TYPE: &'static str = "GeometryNodeImportCSV";
@@ -120785,7 +121830,7 @@ impl HasInputSocket<GeometryNodeImportCSVInputNodeSocketStringFilePath> for Geom
 impl HasInputSocket<GeometryNodeImportCSVInputNodeSocketString> for GeometryNodeImportCSV {}
 impl HasOutputSocket<GeometryNodeImportCSVOutputNodeSocketGeometry> for GeometryNodeImportCSV {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeImportOBJ(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeImportOBJ {
     const PYTHON_TYPE: &'static str = "GeometryNodeImportOBJ";
@@ -120846,7 +121891,7 @@ impl IndexedNodeSocket for GeometryNodeImportOBJOutputNodeSocketGeometry {
 impl HasInputSocket<GeometryNodeImportOBJInputNodeSocketStringFilePath> for GeometryNodeImportOBJ {}
 impl HasOutputSocket<GeometryNodeImportOBJOutputNodeSocketGeometry> for GeometryNodeImportOBJ {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeImportPLY(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeImportPLY {
     const PYTHON_TYPE: &'static str = "GeometryNodeImportPLY";
@@ -120907,7 +121952,7 @@ impl IndexedNodeSocket for GeometryNodeImportPLYOutputNodeSocketGeometry {
 impl HasInputSocket<GeometryNodeImportPLYInputNodeSocketStringFilePath> for GeometryNodeImportPLY {}
 impl HasOutputSocket<GeometryNodeImportPLYOutputNodeSocketGeometry> for GeometryNodeImportPLY {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeImportSTL(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeImportSTL {
     const PYTHON_TYPE: &'static str = "GeometryNodeImportSTL";
@@ -120968,7 +122013,7 @@ impl IndexedNodeSocket for GeometryNodeImportSTLOutputNodeSocketGeometry {
 impl HasInputSocket<GeometryNodeImportSTLInputNodeSocketStringFilePath> for GeometryNodeImportSTL {}
 impl HasOutputSocket<GeometryNodeImportSTLOutputNodeSocketGeometry> for GeometryNodeImportSTL {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeImportText(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeImportText {
     const PYTHON_TYPE: &'static str = "GeometryNodeImportText";
@@ -121029,7 +122074,7 @@ impl IndexedNodeSocket for GeometryNodeImportTextOutputNodeSocketString {
 impl HasInputSocket<GeometryNodeImportTextInputNodeSocketStringFilePath> for GeometryNodeImportText {}
 impl HasOutputSocket<GeometryNodeImportTextOutputNodeSocketString> for GeometryNodeImportText {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeImportVDB(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeImportVDB {
     const PYTHON_TYPE: &'static str = "GeometryNodeImportVDB";
@@ -121090,7 +122135,7 @@ impl IndexedNodeSocket for GeometryNodeImportVDBOutputNodeSocketGeometry {
 impl HasInputSocket<GeometryNodeImportVDBInputNodeSocketStringFilePath> for GeometryNodeImportVDB {}
 impl HasOutputSocket<GeometryNodeImportVDBOutputNodeSocketGeometry> for GeometryNodeImportVDB {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeIndexOfNearest(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeIndexOfNearest {
     const PYTHON_TYPE: &'static str = "GeometryNodeIndexOfNearest";
@@ -121177,7 +122222,7 @@ impl HasInputSocket<GeometryNodeIndexOfNearestInputNodeSocketInt> for GeometryNo
 impl HasOutputSocket<GeometryNodeIndexOfNearestOutputNodeSocketInt> for GeometryNodeIndexOfNearest {}
 impl HasOutputSocket<GeometryNodeIndexOfNearestOutputNodeSocketBool> for GeometryNodeIndexOfNearest {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeIndexSwitch(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeIndexSwitch {
     const PYTHON_TYPE: &'static str = "GeometryNodeIndexSwitch";
@@ -121270,7 +122315,7 @@ impl HasInputSocket<GeometryNodeIndexSwitchInputNodeSocketInt> for GeometryNodeI
 impl HasInputSocket<GeometryNodeIndexSwitchInputNodeSocketGeometry> for GeometryNodeIndexSwitch {}
 impl HasOutputSocket<GeometryNodeIndexSwitchOutputNodeSocketGeometry> for GeometryNodeIndexSwitch {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputActiveCamera(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputActiveCamera {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputActiveCamera";
@@ -121318,7 +122363,7 @@ impl IndexedNodeSocket for GeometryNodeInputActiveCameraOutputNodeSocketObject {
 }
 impl HasOutputSocket<GeometryNodeInputActiveCameraOutputNodeSocketObject> for GeometryNodeInputActiveCamera {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputCollection(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputCollection {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputCollection";
@@ -121377,7 +122422,7 @@ impl IndexedNodeSocket for GeometryNodeInputCollectionOutputNodeSocketCollection
 }
 impl HasOutputSocket<GeometryNodeInputCollectionOutputNodeSocketCollection> for GeometryNodeInputCollection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputCurveHandlePositions(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputCurveHandlePositions {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputCurveHandlePositions";
@@ -121440,7 +122485,7 @@ impl IndexedNodeSocket for GeometryNodeInputCurveHandlePositionsOutputNodeSocket
 impl HasInputSocket<GeometryNodeInputCurveHandlePositionsInputNodeSocketBool> for GeometryNodeInputCurveHandlePositions {}
 impl HasOutputSocket<GeometryNodeInputCurveHandlePositionsOutputNodeSocketVector> for GeometryNodeInputCurveHandlePositions {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputCurveTilt(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputCurveTilt {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputCurveTilt";
@@ -121488,7 +122533,7 @@ impl IndexedNodeSocket for GeometryNodeInputCurveTiltOutputNodeSocketFloat {
 }
 impl HasOutputSocket<GeometryNodeInputCurveTiltOutputNodeSocketFloat> for GeometryNodeInputCurveTilt {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputEdgeSmooth(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputEdgeSmooth {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputEdgeSmooth";
@@ -121536,7 +122581,7 @@ impl IndexedNodeSocket for GeometryNodeInputEdgeSmoothOutputNodeSocketBool {
 }
 impl HasOutputSocket<GeometryNodeInputEdgeSmoothOutputNodeSocketBool> for GeometryNodeInputEdgeSmooth {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputID(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputID {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputID";
@@ -121584,7 +122629,7 @@ impl IndexedNodeSocket for GeometryNodeInputIDOutputNodeSocketInt {
 }
 impl HasOutputSocket<GeometryNodeInputIDOutputNodeSocketInt> for GeometryNodeInputID {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputImage(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputImage {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputImage";
@@ -121643,7 +122688,7 @@ impl IndexedNodeSocket for GeometryNodeInputImageOutputNodeSocketImage {
 }
 impl HasOutputSocket<GeometryNodeInputImageOutputNodeSocketImage> for GeometryNodeInputImage {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputIndex(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputIndex {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputIndex";
@@ -121691,7 +122736,7 @@ impl IndexedNodeSocket for GeometryNodeInputIndexOutputNodeSocketInt {
 }
 impl HasOutputSocket<GeometryNodeInputIndexOutputNodeSocketInt> for GeometryNodeInputIndex {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputInstanceBounds(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputInstanceBounds {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputInstanceBounds";
@@ -121754,7 +122799,7 @@ impl IndexedNodeSocket for GeometryNodeInputInstanceBoundsOutputNodeSocketVector
 impl HasInputSocket<GeometryNodeInputInstanceBoundsInputNodeSocketBool> for GeometryNodeInputInstanceBounds {}
 impl HasOutputSocket<GeometryNodeInputInstanceBoundsOutputNodeSocketVector> for GeometryNodeInputInstanceBounds {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputInstanceRotation(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputInstanceRotation {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputInstanceRotation";
@@ -121802,7 +122847,7 @@ impl IndexedNodeSocket for GeometryNodeInputInstanceRotationOutputNodeSocketRota
 }
 impl HasOutputSocket<GeometryNodeInputInstanceRotationOutputNodeSocketRotation> for GeometryNodeInputInstanceRotation {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputInstanceScale(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputInstanceScale {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputInstanceScale";
@@ -121850,7 +122895,7 @@ impl IndexedNodeSocket for GeometryNodeInputInstanceScaleOutputNodeSocketVector 
 }
 impl HasOutputSocket<GeometryNodeInputInstanceScaleOutputNodeSocketVector> for GeometryNodeInputInstanceScale {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMaterial(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMaterial {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMaterial";
@@ -121909,7 +122954,7 @@ impl IndexedNodeSocket for GeometryNodeInputMaterialOutputNodeSocketMaterial {
 }
 impl HasOutputSocket<GeometryNodeInputMaterialOutputNodeSocketMaterial> for GeometryNodeInputMaterial {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMaterialIndex(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMaterialIndex {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMaterialIndex";
@@ -121957,7 +123002,7 @@ impl IndexedNodeSocket for GeometryNodeInputMaterialIndexOutputNodeSocketInt {
 }
 impl HasOutputSocket<GeometryNodeInputMaterialIndexOutputNodeSocketInt> for GeometryNodeInputMaterialIndex {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshEdgeAngle(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMeshEdgeAngle {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshEdgeAngle";
@@ -122007,7 +123052,7 @@ impl IndexedNodeSocket for GeometryNodeInputMeshEdgeAngleOutputNodeSocketFloat {
 }
 impl HasOutputSocket<GeometryNodeInputMeshEdgeAngleOutputNodeSocketFloat> for GeometryNodeInputMeshEdgeAngle {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshEdgeNeighbors(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMeshEdgeNeighbors {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshEdgeNeighbors";
@@ -122055,7 +123100,7 @@ impl IndexedNodeSocket for GeometryNodeInputMeshEdgeNeighborsOutputNodeSocketInt
 }
 impl HasOutputSocket<GeometryNodeInputMeshEdgeNeighborsOutputNodeSocketInt> for GeometryNodeInputMeshEdgeNeighbors {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshEdgeVertices(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMeshEdgeVertices {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshEdgeVertices";
@@ -122120,7 +123165,7 @@ impl IndexedNodeSocket for GeometryNodeInputMeshEdgeVerticesOutputNodeSocketVect
 impl HasOutputSocket<GeometryNodeInputMeshEdgeVerticesOutputNodeSocketInt> for GeometryNodeInputMeshEdgeVertices {}
 impl HasOutputSocket<GeometryNodeInputMeshEdgeVerticesOutputNodeSocketVector> for GeometryNodeInputMeshEdgeVertices {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshFaceArea(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMeshFaceArea {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshFaceArea";
@@ -122168,7 +123213,7 @@ impl IndexedNodeSocket for GeometryNodeInputMeshFaceAreaOutputNodeSocketFloat {
 }
 impl HasOutputSocket<GeometryNodeInputMeshFaceAreaOutputNodeSocketFloat> for GeometryNodeInputMeshFaceArea {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshFaceIsPlanar(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMeshFaceIsPlanar {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshFaceIsPlanar";
@@ -122229,7 +123274,7 @@ impl IndexedNodeSocket for GeometryNodeInputMeshFaceIsPlanarOutputNodeSocketBool
 impl HasInputSocket<GeometryNodeInputMeshFaceIsPlanarInputNodeSocketFloatDistance> for GeometryNodeInputMeshFaceIsPlanar {}
 impl HasOutputSocket<GeometryNodeInputMeshFaceIsPlanarOutputNodeSocketBool> for GeometryNodeInputMeshFaceIsPlanar {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshFaceNeighbors(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMeshFaceNeighbors {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshFaceNeighbors";
@@ -122279,7 +123324,7 @@ impl IndexedNodeSocket for GeometryNodeInputMeshFaceNeighborsOutputNodeSocketInt
 }
 impl HasOutputSocket<GeometryNodeInputMeshFaceNeighborsOutputNodeSocketInt> for GeometryNodeInputMeshFaceNeighbors {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshIsland(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMeshIsland {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshIsland";
@@ -122329,7 +123374,7 @@ impl IndexedNodeSocket for GeometryNodeInputMeshIslandOutputNodeSocketInt {
 }
 impl HasOutputSocket<GeometryNodeInputMeshIslandOutputNodeSocketInt> for GeometryNodeInputMeshIsland {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshVertexNeighbors(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputMeshVertexNeighbors {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshVertexNeighbors";
@@ -122379,7 +123424,7 @@ impl IndexedNodeSocket for GeometryNodeInputMeshVertexNeighborsOutputNodeSocketI
 }
 impl HasOutputSocket<GeometryNodeInputMeshVertexNeighborsOutputNodeSocketInt> for GeometryNodeInputMeshVertexNeighbors {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputNamedAttribute(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputNamedAttribute {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputNamedAttribute";
@@ -122464,7 +123509,7 @@ impl HasInputSocket<GeometryNodeInputNamedAttributeInputNodeSocketString> for Ge
 impl HasOutputSocket<GeometryNodeInputNamedAttributeOutputNodeSocketFloat> for GeometryNodeInputNamedAttribute {}
 impl HasOutputSocket<GeometryNodeInputNamedAttributeOutputNodeSocketBool> for GeometryNodeInputNamedAttribute {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputNamedLayerSelection(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputNamedLayerSelection {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputNamedLayerSelection";
@@ -122525,7 +123570,7 @@ impl IndexedNodeSocket for GeometryNodeInputNamedLayerSelectionOutputNodeSocketB
 impl HasInputSocket<GeometryNodeInputNamedLayerSelectionInputNodeSocketString> for GeometryNodeInputNamedLayerSelection {}
 impl HasOutputSocket<GeometryNodeInputNamedLayerSelectionOutputNodeSocketBool> for GeometryNodeInputNamedLayerSelection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputNormal(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputNormal {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputNormal";
@@ -122586,7 +123631,7 @@ impl IndexedNodeSocket for GeometryNodeInputNormalOutputNodeSocketVector {
 }
 impl HasOutputSocket<GeometryNodeInputNormalOutputNodeSocketVector> for GeometryNodeInputNormal {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputObject(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputObject {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputObject";
@@ -122645,7 +123690,7 @@ impl IndexedNodeSocket for GeometryNodeInputObjectOutputNodeSocketObject {
 }
 impl HasOutputSocket<GeometryNodeInputObjectOutputNodeSocketObject> for GeometryNodeInputObject {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputPosition(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputPosition {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputPosition";
@@ -122693,7 +123738,7 @@ impl IndexedNodeSocket for GeometryNodeInputPositionOutputNodeSocketVector {
 }
 impl HasOutputSocket<GeometryNodeInputPositionOutputNodeSocketVector> for GeometryNodeInputPosition {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputRadius(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputRadius {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputRadius";
@@ -122741,7 +123786,7 @@ impl IndexedNodeSocket for GeometryNodeInputRadiusOutputNodeSocketFloat {
 }
 impl HasOutputSocket<GeometryNodeInputRadiusOutputNodeSocketFloat> for GeometryNodeInputRadius {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputSceneTime(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputSceneTime {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputSceneTime";
@@ -122791,7 +123836,7 @@ impl IndexedNodeSocket for GeometryNodeInputSceneTimeOutputNodeSocketFloat {
 }
 impl HasOutputSocket<GeometryNodeInputSceneTimeOutputNodeSocketFloat> for GeometryNodeInputSceneTime {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputShadeSmooth(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputShadeSmooth {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputShadeSmooth";
@@ -122839,7 +123884,7 @@ impl IndexedNodeSocket for GeometryNodeInputShadeSmoothOutputNodeSocketBool {
 }
 impl HasOutputSocket<GeometryNodeInputShadeSmoothOutputNodeSocketBool> for GeometryNodeInputShadeSmooth {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputShortestEdgePaths(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputShortestEdgePaths {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputShortestEdgePaths";
@@ -122926,7 +123971,7 @@ impl HasInputSocket<GeometryNodeInputShortestEdgePathsInputNodeSocketFloat> for 
 impl HasOutputSocket<GeometryNodeInputShortestEdgePathsOutputNodeSocketInt> for GeometryNodeInputShortestEdgePaths {}
 impl HasOutputSocket<GeometryNodeInputShortestEdgePathsOutputNodeSocketFloat> for GeometryNodeInputShortestEdgePaths {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputSplineCyclic(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputSplineCyclic {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputSplineCyclic";
@@ -122974,7 +124019,7 @@ impl IndexedNodeSocket for GeometryNodeInputSplineCyclicOutputNodeSocketBool {
 }
 impl HasOutputSocket<GeometryNodeInputSplineCyclicOutputNodeSocketBool> for GeometryNodeInputSplineCyclic {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputSplineResolution(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputSplineResolution {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputSplineResolution";
@@ -123022,7 +124067,7 @@ impl IndexedNodeSocket for GeometryNodeInputSplineResolutionOutputNodeSocketInt 
 }
 impl HasOutputSocket<GeometryNodeInputSplineResolutionOutputNodeSocketInt> for GeometryNodeInputSplineResolution {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputTangent(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputTangent {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputTangent";
@@ -123070,7 +124115,7 @@ impl IndexedNodeSocket for GeometryNodeInputTangentOutputNodeSocketVector {
 }
 impl HasOutputSocket<GeometryNodeInputTangentOutputNodeSocketVector> for GeometryNodeInputTangent {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInputVoxelIndex(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInputVoxelIndex {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputVoxelIndex";
@@ -123141,7 +124186,7 @@ impl IndexedNodeSocket for GeometryNodeInputVoxelIndexOutputNodeSocketBool {
 impl HasOutputSocket<GeometryNodeInputVoxelIndexOutputNodeSocketInt> for GeometryNodeInputVoxelIndex {}
 impl HasOutputSocket<GeometryNodeInputVoxelIndexOutputNodeSocketBool> for GeometryNodeInputVoxelIndex {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInstanceOnPoints(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInstanceOnPoints {
     const PYTHON_TYPE: &'static str = "GeometryNodeInstanceOnPoints";
@@ -123258,7 +124303,7 @@ impl HasInputSocket<GeometryNodeInstanceOnPointsInputNodeSocketRotation> for Geo
 impl HasInputSocket<GeometryNodeInstanceOnPointsInputNodeSocketVectorXYZ> for GeometryNodeInstanceOnPoints {}
 impl HasOutputSocket<GeometryNodeInstanceOnPointsOutputNodeSocketGeometry> for GeometryNodeInstanceOnPoints {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInstanceTransform(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInstanceTransform {
     const PYTHON_TYPE: &'static str = "GeometryNodeInstanceTransform";
@@ -123306,7 +124351,7 @@ impl IndexedNodeSocket for GeometryNodeInstanceTransformOutputNodeSocketMatrix {
 }
 impl HasOutputSocket<GeometryNodeInstanceTransformOutputNodeSocketMatrix> for GeometryNodeInstanceTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInstancesToPoints(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInstancesToPoints {
     const PYTHON_TYPE: &'static str = "GeometryNodeInstancesToPoints";
@@ -123406,7 +124451,7 @@ impl HasInputSocket<GeometryNodeInstancesToPointsInputNodeSocketVector> for Geom
 impl HasInputSocket<GeometryNodeInstancesToPointsInputNodeSocketFloatDistance> for GeometryNodeInstancesToPoints {}
 impl HasOutputSocket<GeometryNodeInstancesToPointsOutputNodeSocketGeometry> for GeometryNodeInstancesToPoints {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeInterpolateCurves(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeInterpolateCurves {
     const PYTHON_TYPE: &'static str = "GeometryNodeInterpolateCurves";
@@ -123527,7 +124572,7 @@ impl HasOutputSocket<GeometryNodeInterpolateCurvesOutputNodeSocketGeometry> for 
 impl HasOutputSocket<GeometryNodeInterpolateCurvesOutputNodeSocketInt> for GeometryNodeInterpolateCurves {}
 impl HasOutputSocket<GeometryNodeInterpolateCurvesOutputNodeSocketFloat> for GeometryNodeInterpolateCurves {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeIsViewport(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeIsViewport {
     const PYTHON_TYPE: &'static str = "GeometryNodeIsViewport";
@@ -123575,7 +124620,7 @@ impl IndexedNodeSocket for GeometryNodeIsViewportOutputNodeSocketBool {
 }
 impl HasOutputSocket<GeometryNodeIsViewportOutputNodeSocketBool> for GeometryNodeIsViewport {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeJoinGeometry(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeJoinGeometry {
     const PYTHON_TYPE: &'static str = "GeometryNodeJoinGeometry";
@@ -123636,7 +124681,7 @@ impl IndexedNodeSocket for GeometryNodeJoinGeometryOutputNodeSocketGeometry {
 impl HasInputSocket<GeometryNodeJoinGeometryInputNodeSocketGeometry> for GeometryNodeJoinGeometry {}
 impl HasOutputSocket<GeometryNodeJoinGeometryOutputNodeSocketGeometry> for GeometryNodeJoinGeometry {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeList(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeList {
     const PYTHON_TYPE: &'static str = "GeometryNodeList";
@@ -123721,7 +124766,7 @@ impl HasInputSocket<GeometryNodeListInputNodeSocketInt> for GeometryNodeList {}
 impl HasInputSocket<GeometryNodeListInputNodeSocketFloat> for GeometryNodeList {}
 impl HasOutputSocket<GeometryNodeListOutputNodeSocketFloat> for GeometryNodeList {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeListGetItem(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeListGetItem {
     const PYTHON_TYPE: &'static str = "GeometryNodeListGetItem";
@@ -123806,7 +124851,7 @@ impl HasInputSocket<GeometryNodeListGetItemInputNodeSocketFloat> for GeometryNod
 impl HasInputSocket<GeometryNodeListGetItemInputNodeSocketInt> for GeometryNodeListGetItem {}
 impl HasOutputSocket<GeometryNodeListGetItemOutputNodeSocketFloat> for GeometryNodeListGetItem {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeListLength(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeListLength {
     const PYTHON_TYPE: &'static str = "GeometryNodeListLength";
@@ -123878,7 +124923,7 @@ impl IndexedNodeSocket for GeometryNodeListLengthOutputNodeSocketInt {
 impl HasInputSocket<GeometryNodeListLengthInputNodeSocketFloat> for GeometryNodeListLength {}
 impl HasOutputSocket<GeometryNodeListLengthOutputNodeSocketInt> for GeometryNodeListLength {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMaterialSelection(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMaterialSelection {
     const PYTHON_TYPE: &'static str = "GeometryNodeMaterialSelection";
@@ -123939,7 +124984,7 @@ impl IndexedNodeSocket for GeometryNodeMaterialSelectionOutputNodeSocketBool {
 impl HasInputSocket<GeometryNodeMaterialSelectionInputNodeSocketMaterial> for GeometryNodeMaterialSelection {}
 impl HasOutputSocket<GeometryNodeMaterialSelectionOutputNodeSocketBool> for GeometryNodeMaterialSelection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMenuSwitch(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMenuSwitch {
     const PYTHON_TYPE: &'static str = "GeometryNodeMenuSwitch";
@@ -124075,7 +125120,7 @@ impl HasInputSocket<GeometryNodeMenuSwitchInputNodeSocketGeometry> for GeometryN
 impl HasOutputSocket<GeometryNodeMenuSwitchOutputNodeSocketGeometry> for GeometryNodeMenuSwitch {}
 impl HasOutputSocket<GeometryNodeMenuSwitchOutputNodeSocketBool> for GeometryNodeMenuSwitch {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMergeByDistance(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMergeByDistance {
     const PYTHON_TYPE: &'static str = "GeometryNodeMergeByDistance";
@@ -124175,7 +125220,7 @@ impl HasInputSocket<GeometryNodeMergeByDistanceInputNodeSocketMenu> for Geometry
 impl HasInputSocket<GeometryNodeMergeByDistanceInputNodeSocketFloatDistance> for GeometryNodeMergeByDistance {}
 impl HasOutputSocket<GeometryNodeMergeByDistanceOutputNodeSocketGeometry> for GeometryNodeMergeByDistance {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMergeLayers(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMergeLayers {
     const PYTHON_TYPE: &'static str = "GeometryNodeMergeLayers";
@@ -124273,7 +125318,7 @@ impl HasInputSocket<GeometryNodeMergeLayersInputNodeSocketBool> for GeometryNode
 impl HasInputSocket<GeometryNodeMergeLayersInputNodeSocketInt> for GeometryNodeMergeLayers {}
 impl HasOutputSocket<GeometryNodeMergeLayersOutputNodeSocketGeometry> for GeometryNodeMergeLayers {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshBoolean(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshBoolean {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshBoolean";
@@ -124386,7 +125431,7 @@ impl HasInputSocket<GeometryNodeMeshBooleanInputNodeSocketBool> for GeometryNode
 impl HasOutputSocket<GeometryNodeMeshBooleanOutputNodeSocketGeometry> for GeometryNodeMeshBoolean {}
 impl HasOutputSocket<GeometryNodeMeshBooleanOutputNodeSocketBool> for GeometryNodeMeshBoolean {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshCircle(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshCircle {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshCircle";
@@ -124471,7 +125516,7 @@ impl HasInputSocket<GeometryNodeMeshCircleInputNodeSocketInt> for GeometryNodeMe
 impl HasInputSocket<GeometryNodeMeshCircleInputNodeSocketFloatDistance> for GeometryNodeMeshCircle {}
 impl HasOutputSocket<GeometryNodeMeshCircleOutputNodeSocketGeometry> for GeometryNodeMeshCircle {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshCone(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshCone {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshCone";
@@ -124594,7 +125639,7 @@ impl HasOutputSocket<GeometryNodeMeshConeOutputNodeSocketGeometry> for GeometryN
 impl HasOutputSocket<GeometryNodeMeshConeOutputNodeSocketBool> for GeometryNodeMeshCone {}
 impl HasOutputSocket<GeometryNodeMeshConeOutputNodeSocketVector> for GeometryNodeMeshCone {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshCube(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshCube {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshCube";
@@ -124685,7 +125730,7 @@ impl HasInputSocket<GeometryNodeMeshCubeInputNodeSocketInt> for GeometryNodeMesh
 impl HasOutputSocket<GeometryNodeMeshCubeOutputNodeSocketGeometry> for GeometryNodeMeshCube {}
 impl HasOutputSocket<GeometryNodeMeshCubeOutputNodeSocketVector> for GeometryNodeMeshCube {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshCylinder(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshCylinder {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshCylinder";
@@ -124806,7 +125851,7 @@ impl HasOutputSocket<GeometryNodeMeshCylinderOutputNodeSocketGeometry> for Geome
 impl HasOutputSocket<GeometryNodeMeshCylinderOutputNodeSocketBool> for GeometryNodeMeshCylinder {}
 impl HasOutputSocket<GeometryNodeMeshCylinderOutputNodeSocketVector> for GeometryNodeMeshCylinder {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshFaceSetBoundaries(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshFaceSetBoundaries {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshFaceSetBoundaries";
@@ -124867,7 +125912,7 @@ impl IndexedNodeSocket for GeometryNodeMeshFaceSetBoundariesOutputNodeSocketBool
 impl HasInputSocket<GeometryNodeMeshFaceSetBoundariesInputNodeSocketInt> for GeometryNodeMeshFaceSetBoundaries {}
 impl HasOutputSocket<GeometryNodeMeshFaceSetBoundariesOutputNodeSocketBool> for GeometryNodeMeshFaceSetBoundaries {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshGrid(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshGrid {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshGrid";
@@ -124958,7 +126003,7 @@ impl HasInputSocket<GeometryNodeMeshGridInputNodeSocketInt> for GeometryNodeMesh
 impl HasOutputSocket<GeometryNodeMeshGridOutputNodeSocketGeometry> for GeometryNodeMeshGrid {}
 impl HasOutputSocket<GeometryNodeMeshGridOutputNodeSocketVector> for GeometryNodeMeshGrid {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshIcoSphere(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshIcoSphere {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshIcoSphere";
@@ -125045,7 +126090,7 @@ impl HasInputSocket<GeometryNodeMeshIcoSphereInputNodeSocketInt> for GeometryNod
 impl HasOutputSocket<GeometryNodeMeshIcoSphereOutputNodeSocketGeometry> for GeometryNodeMeshIcoSphere {}
 impl HasOutputSocket<GeometryNodeMeshIcoSphereOutputNodeSocketVector> for GeometryNodeMeshIcoSphere {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshLine(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshLine {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshLine";
@@ -125156,7 +126201,7 @@ impl HasInputSocket<GeometryNodeMeshLineInputNodeSocketFloatDistance> for Geomet
 impl HasInputSocket<GeometryNodeMeshLineInputNodeSocketVectorTranslation> for GeometryNodeMeshLine {}
 impl HasOutputSocket<GeometryNodeMeshLineOutputNodeSocketGeometry> for GeometryNodeMeshLine {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshToCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshToCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshToCurve";
@@ -125241,7 +126286,7 @@ impl HasInputSocket<GeometryNodeMeshToCurveInputNodeSocketGeometry> for Geometry
 impl HasInputSocket<GeometryNodeMeshToCurveInputNodeSocketBool> for GeometryNodeMeshToCurve {}
 impl HasOutputSocket<GeometryNodeMeshToCurveOutputNodeSocketGeometry> for GeometryNodeMeshToCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshToDensityGrid(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshToDensityGrid {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshToDensityGrid";
@@ -125330,7 +126375,7 @@ impl HasInputSocket<GeometryNodeMeshToDensityGridInputNodeSocketFloat> for Geome
 impl HasInputSocket<GeometryNodeMeshToDensityGridInputNodeSocketFloatDistance> for GeometryNodeMeshToDensityGrid {}
 impl HasOutputSocket<GeometryNodeMeshToDensityGridOutputNodeSocketFloat> for GeometryNodeMeshToDensityGrid {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshToPoints(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshToPoints {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshToPoints";
@@ -125441,7 +126486,7 @@ impl HasInputSocket<GeometryNodeMeshToPointsInputNodeSocketVector> for GeometryN
 impl HasInputSocket<GeometryNodeMeshToPointsInputNodeSocketFloatDistance> for GeometryNodeMeshToPoints {}
 impl HasOutputSocket<GeometryNodeMeshToPointsOutputNodeSocketGeometry> for GeometryNodeMeshToPoints {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshToSDFGrid(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshToSDFGrid {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshToSDFGrid";
@@ -125528,7 +126573,7 @@ impl HasInputSocket<GeometryNodeMeshToSDFGridInputNodeSocketFloatDistance> for G
 impl HasInputSocket<GeometryNodeMeshToSDFGridInputNodeSocketInt> for GeometryNodeMeshToSDFGrid {}
 impl HasOutputSocket<GeometryNodeMeshToSDFGridOutputNodeSocketFloat> for GeometryNodeMeshToSDFGrid {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshToVolume(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshToVolume {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshToVolume";
@@ -125632,7 +126677,7 @@ impl HasInputSocket<GeometryNodeMeshToVolumeInputNodeSocketMenu> for GeometryNod
 impl HasInputSocket<GeometryNodeMeshToVolumeInputNodeSocketFloatDistance> for GeometryNodeMeshToVolume {}
 impl HasOutputSocket<GeometryNodeMeshToVolumeOutputNodeSocketGeometry> for GeometryNodeMeshToVolume {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeMeshUVSphere(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeMeshUVSphere {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshUVSphere";
@@ -125721,7 +126766,7 @@ impl HasInputSocket<GeometryNodeMeshUVSphereInputNodeSocketFloatDistance> for Ge
 impl HasOutputSocket<GeometryNodeMeshUVSphereOutputNodeSocketGeometry> for GeometryNodeMeshUVSphere {}
 impl HasOutputSocket<GeometryNodeMeshUVSphereOutputNodeSocketVector> for GeometryNodeMeshUVSphere {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeObjectInfo(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeObjectInfo {
     const PYTHON_TYPE: &'static str = "GeometryNodeObjectInfo";
@@ -125847,7 +126892,7 @@ impl HasOutputSocket<GeometryNodeObjectInfoOutputNodeSocketVector> for GeometryN
 impl HasOutputSocket<GeometryNodeObjectInfoOutputNodeSocketRotation> for GeometryNodeObjectInfo {}
 impl HasOutputSocket<GeometryNodeObjectInfoOutputNodeSocketGeometry> for GeometryNodeObjectInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeOffsetCornerInFace(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeOffsetCornerInFace {
     const PYTHON_TYPE: &'static str = "GeometryNodeOffsetCornerInFace";
@@ -125910,7 +126955,7 @@ impl IndexedNodeSocket for GeometryNodeOffsetCornerInFaceOutputNodeSocketInt {
 impl HasInputSocket<GeometryNodeOffsetCornerInFaceInputNodeSocketInt> for GeometryNodeOffsetCornerInFace {}
 impl HasOutputSocket<GeometryNodeOffsetCornerInFaceOutputNodeSocketInt> for GeometryNodeOffsetCornerInFace {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeOffsetPointInCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeOffsetPointInCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodeOffsetPointInCurve";
@@ -125986,7 +127031,7 @@ impl HasInputSocket<GeometryNodeOffsetPointInCurveInputNodeSocketInt> for Geomet
 impl HasOutputSocket<GeometryNodeOffsetPointInCurveOutputNodeSocketBool> for GeometryNodeOffsetPointInCurve {}
 impl HasOutputSocket<GeometryNodeOffsetPointInCurveOutputNodeSocketInt> for GeometryNodeOffsetPointInCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodePoints(pub Py<PyAny>);
 impl BpyStruct for GeometryNodePoints {
     const PYTHON_TYPE: &'static str = "GeometryNodePoints";
@@ -126073,7 +127118,7 @@ impl HasInputSocket<GeometryNodePointsInputNodeSocketVectorTranslation> for Geom
 impl HasInputSocket<GeometryNodePointsInputNodeSocketFloatDistance> for GeometryNodePoints {}
 impl HasOutputSocket<GeometryNodePointsOutputNodeSocketGeometry> for GeometryNodePoints {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodePointsOfCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodePointsOfCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodePointsOfCurve";
@@ -126151,7 +127196,7 @@ impl HasInputSocket<GeometryNodePointsOfCurveInputNodeSocketInt> for GeometryNod
 impl HasInputSocket<GeometryNodePointsOfCurveInputNodeSocketFloat> for GeometryNodePointsOfCurve {}
 impl HasOutputSocket<GeometryNodePointsOfCurveOutputNodeSocketInt> for GeometryNodePointsOfCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodePointsToCurves(pub Py<PyAny>);
 impl BpyStruct for GeometryNodePointsToCurves {
     const PYTHON_TYPE: &'static str = "GeometryNodePointsToCurves";
@@ -126238,7 +127283,7 @@ impl HasInputSocket<GeometryNodePointsToCurvesInputNodeSocketInt> for GeometryNo
 impl HasInputSocket<GeometryNodePointsToCurvesInputNodeSocketFloat> for GeometryNodePointsToCurves {}
 impl HasOutputSocket<GeometryNodePointsToCurvesOutputNodeSocketGeometry> for GeometryNodePointsToCurves {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodePointsToSDFGrid(pub Py<PyAny>);
 impl BpyStruct for GeometryNodePointsToSDFGrid {
     const PYTHON_TYPE: &'static str = "GeometryNodePointsToSDFGrid";
@@ -126314,7 +127359,7 @@ impl HasInputSocket<GeometryNodePointsToSDFGridInputNodeSocketGeometry> for Geom
 impl HasInputSocket<GeometryNodePointsToSDFGridInputNodeSocketFloatDistance> for GeometryNodePointsToSDFGrid {}
 impl HasOutputSocket<GeometryNodePointsToSDFGridOutputNodeSocketFloat> for GeometryNodePointsToSDFGrid {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodePointsToVertices(pub Py<PyAny>);
 impl BpyStruct for GeometryNodePointsToVertices {
     const PYTHON_TYPE: &'static str = "GeometryNodePointsToVertices";
@@ -126388,7 +127433,7 @@ impl HasInputSocket<GeometryNodePointsToVerticesInputNodeSocketGeometry> for Geo
 impl HasInputSocket<GeometryNodePointsToVerticesInputNodeSocketBool> for GeometryNodePointsToVertices {}
 impl HasOutputSocket<GeometryNodePointsToVerticesOutputNodeSocketGeometry> for GeometryNodePointsToVertices {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodePointsToVolume(pub Py<PyAny>);
 impl BpyStruct for GeometryNodePointsToVolume {
     const PYTHON_TYPE: &'static str = "GeometryNodePointsToVolume";
@@ -126492,7 +127537,7 @@ impl HasInputSocket<GeometryNodePointsToVolumeInputNodeSocketMenu> for GeometryN
 impl HasInputSocket<GeometryNodePointsToVolumeInputNodeSocketFloatDistance> for GeometryNodePointsToVolume {}
 impl HasOutputSocket<GeometryNodePointsToVolumeOutputNodeSocketGeometry> for GeometryNodePointsToVolume {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeProximity(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeProximity {
     const PYTHON_TYPE: &'static str = "GeometryNodeProximity";
@@ -126618,7 +127663,7 @@ impl HasOutputSocket<GeometryNodeProximityOutputNodeSocketVector> for GeometryNo
 impl HasOutputSocket<GeometryNodeProximityOutputNodeSocketFloat> for GeometryNodeProximity {}
 impl HasOutputSocket<GeometryNodeProximityOutputNodeSocketBool> for GeometryNodeProximity {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeRaycast(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeRaycast {
     const PYTHON_TYPE: &'static str = "GeometryNodeRaycast";
@@ -126774,7 +127819,7 @@ impl HasOutputSocket<GeometryNodeRaycastOutputNodeSocketBool> for GeometryNodeRa
 impl HasOutputSocket<GeometryNodeRaycastOutputNodeSocketVector> for GeometryNodeRaycast {}
 impl HasOutputSocket<GeometryNodeRaycastOutputNodeSocketFloat> for GeometryNodeRaycast {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeRealizeInstances(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeRealizeInstances {
     const PYTHON_TYPE: &'static str = "GeometryNodeRealizeInstances";
@@ -126863,7 +127908,7 @@ impl HasInputSocket<GeometryNodeRealizeInstancesInputNodeSocketBool> for Geometr
 impl HasInputSocket<GeometryNodeRealizeInstancesInputNodeSocketInt> for GeometryNodeRealizeInstances {}
 impl HasOutputSocket<GeometryNodeRealizeInstancesOutputNodeSocketGeometry> for GeometryNodeRealizeInstances {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeRemoveAttribute(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeRemoveAttribute {
     const PYTHON_TYPE: &'static str = "GeometryNodeRemoveAttribute";
@@ -126950,7 +127995,7 @@ impl HasInputSocket<GeometryNodeRemoveAttributeInputNodeSocketMenu> for Geometry
 impl HasInputSocket<GeometryNodeRemoveAttributeInputNodeSocketString> for GeometryNodeRemoveAttribute {}
 impl HasOutputSocket<GeometryNodeRemoveAttributeOutputNodeSocketGeometry> for GeometryNodeRemoveAttribute {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeRepeatInput(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeRepeatInput {
     const PYTHON_TYPE: &'static str = "GeometryNodeRepeatInput";
@@ -127030,7 +128075,7 @@ impl IndexedNodeSocket for GeometryNodeRepeatInputOutputNodeSocketInt {
 impl HasInputSocket<GeometryNodeRepeatInputInputNodeSocketInt> for GeometryNodeRepeatInput {}
 impl HasOutputSocket<GeometryNodeRepeatInputOutputNodeSocketInt> for GeometryNodeRepeatInput {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeRepeatOutput(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeRepeatOutput {
     const PYTHON_TYPE: &'static str = "GeometryNodeRepeatOutput";
@@ -127130,7 +128175,7 @@ impl IndexedNodeSocket for GeometryNodeRepeatOutputOutputNodeSocketGeometry {
 impl HasInputSocket<GeometryNodeRepeatOutputInputNodeSocketGeometry> for GeometryNodeRepeatOutput {}
 impl HasOutputSocket<GeometryNodeRepeatOutputOutputNodeSocketGeometry> for GeometryNodeRepeatOutput {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeReplaceMaterial(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeReplaceMaterial {
     const PYTHON_TYPE: &'static str = "GeometryNodeReplaceMaterial";
@@ -127206,7 +128251,7 @@ impl HasInputSocket<GeometryNodeReplaceMaterialInputNodeSocketGeometry> for Geom
 impl HasInputSocket<GeometryNodeReplaceMaterialInputNodeSocketMaterial> for GeometryNodeReplaceMaterial {}
 impl HasOutputSocket<GeometryNodeReplaceMaterialOutputNodeSocketGeometry> for GeometryNodeReplaceMaterial {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeResampleCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeResampleCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodeResampleCurve";
@@ -127330,7 +128375,7 @@ impl HasInputSocket<GeometryNodeResampleCurveInputNodeSocketInt> for GeometryNod
 impl HasInputSocket<GeometryNodeResampleCurveInputNodeSocketFloatDistance> for GeometryNodeResampleCurve {}
 impl HasOutputSocket<GeometryNodeResampleCurveOutputNodeSocketGeometry> for GeometryNodeResampleCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeReverseCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeReverseCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodeReverseCurve";
@@ -127404,7 +128449,7 @@ impl HasInputSocket<GeometryNodeReverseCurveInputNodeSocketGeometry> for Geometr
 impl HasInputSocket<GeometryNodeReverseCurveInputNodeSocketBool> for GeometryNodeReverseCurve {}
 impl HasOutputSocket<GeometryNodeReverseCurveOutputNodeSocketGeometry> for GeometryNodeReverseCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeRotateInstances(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeRotateInstances {
     const PYTHON_TYPE: &'static str = "GeometryNodeRotateInstances";
@@ -127506,7 +128551,7 @@ impl HasInputSocket<GeometryNodeRotateInstancesInputNodeSocketRotation> for Geom
 impl HasInputSocket<GeometryNodeRotateInstancesInputNodeSocketVectorTranslation> for GeometryNodeRotateInstances {}
 impl HasOutputSocket<GeometryNodeRotateInstancesOutputNodeSocketGeometry> for GeometryNodeRotateInstances {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridBoolean(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSDFGridBoolean {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridBoolean";
@@ -127580,7 +128625,7 @@ impl IndexedNodeSocket for GeometryNodeSDFGridBooleanOutputNodeSocketFloat {
 impl HasInputSocket<GeometryNodeSDFGridBooleanInputNodeSocketFloat> for GeometryNodeSDFGridBoolean {}
 impl HasOutputSocket<GeometryNodeSDFGridBooleanOutputNodeSocketFloat> for GeometryNodeSDFGridBoolean {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridFillet(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSDFGridFillet {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridFillet";
@@ -127654,7 +128699,7 @@ impl HasInputSocket<GeometryNodeSDFGridFilletInputNodeSocketFloat> for GeometryN
 impl HasInputSocket<GeometryNodeSDFGridFilletInputNodeSocketInt> for GeometryNodeSDFGridFillet {}
 impl HasOutputSocket<GeometryNodeSDFGridFilletOutputNodeSocketFloat> for GeometryNodeSDFGridFillet {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridLaplacian(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSDFGridLaplacian {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridLaplacian";
@@ -127728,7 +128773,7 @@ impl HasInputSocket<GeometryNodeSDFGridLaplacianInputNodeSocketFloat> for Geomet
 impl HasInputSocket<GeometryNodeSDFGridLaplacianInputNodeSocketInt> for GeometryNodeSDFGridLaplacian {}
 impl HasOutputSocket<GeometryNodeSDFGridLaplacianOutputNodeSocketFloat> for GeometryNodeSDFGridLaplacian {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridMean(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSDFGridMean {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridMean";
@@ -127804,7 +128849,7 @@ impl HasInputSocket<GeometryNodeSDFGridMeanInputNodeSocketFloat> for GeometryNod
 impl HasInputSocket<GeometryNodeSDFGridMeanInputNodeSocketInt> for GeometryNodeSDFGridMean {}
 impl HasOutputSocket<GeometryNodeSDFGridMeanOutputNodeSocketFloat> for GeometryNodeSDFGridMean {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridMeanCurvature(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSDFGridMeanCurvature {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridMeanCurvature";
@@ -127878,7 +128923,7 @@ impl HasInputSocket<GeometryNodeSDFGridMeanCurvatureInputNodeSocketFloat> for Ge
 impl HasInputSocket<GeometryNodeSDFGridMeanCurvatureInputNodeSocketInt> for GeometryNodeSDFGridMeanCurvature {}
 impl HasOutputSocket<GeometryNodeSDFGridMeanCurvatureOutputNodeSocketFloat> for GeometryNodeSDFGridMeanCurvature {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridMedian(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSDFGridMedian {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridMedian";
@@ -127954,7 +128999,7 @@ impl HasInputSocket<GeometryNodeSDFGridMedianInputNodeSocketFloat> for GeometryN
 impl HasInputSocket<GeometryNodeSDFGridMedianInputNodeSocketInt> for GeometryNodeSDFGridMedian {}
 impl HasOutputSocket<GeometryNodeSDFGridMedianOutputNodeSocketFloat> for GeometryNodeSDFGridMedian {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridOffset(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSDFGridOffset {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridOffset";
@@ -128028,7 +129073,7 @@ impl HasInputSocket<GeometryNodeSDFGridOffsetInputNodeSocketFloat> for GeometryN
 impl HasInputSocket<GeometryNodeSDFGridOffsetInputNodeSocketFloatDistance> for GeometryNodeSDFGridOffset {}
 impl HasOutputSocket<GeometryNodeSDFGridOffsetOutputNodeSocketFloat> for GeometryNodeSDFGridOffset {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSampleCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSampleCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleCurve";
@@ -128191,7 +129236,7 @@ impl HasInputSocket<GeometryNodeSampleCurveInputNodeSocketInt> for GeometryNodeS
 impl HasOutputSocket<GeometryNodeSampleCurveOutputNodeSocketFloat> for GeometryNodeSampleCurve {}
 impl HasOutputSocket<GeometryNodeSampleCurveOutputNodeSocketVector> for GeometryNodeSampleCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSampleGrid(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSampleGrid {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleGrid";
@@ -128289,7 +129334,7 @@ impl HasInputSocket<GeometryNodeSampleGridInputNodeSocketVector> for GeometryNod
 impl HasInputSocket<GeometryNodeSampleGridInputNodeSocketMenu> for GeometryNodeSampleGrid {}
 impl HasOutputSocket<GeometryNodeSampleGridOutputNodeSocketFloat> for GeometryNodeSampleGrid {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSampleGridIndex(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSampleGridIndex {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleGridIndex";
@@ -128378,7 +129423,7 @@ impl HasInputSocket<GeometryNodeSampleGridIndexInputNodeSocketFloat> for Geometr
 impl HasInputSocket<GeometryNodeSampleGridIndexInputNodeSocketInt> for GeometryNodeSampleGridIndex {}
 impl HasOutputSocket<GeometryNodeSampleGridIndexOutputNodeSocketFloat> for GeometryNodeSampleGridIndex {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSampleIndex(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSampleIndex {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleIndex";
@@ -128498,7 +129543,7 @@ impl HasInputSocket<GeometryNodeSampleIndexInputNodeSocketFloat> for GeometryNod
 impl HasInputSocket<GeometryNodeSampleIndexInputNodeSocketInt> for GeometryNodeSampleIndex {}
 impl HasOutputSocket<GeometryNodeSampleIndexOutputNodeSocketFloat> for GeometryNodeSampleIndex {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSampleNearest(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSampleNearest {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleNearest";
@@ -128583,7 +129628,7 @@ impl HasInputSocket<GeometryNodeSampleNearestInputNodeSocketGeometry> for Geomet
 impl HasInputSocket<GeometryNodeSampleNearestInputNodeSocketVector> for GeometryNodeSampleNearest {}
 impl HasOutputSocket<GeometryNodeSampleNearestOutputNodeSocketInt> for GeometryNodeSampleNearest {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSampleNearestSurface(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSampleNearestSurface {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleNearestSurface";
@@ -128709,7 +129754,7 @@ impl HasInputSocket<GeometryNodeSampleNearestSurfaceInputNodeSocketVector> for G
 impl HasOutputSocket<GeometryNodeSampleNearestSurfaceOutputNodeSocketFloat> for GeometryNodeSampleNearestSurface {}
 impl HasOutputSocket<GeometryNodeSampleNearestSurfaceOutputNodeSocketBool> for GeometryNodeSampleNearestSurface {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSampleUVSurface(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSampleUVSurface {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleUVSurface";
@@ -128822,7 +129867,7 @@ impl HasInputSocket<GeometryNodeSampleUVSurfaceInputNodeSocketVector> for Geomet
 impl HasOutputSocket<GeometryNodeSampleUVSurfaceOutputNodeSocketFloat> for GeometryNodeSampleUVSurface {}
 impl HasOutputSocket<GeometryNodeSampleUVSurfaceOutputNodeSocketBool> for GeometryNodeSampleUVSurface {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeScaleElements(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeScaleElements {
     const PYTHON_TYPE: &'static str = "GeometryNodeScaleElements";
@@ -128959,7 +130004,7 @@ impl HasInputSocket<GeometryNodeScaleElementsInputNodeSocketMenu> for GeometryNo
 impl HasInputSocket<GeometryNodeScaleElementsInputNodeSocketVector> for GeometryNodeScaleElements {}
 impl HasOutputSocket<GeometryNodeScaleElementsOutputNodeSocketGeometry> for GeometryNodeScaleElements {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeScaleInstances(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeScaleInstances {
     const PYTHON_TYPE: &'static str = "GeometryNodeScaleInstances";
@@ -129061,7 +130106,7 @@ impl HasInputSocket<GeometryNodeScaleInstancesInputNodeSocketVectorXYZ> for Geom
 impl HasInputSocket<GeometryNodeScaleInstancesInputNodeSocketVectorTranslation> for GeometryNodeScaleInstances {}
 impl HasOutputSocket<GeometryNodeScaleInstancesOutputNodeSocketGeometry> for GeometryNodeScaleInstances {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSelfObject(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSelfObject {
     const PYTHON_TYPE: &'static str = "GeometryNodeSelfObject";
@@ -129109,7 +130154,7 @@ impl IndexedNodeSocket for GeometryNodeSelfObjectOutputNodeSocketObject {
 }
 impl HasOutputSocket<GeometryNodeSelfObjectOutputNodeSocketObject> for GeometryNodeSelfObject {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSeparateComponents(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSeparateComponents {
     const PYTHON_TYPE: &'static str = "GeometryNodeSeparateComponents";
@@ -129180,7 +130225,7 @@ impl IndexedNodeSocket for GeometryNodeSeparateComponentsOutputNodeSocketGeometr
 impl HasInputSocket<GeometryNodeSeparateComponentsInputNodeSocketGeometry> for GeometryNodeSeparateComponents {}
 impl HasOutputSocket<GeometryNodeSeparateComponentsOutputNodeSocketGeometry> for GeometryNodeSeparateComponents {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSeparateGeometry(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSeparateGeometry {
     const PYTHON_TYPE: &'static str = "GeometryNodeSeparateGeometry";
@@ -129267,7 +130312,7 @@ impl HasInputSocket<GeometryNodeSeparateGeometryInputNodeSocketGeometry> for Geo
 impl HasInputSocket<GeometryNodeSeparateGeometryInputNodeSocketBool> for GeometryNodeSeparateGeometry {}
 impl HasOutputSocket<GeometryNodeSeparateGeometryOutputNodeSocketGeometry> for GeometryNodeSeparateGeometry {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetCurveHandlePositions(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetCurveHandlePositions {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetCurveHandlePositions";
@@ -129378,7 +130423,7 @@ impl HasInputSocket<GeometryNodeSetCurveHandlePositionsInputNodeSocketVector> fo
 impl HasInputSocket<GeometryNodeSetCurveHandlePositionsInputNodeSocketVectorTranslation> for GeometryNodeSetCurveHandlePositions {}
 impl HasOutputSocket<GeometryNodeSetCurveHandlePositionsOutputNodeSocketGeometry> for GeometryNodeSetCurveHandlePositions {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetCurveNormal(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetCurveNormal {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetCurveNormal";
@@ -129478,7 +130523,7 @@ impl HasInputSocket<GeometryNodeSetCurveNormalInputNodeSocketMenu> for GeometryN
 impl HasInputSocket<GeometryNodeSetCurveNormalInputNodeSocketVectorXYZ> for GeometryNodeSetCurveNormal {}
 impl HasOutputSocket<GeometryNodeSetCurveNormalOutputNodeSocketGeometry> for GeometryNodeSetCurveNormal {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetCurveRadius(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetCurveRadius {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetCurveRadius";
@@ -129565,7 +130610,7 @@ impl HasInputSocket<GeometryNodeSetCurveRadiusInputNodeSocketBool> for GeometryN
 impl HasInputSocket<GeometryNodeSetCurveRadiusInputNodeSocketFloatDistance> for GeometryNodeSetCurveRadius {}
 impl HasOutputSocket<GeometryNodeSetCurveRadiusOutputNodeSocketGeometry> for GeometryNodeSetCurveRadius {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetCurveTilt(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetCurveTilt {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetCurveTilt";
@@ -129652,7 +130697,7 @@ impl HasInputSocket<GeometryNodeSetCurveTiltInputNodeSocketBool> for GeometryNod
 impl HasInputSocket<GeometryNodeSetCurveTiltInputNodeSocketFloatAngle> for GeometryNodeSetCurveTilt {}
 impl HasOutputSocket<GeometryNodeSetCurveTiltOutputNodeSocketGeometry> for GeometryNodeSetCurveTilt {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetGeometryName(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetGeometryName {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetGeometryName";
@@ -129726,7 +130771,7 @@ impl HasInputSocket<GeometryNodeSetGeometryNameInputNodeSocketGeometry> for Geom
 impl HasInputSocket<GeometryNodeSetGeometryNameInputNodeSocketString> for GeometryNodeSetGeometryName {}
 impl HasOutputSocket<GeometryNodeSetGeometryNameOutputNodeSocketGeometry> for GeometryNodeSetGeometryName {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetGreasePencilColor(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetGreasePencilColor {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetGreasePencilColor";
@@ -129837,7 +130882,7 @@ impl HasInputSocket<GeometryNodeSetGreasePencilColorInputNodeSocketColor> for Ge
 impl HasInputSocket<GeometryNodeSetGreasePencilColorInputNodeSocketFloat> for GeometryNodeSetGreasePencilColor {}
 impl HasOutputSocket<GeometryNodeSetGreasePencilColorOutputNodeSocketGeometry> for GeometryNodeSetGreasePencilColor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetGreasePencilDepth(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetGreasePencilDepth {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetGreasePencilDepth";
@@ -129909,7 +130954,7 @@ impl IndexedNodeSocket for GeometryNodeSetGreasePencilDepthOutputNodeSocketGeome
 impl HasInputSocket<GeometryNodeSetGreasePencilDepthInputNodeSocketGeometry> for GeometryNodeSetGreasePencilDepth {}
 impl HasOutputSocket<GeometryNodeSetGreasePencilDepthOutputNodeSocketGeometry> for GeometryNodeSetGreasePencilDepth {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetGreasePencilSoftness(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetGreasePencilSoftness {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetGreasePencilSoftness";
@@ -129996,7 +131041,7 @@ impl HasInputSocket<GeometryNodeSetGreasePencilSoftnessInputNodeSocketBool> for 
 impl HasInputSocket<GeometryNodeSetGreasePencilSoftnessInputNodeSocketFloat> for GeometryNodeSetGreasePencilSoftness {}
 impl HasOutputSocket<GeometryNodeSetGreasePencilSoftnessOutputNodeSocketGeometry> for GeometryNodeSetGreasePencilSoftness {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetGridBackground(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetGridBackground {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetGridBackground";
@@ -130070,7 +131115,7 @@ impl IndexedNodeSocket for GeometryNodeSetGridBackgroundOutputNodeSocketFloat {
 impl HasInputSocket<GeometryNodeSetGridBackgroundInputNodeSocketFloat> for GeometryNodeSetGridBackground {}
 impl HasOutputSocket<GeometryNodeSetGridBackgroundOutputNodeSocketFloat> for GeometryNodeSetGridBackground {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetGridTransform(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetGridTransform {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetGridTransform";
@@ -130168,7 +131213,7 @@ impl HasInputSocket<GeometryNodeSetGridTransformInputNodeSocketMatrix> for Geome
 impl HasOutputSocket<GeometryNodeSetGridTransformOutputNodeSocketBool> for GeometryNodeSetGridTransform {}
 impl HasOutputSocket<GeometryNodeSetGridTransformOutputNodeSocketFloat> for GeometryNodeSetGridTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetID(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetID {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetID";
@@ -130255,7 +131300,7 @@ impl HasInputSocket<GeometryNodeSetIDInputNodeSocketBool> for GeometryNodeSetID 
 impl HasInputSocket<GeometryNodeSetIDInputNodeSocketInt> for GeometryNodeSetID {}
 impl HasOutputSocket<GeometryNodeSetIDOutputNodeSocketGeometry> for GeometryNodeSetID {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetInstanceTransform(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetInstanceTransform {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetInstanceTransform";
@@ -130342,7 +131387,7 @@ impl HasInputSocket<GeometryNodeSetInstanceTransformInputNodeSocketBool> for Geo
 impl HasInputSocket<GeometryNodeSetInstanceTransformInputNodeSocketMatrix> for GeometryNodeSetInstanceTransform {}
 impl HasOutputSocket<GeometryNodeSetInstanceTransformOutputNodeSocketGeometry> for GeometryNodeSetInstanceTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetMaterial(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetMaterial {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetMaterial";
@@ -130429,7 +131474,7 @@ impl HasInputSocket<GeometryNodeSetMaterialInputNodeSocketBool> for GeometryNode
 impl HasInputSocket<GeometryNodeSetMaterialInputNodeSocketMaterial> for GeometryNodeSetMaterial {}
 impl HasOutputSocket<GeometryNodeSetMaterialOutputNodeSocketGeometry> for GeometryNodeSetMaterial {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetMaterialIndex(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetMaterialIndex {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetMaterialIndex";
@@ -130516,7 +131561,7 @@ impl HasInputSocket<GeometryNodeSetMaterialIndexInputNodeSocketBool> for Geometr
 impl HasInputSocket<GeometryNodeSetMaterialIndexInputNodeSocketInt> for GeometryNodeSetMaterialIndex {}
 impl HasOutputSocket<GeometryNodeSetMaterialIndexOutputNodeSocketGeometry> for GeometryNodeSetMaterialIndex {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetMeshNormal(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetMeshNormal {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetMeshNormal";
@@ -130616,7 +131661,7 @@ impl HasInputSocket<GeometryNodeSetMeshNormalInputNodeSocketGeometry> for Geomet
 impl HasInputSocket<GeometryNodeSetMeshNormalInputNodeSocketBool> for GeometryNodeSetMeshNormal {}
 impl HasOutputSocket<GeometryNodeSetMeshNormalOutputNodeSocketGeometry> for GeometryNodeSetMeshNormal {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetPointRadius(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetPointRadius {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetPointRadius";
@@ -130703,7 +131748,7 @@ impl HasInputSocket<GeometryNodeSetPointRadiusInputNodeSocketBool> for GeometryN
 impl HasInputSocket<GeometryNodeSetPointRadiusInputNodeSocketFloatDistance> for GeometryNodeSetPointRadius {}
 impl HasOutputSocket<GeometryNodeSetPointRadiusOutputNodeSocketGeometry> for GeometryNodeSetPointRadius {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetPosition(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetPosition {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetPosition";
@@ -130803,7 +131848,7 @@ impl HasInputSocket<GeometryNodeSetPositionInputNodeSocketVector> for GeometryNo
 impl HasInputSocket<GeometryNodeSetPositionInputNodeSocketVectorTranslation> for GeometryNodeSetPosition {}
 impl HasOutputSocket<GeometryNodeSetPositionOutputNodeSocketGeometry> for GeometryNodeSetPosition {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetShadeSmooth(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetShadeSmooth {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetShadeSmooth";
@@ -130890,7 +131935,7 @@ impl HasInputSocket<GeometryNodeSetShadeSmoothInputNodeSocketGeometry> for Geome
 impl HasInputSocket<GeometryNodeSetShadeSmoothInputNodeSocketBool> for GeometryNodeSetShadeSmooth {}
 impl HasOutputSocket<GeometryNodeSetShadeSmoothOutputNodeSocketGeometry> for GeometryNodeSetShadeSmooth {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetSplineCyclic(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetSplineCyclic {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetSplineCyclic";
@@ -130966,7 +132011,7 @@ impl HasInputSocket<GeometryNodeSetSplineCyclicInputNodeSocketGeometry> for Geom
 impl HasInputSocket<GeometryNodeSetSplineCyclicInputNodeSocketBool> for GeometryNodeSetSplineCyclic {}
 impl HasOutputSocket<GeometryNodeSetSplineCyclicOutputNodeSocketGeometry> for GeometryNodeSetSplineCyclic {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSetSplineResolution(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSetSplineResolution {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetSplineResolution";
@@ -131053,7 +132098,7 @@ impl HasInputSocket<GeometryNodeSetSplineResolutionInputNodeSocketBool> for Geom
 impl HasInputSocket<GeometryNodeSetSplineResolutionInputNodeSocketInt> for GeometryNodeSetSplineResolution {}
 impl HasOutputSocket<GeometryNodeSetSplineResolutionOutputNodeSocketGeometry> for GeometryNodeSetSplineResolution {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSimulationInput(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSimulationInput {
     const PYTHON_TYPE: &'static str = "GeometryNodeSimulationInput";
@@ -131120,7 +132165,7 @@ impl IndexedNodeSocket for GeometryNodeSimulationInputOutputNodeSocketFloat {
 }
 impl HasOutputSocket<GeometryNodeSimulationInputOutputNodeSocketFloat> for GeometryNodeSimulationInput {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSimulationOutput(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSimulationOutput {
     const PYTHON_TYPE: &'static str = "GeometryNodeSimulationOutput";
@@ -131222,7 +132267,7 @@ impl HasInputSocket<GeometryNodeSimulationOutputInputNodeSocketBool> for Geometr
 impl HasInputSocket<GeometryNodeSimulationOutputInputNodeSocketGeometry> for GeometryNodeSimulationOutput {}
 impl HasOutputSocket<GeometryNodeSimulationOutputOutputNodeSocketGeometry> for GeometryNodeSimulationOutput {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSortElements(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSortElements {
     const PYTHON_TYPE: &'static str = "GeometryNodeSortElements";
@@ -131333,7 +132378,7 @@ impl HasInputSocket<GeometryNodeSortElementsInputNodeSocketInt> for GeometryNode
 impl HasInputSocket<GeometryNodeSortElementsInputNodeSocketFloat> for GeometryNodeSortElements {}
 impl HasOutputSocket<GeometryNodeSortElementsOutputNodeSocketGeometry> for GeometryNodeSortElements {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSplineLength(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSplineLength {
     const PYTHON_TYPE: &'static str = "GeometryNodeSplineLength";
@@ -131394,7 +132439,7 @@ impl IndexedNodeSocket for GeometryNodeSplineLengthOutputNodeSocketInt {
 impl HasOutputSocket<GeometryNodeSplineLengthOutputNodeSocketFloat> for GeometryNodeSplineLength {}
 impl HasOutputSocket<GeometryNodeSplineLengthOutputNodeSocketInt> for GeometryNodeSplineLength {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSplineParameter(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSplineParameter {
     const PYTHON_TYPE: &'static str = "GeometryNodeSplineParameter";
@@ -131457,7 +132502,7 @@ impl IndexedNodeSocket for GeometryNodeSplineParameterOutputNodeSocketInt {
 impl HasOutputSocket<GeometryNodeSplineParameterOutputNodeSocketFloat> for GeometryNodeSplineParameter {}
 impl HasOutputSocket<GeometryNodeSplineParameterOutputNodeSocketInt> for GeometryNodeSplineParameter {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSplitEdges(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSplitEdges {
     const PYTHON_TYPE: &'static str = "GeometryNodeSplitEdges";
@@ -131531,7 +132576,7 @@ impl HasInputSocket<GeometryNodeSplitEdgesInputNodeSocketGeometry> for GeometryN
 impl HasInputSocket<GeometryNodeSplitEdgesInputNodeSocketBool> for GeometryNodeSplitEdges {}
 impl HasOutputSocket<GeometryNodeSplitEdgesOutputNodeSocketGeometry> for GeometryNodeSplitEdges {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSplitToInstances(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSplitToInstances {
     const PYTHON_TYPE: &'static str = "GeometryNodeSplitToInstances";
@@ -131642,7 +132687,7 @@ impl HasInputSocket<GeometryNodeSplitToInstancesInputNodeSocketInt> for Geometry
 impl HasOutputSocket<GeometryNodeSplitToInstancesOutputNodeSocketGeometry> for GeometryNodeSplitToInstances {}
 impl HasOutputSocket<GeometryNodeSplitToInstancesOutputNodeSocketInt> for GeometryNodeSplitToInstances {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeStoreNamedAttribute(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeStoreNamedAttribute {
     const PYTHON_TYPE: &'static str = "GeometryNodeStoreNamedAttribute";
@@ -131764,7 +132809,7 @@ impl HasInputSocket<GeometryNodeStoreNamedAttributeInputNodeSocketString> for Ge
 impl HasInputSocket<GeometryNodeStoreNamedAttributeInputNodeSocketFloat> for GeometryNodeStoreNamedAttribute {}
 impl HasOutputSocket<GeometryNodeStoreNamedAttributeOutputNodeSocketGeometry> for GeometryNodeStoreNamedAttribute {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeStoreNamedGrid(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeStoreNamedGrid {
     const PYTHON_TYPE: &'static str = "GeometryNodeStoreNamedGrid";
@@ -131862,7 +132907,7 @@ impl HasInputSocket<GeometryNodeStoreNamedGridInputNodeSocketString> for Geometr
 impl HasInputSocket<GeometryNodeStoreNamedGridInputNodeSocketFloat> for GeometryNodeStoreNamedGrid {}
 impl HasOutputSocket<GeometryNodeStoreNamedGridOutputNodeSocketGeometry> for GeometryNodeStoreNamedGrid {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeStringJoin(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeStringJoin {
     const PYTHON_TYPE: &'static str = "GeometryNodeStringJoin";
@@ -131925,7 +132970,7 @@ impl IndexedNodeSocket for GeometryNodeStringJoinOutputNodeSocketString {
 impl HasInputSocket<GeometryNodeStringJoinInputNodeSocketString> for GeometryNodeStringJoin {}
 impl HasOutputSocket<GeometryNodeStringJoinOutputNodeSocketString> for GeometryNodeStringJoin {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeStringToCurves(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeStringToCurves {
     const PYTHON_TYPE: &'static str = "GeometryNodeStringToCurves";
@@ -132114,7 +133159,7 @@ impl HasOutputSocket<GeometryNodeStringToCurvesOutputNodeSocketString> for Geome
 impl HasOutputSocket<GeometryNodeStringToCurvesOutputNodeSocketInt> for GeometryNodeStringToCurves {}
 impl HasOutputSocket<GeometryNodeStringToCurvesOutputNodeSocketVector> for GeometryNodeStringToCurves {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSubdivideCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSubdivideCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodeSubdivideCurve";
@@ -132188,7 +133233,7 @@ impl HasInputSocket<GeometryNodeSubdivideCurveInputNodeSocketGeometry> for Geome
 impl HasInputSocket<GeometryNodeSubdivideCurveInputNodeSocketInt> for GeometryNodeSubdivideCurve {}
 impl HasOutputSocket<GeometryNodeSubdivideCurveOutputNodeSocketGeometry> for GeometryNodeSubdivideCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSubdivideMesh(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSubdivideMesh {
     const PYTHON_TYPE: &'static str = "GeometryNodeSubdivideMesh";
@@ -132262,7 +133307,7 @@ impl HasInputSocket<GeometryNodeSubdivideMeshInputNodeSocketGeometry> for Geomet
 impl HasInputSocket<GeometryNodeSubdivideMeshInputNodeSocketInt> for GeometryNodeSubdivideMesh {}
 impl HasOutputSocket<GeometryNodeSubdivideMeshOutputNodeSocketGeometry> for GeometryNodeSubdivideMesh {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSubdivisionSurface(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSubdivisionSurface {
     const PYTHON_TYPE: &'static str = "GeometryNodeSubdivisionSurface";
@@ -132379,7 +133424,7 @@ impl HasInputSocket<GeometryNodeSubdivisionSurfaceInputNodeSocketBool> for Geome
 impl HasInputSocket<GeometryNodeSubdivisionSurfaceInputNodeSocketMenu> for GeometryNodeSubdivisionSurface {}
 impl HasOutputSocket<GeometryNodeSubdivisionSurfaceOutputNodeSocketGeometry> for GeometryNodeSubdivisionSurface {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeSwitch(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeSwitch {
     const PYTHON_TYPE: &'static str = "GeometryNodeSwitch";
@@ -132466,7 +133511,7 @@ impl HasInputSocket<GeometryNodeSwitchInputNodeSocketBool> for GeometryNodeSwitc
 impl HasInputSocket<GeometryNodeSwitchInputNodeSocketGeometry> for GeometryNodeSwitch {}
 impl HasOutputSocket<GeometryNodeSwitchOutputNodeSocketGeometry> for GeometryNodeSwitch {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeTool3DCursor(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeTool3DCursor {
     const PYTHON_TYPE: &'static str = "GeometryNodeTool3DCursor";
@@ -132527,7 +133572,7 @@ impl IndexedNodeSocket for GeometryNodeTool3DCursorOutputNodeSocketRotation {
 impl HasOutputSocket<GeometryNodeTool3DCursorOutputNodeSocketVectorTranslation> for GeometryNodeTool3DCursor {}
 impl HasOutputSocket<GeometryNodeTool3DCursorOutputNodeSocketRotation> for GeometryNodeTool3DCursor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeToolActiveElement(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeToolActiveElement {
     const PYTHON_TYPE: &'static str = "GeometryNodeToolActiveElement";
@@ -132599,7 +133644,7 @@ impl IndexedNodeSocket for GeometryNodeToolActiveElementOutputNodeSocketBool {
 impl HasOutputSocket<GeometryNodeToolActiveElementOutputNodeSocketInt> for GeometryNodeToolActiveElement {}
 impl HasOutputSocket<GeometryNodeToolActiveElementOutputNodeSocketBool> for GeometryNodeToolActiveElement {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeToolFaceSet(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeToolFaceSet {
     const PYTHON_TYPE: &'static str = "GeometryNodeToolFaceSet";
@@ -132660,7 +133705,7 @@ impl IndexedNodeSocket for GeometryNodeToolFaceSetOutputNodeSocketBool {
 impl HasOutputSocket<GeometryNodeToolFaceSetOutputNodeSocketInt> for GeometryNodeToolFaceSet {}
 impl HasOutputSocket<GeometryNodeToolFaceSetOutputNodeSocketBool> for GeometryNodeToolFaceSet {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeToolMousePosition(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeToolMousePosition {
     const PYTHON_TYPE: &'static str = "GeometryNodeToolMousePosition";
@@ -132714,7 +133759,7 @@ impl IndexedNodeSocket for GeometryNodeToolMousePositionOutputNodeSocketInt {
 }
 impl HasOutputSocket<GeometryNodeToolMousePositionOutputNodeSocketInt> for GeometryNodeToolMousePosition {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeToolSelection(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeToolSelection {
     const PYTHON_TYPE: &'static str = "GeometryNodeToolSelection";
@@ -132775,7 +133820,7 @@ impl IndexedNodeSocket for GeometryNodeToolSelectionOutputNodeSocketFloat {
 impl HasOutputSocket<GeometryNodeToolSelectionOutputNodeSocketBool> for GeometryNodeToolSelection {}
 impl HasOutputSocket<GeometryNodeToolSelectionOutputNodeSocketFloat> for GeometryNodeToolSelection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeToolSetFaceSet(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeToolSetFaceSet {
     const PYTHON_TYPE: &'static str = "GeometryNodeToolSetFaceSet";
@@ -132862,7 +133907,7 @@ impl HasInputSocket<GeometryNodeToolSetFaceSetInputNodeSocketBool> for GeometryN
 impl HasInputSocket<GeometryNodeToolSetFaceSetInputNodeSocketInt> for GeometryNodeToolSetFaceSet {}
 impl HasOutputSocket<GeometryNodeToolSetFaceSetOutputNodeSocketGeometry> for GeometryNodeToolSetFaceSet {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeToolSetSelection(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeToolSetSelection {
     const PYTHON_TYPE: &'static str = "GeometryNodeToolSetSelection";
@@ -132958,7 +134003,7 @@ impl HasInputSocket<GeometryNodeToolSetSelectionInputNodeSocketGeometry> for Geo
 impl HasInputSocket<GeometryNodeToolSetSelectionInputNodeSocketBool> for GeometryNodeToolSetSelection {}
 impl HasOutputSocket<GeometryNodeToolSetSelectionOutputNodeSocketGeometry> for GeometryNodeToolSetSelection {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeTransform(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeTransform {
     const PYTHON_TYPE: &'static str = "GeometryNodeTransform";
@@ -133084,7 +134129,7 @@ impl HasInputSocket<GeometryNodeTransformInputNodeSocketVectorXYZ> for GeometryN
 impl HasInputSocket<GeometryNodeTransformInputNodeSocketMatrix> for GeometryNodeTransform {}
 impl HasOutputSocket<GeometryNodeTransformOutputNodeSocketGeometry> for GeometryNodeTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeTranslateInstances(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeTranslateInstances {
     const PYTHON_TYPE: &'static str = "GeometryNodeTranslateInstances";
@@ -133173,7 +134218,7 @@ impl HasInputSocket<GeometryNodeTranslateInstancesInputNodeSocketBool> for Geome
 impl HasInputSocket<GeometryNodeTranslateInstancesInputNodeSocketVectorTranslation> for GeometryNodeTranslateInstances {}
 impl HasOutputSocket<GeometryNodeTranslateInstancesOutputNodeSocketGeometry> for GeometryNodeTranslateInstances {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeTree(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeTree {
     const PYTHON_TYPE: &'static str = "GeometryNodeTree";
@@ -133345,7 +134390,7 @@ pub trait IsGeometryNodeTree: IsNodeTree {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeTriangulate(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeTriangulate {
     const PYTHON_TYPE: &'static str = "GeometryNodeTriangulate";
@@ -133434,7 +134479,7 @@ impl HasInputSocket<GeometryNodeTriangulateInputNodeSocketBool> for GeometryNode
 impl HasInputSocket<GeometryNodeTriangulateInputNodeSocketMenu> for GeometryNodeTriangulate {}
 impl HasOutputSocket<GeometryNodeTriangulateOutputNodeSocketGeometry> for GeometryNodeTriangulate {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeTrimCurve(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeTrimCurve {
     const PYTHON_TYPE: &'static str = "GeometryNodeTrimCurve";
@@ -133549,7 +134594,7 @@ impl HasInputSocket<GeometryNodeTrimCurveInputNodeSocketFloatFactor> for Geometr
 impl HasInputSocket<GeometryNodeTrimCurveInputNodeSocketFloatDistance> for GeometryNodeTrimCurve {}
 impl HasOutputSocket<GeometryNodeTrimCurveOutputNodeSocketGeometry> for GeometryNodeTrimCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeUVPackIslands(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeUVPackIslands {
     const PYTHON_TYPE: &'static str = "GeometryNodeUVPackIslands";
@@ -133651,7 +134696,7 @@ impl HasInputSocket<GeometryNodeUVPackIslandsInputNodeSocketFloat> for GeometryN
 impl HasInputSocket<GeometryNodeUVPackIslandsInputNodeSocketMenu> for GeometryNodeUVPackIslands {}
 impl HasOutputSocket<GeometryNodeUVPackIslandsOutputNodeSocketVector> for GeometryNodeUVPackIslands {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeUVTangent(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeUVTangent {
     const PYTHON_TYPE: &'static str = "GeometryNodeUVTangent";
@@ -133725,7 +134770,7 @@ impl HasInputSocket<GeometryNodeUVTangentInputNodeSocketMenu> for GeometryNodeUV
 impl HasInputSocket<GeometryNodeUVTangentInputNodeSocketVectorXYZ2D> for GeometryNodeUVTangent {}
 impl HasOutputSocket<GeometryNodeUVTangentOutputNodeSocketVector> for GeometryNodeUVTangent {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeUVUnwrap(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeUVUnwrap {
     const PYTHON_TYPE: &'static str = "GeometryNodeUVUnwrap";
@@ -133816,7 +134861,7 @@ impl HasInputSocket<GeometryNodeUVUnwrapInputNodeSocketFloat> for GeometryNodeUV
 impl HasInputSocket<GeometryNodeUVUnwrapInputNodeSocketMenu> for GeometryNodeUVUnwrap {}
 impl HasOutputSocket<GeometryNodeUVUnwrapOutputNodeSocketVector> for GeometryNodeUVUnwrap {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeVertexOfCorner(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeVertexOfCorner {
     const PYTHON_TYPE: &'static str = "GeometryNodeVertexOfCorner";
@@ -133877,7 +134922,7 @@ impl IndexedNodeSocket for GeometryNodeVertexOfCornerOutputNodeSocketInt {
 impl HasInputSocket<GeometryNodeVertexOfCornerInputNodeSocketInt> for GeometryNodeVertexOfCorner {}
 impl HasOutputSocket<GeometryNodeVertexOfCornerOutputNodeSocketInt> for GeometryNodeVertexOfCorner {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeViewer(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeViewer {
     const PYTHON_TYPE: &'static str = "GeometryNodeViewer";
@@ -133962,7 +135007,7 @@ pub trait IsGeometryNodeViewer: IsGeometryNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeViewportTransform(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeViewportTransform {
     const PYTHON_TYPE: &'static str = "GeometryNodeViewportTransform";
@@ -134025,7 +135070,7 @@ impl IndexedNodeSocket for GeometryNodeViewportTransformOutputNodeSocketBool {
 impl HasOutputSocket<GeometryNodeViewportTransformOutputNodeSocketMatrix> for GeometryNodeViewportTransform {}
 impl HasOutputSocket<GeometryNodeViewportTransformOutputNodeSocketBool> for GeometryNodeViewportTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeVolumeCube(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeVolumeCube {
     const PYTHON_TYPE: &'static str = "GeometryNodeVolumeCube";
@@ -134120,7 +135165,7 @@ impl HasInputSocket<GeometryNodeVolumeCubeInputNodeSocketVector> for GeometryNod
 impl HasInputSocket<GeometryNodeVolumeCubeInputNodeSocketInt> for GeometryNodeVolumeCube {}
 impl HasOutputSocket<GeometryNodeVolumeCubeOutputNodeSocketGeometry> for GeometryNodeVolumeCube {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeVolumeToMesh(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeVolumeToMesh {
     const PYTHON_TYPE: &'static str = "GeometryNodeVolumeToMesh";
@@ -134235,7 +135280,7 @@ impl HasInputSocket<GeometryNodeVolumeToMeshInputNodeSocketFloat> for GeometryNo
 impl HasInputSocket<GeometryNodeVolumeToMeshInputNodeSocketFloatFactor> for GeometryNodeVolumeToMesh {}
 impl HasOutputSocket<GeometryNodeVolumeToMeshOutputNodeSocketGeometry> for GeometryNodeVolumeToMesh {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodeWarning(pub Py<PyAny>);
 impl BpyStruct for GeometryNodeWarning {
     const PYTHON_TYPE: &'static str = "GeometryNodeWarning";
@@ -134320,7 +135365,7 @@ impl HasInputSocket<GeometryNodeWarningInputNodeSocketBool> for GeometryNodeWarn
 impl HasInputSocket<GeometryNodeWarningInputNodeSocketString> for GeometryNodeWarning {}
 impl HasOutputSocket<GeometryNodeWarningOutputNodeSocketBool> for GeometryNodeWarning {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GeometryNodes(pub Py<PyAny>);
 impl BpyStruct for GeometryNodes {
     const PYTHON_TYPE: &'static str = "GeometryNodes";
@@ -134770,7 +135815,7 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Gizmo(pub Py<PyAny>);
 impl BpyStruct for Gizmo {
     const PYTHON_TYPE: &'static str = "Gizmo";
@@ -135331,7 +136376,7 @@ pub trait IsGizmo: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GizmoGroup(pub Py<PyAny>);
 impl BpyStruct for GizmoGroup {
     const PYTHON_TYPE: &'static str = "GizmoGroup";
@@ -135495,7 +136540,7 @@ pub trait IsGizmoGroup: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GizmoGroupProperties(pub Py<PyAny>);
 impl BpyStruct for GizmoGroupProperties {
     const PYTHON_TYPE: &'static str = "GizmoGroupProperties";
@@ -135542,7 +136587,7 @@ pub trait IsGizmoGroupProperties: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GizmoProperties(pub Py<PyAny>);
 impl BpyStruct for GizmoProperties {
     const PYTHON_TYPE: &'static str = "GizmoProperties";
@@ -135589,7 +136634,7 @@ pub trait IsGizmoProperties: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Gizmos(pub Py<PyAny>);
 impl BpyStruct for Gizmos {
     const PYTHON_TYPE: &'static str = "Gizmos";
@@ -135658,7 +136703,7 @@ pub trait IsGizmos: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GlowStrip(pub Py<PyAny>);
 impl BpyStruct for GlowStrip {
     const PYTHON_TYPE: &'static str = "GlowStrip";
@@ -135775,7 +136820,7 @@ pub trait IsGlowStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GpPaint(pub Py<PyAny>);
 impl BpyStruct for GpPaint {
     const PYTHON_TYPE: &'static str = "GpPaint";
@@ -135819,7 +136864,7 @@ pub trait IsGpPaint: IsPaint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GpSculptPaint(pub Py<PyAny>);
 impl BpyStruct for GpSculptPaint {
     const PYTHON_TYPE: &'static str = "GpSculptPaint";
@@ -135852,7 +136897,7 @@ impl GpSculptPaint {
 pub trait IsGpSculptPaint: IsPaint {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GpVertexPaint(pub Py<PyAny>);
 impl BpyStruct for GpVertexPaint {
     const PYTHON_TYPE: &'static str = "GpVertexPaint";
@@ -135885,7 +136930,7 @@ impl GpVertexPaint {
 pub trait IsGpVertexPaint: IsPaint {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GpWeightPaint(pub Py<PyAny>);
 impl BpyStruct for GpWeightPaint {
     const PYTHON_TYPE: &'static str = "GpWeightPaint";
@@ -136085,7 +137130,7 @@ impl BpyPropCollectionTarget for SetGreasePencilTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencil(pub Py<PyAny>);
 impl BpyStruct for GreasePencil {
     const PYTHON_TYPE: &'static str = "GreasePencil";
@@ -136286,7 +137331,7 @@ pub trait IsGreasePencil: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilArmatureModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilArmatureModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilArmatureModifier";
@@ -136396,7 +137441,7 @@ pub trait IsGreasePencilArmatureModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilArrayModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilArrayModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilArrayModifier";
@@ -136748,7 +137793,7 @@ pub trait IsGreasePencilArrayModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilBuildModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilBuildModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilBuildModifier";
@@ -137144,7 +138189,7 @@ pub trait IsGreasePencilBuildModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilColorModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilColorModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilColorModifier";
@@ -137370,7 +138415,7 @@ pub trait IsGreasePencilColorModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilDashModifierData(pub Py<PyAny>);
 impl BpyStruct for GreasePencilDashModifierData {
     const PYTHON_TYPE: &'static str = "GreasePencilDashModifierData";
@@ -137684,7 +138729,7 @@ impl BpyPropCollectionTarget for SetGreasePencilDashModifierSegmentTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilDashModifierSegment(pub Py<PyAny>);
 impl BpyStruct for GreasePencilDashModifierSegment {
     const PYTHON_TYPE: &'static str = "GreasePencilDashModifierSegment";
@@ -137793,7 +138838,7 @@ pub trait IsGreasePencilDashModifierSegment: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilDrawing(pub Py<PyAny>);
 impl BpyStruct for GreasePencilDrawing {
     const PYTHON_TYPE: &'static str = "GreasePencilDrawing";
@@ -137996,7 +139041,7 @@ pub trait IsGreasePencilDrawing: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilEnvelopeModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilEnvelopeModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilEnvelopeModifier";
@@ -138307,7 +139352,7 @@ impl BpyPropCollectionTarget for SetGreasePencilFrameTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilFrame(pub Py<PyAny>);
 impl BpyStruct for GreasePencilFrame {
     const PYTHON_TYPE: &'static str = "GreasePencilFrame";
@@ -138378,7 +139423,7 @@ pub trait IsGreasePencilFrame: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilFrames(pub Py<PyAny>);
 impl BpyStruct for GreasePencilFrames {
     const PYTHON_TYPE: &'static str = "GreasePencilFrames";
@@ -138470,7 +139515,7 @@ pub trait IsGreasePencilFrames: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilHookModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilHookModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilHookModifier";
@@ -138773,7 +139818,7 @@ pub trait IsGreasePencilHookModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilLatticeModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilLatticeModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilLatticeModifier";
@@ -139211,7 +140256,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilLayer(pub Py<PyAny>);
 impl BpyStruct for GreasePencilLayer {
     const PYTHON_TYPE: &'static str = "GreasePencilLayer";
@@ -139519,7 +140564,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerGroupTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilLayerGroup(pub Py<PyAny>);
 impl BpyStruct for GreasePencilLayerGroup {
     const PYTHON_TYPE: &'static str = "GreasePencilLayerGroup";
@@ -139639,7 +140684,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerMaskTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilLayerMask(pub Py<PyAny>);
 impl BpyStruct for GreasePencilLayerMask {
     const PYTHON_TYPE: &'static str = "GreasePencilLayerMask";
@@ -139704,7 +140749,7 @@ pub trait IsGreasePencilLayerMask: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilLayerMasks(pub Py<PyAny>);
 impl BpyStruct for GreasePencilLayerMasks {
     const PYTHON_TYPE: &'static str = "GreasePencilLayerMasks";
@@ -139747,7 +140792,7 @@ pub trait IsGreasePencilLayerMasks: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilLengthModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilLengthModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilLengthModifier";
@@ -140121,7 +141166,7 @@ pub trait IsGreasePencilLengthModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilLineartModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilLineartModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilLineartModifier";
@@ -140858,7 +141903,7 @@ pub trait IsGreasePencilLineartModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilMirrorModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilMirrorModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilMirrorModifier";
@@ -141067,7 +142112,7 @@ pub trait IsGreasePencilMirrorModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilMultiplyModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilMultiplyModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilMultiplyModifier";
@@ -141320,7 +142365,7 @@ pub trait IsGreasePencilMultiplyModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilNoiseModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilNoiseModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilNoiseModifier";
@@ -141645,7 +142690,7 @@ pub trait IsGreasePencilNoiseModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilOffsetModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilOffsetModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilOffsetModifier";
@@ -141964,7 +143009,7 @@ pub trait IsGreasePencilOffsetModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilOpacityModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilOpacityModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilOpacityModifier";
@@ -142223,7 +143268,7 @@ pub trait IsGreasePencilOpacityModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilOutlineModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilOutlineModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilOutlineModifier";
@@ -142454,7 +143499,7 @@ pub trait IsGreasePencilOutlineModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilShrinkwrapModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilShrinkwrapModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilShrinkwrapModifier";
@@ -142817,7 +143862,7 @@ pub trait IsGreasePencilShrinkwrapModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilSimplifyModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilSimplifyModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilSimplifyModifier";
@@ -143070,7 +144115,7 @@ pub trait IsGreasePencilSimplifyModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilSmoothModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilSmoothModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilSmoothModifier";
@@ -143362,7 +144407,7 @@ pub trait IsGreasePencilSmoothModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilSubdivModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilSubdivModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilSubdivModifier";
@@ -143549,7 +144594,7 @@ pub trait IsGreasePencilSubdivModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilTextureModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilTextureModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilTextureModifier";
@@ -143802,7 +144847,7 @@ pub trait IsGreasePencilTextureModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilThickModifierData(pub Py<PyAny>);
 impl BpyStruct for GreasePencilThickModifierData {
     const PYTHON_TYPE: &'static str = "GreasePencilThickModifierData";
@@ -144050,7 +145095,7 @@ pub trait IsGreasePencilThickModifierData: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilTimeModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilTimeModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilTimeModifier";
@@ -144344,7 +145389,7 @@ impl BpyPropCollectionTarget for SetGreasePencilTimeModifierSegmentTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilTimeModifierSegment(pub Py<PyAny>);
 impl BpyStruct for GreasePencilTimeModifierSegment {
     const PYTHON_TYPE: &'static str = "GreasePencilTimeModifierSegment";
@@ -144431,7 +145476,7 @@ pub trait IsGreasePencilTimeModifierSegment: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilTintModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilTintModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilTintModifier";
@@ -144718,7 +145763,7 @@ pub trait IsGreasePencilTintModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilTreeNode(pub Py<PyAny>);
 impl BpyStruct for GreasePencilTreeNode {
     const PYTHON_TYPE: &'static str = "GreasePencilTreeNode";
@@ -144887,7 +145932,7 @@ impl<'py> FromPyObject<'py> for SomeGreasePencilTreeNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilWeightAngleModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilWeightAngleModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilWeightAngleModifier";
@@ -145151,7 +146196,7 @@ pub trait IsGreasePencilWeightAngleModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilWeightProximityModifier(pub Py<PyAny>);
 impl BpyStruct for GreasePencilWeightProximityModifier {
     const PYTHON_TYPE: &'static str = "GreasePencilWeightProximityModifier";
@@ -145415,7 +146460,7 @@ pub trait IsGreasePencilWeightProximityModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilv3LayerGroup(pub Py<PyAny>);
 impl BpyStruct for GreasePencilv3LayerGroup {
     const PYTHON_TYPE: &'static str = "GreasePencilv3LayerGroup";
@@ -145548,7 +146593,7 @@ pub trait IsGreasePencilv3LayerGroup: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GreasePencilv3Layers(pub Py<PyAny>);
 impl BpyStruct for GreasePencilv3Layers {
     const PYTHON_TYPE: &'static str = "GreasePencilv3Layers";
@@ -145681,7 +146726,7 @@ pub trait IsGreasePencilv3Layers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct GroupNodeViewerPathElem(pub Py<PyAny>);
 impl BpyStruct for GroupNodeViewerPathElem {
     const PYTHON_TYPE: &'static str = "GroupNodeViewerPathElem";
@@ -145725,7 +146770,7 @@ pub trait IsGroupNodeViewerPathElem: IsViewerPathElem {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Histogram(pub Py<PyAny>);
 impl BpyStruct for Histogram {
     const PYTHON_TYPE: &'static str = "Histogram";
@@ -145779,7 +146824,7 @@ pub trait IsHistogram: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct HookModifier(pub Py<PyAny>);
 impl BpyStruct for HookModifier {
     const PYTHON_TYPE: &'static str = "HookModifier";
@@ -145947,7 +146992,7 @@ pub trait IsHookModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct HueCorrectModifier(pub Py<PyAny>);
 impl BpyStruct for HueCorrectModifier {
     const PYTHON_TYPE: &'static str = "HueCorrectModifier";
@@ -146146,7 +147191,7 @@ impl BpyPropCollectionTarget for SetIDTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ID(pub Py<PyAny>);
 impl BpyStruct for ID {
     const PYTHON_TYPE: &'static str = "ID";
@@ -147010,7 +148055,7 @@ impl<'py> FromPyObject<'py> for SomeID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IDMaterials(pub Py<PyAny>);
 impl BpyStruct for IDMaterials {
     const PYTHON_TYPE: &'static str = "IDMaterials";
@@ -147081,7 +148126,7 @@ pub trait IsIDMaterials: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IDOverrideLibrary(pub Py<PyAny>);
 impl BpyStruct for IDOverrideLibrary {
     const PYTHON_TYPE: &'static str = "IDOverrideLibrary";
@@ -147227,7 +148272,7 @@ pub trait IsIDOverrideLibrary: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IDOverrideLibraryProperties(pub Py<PyAny>);
 impl BpyStruct for IDOverrideLibraryProperties {
     const PYTHON_TYPE: &'static str = "IDOverrideLibraryProperties";
@@ -147316,7 +148361,7 @@ impl BpyPropCollectionTarget for SetIDOverrideLibraryPropertyTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IDOverrideLibraryProperty(pub Py<PyAny>);
 impl BpyStruct for IDOverrideLibraryProperty {
     const PYTHON_TYPE: &'static str = "IDOverrideLibraryProperty";
@@ -147408,7 +148453,7 @@ impl BpyPropCollectionTarget for SetIDOverrideLibraryPropertyOperationTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IDOverrideLibraryPropertyOperation(pub Py<PyAny>);
 impl BpyStruct for IDOverrideLibraryPropertyOperation {
     const PYTHON_TYPE: &'static str = "IDOverrideLibraryPropertyOperation";
@@ -147488,7 +148533,7 @@ pub trait IsIDOverrideLibraryPropertyOperation: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IDOverrideLibraryPropertyOperations(pub Py<PyAny>);
 impl BpyStruct for IDOverrideLibraryPropertyOperations {
     const PYTHON_TYPE: &'static str = "IDOverrideLibraryPropertyOperations";
@@ -147574,7 +148619,7 @@ pub trait IsIDOverrideLibraryPropertyOperations: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IDPropertyWrapPtr(pub Py<PyAny>);
 impl BpyStruct for IDPropertyWrapPtr {
     const PYTHON_TYPE: &'static str = "IDPropertyWrapPtr";
@@ -147621,7 +148666,7 @@ pub trait IsIDPropertyWrapPtr: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IDViewerPathElem(pub Py<PyAny>);
 impl BpyStruct for IDViewerPathElem {
     const PYTHON_TYPE: &'static str = "IDViewerPathElem";
@@ -147660,7 +148705,7 @@ pub trait IsIDViewerPathElem: IsViewerPathElem {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IKParam(pub Py<PyAny>);
 impl BpyStruct for IKParam {
     const PYTHON_TYPE: &'static str = "IKParam";
@@ -147733,7 +148778,7 @@ impl<'py> FromPyObject<'py> for SomeIKParam {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IV_Preferences(pub Py<PyAny>);
 impl BpyStruct for IV_Preferences {
     const PYTHON_TYPE: &'static str = "IV_Preferences";
@@ -148175,7 +149220,7 @@ impl BpyPropCollectionTarget for SetImageTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Image(pub Py<PyAny>);
 impl BpyStruct for Image {
     const PYTHON_TYPE: &'static str = "Image";
@@ -148719,7 +149764,7 @@ pub trait IsImage: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ImageFormatSettings(pub Py<PyAny>);
 impl BpyStruct for ImageFormatSettings {
     const PYTHON_TYPE: &'static str = "ImageFormatSettings";
@@ -149049,7 +150094,7 @@ impl BpyPropCollectionTarget for SetImagePackedFileTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ImagePackedFile(pub Py<PyAny>);
 impl BpyStruct for ImagePackedFile {
     const PYTHON_TYPE: &'static str = "ImagePackedFile";
@@ -149121,7 +150166,7 @@ pub trait IsImagePackedFile: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ImagePaint(pub Py<PyAny>);
 impl BpyStruct for ImagePaint {
     const PYTHON_TYPE: &'static str = "ImagePaint";
@@ -149387,7 +150432,7 @@ pub trait IsImagePaint: IsPaint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ImagePreview(pub Py<PyAny>);
 impl BpyStruct for ImagePreview {
     const PYTHON_TYPE: &'static str = "ImagePreview";
@@ -149524,7 +150569,7 @@ pub trait IsImagePreview: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ImageStrip(pub Py<PyAny>);
 impl BpyStruct for ImageStrip {
     const PYTHON_TYPE: &'static str = "ImageStrip";
@@ -149775,7 +150820,7 @@ pub trait IsImageStrip: IsStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ImageTexture(pub Py<PyAny>);
 impl BpyStruct for ImageTexture {
     const PYTHON_TYPE: &'static str = "ImageTexture";
@@ -150035,7 +151080,7 @@ pub trait IsImageTexture: IsTexture {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ImageUser(pub Py<PyAny>);
 impl BpyStruct for ImageUser {
     const PYTHON_TYPE: &'static str = "ImageUser";
@@ -150203,7 +151248,7 @@ impl BpyPropCollectionTarget for SetIndexSwitchItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IndexSwitchItem(pub Py<PyAny>);
 impl BpyStruct for IndexSwitchItem {
     const PYTHON_TYPE: &'static str = "IndexSwitchItem";
@@ -150241,7 +151286,45 @@ pub trait IsIndexSwitchItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
+pub struct InlineShaderNodes(pub Py<PyAny>);
+impl BpyStruct for InlineShaderNodes {
+    const PYTHON_TYPE: &'static str = "InlineShaderNodes";
+    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {
+        Self(raw)
+    }
+    fn to_py_any(&self) -> &Py<PyAny> {
+        &self.0
+    }
+}
+impl<'py> FromPyObject<'py> for InlineShaderNodes {
+    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {
+        Ok(Self(ob.extract()?))
+    }
+}
+impl ToPyObject for InlineShaderNodes {
+    fn to_object(&self, py: Python<'_>) -> PyObject {
+        self.0.to_object(py)
+    }
+}
+impl IntoPy<Py<PyAny>> for InlineShaderNodes {
+    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {
+        self.0
+    }
+}
+impl IsInlineShaderNodes for InlineShaderNodes {}
+impl InlineShaderNodes {
+}
+pub trait IsInlineShaderNodes: BpyStruct {
+    fn get_node_tree(&self) -> PyResult<SomeNodeTree> {
+        Python::with_gil(|py| {
+            let x = self.to_py_any().getattr(py, "node_tree")?;
+            x.extract(py)
+        })
+    }
+}
+
+#[derive(Clone, Debug)]
 pub struct Int2Attribute(pub Py<PyAny>);
 impl BpyStruct for Int2Attribute {
     const PYTHON_TYPE: &'static str = "Int2Attribute";
@@ -150333,7 +151416,7 @@ impl BpyPropCollectionTarget for SetInt2AttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Int2AttributeValue(pub Py<PyAny>);
 impl BpyStruct for Int2AttributeValue {
     const PYTHON_TYPE: &'static str = "Int2AttributeValue";
@@ -150376,7 +151459,7 @@ pub trait IsInt2AttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IntAttribute(pub Py<PyAny>);
 impl BpyStruct for IntAttribute {
     const PYTHON_TYPE: &'static str = "IntAttribute";
@@ -150466,7 +151549,7 @@ impl BpyPropCollectionTarget for SetIntAttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct IntAttributeValue(pub Py<PyAny>);
 impl BpyStruct for IntAttributeValue {
     const PYTHON_TYPE: &'static str = "IntAttributeValue";
@@ -150509,7 +151592,7 @@ pub trait IsIntAttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Itasc(pub Py<PyAny>);
 impl BpyStruct for Itasc {
     const PYTHON_TYPE: &'static str = "Itasc";
@@ -150761,7 +151844,7 @@ impl BpyPropCollectionTarget for SetKeyTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Key(pub Py<PyAny>);
 impl BpyStruct for Key {
     const PYTHON_TYPE: &'static str = "Key";
@@ -150881,7 +151964,7 @@ impl BpyPropCollectionTarget for SetKeyConfigTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyConfig(pub Py<PyAny>);
 impl BpyStruct for KeyConfig {
     const PYTHON_TYPE: &'static str = "KeyConfig";
@@ -150942,7 +152025,7 @@ pub trait IsKeyConfig: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyConfigPreferences(pub Py<PyAny>);
 impl BpyStruct for KeyConfigPreferences {
     const PYTHON_TYPE: &'static str = "KeyConfigPreferences";
@@ -151000,7 +152083,7 @@ pub trait IsKeyConfigPreferences: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyConfigurations(pub Py<PyAny>);
 impl BpyStruct for KeyConfigurations {
     const PYTHON_TYPE: &'static str = "KeyConfigurations";
@@ -151217,7 +152300,7 @@ impl BpyPropCollectionTarget for SetKeyMapTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyMap(pub Py<PyAny>);
 impl BpyStruct for KeyMap {
     const PYTHON_TYPE: &'static str = "KeyMap";
@@ -151618,7 +152701,7 @@ impl BpyPropCollectionTarget for SetKeyMapItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyMapItem(pub Py<PyAny>);
 impl BpyStruct for KeyMapItem {
     const PYTHON_TYPE: &'static str = "KeyMapItem";
@@ -151939,7 +153022,7 @@ pub trait IsKeyMapItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyMapItems(pub Py<PyAny>);
 impl BpyStruct for KeyMapItems {
     const PYTHON_TYPE: &'static str = "KeyMapItems";
@@ -152177,7 +153260,7 @@ pub trait IsKeyMapItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyMaps(pub Py<PyAny>);
 impl BpyStruct for KeyMaps {
     const PYTHON_TYPE: &'static str = "KeyMaps";
@@ -152494,7 +153577,7 @@ impl BpyPropCollectionTarget for SetKeyframeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Keyframe(pub Py<PyAny>);
 impl BpyStruct for Keyframe {
     const PYTHON_TYPE: &'static str = "Keyframe";
@@ -152791,7 +153874,7 @@ impl BpyPropCollectionTarget for SetKeyingSetTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyingSet(pub Py<PyAny>);
 impl BpyStruct for KeyingSet {
     const PYTHON_TYPE: &'static str = "KeyingSet";
@@ -152929,7 +154012,7 @@ pub trait IsKeyingSet: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyingSetInfo(pub Py<PyAny>);
 impl BpyStruct for KeyingSetInfo {
     const PYTHON_TYPE: &'static str = "KeyingSetInfo";
@@ -153255,7 +154338,7 @@ impl BpyPropCollectionTarget for SetKeyingSetPathTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyingSetPath(pub Py<PyAny>);
 impl BpyStruct for KeyingSetPath {
     const PYTHON_TYPE: &'static str = "KeyingSetPath";
@@ -153408,7 +154491,7 @@ pub trait IsKeyingSetPath: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyingSetPaths(pub Py<PyAny>);
 impl BpyStruct for KeyingSetPaths {
     const PYTHON_TYPE: &'static str = "KeyingSetPaths";
@@ -153513,7 +154596,7 @@ pub trait IsKeyingSetPaths: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyingSets(pub Py<PyAny>);
 impl BpyStruct for KeyingSets {
     const PYTHON_TYPE: &'static str = "KeyingSets";
@@ -153586,7 +154669,7 @@ pub trait IsKeyingSets: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KeyingSetsAll(pub Py<PyAny>);
 impl BpyStruct for KeyingSetsAll {
     const PYTHON_TYPE: &'static str = "KeyingSetsAll";
@@ -153640,7 +154723,7 @@ pub trait IsKeyingSetsAll: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct KinematicConstraint(pub Py<PyAny>);
 impl BpyStruct for KinematicConstraint {
     const PYTHON_TYPE: &'static str = "KinematicConstraint";
@@ -153926,7 +155009,7 @@ pub trait IsKinematicConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LaplacianDeformModifier(pub Py<PyAny>);
 impl BpyStruct for LaplacianDeformModifier {
     const PYTHON_TYPE: &'static str = "LaplacianDeformModifier";
@@ -153998,7 +155081,7 @@ pub trait IsLaplacianDeformModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LaplacianSmoothModifier(pub Py<PyAny>);
 impl BpyStruct for LaplacianSmoothModifier {
     const PYTHON_TYPE: &'static str = "LaplacianSmoothModifier";
@@ -154241,7 +155324,7 @@ impl BpyPropCollectionTarget for SetLatticeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Lattice(pub Py<PyAny>);
 impl BpyStruct for Lattice {
     const PYTHON_TYPE: &'static str = "Lattice";
@@ -154433,7 +155516,7 @@ pub trait IsLattice: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LatticeModifier(pub Py<PyAny>);
 impl BpyStruct for LatticeModifier {
     const PYTHON_TYPE: &'static str = "LatticeModifier";
@@ -154599,7 +155682,7 @@ impl BpyPropCollectionTarget for SetLatticePointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LatticePoint(pub Py<PyAny>);
 impl BpyStruct for LatticePoint {
     const PYTHON_TYPE: &'static str = "LatticePoint";
@@ -154776,7 +155859,7 @@ impl BpyPropCollectionTarget for SetLayerCollectionTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LayerCollection(pub Py<PyAny>);
 impl BpyStruct for LayerCollection {
     const PYTHON_TYPE: &'static str = "LayerCollection";
@@ -154911,7 +155994,7 @@ pub trait IsLayerCollection: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LayerObjects(pub Py<PyAny>);
 impl BpyStruct for LayerObjects {
     const PYTHON_TYPE: &'static str = "LayerObjects";
@@ -155033,7 +156116,7 @@ impl BpyPropCollectionTarget for SetLibraryTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Library(pub Py<PyAny>);
 impl BpyStruct for Library {
     const PYTHON_TYPE: &'static str = "Library";
@@ -155141,7 +156224,7 @@ pub trait IsLibrary: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LibraryWeakReference(pub Py<PyAny>);
 impl BpyStruct for LibraryWeakReference {
     const PYTHON_TYPE: &'static str = "LibraryWeakReference";
@@ -155424,7 +156507,7 @@ impl BpyPropCollectionTarget for SetSomeLightTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Light(pub Py<PyAny>);
 impl BpyStruct for Light {
     const PYTHON_TYPE: &'static str = "Light";
@@ -155646,6 +156729,17 @@ pub trait IsLight: IsID {
             }
             let result = self.to_py_any().call_method_bound(py, "area", args, Some(&kwargs))?;
             Ok(result.extract(py)?)
+        })
+    }
+    fn inline_shader_nodes(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "inline_shader_nodes", args, Some(&kwargs))?;
+            Ok(())
         })
     }
 }
@@ -155898,7 +156992,7 @@ impl BpyPropCollectionTarget for SetLightProbeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LightProbe(pub Py<PyAny>);
 impl BpyStruct for LightProbe {
     const PYTHON_TYPE: &'static str = "LightProbe";
@@ -156125,7 +157219,7 @@ impl<'py> FromPyObject<'py> for SomeLightProbe {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LightProbePlane(pub Py<PyAny>);
 impl BpyStruct for LightProbePlane {
     const PYTHON_TYPE: &'static str = "LightProbePlane";
@@ -156159,7 +157253,7 @@ impl LightProbePlane {
 pub trait IsLightProbePlane: IsLightProbe {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LightProbeSphere(pub Py<PyAny>);
 impl BpyStruct for LightProbeSphere {
     const PYTHON_TYPE: &'static str = "LightProbeSphere";
@@ -156270,7 +157364,7 @@ pub trait IsLightProbeSphere: IsLightProbe {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LightProbeVolume(pub Py<PyAny>);
 impl BpyStruct for LightProbeVolume {
     const PYTHON_TYPE: &'static str = "LightProbeVolume";
@@ -156555,7 +157649,7 @@ impl BpyPropCollectionTarget for SetLightgroupTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Lightgroup(pub Py<PyAny>);
 impl BpyStruct for Lightgroup {
     const PYTHON_TYPE: &'static str = "Lightgroup";
@@ -156598,7 +157692,7 @@ pub trait IsLightgroup: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Lightgroups(pub Py<PyAny>);
 impl BpyStruct for Lightgroups {
     const PYTHON_TYPE: &'static str = "Lightgroups";
@@ -156658,7 +157752,7 @@ pub trait IsLightgroups: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LimitDistanceConstraint(pub Py<PyAny>);
 impl BpyStruct for LimitDistanceConstraint {
     const PYTHON_TYPE: &'static str = "LimitDistanceConstraint";
@@ -156768,7 +157862,7 @@ pub trait IsLimitDistanceConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LimitLocationConstraint(pub Py<PyAny>);
 impl BpyStruct for LimitLocationConstraint {
     const PYTHON_TYPE: &'static str = "LimitLocationConstraint";
@@ -156944,7 +158038,7 @@ pub trait IsLimitLocationConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LimitRotationConstraint(pub Py<PyAny>);
 impl BpyStruct for LimitRotationConstraint {
     const PYTHON_TYPE: &'static str = "LimitRotationConstraint";
@@ -157109,7 +158203,7 @@ pub trait IsLimitRotationConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LimitScaleConstraint(pub Py<PyAny>);
 impl BpyStruct for LimitScaleConstraint {
     const PYTHON_TYPE: &'static str = "LimitScaleConstraint";
@@ -157316,7 +158410,7 @@ impl BpyPropCollectionTarget for SetLineStyleAlphaModifierTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifier {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier";
@@ -157445,7 +158539,7 @@ impl<'py> FromPyObject<'py> for SomeLineStyleAlphaModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_AlongStroke(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifier_AlongStroke {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_AlongStroke";
@@ -157557,7 +158651,7 @@ pub trait IsLineStyleAlphaModifier_AlongStroke: IsLineStyleAlphaModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_CreaseAngle(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifier_CreaseAngle {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_CreaseAngle";
@@ -157691,7 +158785,7 @@ pub trait IsLineStyleAlphaModifier_CreaseAngle: IsLineStyleAlphaModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_Curvature_3D(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifier_Curvature_3D {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_Curvature_3D";
@@ -157825,7 +158919,7 @@ pub trait IsLineStyleAlphaModifier_Curvature_3D: IsLineStyleAlphaModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_DistanceFromCamera(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifier_DistanceFromCamera {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_DistanceFromCamera";
@@ -157959,7 +159053,7 @@ pub trait IsLineStyleAlphaModifier_DistanceFromCamera: IsLineStyleAlphaModifier 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_DistanceFromObject(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifier_DistanceFromObject {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_DistanceFromObject";
@@ -158104,7 +159198,7 @@ pub trait IsLineStyleAlphaModifier_DistanceFromObject: IsLineStyleAlphaModifier 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_Material(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifier_Material {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_Material";
@@ -158227,7 +159321,7 @@ pub trait IsLineStyleAlphaModifier_Material: IsLineStyleAlphaModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_Noise(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifier_Noise {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_Noise";
@@ -158372,7 +159466,7 @@ pub trait IsLineStyleAlphaModifier_Noise: IsLineStyleAlphaModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_Tangent(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifier_Tangent {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_Tangent";
@@ -158484,7 +159578,7 @@ pub trait IsLineStyleAlphaModifier_Tangent: IsLineStyleAlphaModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifiers(pub Py<PyAny>);
 impl BpyStruct for LineStyleAlphaModifiers {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifiers";
@@ -158575,7 +159669,7 @@ impl BpyPropCollectionTarget for SetLineStyleColorModifierTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifier(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifier {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier";
@@ -158704,7 +159798,7 @@ impl<'py> FromPyObject<'py> for SomeLineStyleColorModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_AlongStroke(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifier_AlongStroke {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_AlongStroke";
@@ -158794,7 +159888,7 @@ pub trait IsLineStyleColorModifier_AlongStroke: IsLineStyleColorModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_CreaseAngle(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifier_CreaseAngle {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_CreaseAngle";
@@ -158906,7 +160000,7 @@ pub trait IsLineStyleColorModifier_CreaseAngle: IsLineStyleColorModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_Curvature_3D(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifier_Curvature_3D {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_Curvature_3D";
@@ -159018,7 +160112,7 @@ pub trait IsLineStyleColorModifier_Curvature_3D: IsLineStyleColorModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_DistanceFromCamera(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifier_DistanceFromCamera {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_DistanceFromCamera";
@@ -159130,7 +160224,7 @@ pub trait IsLineStyleColorModifier_DistanceFromCamera: IsLineStyleColorModifier 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_DistanceFromObject(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifier_DistanceFromObject {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_DistanceFromObject";
@@ -159253,7 +160347,7 @@ pub trait IsLineStyleColorModifier_DistanceFromObject: IsLineStyleColorModifier 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_Material(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifier_Material {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_Material";
@@ -159365,7 +160459,7 @@ pub trait IsLineStyleColorModifier_Material: IsLineStyleColorModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_Noise(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifier_Noise {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_Noise";
@@ -159488,7 +160582,7 @@ pub trait IsLineStyleColorModifier_Noise: IsLineStyleColorModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_Tangent(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifier_Tangent {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_Tangent";
@@ -159578,7 +160672,7 @@ pub trait IsLineStyleColorModifier_Tangent: IsLineStyleColorModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleColorModifiers(pub Py<PyAny>);
 impl BpyStruct for LineStyleColorModifiers {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifiers";
@@ -159669,7 +160763,7 @@ impl BpyPropCollectionTarget for SetLineStyleGeometryModifierTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier";
@@ -159840,7 +160934,7 @@ impl<'py> FromPyObject<'py> for SomeLineStyleGeometryModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_2DOffset(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_2DOffset {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_2DOffset";
@@ -159946,7 +161040,7 @@ pub trait IsLineStyleGeometryModifier_2DOffset: IsLineStyleGeometryModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_2DTransform(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_2DTransform {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_2DTransform";
@@ -160085,7 +161179,7 @@ pub trait IsLineStyleGeometryModifier_2DTransform: IsLineStyleGeometryModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_BackboneStretcher(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_BackboneStretcher {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_BackboneStretcher";
@@ -160158,7 +161252,7 @@ pub trait IsLineStyleGeometryModifier_BackboneStretcher: IsLineStyleGeometryModi
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_BezierCurve(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_BezierCurve {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_BezierCurve";
@@ -160231,7 +161325,7 @@ pub trait IsLineStyleGeometryModifier_BezierCurve: IsLineStyleGeometryModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_Blueprint(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_Blueprint {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_Blueprint";
@@ -160359,7 +161453,7 @@ pub trait IsLineStyleGeometryModifier_Blueprint: IsLineStyleGeometryModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_GuidingLines(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_GuidingLines {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_GuidingLines";
@@ -160432,7 +161526,7 @@ pub trait IsLineStyleGeometryModifier_GuidingLines: IsLineStyleGeometryModifier 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_PerlinNoise1D(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_PerlinNoise1D {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_PerlinNoise1D";
@@ -160549,7 +161643,7 @@ pub trait IsLineStyleGeometryModifier_PerlinNoise1D: IsLineStyleGeometryModifier
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_PerlinNoise2D(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_PerlinNoise2D {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_PerlinNoise2D";
@@ -160666,7 +161760,7 @@ pub trait IsLineStyleGeometryModifier_PerlinNoise2D: IsLineStyleGeometryModifier
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_Polygonalization(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_Polygonalization {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_Polygonalization";
@@ -160739,7 +161833,7 @@ pub trait IsLineStyleGeometryModifier_Polygonalization: IsLineStyleGeometryModif
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_Sampling(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_Sampling {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_Sampling";
@@ -160812,7 +161906,7 @@ pub trait IsLineStyleGeometryModifier_Sampling: IsLineStyleGeometryModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_Simplification(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_Simplification {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_Simplification";
@@ -160885,7 +161979,7 @@ pub trait IsLineStyleGeometryModifier_Simplification: IsLineStyleGeometryModifie
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_SinusDisplacement(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_SinusDisplacement {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_SinusDisplacement";
@@ -160980,7 +162074,7 @@ pub trait IsLineStyleGeometryModifier_SinusDisplacement: IsLineStyleGeometryModi
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_SpatialNoise(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_SpatialNoise {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_SpatialNoise";
@@ -161097,7 +162191,7 @@ pub trait IsLineStyleGeometryModifier_SpatialNoise: IsLineStyleGeometryModifier 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_TipRemover(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifier_TipRemover {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_TipRemover";
@@ -161170,7 +162264,7 @@ pub trait IsLineStyleGeometryModifier_TipRemover: IsLineStyleGeometryModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifiers(pub Py<PyAny>);
 impl BpyStruct for LineStyleGeometryModifiers {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifiers";
@@ -161230,7 +162324,7 @@ pub trait IsLineStyleGeometryModifiers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleModifier(pub Py<PyAny>);
 impl BpyStruct for LineStyleModifier {
     const PYTHON_TYPE: &'static str = "LineStyleModifier";
@@ -161355,7 +162449,7 @@ impl BpyPropCollectionTarget for SetLineStyleTextureSlotTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleTextureSlot(pub Py<PyAny>);
 impl BpyStruct for LineStyleTextureSlot {
     const PYTHON_TYPE: &'static str = "LineStyleTextureSlot";
@@ -161487,7 +162581,7 @@ pub trait IsLineStyleTextureSlot: IsTextureSlot {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleTextureSlots(pub Py<PyAny>);
 impl BpyStruct for LineStyleTextureSlots {
     const PYTHON_TYPE: &'static str = "LineStyleTextureSlots";
@@ -161550,7 +162644,7 @@ impl BpyPropCollectionTarget for SetLineStyleThicknessModifierTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier";
@@ -161686,7 +162780,7 @@ impl<'py> FromPyObject<'py> for SomeLineStyleThicknessModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_AlongStroke(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier_AlongStroke {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_AlongStroke";
@@ -161820,7 +162914,7 @@ pub trait IsLineStyleThicknessModifier_AlongStroke: IsLineStyleThicknessModifier
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_Calligraphy(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier_Calligraphy {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Calligraphy";
@@ -161937,7 +163031,7 @@ pub trait IsLineStyleThicknessModifier_Calligraphy: IsLineStyleThicknessModifier
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_CreaseAngle(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier_CreaseAngle {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_CreaseAngle";
@@ -162093,7 +163187,7 @@ pub trait IsLineStyleThicknessModifier_CreaseAngle: IsLineStyleThicknessModifier
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_Curvature_3D(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier_Curvature_3D {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Curvature_3D";
@@ -162249,7 +163343,7 @@ pub trait IsLineStyleThicknessModifier_Curvature_3D: IsLineStyleThicknessModifie
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_DistanceFromCamera(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier_DistanceFromCamera {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_DistanceFromCamera";
@@ -162405,7 +163499,7 @@ pub trait IsLineStyleThicknessModifier_DistanceFromCamera: IsLineStyleThicknessM
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_DistanceFromObject(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier_DistanceFromObject {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_DistanceFromObject";
@@ -162572,7 +163666,7 @@ pub trait IsLineStyleThicknessModifier_DistanceFromObject: IsLineStyleThicknessM
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_Material(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier_Material {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Material";
@@ -162717,7 +163811,7 @@ pub trait IsLineStyleThicknessModifier_Material: IsLineStyleThicknessModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_Noise(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier_Noise {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Noise";
@@ -162845,7 +163939,7 @@ pub trait IsLineStyleThicknessModifier_Noise: IsLineStyleThicknessModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_Tangent(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifier_Tangent {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Tangent";
@@ -162979,7 +164073,7 @@ pub trait IsLineStyleThicknessModifier_Tangent: IsLineStyleThicknessModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifiers(pub Py<PyAny>);
 impl BpyStruct for LineStyleThicknessModifiers {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifiers";
@@ -163039,7 +164133,7 @@ pub trait IsLineStyleThicknessModifiers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Linesets(pub Py<PyAny>);
 impl BpyStruct for Linesets {
     const PYTHON_TYPE: &'static str = "Linesets";
@@ -163114,7 +164208,7 @@ pub trait IsLinesets: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LocRotScale(pub Py<PyAny>);
 impl BpyStruct for LocRotScale {
     const PYTHON_TYPE: &'static str = "LocRotScale";
@@ -163147,7 +164241,7 @@ impl LocRotScale {
 pub trait IsLocRotScale: IsKeyingSetInfo {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LocRotScaleCProp(pub Py<PyAny>);
 impl BpyStruct for LocRotScaleCProp {
     const PYTHON_TYPE: &'static str = "LocRotScaleCProp";
@@ -163180,7 +164274,7 @@ impl LocRotScaleCProp {
 pub trait IsLocRotScaleCProp: IsKeyingSetInfo {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Location(pub Py<PyAny>);
 impl BpyStruct for Location {
     const PYTHON_TYPE: &'static str = "Location";
@@ -163213,7 +164307,7 @@ impl Location {
 pub trait IsLocation: IsKeyingSetInfo {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LockedTrackConstraint(pub Py<PyAny>);
 impl BpyStruct for LockedTrackConstraint {
     const PYTHON_TYPE: &'static str = "LockedTrackConstraint";
@@ -163312,7 +164406,7 @@ pub trait IsLockedTrackConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct LoopColors(pub Py<PyAny>);
 impl BpyStruct for LoopColors {
     const PYTHON_TYPE: &'static str = "LoopColors";
@@ -163439,7 +164533,7 @@ impl BpyPropCollectionTarget for SetMacroTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Macro(pub Py<PyAny>);
 impl BpyStruct for Macro {
     const PYTHON_TYPE: &'static str = "Macro";
@@ -163594,7 +164688,7 @@ pub trait IsMacro: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MagicTexture(pub Py<PyAny>);
 impl BpyStruct for MagicTexture {
     const PYTHON_TYPE: &'static str = "MagicTexture";
@@ -163650,7 +164744,7 @@ pub trait IsMagicTexture: IsTexture {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaintainVolumeConstraint(pub Py<PyAny>);
 impl BpyStruct for MaintainVolumeConstraint {
     const PYTHON_TYPE: &'static str = "MaintainVolumeConstraint";
@@ -163716,7 +164810,7 @@ pub trait IsMaintainVolumeConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MarbleTexture(pub Py<PyAny>);
 impl BpyStruct for MarbleTexture {
     const PYTHON_TYPE: &'static str = "MarbleTexture";
@@ -163917,7 +165011,7 @@ impl BpyPropCollectionTarget for SetMaskTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Mask(pub Py<PyAny>);
 impl BpyStruct for Mask {
     const PYTHON_TYPE: &'static str = "Mask";
@@ -164144,7 +165238,7 @@ impl BpyPropCollectionTarget for SetMaskLayerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskLayer(pub Py<PyAny>);
 impl BpyStruct for MaskLayer {
     const PYTHON_TYPE: &'static str = "MaskLayer";
@@ -164303,7 +165397,7 @@ pub trait IsMaskLayer: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskLayers(pub Py<PyAny>);
 impl BpyStruct for MaskLayers {
     const PYTHON_TYPE: &'static str = "MaskLayers";
@@ -164385,7 +165479,7 @@ pub trait IsMaskLayers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskModifier(pub Py<PyAny>);
 impl BpyStruct for MaskModifier {
     const PYTHON_TYPE: &'static str = "MaskModifier";
@@ -164484,7 +165578,7 @@ pub trait IsMaskModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskParent(pub Py<PyAny>);
 impl BpyStruct for MaskParent {
     const PYTHON_TYPE: &'static str = "MaskParent";
@@ -164650,7 +165744,7 @@ impl BpyPropCollectionTarget for SetMaskSplineTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskSpline(pub Py<PyAny>);
 impl BpyStruct for MaskSpline {
     const PYTHON_TYPE: &'static str = "MaskSpline";
@@ -164912,7 +166006,7 @@ impl BpyPropCollectionTarget for SetMaskSplinePointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskSplinePoint(pub Py<PyAny>);
 impl BpyStruct for MaskSplinePoint {
     const PYTHON_TYPE: &'static str = "MaskSplinePoint";
@@ -165167,7 +166261,7 @@ impl BpyPropCollectionTarget for SetMaskSplinePointUWTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskSplinePointUW(pub Py<PyAny>);
 impl BpyStruct for MaskSplinePointUW {
     const PYTHON_TYPE: &'static str = "MaskSplinePointUW";
@@ -165232,7 +166326,7 @@ pub trait IsMaskSplinePointUW: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskSplinePoints(pub Py<PyAny>);
 impl BpyStruct for MaskSplinePoints {
     const PYTHON_TYPE: &'static str = "MaskSplinePoints";
@@ -165290,7 +166384,7 @@ pub trait IsMaskSplinePoints: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskSplines(pub Py<PyAny>);
 impl BpyStruct for MaskSplines {
     const PYTHON_TYPE: &'static str = "MaskSplines";
@@ -165368,7 +166462,7 @@ pub trait IsMaskSplines: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskStrip(pub Py<PyAny>);
 impl BpyStruct for MaskStrip {
     const PYTHON_TYPE: &'static str = "MaskStrip";
@@ -165556,7 +166650,7 @@ pub trait IsMaskStrip: IsStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaskStripModifier(pub Py<PyAny>);
 impl BpyStruct for MaskStripModifier {
     const PYTHON_TYPE: &'static str = "MaskStripModifier";
@@ -165989,7 +167083,7 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Material(pub Py<PyAny>);
 impl BpyStruct for Material {
     const PYTHON_TYPE: &'static str = "Material";
@@ -166409,9 +167503,20 @@ pub trait IsMaterial: IsID {
             x.extract(py)
         })
     }
+    fn inline_shader_nodes(
+        &self,
+    ) -> PyResult<(InlineShaderNodes)> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "inline_shader_nodes", args, Some(&kwargs))?;
+            Ok(result.extract(py)?)
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaterialGPencilStyle(pub Py<PyAny>);
 impl BpyStruct for MaterialGPencilStyle {
     const PYTHON_TYPE: &'static str = "MaterialGPencilStyle";
@@ -166763,7 +167868,7 @@ pub trait IsMaterialGPencilStyle: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaterialLineArt(pub Py<PyAny>);
 impl BpyStruct for MaterialLineArt {
     const PYTHON_TYPE: &'static str = "MaterialLineArt";
@@ -166891,7 +167996,7 @@ impl BpyPropCollectionTarget for SetMaterialSlotTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MaterialSlot(pub Py<PyAny>);
 impl BpyStruct for MaterialSlot {
     const PYTHON_TYPE: &'static str = "MaterialSlot";
@@ -167315,7 +168420,7 @@ impl BpyPropCollectionTarget for SetMeshTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Mesh(pub Py<PyAny>);
 impl BpyStruct for Mesh {
     const PYTHON_TYPE: &'static str = "Mesh";
@@ -168008,9 +169113,97 @@ pub trait IsMesh: IsID {
             Ok(result.extract(py)?)
         })
     }
+    fn edge_creases_ensure(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "edge_creases_ensure", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn edge_creases_remove(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "edge_creases_remove", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn shade_flat(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "shade_flat", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn shade_smooth(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "shade_smooth", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn vertex_creases_ensure(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "vertex_creases_ensure", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn vertex_creases_remove(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "vertex_creases_remove", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn vertex_paint_mask_ensure(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "vertex_paint_mask_ensure", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
+    fn vertex_paint_mask_remove(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "vertex_paint_mask_remove", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshCacheModifier(pub Py<PyAny>);
 impl BpyStruct for MeshCacheModifier {
     const PYTHON_TYPE: &'static str = "MeshCacheModifier";
@@ -168230,7 +169423,7 @@ pub trait IsMeshCacheModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshDeformModifier(pub Py<PyAny>);
 impl BpyStruct for MeshDeformModifier {
     const PYTHON_TYPE: &'static str = "MeshDeformModifier";
@@ -168447,7 +169640,7 @@ impl BpyPropCollectionTarget for SetMeshEdgeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshEdge(pub Py<PyAny>);
 impl BpyStruct for MeshEdge {
     const PYTHON_TYPE: &'static str = "MeshEdge";
@@ -168546,7 +169739,7 @@ pub trait IsMeshEdge: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshEdges(pub Py<PyAny>);
 impl BpyStruct for MeshEdges {
     const PYTHON_TYPE: &'static str = "MeshEdges";
@@ -168694,7 +169887,7 @@ impl BpyPropCollectionTarget for SetMeshLoopTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshLoop(pub Py<PyAny>);
 impl BpyStruct for MeshLoop {
     const PYTHON_TYPE: &'static str = "MeshLoop";
@@ -168831,7 +170024,7 @@ impl BpyPropCollectionTarget for SetMeshLoopColorTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshLoopColor(pub Py<PyAny>);
 impl BpyStruct for MeshLoopColor {
     const PYTHON_TYPE: &'static str = "MeshLoopColor";
@@ -168939,7 +170132,7 @@ impl BpyPropCollectionTarget for SetMeshLoopColorLayerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshLoopColorLayer(pub Py<PyAny>);
 impl BpyStruct for MeshLoopColorLayer {
     const PYTHON_TYPE: &'static str = "MeshLoopColorLayer";
@@ -169111,7 +170304,7 @@ impl BpyPropCollectionTarget for SetMeshLoopTriangleTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshLoopTriangle(pub Py<PyAny>);
 impl BpyStruct for MeshLoopTriangle {
     const PYTHON_TYPE: &'static str = "MeshLoopTriangle";
@@ -169197,7 +170390,7 @@ pub trait IsMeshLoopTriangle: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshLoopTriangles(pub Py<PyAny>);
 impl BpyStruct for MeshLoopTriangles {
     const PYTHON_TYPE: &'static str = "MeshLoopTriangles";
@@ -169229,7 +170422,7 @@ impl MeshLoopTriangles {
 pub trait IsMeshLoopTriangles: BpyStruct {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshLoops(pub Py<PyAny>);
 impl BpyStruct for MeshLoops {
     const PYTHON_TYPE: &'static str = "MeshLoops";
@@ -169316,7 +170509,7 @@ impl BpyPropCollectionTarget for SetMeshNormalValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshNormalValue(pub Py<PyAny>);
 impl BpyStruct for MeshNormalValue {
     const PYTHON_TYPE: &'static str = "MeshNormalValue";
@@ -169514,7 +170707,7 @@ impl BpyPropCollectionTarget for SetMeshPolygonTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshPolygon(pub Py<PyAny>);
 impl BpyStruct for MeshPolygon {
     const PYTHON_TYPE: &'static str = "MeshPolygon";
@@ -169653,7 +170846,7 @@ pub trait IsMeshPolygon: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshPolygons(pub Py<PyAny>);
 impl BpyStruct for MeshPolygons {
     const PYTHON_TYPE: &'static str = "MeshPolygons";
@@ -169709,7 +170902,7 @@ pub trait IsMeshPolygons: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshSequenceCacheModifier(pub Py<PyAny>);
 impl BpyStruct for MeshSequenceCacheModifier {
     const PYTHON_TYPE: &'static str = "MeshSequenceCacheModifier";
@@ -169878,7 +171071,7 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshSkinVertex(pub Py<PyAny>);
 impl BpyStruct for MeshSkinVertex {
     const PYTHON_TYPE: &'static str = "MeshSkinVertex";
@@ -169974,7 +171167,7 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexLayerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshSkinVertexLayer(pub Py<PyAny>);
 impl BpyStruct for MeshSkinVertexLayer {
     const PYTHON_TYPE: &'static str = "MeshSkinVertexLayer";
@@ -170023,7 +171216,7 @@ pub trait IsMeshSkinVertexLayer: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshStatVis(pub Py<PyAny>);
 impl BpyStruct for MeshStatVis {
     const PYTHON_TYPE: &'static str = "MeshStatVis";
@@ -170176,7 +171369,7 @@ pub trait IsMeshStatVis: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshToVolumeModifier(pub Py<PyAny>);
 impl BpyStruct for MeshToVolumeModifier {
     const PYTHON_TYPE: &'static str = "MeshToVolumeModifier";
@@ -170342,7 +171535,7 @@ impl BpyPropCollectionTarget for SetMeshUVLoopTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshUVLoop(pub Py<PyAny>);
 impl BpyStruct for MeshUVLoop {
     const PYTHON_TYPE: &'static str = "MeshUVLoop";
@@ -170475,7 +171668,7 @@ impl BpyPropCollectionTarget for SetMeshUVLoopLayerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshUVLoopLayer(pub Py<PyAny>);
 impl BpyStruct for MeshUVLoopLayer {
     const PYTHON_TYPE: &'static str = "MeshUVLoopLayer";
@@ -170684,7 +171877,7 @@ impl BpyPropCollectionTarget for SetMeshVertexTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshVertex(pub Py<PyAny>);
 impl BpyStruct for MeshVertex {
     const PYTHON_TYPE: &'static str = "MeshVertex";
@@ -170773,7 +171966,7 @@ pub trait IsMeshVertex: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MeshVertices(pub Py<PyAny>);
 impl BpyStruct for MeshVertices {
     const PYTHON_TYPE: &'static str = "MeshVertices";
@@ -170950,7 +172143,7 @@ impl BpyPropCollectionTarget for SetMetaBallTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MetaBall(pub Py<PyAny>);
 impl BpyStruct for MetaBall {
     const PYTHON_TYPE: &'static str = "MetaBall";
@@ -171114,7 +172307,7 @@ pub trait IsMetaBall: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MetaBallElements(pub Py<PyAny>);
 impl BpyStruct for MetaBallElements {
     const PYTHON_TYPE: &'static str = "MetaBallElements";
@@ -171386,7 +172579,7 @@ impl BpyPropCollectionTarget for SetMetaElementTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MetaElement(pub Py<PyAny>);
 impl BpyStruct for MetaElement {
     const PYTHON_TYPE: &'static str = "MetaElement";
@@ -171550,7 +172743,7 @@ pub trait IsMetaElement: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MetaStrip(pub Py<PyAny>);
 impl BpyStruct for MetaStrip {
     const PYTHON_TYPE: &'static str = "MetaStrip";
@@ -171767,7 +172960,7 @@ pub trait IsMetaStrip: IsStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MirrorModifier(pub Py<PyAny>);
 impl BpyStruct for MirrorModifier {
     const PYTHON_TYPE: &'static str = "MirrorModifier";
@@ -172146,7 +173339,7 @@ impl BpyPropCollectionTarget for SetSomeModifierTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Modifier(pub Py<PyAny>);
 impl BpyStruct for Modifier {
     const PYTHON_TYPE: &'static str = "Modifier";
@@ -172910,7 +174103,7 @@ impl<'py> FromPyObject<'py> for SomeModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ModifierViewerPathElem(pub Py<PyAny>);
 impl BpyStruct for ModifierViewerPathElem {
     const PYTHON_TYPE: &'static str = "ModifierViewerPathElem";
@@ -172954,7 +174147,7 @@ pub trait IsModifierViewerPathElem: IsViewerPathElem {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MotionPath(pub Py<PyAny>);
 impl BpyStruct for MotionPath {
     const PYTHON_TYPE: &'static str = "MotionPath";
@@ -173149,7 +174342,7 @@ impl BpyPropCollectionTarget for SetMotionPathVertTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MotionPathVert(pub Py<PyAny>);
 impl BpyStruct for MotionPathVert {
     const PYTHON_TYPE: &'static str = "MotionPathVert";
@@ -173334,7 +174527,7 @@ impl BpyPropCollectionTarget for SetMovieClipTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieClip(pub Py<PyAny>);
 impl BpyStruct for MovieClip {
     const PYTHON_TYPE: &'static str = "MovieClip";
@@ -173503,7 +174696,7 @@ pub trait IsMovieClip: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieClipProxy(pub Py<PyAny>);
 impl BpyStruct for MovieClipProxy {
     const PYTHON_TYPE: &'static str = "MovieClipProxy";
@@ -173667,7 +174860,7 @@ pub trait IsMovieClipProxy: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieClipScopes(pub Py<PyAny>);
 impl BpyStruct for MovieClipScopes {
     const PYTHON_TYPE: &'static str = "MovieClipScopes";
@@ -173699,7 +174892,7 @@ impl MovieClipScopes {
 pub trait IsMovieClipScopes: BpyStruct {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieClipStrip(pub Py<PyAny>);
 impl BpyStruct for MovieClipStrip {
     const PYTHON_TYPE: &'static str = "MovieClipStrip";
@@ -173915,7 +175108,7 @@ pub trait IsMovieClipStrip: IsStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieClipUser(pub Py<PyAny>);
 impl BpyStruct for MovieClipUser {
     const PYTHON_TYPE: &'static str = "MovieClipUser";
@@ -174036,7 +175229,7 @@ impl BpyPropCollectionTarget for SetMovieReconstructedCameraTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieReconstructedCamera(pub Py<PyAny>);
 impl BpyStruct for MovieReconstructedCamera {
     const PYTHON_TYPE: &'static str = "MovieReconstructedCamera";
@@ -174086,7 +175279,7 @@ pub trait IsMovieReconstructedCamera: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieStrip(pub Py<PyAny>);
 impl BpyStruct for MovieStrip {
     const PYTHON_TYPE: &'static str = "MovieStrip";
@@ -174376,7 +175569,7 @@ pub trait IsMovieStrip: IsStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTracking(pub Py<PyAny>);
 impl BpyStruct for MovieTracking {
     const PYTHON_TYPE: &'static str = "MovieTracking";
@@ -174467,7 +175660,7 @@ pub trait IsMovieTracking: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingCamera(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingCamera {
     const PYTHON_TYPE: &'static str = "MovieTrackingCamera";
@@ -174730,7 +175923,7 @@ pub trait IsMovieTrackingCamera: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingDopesheet(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingDopesheet {
     const PYTHON_TYPE: &'static str = "MovieTrackingDopesheet";
@@ -174957,7 +176150,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingMarker(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingMarker {
     const PYTHON_TYPE: &'static str = "MovieTrackingMarker";
@@ -175072,7 +176265,7 @@ pub trait IsMovieTrackingMarker: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingMarkers(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingMarkers {
     const PYTHON_TYPE: &'static str = "MovieTrackingMarkers";
@@ -175237,7 +176430,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingObjectTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingObject(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingObject {
     const PYTHON_TYPE: &'static str = "MovieTrackingObject";
@@ -175337,7 +176530,7 @@ pub trait IsMovieTrackingObject: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingObjectPlaneTracks(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingObjectPlaneTracks {
     const PYTHON_TYPE: &'static str = "MovieTrackingObjectPlaneTracks";
@@ -175380,7 +176573,7 @@ pub trait IsMovieTrackingObjectPlaneTracks: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingObjectTracks(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingObjectTracks {
     const PYTHON_TYPE: &'static str = "MovieTrackingObjectTracks";
@@ -175442,7 +176635,7 @@ pub trait IsMovieTrackingObjectTracks: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingObjects(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingObjects {
     const PYTHON_TYPE: &'static str = "MovieTrackingObjects";
@@ -175592,7 +176785,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneMarkerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingPlaneMarker(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingPlaneMarker {
     const PYTHON_TYPE: &'static str = "MovieTrackingPlaneMarker";
@@ -175657,7 +176850,7 @@ pub trait IsMovieTrackingPlaneMarker: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingPlaneMarkers(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingPlaneMarkers {
     const PYTHON_TYPE: &'static str = "MovieTrackingPlaneMarkers";
@@ -175811,7 +177004,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneTrackTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingPlaneTrack(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingPlaneTrack {
     const PYTHON_TYPE: &'static str = "MovieTrackingPlaneTrack";
@@ -175904,7 +177097,7 @@ pub trait IsMovieTrackingPlaneTrack: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingPlaneTracks(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingPlaneTracks {
     const PYTHON_TYPE: &'static str = "MovieTrackingPlaneTracks";
@@ -175947,7 +177140,7 @@ pub trait IsMovieTrackingPlaneTracks: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingReconstructedCameras(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingReconstructedCameras {
     const PYTHON_TYPE: &'static str = "MovieTrackingReconstructedCameras";
@@ -176009,7 +177202,7 @@ pub trait IsMovieTrackingReconstructedCameras: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingReconstruction(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingReconstruction {
     const PYTHON_TYPE: &'static str = "MovieTrackingReconstruction";
@@ -176059,7 +177252,7 @@ pub trait IsMovieTrackingReconstruction: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingSettings(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingSettings {
     const PYTHON_TYPE: &'static str = "MovieTrackingSettings";
@@ -176377,7 +177570,7 @@ pub trait IsMovieTrackingSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingStabilization(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingStabilization {
     const PYTHON_TYPE: &'static str = "MovieTrackingStabilization";
@@ -176968,7 +178161,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingTrackTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingTrack(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingTrack {
     const PYTHON_TYPE: &'static str = "MovieTrackingTrack";
@@ -177310,7 +178503,7 @@ pub trait IsMovieTrackingTrack: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MovieTrackingTracks(pub Py<PyAny>);
 impl BpyStruct for MovieTrackingTracks {
     const PYTHON_TYPE: &'static str = "MovieTrackingTracks";
@@ -177372,7 +178565,7 @@ pub trait IsMovieTrackingTracks: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MulticamStrip(pub Py<PyAny>);
 impl BpyStruct for MulticamStrip {
     const PYTHON_TYPE: &'static str = "MulticamStrip";
@@ -177445,7 +178638,7 @@ pub trait IsMulticamStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MultiplyStrip(pub Py<PyAny>);
 impl BpyStruct for MultiplyStrip {
     const PYTHON_TYPE: &'static str = "MultiplyStrip";
@@ -177507,7 +178700,7 @@ pub trait IsMultiplyStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MultiresModifier(pub Py<PyAny>);
 impl BpyStruct for MultiresModifier {
     const PYTHON_TYPE: &'static str = "MultiresModifier";
@@ -177673,7 +178866,7 @@ pub trait IsMultiresModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MusgraveTexture(pub Py<PyAny>);
 impl BpyStruct for MusgraveTexture {
     const PYTHON_TYPE: &'static str = "MusgraveTexture";
@@ -177817,7 +179010,7 @@ pub trait IsMusgraveTexture: IsTexture {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NDOFMotionEventData(pub Py<PyAny>);
 impl BpyStruct for NDOFMotionEventData {
     const PYTHON_TYPE: &'static str = "NDOFMotionEventData";
@@ -177873,7 +179066,7 @@ pub trait IsNDOFMotionEventData: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NWNodeWrangler(pub Py<PyAny>);
 impl BpyStruct for NWNodeWrangler {
     const PYTHON_TYPE: &'static str = "NWNodeWrangler";
@@ -177967,7 +179160,7 @@ pub trait IsNWNodeWrangler: IsAddonPreferences {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NWPrincipledPreferences(pub Py<PyAny>);
 impl BpyStruct for NWPrincipledPreferences {
     const PYTHON_TYPE: &'static str = "NWPrincipledPreferences";
@@ -178498,7 +179691,7 @@ impl BpyPropCollectionTarget for SetNlaStripTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NlaStrip(pub Py<PyAny>);
 impl BpyStruct for NlaStrip {
     const PYTHON_TYPE: &'static str = "NlaStrip";
@@ -178885,7 +180078,7 @@ pub trait IsNlaStrip: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NlaStripFCurves(pub Py<PyAny>);
 impl BpyStruct for NlaStripFCurves {
     const PYTHON_TYPE: &'static str = "NlaStripFCurves";
@@ -178934,7 +180127,7 @@ pub trait IsNlaStripFCurves: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NlaStrips(pub Py<PyAny>);
 impl BpyStruct for NlaStrips {
     const PYTHON_TYPE: &'static str = "NlaStrips";
@@ -179103,7 +180296,7 @@ impl BpyPropCollectionTarget for SetNlaTrackTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NlaTrack(pub Py<PyAny>);
 impl BpyStruct for NlaTrack {
     const PYTHON_TYPE: &'static str = "NlaTrack";
@@ -179208,7 +180401,7 @@ pub trait IsNlaTrack: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NlaTracks(pub Py<PyAny>);
 impl BpyStruct for NlaTracks {
     const PYTHON_TYPE: &'static str = "NlaTracks";
@@ -179582,7 +180775,7 @@ impl BpyPropCollectionTarget for SetNodeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Node(pub Py<PyAny>);
 impl BpyStruct for Node {
     const PYTHON_TYPE: &'static str = "Node";
@@ -183768,7 +184961,7 @@ impl<'py> FromPyObject<'py> for SomeNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeClosureInput(pub Py<PyAny>);
 impl BpyStruct for NodeClosureInput {
     const PYTHON_TYPE: &'static str = "NodeClosureInput";
@@ -183863,7 +185056,7 @@ impl BpyPropCollectionTarget for SetNodeClosureInputItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeClosureInputItem(pub Py<PyAny>);
 impl BpyStruct for NodeClosureInputItem {
     const PYTHON_TYPE: &'static str = "NodeClosureInputItem";
@@ -183934,7 +185127,7 @@ pub trait IsNodeClosureInputItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeClosureInputItems(pub Py<PyAny>);
 impl BpyStruct for NodeClosureInputItems {
     const PYTHON_TYPE: &'static str = "NodeClosureInputItems";
@@ -184020,7 +185213,7 @@ pub trait IsNodeClosureInputItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeClosureOutput(pub Py<PyAny>);
 impl BpyStruct for NodeClosureOutput {
     const PYTHON_TYPE: &'static str = "NodeClosureOutput";
@@ -184141,7 +185334,7 @@ impl BpyPropCollectionTarget for SetNodeClosureOutputItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeClosureOutputItem(pub Py<PyAny>);
 impl BpyStruct for NodeClosureOutputItem {
     const PYTHON_TYPE: &'static str = "NodeClosureOutputItem";
@@ -184212,7 +185405,7 @@ pub trait IsNodeClosureOutputItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeClosureOutputItems(pub Py<PyAny>);
 impl BpyStruct for NodeClosureOutputItems {
     const PYTHON_TYPE: &'static str = "NodeClosureOutputItems";
@@ -184298,7 +185491,7 @@ pub trait IsNodeClosureOutputItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeCombineBundle(pub Py<PyAny>);
 impl BpyStruct for NodeCombineBundle {
     const PYTHON_TYPE: &'static str = "NodeCombineBundle";
@@ -184402,7 +185595,7 @@ impl BpyPropCollectionTarget for SetNodeCombineBundleItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeCombineBundleItem(pub Py<PyAny>);
 impl BpyStruct for NodeCombineBundleItem {
     const PYTHON_TYPE: &'static str = "NodeCombineBundleItem";
@@ -184473,7 +185666,7 @@ pub trait IsNodeCombineBundleItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeCombineBundleItems(pub Py<PyAny>);
 impl BpyStruct for NodeCombineBundleItems {
     const PYTHON_TYPE: &'static str = "NodeCombineBundleItems";
@@ -184646,7 +185839,7 @@ impl BpyPropCollectionTarget for SetNodeCompositorFileOutputItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeCompositorFileOutputItem(pub Py<PyAny>);
 impl BpyStruct for NodeCompositorFileOutputItem {
     const PYTHON_TYPE: &'static str = "NodeCompositorFileOutputItem";
@@ -184745,7 +185938,7 @@ pub trait IsNodeCompositorFileOutputItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeCompositorFileOutputItems(pub Py<PyAny>);
 impl BpyStruct for NodeCompositorFileOutputItems {
     const PYTHON_TYPE: &'static str = "NodeCompositorFileOutputItems";
@@ -184831,7 +186024,7 @@ pub trait IsNodeCompositorFileOutputItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeCustomGroup(pub Py<PyAny>);
 impl BpyStruct for NodeCustomGroup {
     const PYTHON_TYPE: &'static str = "NodeCustomGroup";
@@ -184875,7 +186068,7 @@ pub trait IsNodeCustomGroup: IsNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeEnableOutput(pub Py<PyAny>);
 impl BpyStruct for NodeEnableOutput {
     const PYTHON_TYPE: &'static str = "NodeEnableOutput";
@@ -184951,7 +186144,7 @@ impl BpyPropCollectionTarget for SetNodeEnumItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeEnumItem(pub Py<PyAny>);
 impl BpyStruct for NodeEnumItem {
     const PYTHON_TYPE: &'static str = "NodeEnumItem";
@@ -185005,7 +186198,7 @@ pub trait IsNodeEnumItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeEvaluateClosure(pub Py<PyAny>);
 impl BpyStruct for NodeEvaluateClosure {
     const PYTHON_TYPE: &'static str = "NodeEvaluateClosure";
@@ -185126,7 +186319,7 @@ impl BpyPropCollectionTarget for SetNodeEvaluateClosureInputItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeEvaluateClosureInputItem(pub Py<PyAny>);
 impl BpyStruct for NodeEvaluateClosureInputItem {
     const PYTHON_TYPE: &'static str = "NodeEvaluateClosureInputItem";
@@ -185197,7 +186390,7 @@ pub trait IsNodeEvaluateClosureInputItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeEvaluateClosureInputItems(pub Py<PyAny>);
 impl BpyStruct for NodeEvaluateClosureInputItems {
     const PYTHON_TYPE: &'static str = "NodeEvaluateClosureInputItems";
@@ -185325,7 +186518,7 @@ impl BpyPropCollectionTarget for SetNodeEvaluateClosureOutputItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeEvaluateClosureOutputItem(pub Py<PyAny>);
 impl BpyStruct for NodeEvaluateClosureOutputItem {
     const PYTHON_TYPE: &'static str = "NodeEvaluateClosureOutputItem";
@@ -185396,7 +186589,7 @@ pub trait IsNodeEvaluateClosureOutputItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeEvaluateClosureOutputItems(pub Py<PyAny>);
 impl BpyStruct for NodeEvaluateClosureOutputItems {
     const PYTHON_TYPE: &'static str = "NodeEvaluateClosureOutputItems";
@@ -185482,7 +186675,7 @@ pub trait IsNodeEvaluateClosureOutputItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeFrame(pub Py<PyAny>);
 impl BpyStruct for NodeFrame {
     const PYTHON_TYPE: &'static str = "NodeFrame";
@@ -185591,7 +186784,7 @@ impl BpyPropCollectionTarget for SetNodeFunctionFormatStringItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeFunctionFormatStringItem(pub Py<PyAny>);
 impl BpyStruct for NodeFunctionFormatStringItem {
     const PYTHON_TYPE: &'static str = "NodeFunctionFormatStringItem";
@@ -185651,7 +186844,7 @@ pub trait IsNodeFunctionFormatStringItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeFunctionFormatStringItems(pub Py<PyAny>);
 impl BpyStruct for NodeFunctionFormatStringItems {
     const PYTHON_TYPE: &'static str = "NodeFunctionFormatStringItems";
@@ -185796,7 +186989,7 @@ impl BpyPropCollectionTarget for SetNodeGeometryBakeItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryBakeItem(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryBakeItem {
     const PYTHON_TYPE: &'static str = "NodeGeometryBakeItem";
@@ -185878,7 +187071,7 @@ pub trait IsNodeGeometryBakeItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryBakeItems(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryBakeItems {
     const PYTHON_TYPE: &'static str = "NodeGeometryBakeItems";
@@ -186006,7 +187199,7 @@ impl BpyPropCollectionTarget for SetNodeGeometryCaptureAttributeItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryCaptureAttributeItem(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryCaptureAttributeItem {
     const PYTHON_TYPE: &'static str = "NodeGeometryCaptureAttributeItem";
@@ -186066,7 +187259,7 @@ pub trait IsNodeGeometryCaptureAttributeItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryCaptureAttributeItems(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryCaptureAttributeItems {
     const PYTHON_TYPE: &'static str = "NodeGeometryCaptureAttributeItems";
@@ -186152,7 +187345,7 @@ pub trait IsNodeGeometryCaptureAttributeItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryForeachGeometryElementGenerationItems(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryForeachGeometryElementGenerationItems {
     const PYTHON_TYPE: &'static str = "NodeGeometryForeachGeometryElementGenerationItems";
@@ -186238,7 +187431,7 @@ pub trait IsNodeGeometryForeachGeometryElementGenerationItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryForeachGeometryElementInputItems(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryForeachGeometryElementInputItems {
     const PYTHON_TYPE: &'static str = "NodeGeometryForeachGeometryElementInputItems";
@@ -186324,7 +187517,7 @@ pub trait IsNodeGeometryForeachGeometryElementInputItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryForeachGeometryElementMainItems(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryForeachGeometryElementMainItems {
     const PYTHON_TYPE: &'static str = "NodeGeometryForeachGeometryElementMainItems";
@@ -186410,7 +187603,7 @@ pub trait IsNodeGeometryForeachGeometryElementMainItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryRepeatOutputItems(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryRepeatOutputItems {
     const PYTHON_TYPE: &'static str = "NodeGeometryRepeatOutputItems";
@@ -186496,7 +187689,7 @@ pub trait IsNodeGeometryRepeatOutputItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometrySimulationOutputItems(pub Py<PyAny>);
 impl BpyStruct for NodeGeometrySimulationOutputItems {
     const PYTHON_TYPE: &'static str = "NodeGeometrySimulationOutputItems";
@@ -186641,7 +187834,7 @@ impl BpyPropCollectionTarget for SetNodeGeometryViewerItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryViewerItem(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryViewerItem {
     const PYTHON_TYPE: &'static str = "NodeGeometryViewerItem";
@@ -186712,7 +187905,7 @@ pub trait IsNodeGeometryViewerItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGeometryViewerItems(pub Py<PyAny>);
 impl BpyStruct for NodeGeometryViewerItems {
     const PYTHON_TYPE: &'static str = "NodeGeometryViewerItems";
@@ -186798,7 +187991,7 @@ pub trait IsNodeGeometryViewerItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGroup(pub Py<PyAny>);
 impl BpyStruct for NodeGroup {
     const PYTHON_TYPE: &'static str = "NodeGroup";
@@ -186843,7 +188036,7 @@ pub trait IsNodeGroup: IsNodeInternal {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGroupInput(pub Py<PyAny>);
 impl BpyStruct for NodeGroupInput {
     const PYTHON_TYPE: &'static str = "NodeGroupInput";
@@ -186880,7 +188073,7 @@ impl NodeGroupInput {
 pub trait IsNodeGroupInput: IsNodeInternal {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeGroupOutput(pub Py<PyAny>);
 impl BpyStruct for NodeGroupOutput {
     const PYTHON_TYPE: &'static str = "NodeGroupOutput";
@@ -186928,7 +188121,7 @@ pub trait IsNodeGroupOutput: IsNodeInternal {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeIndexSwitchItems(pub Py<PyAny>);
 impl BpyStruct for NodeIndexSwitchItems {
     const PYTHON_TYPE: &'static str = "NodeIndexSwitchItems";
@@ -187010,7 +188203,7 @@ pub trait IsNodeIndexSwitchItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeInputs(pub Py<PyAny>);
 impl BpyStruct for NodeInputs {
     const PYTHON_TYPE: &'static str = "NodeInputs";
@@ -187104,7 +188297,7 @@ pub trait IsNodeInputs: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeInternal(pub Py<PyAny>);
 impl BpyStruct for NodeInternal {
     const PYTHON_TYPE: &'static str = "NodeInternal";
@@ -190846,7 +192039,7 @@ impl<'py> FromPyObject<'py> for SomeNodeInternal {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeJoinBundle(pub Py<PyAny>);
 impl BpyStruct for NodeJoinBundle {
     const PYTHON_TYPE: &'static str = "NodeJoinBundle";
@@ -190959,7 +192152,7 @@ impl BpyPropCollectionTarget for SetNodeLinkTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeLink(pub Py<PyAny>);
 impl BpyStruct for NodeLink {
     const PYTHON_TYPE: &'static str = "NodeLink";
@@ -191062,7 +192255,7 @@ pub trait IsNodeLink: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeLinks(pub Py<PyAny>);
 impl BpyStruct for NodeLinks {
     const PYTHON_TYPE: &'static str = "NodeLinks";
@@ -191141,7 +192334,7 @@ pub trait IsNodeLinks: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeMenuSwitchItems(pub Py<PyAny>);
 impl BpyStruct for NodeMenuSwitchItems {
     const PYTHON_TYPE: &'static str = "NodeMenuSwitchItems";
@@ -191225,7 +192418,7 @@ pub trait IsNodeMenuSwitchItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeOutputs(pub Py<PyAny>);
 impl BpyStruct for NodeOutputs {
     const PYTHON_TYPE: &'static str = "NodeOutputs";
@@ -191319,7 +192512,7 @@ pub trait IsNodeOutputs: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeReroute(pub Py<PyAny>);
 impl BpyStruct for NodeReroute {
     const PYTHON_TYPE: &'static str = "NodeReroute";
@@ -191364,7 +192557,7 @@ pub trait IsNodeReroute: IsNodeInternal {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSeparateBundle(pub Py<PyAny>);
 impl BpyStruct for NodeSeparateBundle {
     const PYTHON_TYPE: &'static str = "NodeSeparateBundle";
@@ -191468,7 +192661,7 @@ impl BpyPropCollectionTarget for SetNodeSeparateBundleItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSeparateBundleItem(pub Py<PyAny>);
 impl BpyStruct for NodeSeparateBundleItem {
     const PYTHON_TYPE: &'static str = "NodeSeparateBundleItem";
@@ -191539,7 +192732,7 @@ pub trait IsNodeSeparateBundleItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSeparateBundleItems(pub Py<PyAny>);
 impl BpyStruct for NodeSeparateBundleItems {
     const PYTHON_TYPE: &'static str = "NodeSeparateBundleItems";
@@ -191625,7 +192818,7 @@ pub trait IsNodeSeparateBundleItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSetting(pub Py<PyAny>);
 impl BpyStruct for NodeSetting {
     const PYTHON_TYPE: &'static str = "NodeSetting";
@@ -191839,7 +193032,7 @@ impl BpyPropCollectionTarget for SetNodeSocketTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocket(pub Py<PyAny>);
 impl BpyStruct for NodeSocket {
     const PYTHON_TYPE: &'static str = "NodeSocket";
@@ -192570,7 +193763,7 @@ impl<'py> FromPyObject<'py> for SomeNodeSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketBool(pub Py<PyAny>);
 impl BpyStruct for NodeSocketBool {
     const PYTHON_TYPE: &'static str = "NodeSocketBool";
@@ -192615,7 +193808,7 @@ pub trait IsNodeSocketBool: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketBundle(pub Py<PyAny>);
 impl BpyStruct for NodeSocketBundle {
     const PYTHON_TYPE: &'static str = "NodeSocketBundle";
@@ -192649,7 +193842,7 @@ impl NodeSocketBundle {
 pub trait IsNodeSocketBundle: IsNodeSocketStandard {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketClosure(pub Py<PyAny>);
 impl BpyStruct for NodeSocketClosure {
     const PYTHON_TYPE: &'static str = "NodeSocketClosure";
@@ -192683,7 +193876,7 @@ impl NodeSocketClosure {
 pub trait IsNodeSocketClosure: IsNodeSocketStandard {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketCollection(pub Py<PyAny>);
 impl BpyStruct for NodeSocketCollection {
     const PYTHON_TYPE: &'static str = "NodeSocketCollection";
@@ -192728,7 +193921,7 @@ pub trait IsNodeSocketCollection: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketColor(pub Py<PyAny>);
 impl BpyStruct for NodeSocketColor {
     const PYTHON_TYPE: &'static str = "NodeSocketColor";
@@ -192773,7 +193966,7 @@ pub trait IsNodeSocketColor: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloat(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloat {
     const PYTHON_TYPE: &'static str = "NodeSocketFloat";
@@ -192818,7 +194011,7 @@ pub trait IsNodeSocketFloat: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatAngle(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatAngle {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatAngle";
@@ -192863,7 +194056,7 @@ pub trait IsNodeSocketFloatAngle: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatColorTemperature(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatColorTemperature {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatColorTemperature";
@@ -192908,7 +194101,7 @@ pub trait IsNodeSocketFloatColorTemperature: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatDistance(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatDistance {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatDistance";
@@ -192953,7 +194146,7 @@ pub trait IsNodeSocketFloatDistance: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatFactor(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatFactor {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatFactor";
@@ -192998,7 +194191,7 @@ pub trait IsNodeSocketFloatFactor: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatFrequency(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatFrequency {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatFrequency";
@@ -193043,7 +194236,7 @@ pub trait IsNodeSocketFloatFrequency: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatPercentage(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatPercentage {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatPercentage";
@@ -193088,7 +194281,7 @@ pub trait IsNodeSocketFloatPercentage: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatTime(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatTime {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatTime";
@@ -193133,7 +194326,7 @@ pub trait IsNodeSocketFloatTime: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatTimeAbsolute(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatTimeAbsolute {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatTimeAbsolute";
@@ -193178,7 +194371,7 @@ pub trait IsNodeSocketFloatTimeAbsolute: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatUnsigned(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatUnsigned {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatUnsigned";
@@ -193223,7 +194416,7 @@ pub trait IsNodeSocketFloatUnsigned: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketFloatWavelength(pub Py<PyAny>);
 impl BpyStruct for NodeSocketFloatWavelength {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatWavelength";
@@ -193268,7 +194461,7 @@ pub trait IsNodeSocketFloatWavelength: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketGeometry(pub Py<PyAny>);
 impl BpyStruct for NodeSocketGeometry {
     const PYTHON_TYPE: &'static str = "NodeSocketGeometry";
@@ -193302,7 +194495,7 @@ impl NodeSocketGeometry {
 pub trait IsNodeSocketGeometry: IsNodeSocketStandard {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketImage(pub Py<PyAny>);
 impl BpyStruct for NodeSocketImage {
     const PYTHON_TYPE: &'static str = "NodeSocketImage";
@@ -193347,7 +194540,7 @@ pub trait IsNodeSocketImage: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketInt(pub Py<PyAny>);
 impl BpyStruct for NodeSocketInt {
     const PYTHON_TYPE: &'static str = "NodeSocketInt";
@@ -193392,7 +194585,7 @@ pub trait IsNodeSocketInt: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketIntFactor(pub Py<PyAny>);
 impl BpyStruct for NodeSocketIntFactor {
     const PYTHON_TYPE: &'static str = "NodeSocketIntFactor";
@@ -193437,7 +194630,7 @@ pub trait IsNodeSocketIntFactor: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketIntPercentage(pub Py<PyAny>);
 impl BpyStruct for NodeSocketIntPercentage {
     const PYTHON_TYPE: &'static str = "NodeSocketIntPercentage";
@@ -193482,7 +194675,7 @@ pub trait IsNodeSocketIntPercentage: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketIntUnsigned(pub Py<PyAny>);
 impl BpyStruct for NodeSocketIntUnsigned {
     const PYTHON_TYPE: &'static str = "NodeSocketIntUnsigned";
@@ -193527,7 +194720,7 @@ pub trait IsNodeSocketIntUnsigned: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketMaterial(pub Py<PyAny>);
 impl BpyStruct for NodeSocketMaterial {
     const PYTHON_TYPE: &'static str = "NodeSocketMaterial";
@@ -193572,7 +194765,7 @@ pub trait IsNodeSocketMaterial: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketMatrix(pub Py<PyAny>);
 impl BpyStruct for NodeSocketMatrix {
     const PYTHON_TYPE: &'static str = "NodeSocketMatrix";
@@ -193606,7 +194799,7 @@ impl NodeSocketMatrix {
 pub trait IsNodeSocketMatrix: IsNodeSocketStandard {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketMenu(pub Py<PyAny>);
 impl BpyStruct for NodeSocketMenu {
     const PYTHON_TYPE: &'static str = "NodeSocketMenu";
@@ -193651,7 +194844,7 @@ pub trait IsNodeSocketMenu: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketObject(pub Py<PyAny>);
 impl BpyStruct for NodeSocketObject {
     const PYTHON_TYPE: &'static str = "NodeSocketObject";
@@ -193696,7 +194889,7 @@ pub trait IsNodeSocketObject: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketRotation(pub Py<PyAny>);
 impl BpyStruct for NodeSocketRotation {
     const PYTHON_TYPE: &'static str = "NodeSocketRotation";
@@ -193741,7 +194934,7 @@ pub trait IsNodeSocketRotation: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketShader(pub Py<PyAny>);
 impl BpyStruct for NodeSocketShader {
     const PYTHON_TYPE: &'static str = "NodeSocketShader";
@@ -193775,7 +194968,7 @@ impl NodeSocketShader {
 pub trait IsNodeSocketShader: IsNodeSocketStandard {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketStandard(pub Py<PyAny>);
 impl BpyStruct for NodeSocketStandard {
     const PYTHON_TYPE: &'static str = "NodeSocketStandard";
@@ -193842,7 +195035,7 @@ pub trait IsNodeSocketStandard: IsNodeSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketString(pub Py<PyAny>);
 impl BpyStruct for NodeSocketString {
     const PYTHON_TYPE: &'static str = "NodeSocketString";
@@ -193887,7 +195080,7 @@ pub trait IsNodeSocketString: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketStringFilePath(pub Py<PyAny>);
 impl BpyStruct for NodeSocketStringFilePath {
     const PYTHON_TYPE: &'static str = "NodeSocketStringFilePath";
@@ -193932,7 +195125,7 @@ pub trait IsNodeSocketStringFilePath: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketTexture(pub Py<PyAny>);
 impl BpyStruct for NodeSocketTexture {
     const PYTHON_TYPE: &'static str = "NodeSocketTexture";
@@ -193977,7 +195170,7 @@ pub trait IsNodeSocketTexture: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVector(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVector {
     const PYTHON_TYPE: &'static str = "NodeSocketVector";
@@ -194022,7 +195215,7 @@ pub trait IsNodeSocketVector: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVector2D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVector2D {
     const PYTHON_TYPE: &'static str = "NodeSocketVector2D";
@@ -194067,7 +195260,7 @@ pub trait IsNodeSocketVector2D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVector4D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVector4D {
     const PYTHON_TYPE: &'static str = "NodeSocketVector4D";
@@ -194112,7 +195305,7 @@ pub trait IsNodeSocketVector4D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorAcceleration(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorAcceleration {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorAcceleration";
@@ -194157,7 +195350,7 @@ pub trait IsNodeSocketVectorAcceleration: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorAcceleration2D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorAcceleration2D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorAcceleration2D";
@@ -194202,7 +195395,7 @@ pub trait IsNodeSocketVectorAcceleration2D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorAcceleration4D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorAcceleration4D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorAcceleration4D";
@@ -194247,7 +195440,7 @@ pub trait IsNodeSocketVectorAcceleration4D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorDirection(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorDirection {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorDirection";
@@ -194292,7 +195485,7 @@ pub trait IsNodeSocketVectorDirection: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorDirection2D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorDirection2D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorDirection2D";
@@ -194337,7 +195530,7 @@ pub trait IsNodeSocketVectorDirection2D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorDirection4D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorDirection4D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorDirection4D";
@@ -194382,7 +195575,7 @@ pub trait IsNodeSocketVectorDirection4D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorEuler(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorEuler {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorEuler";
@@ -194427,7 +195620,7 @@ pub trait IsNodeSocketVectorEuler: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorEuler2D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorEuler2D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorEuler2D";
@@ -194472,7 +195665,7 @@ pub trait IsNodeSocketVectorEuler2D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorEuler4D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorEuler4D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorEuler4D";
@@ -194517,7 +195710,7 @@ pub trait IsNodeSocketVectorEuler4D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorFactor(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorFactor {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorFactor";
@@ -194562,7 +195755,7 @@ pub trait IsNodeSocketVectorFactor: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorFactor2D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorFactor2D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorFactor2D";
@@ -194607,7 +195800,7 @@ pub trait IsNodeSocketVectorFactor2D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorFactor4D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorFactor4D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorFactor4D";
@@ -194652,7 +195845,7 @@ pub trait IsNodeSocketVectorFactor4D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorPercentage(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorPercentage {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorPercentage";
@@ -194697,7 +195890,7 @@ pub trait IsNodeSocketVectorPercentage: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorPercentage2D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorPercentage2D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorPercentage2D";
@@ -194742,7 +195935,7 @@ pub trait IsNodeSocketVectorPercentage2D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorPercentage4D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorPercentage4D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorPercentage4D";
@@ -194787,7 +195980,7 @@ pub trait IsNodeSocketVectorPercentage4D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorTranslation(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorTranslation {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorTranslation";
@@ -194832,7 +196025,7 @@ pub trait IsNodeSocketVectorTranslation: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorTranslation2D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorTranslation2D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorTranslation2D";
@@ -194877,7 +196070,7 @@ pub trait IsNodeSocketVectorTranslation2D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorTranslation4D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorTranslation4D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorTranslation4D";
@@ -194922,7 +196115,7 @@ pub trait IsNodeSocketVectorTranslation4D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorVelocity(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorVelocity {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorVelocity";
@@ -194967,7 +196160,7 @@ pub trait IsNodeSocketVectorVelocity: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorVelocity2D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorVelocity2D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorVelocity2D";
@@ -195012,7 +196205,7 @@ pub trait IsNodeSocketVectorVelocity2D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorVelocity4D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorVelocity4D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorVelocity4D";
@@ -195057,7 +196250,7 @@ pub trait IsNodeSocketVectorVelocity4D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorXYZ(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorXYZ {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorXYZ";
@@ -195102,7 +196295,7 @@ pub trait IsNodeSocketVectorXYZ: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorXYZ2D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorXYZ2D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorXYZ2D";
@@ -195147,7 +196340,7 @@ pub trait IsNodeSocketVectorXYZ2D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVectorXYZ4D(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVectorXYZ4D {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorXYZ4D";
@@ -195192,7 +196385,7 @@ pub trait IsNodeSocketVectorXYZ4D: IsNodeSocketStandard {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeSocketVirtual(pub Py<PyAny>);
 impl BpyStruct for NodeSocketVirtual {
     const PYTHON_TYPE: &'static str = "NodeSocketVirtual";
@@ -195299,7 +196492,7 @@ impl BpyPropCollectionTarget for SetNodeTreeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTree(pub Py<PyAny>);
 impl BpyStruct for NodeTree {
     const PYTHON_TYPE: &'static str = "NodeTree";
@@ -195566,7 +196759,7 @@ impl<'py> FromPyObject<'py> for SomeNodeTree {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterface(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterface {
     const PYTHON_TYPE: &'static str = "NodeTreeInterface";
@@ -195797,7 +196990,7 @@ impl BpyPropCollectionTarget for SetNodeTreeInterfaceItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceItem(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceItem {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceItem";
@@ -196294,7 +197487,7 @@ impl<'py> FromPyObject<'py> for SomeNodeTreeInterfaceItem {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfacePanel(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfacePanel {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfacePanel";
@@ -196372,7 +197565,7 @@ pub trait IsNodeTreeInterfacePanel: IsNodeTreeInterfaceItem {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocket(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocket {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocket";
@@ -197090,7 +198283,7 @@ impl<'py> FromPyObject<'py> for SomeNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketBool(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketBool {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketBool";
@@ -197182,7 +198375,7 @@ pub trait IsNodeTreeInterfaceSocketBool: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketBundle(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketBundle {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketBundle";
@@ -197263,7 +198456,7 @@ pub trait IsNodeTreeInterfaceSocketBundle: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketClosure(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketClosure {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketClosure";
@@ -197344,7 +198537,7 @@ pub trait IsNodeTreeInterfaceSocketClosure: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketCollection(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketCollection {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketCollection";
@@ -197436,7 +198629,7 @@ pub trait IsNodeTreeInterfaceSocketCollection: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketColor(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketColor {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketColor";
@@ -197528,7 +198721,7 @@ pub trait IsNodeTreeInterfaceSocketColor: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloat(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloat {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloat";
@@ -197653,7 +198846,7 @@ pub trait IsNodeTreeInterfaceSocketFloat: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatAngle(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatAngle {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatAngle";
@@ -197778,7 +198971,7 @@ pub trait IsNodeTreeInterfaceSocketFloatAngle: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatColorTemperature(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatColorTemperature {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatColorTemperature";
@@ -197903,7 +199096,7 @@ pub trait IsNodeTreeInterfaceSocketFloatColorTemperature: IsNodeTreeInterfaceSoc
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatDistance(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatDistance {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatDistance";
@@ -198028,7 +199221,7 @@ pub trait IsNodeTreeInterfaceSocketFloatDistance: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatFactor(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatFactor {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatFactor";
@@ -198153,7 +199346,7 @@ pub trait IsNodeTreeInterfaceSocketFloatFactor: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatFrequency(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatFrequency {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatFrequency";
@@ -198278,7 +199471,7 @@ pub trait IsNodeTreeInterfaceSocketFloatFrequency: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatPercentage(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatPercentage {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatPercentage";
@@ -198403,7 +199596,7 @@ pub trait IsNodeTreeInterfaceSocketFloatPercentage: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatTime(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatTime {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatTime";
@@ -198528,7 +199721,7 @@ pub trait IsNodeTreeInterfaceSocketFloatTime: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatTimeAbsolute(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatTimeAbsolute {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatTimeAbsolute";
@@ -198653,7 +199846,7 @@ pub trait IsNodeTreeInterfaceSocketFloatTimeAbsolute: IsNodeTreeInterfaceSocket 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatUnsigned(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatUnsigned {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatUnsigned";
@@ -198778,7 +199971,7 @@ pub trait IsNodeTreeInterfaceSocketFloatUnsigned: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatWavelength(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketFloatWavelength {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatWavelength";
@@ -198903,7 +200096,7 @@ pub trait IsNodeTreeInterfaceSocketFloatWavelength: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketGeometry(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketGeometry {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketGeometry";
@@ -198984,7 +200177,7 @@ pub trait IsNodeTreeInterfaceSocketGeometry: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketImage(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketImage {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketImage";
@@ -199076,7 +200269,7 @@ pub trait IsNodeTreeInterfaceSocketImage: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketInt(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketInt {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketInt";
@@ -199201,7 +200394,7 @@ pub trait IsNodeTreeInterfaceSocketInt: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketIntFactor(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketIntFactor {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketIntFactor";
@@ -199326,7 +200519,7 @@ pub trait IsNodeTreeInterfaceSocketIntFactor: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketIntPercentage(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketIntPercentage {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketIntPercentage";
@@ -199451,7 +200644,7 @@ pub trait IsNodeTreeInterfaceSocketIntPercentage: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketIntUnsigned(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketIntUnsigned {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketIntUnsigned";
@@ -199576,7 +200769,7 @@ pub trait IsNodeTreeInterfaceSocketIntUnsigned: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketMaterial(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketMaterial {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketMaterial";
@@ -199668,7 +200861,7 @@ pub trait IsNodeTreeInterfaceSocketMaterial: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketMatrix(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketMatrix {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketMatrix";
@@ -199749,7 +200942,7 @@ pub trait IsNodeTreeInterfaceSocketMatrix: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketMenu(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketMenu {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketMenu";
@@ -199841,7 +201034,7 @@ pub trait IsNodeTreeInterfaceSocketMenu: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketObject(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketObject {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketObject";
@@ -199933,7 +201126,7 @@ pub trait IsNodeTreeInterfaceSocketObject: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketRotation(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketRotation {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketRotation";
@@ -200025,7 +201218,7 @@ pub trait IsNodeTreeInterfaceSocketRotation: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketShader(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketShader {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketShader";
@@ -200106,7 +201299,7 @@ pub trait IsNodeTreeInterfaceSocketShader: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketString(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketString {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketString";
@@ -200209,7 +201402,7 @@ pub trait IsNodeTreeInterfaceSocketString: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketStringFilePath(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketStringFilePath {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketStringFilePath";
@@ -200312,7 +201505,7 @@ pub trait IsNodeTreeInterfaceSocketStringFilePath: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketTexture(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketTexture {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketTexture";
@@ -200404,7 +201597,7 @@ pub trait IsNodeTreeInterfaceSocketTexture: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVector(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVector {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVector";
@@ -200540,7 +201733,7 @@ pub trait IsNodeTreeInterfaceSocketVector: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVector2D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVector2D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVector2D";
@@ -200676,7 +201869,7 @@ pub trait IsNodeTreeInterfaceSocketVector2D: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVector4D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVector4D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVector4D";
@@ -200812,7 +202005,7 @@ pub trait IsNodeTreeInterfaceSocketVector4D: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorAcceleration(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorAcceleration {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorAcceleration";
@@ -200948,7 +202141,7 @@ pub trait IsNodeTreeInterfaceSocketVectorAcceleration: IsNodeTreeInterfaceSocket
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorAcceleration2D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorAcceleration2D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorAcceleration2D";
@@ -201084,7 +202277,7 @@ pub trait IsNodeTreeInterfaceSocketVectorAcceleration2D: IsNodeTreeInterfaceSock
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorAcceleration4D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorAcceleration4D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorAcceleration4D";
@@ -201220,7 +202413,7 @@ pub trait IsNodeTreeInterfaceSocketVectorAcceleration4D: IsNodeTreeInterfaceSock
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorDirection(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorDirection {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorDirection";
@@ -201356,7 +202549,7 @@ pub trait IsNodeTreeInterfaceSocketVectorDirection: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorDirection2D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorDirection2D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorDirection2D";
@@ -201492,7 +202685,7 @@ pub trait IsNodeTreeInterfaceSocketVectorDirection2D: IsNodeTreeInterfaceSocket 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorDirection4D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorDirection4D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorDirection4D";
@@ -201628,7 +202821,7 @@ pub trait IsNodeTreeInterfaceSocketVectorDirection4D: IsNodeTreeInterfaceSocket 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorEuler(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorEuler {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorEuler";
@@ -201764,7 +202957,7 @@ pub trait IsNodeTreeInterfaceSocketVectorEuler: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorEuler2D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorEuler2D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorEuler2D";
@@ -201900,7 +203093,7 @@ pub trait IsNodeTreeInterfaceSocketVectorEuler2D: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorEuler4D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorEuler4D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorEuler4D";
@@ -202036,7 +203229,7 @@ pub trait IsNodeTreeInterfaceSocketVectorEuler4D: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorFactor(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorFactor {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorFactor";
@@ -202172,7 +203365,7 @@ pub trait IsNodeTreeInterfaceSocketVectorFactor: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorFactor2D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorFactor2D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorFactor2D";
@@ -202308,7 +203501,7 @@ pub trait IsNodeTreeInterfaceSocketVectorFactor2D: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorFactor4D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorFactor4D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorFactor4D";
@@ -202444,7 +203637,7 @@ pub trait IsNodeTreeInterfaceSocketVectorFactor4D: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorPercentage(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorPercentage {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorPercentage";
@@ -202580,7 +203773,7 @@ pub trait IsNodeTreeInterfaceSocketVectorPercentage: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorPercentage2D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorPercentage2D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorPercentage2D";
@@ -202716,7 +203909,7 @@ pub trait IsNodeTreeInterfaceSocketVectorPercentage2D: IsNodeTreeInterfaceSocket
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorPercentage4D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorPercentage4D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorPercentage4D";
@@ -202852,7 +204045,7 @@ pub trait IsNodeTreeInterfaceSocketVectorPercentage4D: IsNodeTreeInterfaceSocket
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorTranslation(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorTranslation {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorTranslation";
@@ -202988,7 +204181,7 @@ pub trait IsNodeTreeInterfaceSocketVectorTranslation: IsNodeTreeInterfaceSocket 
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorTranslation2D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorTranslation2D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorTranslation2D";
@@ -203124,7 +204317,7 @@ pub trait IsNodeTreeInterfaceSocketVectorTranslation2D: IsNodeTreeInterfaceSocke
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorTranslation4D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorTranslation4D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorTranslation4D";
@@ -203260,7 +204453,7 @@ pub trait IsNodeTreeInterfaceSocketVectorTranslation4D: IsNodeTreeInterfaceSocke
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorVelocity(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorVelocity {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorVelocity";
@@ -203396,7 +204589,7 @@ pub trait IsNodeTreeInterfaceSocketVectorVelocity: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorVelocity2D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorVelocity2D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorVelocity2D";
@@ -203532,7 +204725,7 @@ pub trait IsNodeTreeInterfaceSocketVectorVelocity2D: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorVelocity4D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorVelocity4D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorVelocity4D";
@@ -203668,7 +204861,7 @@ pub trait IsNodeTreeInterfaceSocketVectorVelocity4D: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorXYZ(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorXYZ {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorXYZ";
@@ -203804,7 +204997,7 @@ pub trait IsNodeTreeInterfaceSocketVectorXYZ: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorXYZ2D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorXYZ2D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorXYZ2D";
@@ -203940,7 +205133,7 @@ pub trait IsNodeTreeInterfaceSocketVectorXYZ2D: IsNodeTreeInterfaceSocket {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorXYZ4D(pub Py<PyAny>);
 impl BpyStruct for NodeTreeInterfaceSocketVectorXYZ4D {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorXYZ4D";
@@ -204107,7 +205300,7 @@ impl BpyPropCollectionTarget for SetNodeTreePathTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodeTreePath(pub Py<PyAny>);
 impl BpyStruct for NodeTreePath {
     const PYTHON_TYPE: &'static str = "NodeTreePath";
@@ -204145,7 +205338,7 @@ pub trait IsNodeTreePath: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Nodes(pub Py<PyAny>);
 impl BpyStruct for Nodes {
     const PYTHON_TYPE: &'static str = "Nodes";
@@ -204212,7 +205405,7 @@ pub trait IsNodes: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodesModifier(pub Py<PyAny>);
 impl BpyStruct for NodesModifier {
     const PYTHON_TYPE: &'static str = "NodesModifier";
@@ -204499,7 +205692,7 @@ impl BpyPropCollectionTarget for SetNodesModifierBakeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodesModifierBake(pub Py<PyAny>);
 impl BpyStruct for NodesModifierBake {
     const PYTHON_TYPE: &'static str = "NodesModifierBake";
@@ -204626,7 +205819,7 @@ pub trait IsNodesModifierBake: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodesModifierBakeDataBlocks(pub Py<PyAny>);
 impl BpyStruct for NodesModifierBakeDataBlocks {
     const PYTHON_TYPE: &'static str = "NodesModifierBakeDataBlocks";
@@ -204669,7 +205862,7 @@ pub trait IsNodesModifierBakeDataBlocks: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodesModifierBakes(pub Py<PyAny>);
 impl BpyStruct for NodesModifierBakes {
     const PYTHON_TYPE: &'static str = "NodesModifierBakes";
@@ -204732,7 +205925,7 @@ impl BpyPropCollectionTarget for SetNodesModifierDataBlockTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodesModifierDataBlock(pub Py<PyAny>);
 impl BpyStruct for NodesModifierDataBlock {
     const PYTHON_TYPE: &'static str = "NodesModifierDataBlock";
@@ -204844,7 +206037,7 @@ impl BpyPropCollectionTarget for SetNodesModifierPanelTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodesModifierPanel(pub Py<PyAny>);
 impl BpyStruct for NodesModifierPanel {
     const PYTHON_TYPE: &'static str = "NodesModifierPanel";
@@ -204887,7 +206080,7 @@ pub trait IsNodesModifierPanel: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodesModifierPanels(pub Py<PyAny>);
 impl BpyStruct for NodesModifierPanels {
     const PYTHON_TYPE: &'static str = "NodesModifierPanels";
@@ -204950,7 +206143,7 @@ impl BpyPropCollectionTarget for SetNodesModifierWarningTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NodesModifierWarning(pub Py<PyAny>);
 impl BpyStruct for NodesModifierWarning {
     const PYTHON_TYPE: &'static str = "NodesModifierWarning";
@@ -204994,7 +206187,7 @@ pub trait IsNodesModifierWarning: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NoiseTexture(pub Py<PyAny>);
 impl BpyStruct for NoiseTexture {
     const PYTHON_TYPE: &'static str = "NoiseTexture";
@@ -205028,7 +206221,7 @@ impl NoiseTexture {
 pub trait IsNoiseTexture: IsTexture {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct NormalEditModifier(pub Py<PyAny>);
 impl BpyStruct for NormalEditModifier {
     const PYTHON_TYPE: &'static str = "NormalEditModifier";
@@ -206310,7 +207503,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Object(pub Py<PyAny>);
 impl BpyStruct for Object {
     const PYTHON_TYPE: &'static str = "Object";
@@ -207986,9 +209179,20 @@ pub trait IsObject: IsID {
             Ok(())
         })
     }
+    fn evaluated_geometry(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "evaluated_geometry", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ObjectConstraints(pub Py<PyAny>);
 impl BpyStruct for ObjectConstraints {
     const PYTHON_TYPE: &'static str = "ObjectConstraints";
@@ -208095,7 +209299,7 @@ pub trait IsObjectConstraints: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ObjectDisplay(pub Py<PyAny>);
 impl BpyStruct for ObjectDisplay {
     const PYTHON_TYPE: &'static str = "ObjectDisplay";
@@ -208138,7 +209342,7 @@ pub trait IsObjectDisplay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ObjectLightLinking(pub Py<PyAny>);
 impl BpyStruct for ObjectLightLinking {
     const PYTHON_TYPE: &'static str = "ObjectLightLinking";
@@ -208192,7 +209396,7 @@ pub trait IsObjectLightLinking: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ObjectLineArt(pub Py<PyAny>);
 impl BpyStruct for ObjectLineArt {
     const PYTHON_TYPE: &'static str = "ObjectLineArt";
@@ -208279,7 +209483,7 @@ pub trait IsObjectLineArt: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ObjectModifiers(pub Py<PyAny>);
 impl BpyStruct for ObjectModifiers {
     const PYTHON_TYPE: &'static str = "ObjectModifiers";
@@ -208375,7 +209579,7 @@ pub trait IsObjectModifiers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ObjectShaderFx(pub Py<PyAny>);
 impl BpyStruct for ObjectShaderFx {
     const PYTHON_TYPE: &'static str = "ObjectShaderFx";
@@ -208446,7 +209650,7 @@ pub trait IsObjectShaderFx: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ObjectSolverConstraint(pub Py<PyAny>);
 impl BpyStruct for ObjectSolverConstraint {
     const PYTHON_TYPE: &'static str = "ObjectSolverConstraint";
@@ -208534,7 +209738,7 @@ pub trait IsObjectSolverConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct OceanModifier(pub Py<PyAny>);
 impl BpyStruct for OceanModifier {
     const PYTHON_TYPE: &'static str = "OceanModifier";
@@ -208955,7 +210159,7 @@ impl BpyPropCollectionTarget for SetOperatorTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Operator(pub Py<PyAny>);
 impl BpyStruct for Operator {
     const PYTHON_TYPE: &'static str = "Operator";
@@ -209208,7 +210412,7 @@ pub trait IsOperator: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct OperatorFileListElement(pub Py<PyAny>);
 impl BpyStruct for OperatorFileListElement {
     const PYTHON_TYPE: &'static str = "OperatorFileListElement";
@@ -209252,7 +210456,7 @@ pub trait IsOperatorFileListElement: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct OperatorMousePath(pub Py<PyAny>);
 impl BpyStruct for OperatorMousePath {
     const PYTHON_TYPE: &'static str = "OperatorMousePath";
@@ -209307,7 +210511,7 @@ pub trait IsOperatorMousePath: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct OperatorOptions(pub Py<PyAny>);
 impl BpyStruct for OperatorOptions {
     const PYTHON_TYPE: &'static str = "OperatorOptions";
@@ -209374,7 +210578,7 @@ pub trait IsOperatorOptions: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct OperatorProperties(pub Py<PyAny>);
 impl BpyStruct for OperatorProperties {
     const PYTHON_TYPE: &'static str = "OperatorProperties";
@@ -209421,7 +210625,7 @@ pub trait IsOperatorProperties: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct OperatorStrokeElement(pub Py<PyAny>);
 impl BpyStruct for OperatorStrokeElement {
     const PYTHON_TYPE: &'static str = "OperatorStrokeElement";
@@ -209553,7 +210757,7 @@ pub trait IsOperatorStrokeElement: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PackedFile(pub Py<PyAny>);
 impl BpyStruct for PackedFile {
     const PYTHON_TYPE: &'static str = "PackedFile";
@@ -209597,7 +210801,7 @@ pub trait IsPackedFile: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Paint(pub Py<PyAny>);
 impl BpyStruct for Paint {
     const PYTHON_TYPE: &'static str = "Paint";
@@ -209888,7 +211092,7 @@ impl BpyPropCollectionTarget for SetPaintCurveTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PaintCurve(pub Py<PyAny>);
 impl BpyStruct for PaintCurve {
     const PYTHON_TYPE: &'static str = "PaintCurve";
@@ -209921,7 +211125,7 @@ impl PaintCurve {
 pub trait IsPaintCurve: IsID {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PaintModeSettings(pub Py<PyAny>);
 impl BpyStruct for PaintModeSettings {
     const PYTHON_TYPE: &'static str = "PaintModeSettings";
@@ -210006,7 +211210,7 @@ impl BpyPropCollectionTarget for SetPaletteTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Palette(pub Py<PyAny>);
 impl BpyStruct for Palette {
     const PYTHON_TYPE: &'static str = "Palette";
@@ -210126,7 +211330,7 @@ impl BpyPropCollectionTarget for SetPaletteColorTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PaletteColor(pub Py<PyAny>);
 impl BpyStruct for PaletteColor {
     const PYTHON_TYPE: &'static str = "PaletteColor";
@@ -210191,7 +211395,7 @@ pub trait IsPaletteColor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PaletteColors(pub Py<PyAny>);
 impl BpyStruct for PaletteColors {
     const PYTHON_TYPE: &'static str = "PaletteColors";
@@ -210504,7 +211708,7 @@ impl BpyPropCollectionTarget for SetParticleTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Particle(pub Py<PyAny>);
 impl BpyStruct for Particle {
     const PYTHON_TYPE: &'static str = "Particle";
@@ -210716,7 +211920,7 @@ pub trait IsParticle: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleBrush(pub Py<PyAny>);
 impl BpyStruct for ParticleBrush {
     const PYTHON_TYPE: &'static str = "ParticleBrush";
@@ -210882,7 +212086,7 @@ impl BpyPropCollectionTarget for SetParticleDupliWeightTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleDupliWeight(pub Py<PyAny>);
 impl BpyStruct for ParticleDupliWeight {
     const PYTHON_TYPE: &'static str = "ParticleDupliWeight";
@@ -210931,7 +212135,7 @@ pub trait IsParticleDupliWeight: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleEdit(pub Py<PyAny>);
 impl BpyStruct for ParticleEdit {
     const PYTHON_TYPE: &'static str = "ParticleEdit";
@@ -211249,7 +212453,7 @@ impl BpyPropCollectionTarget for SetParticleHairKeyTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleHairKey(pub Py<PyAny>);
 impl BpyStruct for ParticleHairKey {
     const PYTHON_TYPE: &'static str = "ParticleHairKey";
@@ -211361,7 +212565,7 @@ pub trait IsParticleHairKey: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleInstanceModifier(pub Py<PyAny>);
 impl BpyStruct for ParticleInstanceModifier {
     const PYTHON_TYPE: &'static str = "ParticleInstanceModifier";
@@ -211740,7 +212944,7 @@ impl BpyPropCollectionTarget for SetParticleKeyTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleKey(pub Py<PyAny>);
 impl BpyStruct for ParticleKey {
     const PYTHON_TYPE: &'static str = "ParticleKey";
@@ -213763,7 +214967,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleSettings(pub Py<PyAny>);
 impl BpyStruct for ParticleSettings {
     const PYTHON_TYPE: &'static str = "ParticleSettings";
@@ -215997,7 +217201,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTextureSlotTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleSettingsTextureSlot(pub Py<PyAny>);
 impl BpyStruct for ParticleSettingsTextureSlot {
     const PYTHON_TYPE: &'static str = "ParticleSettingsTextureSlot";
@@ -216415,7 +217619,7 @@ pub trait IsParticleSettingsTextureSlot: IsTextureSlot {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleSettingsTextureSlots(pub Py<PyAny>);
 impl BpyStruct for ParticleSettingsTextureSlots {
     const PYTHON_TYPE: &'static str = "ParticleSettingsTextureSlots";
@@ -216785,7 +217989,7 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleSystem(pub Py<PyAny>);
 impl BpyStruct for ParticleSystem {
     const PYTHON_TYPE: &'static str = "ParticleSystem";
@@ -217346,7 +218550,7 @@ pub trait IsParticleSystem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleSystemModifier(pub Py<PyAny>);
 impl BpyStruct for ParticleSystemModifier {
     const PYTHON_TYPE: &'static str = "ParticleSystemModifier";
@@ -217385,7 +218589,7 @@ pub trait IsParticleSystemModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleSystems(pub Py<PyAny>);
 impl BpyStruct for ParticleSystems {
     const PYTHON_TYPE: &'static str = "ParticleSystems";
@@ -217527,7 +218731,7 @@ impl BpyPropCollectionTarget for SetParticleTargetTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ParticleTarget(pub Py<PyAny>);
 impl BpyStruct for ParticleTarget {
     const PYTHON_TYPE: &'static str = "ParticleTarget";
@@ -217682,7 +218886,7 @@ impl BpyPropCollectionTarget for SetPathCompareTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PathCompare(pub Py<PyAny>);
 impl BpyStruct for PathCompare {
     const PYTHON_TYPE: &'static str = "PathCompare";
@@ -217736,7 +218940,7 @@ pub trait IsPathCompare: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PathCompareCollection(pub Py<PyAny>);
 impl BpyStruct for PathCompareCollection {
     const PYTHON_TYPE: &'static str = "PathCompareCollection";
@@ -217768,7 +218972,7 @@ impl PathCompareCollection {
 pub trait IsPathCompareCollection: BpyStruct {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PivotConstraint(pub Py<PyAny>);
 impl BpyStruct for PivotConstraint {
     const PYTHON_TYPE: &'static str = "PivotConstraint";
@@ -217952,7 +219156,7 @@ impl BpyPropCollectionTarget for SetPointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Point(pub Py<PyAny>);
 impl BpyStruct for Point {
     const PYTHON_TYPE: &'static str = "Point";
@@ -218012,7 +219216,7 @@ pub trait IsPoint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PointCache(pub Py<PyAny>);
 impl BpyStruct for PointCache {
     const PYTHON_TYPE: &'static str = "PointCache";
@@ -218342,7 +219546,7 @@ impl BpyPropCollectionTarget for SetPointCacheItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PointCacheItem(pub Py<PyAny>);
 impl BpyStruct for PointCacheItem {
     const PYTHON_TYPE: &'static str = "PointCacheItem";
@@ -218503,7 +219707,7 @@ pub trait IsPointCacheItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PointCaches(pub Py<PyAny>);
 impl BpyStruct for PointCaches {
     const PYTHON_TYPE: &'static str = "PointCaches";
@@ -218577,7 +219781,7 @@ impl BpyPropCollectionTarget for SetPointCloudTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PointCloud(pub Py<PyAny>);
 impl BpyStruct for PointCloud {
     const PYTHON_TYPE: &'static str = "PointCloud";
@@ -218640,7 +219844,7 @@ pub trait IsPointCloud: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PointLight(pub Py<PyAny>);
 impl BpyStruct for PointLight {
     const PYTHON_TYPE: &'static str = "PointLight";
@@ -218771,9 +219975,20 @@ pub trait IsPointLight: IsLight {
             self.to_py_any().setattr(py, "use_absolute_resolution", v.to_object(py))
         })
     }
+    fn inline_shader_nodes(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "inline_shader_nodes", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Pose(pub Py<PyAny>);
 impl BpyStruct for Pose {
     const PYTHON_TYPE: &'static str = "Pose";
@@ -219704,7 +220919,7 @@ impl BpyPropCollectionTarget for SetPoseBoneTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PoseBone(pub Py<PyAny>);
 impl BpyStruct for PoseBone {
     const PYTHON_TYPE: &'static str = "PoseBone";
@@ -220500,7 +221715,7 @@ pub trait IsPoseBone: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PoseBoneConstraints(pub Py<PyAny>);
 impl BpyStruct for PoseBoneConstraints {
     const PYTHON_TYPE: &'static str = "PoseBoneConstraints";
@@ -220596,7 +221811,7 @@ pub trait IsPoseBoneConstraints: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Preferences(pub Py<PyAny>);
 impl BpyStruct for Preferences {
     const PYTHON_TYPE: &'static str = "Preferences";
@@ -220773,7 +221988,7 @@ pub trait IsPreferences: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PreferencesApps(pub Py<PyAny>);
 impl BpyStruct for PreferencesApps {
     const PYTHON_TYPE: &'static str = "PreferencesApps";
@@ -220838,7 +222053,7 @@ pub trait IsPreferencesApps: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PreferencesEdit(pub Py<PyAny>);
 impl BpyStruct for PreferencesEdit {
     const PYTHON_TYPE: &'static str = "PreferencesEdit";
@@ -221475,7 +222690,7 @@ pub trait IsPreferencesEdit: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PreferencesExperimental(pub Py<PyAny>);
 impl BpyStruct for PreferencesExperimental {
     const PYTHON_TYPE: &'static str = "PreferencesExperimental";
@@ -221694,7 +222909,7 @@ pub trait IsPreferencesExperimental: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PreferencesExtensions(pub Py<PyAny>);
 impl BpyStruct for PreferencesExtensions {
     const PYTHON_TYPE: &'static str = "PreferencesExtensions";
@@ -221754,7 +222969,7 @@ pub trait IsPreferencesExtensions: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PreferencesFilePaths(pub Py<PyAny>);
 impl BpyStruct for PreferencesFilePaths {
     const PYTHON_TYPE: &'static str = "PreferencesFilePaths";
@@ -222106,7 +223321,7 @@ pub trait IsPreferencesFilePaths: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PreferencesInput(pub Py<PyAny>);
 impl BpyStruct for PreferencesInput {
     const PYTHON_TYPE: &'static str = "PreferencesInput";
@@ -222667,7 +223882,7 @@ pub trait IsPreferencesInput: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PreferencesKeymap(pub Py<PyAny>);
 impl BpyStruct for PreferencesKeymap {
     const PYTHON_TYPE: &'static str = "PreferencesKeymap";
@@ -222721,7 +223936,7 @@ pub trait IsPreferencesKeymap: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PreferencesSystem(pub Py<PyAny>);
 impl BpyStruct for PreferencesSystem {
     const PYTHON_TYPE: &'static str = "PreferencesSystem";
@@ -223136,7 +224351,7 @@ pub trait IsPreferencesSystem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PreferencesView(pub Py<PyAny>);
 impl BpyStruct for PreferencesView {
     const PYTHON_TYPE: &'static str = "PreferencesView";
@@ -223942,7 +225157,7 @@ impl BpyPropCollectionTarget for SetPropertyGroupTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct PropertyGroup(pub Py<PyAny>);
 impl BpyStruct for PropertyGroup {
     const PYTHON_TYPE: &'static str = "PropertyGroup";
@@ -224322,7 +225537,7 @@ impl<'py> FromPyObject<'py> for SomePropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct QuaternionAttribute(pub Py<PyAny>);
 impl BpyStruct for QuaternionAttribute {
     const PYTHON_TYPE: &'static str = "QuaternionAttribute";
@@ -224414,7 +225629,7 @@ impl BpyPropCollectionTarget for SetQuaternionAttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct QuaternionAttributeValue(pub Py<PyAny>);
 impl BpyStruct for QuaternionAttributeValue {
     const PYTHON_TYPE: &'static str = "QuaternionAttributeValue";
@@ -224457,7 +225672,7 @@ pub trait IsQuaternionAttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRAddonPreferences(pub Py<PyAny>);
 impl BpyStruct for RBRAddonPreferences {
     const PYTHON_TYPE: &'static str = "RBRAddonPreferences";
@@ -224507,7 +225722,7 @@ pub trait IsRBRAddonPreferences: IsAddonPreferences {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRCameraSettings(pub Py<PyAny>);
 impl BpyStruct for RBRCameraSettings {
     const PYTHON_TYPE: &'static str = "RBRCameraSettings";
@@ -224663,7 +225878,7 @@ impl BpyPropCollectionTarget for SetRBRContainerObjectTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRContainerObject(pub Py<PyAny>);
 impl BpyStruct for RBRContainerObject {
     const PYTHON_TYPE: &'static str = "RBRContainerObject";
@@ -224740,7 +225955,7 @@ pub trait IsRBRContainerObject: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRCurveSettings(pub Py<PyAny>);
 impl BpyStruct for RBRCurveSettings {
     const PYTHON_TYPE: &'static str = "RBRCurveSettings";
@@ -224904,7 +226119,7 @@ impl BpyPropCollectionTarget for SetRBRExportDirectoryTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRExportDirectory(pub Py<PyAny>);
 impl BpyStruct for RBRExportDirectory {
     const PYTHON_TYPE: &'static str = "RBRExportDirectory";
@@ -224990,7 +226205,7 @@ impl BpyPropCollectionTarget for SetRBRExportMessageTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRExportMessage(pub Py<PyAny>);
 impl BpyStruct for RBRExportMessage {
     const PYTHON_TYPE: &'static str = "RBRExportMessage";
@@ -225067,7 +226282,7 @@ pub trait IsRBRExportMessage: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRFallbackMaterials(pub Py<PyAny>);
 impl BpyStruct for RBRFallbackMaterials {
     const PYTHON_TYPE: &'static str = "RBRFallbackMaterials";
@@ -225154,7 +226369,7 @@ pub trait IsRBRFallbackMaterials: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRFenceSettings(pub Py<PyAny>);
 impl BpyStruct for RBRFenceSettings {
     const PYTHON_TYPE: &'static str = "RBRFenceSettings";
@@ -225271,7 +226486,7 @@ impl BpyPropCollectionTarget for SetRBRMaterialIdTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRMaterialId(pub Py<PyAny>);
 impl BpyStruct for RBRMaterialId {
     const PYTHON_TYPE: &'static str = "RBRMaterialId";
@@ -225315,7 +226530,7 @@ pub trait IsRBRMaterialId: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRMaterialMap(pub Py<PyAny>);
 impl BpyStruct for RBRMaterialMap {
     const PYTHON_TYPE: &'static str = "RBRMaterialMap";
@@ -225354,7 +226569,7 @@ pub trait IsRBRMaterialMap: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRMaterialMapRow(pub Py<PyAny>);
 impl BpyStruct for RBRMaterialMapRow {
     const PYTHON_TYPE: &'static str = "RBRMaterialMapRow";
@@ -225393,7 +226608,7 @@ pub trait IsRBRMaterialMapRow: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRMaterialMaps(pub Py<PyAny>);
 impl BpyStruct for RBRMaterialMaps {
     const PYTHON_TYPE: &'static str = "RBRMaterialMaps";
@@ -225476,7 +226691,7 @@ pub trait IsRBRMaterialMaps: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRMaterialPicker(pub Py<PyAny>);
 impl BpyStruct for RBRMaterialPicker {
     const PYTHON_TYPE: &'static str = "RBRMaterialPicker";
@@ -225740,7 +226955,7 @@ pub trait IsRBRMaterialPicker: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRMeshSettings(pub Py<PyAny>);
 impl BpyStruct for RBRMeshSettings {
     const PYTHON_TYPE: &'static str = "RBRMeshSettings";
@@ -225867,7 +227082,7 @@ pub trait IsRBRMeshSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRObjectSettings(pub Py<PyAny>);
 impl BpyStruct for RBRObjectSettings {
     const PYTHON_TYPE: &'static str = "RBRObjectSettings";
@@ -226111,7 +227326,7 @@ impl BpyPropCollectionTarget for SetRBRPacenoteDefinitionTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRPacenoteDefinition(pub Py<PyAny>);
 impl BpyStruct for RBRPacenoteDefinition {
     const PYTHON_TYPE: &'static str = "RBRPacenoteDefinition";
@@ -226177,7 +227392,7 @@ pub trait IsRBRPacenoteDefinition: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRPropertyNodePointer(pub Py<PyAny>);
 impl BpyStruct for RBRPropertyNodePointer {
     const PYTHON_TYPE: &'static str = "RBRPropertyNodePointer";
@@ -226232,7 +227447,7 @@ pub trait IsRBRPropertyNodePointer: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRSceneSettings(pub Py<PyAny>);
 impl BpyStruct for RBRSceneSettings {
     const PYTHON_TYPE: &'static str = "RBRSceneSettings";
@@ -226582,7 +227797,7 @@ pub trait IsRBRSceneSettings: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRWorldSettings(pub Py<PyAny>);
 impl BpyStruct for RBRWorldSettings {
     const PYTHON_TYPE: &'static str = "RBRWorldSettings";
@@ -227042,7 +228257,7 @@ impl BpyPropCollectionTarget for SetRBRWorldWeatherPtrTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RBRWorldWeatherPtr(pub Py<PyAny>);
 impl BpyStruct for RBRWorldWeatherPtr {
     const PYTHON_TYPE: &'static str = "RBRWorldWeatherPtr";
@@ -227097,7 +228312,7 @@ pub trait IsRBRWorldWeatherPtr: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RaytraceEEVEE(pub Py<PyAny>);
 impl BpyStruct for RaytraceEEVEE {
     const PYTHON_TYPE: &'static str = "RaytraceEEVEE";
@@ -227258,7 +228473,7 @@ impl BpyPropCollectionTarget for SetReadOnlyIntegerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ReadOnlyInteger(pub Py<PyAny>);
 impl BpyStruct for ReadOnlyInteger {
     const PYTHON_TYPE: &'static str = "ReadOnlyInteger";
@@ -227358,7 +228573,7 @@ impl BpyPropCollectionTarget for SetRegionTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Region(pub Py<PyAny>);
 impl BpyStruct for Region {
     const PYTHON_TYPE: &'static str = "Region";
@@ -227716,7 +228931,7 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RegionView3D(pub Py<PyAny>);
 impl BpyStruct for RegionView3D {
     const PYTHON_TYPE: &'static str = "RegionView3D";
@@ -227925,7 +229140,7 @@ pub trait IsRegionView3D: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RemeshModifier(pub Py<PyAny>);
 impl BpyStruct for RemeshModifier {
     const PYTHON_TYPE: &'static str = "RemeshModifier";
@@ -228057,7 +229272,7 @@ pub trait IsRemeshModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RenderSettings(pub Py<PyAny>);
 impl BpyStruct for RenderSettings {
     const PYTHON_TYPE: &'static str = "RenderSettings";
@@ -229160,7 +230375,7 @@ impl BpyPropCollectionTarget for SetRenderSlotTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RenderSlot(pub Py<PyAny>);
 impl BpyStruct for RenderSlot {
     const PYTHON_TYPE: &'static str = "RenderSlot";
@@ -229216,7 +230431,7 @@ pub trait IsRenderSlot: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RenderSlots(pub Py<PyAny>);
 impl BpyStruct for RenderSlots {
     const PYTHON_TYPE: &'static str = "RenderSlots";
@@ -229285,7 +230500,7 @@ pub trait IsRenderSlots: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RenderViews(pub Py<PyAny>);
 impl BpyStruct for RenderViews {
     const PYTHON_TYPE: &'static str = "RenderViews";
@@ -229407,7 +230622,7 @@ impl BpyPropCollectionTarget for SetRepeatItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RepeatItem(pub Py<PyAny>);
 impl BpyStruct for RepeatItem {
     const PYTHON_TYPE: &'static str = "RepeatItem";
@@ -229467,7 +230682,7 @@ pub trait IsRepeatItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RepeatZoneViewerPathElem(pub Py<PyAny>);
 impl BpyStruct for RepeatZoneViewerPathElem {
     const PYTHON_TYPE: &'static str = "RepeatZoneViewerPathElem";
@@ -229562,7 +230777,7 @@ impl BpyPropCollectionTarget for SetRetimingKeyTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RetimingKey(pub Py<PyAny>);
 impl BpyStruct for RetimingKey {
     const PYTHON_TYPE: &'static str = "RetimingKey";
@@ -229616,7 +230831,7 @@ pub trait IsRetimingKey: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RetimingKeys(pub Py<PyAny>);
 impl BpyStruct for RetimingKeys {
     const PYTHON_TYPE: &'static str = "RetimingKeys";
@@ -229674,7 +230889,7 @@ pub trait IsRetimingKeys: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RigidBodyConstraint(pub Py<PyAny>);
 impl BpyStruct for RigidBodyConstraint {
     const PYTHON_TYPE: &'static str = "RigidBodyConstraint";
@@ -230278,7 +231493,7 @@ pub trait IsRigidBodyConstraint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RigidBodyObject(pub Py<PyAny>);
 impl BpyStruct for RigidBodyObject {
     const PYTHON_TYPE: &'static str = "RigidBodyObject";
@@ -230508,7 +231723,7 @@ pub trait IsRigidBodyObject: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct RigidBodyWorld(pub Py<PyAny>);
 impl BpyStruct for RigidBodyWorld {
     const PYTHON_TYPE: &'static str = "RigidBodyWorld";
@@ -230646,7 +231861,7 @@ pub trait IsRigidBodyWorld: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Rotation(pub Py<PyAny>);
 impl BpyStruct for Rotation {
     const PYTHON_TYPE: &'static str = "Rotation";
@@ -230679,7 +231894,7 @@ impl Rotation {
 pub trait IsRotation: IsKeyingSetInfo {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SPHFluidSettings(pub Py<PyAny>);
 impl BpyStruct for SPHFluidSettings {
     const PYTHON_TYPE: &'static str = "SPHFluidSettings";
@@ -230931,7 +232146,7 @@ pub trait IsSPHFluidSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Scaling(pub Py<PyAny>);
 impl BpyStruct for Scaling {
     const PYTHON_TYPE: &'static str = "Scaling";
@@ -231367,7 +232582,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Scene(pub Py<PyAny>);
 impl BpyStruct for Scene {
     const PYTHON_TYPE: &'static str = "Scene";
@@ -232077,7 +233292,7 @@ pub trait IsScene: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SceneDisplay(pub Py<PyAny>);
 impl BpyStruct for SceneDisplay {
     const PYTHON_TYPE: &'static str = "SceneDisplay";
@@ -232203,7 +233418,7 @@ pub trait IsSceneDisplay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SceneEEVEE(pub Py<PyAny>);
 impl BpyStruct for SceneEEVEE {
     const PYTHON_TYPE: &'static str = "SceneEEVEE";
@@ -232802,7 +234017,7 @@ pub trait IsSceneEEVEE: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SceneGpencil(pub Py<PyAny>);
 impl BpyStruct for SceneGpencil {
     const PYTHON_TYPE: &'static str = "SceneGpencil";
@@ -232878,7 +234093,7 @@ pub trait IsSceneGpencil: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SceneHydra(pub Py<PyAny>);
 impl BpyStruct for SceneHydra {
     const PYTHON_TYPE: &'static str = "SceneHydra";
@@ -232921,7 +234136,7 @@ pub trait IsSceneHydra: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SceneObjects(pub Py<PyAny>);
 impl BpyStruct for SceneObjects {
     const PYTHON_TYPE: &'static str = "SceneObjects";
@@ -233004,7 +234219,7 @@ impl BpyPropCollectionTarget for SetSceneRenderViewTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SceneRenderView(pub Py<PyAny>);
 impl BpyStruct for SceneRenderView {
     const PYTHON_TYPE: &'static str = "SceneRenderView";
@@ -233080,7 +234295,7 @@ pub trait IsSceneRenderView: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SceneStrip(pub Py<PyAny>);
 impl BpyStruct for SceneStrip {
     const PYTHON_TYPE: &'static str = "SceneStrip";
@@ -233341,7 +234556,7 @@ pub trait IsSceneStrip: IsStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Scopes(pub Py<PyAny>);
 impl BpyStruct for Scopes {
     const PYTHON_TYPE: &'static str = "Scopes";
@@ -233664,7 +234879,7 @@ impl BpyPropCollectionTarget for SetScreenTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Screen(pub Py<PyAny>);
 impl BpyStruct for Screen {
     const PYTHON_TYPE: &'static str = "Screen";
@@ -233859,7 +235074,7 @@ pub trait IsScreen: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ScrewModifier(pub Py<PyAny>);
 impl BpyStruct for ScrewModifier {
     const PYTHON_TYPE: &'static str = "ScrewModifier";
@@ -234088,7 +235303,7 @@ impl BpyPropCollectionTarget for SetScriptDirectoryTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ScriptDirectory(pub Py<PyAny>);
 impl BpyStruct for ScriptDirectory {
     const PYTHON_TYPE: &'static str = "ScriptDirectory";
@@ -234142,7 +235357,7 @@ pub trait IsScriptDirectory: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ScriptDirectoryCollection(pub Py<PyAny>);
 impl BpyStruct for ScriptDirectoryCollection {
     const PYTHON_TYPE: &'static str = "ScriptDirectoryCollection";
@@ -234174,7 +235389,7 @@ impl ScriptDirectoryCollection {
 pub trait IsScriptDirectoryCollection: BpyStruct {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Sculpt(pub Py<PyAny>);
 impl BpyStruct for Sculpt {
     const PYTHON_TYPE: &'static str = "Sculpt";
@@ -234549,7 +235764,7 @@ pub trait IsSculpt: IsPaint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SelectedUvElement(pub Py<PyAny>);
 impl BpyStruct for SelectedUvElement {
     const PYTHON_TYPE: &'static str = "SelectedUvElement";
@@ -234635,7 +235850,7 @@ impl BpyPropCollectionTarget for SetSelectionEntryTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SelectionEntry(pub Py<PyAny>);
 impl BpyStruct for SelectionEntry {
     const PYTHON_TYPE: &'static str = "SelectionEntry";
@@ -234730,7 +235945,7 @@ impl BpyPropCollectionTarget for SetSelectionSetTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SelectionSet(pub Py<PyAny>);
 impl BpyStruct for SelectionSet {
     const PYTHON_TYPE: &'static str = "SelectionSet";
@@ -234791,7 +236006,7 @@ pub trait IsSelectionSet: IsPropertyGroup {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SequenceEditor(pub Py<PyAny>);
 impl BpyStruct for SequenceEditor {
     const PYTHON_TYPE: &'static str = "SequenceEditor";
@@ -235053,7 +236268,7 @@ impl BpyPropCollectionTarget for SetSequenceTimelineChannelTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SequenceTimelineChannel(pub Py<PyAny>);
 impl BpyStruct for SequenceTimelineChannel {
     const PYTHON_TYPE: &'static str = "SequenceTimelineChannel";
@@ -235118,7 +236333,7 @@ pub trait IsSequenceTimelineChannel: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SequencerCacheOverlay(pub Py<PyAny>);
 impl BpyStruct for SequencerCacheOverlay {
     const PYTHON_TYPE: &'static str = "SequencerCacheOverlay";
@@ -235183,7 +236398,7 @@ pub trait IsSequencerCacheOverlay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SequencerCompositorModifierData(pub Py<PyAny>);
 impl BpyStruct for SequencerCompositorModifierData {
     const PYTHON_TYPE: &'static str = "SequencerCompositorModifierData";
@@ -235238,7 +236453,7 @@ pub trait IsSequencerCompositorModifierData: IsStripModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SequencerPreviewOverlay(pub Py<PyAny>);
 impl BpyStruct for SequencerPreviewOverlay {
     const PYTHON_TYPE: &'static str = "SequencerPreviewOverlay";
@@ -235336,7 +236551,7 @@ pub trait IsSequencerPreviewOverlay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SequencerTimelineOverlay(pub Py<PyAny>);
 impl BpyStruct for SequencerTimelineOverlay {
     const PYTHON_TYPE: &'static str = "SequencerTimelineOverlay";
@@ -235489,7 +236704,7 @@ pub trait IsSequencerTimelineOverlay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SequencerTonemapModifierData(pub Py<PyAny>);
 impl BpyStruct for SequencerTonemapModifierData {
     const PYTHON_TYPE: &'static str = "SequencerTonemapModifierData";
@@ -235621,7 +236836,7 @@ pub trait IsSequencerTonemapModifierData: IsStripModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SequencerToolSettings(pub Py<PyAny>);
 impl BpyStruct for SequencerToolSettings {
     const PYTHON_TYPE: &'static str = "SequencerToolSettings";
@@ -235911,7 +237126,7 @@ impl BpyPropCollectionTarget for SetShaderFxTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFx(pub Py<PyAny>);
 impl BpyStruct for ShaderFx {
     const PYTHON_TYPE: &'static str = "ShaderFx";
@@ -236095,7 +237310,7 @@ impl<'py> FromPyObject<'py> for SomeShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFxBlur(pub Py<PyAny>);
 impl BpyStruct for ShaderFxBlur {
     const PYTHON_TYPE: &'static str = "ShaderFxBlur";
@@ -236172,7 +237387,7 @@ pub trait IsShaderFxBlur: IsShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFxColorize(pub Py<PyAny>);
 impl BpyStruct for ShaderFxColorize {
     const PYTHON_TYPE: &'static str = "ShaderFxColorize";
@@ -236249,7 +237464,7 @@ pub trait IsShaderFxColorize: IsShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFxFlip(pub Py<PyAny>);
 impl BpyStruct for ShaderFxFlip {
     const PYTHON_TYPE: &'static str = "ShaderFxFlip";
@@ -236304,7 +237519,7 @@ pub trait IsShaderFxFlip: IsShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFxGlow(pub Py<PyAny>);
 impl BpyStruct for ShaderFxGlow {
     const PYTHON_TYPE: &'static str = "ShaderFxGlow";
@@ -236447,7 +237662,7 @@ pub trait IsShaderFxGlow: IsShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFxPixel(pub Py<PyAny>);
 impl BpyStruct for ShaderFxPixel {
     const PYTHON_TYPE: &'static str = "ShaderFxPixel";
@@ -236502,7 +237717,7 @@ pub trait IsShaderFxPixel: IsShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFxRim(pub Py<PyAny>);
 impl BpyStruct for ShaderFxRim {
     const PYTHON_TYPE: &'static str = "ShaderFxRim";
@@ -236601,7 +237816,7 @@ pub trait IsShaderFxRim: IsShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFxShadow(pub Py<PyAny>);
 impl BpyStruct for ShaderFxShadow {
     const PYTHON_TYPE: &'static str = "ShaderFxShadow";
@@ -236777,7 +237992,7 @@ pub trait IsShaderFxShadow: IsShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFxSwirl(pub Py<PyAny>);
 impl BpyStruct for ShaderFxSwirl {
     const PYTHON_TYPE: &'static str = "ShaderFxSwirl";
@@ -236854,7 +238069,7 @@ pub trait IsShaderFxSwirl: IsShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderFxWave(pub Py<PyAny>);
 impl BpyStruct for ShaderFxWave {
     const PYTHON_TYPE: &'static str = "ShaderFxWave";
@@ -236931,7 +238146,7 @@ pub trait IsShaderFxWave: IsShaderFx {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNode(pub Py<PyAny>);
 impl BpyStruct for ShaderNode {
     const PYTHON_TYPE: &'static str = "ShaderNode";
@@ -237702,7 +238917,7 @@ impl<'py> FromPyObject<'py> for SomeShaderNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeAddShader(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeAddShader {
     const PYTHON_TYPE: &'static str = "ShaderNodeAddShader";
@@ -237765,7 +238980,7 @@ impl IndexedNodeSocket for ShaderNodeAddShaderOutputNodeSocketShader {
 impl HasInputSocket<ShaderNodeAddShaderInputNodeSocketShader> for ShaderNodeAddShader {}
 impl HasOutputSocket<ShaderNodeAddShaderOutputNodeSocketShader> for ShaderNodeAddShader {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeAmbientOcclusion(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeAmbientOcclusion {
     const PYTHON_TYPE: &'static str = "ShaderNodeAmbientOcclusion";
@@ -237898,7 +239113,7 @@ impl HasInputSocket<ShaderNodeAmbientOcclusionInputNodeSocketVector> for ShaderN
 impl HasOutputSocket<ShaderNodeAmbientOcclusionOutputNodeSocketColor> for ShaderNodeAmbientOcclusion {}
 impl HasOutputSocket<ShaderNodeAmbientOcclusionOutputNodeSocketFloat> for ShaderNodeAmbientOcclusion {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeAttribute(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeAttribute {
     const PYTHON_TYPE: &'static str = "ShaderNodeAttribute";
@@ -237996,7 +239211,7 @@ impl HasOutputSocket<ShaderNodeAttributeOutputNodeSocketColor> for ShaderNodeAtt
 impl HasOutputSocket<ShaderNodeAttributeOutputNodeSocketVector> for ShaderNodeAttribute {}
 impl HasOutputSocket<ShaderNodeAttributeOutputNodeSocketFloat> for ShaderNodeAttribute {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBackground(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBackground {
     const PYTHON_TYPE: &'static str = "ShaderNodeBackground";
@@ -238072,7 +239287,7 @@ impl HasInputSocket<ShaderNodeBackgroundInputNodeSocketColor> for ShaderNodeBack
 impl HasInputSocket<ShaderNodeBackgroundInputNodeSocketFloat> for ShaderNodeBackground {}
 impl HasOutputSocket<ShaderNodeBackgroundOutputNodeSocketShader> for ShaderNodeBackground {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBevel(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBevel {
     const PYTHON_TYPE: &'static str = "ShaderNodeBevel";
@@ -238157,7 +239372,7 @@ impl HasInputSocket<ShaderNodeBevelInputNodeSocketFloat> for ShaderNodeBevel {}
 impl HasInputSocket<ShaderNodeBevelInputNodeSocketVector> for ShaderNodeBevel {}
 impl HasOutputSocket<ShaderNodeBevelOutputNodeSocketVector> for ShaderNodeBevel {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBlackbody(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBlackbody {
     const PYTHON_TYPE: &'static str = "ShaderNodeBlackbody";
@@ -238218,7 +239433,7 @@ impl IndexedNodeSocket for ShaderNodeBlackbodyOutputNodeSocketColor {
 impl HasInputSocket<ShaderNodeBlackbodyInputNodeSocketFloatColorTemperature> for ShaderNodeBlackbody {}
 impl HasOutputSocket<ShaderNodeBlackbodyOutputNodeSocketColor> for ShaderNodeBlackbody {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBrightContrast(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBrightContrast {
     const PYTHON_TYPE: &'static str = "ShaderNodeBrightContrast";
@@ -238294,7 +239509,7 @@ impl HasInputSocket<ShaderNodeBrightContrastInputNodeSocketColor> for ShaderNode
 impl HasInputSocket<ShaderNodeBrightContrastInputNodeSocketFloat> for ShaderNodeBrightContrast {}
 impl HasOutputSocket<ShaderNodeBrightContrastOutputNodeSocketColor> for ShaderNodeBrightContrast {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfAnisotropic(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfAnisotropic {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfAnisotropic";
@@ -238411,7 +239626,7 @@ impl HasInputSocket<ShaderNodeBsdfAnisotropicInputNodeSocketFloat> for ShaderNod
 impl HasInputSocket<ShaderNodeBsdfAnisotropicInputNodeSocketVector> for ShaderNodeBsdfAnisotropic {}
 impl HasOutputSocket<ShaderNodeBsdfAnisotropicOutputNodeSocketShader> for ShaderNodeBsdfAnisotropic {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfDiffuse(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfDiffuse {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfDiffuse";
@@ -238511,7 +239726,7 @@ impl HasInputSocket<ShaderNodeBsdfDiffuseInputNodeSocketVector> for ShaderNodeBs
 impl HasInputSocket<ShaderNodeBsdfDiffuseInputNodeSocketFloat> for ShaderNodeBsdfDiffuse {}
 impl HasOutputSocket<ShaderNodeBsdfDiffuseOutputNodeSocketShader> for ShaderNodeBsdfDiffuse {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfGlass(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfGlass {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfGlass";
@@ -238639,7 +239854,7 @@ impl HasInputSocket<ShaderNodeBsdfGlassInputNodeSocketVector> for ShaderNodeBsdf
 impl HasInputSocket<ShaderNodeBsdfGlassInputNodeSocketFloatWavelength> for ShaderNodeBsdfGlass {}
 impl HasOutputSocket<ShaderNodeBsdfGlassOutputNodeSocketShader> for ShaderNodeBsdfGlass {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfHair(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfHair {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfHair";
@@ -238765,7 +239980,7 @@ impl HasInputSocket<ShaderNodeBsdfHairInputNodeSocketVector> for ShaderNodeBsdfH
 impl HasInputSocket<ShaderNodeBsdfHairInputNodeSocketFloat> for ShaderNodeBsdfHair {}
 impl HasOutputSocket<ShaderNodeBsdfHairOutputNodeSocketShader> for ShaderNodeBsdfHair {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfHairPrincipled(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfHairPrincipled {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfHairPrincipled";
@@ -238926,7 +240141,7 @@ impl HasInputSocket<ShaderNodeBsdfHairPrincipledInputNodeSocketFloat> for Shader
 impl HasInputSocket<ShaderNodeBsdfHairPrincipledInputNodeSocketFloatAngle> for ShaderNodeBsdfHairPrincipled {}
 impl HasOutputSocket<ShaderNodeBsdfHairPrincipledOutputNodeSocketShader> for ShaderNodeBsdfHairPrincipled {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfMetallic(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfMetallic {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfMetallic";
@@ -239075,7 +240290,7 @@ impl HasInputSocket<ShaderNodeBsdfMetallicInputNodeSocketFloat> for ShaderNodeBs
 impl HasInputSocket<ShaderNodeBsdfMetallicInputNodeSocketFloatWavelength> for ShaderNodeBsdfMetallic {}
 impl HasOutputSocket<ShaderNodeBsdfMetallicOutputNodeSocketShader> for ShaderNodeBsdfMetallic {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfPrincipled(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfPrincipled {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfPrincipled";
@@ -239273,7 +240488,7 @@ impl HasInputSocket<ShaderNodeBsdfPrincipledInputNodeSocketFloatDistance> for Sh
 impl HasInputSocket<ShaderNodeBsdfPrincipledInputNodeSocketFloatWavelength> for ShaderNodeBsdfPrincipled {}
 impl HasOutputSocket<ShaderNodeBsdfPrincipledOutputNodeSocketShader> for ShaderNodeBsdfPrincipled {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfRayPortal(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfRayPortal {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfRayPortal";
@@ -239362,7 +240577,7 @@ impl HasInputSocket<ShaderNodeBsdfRayPortalInputNodeSocketVector> for ShaderNode
 impl HasInputSocket<ShaderNodeBsdfRayPortalInputNodeSocketFloat> for ShaderNodeBsdfRayPortal {}
 impl HasOutputSocket<ShaderNodeBsdfRayPortalOutputNodeSocketShader> for ShaderNodeBsdfRayPortal {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfRefraction(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfRefraction {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfRefraction";
@@ -239475,7 +240690,7 @@ impl HasInputSocket<ShaderNodeBsdfRefractionInputNodeSocketFloat> for ShaderNode
 impl HasInputSocket<ShaderNodeBsdfRefractionInputNodeSocketVector> for ShaderNodeBsdfRefraction {}
 impl HasOutputSocket<ShaderNodeBsdfRefractionOutputNodeSocketShader> for ShaderNodeBsdfRefraction {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfSheen(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfSheen {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfSheen";
@@ -239586,7 +240801,7 @@ impl HasInputSocket<ShaderNodeBsdfSheenInputNodeSocketVector> for ShaderNodeBsdf
 impl HasInputSocket<ShaderNodeBsdfSheenInputNodeSocketFloat> for ShaderNodeBsdfSheen {}
 impl HasOutputSocket<ShaderNodeBsdfSheenOutputNodeSocketShader> for ShaderNodeBsdfSheen {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfToon(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfToon {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfToon";
@@ -239699,7 +240914,7 @@ impl HasInputSocket<ShaderNodeBsdfToonInputNodeSocketVector> for ShaderNodeBsdfT
 impl HasInputSocket<ShaderNodeBsdfToonInputNodeSocketFloat> for ShaderNodeBsdfToon {}
 impl HasOutputSocket<ShaderNodeBsdfToonOutputNodeSocketShader> for ShaderNodeBsdfToon {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfTranslucent(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfTranslucent {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfTranslucent";
@@ -239786,7 +241001,7 @@ impl HasInputSocket<ShaderNodeBsdfTranslucentInputNodeSocketVector> for ShaderNo
 impl HasInputSocket<ShaderNodeBsdfTranslucentInputNodeSocketFloat> for ShaderNodeBsdfTranslucent {}
 impl HasOutputSocket<ShaderNodeBsdfTranslucentOutputNodeSocketShader> for ShaderNodeBsdfTranslucent {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfTransparent(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBsdfTransparent {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfTransparent";
@@ -239860,7 +241075,7 @@ impl HasInputSocket<ShaderNodeBsdfTransparentInputNodeSocketColor> for ShaderNod
 impl HasInputSocket<ShaderNodeBsdfTransparentInputNodeSocketFloat> for ShaderNodeBsdfTransparent {}
 impl HasOutputSocket<ShaderNodeBsdfTransparentOutputNodeSocketShader> for ShaderNodeBsdfTransparent {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeBump(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeBump {
     const PYTHON_TYPE: &'static str = "ShaderNodeBump";
@@ -239962,7 +241177,7 @@ impl HasInputSocket<ShaderNodeBumpInputNodeSocketFloat> for ShaderNodeBump {}
 impl HasInputSocket<ShaderNodeBumpInputNodeSocketVector> for ShaderNodeBump {}
 impl HasOutputSocket<ShaderNodeBumpOutputNodeSocketVector> for ShaderNodeBump {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeCameraData(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeCameraData {
     const PYTHON_TYPE: &'static str = "ShaderNodeCameraData";
@@ -240025,7 +241240,7 @@ impl IndexedNodeSocket for ShaderNodeCameraDataOutputNodeSocketFloat {
 impl HasOutputSocket<ShaderNodeCameraDataOutputNodeSocketVector> for ShaderNodeCameraData {}
 impl HasOutputSocket<ShaderNodeCameraDataOutputNodeSocketFloat> for ShaderNodeCameraData {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeClamp(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeClamp {
     const PYTHON_TYPE: &'static str = "ShaderNodeClamp";
@@ -240101,7 +241316,7 @@ impl IndexedNodeSocket for ShaderNodeClampOutputNodeSocketFloat {
 impl HasInputSocket<ShaderNodeClampInputNodeSocketFloat> for ShaderNodeClamp {}
 impl HasOutputSocket<ShaderNodeClampOutputNodeSocketFloat> for ShaderNodeClamp {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeCombineColor(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeCombineColor {
     const PYTHON_TYPE: &'static str = "ShaderNodeCombineColor";
@@ -240177,7 +241392,7 @@ impl IndexedNodeSocket for ShaderNodeCombineColorOutputNodeSocketColor {
 impl HasInputSocket<ShaderNodeCombineColorInputNodeSocketFloatFactor> for ShaderNodeCombineColor {}
 impl HasOutputSocket<ShaderNodeCombineColorOutputNodeSocketColor> for ShaderNodeCombineColor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeCombineXYZ(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeCombineXYZ {
     const PYTHON_TYPE: &'static str = "ShaderNodeCombineXYZ";
@@ -240242,7 +241457,7 @@ impl IndexedNodeSocket for ShaderNodeCombineXYZOutputNodeSocketVector {
 impl HasInputSocket<ShaderNodeCombineXYZInputNodeSocketFloat> for ShaderNodeCombineXYZ {}
 impl HasOutputSocket<ShaderNodeCombineXYZOutputNodeSocketVector> for ShaderNodeCombineXYZ {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeCustomGroup(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeCustomGroup {
     const PYTHON_TYPE: &'static str = "ShaderNodeCustomGroup";
@@ -240288,7 +241503,7 @@ pub trait IsShaderNodeCustomGroup: IsShaderNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeDisplacement(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeDisplacement {
     const PYTHON_TYPE: &'static str = "ShaderNodeDisplacement";
@@ -240377,7 +241592,7 @@ impl HasInputSocket<ShaderNodeDisplacementInputNodeSocketFloat> for ShaderNodeDi
 impl HasInputSocket<ShaderNodeDisplacementInputNodeSocketVector> for ShaderNodeDisplacement {}
 impl HasOutputSocket<ShaderNodeDisplacementOutputNodeSocketVector> for ShaderNodeDisplacement {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeEeveeSpecular(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeEeveeSpecular {
     const PYTHON_TYPE: &'static str = "ShaderNodeEeveeSpecular";
@@ -240489,7 +241704,7 @@ impl HasInputSocket<ShaderNodeEeveeSpecularInputNodeSocketVector> for ShaderNode
 impl HasInputSocket<ShaderNodeEeveeSpecularInputNodeSocketFloat> for ShaderNodeEeveeSpecular {}
 impl HasOutputSocket<ShaderNodeEeveeSpecularOutputNodeSocketShader> for ShaderNodeEeveeSpecular {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeEmission(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeEmission {
     const PYTHON_TYPE: &'static str = "ShaderNodeEmission";
@@ -240565,7 +241780,7 @@ impl HasInputSocket<ShaderNodeEmissionInputNodeSocketColor> for ShaderNodeEmissi
 impl HasInputSocket<ShaderNodeEmissionInputNodeSocketFloat> for ShaderNodeEmission {}
 impl HasOutputSocket<ShaderNodeEmissionOutputNodeSocketShader> for ShaderNodeEmission {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeFloatCurve(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeFloatCurve {
     const PYTHON_TYPE: &'static str = "ShaderNodeFloatCurve";
@@ -240645,7 +241860,7 @@ impl HasInputSocket<ShaderNodeFloatCurveInputNodeSocketFloatFactor> for ShaderNo
 impl HasInputSocket<ShaderNodeFloatCurveInputNodeSocketFloat> for ShaderNodeFloatCurve {}
 impl HasOutputSocket<ShaderNodeFloatCurveOutputNodeSocketFloat> for ShaderNodeFloatCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeFresnel(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeFresnel {
     const PYTHON_TYPE: &'static str = "ShaderNodeFresnel";
@@ -240719,7 +241934,7 @@ impl HasInputSocket<ShaderNodeFresnelInputNodeSocketFloat> for ShaderNodeFresnel
 impl HasInputSocket<ShaderNodeFresnelInputNodeSocketVector> for ShaderNodeFresnel {}
 impl HasOutputSocket<ShaderNodeFresnelOutputNodeSocketFloat> for ShaderNodeFresnel {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeGamma(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeGamma {
     const PYTHON_TYPE: &'static str = "ShaderNodeGamma";
@@ -240793,7 +242008,7 @@ impl HasInputSocket<ShaderNodeGammaInputNodeSocketColor> for ShaderNodeGamma {}
 impl HasInputSocket<ShaderNodeGammaInputNodeSocketFloat> for ShaderNodeGamma {}
 impl HasOutputSocket<ShaderNodeGammaOutputNodeSocketColor> for ShaderNodeGamma {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeGroup(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeGroup {
     const PYTHON_TYPE: &'static str = "ShaderNodeGroup";
@@ -240839,7 +242054,7 @@ pub trait IsShaderNodeGroup: IsShaderNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeHairInfo(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeHairInfo {
     const PYTHON_TYPE: &'static str = "ShaderNodeHairInfo";
@@ -240908,7 +242123,7 @@ impl IndexedNodeSocket for ShaderNodeHairInfoOutputNodeSocketVector {
 impl HasOutputSocket<ShaderNodeHairInfoOutputNodeSocketFloat> for ShaderNodeHairInfo {}
 impl HasOutputSocket<ShaderNodeHairInfoOutputNodeSocketVector> for ShaderNodeHairInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeHoldout(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeHoldout {
     const PYTHON_TYPE: &'static str = "ShaderNodeHoldout";
@@ -240969,7 +242184,7 @@ impl IndexedNodeSocket for ShaderNodeHoldoutOutputNodeSocketShader {
 impl HasInputSocket<ShaderNodeHoldoutInputNodeSocketFloat> for ShaderNodeHoldout {}
 impl HasOutputSocket<ShaderNodeHoldoutOutputNodeSocketShader> for ShaderNodeHoldout {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeHueSaturation(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeHueSaturation {
     const PYTHON_TYPE: &'static str = "ShaderNodeHueSaturation";
@@ -241060,7 +242275,7 @@ impl HasInputSocket<ShaderNodeHueSaturationInputNodeSocketFloatFactor> for Shade
 impl HasInputSocket<ShaderNodeHueSaturationInputNodeSocketColor> for ShaderNodeHueSaturation {}
 impl HasOutputSocket<ShaderNodeHueSaturationOutputNodeSocketColor> for ShaderNodeHueSaturation {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeInvert(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeInvert {
     const PYTHON_TYPE: &'static str = "ShaderNodeInvert";
@@ -241134,7 +242349,7 @@ impl HasInputSocket<ShaderNodeInvertInputNodeSocketFloatFactor> for ShaderNodeIn
 impl HasInputSocket<ShaderNodeInvertInputNodeSocketColor> for ShaderNodeInvert {}
 impl HasOutputSocket<ShaderNodeInvertOutputNodeSocketColor> for ShaderNodeInvert {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeLayerWeight(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeLayerWeight {
     const PYTHON_TYPE: &'static str = "ShaderNodeLayerWeight";
@@ -241210,7 +242425,7 @@ impl HasInputSocket<ShaderNodeLayerWeightInputNodeSocketFloat> for ShaderNodeLay
 impl HasInputSocket<ShaderNodeLayerWeightInputNodeSocketVector> for ShaderNodeLayerWeight {}
 impl HasOutputSocket<ShaderNodeLayerWeightOutputNodeSocketFloat> for ShaderNodeLayerWeight {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeLightFalloff(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeLightFalloff {
     const PYTHON_TYPE: &'static str = "ShaderNodeLightFalloff";
@@ -241277,7 +242492,7 @@ impl IndexedNodeSocket for ShaderNodeLightFalloffOutputNodeSocketFloat {
 impl HasInputSocket<ShaderNodeLightFalloffInputNodeSocketFloat> for ShaderNodeLightFalloff {}
 impl HasOutputSocket<ShaderNodeLightFalloffOutputNodeSocketFloat> for ShaderNodeLightFalloff {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeLightPath(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeLightPath {
     const PYTHON_TYPE: &'static str = "ShaderNodeLightPath";
@@ -241353,7 +242568,7 @@ impl IndexedNodeSocket for ShaderNodeLightPathOutputNodeSocketFloat {
 }
 impl HasOutputSocket<ShaderNodeLightPathOutputNodeSocketFloat> for ShaderNodeLightPath {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeMapRange(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeMapRange {
     const PYTHON_TYPE: &'static str = "ShaderNodeMapRange";
@@ -241493,7 +242708,7 @@ impl HasInputSocket<ShaderNodeMapRangeInputNodeSocketVector> for ShaderNodeMapRa
 impl HasOutputSocket<ShaderNodeMapRangeOutputNodeSocketFloat> for ShaderNodeMapRange {}
 impl HasOutputSocket<ShaderNodeMapRangeOutputNodeSocketVector> for ShaderNodeMapRange {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeMapping(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeMapping {
     const PYTHON_TYPE: &'static str = "ShaderNodeMapping";
@@ -241604,7 +242819,7 @@ impl HasInputSocket<ShaderNodeMappingInputNodeSocketVectorEuler> for ShaderNodeM
 impl HasInputSocket<ShaderNodeMappingInputNodeSocketVectorXYZ> for ShaderNodeMapping {}
 impl HasOutputSocket<ShaderNodeMappingOutputNodeSocketVector> for ShaderNodeMapping {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeMath(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeMath {
     const PYTHON_TYPE: &'static str = "ShaderNodeMath";
@@ -241691,7 +242906,7 @@ impl IndexedNodeSocket for ShaderNodeMathOutputNodeSocketFloat {
 impl HasInputSocket<ShaderNodeMathInputNodeSocketFloat> for ShaderNodeMath {}
 impl HasOutputSocket<ShaderNodeMathOutputNodeSocketFloat> for ShaderNodeMath {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeMix(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeMix {
     const PYTHON_TYPE: &'static str = "ShaderNodeMix";
@@ -241919,7 +243134,7 @@ impl HasOutputSocket<ShaderNodeMixOutputNodeSocketVector> for ShaderNodeMix {}
 impl HasOutputSocket<ShaderNodeMixOutputNodeSocketColor> for ShaderNodeMix {}
 impl HasOutputSocket<ShaderNodeMixOutputNodeSocketRotation> for ShaderNodeMix {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeMixRGB(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeMixRGB {
     const PYTHON_TYPE: &'static str = "ShaderNodeMixRGB";
@@ -242028,7 +243243,7 @@ impl HasInputSocket<ShaderNodeMixRGBInputNodeSocketFloatFactor> for ShaderNodeMi
 impl HasInputSocket<ShaderNodeMixRGBInputNodeSocketColor> for ShaderNodeMixRGB {}
 impl HasOutputSocket<ShaderNodeMixRGBOutputNodeSocketColor> for ShaderNodeMixRGB {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeMixShader(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeMixShader {
     const PYTHON_TYPE: &'static str = "ShaderNodeMixShader";
@@ -242104,7 +243319,7 @@ impl HasInputSocket<ShaderNodeMixShaderInputNodeSocketFloatFactor> for ShaderNod
 impl HasInputSocket<ShaderNodeMixShaderInputNodeSocketShader> for ShaderNodeMixShader {}
 impl HasOutputSocket<ShaderNodeMixShaderOutputNodeSocketShader> for ShaderNodeMixShader {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeNewGeometry(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeNewGeometry {
     const PYTHON_TYPE: &'static str = "ShaderNodeNewGeometry";
@@ -242179,7 +243394,7 @@ impl IndexedNodeSocket for ShaderNodeNewGeometryOutputNodeSocketFloat {
 impl HasOutputSocket<ShaderNodeNewGeometryOutputNodeSocketVector> for ShaderNodeNewGeometry {}
 impl HasOutputSocket<ShaderNodeNewGeometryOutputNodeSocketFloat> for ShaderNodeNewGeometry {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeNormal(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeNormal {
     const PYTHON_TYPE: &'static str = "ShaderNodeNormal";
@@ -242253,7 +243468,7 @@ impl HasInputSocket<ShaderNodeNormalInputNodeSocketVectorDirection> for ShaderNo
 impl HasOutputSocket<ShaderNodeNormalOutputNodeSocketVectorDirection> for ShaderNodeNormal {}
 impl HasOutputSocket<ShaderNodeNormalOutputNodeSocketFloat> for ShaderNodeNormal {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeNormalMap(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeNormalMap {
     const PYTHON_TYPE: &'static str = "ShaderNodeNormalMap";
@@ -242349,7 +243564,7 @@ impl HasInputSocket<ShaderNodeNormalMapInputNodeSocketFloat> for ShaderNodeNorma
 impl HasInputSocket<ShaderNodeNormalMapInputNodeSocketColor> for ShaderNodeNormalMap {}
 impl HasOutputSocket<ShaderNodeNormalMapOutputNodeSocketVector> for ShaderNodeNormalMap {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeObjectInfo(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeObjectInfo {
     const PYTHON_TYPE: &'static str = "ShaderNodeObjectInfo";
@@ -242429,7 +243644,7 @@ impl HasOutputSocket<ShaderNodeObjectInfoOutputNodeSocketVector> for ShaderNodeO
 impl HasOutputSocket<ShaderNodeObjectInfoOutputNodeSocketColor> for ShaderNodeObjectInfo {}
 impl HasOutputSocket<ShaderNodeObjectInfoOutputNodeSocketFloat> for ShaderNodeObjectInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeOutputAOV(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeOutputAOV {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputAOV";
@@ -242501,7 +243716,7 @@ impl IndexedNodeSocket for ShaderNodeOutputAOVInputNodeSocketFloat {
 impl HasInputSocket<ShaderNodeOutputAOVInputNodeSocketColor> for ShaderNodeOutputAOV {}
 impl HasInputSocket<ShaderNodeOutputAOVInputNodeSocketFloat> for ShaderNodeOutputAOV {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeOutputLight(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeOutputLight {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputLight";
@@ -242571,7 +243786,7 @@ impl IndexedNodeSocket for ShaderNodeOutputLightInputNodeSocketShader {
 }
 impl HasInputSocket<ShaderNodeOutputLightInputNodeSocketShader> for ShaderNodeOutputLight {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeOutputLineStyle(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeOutputLineStyle {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputLineStyle";
@@ -242691,7 +243906,7 @@ impl IndexedNodeSocket for ShaderNodeOutputLineStyleInputNodeSocketFloatFactor {
 impl HasInputSocket<ShaderNodeOutputLineStyleInputNodeSocketColor> for ShaderNodeOutputLineStyle {}
 impl HasInputSocket<ShaderNodeOutputLineStyleInputNodeSocketFloatFactor> for ShaderNodeOutputLineStyle {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeOutputMaterial(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeOutputMaterial {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputMaterial";
@@ -242789,7 +244004,7 @@ impl HasInputSocket<ShaderNodeOutputMaterialInputNodeSocketShader> for ShaderNod
 impl HasInputSocket<ShaderNodeOutputMaterialInputNodeSocketVector> for ShaderNodeOutputMaterial {}
 impl HasInputSocket<ShaderNodeOutputMaterialInputNodeSocketFloat> for ShaderNodeOutputMaterial {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeOutputWorld(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeOutputWorld {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputWorld";
@@ -242861,7 +244076,7 @@ impl IndexedNodeSocket for ShaderNodeOutputWorldInputNodeSocketShader {
 }
 impl HasInputSocket<ShaderNodeOutputWorldInputNodeSocketShader> for ShaderNodeOutputWorld {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeParticleInfo(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeParticleInfo {
     const PYTHON_TYPE: &'static str = "ShaderNodeParticleInfo";
@@ -242934,7 +244149,7 @@ impl IndexedNodeSocket for ShaderNodeParticleInfoOutputNodeSocketVector {
 impl HasOutputSocket<ShaderNodeParticleInfoOutputNodeSocketFloat> for ShaderNodeParticleInfo {}
 impl HasOutputSocket<ShaderNodeParticleInfoOutputNodeSocketVector> for ShaderNodeParticleInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodePointInfo(pub Py<PyAny>);
 impl BpyStruct for ShaderNodePointInfo {
     const PYTHON_TYPE: &'static str = "ShaderNodePointInfo";
@@ -242997,7 +244212,7 @@ impl IndexedNodeSocket for ShaderNodePointInfoOutputNodeSocketFloat {
 impl HasOutputSocket<ShaderNodePointInfoOutputNodeSocketVector> for ShaderNodePointInfo {}
 impl HasOutputSocket<ShaderNodePointInfoOutputNodeSocketFloat> for ShaderNodePointInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeRGB(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeRGB {
     const PYTHON_TYPE: &'static str = "ShaderNodeRGB";
@@ -243045,7 +244260,7 @@ impl IndexedNodeSocket for ShaderNodeRGBOutputNodeSocketColor {
 }
 impl HasOutputSocket<ShaderNodeRGBOutputNodeSocketColor> for ShaderNodeRGB {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeRGBCurve(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeRGBCurve {
     const PYTHON_TYPE: &'static str = "ShaderNodeRGBCurve";
@@ -243125,7 +244340,7 @@ impl HasInputSocket<ShaderNodeRGBCurveInputNodeSocketFloatFactor> for ShaderNode
 impl HasInputSocket<ShaderNodeRGBCurveInputNodeSocketColor> for ShaderNodeRGBCurve {}
 impl HasOutputSocket<ShaderNodeRGBCurveOutputNodeSocketColor> for ShaderNodeRGBCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeRGBToBW(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeRGBToBW {
     const PYTHON_TYPE: &'static str = "ShaderNodeRGBToBW";
@@ -243186,7 +244401,7 @@ impl IndexedNodeSocket for ShaderNodeRGBToBWOutputNodeSocketFloat {
 impl HasInputSocket<ShaderNodeRGBToBWInputNodeSocketColor> for ShaderNodeRGBToBW {}
 impl HasOutputSocket<ShaderNodeRGBToBWOutputNodeSocketFloat> for ShaderNodeRGBToBW {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeRadialTiling(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeRadialTiling {
     const PYTHON_TYPE: &'static str = "ShaderNodeRadialTiling";
@@ -243301,7 +244516,7 @@ impl HasInputSocket<ShaderNodeRadialTilingInputNodeSocketFloatFactor> for Shader
 impl HasOutputSocket<ShaderNodeRadialTilingOutputNodeSocketVector> for ShaderNodeRadialTiling {}
 impl HasOutputSocket<ShaderNodeRadialTilingOutputNodeSocketFloat> for ShaderNodeRadialTiling {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeScript(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeScript {
     const PYTHON_TYPE: &'static str = "ShaderNodeScript";
@@ -243402,7 +244617,7 @@ pub trait IsShaderNodeScript: IsShaderNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeSeparateColor(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeSeparateColor {
     const PYTHON_TYPE: &'static str = "ShaderNodeSeparateColor";
@@ -243478,7 +244693,7 @@ impl IndexedNodeSocket for ShaderNodeSeparateColorOutputNodeSocketFloat {
 impl HasInputSocket<ShaderNodeSeparateColorInputNodeSocketColor> for ShaderNodeSeparateColor {}
 impl HasOutputSocket<ShaderNodeSeparateColorOutputNodeSocketFloat> for ShaderNodeSeparateColor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeSeparateXYZ(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeSeparateXYZ {
     const PYTHON_TYPE: &'static str = "ShaderNodeSeparateXYZ";
@@ -243543,7 +244758,7 @@ impl IndexedNodeSocket for ShaderNodeSeparateXYZOutputNodeSocketFloat {
 impl HasInputSocket<ShaderNodeSeparateXYZInputNodeSocketVector> for ShaderNodeSeparateXYZ {}
 impl HasOutputSocket<ShaderNodeSeparateXYZOutputNodeSocketFloat> for ShaderNodeSeparateXYZ {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeShaderToRGB(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeShaderToRGB {
     const PYTHON_TYPE: &'static str = "ShaderNodeShaderToRGB";
@@ -243617,7 +244832,7 @@ impl HasInputSocket<ShaderNodeShaderToRGBInputNodeSocketShader> for ShaderNodeSh
 impl HasOutputSocket<ShaderNodeShaderToRGBOutputNodeSocketColor> for ShaderNodeShaderToRGB {}
 impl HasOutputSocket<ShaderNodeShaderToRGBOutputNodeSocketFloat> for ShaderNodeShaderToRGB {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeSqueeze(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeSqueeze {
     const PYTHON_TYPE: &'static str = "ShaderNodeSqueeze";
@@ -243682,7 +244897,7 @@ impl IndexedNodeSocket for ShaderNodeSqueezeOutputNodeSocketFloat {
 impl HasInputSocket<ShaderNodeSqueezeInputNodeSocketFloat> for ShaderNodeSqueeze {}
 impl HasOutputSocket<ShaderNodeSqueezeOutputNodeSocketFloat> for ShaderNodeSqueeze {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeSubsurfaceScattering(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeSubsurfaceScattering {
     const PYTHON_TYPE: &'static str = "ShaderNodeSubsurfaceScattering";
@@ -243801,7 +245016,7 @@ impl HasInputSocket<ShaderNodeSubsurfaceScatteringInputNodeSocketVector> for Sha
 impl HasInputSocket<ShaderNodeSubsurfaceScatteringInputNodeSocketFloatFactor> for ShaderNodeSubsurfaceScattering {}
 impl HasOutputSocket<ShaderNodeSubsurfaceScatteringOutputNodeSocketShader> for ShaderNodeSubsurfaceScattering {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTangent(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTangent {
     const PYTHON_TYPE: &'static str = "ShaderNodeTangent";
@@ -243882,7 +245097,7 @@ impl IndexedNodeSocket for ShaderNodeTangentOutputNodeSocketVector {
 }
 impl HasOutputSocket<ShaderNodeTangentOutputNodeSocketVector> for ShaderNodeTangent {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexBrick(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexBrick {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexBrick";
@@ -244052,7 +245267,7 @@ impl HasInputSocket<ShaderNodeTexBrickInputNodeSocketFloat> for ShaderNodeTexBri
 impl HasOutputSocket<ShaderNodeTexBrickOutputNodeSocketColor> for ShaderNodeTexBrick {}
 impl HasOutputSocket<ShaderNodeTexBrickOutputNodeSocketFloat> for ShaderNodeTexBrick {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexChecker(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexChecker {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexChecker";
@@ -244166,7 +245381,7 @@ impl HasInputSocket<ShaderNodeTexCheckerInputNodeSocketFloat> for ShaderNodeTexC
 impl HasOutputSocket<ShaderNodeTexCheckerOutputNodeSocketColor> for ShaderNodeTexChecker {}
 impl HasOutputSocket<ShaderNodeTexCheckerOutputNodeSocketFloat> for ShaderNodeTexChecker {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexCoord(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexCoord {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexCoord";
@@ -244248,7 +245463,7 @@ impl IndexedNodeSocket for ShaderNodeTexCoordOutputNodeSocketVector {
 }
 impl HasOutputSocket<ShaderNodeTexCoordOutputNodeSocketVector> for ShaderNodeTexCoord {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexEnvironment(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexEnvironment {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexEnvironment";
@@ -244360,7 +245575,7 @@ impl IndexedNodeSocket for ShaderNodeTexEnvironmentOutputNodeSocketColor {
 impl HasInputSocket<ShaderNodeTexEnvironmentInputNodeSocketVector> for ShaderNodeTexEnvironment {}
 impl HasOutputSocket<ShaderNodeTexEnvironmentOutputNodeSocketColor> for ShaderNodeTexEnvironment {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexGabor(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexGabor {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexGabor";
@@ -244502,7 +245717,7 @@ impl HasInputSocket<ShaderNodeTexGaborInputNodeSocketFloatAngle> for ShaderNodeT
 impl HasInputSocket<ShaderNodeTexGaborInputNodeSocketVectorDirection> for ShaderNodeTexGabor {}
 impl HasOutputSocket<ShaderNodeTexGaborOutputNodeSocketFloat> for ShaderNodeTexGabor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexGradient(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexGradient {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexGradient";
@@ -244599,7 +245814,7 @@ impl HasInputSocket<ShaderNodeTexGradientInputNodeSocketVector> for ShaderNodeTe
 impl HasOutputSocket<ShaderNodeTexGradientOutputNodeSocketColor> for ShaderNodeTexGradient {}
 impl HasOutputSocket<ShaderNodeTexGradientOutputNodeSocketFloat> for ShaderNodeTexGradient {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexIES(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexIES {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexIES";
@@ -244706,7 +245921,7 @@ impl HasInputSocket<ShaderNodeTexIESInputNodeSocketVector> for ShaderNodeTexIES 
 impl HasInputSocket<ShaderNodeTexIESInputNodeSocketFloat> for ShaderNodeTexIES {}
 impl HasOutputSocket<ShaderNodeTexIESOutputNodeSocketFloat> for ShaderNodeTexIES {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexImage(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexImage {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexImage";
@@ -244853,7 +246068,7 @@ impl HasInputSocket<ShaderNodeTexImageInputNodeSocketVector> for ShaderNodeTexIm
 impl HasOutputSocket<ShaderNodeTexImageOutputNodeSocketColor> for ShaderNodeTexImage {}
 impl HasOutputSocket<ShaderNodeTexImageOutputNodeSocketFloat> for ShaderNodeTexImage {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexMagic(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexMagic {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexMagic";
@@ -244965,7 +246180,7 @@ impl HasInputSocket<ShaderNodeTexMagicInputNodeSocketFloat> for ShaderNodeTexMag
 impl HasOutputSocket<ShaderNodeTexMagicOutputNodeSocketColor> for ShaderNodeTexMagic {}
 impl HasOutputSocket<ShaderNodeTexMagicOutputNodeSocketFloat> for ShaderNodeTexMagic {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexNoise(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexNoise {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexNoise";
@@ -245122,7 +246337,7 @@ impl HasInputSocket<ShaderNodeTexNoiseInputNodeSocketFloatFactor> for ShaderNode
 impl HasOutputSocket<ShaderNodeTexNoiseOutputNodeSocketFloat> for ShaderNodeTexNoise {}
 impl HasOutputSocket<ShaderNodeTexNoiseOutputNodeSocketColor> for ShaderNodeTexNoise {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexSky(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexSky {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexSky";
@@ -245338,7 +246553,7 @@ impl IndexedNodeSocket for ShaderNodeTexSkyOutputNodeSocketColor {
 impl HasInputSocket<ShaderNodeTexSkyInputNodeSocketVector> for ShaderNodeTexSky {}
 impl HasOutputSocket<ShaderNodeTexSkyOutputNodeSocketColor> for ShaderNodeTexSky {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexVoronoi(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexVoronoi {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexVoronoi";
@@ -245523,7 +246738,7 @@ impl HasOutputSocket<ShaderNodeTexVoronoiOutputNodeSocketFloat> for ShaderNodeTe
 impl HasOutputSocket<ShaderNodeTexVoronoiOutputNodeSocketColor> for ShaderNodeTexVoronoi {}
 impl HasOutputSocket<ShaderNodeTexVoronoiOutputNodeSocketVector> for ShaderNodeTexVoronoi {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexWave(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexWave {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexWave";
@@ -245687,7 +246902,7 @@ impl HasInputSocket<ShaderNodeTexWaveInputNodeSocketFloatFactor> for ShaderNodeT
 impl HasOutputSocket<ShaderNodeTexWaveOutputNodeSocketColor> for ShaderNodeTexWave {}
 impl HasOutputSocket<ShaderNodeTexWaveOutputNodeSocketFloat> for ShaderNodeTexWave {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTexWhiteNoise(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTexWhiteNoise {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexWhiteNoise";
@@ -245785,7 +247000,7 @@ impl HasInputSocket<ShaderNodeTexWhiteNoiseInputNodeSocketFloat> for ShaderNodeT
 impl HasOutputSocket<ShaderNodeTexWhiteNoiseOutputNodeSocketFloat> for ShaderNodeTexWhiteNoise {}
 impl HasOutputSocket<ShaderNodeTexWhiteNoiseOutputNodeSocketColor> for ShaderNodeTexWhiteNoise {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeTree(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeTree {
     const PYTHON_TYPE: &'static str = "ShaderNodeTree";
@@ -245838,7 +247053,7 @@ pub trait IsShaderNodeTree: IsNodeTree {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeUVAlongStroke(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeUVAlongStroke {
     const PYTHON_TYPE: &'static str = "ShaderNodeUVAlongStroke";
@@ -245897,7 +247112,7 @@ impl IndexedNodeSocket for ShaderNodeUVAlongStrokeOutputNodeSocketVector {
 }
 impl HasOutputSocket<ShaderNodeUVAlongStrokeOutputNodeSocketVector> for ShaderNodeUVAlongStroke {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeUVMap(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeUVMap {
     const PYTHON_TYPE: &'static str = "ShaderNodeUVMap";
@@ -245967,7 +247182,7 @@ impl IndexedNodeSocket for ShaderNodeUVMapOutputNodeSocketVector {
 }
 impl HasOutputSocket<ShaderNodeUVMapOutputNodeSocketVector> for ShaderNodeUVMap {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeValToRGB(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeValToRGB {
     const PYTHON_TYPE: &'static str = "ShaderNodeValToRGB";
@@ -246047,7 +247262,7 @@ impl HasInputSocket<ShaderNodeValToRGBInputNodeSocketFloatFactor> for ShaderNode
 impl HasOutputSocket<ShaderNodeValToRGBOutputNodeSocketColor> for ShaderNodeValToRGB {}
 impl HasOutputSocket<ShaderNodeValToRGBOutputNodeSocketFloat> for ShaderNodeValToRGB {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeValue(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeValue {
     const PYTHON_TYPE: &'static str = "ShaderNodeValue";
@@ -246095,7 +247310,7 @@ impl IndexedNodeSocket for ShaderNodeValueOutputNodeSocketFloat {
 }
 impl HasOutputSocket<ShaderNodeValueOutputNodeSocketFloat> for ShaderNodeValue {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVectorCurve(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVectorCurve {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorCurve";
@@ -246175,7 +247390,7 @@ impl HasInputSocket<ShaderNodeVectorCurveInputNodeSocketFloatFactor> for ShaderN
 impl HasInputSocket<ShaderNodeVectorCurveInputNodeSocketVector> for ShaderNodeVectorCurve {}
 impl HasOutputSocket<ShaderNodeVectorCurveOutputNodeSocketVector> for ShaderNodeVectorCurve {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVectorDisplacement(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVectorDisplacement {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorDisplacement";
@@ -246262,7 +247477,7 @@ impl HasInputSocket<ShaderNodeVectorDisplacementInputNodeSocketColor> for Shader
 impl HasInputSocket<ShaderNodeVectorDisplacementInputNodeSocketFloat> for ShaderNodeVectorDisplacement {}
 impl HasOutputSocket<ShaderNodeVectorDisplacementOutputNodeSocketVector> for ShaderNodeVectorDisplacement {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVectorMath(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVectorMath {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorMath";
@@ -246364,7 +247579,7 @@ impl HasInputSocket<ShaderNodeVectorMathInputNodeSocketFloat> for ShaderNodeVect
 impl HasOutputSocket<ShaderNodeVectorMathOutputNodeSocketVector> for ShaderNodeVectorMath {}
 impl HasOutputSocket<ShaderNodeVectorMathOutputNodeSocketFloat> for ShaderNodeVectorMath {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVectorRotate(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVectorRotate {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorRotate";
@@ -246477,7 +247692,7 @@ impl HasInputSocket<ShaderNodeVectorRotateInputNodeSocketFloatAngle> for ShaderN
 impl HasInputSocket<ShaderNodeVectorRotateInputNodeSocketVectorEuler> for ShaderNodeVectorRotate {}
 impl HasOutputSocket<ShaderNodeVectorRotateOutputNodeSocketVector> for ShaderNodeVectorRotate {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVectorTransform(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVectorTransform {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorTransform";
@@ -246571,7 +247786,7 @@ impl IndexedNodeSocket for ShaderNodeVectorTransformOutputNodeSocketVector {
 impl HasInputSocket<ShaderNodeVectorTransformInputNodeSocketVector> for ShaderNodeVectorTransform {}
 impl HasOutputSocket<ShaderNodeVectorTransformOutputNodeSocketVector> for ShaderNodeVectorTransform {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVertexColor(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVertexColor {
     const PYTHON_TYPE: &'static str = "ShaderNodeVertexColor";
@@ -246643,7 +247858,7 @@ impl IndexedNodeSocket for ShaderNodeVertexColorOutputNodeSocketFloat {
 impl HasOutputSocket<ShaderNodeVertexColorOutputNodeSocketColor> for ShaderNodeVertexColor {}
 impl HasOutputSocket<ShaderNodeVertexColorOutputNodeSocketFloat> for ShaderNodeVertexColor {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeAbsorption(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVolumeAbsorption {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumeAbsorption";
@@ -246719,7 +247934,7 @@ impl HasInputSocket<ShaderNodeVolumeAbsorptionInputNodeSocketColor> for ShaderNo
 impl HasInputSocket<ShaderNodeVolumeAbsorptionInputNodeSocketFloat> for ShaderNodeVolumeAbsorption {}
 impl HasOutputSocket<ShaderNodeVolumeAbsorptionOutputNodeSocketShader> for ShaderNodeVolumeAbsorption {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeCoefficients(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVolumeCoefficients {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumeCoefficients";
@@ -246829,7 +248044,7 @@ impl HasInputSocket<ShaderNodeVolumeCoefficientsInputNodeSocketVector> for Shade
 impl HasInputSocket<ShaderNodeVolumeCoefficientsInputNodeSocketFloatFactor> for ShaderNodeVolumeCoefficients {}
 impl HasOutputSocket<ShaderNodeVolumeCoefficientsOutputNodeSocketShader> for ShaderNodeVolumeCoefficients {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeInfo(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVolumeInfo {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumeInfo";
@@ -246894,7 +248109,7 @@ impl IndexedNodeSocket for ShaderNodeVolumeInfoOutputNodeSocketFloat {
 impl HasOutputSocket<ShaderNodeVolumeInfoOutputNodeSocketColor> for ShaderNodeVolumeInfo {}
 impl HasOutputSocket<ShaderNodeVolumeInfoOutputNodeSocketFloat> for ShaderNodeVolumeInfo {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVolumePrincipled(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVolumePrincipled {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumePrincipled";
@@ -247023,7 +248238,7 @@ impl HasInputSocket<ShaderNodeVolumePrincipledInputNodeSocketFloatFactor> for Sh
 impl HasInputSocket<ShaderNodeVolumePrincipledInputNodeSocketFloatColorTemperature> for ShaderNodeVolumePrincipled {}
 impl HasOutputSocket<ShaderNodeVolumePrincipledOutputNodeSocketShader> for ShaderNodeVolumePrincipled {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeScatter(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeVolumeScatter {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumeScatter";
@@ -247131,7 +248346,7 @@ impl HasInputSocket<ShaderNodeVolumeScatterInputNodeSocketFloat> for ShaderNodeV
 impl HasInputSocket<ShaderNodeVolumeScatterInputNodeSocketFloatFactor> for ShaderNodeVolumeScatter {}
 impl HasOutputSocket<ShaderNodeVolumeScatterOutputNodeSocketShader> for ShaderNodeVolumeScatter {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeWavelength(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeWavelength {
     const PYTHON_TYPE: &'static str = "ShaderNodeWavelength";
@@ -247192,7 +248407,7 @@ impl IndexedNodeSocket for ShaderNodeWavelengthOutputNodeSocketColor {
 impl HasInputSocket<ShaderNodeWavelengthInputNodeSocketFloatWavelength> for ShaderNodeWavelength {}
 impl HasOutputSocket<ShaderNodeWavelengthOutputNodeSocketColor> for ShaderNodeWavelength {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodeWireframe(pub Py<PyAny>);
 impl BpyStruct for ShaderNodeWireframe {
     const PYTHON_TYPE: &'static str = "ShaderNodeWireframe";
@@ -247264,7 +248479,7 @@ impl IndexedNodeSocket for ShaderNodeWireframeOutputNodeSocketFloat {
 impl HasInputSocket<ShaderNodeWireframeInputNodeSocketFloat> for ShaderNodeWireframe {}
 impl HasOutputSocket<ShaderNodeWireframeOutputNodeSocketFloat> for ShaderNodeWireframe {}
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShaderNodes(pub Py<PyAny>);
 impl BpyStruct for ShaderNodes {
     const PYTHON_TYPE: &'static str = "ShaderNodes";
@@ -247423,7 +248638,7 @@ impl BpyPropCollectionTarget for SetShapeKeyTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShapeKey(pub Py<PyAny>);
 impl BpyStruct for ShapeKey {
     const PYTHON_TYPE: &'static str = "ShapeKey";
@@ -247658,7 +248873,7 @@ impl BpyPropCollectionTarget for SetShapeKeyPointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShapeKeyPoint(pub Py<PyAny>);
 impl BpyStruct for ShapeKeyPoint {
     const PYTHON_TYPE: &'static str = "ShapeKeyPoint";
@@ -247701,7 +248916,7 @@ pub trait IsShapeKeyPoint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Short2Attribute(pub Py<PyAny>);
 impl BpyStruct for Short2Attribute {
     const PYTHON_TYPE: &'static str = "Short2Attribute";
@@ -247793,7 +249008,7 @@ impl BpyPropCollectionTarget for SetShort2AttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Short2AttributeValue(pub Py<PyAny>);
 impl BpyStruct for Short2AttributeValue {
     const PYTHON_TYPE: &'static str = "Short2AttributeValue";
@@ -247836,7 +249051,7 @@ pub trait IsShort2AttributeValue: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShrinkwrapConstraint(pub Py<PyAny>);
 impl BpyStruct for ShrinkwrapConstraint {
     const PYTHON_TYPE: &'static str = "ShrinkwrapConstraint";
@@ -248001,7 +249216,7 @@ pub trait IsShrinkwrapConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ShrinkwrapModifier(pub Py<PyAny>);
 impl BpyStruct for ShrinkwrapModifier {
     const PYTHON_TYPE: &'static str = "ShrinkwrapModifier";
@@ -248210,7 +249425,7 @@ pub trait IsShrinkwrapModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SimpleDeformModifier(pub Py<PyAny>);
 impl BpyStruct for SimpleDeformModifier {
     const PYTHON_TYPE: &'static str = "SimpleDeformModifier";
@@ -248406,7 +249621,7 @@ impl BpyPropCollectionTarget for SetSimulationStateItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SimulationStateItem(pub Py<PyAny>);
 impl BpyStruct for SimulationStateItem {
     const PYTHON_TYPE: &'static str = "SimulationStateItem";
@@ -248477,7 +249692,7 @@ pub trait IsSimulationStateItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SimulationZoneViewerPathElem(pub Py<PyAny>);
 impl BpyStruct for SimulationZoneViewerPathElem {
     const PYTHON_TYPE: &'static str = "SimulationZoneViewerPathElem";
@@ -248521,7 +249736,7 @@ pub trait IsSimulationZoneViewerPathElem: IsViewerPathElem {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SkinModifier(pub Py<PyAny>);
 impl BpyStruct for SkinModifier {
     const PYTHON_TYPE: &'static str = "SkinModifier";
@@ -248609,7 +249824,7 @@ pub trait IsSkinModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SmoothModifier(pub Py<PyAny>);
 impl BpyStruct for SmoothModifier {
     const PYTHON_TYPE: &'static str = "SmoothModifier";
@@ -248719,7 +249934,7 @@ pub trait IsSmoothModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SoftBodyModifier(pub Py<PyAny>);
 impl BpyStruct for SoftBodyModifier {
     const PYTHON_TYPE: &'static str = "SoftBodyModifier";
@@ -248764,7 +249979,7 @@ pub trait IsSoftBodyModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SoftBodySettings(pub Py<PyAny>);
 impl BpyStruct for SoftBodySettings {
     const PYTHON_TYPE: &'static str = "SoftBodySettings";
@@ -249275,7 +250490,7 @@ pub trait IsSoftBodySettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SolidifyModifier(pub Py<PyAny>);
 impl BpyStruct for SolidifyModifier {
     const PYTHON_TYPE: &'static str = "SolidifyModifier";
@@ -249655,7 +250870,7 @@ impl BpyPropCollectionTarget for SetSoundTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Sound(pub Py<PyAny>);
 impl BpyStruct for Sound {
     const PYTHON_TYPE: &'static str = "Sound";
@@ -249765,7 +250980,7 @@ pub trait IsSound: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SoundEqualizerModifier(pub Py<PyAny>);
 impl BpyStruct for SoundEqualizerModifier {
     const PYTHON_TYPE: &'static str = "SoundEqualizerModifier";
@@ -249830,7 +251045,7 @@ pub trait IsSoundEqualizerModifier: IsStripModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SoundStrip(pub Py<PyAny>);
 impl BpyStruct for SoundStrip {
     const PYTHON_TYPE: &'static str = "SoundStrip";
@@ -250022,7 +251237,7 @@ impl BpyPropCollectionTarget for SetSpaceTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Space(pub Py<PyAny>);
 impl BpyStruct for Space {
     const PYTHON_TYPE: &'static str = "Space";
@@ -250222,7 +251437,7 @@ impl<'py> FromPyObject<'py> for SomeSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceClipEditor(pub Py<PyAny>);
 impl BpyStruct for SpaceClipEditor {
     const PYTHON_TYPE: &'static str = "SpaceClipEditor";
@@ -250779,7 +251994,7 @@ pub trait IsSpaceClipEditor: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceClipOverlay(pub Py<PyAny>);
 impl BpyStruct for SpaceClipOverlay {
     const PYTHON_TYPE: &'static str = "SpaceClipOverlay";
@@ -250833,7 +252048,7 @@ pub trait IsSpaceClipOverlay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceConsole(pub Py<PyAny>);
 impl BpyStruct for SpaceConsole {
     const PYTHON_TYPE: &'static str = "SpaceConsole";
@@ -250933,7 +252148,7 @@ pub trait IsSpaceConsole: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceDopeSheetEditor(pub Py<PyAny>);
 impl BpyStruct for SpaceDopeSheetEditor {
     const PYTHON_TYPE: &'static str = "SpaceDopeSheetEditor";
@@ -251231,7 +252446,7 @@ pub trait IsSpaceDopeSheetEditor: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceDopeSheetOverlay(pub Py<PyAny>);
 impl BpyStruct for SpaceDopeSheetOverlay {
     const PYTHON_TYPE: &'static str = "SpaceDopeSheetOverlay";
@@ -251285,7 +252500,7 @@ pub trait IsSpaceDopeSheetOverlay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceFileBrowser(pub Py<PyAny>);
 impl BpyStruct for SpaceFileBrowser {
     const PYTHON_TYPE: &'static str = "SpaceFileBrowser";
@@ -251501,7 +252716,7 @@ pub trait IsSpaceFileBrowser: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceGraphEditor(pub Py<PyAny>);
 impl BpyStruct for SpaceGraphEditor {
     const PYTHON_TYPE: &'static str = "SpaceGraphEditor";
@@ -251766,7 +252981,7 @@ pub trait IsSpaceGraphEditor: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceImageEditor(pub Py<PyAny>);
 impl BpyStruct for SpaceImageEditor {
     const PYTHON_TYPE: &'static str = "SpaceImageEditor";
@@ -252156,7 +253371,7 @@ pub trait IsSpaceImageEditor: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceImageOverlay(pub Py<PyAny>);
 impl BpyStruct for SpaceImageOverlay {
     const PYTHON_TYPE: &'static str = "SpaceImageOverlay";
@@ -252243,7 +253458,7 @@ pub trait IsSpaceImageOverlay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceInfo(pub Py<PyAny>);
 impl BpyStruct for SpaceInfo {
     const PYTHON_TYPE: &'static str = "SpaceInfo";
@@ -252331,7 +253546,7 @@ pub trait IsSpaceInfo: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceNLA(pub Py<PyAny>);
 impl BpyStruct for SpaceNLA {
     const PYTHON_TYPE: &'static str = "SpaceNLA";
@@ -252469,7 +253684,7 @@ pub trait IsSpaceNLA: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceNodeEditor(pub Py<PyAny>);
 impl BpyStruct for SpaceNodeEditor {
     const PYTHON_TYPE: &'static str = "SpaceNodeEditor";
@@ -252762,7 +253977,7 @@ pub trait IsSpaceNodeEditor: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceNodeEditorPath(pub Py<PyAny>);
 impl BpyStruct for SpaceNodeEditorPath {
     const PYTHON_TYPE: &'static str = "SpaceNodeEditorPath";
@@ -252852,7 +254067,7 @@ pub trait IsSpaceNodeEditorPath: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceNodeOverlay(pub Py<PyAny>);
 impl BpyStruct for SpaceNodeOverlay {
     const PYTHON_TYPE: &'static str = "SpaceNodeOverlay";
@@ -252972,7 +254187,7 @@ pub trait IsSpaceNodeOverlay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceOutliner(pub Py<PyAny>);
 impl BpyStruct for SpaceOutliner {
     const PYTHON_TYPE: &'static str = "SpaceOutliner";
@@ -253357,7 +254572,7 @@ pub trait IsSpaceOutliner: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpacePreferences(pub Py<PyAny>);
 impl BpyStruct for SpacePreferences {
     const PYTHON_TYPE: &'static str = "SpacePreferences";
@@ -253423,7 +254638,7 @@ pub trait IsSpacePreferences: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceProperties(pub Py<PyAny>);
 impl BpyStruct for SpaceProperties {
     const PYTHON_TYPE: &'static str = "SpaceProperties";
@@ -253737,7 +254952,7 @@ pub trait IsSpaceProperties: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceSequenceEditor(pub Py<PyAny>);
 impl BpyStruct for SpaceSequenceEditor {
     const PYTHON_TYPE: &'static str = "SpaceSequenceEditor";
@@ -254107,7 +255322,7 @@ pub trait IsSpaceSequenceEditor: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceSpreadsheet(pub Py<PyAny>);
 impl BpyStruct for SpaceSpreadsheet {
     const PYTHON_TYPE: &'static str = "SpaceSpreadsheet";
@@ -254279,7 +255494,7 @@ pub trait IsSpaceSpreadsheet: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceTextEditor(pub Py<PyAny>);
 impl BpyStruct for SpaceTextEditor {
     const PYTHON_TYPE: &'static str = "SpaceTextEditor";
@@ -254553,7 +255768,7 @@ pub trait IsSpaceTextEditor: IsSpace {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceUVEditor(pub Py<PyAny>);
 impl BpyStruct for SpaceUVEditor {
     const PYTHON_TYPE: &'static str = "SpaceUVEditor";
@@ -254783,7 +255998,7 @@ pub trait IsSpaceUVEditor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpaceView3D(pub Py<PyAny>);
 impl BpyStruct for SpaceView3D {
     const PYTHON_TYPE: &'static str = "SpaceView3D";
@@ -255918,7 +257133,7 @@ impl BpyPropCollectionTarget for SetSpeakerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Speaker(pub Py<PyAny>);
 impl BpyStruct for Speaker {
     const PYTHON_TYPE: &'static str = "Speaker";
@@ -256089,7 +257304,7 @@ pub trait IsSpeaker: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpeedControlStrip(pub Py<PyAny>);
 impl BpyStruct for SpeedControlStrip {
     const PYTHON_TYPE: &'static str = "SpeedControlStrip";
@@ -256435,7 +257650,7 @@ impl BpyPropCollectionTarget for SetSplineTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Spline(pub Py<PyAny>);
 impl BpyStruct for Spline {
     const PYTHON_TYPE: &'static str = "Spline";
@@ -256701,7 +257916,7 @@ pub trait IsSpline: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SplineBezierPoints(pub Py<PyAny>);
 impl BpyStruct for SplineBezierPoints {
     const PYTHON_TYPE: &'static str = "SplineBezierPoints";
@@ -256746,7 +257961,7 @@ pub trait IsSplineBezierPoints: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SplineIKConstraint(pub Py<PyAny>);
 impl BpyStruct for SplineIKConstraint {
     const PYTHON_TYPE: &'static str = "SplineIKConstraint";
@@ -257081,7 +258296,7 @@ impl BpyPropCollectionTarget for SetSplinePointTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SplinePoint(pub Py<PyAny>);
 impl BpyStruct for SplinePoint {
     const PYTHON_TYPE: &'static str = "SplinePoint";
@@ -257190,7 +258405,7 @@ pub trait IsSplinePoint: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SplinePoints(pub Py<PyAny>);
 impl BpyStruct for SplinePoints {
     const PYTHON_TYPE: &'static str = "SplinePoints";
@@ -257235,7 +258450,7 @@ pub trait IsSplinePoints: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpotLight(pub Py<PyAny>);
 impl BpyStruct for SpotLight {
     const PYTHON_TYPE: &'static str = "SpotLight";
@@ -257410,6 +258625,17 @@ pub trait IsSpotLight: IsLight {
             self.to_py_any().setattr(py, "use_soft_falloff", v.to_object(py))
         })
     }
+    fn inline_shader_nodes(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "inline_shader_nodes", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
 pub enum GetSpreadsheetColumnTarget {
@@ -257443,7 +258669,7 @@ impl BpyPropCollectionTarget for SetSpreadsheetColumnTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpreadsheetColumn(pub Py<PyAny>);
 impl BpyStruct for SpreadsheetColumn {
     const PYTHON_TYPE: &'static str = "SpreadsheetColumn";
@@ -257487,7 +258713,7 @@ pub trait IsSpreadsheetColumn: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpreadsheetColumnID(pub Py<PyAny>);
 impl BpyStruct for SpreadsheetColumnID {
     const PYTHON_TYPE: &'static str = "SpreadsheetColumnID";
@@ -257745,7 +258971,7 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpreadsheetRowFilter(pub Py<PyAny>);
 impl BpyStruct for SpreadsheetRowFilter {
     const PYTHON_TYPE: &'static str = "SpreadsheetRowFilter";
@@ -257973,7 +259199,7 @@ impl BpyPropCollectionTarget for SetSpreadsheetTableTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpreadsheetTable(pub Py<PyAny>);
 impl BpyStruct for SpreadsheetTable {
     const PYTHON_TYPE: &'static str = "SpreadsheetTable";
@@ -258017,7 +259243,7 @@ pub trait IsSpreadsheetTable: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpreadsheetTableID(pub Py<PyAny>);
 impl BpyStruct for SpreadsheetTableID {
     const PYTHON_TYPE: &'static str = "SpreadsheetTableID";
@@ -258090,7 +259316,7 @@ impl<'py> FromPyObject<'py> for SomeSpreadsheetTableID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpreadsheetTableIDGeometry(pub Py<PyAny>);
 impl BpyStruct for SpreadsheetTableIDGeometry {
     const PYTHON_TYPE: &'static str = "SpreadsheetTableIDGeometry";
@@ -258153,7 +259379,7 @@ pub trait IsSpreadsheetTableIDGeometry: IsSpreadsheetTableID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SpreadsheetTables(pub Py<PyAny>);
 impl BpyStruct for SpreadsheetTables {
     const PYTHON_TYPE: &'static str = "SpreadsheetTables";
@@ -258191,7 +259417,7 @@ pub trait IsSpreadsheetTables: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Stereo3dDisplay(pub Py<PyAny>);
 impl BpyStruct for Stereo3dDisplay {
     const PYTHON_TYPE: &'static str = "Stereo3dDisplay";
@@ -258278,7 +259504,7 @@ pub trait IsStereo3dDisplay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Stereo3dFormat(pub Py<PyAny>);
 impl BpyStruct for Stereo3dFormat {
     const PYTHON_TYPE: &'static str = "Stereo3dFormat";
@@ -258376,7 +259602,7 @@ pub trait IsStereo3dFormat: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StretchToConstraint(pub Py<PyAny>);
 impl BpyStruct for StretchToConstraint {
     const PYTHON_TYPE: &'static str = "StretchToConstraint";
@@ -258552,7 +259778,7 @@ pub trait IsStretchToConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StringAttribute(pub Py<PyAny>);
 impl BpyStruct for StringAttribute {
     const PYTHON_TYPE: &'static str = "StringAttribute";
@@ -258622,7 +259848,7 @@ impl BpyPropCollectionTarget for SetStringAttributeValueTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StringAttributeValue(pub Py<PyAny>);
 impl BpyStruct for StringAttributeValue {
     const PYTHON_TYPE: &'static str = "StringAttributeValue";
@@ -258947,7 +260173,7 @@ impl BpyPropCollectionTarget for SetStripTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Strip(pub Py<PyAny>);
 impl BpyStruct for Strip {
     const PYTHON_TYPE: &'static str = "Strip";
@@ -259503,7 +260729,7 @@ impl<'py> FromPyObject<'py> for SomeStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripColorBalance(pub Py<PyAny>);
 impl BpyStruct for StripColorBalance {
     const PYTHON_TYPE: &'static str = "StripColorBalance";
@@ -259536,7 +260762,7 @@ impl StripColorBalance {
 pub trait IsStripColorBalance: IsStripColorBalanceData {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripColorBalanceData(pub Py<PyAny>);
 impl BpyStruct for StripColorBalanceData {
     const PYTHON_TYPE: &'static str = "StripColorBalanceData";
@@ -259746,7 +260972,7 @@ impl<'py> FromPyObject<'py> for SomeStripColorBalanceData {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripCrop(pub Py<PyAny>);
 impl BpyStruct for StripCrop {
     const PYTHON_TYPE: &'static str = "StripCrop";
@@ -259877,7 +261103,7 @@ impl BpyPropCollectionTarget for SetStripElementTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripElement(pub Py<PyAny>);
 impl BpyStruct for StripElement {
     const PYTHON_TYPE: &'static str = "StripElement";
@@ -259938,7 +261164,7 @@ pub trait IsStripElement: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripElements(pub Py<PyAny>);
 impl BpyStruct for StripElements {
     const PYTHON_TYPE: &'static str = "StripElements";
@@ -260089,7 +261315,7 @@ impl BpyPropCollectionTarget for SetStripModifierTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripModifier(pub Py<PyAny>);
 impl BpyStruct for StripModifier {
     const PYTHON_TYPE: &'static str = "StripModifier";
@@ -260317,7 +261543,7 @@ impl<'py> FromPyObject<'py> for SomeStripModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripModifiers(pub Py<PyAny>);
 impl BpyStruct for StripModifiers {
     const PYTHON_TYPE: &'static str = "StripModifiers";
@@ -260399,7 +261625,7 @@ pub trait IsStripModifiers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripProxy(pub Py<PyAny>);
 impl BpyStruct for StripProxy {
     const PYTHON_TYPE: &'static str = "StripProxy";
@@ -260563,7 +261789,7 @@ pub trait IsStripProxy: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripTransform(pub Py<PyAny>);
 impl BpyStruct for StripTransform {
     const PYTHON_TYPE: &'static str = "StripTransform";
@@ -260672,7 +261898,7 @@ pub trait IsStripTransform: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripsMeta(pub Py<PyAny>);
 impl BpyStruct for StripsMeta {
     const PYTHON_TYPE: &'static str = "StripsMeta";
@@ -260887,7 +262113,7 @@ pub trait IsStripsMeta: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StripsTopLevel(pub Py<PyAny>);
 impl BpyStruct for StripsTopLevel {
     const PYTHON_TYPE: &'static str = "StripsTopLevel";
@@ -261102,7 +262328,7 @@ pub trait IsStripsTopLevel: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StucciTexture(pub Py<PyAny>);
 impl BpyStruct for StucciTexture {
     const PYTHON_TYPE: &'static str = "StucciTexture";
@@ -261254,7 +262480,7 @@ impl BpyPropCollectionTarget for SetStudioLightTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StudioLight(pub Py<PyAny>);
 impl BpyStruct for StudioLight {
     const PYTHON_TYPE: &'static str = "StudioLight";
@@ -261334,7 +262560,7 @@ pub trait IsStudioLight: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct StudioLights(pub Py<PyAny>);
 impl BpyStruct for StudioLights {
     const PYTHON_TYPE: &'static str = "StudioLights";
@@ -261418,7 +262644,7 @@ pub trait IsStudioLights: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SubsurfModifier(pub Py<PyAny>);
 impl BpyStruct for SubsurfModifier {
     const PYTHON_TYPE: &'static str = "SubsurfModifier";
@@ -261627,7 +262853,7 @@ pub trait IsSubsurfModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SubtractStrip(pub Py<PyAny>);
 impl BpyStruct for SubtractStrip {
     const PYTHON_TYPE: &'static str = "SubtractStrip";
@@ -261689,7 +262915,7 @@ pub trait IsSubtractStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SunLight(pub Py<PyAny>);
 impl BpyStruct for SunLight {
     const PYTHON_TYPE: &'static str = "SunLight";
@@ -261853,9 +263079,20 @@ pub trait IsSunLight: IsLight {
             self.to_py_any().setattr(py, "shadow_cascade_fade", v.to_object(py))
         })
     }
+    fn inline_shader_nodes(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "inline_shader_nodes", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SurfaceCurve(pub Py<PyAny>);
 impl BpyStruct for SurfaceCurve {
     const PYTHON_TYPE: &'static str = "SurfaceCurve";
@@ -261889,7 +263126,7 @@ impl SurfaceCurve {
 pub trait IsSurfaceCurve: IsCurve {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SurfaceDeformModifier(pub Py<PyAny>);
 impl BpyStruct for SurfaceDeformModifier {
     const PYTHON_TYPE: &'static str = "SurfaceDeformModifier";
@@ -261994,7 +263231,7 @@ pub trait IsSurfaceDeformModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct SurfaceModifier(pub Py<PyAny>);
 impl BpyStruct for SurfaceModifier {
     const PYTHON_TYPE: &'static str = "SurfaceModifier";
@@ -262027,7 +263264,7 @@ impl SurfaceModifier {
 pub trait IsSurfaceModifier: IsModifier {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TexMapping(pub Py<PyAny>);
 impl BpyStruct for TexMapping {
     const PYTHON_TYPE: &'static str = "TexMapping";
@@ -262239,7 +263476,7 @@ impl BpyPropCollectionTarget for SetTexPaintSlotTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TexPaintSlot(pub Py<PyAny>);
 impl BpyStruct for TexPaintSlot {
     const PYTHON_TYPE: &'static str = "TexPaintSlot";
@@ -262428,7 +263665,7 @@ impl BpyPropCollectionTarget for SetTextTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Text(pub Py<PyAny>);
 impl BpyStruct for Text {
     const PYTHON_TYPE: &'static str = "Text";
@@ -262671,6 +263908,17 @@ pub trait IsText: IsID {
             Ok(())
         })
     }
+    fn as_module(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "as_module", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
 pub enum GetTextBoxTarget {
@@ -262766,7 +264014,7 @@ impl BpyPropCollectionTarget for SetTextBoxTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextBox(pub Py<PyAny>);
 impl BpyStruct for TextBox {
     const PYTHON_TYPE: &'static str = "TextBox";
@@ -262963,7 +264211,7 @@ impl BpyPropCollectionTarget for SetTextCharacterFormatTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextCharacterFormat(pub Py<PyAny>);
 impl BpyStruct for TextCharacterFormat {
     const PYTHON_TYPE: &'static str = "TextCharacterFormat";
@@ -263061,7 +264309,7 @@ pub trait IsTextCharacterFormat: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextCurve(pub Py<PyAny>);
 impl BpyStruct for TextCurve {
     const PYTHON_TYPE: &'static str = "TextCurve";
@@ -263416,7 +264664,7 @@ impl BpyPropCollectionTarget for SetTextLineTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextLine(pub Py<PyAny>);
 impl BpyStruct for TextLine {
     const PYTHON_TYPE: &'static str = "TextLine";
@@ -263459,7 +264707,7 @@ pub trait IsTextLine: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextStrip(pub Py<PyAny>);
 impl BpyStruct for TextStrip {
     const PYTHON_TYPE: &'static str = "TextStrip";
@@ -263929,7 +265177,7 @@ impl BpyPropCollectionTarget for SetTextureTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Texture(pub Py<PyAny>);
 impl BpyStruct for Texture {
     const PYTHON_TYPE: &'static str = "Texture";
@@ -264220,7 +265468,7 @@ impl<'py> FromPyObject<'py> for SomeTexture {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNode(pub Py<PyAny>);
 impl BpyStruct for TextureNode {
     const PYTHON_TYPE: &'static str = "TextureNode";
@@ -264254,7 +265502,7 @@ impl TextureNode {
 pub trait IsTextureNode: IsNodeInternal {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeAt(pub Py<PyAny>);
 impl BpyStruct for TextureNodeAt {
     const PYTHON_TYPE: &'static str = "TextureNodeAt";
@@ -264289,7 +265537,7 @@ impl TextureNodeAt {
 pub trait IsTextureNodeAt: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeBricks(pub Py<PyAny>);
 impl BpyStruct for TextureNodeBricks {
     const PYTHON_TYPE: &'static str = "TextureNodeBricks";
@@ -264368,7 +265616,7 @@ pub trait IsTextureNodeBricks: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeChecker(pub Py<PyAny>);
 impl BpyStruct for TextureNodeChecker {
     const PYTHON_TYPE: &'static str = "TextureNodeChecker";
@@ -264403,7 +265651,7 @@ impl TextureNodeChecker {
 pub trait IsTextureNodeChecker: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeCombineColor(pub Py<PyAny>);
 impl BpyStruct for TextureNodeCombineColor {
     const PYTHON_TYPE: &'static str = "TextureNodeCombineColor";
@@ -264449,7 +265697,7 @@ pub trait IsTextureNodeCombineColor: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeCompose(pub Py<PyAny>);
 impl BpyStruct for TextureNodeCompose {
     const PYTHON_TYPE: &'static str = "TextureNodeCompose";
@@ -264484,7 +265732,7 @@ impl TextureNodeCompose {
 pub trait IsTextureNodeCompose: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeCoordinates(pub Py<PyAny>);
 impl BpyStruct for TextureNodeCoordinates {
     const PYTHON_TYPE: &'static str = "TextureNodeCoordinates";
@@ -264519,7 +265767,7 @@ impl TextureNodeCoordinates {
 pub trait IsTextureNodeCoordinates: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeCurveRGB(pub Py<PyAny>);
 impl BpyStruct for TextureNodeCurveRGB {
     const PYTHON_TYPE: &'static str = "TextureNodeCurveRGB";
@@ -264560,7 +265808,7 @@ pub trait IsTextureNodeCurveRGB: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeCurveTime(pub Py<PyAny>);
 impl BpyStruct for TextureNodeCurveTime {
     const PYTHON_TYPE: &'static str = "TextureNodeCurveTime";
@@ -264601,7 +265849,7 @@ pub trait IsTextureNodeCurveTime: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeDecompose(pub Py<PyAny>);
 impl BpyStruct for TextureNodeDecompose {
     const PYTHON_TYPE: &'static str = "TextureNodeDecompose";
@@ -264636,7 +265884,7 @@ impl TextureNodeDecompose {
 pub trait IsTextureNodeDecompose: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeDistance(pub Py<PyAny>);
 impl BpyStruct for TextureNodeDistance {
     const PYTHON_TYPE: &'static str = "TextureNodeDistance";
@@ -264671,7 +265919,7 @@ impl TextureNodeDistance {
 pub trait IsTextureNodeDistance: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeGroup(pub Py<PyAny>);
 impl BpyStruct for TextureNodeGroup {
     const PYTHON_TYPE: &'static str = "TextureNodeGroup";
@@ -264717,7 +265965,7 @@ pub trait IsTextureNodeGroup: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeHueSaturation(pub Py<PyAny>);
 impl BpyStruct for TextureNodeHueSaturation {
     const PYTHON_TYPE: &'static str = "TextureNodeHueSaturation";
@@ -264752,7 +266000,7 @@ impl TextureNodeHueSaturation {
 pub trait IsTextureNodeHueSaturation: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeImage(pub Py<PyAny>);
 impl BpyStruct for TextureNodeImage {
     const PYTHON_TYPE: &'static str = "TextureNodeImage";
@@ -264804,7 +266052,7 @@ pub trait IsTextureNodeImage: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeInvert(pub Py<PyAny>);
 impl BpyStruct for TextureNodeInvert {
     const PYTHON_TYPE: &'static str = "TextureNodeInvert";
@@ -264839,7 +266087,7 @@ impl TextureNodeInvert {
 pub trait IsTextureNodeInvert: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeMath(pub Py<PyAny>);
 impl BpyStruct for TextureNodeMath {
     const PYTHON_TYPE: &'static str = "TextureNodeMath";
@@ -264896,7 +266144,7 @@ pub trait IsTextureNodeMath: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeMixRGB(pub Py<PyAny>);
 impl BpyStruct for TextureNodeMixRGB {
     const PYTHON_TYPE: &'static str = "TextureNodeMixRGB";
@@ -264964,7 +266212,7 @@ pub trait IsTextureNodeMixRGB: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeOutput(pub Py<PyAny>);
 impl BpyStruct for TextureNodeOutput {
     const PYTHON_TYPE: &'static str = "TextureNodeOutput";
@@ -265010,7 +266258,7 @@ pub trait IsTextureNodeOutput: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeRGBToBW(pub Py<PyAny>);
 impl BpyStruct for TextureNodeRGBToBW {
     const PYTHON_TYPE: &'static str = "TextureNodeRGBToBW";
@@ -265045,7 +266293,7 @@ impl TextureNodeRGBToBW {
 pub trait IsTextureNodeRGBToBW: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeRotate(pub Py<PyAny>);
 impl BpyStruct for TextureNodeRotate {
     const PYTHON_TYPE: &'static str = "TextureNodeRotate";
@@ -265080,7 +266328,7 @@ impl TextureNodeRotate {
 pub trait IsTextureNodeRotate: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeScale(pub Py<PyAny>);
 impl BpyStruct for TextureNodeScale {
     const PYTHON_TYPE: &'static str = "TextureNodeScale";
@@ -265115,7 +266363,7 @@ impl TextureNodeScale {
 pub trait IsTextureNodeScale: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeSeparateColor(pub Py<PyAny>);
 impl BpyStruct for TextureNodeSeparateColor {
     const PYTHON_TYPE: &'static str = "TextureNodeSeparateColor";
@@ -265161,7 +266409,7 @@ pub trait IsTextureNodeSeparateColor: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexBlend(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexBlend {
     const PYTHON_TYPE: &'static str = "TextureNodeTexBlend";
@@ -265196,7 +266444,7 @@ impl TextureNodeTexBlend {
 pub trait IsTextureNodeTexBlend: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexClouds(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexClouds {
     const PYTHON_TYPE: &'static str = "TextureNodeTexClouds";
@@ -265231,7 +266479,7 @@ impl TextureNodeTexClouds {
 pub trait IsTextureNodeTexClouds: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexDistNoise(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexDistNoise {
     const PYTHON_TYPE: &'static str = "TextureNodeTexDistNoise";
@@ -265266,7 +266514,7 @@ impl TextureNodeTexDistNoise {
 pub trait IsTextureNodeTexDistNoise: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexMagic(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexMagic {
     const PYTHON_TYPE: &'static str = "TextureNodeTexMagic";
@@ -265301,7 +266549,7 @@ impl TextureNodeTexMagic {
 pub trait IsTextureNodeTexMagic: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexMarble(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexMarble {
     const PYTHON_TYPE: &'static str = "TextureNodeTexMarble";
@@ -265336,7 +266584,7 @@ impl TextureNodeTexMarble {
 pub trait IsTextureNodeTexMarble: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexMusgrave(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexMusgrave {
     const PYTHON_TYPE: &'static str = "TextureNodeTexMusgrave";
@@ -265371,7 +266619,7 @@ impl TextureNodeTexMusgrave {
 pub trait IsTextureNodeTexMusgrave: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexNoise(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexNoise {
     const PYTHON_TYPE: &'static str = "TextureNodeTexNoise";
@@ -265406,7 +266654,7 @@ impl TextureNodeTexNoise {
 pub trait IsTextureNodeTexNoise: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexStucci(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexStucci {
     const PYTHON_TYPE: &'static str = "TextureNodeTexStucci";
@@ -265441,7 +266689,7 @@ impl TextureNodeTexStucci {
 pub trait IsTextureNodeTexStucci: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexVoronoi(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexVoronoi {
     const PYTHON_TYPE: &'static str = "TextureNodeTexVoronoi";
@@ -265476,7 +266724,7 @@ impl TextureNodeTexVoronoi {
 pub trait IsTextureNodeTexVoronoi: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexWood(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexWood {
     const PYTHON_TYPE: &'static str = "TextureNodeTexWood";
@@ -265511,7 +266759,7 @@ impl TextureNodeTexWood {
 pub trait IsTextureNodeTexWood: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTexture(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTexture {
     const PYTHON_TYPE: &'static str = "TextureNodeTexture";
@@ -265568,7 +266816,7 @@ pub trait IsTextureNodeTexture: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTranslate(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTranslate {
     const PYTHON_TYPE: &'static str = "TextureNodeTranslate";
@@ -265603,7 +266851,7 @@ impl TextureNodeTranslate {
 pub trait IsTextureNodeTranslate: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeTree(pub Py<PyAny>);
 impl BpyStruct for TextureNodeTree {
     const PYTHON_TYPE: &'static str = "TextureNodeTree";
@@ -265637,7 +266885,7 @@ impl TextureNodeTree {
 pub trait IsTextureNodeTree: IsNodeTree {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeValToNor(pub Py<PyAny>);
 impl BpyStruct for TextureNodeValToNor {
     const PYTHON_TYPE: &'static str = "TextureNodeValToNor";
@@ -265672,7 +266920,7 @@ impl TextureNodeValToNor {
 pub trait IsTextureNodeValToNor: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeValToRGB(pub Py<PyAny>);
 impl BpyStruct for TextureNodeValToRGB {
     const PYTHON_TYPE: &'static str = "TextureNodeValToRGB";
@@ -265713,7 +266961,7 @@ pub trait IsTextureNodeValToRGB: IsTextureNode {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureNodeViewer(pub Py<PyAny>);
 impl BpyStruct for TextureNodeViewer {
     const PYTHON_TYPE: &'static str = "TextureNodeViewer";
@@ -265748,7 +266996,7 @@ impl TextureNodeViewer {
 pub trait IsTextureNodeViewer: IsTextureNode {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TextureSlot(pub Py<PyAny>);
 impl BpyStruct for TextureSlot {
     const PYTHON_TYPE: &'static str = "TextureSlot";
@@ -265943,7 +267191,7 @@ impl BpyPropCollectionTarget for SetThemeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Theme(pub Py<PyAny>);
 impl BpyStruct for Theme {
     const PYTHON_TYPE: &'static str = "Theme";
@@ -266251,7 +267499,7 @@ impl BpyPropCollectionTarget for SetThemeBoneColorSetTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeBoneColorSet(pub Py<PyAny>);
 impl BpyStruct for ThemeBoneColorSet {
     const PYTHON_TYPE: &'static str = "ThemeBoneColorSet";
@@ -266327,7 +267575,7 @@ pub trait IsThemeBoneColorSet: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeClipEditor(pub Py<PyAny>);
 impl BpyStruct for ThemeClipEditor {
     const PYTHON_TYPE: &'static str = "ThemeClipEditor";
@@ -266561,7 +267809,7 @@ impl BpyPropCollectionTarget for SetThemeCollectionColorTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeCollectionColor(pub Py<PyAny>);
 impl BpyStruct for ThemeCollectionColor {
     const PYTHON_TYPE: &'static str = "ThemeCollectionColor";
@@ -266604,7 +267852,7 @@ pub trait IsThemeCollectionColor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeCommon(pub Py<PyAny>);
 impl BpyStruct for ThemeCommon {
     const PYTHON_TYPE: &'static str = "ThemeCommon";
@@ -266648,7 +267896,7 @@ pub trait IsThemeCommon: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeCommonAnim(pub Py<PyAny>);
 impl BpyStruct for ThemeCommonAnim {
     const PYTHON_TYPE: &'static str = "ThemeCommonAnim";
@@ -266933,7 +268181,7 @@ pub trait IsThemeCommonAnim: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeCommonCurves(pub Py<PyAny>);
 impl BpyStruct for ThemeCommonCurves {
     const PYTHON_TYPE: &'static str = "ThemeCommonCurves";
@@ -267108,7 +268356,7 @@ pub trait IsThemeCommonCurves: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeConsole(pub Py<PyAny>);
 impl BpyStruct for ThemeConsole {
     const PYTHON_TYPE: &'static str = "ThemeConsole";
@@ -267212,7 +268460,7 @@ pub trait IsThemeConsole: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeDopeSheet(pub Py<PyAny>);
 impl BpyStruct for ThemeDopeSheet {
     const PYTHON_TYPE: &'static str = "ThemeDopeSheet";
@@ -267327,7 +268575,7 @@ pub trait IsThemeDopeSheet: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeFileBrowser(pub Py<PyAny>);
 impl BpyStruct for ThemeFileBrowser {
     const PYTHON_TYPE: &'static str = "ThemeFileBrowser";
@@ -267387,7 +268635,7 @@ pub trait IsThemeFileBrowser: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeFontStyle(pub Py<PyAny>);
 impl BpyStruct for ThemeFontStyle {
     const PYTHON_TYPE: &'static str = "ThemeFontStyle";
@@ -267496,7 +268744,7 @@ pub trait IsThemeFontStyle: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeGradientColors(pub Py<PyAny>);
 impl BpyStruct for ThemeGradientColors {
     const PYTHON_TYPE: &'static str = "ThemeGradientColors";
@@ -267561,7 +268809,7 @@ pub trait IsThemeGradientColors: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeGraphEditor(pub Py<PyAny>);
 impl BpyStruct for ThemeGraphEditor {
     const PYTHON_TYPE: &'static str = "ThemeGraphEditor";
@@ -267654,7 +268902,7 @@ pub trait IsThemeGraphEditor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeImageEditor(pub Py<PyAny>);
 impl BpyStruct for ThemeImageEditor {
     const PYTHON_TYPE: &'static str = "ThemeImageEditor";
@@ -267934,7 +269182,7 @@ pub trait IsThemeImageEditor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeInfo(pub Py<PyAny>);
 impl BpyStruct for ThemeInfo {
     const PYTHON_TYPE: &'static str = "ThemeInfo";
@@ -268093,7 +269341,7 @@ pub trait IsThemeInfo: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeNLAEditor(pub Py<PyAny>);
 impl BpyStruct for ThemeNLAEditor {
     const PYTHON_TYPE: &'static str = "ThemeNLAEditor";
@@ -268296,7 +269544,7 @@ pub trait IsThemeNLAEditor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeNodeEditor(pub Py<PyAny>);
 impl BpyStruct for ThemeNodeEditor {
     const PYTHON_TYPE: &'static str = "ThemeNodeEditor";
@@ -268675,7 +269923,7 @@ pub trait IsThemeNodeEditor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeOutliner(pub Py<PyAny>);
 impl BpyStruct for ThemeOutliner {
     const PYTHON_TYPE: &'static str = "ThemeOutliner";
@@ -268790,7 +270038,7 @@ pub trait IsThemeOutliner: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemePreferences(pub Py<PyAny>);
 impl BpyStruct for ThemePreferences {
     const PYTHON_TYPE: &'static str = "ThemePreferences";
@@ -268828,7 +270076,7 @@ pub trait IsThemePreferences: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeProperties(pub Py<PyAny>);
 impl BpyStruct for ThemeProperties {
     const PYTHON_TYPE: &'static str = "ThemeProperties";
@@ -268877,7 +270125,7 @@ pub trait IsThemeProperties: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeRegions(pub Py<PyAny>);
 impl BpyStruct for ThemeRegions {
     const PYTHON_TYPE: &'static str = "ThemeRegions";
@@ -268933,7 +270181,7 @@ pub trait IsThemeRegions: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeRegionsAssetShelf(pub Py<PyAny>);
 impl BpyStruct for ThemeRegionsAssetShelf {
     const PYTHON_TYPE: &'static str = "ThemeRegionsAssetShelf";
@@ -268987,7 +270235,7 @@ pub trait IsThemeRegionsAssetShelf: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeRegionsChannels(pub Py<PyAny>);
 impl BpyStruct for ThemeRegionsChannels {
     const PYTHON_TYPE: &'static str = "ThemeRegionsChannels";
@@ -269052,7 +270300,7 @@ pub trait IsThemeRegionsChannels: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeRegionsScrubbing(pub Py<PyAny>);
 impl BpyStruct for ThemeRegionsScrubbing {
     const PYTHON_TYPE: &'static str = "ThemeRegionsScrubbing";
@@ -269128,7 +270376,7 @@ pub trait IsThemeRegionsScrubbing: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeRegionsSidebars(pub Py<PyAny>);
 impl BpyStruct for ThemeRegionsSidebars {
     const PYTHON_TYPE: &'static str = "ThemeRegionsSidebars";
@@ -269182,7 +270430,7 @@ pub trait IsThemeRegionsSidebars: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeSequenceEditor(pub Py<PyAny>);
 impl BpyStruct for ThemeSequenceEditor {
     const PYTHON_TYPE: &'static str = "ThemeSequenceEditor";
@@ -269462,7 +270710,7 @@ pub trait IsThemeSequenceEditor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeSpaceGeneric(pub Py<PyAny>);
 impl BpyStruct for ThemeSpaceGeneric {
     const PYTHON_TYPE: &'static str = "ThemeSpaceGeneric";
@@ -269571,7 +270819,7 @@ pub trait IsThemeSpaceGeneric: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeSpaceGradient(pub Py<PyAny>);
 impl BpyStruct for ThemeSpaceGradient {
     const PYTHON_TYPE: &'static str = "ThemeSpaceGradient";
@@ -269675,7 +270923,7 @@ pub trait IsThemeSpaceGradient: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeSpreadsheet(pub Py<PyAny>);
 impl BpyStruct for ThemeSpreadsheet {
     const PYTHON_TYPE: &'static str = "ThemeSpreadsheet";
@@ -269724,7 +270972,7 @@ pub trait IsThemeSpreadsheet: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeStatusBar(pub Py<PyAny>);
 impl BpyStruct for ThemeStatusBar {
     const PYTHON_TYPE: &'static str = "ThemeStatusBar";
@@ -269815,7 +271063,7 @@ impl BpyPropCollectionTarget for SetThemeStripColorTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeStripColor(pub Py<PyAny>);
 impl BpyStruct for ThemeStripColor {
     const PYTHON_TYPE: &'static str = "ThemeStripColor";
@@ -269889,7 +271137,7 @@ impl BpyPropCollectionTarget for SetThemeStyleTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeStyle(pub Py<PyAny>);
 impl BpyStruct for ThemeStyle {
     const PYTHON_TYPE: &'static str = "ThemeStyle";
@@ -269939,7 +271187,7 @@ pub trait IsThemeStyle: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeTextEditor(pub Py<PyAny>);
 impl BpyStruct for ThemeTextEditor {
     const PYTHON_TYPE: &'static str = "ThemeTextEditor";
@@ -270109,7 +271357,7 @@ pub trait IsThemeTextEditor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeTopBar(pub Py<PyAny>);
 impl BpyStruct for ThemeTopBar {
     const PYTHON_TYPE: &'static str = "ThemeTopBar";
@@ -270147,7 +271395,7 @@ pub trait IsThemeTopBar: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeUserInterface(pub Py<PyAny>);
 impl BpyStruct for ThemeUserInterface {
     const PYTHON_TYPE: &'static str = "ThemeUserInterface";
@@ -270740,7 +271988,7 @@ pub trait IsThemeUserInterface: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeView3D(pub Py<PyAny>);
 impl BpyStruct for ThemeView3D {
     const PYTHON_TYPE: &'static str = "ThemeView3D";
@@ -271427,7 +272675,7 @@ pub trait IsThemeView3D: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeWidgetColors(pub Py<PyAny>);
 impl BpyStruct for ThemeWidgetColors {
     const PYTHON_TYPE: &'static str = "ThemeWidgetColors";
@@ -271580,7 +272828,7 @@ pub trait IsThemeWidgetColors: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ThemeWidgetStateColors(pub Py<PyAny>);
 impl BpyStruct for ThemeWidgetStateColors {
     const PYTHON_TYPE: &'static str = "ThemeWidgetStateColors";
@@ -271842,7 +273090,7 @@ impl BpyPropCollectionTarget for SetTimelineMarkerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TimelineMarker(pub Py<PyAny>);
 impl BpyStruct for TimelineMarker {
     const PYTHON_TYPE: &'static str = "TimelineMarker";
@@ -271933,7 +273181,7 @@ pub trait IsTimelineMarker: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TimelineMarkers(pub Py<PyAny>);
 impl BpyStruct for TimelineMarkers {
     const PYTHON_TYPE: &'static str = "TimelineMarkers";
@@ -272006,7 +273254,7 @@ pub trait IsTimelineMarkers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Timer(pub Py<PyAny>);
 impl BpyStruct for Timer {
     const PYTHON_TYPE: &'static str = "Timer";
@@ -272056,7 +273304,7 @@ pub trait IsTimer: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ToolSettings(pub Py<PyAny>);
 impl BpyStruct for ToolSettings {
     const PYTHON_TYPE: &'static str = "ToolSettings";
@@ -273450,7 +274698,7 @@ pub trait IsToolSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TrackToConstraint(pub Py<PyAny>);
 impl BpyStruct for TrackToConstraint {
     const PYTHON_TYPE: &'static str = "TrackToConstraint";
@@ -273560,7 +274808,7 @@ pub trait IsTrackToConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TransformCacheConstraint(pub Py<PyAny>);
 impl BpyStruct for TransformCacheConstraint {
     const PYTHON_TYPE: &'static str = "TransformCacheConstraint";
@@ -273615,7 +274863,7 @@ pub trait IsTransformCacheConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TransformConstraint(pub Py<PyAny>);
 impl BpyStruct for TransformConstraint {
     const PYTHON_TYPE: &'static str = "TransformConstraint";
@@ -274187,7 +275435,7 @@ pub trait IsTransformConstraint: IsConstraint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TransformOrientation(pub Py<PyAny>);
 impl BpyStruct for TransformOrientation {
     const PYTHON_TYPE: &'static str = "TransformOrientation";
@@ -274292,7 +275540,7 @@ impl BpyPropCollectionTarget for SetTransformOrientationSlotTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TransformOrientationSlot(pub Py<PyAny>);
 impl BpyStruct for TransformOrientationSlot {
     const PYTHON_TYPE: &'static str = "TransformOrientationSlot";
@@ -274352,7 +275600,7 @@ pub trait IsTransformOrientationSlot: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct TriangulateModifier(pub Py<PyAny>);
 impl BpyStruct for TriangulateModifier {
     const PYTHON_TYPE: &'static str = "TriangulateModifier";
@@ -274560,7 +275808,7 @@ impl BpyPropCollectionTarget for SetUDIMTileTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UDIMTile(pub Py<PyAny>);
 impl BpyStruct for UDIMTile {
     const PYTHON_TYPE: &'static str = "UDIMTile";
@@ -274687,7 +275935,7 @@ pub trait IsUDIMTile: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UDIMTiles(pub Py<PyAny>);
 impl BpyStruct for UDIMTiles {
     const PYTHON_TYPE: &'static str = "UDIMTiles";
@@ -274784,7 +276032,7 @@ pub trait IsUDIMTiles: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UILayout(pub Py<PyAny>);
 impl BpyStruct for UILayout {
     const PYTHON_TYPE: &'static str = "UILayout";
@@ -277246,7 +278494,7 @@ pub trait IsUILayout: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UVLoopLayers(pub Py<PyAny>);
 impl BpyStruct for UVLoopLayers {
     const PYTHON_TYPE: &'static str = "UVLoopLayers";
@@ -277332,7 +278580,7 @@ pub trait IsUVLoopLayers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UVProjectModifier(pub Py<PyAny>);
 impl BpyStruct for UVProjectModifier {
     const PYTHON_TYPE: &'static str = "UVProjectModifier";
@@ -277468,7 +278716,7 @@ impl BpyPropCollectionTarget for SetUVProjectorTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UVProjector(pub Py<PyAny>);
 impl BpyStruct for UVProjector {
     const PYTHON_TYPE: &'static str = "UVProjector";
@@ -277511,7 +278759,7 @@ pub trait IsUVProjector: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UVWarpModifier(pub Py<PyAny>);
 impl BpyStruct for UVWarpModifier {
     const PYTHON_TYPE: &'static str = "UVWarpModifier";
@@ -277687,7 +278935,7 @@ pub trait IsUVWarpModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UnifiedPaintSettings(pub Py<PyAny>);
 impl BpyStruct for UnifiedPaintSettings {
     const PYTHON_TYPE: &'static str = "UnifiedPaintSettings";
@@ -277972,7 +279220,7 @@ pub trait IsUnifiedPaintSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UnitSettings(pub Py<PyAny>);
 impl BpyStruct for UnitSettings {
     const PYTHON_TYPE: &'static str = "UnitSettings";
@@ -278123,7 +279371,7 @@ impl BpyPropCollectionTarget for SetUnknownTypeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UnknownType(pub Py<PyAny>);
 impl BpyStruct for UnknownType {
     const PYTHON_TYPE: &'static str = "UnknownType";
@@ -278206,7 +279454,7 @@ impl BpyPropCollectionTarget for SetUserAssetLibraryTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UserAssetLibrary(pub Py<PyAny>);
 impl BpyStruct for UserAssetLibrary {
     const PYTHON_TYPE: &'static str = "UserAssetLibrary";
@@ -278403,7 +279651,7 @@ impl BpyPropCollectionTarget for SetUserExtensionRepoTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UserExtensionRepo(pub Py<PyAny>);
 impl BpyStruct for UserExtensionRepo {
     const PYTHON_TYPE: &'static str = "UserExtensionRepo";
@@ -278573,7 +279821,7 @@ pub trait IsUserExtensionRepo: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UserExtensionRepoCollection(pub Py<PyAny>);
 impl BpyStruct for UserExtensionRepoCollection {
     const PYTHON_TYPE: &'static str = "UserExtensionRepoCollection";
@@ -278718,7 +279966,7 @@ impl BpyPropCollectionTarget for SetUserSolidLightTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UserSolidLight(pub Py<PyAny>);
 impl BpyStruct for UserSolidLight {
     const PYTHON_TYPE: &'static str = "UserSolidLight";
@@ -278805,7 +280053,7 @@ pub trait IsUserSolidLight: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct UvSculpt(pub Py<PyAny>);
 impl BpyStruct for UvSculpt {
     const PYTHON_TYPE: &'static str = "UvSculpt";
@@ -278907,7 +280155,7 @@ impl BpyPropCollectionTarget for SetVectorFontTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VectorFont(pub Py<PyAny>);
 impl BpyStruct for VectorFont {
     const PYTHON_TYPE: &'static str = "VectorFont";
@@ -279041,7 +280289,7 @@ impl BpyPropCollectionTarget for SetVertexGroupTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VertexGroup(pub Py<PyAny>);
 impl BpyStruct for VertexGroup {
     const PYTHON_TYPE: &'static str = "VertexGroup";
@@ -279202,7 +280450,7 @@ impl BpyPropCollectionTarget for SetVertexGroupElementTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VertexGroupElement(pub Py<PyAny>);
 impl BpyStruct for VertexGroupElement {
     const PYTHON_TYPE: &'static str = "VertexGroupElement";
@@ -279251,7 +280499,7 @@ pub trait IsVertexGroupElement: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VertexGroups(pub Py<PyAny>);
 impl BpyStruct for VertexGroups {
     const PYTHON_TYPE: &'static str = "VertexGroups";
@@ -279344,7 +280592,7 @@ pub trait IsVertexGroups: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VertexPaint(pub Py<PyAny>);
 impl BpyStruct for VertexPaint {
     const PYTHON_TYPE: &'static str = "VertexPaint";
@@ -279388,7 +280636,7 @@ pub trait IsVertexPaint: IsPaint {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VertexWeightEditModifier(pub Py<PyAny>);
 impl BpyStruct for VertexWeightEditModifier {
     const PYTHON_TYPE: &'static str = "VertexWeightEditModifier";
@@ -279625,7 +280873,7 @@ pub trait IsVertexWeightEditModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VertexWeightMixModifier(pub Py<PyAny>);
 impl BpyStruct for VertexWeightMixModifier {
     const PYTHON_TYPE: &'static str = "VertexWeightMixModifier";
@@ -279856,7 +281104,7 @@ pub trait IsVertexWeightMixModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VertexWeightProximityModifier(pub Py<PyAny>);
 impl BpyStruct for VertexWeightProximityModifier {
     const PYTHON_TYPE: &'static str = "VertexWeightProximityModifier";
@@ -280093,7 +281341,7 @@ pub trait IsVertexWeightProximityModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct View2D(pub Py<PyAny>);
 impl BpyStruct for View2D {
     const PYTHON_TYPE: &'static str = "View2D";
@@ -280159,7 +281407,7 @@ pub trait IsView2D: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct View3DCursor(pub Py<PyAny>);
 impl BpyStruct for View3DCursor {
     const PYTHON_TYPE: &'static str = "View3DCursor";
@@ -280257,7 +281505,7 @@ pub trait IsView3DCursor: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct View3DOverlay(pub Py<PyAny>);
 impl BpyStruct for View3DOverlay {
     const PYTHON_TYPE: &'static str = "View3DOverlay";
@@ -281329,7 +282577,7 @@ pub trait IsView3DOverlay: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct View3DShading(pub Py<PyAny>);
 impl BpyStruct for View3DShading {
     const PYTHON_TYPE: &'static str = "View3DShading";
@@ -282466,7 +283714,7 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ViewLayer(pub Py<PyAny>);
 impl BpyStruct for ViewLayer {
     const PYTHON_TYPE: &'static str = "ViewLayer";
@@ -283118,7 +284366,7 @@ pub trait IsViewLayer: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ViewLayerEEVEE(pub Py<PyAny>);
 impl BpyStruct for ViewLayerEEVEE {
     const PYTHON_TYPE: &'static str = "ViewLayerEEVEE";
@@ -283194,7 +284442,7 @@ pub trait IsViewLayerEEVEE: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ViewLayers(pub Py<PyAny>);
 impl BpyStruct for ViewLayers {
     const PYTHON_TYPE: &'static str = "ViewLayers";
@@ -283267,7 +284515,7 @@ pub trait IsViewLayers: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ViewerNodeViewerPathElem(pub Py<PyAny>);
 impl BpyStruct for ViewerNodeViewerPathElem {
     const PYTHON_TYPE: &'static str = "ViewerNodeViewerPathElem";
@@ -283311,7 +284559,7 @@ pub trait IsViewerNodeViewerPathElem: IsViewerPathElem {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ViewerPath(pub Py<PyAny>);
 impl BpyStruct for ViewerPath {
     const PYTHON_TYPE: &'static str = "ViewerPath";
@@ -283380,7 +284628,7 @@ impl BpyPropCollectionTarget for SetViewerPathElemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct ViewerPathElem(pub Py<PyAny>);
 impl BpyStruct for ViewerPathElem {
     const PYTHON_TYPE: &'static str = "ViewerPathElem";
@@ -283615,7 +284863,7 @@ impl BpyPropCollectionTarget for SetVolumeTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Volume(pub Py<PyAny>);
 impl BpyStruct for Volume {
     const PYTHON_TYPE: &'static str = "Volume";
@@ -283801,7 +285049,7 @@ pub trait IsVolume: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VolumeDisplaceModifier(pub Py<PyAny>);
 impl BpyStruct for VolumeDisplaceModifier {
     const PYTHON_TYPE: &'static str = "VolumeDisplaceModifier";
@@ -283900,7 +285148,7 @@ pub trait IsVolumeDisplaceModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VolumeDisplay(pub Py<PyAny>);
 impl BpyStruct for VolumeDisplay {
     const PYTHON_TYPE: &'static str = "VolumeDisplay";
@@ -284065,7 +285313,7 @@ impl BpyPropCollectionTarget for SetVolumeGridTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VolumeGrid(pub Py<PyAny>);
 impl BpyStruct for VolumeGrid {
     const PYTHON_TYPE: &'static str = "VolumeGrid";
@@ -284149,7 +285397,7 @@ pub trait IsVolumeGrid: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VolumeGrids(pub Py<PyAny>);
 impl BpyStruct for VolumeGrids {
     const PYTHON_TYPE: &'static str = "VolumeGrids";
@@ -284251,7 +285499,7 @@ pub trait IsVolumeGrids: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VolumeRender(pub Py<PyAny>);
 impl BpyStruct for VolumeRender {
     const PYTHON_TYPE: &'static str = "VolumeRender";
@@ -284327,7 +285575,7 @@ pub trait IsVolumeRender: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VolumeToMeshModifier(pub Py<PyAny>);
 impl BpyStruct for VolumeToMeshModifier {
     const PYTHON_TYPE: &'static str = "VolumeToMeshModifier";
@@ -284448,7 +285696,7 @@ pub trait IsVolumeToMeshModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct VoronoiTexture(pub Py<PyAny>);
 impl BpyStruct for VoronoiTexture {
     const PYTHON_TYPE: &'static str = "VoronoiTexture";
@@ -284592,7 +285840,7 @@ pub trait IsVoronoiTexture: IsTexture {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WalkNavigation(pub Py<PyAny>);
 impl BpyStruct for WalkNavigation {
     const PYTHON_TYPE: &'static str = "WalkNavigation";
@@ -284712,7 +285960,7 @@ pub trait IsWalkNavigation: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WarpModifier(pub Py<PyAny>);
 impl BpyStruct for WarpModifier {
     const PYTHON_TYPE: &'static str = "WarpModifier";
@@ -284916,7 +286164,7 @@ pub trait IsWarpModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WaveModifier(pub Py<PyAny>);
 impl BpyStruct for WaveModifier {
     const PYTHON_TYPE: &'static str = "WaveModifier";
@@ -285224,7 +286472,7 @@ pub trait IsWaveModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WeightedNormalModifier(pub Py<PyAny>);
 impl BpyStruct for WeightedNormalModifier {
     const PYTHON_TYPE: &'static str = "WeightedNormalModifier";
@@ -285334,7 +286582,7 @@ pub trait IsWeightedNormalModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WeldModifier(pub Py<PyAny>);
 impl BpyStruct for WeldModifier {
     const PYTHON_TYPE: &'static str = "WeldModifier";
@@ -285422,7 +286670,7 @@ pub trait IsWeldModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WhiteBalanceModifier(pub Py<PyAny>);
 impl BpyStruct for WhiteBalanceModifier {
     const PYTHON_TYPE: &'static str = "WhiteBalanceModifier";
@@ -285477,7 +286725,7 @@ pub trait IsWhiteBalanceModifier: IsStripModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WholeCharacter(pub Py<PyAny>);
 impl BpyStruct for WholeCharacter {
     const PYTHON_TYPE: &'static str = "WholeCharacter";
@@ -285510,7 +286758,7 @@ impl WholeCharacter {
 pub trait IsWholeCharacter: IsKeyingSetInfo {
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WholeCharacterSelected(pub Py<PyAny>);
 impl BpyStruct for WholeCharacterSelected {
     const PYTHON_TYPE: &'static str = "WholeCharacterSelected";
@@ -285612,7 +286860,7 @@ impl BpyPropCollectionTarget for SetWindowTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Window(pub Py<PyAny>);
 impl BpyStruct for Window {
     const PYTHON_TYPE: &'static str = "Window";
@@ -285935,7 +287183,7 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WindowManager(pub Py<PyAny>);
 impl BpyStruct for WindowManager {
     const PYTHON_TYPE: &'static str = "WindowManager";
@@ -286223,7 +287471,7 @@ pub trait IsWindowManager: IsID {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WipeStrip(pub Py<PyAny>);
 impl BpyStruct for WipeStrip {
     const PYTHON_TYPE: &'static str = "WipeStrip";
@@ -286329,7 +287577,7 @@ pub trait IsWipeStrip: IsEffectStrip {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WireframeModifier(pub Py<PyAny>);
 impl BpyStruct for WireframeModifier {
     const PYTHON_TYPE: &'static str = "WireframeModifier";
@@ -286494,7 +287742,7 @@ pub trait IsWireframeModifier: IsModifier {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WoodTexture(pub Py<PyAny>);
 impl BpyStruct for WoodTexture {
     const PYTHON_TYPE: &'static str = "WoodTexture";
@@ -286698,7 +287946,7 @@ impl BpyPropCollectionTarget for SetWorkSpaceTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WorkSpace(pub Py<PyAny>);
 impl BpyStruct for WorkSpace {
     const PYTHON_TYPE: &'static str = "WorkSpace";
@@ -286888,7 +288136,7 @@ impl BpyPropCollectionTarget for SetWorkSpaceToolTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WorkSpaceTool(pub Py<PyAny>);
 impl BpyStruct for WorkSpaceTool {
     const PYTHON_TYPE: &'static str = "WorkSpaceTool";
@@ -287259,7 +288507,7 @@ impl BpyPropCollectionTarget for SetWorldTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct World(pub Py<PyAny>);
 impl BpyStruct for World {
     const PYTHON_TYPE: &'static str = "World";
@@ -287464,9 +288712,20 @@ pub trait IsWorld: IsID {
             x.extract(py)
         })
     }
+    fn inline_shader_nodes(
+        &self,
+    ) -> PyResult<()> {
+        Python::with_gil(|py| {
+            let args = (
+            );
+            let kwargs = PyDict::new_bound(py);
+            let result = self.to_py_any().call_method_bound(py, "inline_shader_nodes", args, Some(&kwargs))?;
+            Ok(())
+        })
+    }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WorldLighting(pub Py<PyAny>);
 impl BpyStruct for WorldLighting {
     const PYTHON_TYPE: &'static str = "WorldLighting";
@@ -287520,7 +288779,7 @@ pub trait IsWorldLighting: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct WorldMistSettings(pub Py<PyAny>);
 impl BpyStruct for WorldMistSettings {
     const PYTHON_TYPE: &'static str = "WorldMistSettings";
@@ -287669,7 +288928,7 @@ impl BpyPropCollectionTarget for SetXrActionMapTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrActionMap(pub Py<PyAny>);
 impl BpyStruct for XrActionMap {
     const PYTHON_TYPE: &'static str = "XrActionMap";
@@ -287812,7 +289071,7 @@ impl BpyPropCollectionTarget for SetXrActionMapBindingTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrActionMapBinding(pub Py<PyAny>);
 impl BpyStruct for XrActionMapBinding {
     const PYTHON_TYPE: &'static str = "XrActionMapBinding";
@@ -287927,7 +289186,7 @@ pub trait IsXrActionMapBinding: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrActionMapBindings(pub Py<PyAny>);
 impl BpyStruct for XrActionMapBindings {
     const PYTHON_TYPE: &'static str = "XrActionMapBindings";
@@ -288162,7 +289421,7 @@ impl BpyPropCollectionTarget for SetXrActionMapItemTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrActionMapItem(pub Py<PyAny>);
 impl BpyStruct for XrActionMapItem {
     const PYTHON_TYPE: &'static str = "XrActionMapItem";
@@ -288372,7 +289631,7 @@ pub trait IsXrActionMapItem: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrActionMapItems(pub Py<PyAny>);
 impl BpyStruct for XrActionMapItems {
     const PYTHON_TYPE: &'static str = "XrActionMapItems";
@@ -288458,7 +289717,7 @@ pub trait IsXrActionMapItems: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrActionMaps(pub Py<PyAny>);
 impl BpyStruct for XrActionMaps {
     const PYTHON_TYPE: &'static str = "XrActionMaps";
@@ -288521,7 +289780,7 @@ impl BpyPropCollectionTarget for SetXrComponentPathTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrComponentPath(pub Py<PyAny>);
 impl BpyStruct for XrComponentPath {
     const PYTHON_TYPE: &'static str = "XrComponentPath";
@@ -288564,7 +289823,7 @@ pub trait IsXrComponentPath: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrComponentPaths(pub Py<PyAny>);
 impl BpyStruct for XrComponentPaths {
     const PYTHON_TYPE: &'static str = "XrComponentPaths";
@@ -288635,7 +289894,7 @@ pub trait IsXrComponentPaths: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrEventData(pub Py<PyAny>);
 impl BpyStruct for XrEventData {
     const PYTHON_TYPE: &'static str = "XrEventData";
@@ -288745,7 +290004,7 @@ pub trait IsXrEventData: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrNavigation(pub Py<PyAny>);
 impl BpyStruct for XrNavigation {
     const PYTHON_TYPE: &'static str = "XrNavigation";
@@ -288832,7 +290091,7 @@ pub trait IsXrNavigation: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrSessionSettings(pub Py<PyAny>);
 impl BpyStruct for XrSessionSettings {
     const PYTHON_TYPE: &'static str = "XrSessionSettings";
@@ -289426,7 +290685,7 @@ pub trait IsXrSessionSettings: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrSessionState(pub Py<PyAny>);
 impl BpyStruct for XrSessionState {
     const PYTHON_TYPE: &'static str = "XrSessionState";
@@ -289562,7 +290821,7 @@ impl BpyPropCollectionTarget for SetXrUserPathTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrUserPath(pub Py<PyAny>);
 impl BpyStruct for XrUserPath {
     const PYTHON_TYPE: &'static str = "XrUserPath";
@@ -289605,7 +290864,7 @@ pub trait IsXrUserPath: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct XrUserPaths(pub Py<PyAny>);
 impl BpyStruct for XrUserPaths {
     const PYTHON_TYPE: &'static str = "XrUserPaths";
@@ -289707,7 +290966,7 @@ impl BpyPropCollectionTarget for SetwmOwnerIDTarget {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct wmOwnerID(pub Py<PyAny>);
 impl BpyStruct for wmOwnerID {
     const PYTHON_TYPE: &'static str = "wmOwnerID";
@@ -289750,7 +291009,7 @@ pub trait IswmOwnerID: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct wmOwnerIDs(pub Py<PyAny>);
 impl BpyStruct for wmOwnerIDs {
     const PYTHON_TYPE: &'static str = "wmOwnerIDs";
@@ -289819,7 +291078,7 @@ pub trait IswmOwnerIDs: BpyStruct {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct wmTools(pub Py<PyAny>);
 impl BpyStruct for wmTools {
     const PYTHON_TYPE: &'static str = "wmTools";
@@ -289993,15 +291252,15 @@ impl IsBpyPropCollection for AttributeGroupPointCloud {
     type Item = SomeAttribute;
 }
 
+impl IsBpyPropCollection for AttributeGroupCurves {
+    type Item = SomeAttribute;
+}
+
 impl IsBpyPropCollection for AttributeGroupGreasePencil {
     type Item = SomeAttribute;
 }
 
 impl IsBpyPropCollection for AttributeGroupGreasePencilDrawing {
-    type Item = SomeAttribute;
-}
-
-impl IsBpyPropCollection for AttributeGroupCurves {
     type Item = SomeAttribute;
 }
 
@@ -290925,11 +292184,11 @@ impl IsBpyPropCollection for BpyPropCollection<Strip> {
     type Item = Strip;
 }
 
-impl IsBpyPropCollection for BpyPropCollection<StripElement> {
+impl IsBpyPropCollection for StripElements {
     type Item = StripElement;
 }
 
-impl IsBpyPropCollection for StripElements {
+impl IsBpyPropCollection for BpyPropCollection<StripElement> {
     type Item = StripElement;
 }
 
