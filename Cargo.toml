@@ -4,5 +4,5 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-pyo3 = { version = "0.22", features = ["py-clone", "abi3-py39"] }
+pyo3 = { version = "0.27", features = ["abi3-py39"] }
 bytemuck = "1.18"

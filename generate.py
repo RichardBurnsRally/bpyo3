@@ -326,14 +326,14 @@ class Function:
         return sanitise_rs_arg(self.pyid)
 
     def return_type(self) -> str:
-        ret = []
+        parts: List[str] = []
         for (i, x) in enumerate(self.return_types):
             t = self.type_directed_override
             if t is not None and t.return_index == i:
-                ret.append(t.generic_type_param)
+                parts.append(t.generic_type_param)
             else:
-                ret.append(x.result_type())
-        ret = ", ".join(ret)
+                parts.append(x.result_type())
+        ret = ", ".join(parts)
         return "(" + ret + ")"
 
 @dataclass
@@ -365,15 +365,16 @@ class Trait:
     def arg_type(self) -> str:
         if len(self.concrete_impl_pyids) > 0:
             # return "Some" + self.pyid
-            return "&impl Is" + self.pyid
+            return f"&impl Is{self.pyid}<'py>"
         else:
-            return f"&{self.pyid}"
+            # TODO?
+            return f"&{self.pyid}<'py>"
 
     def result_type(self) -> str:
         if len(self.concrete_impl_pyids) > 0:
-            return "Some" + self.pyid
+            return f"Some{self.pyid}<'py>"
         else:
-            return self.pyid
+            return f"{self.pyid}<'py>"
 
 @dataclass
 class PrimBool:
@@ -438,7 +439,7 @@ class Collection:
 
     def result_type(self) -> str:
         if self.collection_type is None:
-            return f"BpyPropCollection<{self.item_type.result_type()}>"
+            return f"BpyPropCollection<'py, {self.item_type.result_type()}>"
         else:
             return self.collection_type.result_type()
 
@@ -1122,31 +1123,38 @@ def generate(file: Optional[TextIO]) -> None:
         print(s, file=file)
 
     def impl_struct(trait: Trait) -> None:
-        write(f"impl BpyStruct for {trait.pyid} {{")
+        write(f"impl<'py> BpyStruct<'py> for {trait.pyid}<'py> {{")
         write(f"    const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
-        write(f"    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {{")
+        write(f"    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {{")
         write(f"        Self(raw)")
         write(f"    }}")
-        write(f"    fn to_py_any(&self) -> &Py<PyAny> {{")
+        write(f"    fn bound(&self) -> &Bound<'py, PyAny> {{")
         write(f"        &self.0")
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl<'py> FromPyObject<'py> for {trait.pyid} {{")
-        write(f"    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {{")
-        write(f"        Ok(Self(ob.extract()?))")
+        write(f"impl<'py> FromPyObject<'_, 'py> for {trait.pyid}<'py> {{")
+        write(f"    type Error = PyErr;")
+        write(f"    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {{")
+        write(f"        Ok(Self(ob.to_owned()))")
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl ToPyObject for {trait.pyid} {{")
-        write(f"    fn to_object(&self, py: Python<'_>) -> PyObject {{")
-        write(f"        self.0.to_object(py)")
+        write(f"impl<'a, 'py: 'a> IntoPyObject<'py> for &'a {trait.pyid}<'py> {{")
+        write(f"    type Target = PyAny;")
+        write(f"    type Output = Borrowed<'a, 'py, Self::Target>;")
+        write(f"    type Error = PyErr;")
+        write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
+        write(f"        Ok(self.0.as_borrowed())")
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl IntoPy<Py<PyAny>> for {trait.pyid} {{")
-        write(f"    fn into_py(self, _py: Python<'_>) -> Py<PyAny> {{")
-        write(f"        self.0")
+        write(f"impl<'py> IntoPyObject<'py> for {trait.pyid}<'py> {{")
+        write(f"    type Target = PyAny;")
+        write(f"    type Output = Bound<'py, Self::Target>;")
+        write(f"    type Error = PyErr;")
+        write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
+        write(f"        Ok(self.0)")
         write(f"    }}")
         write(f"}}")
 
@@ -1167,8 +1175,9 @@ def generate(file: Optional[TextIO]) -> None:
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl<'py> FromPyObject<'py> for {enum.rs_name} {{")
-        write(f"    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {{")
+        write(f"impl<'a, 'py> FromPyObject<'a, 'py> for {enum.rs_name} {{")
+        write(f"    type Error = PyErr;")
+        write(f"    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {{")
         write(f"        let str = ob.extract::<PyBackedStr>()?;")
         write(f"        match &*str {{")
         for item in enum.items:
@@ -1178,23 +1187,38 @@ def generate(file: Optional[TextIO]) -> None:
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl ToPyObject for {enum.rs_name} {{")
-        write(f"    fn to_object(&self, py: Python<'_>) -> PyObject {{")
-        write(f"        self.to_py_name().to_object(py)")
+        #write(f"impl<'a, 'py: 'a> IntoPyObject<'py> for &'a {enum.rs_name} {{")
+        #write(f"    type Target = PyString;")
+        #write(f"    type Output = Borrowed<'a, 'py, <Self as IntoPyObject<'py>>::Target>;")
+        #write(f"    type Error = PyErr;")
+        #write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<<Self as IntoPyObject<'py>>::Output, <Self as IntoPyObject<'py>>::Error> {{")
+        #write(f"        Ok(PyString::new(py, self.to_py_name()).as_borrowed())")
+        #write(f"    }}")
+        #write(f"}}")
+
+        write(f"impl<'a, 'py> IntoPyObject<'py> for &'a {enum.rs_name} {{")
+        write(f"    type Target = PyString;")
+        write(f"    type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;")
+        write(f"    type Error = PyErr;")
+        write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<<Self as IntoPyObject<'py>>::Output, <Self as IntoPyObject<'py>>::Error> {{")
+        write(f"        Ok(PyString::new(py, self.to_py_name()))")
         write(f"    }}")
         write(f"}}")
 
-        write(f"impl IntoPy<Py<PyAny>> for {enum.rs_name} {{")
-        write(f"    fn into_py(self, py: Python<'_>) -> Py<PyAny> {{")
-        write(f"        self.to_py_name().into_py(py)")
+        write(f"impl<'py> IntoPyObject<'py> for {enum.rs_name} {{")
+        write(f"    type Target = PyString;")
+        write(f"    type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;")
+        write(f"    type Error = PyErr;")
+        write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<<Self as IntoPyObject<'py>>::Output, <Self as IntoPyObject<'py>>::Error> {{")
+        write(f"        Ok(PyString::new(py, self.to_py_name()))")
         write(f"    }}")
         write(f"}}")
 
     def make_indexed_node(trait: Trait) -> None:
         for socket_type in trait.node_socket_inputs.keys():
-            write(f"impl HasInputSocket<{trait.pyid}Input{socket_type}> for {trait.pyid} {{}}")
+            write(f"impl<'py> HasInputSocket<'py, {trait.pyid}Input{socket_type}> for {trait.pyid}<'py> {{}}")
         for socket_type in trait.node_socket_outputs.keys():
-            write(f"impl HasOutputSocket<{trait.pyid}Output{socket_type}> for {trait.pyid} {{}}")
+            write(f"impl<'py> HasOutputSocket<'py, {trait.pyid}Output{socket_type}> for {trait.pyid}<'py> {{}}")
 
     def make_socket_enums(inout: str, socket_infos: Dict[str, List[SocketInfo]]) -> None:
         for typ, sockets in socket_infos.items():
@@ -1204,8 +1228,8 @@ def generate(file: Optional[TextIO]) -> None:
             for socket in sockets:
                 write(f"    {socket.rust_name()},")
             write(f"}}")
-            write(f"impl IndexedNodeSocket for {name} {{")
-            write(f"    type SocketType = {typ};")
+            write(f"impl<'py> IndexedNodeSocket<'py> for {name} {{")
+            write(f"    type SocketType = {typ}<'py>;")
             write(f"    fn socket_index(self) -> usize {{")
             write(f"        match self {{")
             for socket in sockets:
@@ -1217,16 +1241,12 @@ def generate(file: Optional[TextIO]) -> None:
     def fn_getter_setter(prop: Prop, visibility: bool = True) -> None:
         pub = "pub " if visibility else ""
         write(f"    {pub}fn get_{prop.pyid}(&self) -> PyResult<{prop.result_type()}> {{")
-        write(f"        Python::with_gil(|py| {{")
-        write(f"            let x = self.to_py_any().getattr(py, \"{prop.pyid}\")?;")
-        write(f"            x.extract(py)")
-        write(f"        }})")
+        write(f"        let x = self.bound().getattr(\"{prop.pyid}\")?;")
+        write(f"        x.extract()")
         write(f"    }}")
         if not prop.read_only:
             write(f"    {pub}fn set_{prop.pyid}(&self, v: {prop.arg_type()}) -> PyResult<()> {{")
-            write(f"        Python::with_gil(|py| {{")
-            write(f"            self.to_py_any().setattr(py, \"{prop.pyid}\", v.to_object(py))")
-            write(f"        }})")
+            write(f"        self.bound().setattr(\"{prop.pyid}\", v)")
             write(f"    }}")
 
     def fn_function(function: Function, visibility: bool = True) -> None:
@@ -1235,9 +1255,9 @@ def generate(file: Optional[TextIO]) -> None:
         if tdo is None:
             generic = ""
         elif tdo.items_type is not None:
-            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type} + IntoItems<{tdo.items_type}>>" if tdo is not None else ""
+            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}<'py> + IntoItems<{tdo.items_type}>>" if tdo is not None else ""
         else:
-            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}>" if tdo is not None else ""
+            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}<'py>>" if tdo is not None else ""
         write(f"    {pub}fn {function.rs_name()}{generic}(")
         write(f"        &self,")
         for (i, arg) in enumerate(function.args):
@@ -1245,34 +1265,33 @@ def generate(file: Optional[TextIO]) -> None:
                 continue
             write(f"        {sanitise_rs_arg(arg.pyid)}: {arg.arg_type()},")
         write(f"    ) -> PyResult<{function.return_type()}> {{")
-        write(f"        Python::with_gil(|py| {{")
-        write(f"            let args = (")
+        write(f"        let py = self.bound().py();")
+        write(f"        let args = (")
         for (i, arg) in enumerate(function.args):
             if arg.is_required:
                 if tdo is not None and tdo.arg_index == i:
                     if tdo.items_type is not None:
-                        write(f"                A::INTO_ITEMS.to_object(py),")
+                        write(f"            A::INTO_ITEMS.into_pyobject(py)?,")
                     else:
-                        write(f"                A::PYTHON_TYPE,")
+                        write(f"            A::PYTHON_TYPE,")
                     continue
-                write(f"                {sanitise_rs_arg(arg.pyid)}.to_object(py),")
-        write(f"            );")
-        write(f"            let kwargs = PyDict::new_bound(py);")
+                write(f"            {sanitise_rs_arg(arg.pyid)}.into_pyobject(py)?,")
+        write(f"        );")
+        write(f"        let kwargs = PyDict::new(py);")
         for (i, arg) in enumerate(function.args):
             if not arg.is_required:
                 if tdo is not None and tdo.arg_index == i:
                     raise NotImplementedError(function)
-                write(f"            if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{")
-                write(f"                kwargs.set_item(\"{arg.pyid}\", v.to_object(py))?;")
-                write(f"            }}")
-        write(f"            let result = self.to_py_any().call_method_bound(py, \"{function.pyid}\", args, Some(&kwargs))?;")
+                write(f"        if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{")
+                write(f"            kwargs.set_item(\"{arg.pyid}\", v)?;")
+                write(f"        }}")
+        write(f"        let result = self.bound().call_method(\"{function.pyid}\", args, Some(&kwargs))?;")
         if function.return_type() == "()":
-            write(f"            Ok(())")
+            write(f"        Ok(())")
         elif tdo is not None:
-            write(f"            Ok(A::from_py_any(result)?)")
+            write(f"        Ok(A::unchecked_from_bound(result))")
         else:
-            write(f"            Ok(result.extract(py)?)")
-        write(f"        }})")
+            write(f"        Ok(result.extract()?)")
         write(f"    }}")
 
     def gen_targets(pyid: str, props: List[Prop]) -> None:
@@ -1305,7 +1324,7 @@ def generate(file: Optional[TextIO]) -> None:
                     typ = prop.prop_type.rs_name()
             write(f"    {rs_name}(Vec<{typ}>),")
         write(f"}}")
-        write(f"impl HasBpyPropCollectionTargets for {pyid} {{")
+        write(f"impl<'py> HasBpyPropCollectionTargets for {pyid}<'py> {{")
         write(f"    type GetTarget = Get{pyid}Target;")
         write(f"    type SetTarget = Set{pyid}Target;")
         write(f"}}")
@@ -1324,7 +1343,7 @@ def generate(file: Optional[TextIO]) -> None:
                 write(f"        }}")
             write(f"    }}")
 
-            write(f"    fn to_pylist<'py>(&self, py: Python<'py>) -> Bound<'py, PyList> {{")
+            write(f"    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {{")
             if len(props) == 0:
                 write(f"        panic!(\"should be impossible\")")
             else:
@@ -1335,14 +1354,14 @@ def generate(file: Optional[TextIO]) -> None:
                     assert isinstance(prim_type, Prim)
                     (x, _y, _z) = prim_type.array_dimensions
                     if x == 0:
-                        write(f"            Self::{rs_name}(v) => PyList::new_bound(py, v),")
+                        write(f"            Self::{rs_name}(v) => PyList::new(py, v),")
                     elif prim_type.rs_name() == "bool":
                         write(f"            Self::{rs_name}(v) => {{")
                         write(f"                let v: Vec<{prim_type.rs_name()}> = v.iter().flat_map(|v| *v).collect();")
-                        write(f"                PyList::new_bound(py, v)")
+                        write(f"                PyList::new(py, v)")
                         write(f"            }},")
                     else:
-                        write(f"            Self::{rs_name}(v) => PyList::new_bound(py, bytemuck::cast_slice::<_, {prim_type.rs_name()}>(v)),")
+                        write(f"            Self::{rs_name}(v) => PyList::new(py, bytemuck::cast_slice::<_, {prim_type.rs_name()}>(v)),")
                 write(f"        }}")
             write(f"    }}")
 
@@ -1378,13 +1397,13 @@ def generate(file: Optional[TextIO]) -> None:
 
     def write_struct(trait: Trait) -> None:
         write(f"#[derive(Clone, Debug)]")
-        write(f"pub struct {trait.pyid}(pub Py<PyAny>);")
+        write(f"pub struct {trait.pyid}<'py>(pub Bound<'py, PyAny>);")
         impl_struct(trait)
         for trait_pyid in trait.trait_pyids:
             other = reachable_types[trait_pyid]
             assert isinstance(other, Trait)
-            write(f"impl Is{other.pyid} for {trait.pyid} {{}}")
-        write(f"impl {trait.pyid} {{")
+            write(f"impl<'py> Is{other.pyid}<'py> for {trait.pyid}<'py> {{}}")
+        write(f"impl<'py> {trait.pyid}<'py> {{")
         write(f"}}")
 
     write(f"// THIS MODULE IS AUTOGENERATED")
@@ -1392,7 +1411,7 @@ def generate(file: Optional[TextIO]) -> None:
     write(f"use std::collections::HashSet;")
     write(f"use pyo3::exceptions::*;")
     write(f"use pyo3::prelude::*;")
-    write(f"use pyo3::types::{{PyDict, PyList}};")
+    write(f"use pyo3::types::{{PyDict, PyList, PyString}};")
     write(f"use pyo3::pybacked::PyBackedStr;")
     write(f"use bytemuck;")
     write()
@@ -1423,13 +1442,13 @@ def generate(file: Optional[TextIO]) -> None:
                 pyid = substitute_item_type_directed_pair(trait.pyid)
                 gen_targets(pyid, trait.props)
             if trait.supertrait_pyid is None:
-                supertrait = "BpyStruct"
+                supertrait = "BpyStruct<'py>"
             else:
                 supertrait = reachable_types[trait.supertrait_pyid]
                 assert isinstance(supertrait, Trait)
-                supertrait = "Is" + supertrait.pyid
+                supertrait = f"Is{supertrait.pyid}<'py>"
             write_struct(trait)
-            write(f"pub trait Is{trait.pyid}: {supertrait} {{")
+            write(f"pub trait Is{trait.pyid}<'py>: {supertrait} {{")
             for prop in trait.props:
                 fn_getter_setter(prop, visibility=False)
             for func in trait.functions:
@@ -1442,43 +1461,57 @@ def generate(file: Optional[TextIO]) -> None:
                 make_indexed_node(trait)
             # SomeX types
             if trait.pyid in traits_reached_by_prop:
-                write(f"pub enum Some{trait.pyid} {{")
+                write(f"pub enum Some{trait.pyid}<'py> {{")
                 for impl in sorted(trait.concrete_impl_pyids):
-                    write(f"    {impl}({impl}),")
+                    write(f"    {impl}({impl}<'py>),")
                 write(f"}}")
                 for trait_pyid in trait.trait_pyids:
                     other = reachable_types[trait_pyid]
                     assert isinstance(other, Trait)
-                    write(f"impl Is{other.pyid} for Some{trait.pyid} {{}}")
-                # write(f"impl Is{trait.pyid} for Some{trait.pyid} {{}}")
-                write(f"impl BpyStruct for Some{trait.pyid} {{")
+                    write(f"impl<'py> Is{other.pyid}<'py> for Some{trait.pyid}<'py> {{}}")
+                write(f"impl<'py> BpyStruct<'py> for Some{trait.pyid}<'py> {{")
                 write(f"    const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
-                write(f"    fn unchecked_from_py_any(raw: Py<PyAny>) -> Self {{")
+                write(f"    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {{")
                 # TODO unwraps
-                write(f"        let typ: String = Python::with_gil(|py| raw.bind(py).get_type().name().unwrap().extract().unwrap());")
+                write(f"        let typ: String = raw.get_type().name().unwrap().extract().unwrap();")
                 for impl in sorted(trait.concrete_impl_pyids):
                     write(f"        if typ == {impl}::PYTHON_TYPE {{")
-                    write(f"            return Self::{impl}({impl}::unchecked_from_py_any(raw));")
+                    write(f"            return Self::{impl}({impl}::unchecked_from_bound(raw));")
                     write(f"        }}")
                 write(f"        panic!();")
                 write(f"    }}")
-                write(f"    fn to_py_any(&self) -> &Py<PyAny> {{")
+                write(f"    fn bound(&self) -> &Bound<'py, PyAny> {{")
                 write(f"        match self {{")
                 for impl in sorted(trait.concrete_impl_pyids):
-                    write(f"            Self::{impl}(x) => x.to_py_any(),")
+                    write(f"            Self::{impl}(x) => x.bound(),")
                 write(f"        }}")
                 write(f"    }}")
                 write(f"}}")
-                write(f"impl ToPyObject for Some{trait.pyid} {{")
-                write(f"    fn to_object(&self, py: Python<'_>) -> PyObject {{")
+                # write(f"impl<'a, 'py> IntoPyObject<'py> for &'a Some{trait.pyid}<'py> {{")
+                # write(f"    type Target = PyAny;")
+                # write(f"    type Output = Borrowed<'a, 'py, Self::Target>;")
+                # write(f"    type Error = PyErr;")
+                # write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
+                # write(f"        match self {{")
+                # for impl in sorted(trait.concrete_impl_pyids):
+                #     write(f"            Self::{impl}(x) => x.into_pyobject(py),")
+                # write(f"        }}")
+                # write(f"    }}")
+                # write(f"}}")
+                write(f"impl<'py> IntoPyObject<'py> for Some{trait.pyid}<'py> {{")
+                write(f"    type Target = PyAny;")
+                write(f"    type Output = Bound<'py, Self::Target>;")
+                write(f"    type Error = PyErr;")
+                write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
                 write(f"        match self {{")
                 for impl in sorted(trait.concrete_impl_pyids):
-                    write(f"            Self::{impl}(x) => x.to_object(py),")
+                    write(f"            Self::{impl}(x) => x.into_pyobject(py),")
                 write(f"        }}")
                 write(f"    }}")
                 write(f"}}")
-                write(f"impl<'py> FromPyObject<'py> for Some{trait.pyid} {{")
-                write(f"    fn extract_bound(ob: &Bound<'py, PyAny>) -> PyResult<Self> {{")
+                write(f"impl<'py> FromPyObject<'_, 'py> for Some{trait.pyid}<'py> {{")
+                write(f"    type Error = PyErr;")
+                write(f"    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {{")
                 write(f"        let ty = ob.get_type();")
                 write(f"        match ty.name()?.extract::<String>()?.as_ref() {{")
                 for item in sorted(trait.concrete_impl_pyids):
@@ -1493,17 +1526,17 @@ def generate(file: Optional[TextIO]) -> None:
             # write collection traits
             item_name = substitute_item_type_directed_pair(collection.item_type.pyid)
             if collection.collection_type is None:
-                struct_name = "BpyPropCollection<" + item_name + ">"
+                struct_name = f"BpyPropCollection<'py, {item_name}<'py>>"
             else:
-                struct_name = collection.collection_type.pyid
-            write(f"impl IsBpyPropCollection for {struct_name} {{")
-            write(f"    type Item = {item_name};")
+                struct_name = f"{collection.collection_type.pyid}<'py>"
+            write(f"impl<'py> IsBpyPropCollection<'py> for {struct_name} {{")
+            write(f"    type Item = {item_name}<'py>;")
             write(f"}}")
 
     write()
     for pair in TYPE_DIRECTED_PAIRS:
         for item in pair.items:
-            write(f"impl IntoItems<{pair.items_type}> for {item.struct_name} {{")
+            write(f"impl<'py> IntoItems<{pair.items_type}> for {item.struct_name}<'py> {{")
             write(f"    const INTO_ITEMS: {pair.items_type} = {pair.items_type}::{item.item_name};")
             write(f"}}")
 
