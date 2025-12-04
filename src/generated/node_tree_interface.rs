@@ -113,9 +113,9 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_panel", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn copy(
+    fn copy<T0: IsNodeTreeInterfaceItem<'py>>(
         &self,
-        item: &impl IsNodeTreeInterfaceItem<'py>,
+        item: &T0,
     ) -> PyResult<(SomeNodeTreeInterfaceItem<'py>)> {
         let py = self.bound().py();
         let args = (
@@ -125,9 +125,9 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("copy", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    fn remove<T0: IsNodeTreeInterfaceItem<'py>>(
         &self,
-        item: &impl IsNodeTreeInterfaceItem<'py>,
+        item: &T0,
         move_content_to_parent: Option<bool>,
     ) -> PyResult<()> {
         let py = self.bound().py();
@@ -151,9 +151,9 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("clear", args, Some(&kwargs))?;
         Ok(())
     }
-    fn move_(
+    fn move_<T0: IsNodeTreeInterfaceItem<'py>>(
         &self,
-        item: &impl IsNodeTreeInterfaceItem<'py>,
+        item: &T0,
         to_position: i64,
     ) -> PyResult<()> {
         let py = self.bound().py();
@@ -165,9 +165,9 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("move", args, Some(&kwargs))?;
         Ok(())
     }
-    fn move_to_parent(
+    fn move_to_parent<T0: IsNodeTreeInterfaceItem<'py>>(
         &self,
-        item: &impl IsNodeTreeInterfaceItem<'py>,
+        item: &T0,
         parent: &NodeTreeInterfacePanel<'py>,
         to_position: i64,
     ) -> PyResult<()> {

@@ -259,9 +259,9 @@ pub trait IsAction<'py>: IsID<'py> {
         let result = self.bound().call_method("deselect_keys", args, Some(&kwargs))?;
         Ok(())
     }
-    fn fcurve_ensure_for_datablock(
+    fn fcurve_ensure_for_datablock<T0: IsID<'py>>(
         &self,
-        datablock: &impl IsID<'py>,
+        datablock: &T0,
         data_path: &str,
         index: Option<i64>,
         group_name: Option<&str>,

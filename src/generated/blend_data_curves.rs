@@ -60,9 +60,9 @@ pub trait IsBlendDataCurves<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove(
+    fn remove<T0: IsCurve<'py>>(
         &self,
-        curve: &impl IsCurve<'py>,
+        curve: &T0,
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,

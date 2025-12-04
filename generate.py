@@ -441,18 +441,42 @@ class Function:
         """Generate a function implementation."""
         pub = "pub " if visibility else ""
         tdo = self.type_directed_override
-        if tdo is None:
-            generic = ""
-        elif tdo.items_type is not None:
-            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}<'py> + IntoItems<{tdo.items_type}>>"
-        else:
-            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}<'py>>"
+
+        # Collect trait arguments and assign generic parameter names
+        trait_generics: Dict[int, Tuple[str, str]] = {}  # arg_index -> (generic_name, trait_bound)
+        generic_counter = 0
+        for (i, arg) in enumerate(self.args):
+            if tdo is not None and tdo.arg_index == i:
+                continue
+            if isinstance(arg.typ, Trait) and len(arg.typ.concrete_impl_pyids) > 0:
+                generic_name = f"T{generic_counter}"
+                generic_counter += 1
+                trait_bound = f"Is{arg.typ.pyid}<'py>"
+                trait_generics[i] = (generic_name, trait_bound)
+
+        # Build generic parameters list
+        generic_params = []
+        if tdo is not None:
+            if tdo.items_type is not None:
+                generic_params.append(f"{tdo.generic_type_param}: Is{tdo.trait_type}<'py> + IntoItems<{tdo.items_type}>")
+            else:
+                generic_params.append(f"{tdo.generic_type_param}: Is{tdo.trait_type}<'py>")
+        for generic_name, trait_bound in trait_generics.values():
+            generic_params.append(f"{generic_name}: {trait_bound}")
+
+        generic = f"<{', '.join(generic_params)}>" if generic_params else ""
+
         writer.write(f"    {pub}fn {self.rs_name()}{generic}(")
         writer.write(f"        &self,")
         for (i, arg) in enumerate(self.args):
             if tdo is not None and tdo.arg_index == i:
                 continue
-            writer.write(f"        {sanitise_rs_arg(arg.pyid)}: {arg.arg_type()},")
+            if i in trait_generics:
+                generic_name, _ = trait_generics[i]
+                arg_type = f"&{generic_name}" if arg.is_required and arg.is_never_none else f"Option<&{generic_name}>"
+            else:
+                arg_type = arg.arg_type()
+            writer.write(f"        {sanitise_rs_arg(arg.pyid)}: {arg_type},")
         writer.write(f"    ) -> PyResult<{self.return_type()}> {{")
         writer.write(f"        let py = self.bound().py();")
         writer.write(f"        let args = (")

@@ -47,10 +47,10 @@ impl<'py> IsNodeLinks<'py> for NodeLinks<'py> {}
 impl<'py> NodeLinks<'py> {
 }
 pub trait IsNodeLinks<'py>: BpyStruct<'py> {
-    fn new(
+    fn new<T0: IsNodeSocket<'py>, T1: IsNodeSocket<'py>>(
         &self,
-        input: &impl IsNodeSocket<'py>,
-        output: &impl IsNodeSocket<'py>,
+        input: &T0,
+        output: &T1,
         verify_limits: Option<bool>,
         handle_dynamic_sockets: Option<bool>,
     ) -> PyResult<(NodeLink<'py>)> {

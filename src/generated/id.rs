@@ -394,11 +394,11 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("override_create", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn override_hierarchy_create(
+    fn override_hierarchy_create<T0: IsID<'py>>(
         &self,
         scene: &Scene<'py>,
         view_layer: &ViewLayer<'py>,
-        reference: Option<&impl IsID<'py>>,
+        reference: Option<&T0>,
         do_fully_editable: Option<bool>,
     ) -> PyResult<(SomeID<'py>)> {
         let py = self.bound().py();
@@ -426,9 +426,9 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("user_clear", args, Some(&kwargs))?;
         Ok(())
     }
-    fn user_remap(
+    fn user_remap<T0: IsID<'py>>(
         &self,
-        new_id: &impl IsID<'py>,
+        new_id: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
@@ -460,9 +460,9 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("make_local", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn user_of_id(
+    fn user_of_id<T0: IsID<'py>>(
         &self,
-        id: &impl IsID<'py>,
+        id: &T0,
     ) -> PyResult<(i64)> {
         let py = self.bound().py();
         let args = (

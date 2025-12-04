@@ -60,9 +60,9 @@ pub trait IsBlendDataLights<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove(
+    fn remove<T0: IsLight<'py>>(
         &self,
-        light: &impl IsLight<'py>,
+        light: &T0,
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,

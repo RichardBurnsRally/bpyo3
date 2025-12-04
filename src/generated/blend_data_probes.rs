@@ -61,9 +61,9 @@ pub trait IsBlendDataProbes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    fn remove<T0: IsLightProbe<'py>>(
         &self,
-        lightprobe: &impl IsLightProbe<'py>,
+        lightprobe: &T0,
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,

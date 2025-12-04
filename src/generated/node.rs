@@ -586,9 +586,9 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("socket_value_update", args, Some(&kwargs))?;
         Ok(())
     }
-    fn poll_instance(
+    fn poll_instance<T0: IsNodeTree<'py>>(
         &self,
-        node_tree: &impl IsNodeTree<'py>,
+        node_tree: &T0,
     ) -> PyResult<(bool)> {
         let py = self.bound().py();
         let args = (
@@ -632,9 +632,9 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("init", args, Some(&kwargs))?;
         Ok(())
     }
-    fn copy(
+    fn copy<T0: IsNode<'py>>(
         &self,
-        node: &impl IsNode<'py>,
+        node: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

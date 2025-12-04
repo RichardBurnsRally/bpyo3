@@ -1135,9 +1135,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_ID_tabs", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_action(
+    fn template_action<T0: IsID<'py>>(
         &self,
-        id: &impl IsID<'py>,
+        id: &T0,
         new: Option<&str>,
         unlink: Option<&str>,
         text: Option<&str>,
@@ -1251,11 +1251,11 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_search_preview", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_path_builder(
+    fn template_path_builder<T0: IsID<'py>>(
         &self,
         data: &AnyType<'py>,
         property: &str,
-        root: &impl IsID<'py>,
+        root: &T0,
         text: Option<&str>,
         text_ctxt: Option<&str>,
         translate: Option<bool>,
@@ -1363,9 +1363,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_greasepencil_color", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_constraint_header(
+    fn template_constraint_header<T0: IsConstraint<'py>>(
         &self,
-        data: &impl IsConstraint<'py>,
+        data: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
@@ -1375,12 +1375,12 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_constraint_header", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_preview(
+    fn template_preview<T0: IsID<'py>, T1: IsID<'py>, T2: IsTextureSlot<'py>>(
         &self,
-        id: &impl IsID<'py>,
+        id: &T0,
         show_buttons: Option<bool>,
-        parent: Option<&impl IsID<'py>>,
-        slot: Option<&impl IsTextureSlot<'py>>,
+        parent: Option<&T1>,
+        slot: Option<&T2>,
         preview_id: Option<&str>,
     ) -> PyResult<()> {
         let py = self.bound().py();
@@ -1903,11 +1903,11 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_status_info", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_node_link(
+    fn template_node_link<T0: IsNodeTree<'py>, T1: IsNode<'py>, T2: IsNodeSocket<'py>>(
         &self,
-        ntree: &impl IsNodeTree<'py>,
-        node: &impl IsNode<'py>,
-        socket: &impl IsNodeSocket<'py>,
+        ntree: &T0,
+        node: &T1,
+        socket: &T2,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
@@ -1919,11 +1919,11 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_node_link", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_node_view(
+    fn template_node_view<T0: IsNodeTree<'py>, T1: IsNode<'py>, T2: IsNodeSocket<'py>>(
         &self,
-        ntree: &impl IsNodeTree<'py>,
-        node: &impl IsNode<'py>,
-        socket: &impl IsNodeSocket<'py>,
+        ntree: &T0,
+        node: &T1,
+        socket: &T2,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
@@ -2147,9 +2147,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_recent_files", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn template_file_select_path(
+    fn template_file_select_path<T0: IsFileSelectParams<'py>>(
         &self,
-        params: &impl IsFileSelectParams<'py>,
+        params: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
@@ -2231,9 +2231,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_node_tree_interface", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_node_inputs(
+    fn template_node_inputs<T0: IsNode<'py>>(
         &self,
-        node: &impl IsNode<'py>,
+        node: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

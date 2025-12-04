@@ -70,10 +70,10 @@ pub trait IsNodeTreeInterfaceSocketColor<'py>: IsNodeTreeInterfaceSocket<'py> {
         let result = self.bound().call_method("draw", args, Some(&kwargs))?;
         Ok(())
     }
-    fn init_socket(
+    fn init_socket<T0: IsNode<'py>, T1: IsNodeSocket<'py>>(
         &self,
-        node: &impl IsNode<'py>,
-        socket: &impl IsNodeSocket<'py>,
+        node: &T0,
+        socket: &T1,
         data_path: &str,
     ) -> PyResult<()> {
         let py = self.bound().py();
@@ -86,10 +86,10 @@ pub trait IsNodeTreeInterfaceSocketColor<'py>: IsNodeTreeInterfaceSocket<'py> {
         let result = self.bound().call_method("init_socket", args, Some(&kwargs))?;
         Ok(())
     }
-    fn from_socket(
+    fn from_socket<T0: IsNode<'py>, T1: IsNodeSocket<'py>>(
         &self,
-        node: &impl IsNode<'py>,
-        socket: &impl IsNodeSocket<'py>,
+        node: &T0,
+        socket: &T1,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

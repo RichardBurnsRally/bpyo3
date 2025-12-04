@@ -48,9 +48,9 @@ impl<'py> IsNodeInternal<'py> for NodeInternal<'py> {}
 impl<'py> NodeInternal<'py> {
 }
 pub trait IsNodeInternal<'py>: IsNode<'py> {
-    fn poll_instance(
+    fn poll_instance<T0: IsNodeTree<'py>>(
         &self,
-        node_tree: &impl IsNodeTree<'py>,
+        node_tree: &T0,
     ) -> PyResult<(bool)> {
         let py = self.bound().py();
         let args = (

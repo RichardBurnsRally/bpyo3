@@ -61,9 +61,9 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("clear", args, Some(&kwargs))?;
         Ok(())
     }
-    fn start(
+    fn start<T0: IsNodeTree<'py>>(
         &self,
-        node_tree: &impl IsNodeTree<'py>,
+        node_tree: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
@@ -73,10 +73,10 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("start", args, Some(&kwargs))?;
         Ok(())
     }
-    fn append(
+    fn append<T0: IsNodeTree<'py>, T1: IsNode<'py>>(
         &self,
-        node_tree: &impl IsNodeTree<'py>,
-        node: Option<&impl IsNode<'py>>,
+        node_tree: &T0,
+        node: Option<&T1>,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

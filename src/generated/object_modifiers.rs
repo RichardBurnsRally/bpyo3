@@ -67,9 +67,9 @@ pub trait IsObjectModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove(
+    fn remove<T0: IsModifier<'py>>(
         &self,
-        modifier: &impl IsModifier<'py>,
+        modifier: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

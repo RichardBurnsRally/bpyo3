@@ -54,9 +54,9 @@ pub trait IsNodes<'py>: BpyStruct<'py> {
     fn set_active(&self, v: Option<&impl IsNode<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn remove(
+    fn remove<T0: IsNode<'py>>(
         &self,
-        node: &impl IsNode<'py>,
+        node: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

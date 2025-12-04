@@ -179,15 +179,15 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_meta", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn new_effect(
+    fn new_effect<T0: IsStrip<'py>, T1: IsStrip<'py>>(
         &self,
         name: &str,
         type_: StripsTopLevelNewEffectType,
         channel: i64,
         frame_start: i64,
         length: Option<i64>,
-        input1: Option<&impl IsStrip<'py>>,
-        input2: Option<&impl IsStrip<'py>>,
+        input1: Option<&T0>,
+        input2: Option<&T1>,
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
@@ -209,9 +209,9 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_effect", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    fn remove<T0: IsStrip<'py>>(
         &self,
-        sequence: &impl IsStrip<'py>,
+        sequence: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

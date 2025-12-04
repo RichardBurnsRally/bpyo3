@@ -141,9 +141,9 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("update", args, Some(&kwargs))?;
         Ok(())
     }
-    fn id_eval_get(
+    fn id_eval_get<T0: IsID<'py>>(
         &self,
-        id: &impl IsID<'py>,
+        id: &T0,
     ) -> PyResult<(SomeID<'py>)> {
         let py = self.bound().py();
         let args = (

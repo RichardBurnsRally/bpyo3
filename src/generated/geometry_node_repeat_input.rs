@@ -54,9 +54,9 @@ pub trait IsGeometryNodeRepeatInput<'py>: IsGeometryNode<'py> {
         let x = self.bound().getattr("paired_output")?;
         x.extract()
     }
-    fn pair_with_output(
+    fn pair_with_output<T0: IsNodeInternal<'py>>(
         &self,
-        output_node: &impl IsNodeInternal<'py>,
+        output_node: &T0,
     ) -> PyResult<(bool)> {
         let py = self.bound().py();
         let args = (

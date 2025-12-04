@@ -47,14 +47,14 @@ impl<'py> IsIDOverrideLibraryPropertyOperations<'py> for IDOverrideLibraryProper
 impl<'py> IDOverrideLibraryPropertyOperations<'py> {
 }
 pub trait IsIDOverrideLibraryPropertyOperations<'py>: BpyStruct<'py> {
-    fn add(
+    fn add<T0: IsID<'py>, T1: IsID<'py>>(
         &self,
         operation: IDOverrideLibraryPropertyOperationsAddOperation,
         use_id: Option<bool>,
         subitem_reference_name: Option<&str>,
         subitem_local_name: Option<&str>,
-        subitem_reference_id: Option<&impl IsID<'py>>,
-        subitem_local_id: Option<&impl IsID<'py>>,
+        subitem_reference_id: Option<&T0>,
+        subitem_local_id: Option<&T1>,
         subitem_reference_index: Option<i64>,
         subitem_local_index: Option<i64>,
     ) -> PyResult<(IDOverrideLibraryPropertyOperation<'py>)> {

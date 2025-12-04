@@ -47,10 +47,10 @@ impl<'py> IsBlendDataObjects<'py> for BlendDataObjects<'py> {}
 impl<'py> BlendDataObjects<'py> {
 }
 pub trait IsBlendDataObjects<'py>: BpyStruct<'py> {
-    fn new(
+    fn new<T0: IsID<'py>>(
         &self,
         name: &str,
-        object_data: Option<&impl IsID<'py>>,
+        object_data: Option<&T0>,
     ) -> PyResult<(Object<'py>)> {
         let py = self.bound().py();
         let args = (

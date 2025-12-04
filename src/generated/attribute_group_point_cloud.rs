@@ -76,9 +76,9 @@ pub trait IsAttributeGroupPointCloud<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove(
+    fn remove<T0: IsAttribute<'py>>(
         &self,
-        attribute: &impl IsAttribute<'py>,
+        attribute: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

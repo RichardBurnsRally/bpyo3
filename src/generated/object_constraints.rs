@@ -65,9 +65,9 @@ pub trait IsObjectConstraints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove(
+    fn remove<T0: IsConstraint<'py>>(
         &self,
-        constraint: &impl IsConstraint<'py>,
+        constraint: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
@@ -101,9 +101,9 @@ pub trait IsObjectConstraints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("move", args, Some(&kwargs))?;
         Ok(())
     }
-    fn copy(
+    fn copy<T0: IsConstraint<'py>>(
         &self,
-        constraint: &impl IsConstraint<'py>,
+        constraint: &T0,
     ) -> PyResult<(SomeConstraint<'py>)> {
         let py = self.bound().py();
         let args = (

@@ -68,9 +68,9 @@ pub trait IsStripModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    fn remove<T0: IsStripModifier<'py>>(
         &self,
-        modifier: &impl IsStripModifier<'py>,
+        modifier: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

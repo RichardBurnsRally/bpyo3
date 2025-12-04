@@ -61,9 +61,9 @@ pub trait IsObjectShaderFx<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    fn remove<T0: IsShaderFx<'py>>(
         &self,
-        shader_fx: &impl IsShaderFx<'py>,
+        shader_fx: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

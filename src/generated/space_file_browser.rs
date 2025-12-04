@@ -138,9 +138,9 @@ pub trait IsSpaceFileBrowser<'py>: IsSpace<'py> {
     fn set_recent_folders_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("recent_folders_active", v)
     }
-    fn activate_asset_by_id(
+    fn activate_asset_by_id<T0: IsID<'py>>(
         &self,
-        id_to_activate: &impl IsID<'py>,
+        id_to_activate: &T0,
         deferred: Option<bool>,
     ) -> PyResult<()> {
         let py = self.bound().py();

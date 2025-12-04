@@ -61,9 +61,9 @@ pub trait IsLineStyleThicknessModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    fn remove<T0: IsLineStyleThicknessModifier<'py>>(
         &self,
-        modifier: &impl IsLineStyleThicknessModifier<'py>,
+        modifier: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (

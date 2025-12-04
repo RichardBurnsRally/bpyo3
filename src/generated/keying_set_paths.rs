@@ -61,9 +61,9 @@ pub trait IsKeyingSetPaths<'py>: BpyStruct<'py> {
     fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn add(
+    fn add<T0: IsID<'py>>(
         &self,
-        target_id: &impl IsID<'py>,
+        target_id: &T0,
         data_path: &str,
         index: Option<i64>,
         group_method: Option<KeyingsetPathGroupingItems>,

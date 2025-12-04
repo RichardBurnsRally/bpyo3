@@ -145,9 +145,9 @@ pub trait IsSequenceEditor<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("cache_final_size")?;
         x.extract()
     }
-    fn display_stack(
+    fn display_stack<T0: IsStrip<'py>>(
         &self,
-        meta_sequence: &impl IsStrip<'py>,
+        meta_sequence: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
