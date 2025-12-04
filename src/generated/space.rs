@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetSpaceTarget {
     ShowLockedTime(Vec<bool>),
     ShowRegionHeader(Vec<bool>),

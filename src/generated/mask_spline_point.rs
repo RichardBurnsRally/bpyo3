@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMaskSplinePointTarget {
     HandleLeft(Vec<[f32; 2]>),
     Co(Vec<[f32; 2]>),

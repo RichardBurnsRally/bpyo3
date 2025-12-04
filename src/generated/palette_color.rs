@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetPaletteColorTarget {
     Color(Vec<[f32; 3]>),
     Strength(Vec<f32>),

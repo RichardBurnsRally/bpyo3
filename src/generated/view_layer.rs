@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetViewLayerTarget {
     Samples(Vec<i64>),
     PassAlphaThreshold(Vec<f32>),

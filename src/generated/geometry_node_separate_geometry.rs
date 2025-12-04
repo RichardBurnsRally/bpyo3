@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSeparateGeometry<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for GeometryNodeSeparateGeometry<'py> {

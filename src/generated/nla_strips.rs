@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 #[derive(Clone, Debug)]
 pub struct NlaStrips<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for NlaStrips<'py> {

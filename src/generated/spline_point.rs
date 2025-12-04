@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetSplinePointTarget {
     Select(Vec<bool>),
     Hide(Vec<bool>),

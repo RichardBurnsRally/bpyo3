@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetLatticePointTarget {
     Select(Vec<bool>),
     Co(Vec<[f32; 3]>),

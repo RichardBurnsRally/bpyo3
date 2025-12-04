@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetLatticeTarget {
     PointsU(Vec<i64>),
     PointsV(Vec<i64>),

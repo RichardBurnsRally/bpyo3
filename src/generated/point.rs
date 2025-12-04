@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetPointTarget {
     Co(Vec<[f32; 3]>),
     Radius(Vec<f32>),

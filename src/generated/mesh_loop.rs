@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMeshLoopTarget {
     VertexIndex(Vec<i64>),
     EdgeIndex(Vec<i64>),

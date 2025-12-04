@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 #[derive(Clone, Debug)]
 pub struct MovieTrackingCamera<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for MovieTrackingCamera<'py> {

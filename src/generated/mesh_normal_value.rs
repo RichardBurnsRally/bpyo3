@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMeshNormalValueTarget {
     Vector(Vec<[f32; 3]>),
 }

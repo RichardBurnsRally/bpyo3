@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetNodeTarget {
     Location(Vec<[f32; 2]>),
     LocationAbsolute(Vec<[f32; 2]>),

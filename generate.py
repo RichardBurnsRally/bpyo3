@@ -83,6 +83,16 @@ def sanitise_rs_arg(s: str) -> str:
         return s + "_"
     return s
 
+class RustWriter:
+    """Encapsulates file writing logic for Rust code generation."""
+
+    def __init__(self, file: TextIO):
+        self.file = file
+
+    def write(self, s: str = "") -> None:
+        """Write a line to the output file."""
+        print(s, file=self.file)
+
 # magic configs
 
 # Type directed pairs turn functions from:
@@ -292,6 +302,55 @@ class Enum:
     def result_type(self) -> str:
         return self.rs_name
 
+    def write_definition(self, writer: RustWriter) -> None:
+        """Generate enum definition."""
+        writer.write(f"#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]")
+        writer.write(f"pub enum {self.rs_name} {{")
+        for item in self.items:
+            writer.write(f"    {item.rs_name()},")
+        writer.write(f"}}")
+
+    def write_impl(self, writer: RustWriter) -> None:
+        """Generate enum implementation."""
+        writer.write(f"impl {self.rs_name} {{")
+        writer.write(f"    fn to_py_name(self) -> &'static str {{")
+        writer.write(f"        match self {{")
+        for item in self.items:
+            writer.write(f"            Self::{item.rs_name()} => \"{item.pyid}\",")
+        writer.write(f"        }}")
+        writer.write(f"    }}")
+        writer.write(f"}}")
+
+        writer.write(f"impl<'a, 'py> FromPyObject<'a, 'py> for {self.rs_name} {{")
+        writer.write(f"    type Error = PyErr;")
+        writer.write(f"    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {{")
+        writer.write(f"        let str = ob.extract::<PyBackedStr>()?;")
+        writer.write(f"        match &*str {{")
+        for item in self.items:
+            writer.write(f"            \"{item.pyid}\" => Ok(Self::{item.rs_name()}),")
+        writer.write(f"            _ => Err(PyValueError::new_err(\"invalid {self.rs_name}\")),")
+        writer.write(f"        }}")
+        writer.write(f"    }}")
+        writer.write(f"}}")
+
+        writer.write(f"impl<'a, 'py> IntoPyObject<'py> for &'a {self.rs_name} {{")
+        writer.write(f"    type Target = PyString;")
+        writer.write(f"    type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;")
+        writer.write(f"    type Error = PyErr;")
+        writer.write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<<Self as IntoPyObject<'py>>::Output, <Self as IntoPyObject<'py>>::Error> {{")
+        writer.write(f"        Ok(PyString::new(py, self.to_py_name()))")
+        writer.write(f"    }}")
+        writer.write(f"}}")
+
+        writer.write(f"impl<'py> IntoPyObject<'py> for {self.rs_name} {{")
+        writer.write(f"    type Target = PyString;")
+        writer.write(f"    type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;")
+        writer.write(f"    type Error = PyErr;")
+        writer.write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<<Self as IntoPyObject<'py>>::Output, <Self as IntoPyObject<'py>>::Error> {{")
+        writer.write(f"        Ok(PyString::new(py, self.to_py_name()))")
+        writer.write(f"    }}")
+        writer.write(f"}}")
+
 @dataclass
 class EnumSet:
     enum: Enum
@@ -316,6 +375,18 @@ class Prop:
     def result_type(self) -> str:
         ty = self.prop_type.result_type()
         return "Option<" + ty + ">" if self.nullable else ty
+
+    def write_getter_setter(self, writer: RustWriter, visibility: bool = True) -> None:
+        """Generate getter and setter functions for a property."""
+        pub = "pub " if visibility else ""
+        writer.write(f"    {pub}fn get_{self.pyid}(&self) -> PyResult<{self.result_type()}> {{")
+        writer.write(f"        let x = self.bound().getattr(\"{self.pyid}\")?;")
+        writer.write(f"        x.extract()")
+        writer.write(f"    }}")
+        if not self.read_only:
+            writer.write(f"    {pub}fn set_{self.pyid}(&self, v: {self.arg_type()}) -> PyResult<()> {{")
+            writer.write(f"        self.bound().setattr(\"{self.pyid}\", v)")
+            writer.write(f"    }}")
 
 @dataclass
 class Arg:
@@ -366,6 +437,52 @@ class Function:
         ret = ", ".join(parts)
         return "(" + ret + ")"
 
+    def write_function(self, writer: RustWriter, visibility: bool = True) -> None:
+        """Generate a function implementation."""
+        pub = "pub " if visibility else ""
+        tdo = self.type_directed_override
+        if tdo is None:
+            generic = ""
+        elif tdo.items_type is not None:
+            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}<'py> + IntoItems<{tdo.items_type}>>"
+        else:
+            generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}<'py>>"
+        writer.write(f"    {pub}fn {self.rs_name()}{generic}(")
+        writer.write(f"        &self,")
+        for (i, arg) in enumerate(self.args):
+            if tdo is not None and tdo.arg_index == i:
+                continue
+            writer.write(f"        {sanitise_rs_arg(arg.pyid)}: {arg.arg_type()},")
+        writer.write(f"    ) -> PyResult<{self.return_type()}> {{")
+        writer.write(f"        let py = self.bound().py();")
+        writer.write(f"        let args = (")
+        for (i, arg) in enumerate(self.args):
+            if arg.is_required:
+                if tdo is not None and tdo.arg_index == i:
+                    if tdo.items_type is not None:
+                        writer.write(f"            A::INTO_ITEMS.into_pyobject(py)?,")
+                    else:
+                        writer.write(f"            A::PYTHON_TYPE,")
+                    continue
+                writer.write(f"            {sanitise_rs_arg(arg.pyid)}.into_pyobject(py)?,")
+        writer.write(f"        );")
+        writer.write(f"        let kwargs = PyDict::new(py);")
+        for (i, arg) in enumerate(self.args):
+            if not arg.is_required:
+                if tdo is not None and tdo.arg_index == i:
+                    raise NotImplementedError(self)
+                writer.write(f"        if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{")
+                writer.write(f"            kwargs.set_item(\"{arg.pyid}\", v)?;")
+                writer.write(f"        }}")
+        writer.write(f"        let result = self.bound().call_method(\"{self.pyid}\", args, Some(&kwargs))?;")
+        if self.return_type() == "()":
+            writer.write(f"        Ok(())")
+        elif tdo is not None:
+            writer.write(f"        Ok(A::unchecked_from_bound(result))")
+        else:
+            writer.write(f"        Ok(result.extract()?)")
+        writer.write(f"    }}")
+
 @dataclass
 class SocketInfo:
     index: int
@@ -406,6 +523,184 @@ class Trait:
             return f"Some{self.pyid}<'py>"
         else:
             return f"{self.pyid}<'py>"
+
+    def write_struct_impl(self, writer: RustWriter) -> None:
+        """Generate BpyStruct implementation for a trait."""
+        writer.write(f"impl<'py> BpyStruct<'py> for {self.pyid}<'py> {{")
+        writer.write(f"    const PYTHON_TYPE: &'static str = \"{self.pyid}\";")
+        writer.write(f"    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {{")
+        writer.write(f"        Self(raw)")
+        writer.write(f"    }}")
+        writer.write(f"    fn bound(&self) -> &Bound<'py, PyAny> {{")
+        writer.write(f"        &self.0")
+        writer.write(f"    }}")
+        writer.write(f"}}")
+
+        writer.write(f"impl<'py> FromPyObject<'_, 'py> for {self.pyid}<'py> {{")
+        writer.write(f"    type Error = PyErr;")
+        writer.write(f"    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {{")
+        writer.write(f"        Ok(Self(ob.to_owned()))")
+        writer.write(f"    }}")
+        writer.write(f"}}")
+
+        writer.write(f"impl<'a, 'py: 'a> IntoPyObject<'py> for &'a {self.pyid}<'py> {{")
+        writer.write(f"    type Target = PyAny;")
+        writer.write(f"    type Output = Borrowed<'a, 'py, Self::Target>;")
+        writer.write(f"    type Error = PyErr;")
+        writer.write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
+        writer.write(f"        Ok(self.0.as_borrowed())")
+        writer.write(f"    }}")
+        writer.write(f"}}")
+
+        writer.write(f"impl<'py> IntoPyObject<'py> for {self.pyid}<'py> {{")
+        writer.write(f"    type Target = PyAny;")
+        writer.write(f"    type Output = Bound<'py, Self::Target>;")
+        writer.write(f"    type Error = PyErr;")
+        writer.write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
+        writer.write(f"        Ok(self.0)")
+        writer.write(f"    }}")
+        writer.write(f"}}")
+
+    def write_struct_definition(self, writer: RustWriter, reachable_types: Dict[Union[int, str], SomeType]) -> None:
+        """Generate struct definition and basic trait implementations."""
+        writer.write(f"#[derive(Clone, Debug)]")
+        writer.write(f"pub struct {self.pyid}<'py>(pub Bound<'py, PyAny>);")
+        self.write_struct_impl(writer)
+        for trait_pyid in self.trait_pyids:
+            other = reachable_types[trait_pyid]
+            assert isinstance(other, Trait)
+            writer.write(f"impl<'py> Is{other.pyid}<'py> for {self.pyid}<'py> {{}}")
+        writer.write(f"impl<'py> {self.pyid}<'py> {{")
+        writer.write(f"}}")
+
+    def write_indexed_node(self, writer: RustWriter) -> None:
+        """Generate indexed node socket implementations."""
+        for socket_type in self.node_socket_inputs.keys():
+            writer.write(f"impl<'py> HasInputSocket<'py, {self.pyid}Input{socket_type}> for {self.pyid}<'py> {{}}")
+        for socket_type in self.node_socket_outputs.keys():
+            writer.write(f"impl<'py> HasOutputSocket<'py, {self.pyid}Output{socket_type}> for {self.pyid}<'py> {{}}")
+
+    def write_socket_enums(self, writer: RustWriter, inout: str, socket_infos: Dict[str, List[SocketInfo]]) -> None:
+        """Generate socket enum definitions."""
+        for typ, sockets in socket_infos.items():
+            name = f"{self.pyid}{inout}{typ}"
+            writer.write(f"#[derive(Clone, Copy, Debug, PartialEq)]")
+            writer.write(f"pub enum {name} {{")
+            for socket in sockets:
+                writer.write(f"    {socket.rs_name()},")
+            writer.write(f"}}")
+            writer.write(f"impl<'py> IndexedNodeSocket<'py> for {name} {{")
+            writer.write(f"    type SocketType = {typ}<'py>;")
+            writer.write(f"    fn socket_index(self) -> usize {{")
+            writer.write(f"        match self {{")
+            for socket in sockets:
+                writer.write(f"            Self::{socket.rs_name()} => {socket.index},")
+            writer.write(f"        }}")
+            writer.write(f"    }}")
+            writer.write(f"}}")
+
+    def write_targets(self, writer: RustWriter, pyid: str) -> None:
+        """Generate target types and traits for BpyPropCollection."""
+        getters: List[Prop] = []
+        setters: List[Prop] = []
+        for prop in self.props:
+            if not(isinstance(prop.prop_type, Prim)):
+                continue
+            getters.append(prop)
+            if prop.read_only:
+                continue
+            setters.append(prop)
+
+        # generate target types
+        writer.write(f"pub enum Get{pyid}Target {{")
+        for prop in getters:
+            rs_name = snake_case_to_camel_case(prop.pyid)
+            typ = prop.prop_type.arg_type()
+            if isinstance(prop.prop_type, Prim):
+                if prop.prop_type.array_dimensions == (-1, 0, 0):
+                    typ = prop.prop_type.rs_name()
+            writer.write(f"    {rs_name}(Vec<{typ}>),")
+        writer.write(f"}}")
+        writer.write(f"pub enum Set{pyid}Target {{")
+        for prop in setters:
+            rs_name = snake_case_to_camel_case(prop.pyid)
+            typ = prop.prop_type.arg_type()
+            if isinstance(prop.prop_type, Prim):
+                if prop.prop_type.array_dimensions == (-1, 0, 0):
+                    typ = prop.prop_type.rs_name()
+            writer.write(f"    {rs_name}(Vec<{typ}>),")
+        writer.write(f"}}")
+        writer.write(f"impl<'py> HasBpyPropCollectionTargets for {pyid}<'py> {{")
+        writer.write(f"    type GetTarget = Get{pyid}Target;")
+        writer.write(f"    type SetTarget = Set{pyid}Target;")
+        writer.write(f"}}")
+
+        # generate target traits
+        self._write_target_trait(writer, "Get", pyid, getters)
+        self._write_target_trait(writer, "Set", pyid, setters)
+        writer.write()
+
+    def _write_target_trait(self, writer: RustWriter, prefix: str, pyid: str, props: List[Prop]) -> None:
+        """Generate BpyPropCollectionTarget trait implementation."""
+        writer.write(f"impl BpyPropCollectionTarget for {prefix}{pyid}Target {{")
+        writer.write(f"    fn attribute_name(&self) -> String {{")
+        if len(props) == 0:
+            writer.write(f"        panic!(\"should be impossible\")")
+        else:
+            writer.write(f"        match self {{")
+            for prop in props:
+                rs_name = snake_case_to_camel_case(prop.pyid)
+                writer.write(f"            Self::{rs_name}(_) => \"{prop.pyid}\".into(),")
+            writer.write(f"        }}")
+        writer.write(f"    }}")
+
+        writer.write(f"    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {{")
+        if len(props) == 0:
+            writer.write(f"        panic!(\"should be impossible\")")
+        else:
+            writer.write(f"        match self {{")
+            for prop in props:
+                rs_name = snake_case_to_camel_case(prop.pyid)
+                prim_type = prop.prop_type
+                assert isinstance(prim_type, Prim)
+                (x, _y, _z) = prim_type.array_dimensions
+                if x == 0:
+                    writer.write(f"            Self::{rs_name}(v) => PyList::new(py, v),")
+                elif prim_type.rs_name() == "bool":
+                    writer.write(f"            Self::{rs_name}(v) => {{")
+                    writer.write(f"                let v: Vec<{prim_type.rs_name()}> = v.iter().flat_map(|v| *v).collect();")
+                    writer.write(f"                PyList::new(py, v)")
+                    writer.write(f"            }},")
+                else:
+                    writer.write(f"            Self::{rs_name}(v) => PyList::new(py, bytemuck::cast_slice::<_, {prim_type.rs_name()}>(v)),")
+            writer.write(f"        }}")
+        writer.write(f"    }}")
+
+        writer.write(f"    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {{")
+        if len(props) == 0:
+            writer.write(f"        panic!(\"should be impossible\")")
+        else:
+            writer.write(f"        match self {{")
+            for prop in props:
+                rs_name = snake_case_to_camel_case(prop.pyid)
+                prim_type = prop.prop_type
+                assert isinstance(prim_type, Prim)
+                assert prim_type is not None
+                writer.write(f"            Self::{rs_name}(v) => {{")
+                (x, _y, _z) = prim_type.array_dimensions
+                if x == 0:
+                    writer.write(f"                *v = py.extract()?;")
+                elif prim_type.rs_name() == "bool":
+                    writer.write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
+                    writer.write(f"                *v = raw.into_iter().array_chunks::<{x}>().collect();")
+                else:
+                    writer.write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
+                    writer.write(f"                *v = bytemuck::cast_slice(&raw).to_vec();")
+                writer.write(f"                Ok(())")
+                writer.write(f"            }},")
+            writer.write(f"        }}")
+        writer.write(f"    }}")
+        writer.write(f"}}")
 
 @dataclass
 class PrimBool:
@@ -1138,14 +1433,6 @@ walk_trait(context)
 # Generate rust
 ######################################################################
 
-# Global file handle for writing generated code
-current_file: Optional[TextIO] = None
-
-def write(s: str = "") -> None:
-    """Write a line to the current output file."""
-    if current_file:
-        print(s, file=current_file)
-
 def type_to_module(name: str) -> str:
     """Convert type name to module name (CamelCase -> snake_case)."""
     s1 = re.sub('(.)([A-Z][a-z]+)', r'\1_\2', name)
@@ -1164,294 +1451,7 @@ def type_file_path(type_name: str, output_dir: str, module_names: List[str]) -> 
     file_path = os.path.join(output_dir, f"{module_name}.rs")
     return file_path, module_name
 
-def impl_struct(trait: Trait) -> None:
-    """Generate BpyStruct implementation for a trait."""
-    write(f"impl<'py> BpyStruct<'py> for {trait.pyid}<'py> {{")
-    write(f"    const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
-    write(f"    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {{")
-    write(f"        Self(raw)")
-    write(f"    }}")
-    write(f"    fn bound(&self) -> &Bound<'py, PyAny> {{")
-    write(f"        &self.0")
-    write(f"    }}")
-    write(f"}}")
-
-    write(f"impl<'py> FromPyObject<'_, 'py> for {trait.pyid}<'py> {{")
-    write(f"    type Error = PyErr;")
-    write(f"    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {{")
-    write(f"        Ok(Self(ob.to_owned()))")
-    write(f"    }}")
-    write(f"}}")
-
-    write(f"impl<'a, 'py: 'a> IntoPyObject<'py> for &'a {trait.pyid}<'py> {{")
-    write(f"    type Target = PyAny;")
-    write(f"    type Output = Borrowed<'a, 'py, Self::Target>;")
-    write(f"    type Error = PyErr;")
-    write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
-    write(f"        Ok(self.0.as_borrowed())")
-    write(f"    }}")
-    write(f"}}")
-
-    write(f"impl<'py> IntoPyObject<'py> for {trait.pyid}<'py> {{")
-    write(f"    type Target = PyAny;")
-    write(f"    type Output = Bound<'py, Self::Target>;")
-    write(f"    type Error = PyErr;")
-    write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
-    write(f"        Ok(self.0)")
-    write(f"    }}")
-    write(f"}}")
-
-def def_enum(enum: Enum) -> None:
-    """Generate enum definition."""
-    write(f"#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]")
-    write(f"pub enum {enum.rs_name} {{")
-    for item in enum.items:
-        write(f"    {item.rs_name()},")
-    write(f"}}")
-
-def impl_enum(enum: Enum) -> None:
-    """Generate enum implementation."""
-    write(f"impl {enum.rs_name} {{")
-    write(f"    fn to_py_name(self) -> &'static str {{")
-    write(f"        match self {{")
-    for item in enum.items:
-        write(f"            Self::{item.rs_name()} => \"{item.pyid}\",")
-    write(f"        }}")
-    write(f"    }}")
-    write(f"}}")
-
-    write(f"impl<'a, 'py> FromPyObject<'a, 'py> for {enum.rs_name} {{")
-    write(f"    type Error = PyErr;")
-    write(f"    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {{")
-    write(f"        let str = ob.extract::<PyBackedStr>()?;")
-    write(f"        match &*str {{")
-    for item in enum.items:
-        write(f"            \"{item.pyid}\" => Ok(Self::{item.rs_name()}),")
-    write(f"            _ => Err(PyValueError::new_err(\"invalid {enum.rs_name}\")),")
-    write(f"        }}")
-    write(f"    }}")
-    write(f"}}")
-
-    write(f"impl<'a, 'py> IntoPyObject<'py> for &'a {enum.rs_name} {{")
-    write(f"    type Target = PyString;")
-    write(f"    type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;")
-    write(f"    type Error = PyErr;")
-    write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<<Self as IntoPyObject<'py>>::Output, <Self as IntoPyObject<'py>>::Error> {{")
-    write(f"        Ok(PyString::new(py, self.to_py_name()))")
-    write(f"    }}")
-    write(f"}}")
-
-    write(f"impl<'py> IntoPyObject<'py> for {enum.rs_name} {{")
-    write(f"    type Target = PyString;")
-    write(f"    type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;")
-    write(f"    type Error = PyErr;")
-    write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<<Self as IntoPyObject<'py>>::Output, <Self as IntoPyObject<'py>>::Error> {{")
-    write(f"        Ok(PyString::new(py, self.to_py_name()))")
-    write(f"    }}")
-    write(f"}}")
-
-def make_indexed_node(trait: Trait) -> None:
-    """Generate indexed node socket implementations."""
-    for socket_type in trait.node_socket_inputs.keys():
-        write(f"impl<'py> HasInputSocket<'py, {trait.pyid}Input{socket_type}> for {trait.pyid}<'py> {{}}")
-    for socket_type in trait.node_socket_outputs.keys():
-        write(f"impl<'py> HasOutputSocket<'py, {trait.pyid}Output{socket_type}> for {trait.pyid}<'py> {{}}")
-
-def make_socket_enums(trait_pyid: str, inout: str, socket_infos: Dict[str, List[SocketInfo]]) -> None:
-    """Generate socket enum definitions."""
-    for typ, sockets in socket_infos.items():
-        name = f"{trait_pyid}{inout}{typ}"
-        write(f"#[derive(Clone, Copy, Debug, PartialEq)]")
-        write(f"pub enum {name} {{")
-        for socket in sockets:
-            write(f"    {socket.rs_name()},")
-        write(f"}}")
-        write(f"impl<'py> IndexedNodeSocket<'py> for {name} {{")
-        write(f"    type SocketType = {typ}<'py>;")
-        write(f"    fn socket_index(self) -> usize {{")
-        write(f"        match self {{")
-        for socket in sockets:
-            write(f"            Self::{socket.rs_name()} => {socket.index},")
-        write(f"        }}")
-        write(f"    }}")
-        write(f"}}")
-
-def fn_getter_setter(prop: Prop, visibility: bool = True) -> None:
-    """Generate getter and setter functions for a property."""
-    pub = "pub " if visibility else ""
-    write(f"    {pub}fn get_{prop.pyid}(&self) -> PyResult<{prop.result_type()}> {{")
-    write(f"        let x = self.bound().getattr(\"{prop.pyid}\")?;")
-    write(f"        x.extract()")
-    write(f"    }}")
-    if not prop.read_only:
-        write(f"    {pub}fn set_{prop.pyid}(&self, v: {prop.arg_type()}) -> PyResult<()> {{")
-        write(f"        self.bound().setattr(\"{prop.pyid}\", v)")
-        write(f"    }}")
-
-def fn_function(function: Function, visibility: bool = True) -> None:
-    """Generate a function implementation."""
-    pub = "pub " if visibility else ""
-    tdo = function.type_directed_override
-    if tdo is None:
-        generic = ""
-    elif tdo.items_type is not None:
-        generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}<'py> + IntoItems<{tdo.items_type}>>"
-    else:
-        generic = f"<{tdo.generic_type_param}: Is{tdo.trait_type}<'py>>"
-    write(f"    {pub}fn {function.rs_name()}{generic}(")
-    write(f"        &self,")
-    for (i, arg) in enumerate(function.args):
-        if tdo is not None and tdo.arg_index == i:
-            continue
-        write(f"        {sanitise_rs_arg(arg.pyid)}: {arg.arg_type()},")
-    write(f"    ) -> PyResult<{function.return_type()}> {{")
-    write(f"        let py = self.bound().py();")
-    write(f"        let args = (")
-    for (i, arg) in enumerate(function.args):
-        if arg.is_required:
-            if tdo is not None and tdo.arg_index == i:
-                if tdo.items_type is not None:
-                    write(f"            A::INTO_ITEMS.into_pyobject(py)?,")
-                else:
-                    write(f"            A::PYTHON_TYPE,")
-                continue
-            write(f"            {sanitise_rs_arg(arg.pyid)}.into_pyobject(py)?,")
-    write(f"        );")
-    write(f"        let kwargs = PyDict::new(py);")
-    for (i, arg) in enumerate(function.args):
-        if not arg.is_required:
-            if tdo is not None and tdo.arg_index == i:
-                raise NotImplementedError(function)
-            write(f"        if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{")
-            write(f"            kwargs.set_item(\"{arg.pyid}\", v)?;")
-            write(f"        }}")
-    write(f"        let result = self.bound().call_method(\"{function.pyid}\", args, Some(&kwargs))?;")
-    if function.return_type() == "()":
-        write(f"        Ok(())")
-    elif tdo is not None:
-        write(f"        Ok(A::unchecked_from_bound(result))")
-    else:
-        write(f"        Ok(result.extract()?)")
-    write(f"    }}")
-
-def write_target_trait(prefix: str, pyid: str, props: List[Prop]) -> None:
-    """Generate BpyPropCollectionTarget trait implementation."""
-    write(f"impl BpyPropCollectionTarget for {prefix}{pyid}Target {{")
-    write(f"    fn attribute_name(&self) -> String {{")
-    if len(props) == 0:
-        write(f"        panic!(\"should be impossible\")")
-    else:
-        write(f"        match self {{")
-        for prop in props:
-            rs_name = snake_case_to_camel_case(prop.pyid)
-            write(f"            Self::{rs_name}(_) => \"{prop.pyid}\".into(),")
-        write(f"        }}")
-    write(f"    }}")
-
-    write(f"    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {{")
-    if len(props) == 0:
-        write(f"        panic!(\"should be impossible\")")
-    else:
-        write(f"        match self {{")
-        for prop in props:
-            rs_name = snake_case_to_camel_case(prop.pyid)
-            prim_type = prop.prop_type
-            assert isinstance(prim_type, Prim)
-            (x, _y, _z) = prim_type.array_dimensions
-            if x == 0:
-                write(f"            Self::{rs_name}(v) => PyList::new(py, v),")
-            elif prim_type.rs_name() == "bool":
-                write(f"            Self::{rs_name}(v) => {{")
-                write(f"                let v: Vec<{prim_type.rs_name()}> = v.iter().flat_map(|v| *v).collect();")
-                write(f"                PyList::new(py, v)")
-                write(f"            }},")
-            else:
-                write(f"            Self::{rs_name}(v) => PyList::new(py, bytemuck::cast_slice::<_, {prim_type.rs_name()}>(v)),")
-        write(f"        }}")
-    write(f"    }}")
-
-    write(f"    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {{")
-    if len(props) == 0:
-        write(f"        panic!(\"should be impossible\")")
-    else:
-        write(f"        match self {{")
-        for prop in props:
-            rs_name = snake_case_to_camel_case(prop.pyid)
-            prim_type = prop.prop_type
-            assert isinstance(prim_type, Prim)
-            assert prim_type is not None
-            write(f"            Self::{rs_name}(v) => {{")
-            (x, _y, _z) = prim_type.array_dimensions
-            if x == 0:
-                write(f"                *v = py.extract()?;")
-            elif prim_type.rs_name() == "bool":
-                write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
-                write(f"                *v = raw.into_iter().array_chunks::<{x}>().collect();")
-            else:
-                write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
-                write(f"                *v = bytemuck::cast_slice(&raw).to_vec();")
-            write(f"                Ok(())")
-            write(f"            }},")
-        write(f"        }}")
-    write(f"    }}")
-    write(f"}}")
-
-def gen_targets(pyid: str, props: List[Prop]) -> None:
-    """Generate target types and traits for BpyPropCollection."""
-    getters: List[Prop] = []
-    setters: List[Prop] = []
-    for prop in props:
-        if not(isinstance(prop.prop_type, Prim)):
-            continue
-        getters.append(prop)
-        if prop.read_only:
-            continue
-        setters.append(prop)
-
-    # generate target types
-    write(f"pub enum Get{pyid}Target {{")
-    for prop in getters:
-        rs_name = snake_case_to_camel_case(prop.pyid)
-        typ = prop.prop_type.arg_type()
-        if isinstance(prop.prop_type, Prim):
-            if prop.prop_type.array_dimensions == (-1, 0, 0):
-                typ = prop.prop_type.rs_name()
-        write(f"    {rs_name}(Vec<{typ}>),")
-    write(f"}}")
-    write(f"pub enum Set{pyid}Target {{")
-    for prop in setters:
-        rs_name = snake_case_to_camel_case(prop.pyid)
-        typ = prop.prop_type.arg_type()
-        if isinstance(prop.prop_type, Prim):
-            if prop.prop_type.array_dimensions == (-1, 0, 0):
-                typ = prop.prop_type.rs_name()
-        write(f"    {rs_name}(Vec<{typ}>),")
-    write(f"}}")
-    write(f"impl<'py> HasBpyPropCollectionTargets for {pyid}<'py> {{")
-    write(f"    type GetTarget = Get{pyid}Target;")
-    write(f"    type SetTarget = Set{pyid}Target;")
-    write(f"}}")
-
-    # generate target traits
-    write_target_trait("Get", pyid, getters)
-    write_target_trait("Set", pyid, setters)
-    write()
-
-def write_struct(trait: Trait) -> None:
-    """Generate struct definition and basic trait implementations."""
-    write(f"#[derive(Clone, Debug)]")
-    write(f"pub struct {trait.pyid}<'py>(pub Bound<'py, PyAny>);")
-    impl_struct(trait)
-    for trait_pyid in trait.trait_pyids:
-        other = reachable_types[trait_pyid]
-        assert isinstance(other, Trait)
-        write(f"impl<'py> Is{other.pyid}<'py> for {trait.pyid}<'py> {{}}")
-    write(f"impl<'py> {trait.pyid}<'py> {{")
-    write(f"}}")
-
 def generate(output_dir: str) -> None:
-    global current_file
-
     # Remove existing generated directory for a clean state
     if os.path.exists(output_dir):
         shutil.rmtree(output_dir)
@@ -1473,11 +1473,10 @@ def generate(output_dir: str) -> None:
             # Write enum to its own file
             file_path, _ = type_file_path(enum.rs_name, output_dir, module_names)
             with open(file_path, 'w') as f:
-                current_file = f
-                f.write(file_header())
-                def_enum(enum)
-                impl_enum(enum)
-                current_file = None
+                writer = RustWriter(f)
+                writer.write(file_header())
+                enum.write_definition(writer)
+                enum.write_impl(writer)
 
         elif isinstance(some_type, Trait):
             trait = some_type
@@ -1485,82 +1484,80 @@ def generate(output_dir: str) -> None:
             # Write trait to its own file
             file_path, _ = type_file_path(trait.pyid, output_dir, module_names)
             with open(file_path, 'w') as f:
-                current_file = f
-                f.write(file_header())
+                writer = RustWriter(f)
+                writer.write(file_header())
 
                 if trait.pyid in collection_target_pyids:
                     pyid = substitute_item_type_directed_pair(trait.pyid)
-                    gen_targets(pyid, trait.props)
+                    trait.write_targets(writer, pyid)
                 if trait.supertrait_pyid is None:
                     supertrait = "BpyStruct<'py>"
                 else:
                     supertrait = reachable_types[trait.supertrait_pyid]
                     assert isinstance(supertrait, Trait)
                     supertrait = f"Is{supertrait.pyid}<'py>"
-                write_struct(trait)
-                write(f"pub trait Is{trait.pyid}<'py>: {supertrait} {{")
+                trait.write_struct_definition(writer, reachable_types)
+                writer.write(f"pub trait Is{trait.pyid}<'py>: {supertrait} {{")
                 for prop in trait.props:
-                    fn_getter_setter(prop, visibility=False)
+                    prop.write_getter_setter(writer, visibility=False)
                 for func in trait.functions:
-                    fn_function(func, visibility=False)
-                write(f"}}")
+                    func.write_function(writer, visibility=False)
+                writer.write(f"}}")
                 # Sockets
-                make_socket_enums(trait.pyid, "Input", trait.node_socket_inputs)
-                make_socket_enums(trait.pyid, "Output", trait.node_socket_outputs)
+                trait.write_socket_enums(writer, "Input", trait.node_socket_inputs)
+                trait.write_socket_enums(writer, "Output", trait.node_socket_outputs)
                 if len(trait.node_socket_inputs) > 0 or len(trait.node_socket_outputs) > 0:
-                    make_indexed_node(trait)
+                    trait.write_indexed_node(writer)
                 # SomeX types
                 if trait.pyid in traits_reached_by_prop:
-                    write(f"pub enum Some{trait.pyid}<'py> {{")
+                    writer.write(f"pub enum Some{trait.pyid}<'py> {{")
                     for impl_pyid in sorted(trait.concrete_impl_pyids):
-                        write(f"    {impl_pyid}({impl_pyid}<'py>),")
-                    write(f"}}")
+                        writer.write(f"    {impl_pyid}({impl_pyid}<'py>),")
+                    writer.write(f"}}")
                     for trait_pyid in trait.trait_pyids:
                         other = reachable_types[trait_pyid]
                         assert isinstance(other, Trait)
-                        write(f"impl<'py> Is{other.pyid}<'py> for Some{trait.pyid}<'py> {{}}")
-                    write(f"impl<'py> BpyStruct<'py> for Some{trait.pyid}<'py> {{")
-                    write(f"    const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
-                    write(f"    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {{")
+                        writer.write(f"impl<'py> Is{other.pyid}<'py> for Some{trait.pyid}<'py> {{}}")
+                    writer.write(f"impl<'py> BpyStruct<'py> for Some{trait.pyid}<'py> {{")
+                    writer.write(f"    const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
+                    writer.write(f"    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {{")
                     # TODO unwraps
-                    write(f"        let typ: String = raw.get_type().name().unwrap().extract().unwrap();")
+                    writer.write(f"        let typ: String = raw.get_type().name().unwrap().extract().unwrap();")
                     for impl_pyid in sorted(trait.concrete_impl_pyids):
-                        write(f"        if typ == {impl_pyid}::PYTHON_TYPE {{")
-                        write(f"            return Self::{impl_pyid}({impl_pyid}::unchecked_from_bound(raw));")
-                        write(f"        }}")
-                    write(f"        panic!();")
-                    write(f"    }}")
-                    write(f"    fn bound(&self) -> &Bound<'py, PyAny> {{")
-                    write(f"        match self {{")
+                        writer.write(f"        if typ == {impl_pyid}::PYTHON_TYPE {{")
+                        writer.write(f"            return Self::{impl_pyid}({impl_pyid}::unchecked_from_bound(raw));")
+                        writer.write(f"        }}")
+                    writer.write(f"        panic!();")
+                    writer.write(f"    }}")
+                    writer.write(f"    fn bound(&self) -> &Bound<'py, PyAny> {{")
+                    writer.write(f"        match self {{")
                     for impl_pyid in sorted(trait.concrete_impl_pyids):
-                        write(f"            Self::{impl_pyid}(x) => x.bound(),")
-                    write(f"        }}")
-                    write(f"    }}")
-                    write(f"}}")
-                    write(f"impl<'py> IntoPyObject<'py> for Some{trait.pyid}<'py> {{")
-                    write(f"    type Target = PyAny;")
-                    write(f"    type Output = Bound<'py, Self::Target>;")
-                    write(f"    type Error = PyErr;")
-                    write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
-                    write(f"        match self {{")
+                        writer.write(f"            Self::{impl_pyid}(x) => x.bound(),")
+                    writer.write(f"        }}")
+                    writer.write(f"    }}")
+                    writer.write(f"}}")
+                    writer.write(f"impl<'py> IntoPyObject<'py> for Some{trait.pyid}<'py> {{")
+                    writer.write(f"    type Target = PyAny;")
+                    writer.write(f"    type Output = Bound<'py, Self::Target>;")
+                    writer.write(f"    type Error = PyErr;")
+                    writer.write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
+                    writer.write(f"        match self {{")
                     for impl_pyid in sorted(trait.concrete_impl_pyids):
-                        write(f"            Self::{impl_pyid}(x) => x.into_pyobject(py),")
-                    write(f"        }}")
-                    write(f"    }}")
-                    write(f"}}")
-                    write(f"impl<'py> FromPyObject<'_, 'py> for Some{trait.pyid}<'py> {{")
-                    write(f"    type Error = PyErr;")
-                    write(f"    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {{")
-                    write(f"        let ty = ob.get_type();")
-                    write(f"        match ty.name()?.extract::<String>()?.as_ref() {{")
+                        writer.write(f"            Self::{impl_pyid}(x) => x.into_pyobject(py),")
+                    writer.write(f"        }}")
+                    writer.write(f"    }}")
+                    writer.write(f"}}")
+                    writer.write(f"impl<'py> FromPyObject<'_, 'py> for Some{trait.pyid}<'py> {{")
+                    writer.write(f"    type Error = PyErr;")
+                    writer.write(f"    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {{")
+                    writer.write(f"        let ty = ob.get_type();")
+                    writer.write(f"        match ty.name()?.extract::<String>()?.as_ref() {{")
                     for impl_pyid in sorted(trait.concrete_impl_pyids):
-                        write(f"            \"{impl_pyid}\" => Ok(Self::{impl_pyid}(ob.extract()?)),")
-                    write(f"            _ => Err(PyValueError::new_err(\"invalid {trait.pyid}\")),")
-                    write(f"        }}")
-                    write(f"    }}")
-                    write(f"}}")
-
-                current_file = None
+                        writer.write(f"            \"{impl_pyid}\" => Ok(Self::{impl_pyid}(ob.extract()?)),")
+                    writer.write(f"            _ => Err(PyValueError::new_err(\"invalid {trait.pyid}\")),")
+                    writer.write(f"        }}")
+                    writer.write(f"    }}")
+                    writer.write(f"}}")
 
         elif isinstance(some_type, Collection):
             # Collections are just impl blocks, write them to a special impls file
@@ -1571,8 +1568,8 @@ def generate(output_dir: str) -> None:
     impl_file_path = os.path.join(output_dir, "impls.rs")
     module_names.append("impls")
     with open(impl_file_path, 'w') as f:
-        current_file = f
-        f.write(file_header())
+        writer = RustWriter(f)
+        writer.write(file_header())
 
         # Collection impls
         for some_type in reachable_types.values():
@@ -1583,19 +1580,17 @@ def generate(output_dir: str) -> None:
                     struct_name = f"BpyPropCollection<'py, {item_name}<'py>>"
                 else:
                     struct_name = f"{collection.collection_type.pyid}<'py>"
-                write(f"impl<'py> IsBpyPropCollection<'py> for {struct_name} {{")
-                write(f"    type Item = {item_name}<'py>;")
-                write(f"}}")
-                write()
+                writer.write(f"impl<'py> IsBpyPropCollection<'py> for {struct_name} {{")
+                writer.write(f"    type Item = {item_name}<'py>;")
+                writer.write(f"}}")
+                writer.write()
 
         # TYPE_DIRECTED_PAIRS impls
         for pair in TYPE_DIRECTED_PAIRS:
             for item in pair.items:
-                write(f"impl<'py> IntoItems<{pair.items_type}> for {item.struct_name}<'py> {{")
-                write(f"    const INTO_ITEMS: {pair.items_type} = {pair.items_type}::{item.item_name};")
-                write(f"}}")
-
-        current_file = None
+                writer.write(f"impl<'py> IntoItems<{pair.items_type}> for {item.struct_name}<'py> {{")
+                writer.write(f"    const INTO_ITEMS: {pair.items_type} = {pair.items_type}::{item.item_name};")
+                writer.write(f"}}")
 
     # Generate mod.rs
     mod_file_path = os.path.join(output_dir, "mod.rs")

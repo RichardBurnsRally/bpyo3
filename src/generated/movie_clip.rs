@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMovieClipTarget {
     UseProxy(Vec<bool>),
     Size(Vec<[i64; 2]>),

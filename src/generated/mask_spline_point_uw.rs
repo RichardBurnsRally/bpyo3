@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMaskSplinePointUWTarget {
     U(Vec<f32>),
     Weight(Vec<f32>),

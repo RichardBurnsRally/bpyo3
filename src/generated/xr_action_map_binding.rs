@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetXrActionMapBindingTarget {
     Threshold(Vec<f32>),
     PoseLocation(Vec<[f32; 3]>),

@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetRepeatItemTarget {
     Color(Vec<[f32; 4]>),
 }

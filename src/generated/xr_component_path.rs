@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetXrComponentPathTarget {
 }
 pub enum SetXrComponentPathTarget {

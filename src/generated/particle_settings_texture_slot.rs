@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetParticleSettingsTextureSlotTarget {
     UseMapTime(Vec<bool>),
     UseMapLife(Vec<bool>),

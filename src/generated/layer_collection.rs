@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetLayerCollectionTarget {
     Exclude(Vec<bool>),
     Holdout(Vec<bool>),

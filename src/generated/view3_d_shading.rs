@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 #[derive(Clone, Debug)]
 pub struct View3DShading<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for View3DShading<'py> {

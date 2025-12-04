@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetShaderFxTarget {
     ShowViewport(Vec<bool>),
     ShowRender(Vec<bool>),

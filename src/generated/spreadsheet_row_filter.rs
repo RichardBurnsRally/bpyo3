@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetSpreadsheetRowFilterTarget {
     Enabled(Vec<bool>),
     ShowExpanded(Vec<bool>),

@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMeshLoopTriangleTarget {
     Vertices(Vec<[i64; 3]>),
     Loops(Vec<[i64; 3]>),

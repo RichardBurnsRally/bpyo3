@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMaskTarget {
     ActiveLayerIndex(Vec<i64>),
     FrameStart(Vec<i64>),

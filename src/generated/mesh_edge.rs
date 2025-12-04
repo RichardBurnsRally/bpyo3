@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMeshEdgeTarget {
     Vertices(Vec<[i64; 2]>),
     Select(Vec<bool>),

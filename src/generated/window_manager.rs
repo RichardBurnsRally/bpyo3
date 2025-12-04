@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetWindowManagerTarget {
     ExtensionsUpdates(Vec<i64>),
     ExtensionsBlocked(Vec<i64>),

@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetRBRPacenoteDefinitionTarget {
     Location(Vec<f32>),
     Flags(Vec<i64>),

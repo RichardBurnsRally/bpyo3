@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMaterialSlotTarget {
     SlotIndex(Vec<i64>),
 }

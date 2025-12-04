@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetParticleKeyTarget {
     Location(Vec<[f32; 3]>),
     Velocity(Vec<[f32; 3]>),

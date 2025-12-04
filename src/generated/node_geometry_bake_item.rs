@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetNodeGeometryBakeItemTarget {
     Color(Vec<[f32; 4]>),
     IsAttribute(Vec<bool>),

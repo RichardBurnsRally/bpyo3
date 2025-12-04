@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetNodesModifierBakeTarget {
     FrameStart(Vec<i64>),
     FrameEnd(Vec<i64>),

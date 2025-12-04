@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetWindowTarget {
     X(Vec<i64>),
     Y(Vec<i64>),

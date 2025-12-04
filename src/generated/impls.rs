@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 impl<'py> IsBpyPropCollection<'py> for BlendDataCameras<'py> {
     type Item = Camera<'py>;
 }

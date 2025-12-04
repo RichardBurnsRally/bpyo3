@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMovieTrackingObjectTarget {
     IsCamera(Vec<bool>),
     Scale(Vec<f32>),

@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetUserSolidLightTarget {
     Use(Vec<bool>),
     Smooth(Vec<f32>),

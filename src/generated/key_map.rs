@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetKeyMapTarget {
     IsUserModified(Vec<bool>),
     IsModal(Vec<bool>),

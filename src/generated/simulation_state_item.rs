@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetSimulationStateItemTarget {
     Color(Vec<[f32; 4]>),
 }

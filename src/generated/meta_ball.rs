@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetMetaBallTarget {
     Resolution(Vec<f32>),
     RenderResolution(Vec<f32>),

@@ -9,6 +9,7 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
+
 pub enum GetGizmoTarget {
     Color(Vec<[f32; 3]>),
     Alpha(Vec<f32>),
