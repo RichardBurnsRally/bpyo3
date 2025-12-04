@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetNodeCompositorFileOutputItemTarget {
     VectorSocketDimensions(Vec<i64>),
     Color(Vec<[f32; 4]>),

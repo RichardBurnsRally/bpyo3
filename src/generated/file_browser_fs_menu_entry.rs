@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetFileBrowserFSMenuEntryTarget {
     Icon(Vec<i64>),
     UseSave(Vec<bool>),

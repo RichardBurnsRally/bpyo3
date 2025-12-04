@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorVelocity2D<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketVectorVelocity2D<'py> {

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetFCurveTarget {
     ArrayIndex(Vec<i64>),
     Color(Vec<[f32; 3]>),

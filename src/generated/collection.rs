@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetCollectionTarget {
     InstanceOffset(Vec<[f32; 3]>),
     ActiveExporterIndex(Vec<i64>),

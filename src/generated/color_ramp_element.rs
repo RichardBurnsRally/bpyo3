@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetColorRampElementTarget {
     Color(Vec<[f32; 4]>),
     Alpha(Vec<f32>),

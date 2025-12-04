@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetMeshVertexTarget {
     Co(Vec<[f32; 3]>),
     Normal(Vec<[f32; 3]>),

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct ColorRamp<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for ColorRamp<'py> {

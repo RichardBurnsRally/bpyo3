@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct AnimData<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for AnimData<'py> {

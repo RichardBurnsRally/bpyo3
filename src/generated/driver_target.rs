@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetDriverTargetTarget {
     UseFallbackValue(Vec<bool>),
     FallbackValue(Vec<f32>),

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetParticleHairKeyTarget {
     Time(Vec<f32>),
     Weight(Vec<f32>),

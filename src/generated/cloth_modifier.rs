@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct ClothModifier<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for ClothModifier<'py> {

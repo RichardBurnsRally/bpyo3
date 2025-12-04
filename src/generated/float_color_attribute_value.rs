@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetFloatColorAttributeValueTarget {
     Color(Vec<[f32; 4]>),
     ColorSrgb(Vec<[f32; 4]>),

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetEditBoneTarget {
     Roll(Vec<f32>),
     Head(Vec<[f32; 3]>),

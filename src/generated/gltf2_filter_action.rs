@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct GLTF2_filter_action<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for GLTF2_filter_action<'py> {

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetCameraBackgroundImageTarget {
     IsOverrideData(Vec<bool>),
     Offset(Vec<[f32; 2]>),

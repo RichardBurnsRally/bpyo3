@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetMeshPolygonTarget {
     Vertices(Vec<i64>),
     LoopStart(Vec<i64>),

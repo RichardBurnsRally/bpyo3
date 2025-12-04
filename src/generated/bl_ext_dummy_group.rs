@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetBlExtDummyGroupTarget {
     ShowTag(Vec<bool>),
 }

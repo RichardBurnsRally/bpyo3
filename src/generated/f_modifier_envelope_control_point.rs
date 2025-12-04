@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetFModifierEnvelopeControlPointTarget {
     Min(Vec<f32>),
     Max(Vec<f32>),

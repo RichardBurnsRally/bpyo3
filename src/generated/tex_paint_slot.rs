@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetTexPaintSlotTarget {
     IconValue(Vec<i64>),
     IsValid(Vec<bool>),

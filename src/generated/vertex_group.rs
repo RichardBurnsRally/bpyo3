@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetVertexGroupTarget {
     LockWeight(Vec<bool>),
     Index(Vec<i64>),

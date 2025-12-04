@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetActionSlotTarget {
     TargetIdTypeIcon(Vec<i64>),
     Handle(Vec<i64>),

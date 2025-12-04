@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetBoidStateTarget {
     ActiveBoidRuleIndex(Vec<i64>),
     RuleFuzzy(Vec<f32>),

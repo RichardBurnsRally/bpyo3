@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetKeyingSetPathTarget {
     ArrayIndex(Vec<i64>),
     UseEntireArray(Vec<bool>),

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetFloatVectorAttributeValueTarget {
     Vector(Vec<[f32; 3]>),
 }

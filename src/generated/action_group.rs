@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetActionGroupTarget {
     Select(Vec<bool>),
     Lock(Vec<bool>),

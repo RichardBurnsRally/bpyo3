@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetObjectTarget {
     BoundBox(Vec<[[f32; 3]; 8]>),
     ParentVertices(Vec<[i64; 3]>),

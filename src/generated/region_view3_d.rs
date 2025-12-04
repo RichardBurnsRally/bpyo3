@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetRegionView3DTarget {
     LockRotation(Vec<bool>),
     ShowSyncView(Vec<bool>),

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetAnnotationLayerTarget {
     AnnotationOpacity(Vec<f32>),
     Color(Vec<[f32; 3]>),

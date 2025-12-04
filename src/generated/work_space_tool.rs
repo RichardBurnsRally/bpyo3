@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetWorkSpaceToolTarget {
     Index(Vec<i64>),
     UsePaintCanvas(Vec<bool>),

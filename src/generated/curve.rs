@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetSomeCurveTarget {
     PathDuration(Vec<i64>),
     UsePath(Vec<bool>),

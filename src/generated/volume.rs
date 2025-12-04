@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetVolumeTarget {
     IsSequence(Vec<bool>),
     FrameStart(Vec<i64>),

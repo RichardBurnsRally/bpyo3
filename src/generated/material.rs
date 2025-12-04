@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetMaterialTarget {
     AlphaThreshold(Vec<f32>),
     UseTransparencyOverlap(Vec<bool>),

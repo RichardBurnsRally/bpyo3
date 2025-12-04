@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetSceneTarget {
     FrameCurrent(Vec<i64>),
     FrameSubframe(Vec<f32>),

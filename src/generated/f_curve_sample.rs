@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetFCurveSampleTarget {
     Select(Vec<bool>),
     Co(Vec<[f32; 2]>),

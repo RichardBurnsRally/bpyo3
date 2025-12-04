@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetQuaternionAttributeValueTarget {
     Value(Vec<[f32; 4]>),
 }

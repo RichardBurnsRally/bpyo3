@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct NodeSocketVectorTranslation2D<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for NodeSocketVectorTranslation2D<'py> {

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetStripElementTarget {
     OrigWidth(Vec<i64>),
     OrigHeight(Vec<i64>),

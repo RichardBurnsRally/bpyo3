@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetDepsgraphObjectInstanceTarget {
     ShowSelf(Vec<bool>),
     ShowParticles(Vec<bool>),

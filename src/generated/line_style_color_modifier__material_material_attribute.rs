@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum LineStyleColorModifier_MaterialMaterialAttribute {
     Line,

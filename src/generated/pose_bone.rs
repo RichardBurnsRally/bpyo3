@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetPoseBoneTarget {
     Location(Vec<[f32; 3]>),
     Scale(Vec<[f32; 3]>),

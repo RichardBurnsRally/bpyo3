@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetMovieTrackingPlaneMarkerTarget {
     Frame(Vec<i64>),
     Corners(Vec<[[f32; 2]; 4]>),

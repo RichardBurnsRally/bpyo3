@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct Float4x4Attribute<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for Float4x4Attribute<'py> {

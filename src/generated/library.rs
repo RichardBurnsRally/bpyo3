@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetLibraryTarget {
     Version(Vec<[i64; 3]>),
     NeedsLiboverrideResync(Vec<bool>),

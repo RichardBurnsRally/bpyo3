@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetKeyTarget {
     UseRelative(Vec<bool>),
     EvalTime(Vec<f32>),

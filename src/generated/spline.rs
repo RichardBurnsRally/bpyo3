@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetSplineTarget {
     PointCountU(Vec<i64>),
     PointCountV(Vec<i64>),

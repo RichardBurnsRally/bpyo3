@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetMeshTarget {
     UvLayerCloneIndex(Vec<i64>),
     UvLayerStencilIndex(Vec<i64>),

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetShort2AttributeValueTarget {
     Value(Vec<[i64; 2]>),
 }

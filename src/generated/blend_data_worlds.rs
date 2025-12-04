@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct BlendDataWorlds<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for BlendDataWorlds<'py> {

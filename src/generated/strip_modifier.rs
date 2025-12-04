@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetStripModifierTarget {
     Mute(Vec<bool>),
     Enable(Vec<bool>),

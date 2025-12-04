@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetUVProjectorTarget {
 }
 pub enum SetUVProjectorTarget {

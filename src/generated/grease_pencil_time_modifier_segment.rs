@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetGreasePencilTimeModifierSegmentTarget {
     SegmentStart(Vec<i64>),
     SegmentEnd(Vec<i64>),

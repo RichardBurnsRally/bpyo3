@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetMeshSkinVertexTarget {
     Radius(Vec<[f32; 2]>),
     UseRoot(Vec<bool>),

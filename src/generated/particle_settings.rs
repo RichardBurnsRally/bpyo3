@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetParticleSettingsTarget {
     ActiveTextureIndex(Vec<i64>),
     IsFluid(Vec<bool>),

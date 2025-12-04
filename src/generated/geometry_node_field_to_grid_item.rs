@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetGeometryNodeFieldToGridItemTarget {
     Color(Vec<[f32; 4]>),
     Identifier(Vec<i64>),

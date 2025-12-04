@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetCurveSliceTarget {
     FirstPointIndex(Vec<i64>),
     PointsLength(Vec<i64>),

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetBoneTarget {
     UseConnect(Vec<bool>),
     UseInheritRotation(Vec<bool>),

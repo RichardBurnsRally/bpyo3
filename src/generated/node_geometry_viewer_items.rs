@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct NodeGeometryViewerItems<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for NodeGeometryViewerItems<'py> {

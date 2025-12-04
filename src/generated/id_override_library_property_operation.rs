@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetIDOverrideLibraryPropertyOperationTarget {
     SubitemReferenceIndex(Vec<i64>),
     SubitemLocalIndex(Vec<i64>),

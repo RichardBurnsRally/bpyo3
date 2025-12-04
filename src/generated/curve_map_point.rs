@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetCurveMapPointTarget {
     Location(Vec<[f32; 2]>),
     Select(Vec<bool>),

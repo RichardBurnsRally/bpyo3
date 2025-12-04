@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetRegionTarget {
     X(Vec<i64>),
     Y(Vec<i64>),

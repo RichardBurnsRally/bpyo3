@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetThemeBoneColorSetTarget {
     Normal(Vec<[f32; 3]>),
     Select(Vec<[f32; 3]>),

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct RetimingKeys<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for RetimingKeys<'py> {

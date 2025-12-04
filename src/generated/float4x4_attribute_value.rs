@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetFloat4x4AttributeValueTarget {
     Value(Vec<[[f32; 4]; 4]>),
 }

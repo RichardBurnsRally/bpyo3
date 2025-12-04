@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetAnnotationStrokePointTarget {
     Co(Vec<[f32; 3]>),
 }

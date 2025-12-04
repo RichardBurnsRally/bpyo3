@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetNodeGeometryViewerItemTarget {
     Color(Vec<[f32; 4]>),
     AutoRemove(Vec<bool>),

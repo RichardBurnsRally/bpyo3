@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct ThemeCommonAnim<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for ThemeCommonAnim<'py> {

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetDepsgraphUpdateTarget {
     IsUpdatedTransform(Vec<bool>),
     IsUpdatedGeometry(Vec<bool>),

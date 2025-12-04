@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_Noise<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for LineStyleColorModifier_Noise<'py> {

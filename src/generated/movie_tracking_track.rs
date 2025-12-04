@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetMovieTrackingTrackTarget {
     FramesLimit(Vec<i64>),
     Margin(Vec<i64>),

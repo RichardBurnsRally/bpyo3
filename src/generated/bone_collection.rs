@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetBoneCollectionTarget {
     IsExpanded(Vec<bool>),
     IsVisible(Vec<bool>),

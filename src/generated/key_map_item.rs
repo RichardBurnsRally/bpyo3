@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetKeyMapItemTarget {
     Id(Vec<i64>),
     Any(Vec<bool>),

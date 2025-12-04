@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetMaskLayerTarget {
     Hide(Vec<bool>),
     HideSelect(Vec<bool>),

@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetDynamicPaintSurfaceTarget {
     IsActive(Vec<bool>),
     UseDissolve(Vec<bool>),

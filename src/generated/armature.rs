@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetArmatureTarget {
     ShowAxes(Vec<bool>),
     AxesPosition(Vec<f32>),

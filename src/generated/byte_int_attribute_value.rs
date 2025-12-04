@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetByteIntAttributeValueTarget {
     Value(Vec<i64>),
 }

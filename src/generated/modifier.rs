@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetSomeModifierTarget {
     ShowViewport(Vec<bool>),
     ShowRender(Vec<bool>),

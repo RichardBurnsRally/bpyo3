@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetSpeakerTarget {
     Muted(Vec<bool>),
     VolumeMax(Vec<f32>),

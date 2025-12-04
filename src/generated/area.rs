@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetAreaTarget {
     ShowMenus(Vec<bool>),
     X(Vec<i64>),

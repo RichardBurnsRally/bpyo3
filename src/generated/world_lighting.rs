@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 #[derive(Clone, Debug)]
 pub struct WorldLighting<'py>(pub Bound<'py, PyAny>);
 impl<'py> BpyStruct<'py> for WorldLighting<'py> {

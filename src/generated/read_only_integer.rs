@@ -9,7 +9,6 @@ use bytemuck;
 
 use crate::traits::*;
 use super::*;
-
 pub enum GetReadOnlyIntegerTarget {
     Value(Vec<i64>),
 }
