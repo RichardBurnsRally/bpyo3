@@ -636,11 +636,12 @@ class Trait:
         writer.write(f"}}")
 
         # generate target traits
-        self._write_target_trait(writer, "Get", pyid, getters)
-        self._write_target_trait(writer, "Set", pyid, setters)
+        Trait._write_target_trait(writer, "Get", pyid, getters)
+        Trait._write_target_trait(writer, "Set", pyid, setters)
         writer.write()
 
-    def _write_target_trait(self, writer: RustWriter, prefix: str, pyid: str, props: List[Prop]) -> None:
+    @staticmethod
+    def _write_target_trait(writer: RustWriter, prefix: str, pyid: str, props: List[Prop]) -> None:
         """Generate BpyPropCollectionTarget trait implementation."""
         writer.write(f"impl BpyPropCollectionTarget for {prefix}{pyid}Target {{")
         writer.write(f"    fn attribute_name(&self) -> String {{")
