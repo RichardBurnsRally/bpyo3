@@ -373,7 +373,8 @@ class SocketInfo:
     suffix: Optional[int]
     typ: str
 
-    def rust_name(self) -> str:
+    def rs_name(self) -> str:
+        """Return Rust-compatible name for the socket."""
         n = self.full_name.replace(" ", "").replace("-", "")
         s = self.suffix if self.suffix is not None else ""
         r = f"{n}{s}"
@@ -541,25 +542,25 @@ for key, enum_items in rna_enum_dict.items():
 # Pull anonymous enum data
 extra_enums = dict()
 for struct_key in py_structs:
-    struct = py_structs[struct_key]
-    for prop in struct.properties:
+    py_struct = py_structs[struct_key]
+    for prop in py_struct.properties:
         if prop.type != "enum":
             continue
-        assert prop.enum_pointer is not None, ("Null enum pointer!", struct.identifier, prop.identifier)
+        assert prop.enum_pointer is not None, ("Null enum pointer!", py_struct.identifier, prop.identifier)
         if prop.enum_pointer in enum_by_ptr:
             continue
         if prop.enum_pointer in extra_enums:
-            extra_enums[prop.enum_pointer].append((struct.identifier, prop))
+            extra_enums[prop.enum_pointer].append((py_struct.identifier, prop))
         else:
-            extra_enums[prop.enum_pointer] = [(struct.identifier, prop)]
-    for func in struct.functions:
+            extra_enums[prop.enum_pointer] = [(py_struct.identifier, prop)]
+    for func in py_struct.functions:
         for arg in func.args:
             if arg.type != "enum":
                 continue
-            assert arg.enum_pointer is not None, ("Null enum pointer!", struct.identifier, func.identifier, arg.identifier)
+            assert arg.enum_pointer is not None, ("Null enum pointer!", py_struct.identifier, func.identifier, arg.identifier)
             if arg.enum_pointer in enum_by_ptr:
                 continue
-            struct_name = struct.identifier + snake_case_to_camel_case(func.identifier)
+            struct_name = py_struct.identifier + snake_case_to_camel_case(func.identifier)
             if arg.enum_pointer in extra_enums:
                 extra_enums[arg.enum_pointer].append((struct_name, arg))
             else:
@@ -567,13 +568,13 @@ for struct_key in py_structs:
         for return_value in func.return_values:
             if return_value.type != "enum":
                 continue
-            assert return_value.enum_pointer is not None, ("Null enum pointer!", struct.identifier, return_value.identifier)
+            assert return_value.enum_pointer is not None, ("Null enum pointer!", py_struct.identifier, return_value.identifier)
             if return_value.enum_pointer in enum_by_ptr:
                 continue
             if return_value.enum_pointer in extra_enums:
-                extra_enums[return_value.enum_pointer].append((struct.identifier, return_value))
+                extra_enums[return_value.enum_pointer].append((py_struct.identifier, return_value))
             else:
-                extra_enums[return_value.enum_pointer] = [(struct.identifier, return_value)]
+                extra_enums[return_value.enum_pointer] = [(py_struct.identifier, return_value)]
 
 for ptr in extra_enums:
     props = extra_enums[ptr]
@@ -605,41 +606,41 @@ else:
 # all structs, by identifier
 py_struct_by_identifier = dict()
 for key in py_structs:
-    struct = py_structs[key]
+    py_struct = py_structs[key]
     # skip operators
-    #if "_OT_" in struct.identifier:
+    #if "_OT_" in py_struct.identifier:
     #    continue
-    py_struct_by_identifier[struct.identifier] = struct
+    py_struct_by_identifier[py_struct.identifier] = py_struct
 
 # compute subclasses
 subclasses_by_pyid = dict()
 baseclass_by_pyid = dict()
-for id in py_struct_by_identifier:
-    subclasses_by_pyid[id] = set()
-def walk_to_root(id: str) -> None:
-    struct = py_struct_by_identifier[id]
-    if struct.base is None:
+for pyid in py_struct_by_identifier:
+    subclasses_by_pyid[pyid] = set()
+def walk_to_root(pyid: str) -> None:
+    py_struct = py_struct_by_identifier[pyid]
+    if py_struct.base is None:
         return
-    base_id = struct.base.identifier
-    baseclass_by_pyid[id] = base_id
-    subclasses_by_pyid[base_id].add(id)
-    walk_to_root(base_id)
-for id in py_struct_by_identifier:
-    walk_to_root(id)
+    base_pyid = py_struct.base.identifier
+    baseclass_by_pyid[pyid] = base_pyid
+    subclasses_by_pyid[base_pyid].add(pyid)
+    walk_to_root(base_pyid)
+for pyid in py_struct_by_identifier:
+    walk_to_root(pyid)
 
 # reify structs and trait heirarchies
-def walk_baseclasses(id: str) -> List[str]:
+def walk_baseclasses(pyid: str) -> List[str]:
     baseclasses = []
     while True:
-        baseclass = baseclass_by_pyid.get(id)
+        baseclass = baseclass_by_pyid.get(pyid)
         if baseclass is None:
             return baseclasses
         else:
             baseclasses.append(baseclass)
-            id = baseclass
+            pyid = baseclass
 
-def walk_trait_impls(id: str) -> List[str]:
-    subclasses = subclasses_by_pyid[id]
+def walk_trait_impls(pyid: str) -> List[str]:
+    subclasses = subclasses_by_pyid[pyid]
     result = []
     for subclass in subclasses:
         if len(subclasses_by_pyid[subclass]) == 0:
@@ -651,14 +652,14 @@ def walk_trait_impls(id: str) -> List[str]:
 class_by_pyid: Dict[str, Trait] = dict()
 traits_reached_by_prop: Set[str] = set()
 
-for id in subclasses_by_pyid:
-    subclasses = subclasses_by_pyid[id]
-    traits = walk_baseclasses(id)
-    traits.append(id)
-    supertrait = baseclass_by_pyid.get(id)
-    concrete_impl_pyids = walk_trait_impls(id)
-    class_by_pyid[id] = Trait(
-        pyid=id,
+for pyid in subclasses_by_pyid:
+    subclasses = subclasses_by_pyid[pyid]
+    traits = walk_baseclasses(pyid)
+    traits.append(pyid)
+    supertrait = baseclass_by_pyid.get(pyid)
+    concrete_impl_pyids = walk_trait_impls(pyid)
+    class_by_pyid[pyid] = Trait(
+        pyid=pyid,
         supertrait_pyid=supertrait,
         concrete_impl_pyids=concrete_impl_pyids,
         trait_pyids=traits,
@@ -1044,8 +1045,8 @@ for node_type in NODE_TYPES:
                     sockets[socket_type] = [v]
             # fixup duplicate node socket names
             # TODO make the suffix more usefully distinguish them!
-            for ty in sockets:
-              vals = sockets[ty]
+            for socket_type in sockets:
+              vals = sockets[socket_type]
               seen = set()
               name_suffixes = dict()
               for socket_info in vals:
@@ -1060,7 +1061,7 @@ for node_type in NODE_TYPES:
                   suf = name_suffixes[name]
                   name_suffixes[name] += 1
                   socket_info.suffix = suf
-                  sockets[ty][i] = socket_info
+                  sockets[socket_type][i] = socket_info
             return sockets
         node_class = class_by_pyid[node_type]
         node_class.node_socket_inputs = collect_sockets(node.inputs)
@@ -1263,14 +1264,14 @@ def make_socket_enums(trait_pyid: str, inout: str, socket_infos: Dict[str, List[
         write(f"#[derive(Clone, Copy, Debug, PartialEq)]")
         write(f"pub enum {name} {{")
         for socket in sockets:
-            write(f"    {socket.rust_name()},")
+            write(f"    {socket.rs_name()},")
         write(f"}}")
         write(f"impl<'py> IndexedNodeSocket<'py> for {name} {{")
         write(f"    type SocketType = {typ}<'py>;")
         write(f"    fn socket_index(self) -> usize {{")
         write(f"        match self {{")
         for socket in sockets:
-            write(f"            Self::{socket.rust_name()} => {socket.index},")
+            write(f"            Self::{socket.rs_name()} => {socket.index},")
         write(f"        }}")
         write(f"    }}")
         write(f"}}")
@@ -1462,9 +1463,9 @@ def generate(output_dir: str) -> None:
     module_names: List[str] = []
 
     # Process each type and write to separate files
-    for ty in sorted(list(reachable_types.values()), key=type_sort_key):
-        if isinstance(ty, Enum):
-            enum = ty
+    for some_type in sorted(list(reachable_types.values()), key=type_sort_key):
+        if isinstance(some_type, Enum):
+            enum = some_type
             # Skip dummy types - they're type aliases, not separate types
             if enum.rs_name in ["DummyNullItems", "DummyDefaultItems"]:
                 continue
@@ -1478,8 +1479,8 @@ def generate(output_dir: str) -> None:
                 impl_enum(enum)
                 current_file = None
 
-        elif isinstance(ty, Trait):
-            trait = ty
+        elif isinstance(some_type, Trait):
+            trait = some_type
 
             # Write trait to its own file
             file_path, _ = type_file_path(trait.pyid, output_dir, module_names)
@@ -1511,8 +1512,8 @@ def generate(output_dir: str) -> None:
                 # SomeX types
                 if trait.pyid in traits_reached_by_prop:
                     write(f"pub enum Some{trait.pyid}<'py> {{")
-                    for impl in sorted(trait.concrete_impl_pyids):
-                        write(f"    {impl}({impl}<'py>),")
+                    for impl_pyid in sorted(trait.concrete_impl_pyids):
+                        write(f"    {impl_pyid}({impl_pyid}<'py>),")
                     write(f"}}")
                     for trait_pyid in trait.trait_pyids:
                         other = reachable_types[trait_pyid]
@@ -1523,16 +1524,16 @@ def generate(output_dir: str) -> None:
                     write(f"    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {{")
                     # TODO unwraps
                     write(f"        let typ: String = raw.get_type().name().unwrap().extract().unwrap();")
-                    for impl in sorted(trait.concrete_impl_pyids):
-                        write(f"        if typ == {impl}::PYTHON_TYPE {{")
-                        write(f"            return Self::{impl}({impl}::unchecked_from_bound(raw));")
+                    for impl_pyid in sorted(trait.concrete_impl_pyids):
+                        write(f"        if typ == {impl_pyid}::PYTHON_TYPE {{")
+                        write(f"            return Self::{impl_pyid}({impl_pyid}::unchecked_from_bound(raw));")
                         write(f"        }}")
                     write(f"        panic!();")
                     write(f"    }}")
                     write(f"    fn bound(&self) -> &Bound<'py, PyAny> {{")
                     write(f"        match self {{")
-                    for impl in sorted(trait.concrete_impl_pyids):
-                        write(f"            Self::{impl}(x) => x.bound(),")
+                    for impl_pyid in sorted(trait.concrete_impl_pyids):
+                        write(f"            Self::{impl_pyid}(x) => x.bound(),")
                     write(f"        }}")
                     write(f"    }}")
                     write(f"}}")
@@ -1542,8 +1543,8 @@ def generate(output_dir: str) -> None:
                     write(f"    type Error = PyErr;")
                     write(f"    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {{")
                     write(f"        match self {{")
-                    for impl in sorted(trait.concrete_impl_pyids):
-                        write(f"            Self::{impl}(x) => x.into_pyobject(py),")
+                    for impl_pyid in sorted(trait.concrete_impl_pyids):
+                        write(f"            Self::{impl_pyid}(x) => x.into_pyobject(py),")
                     write(f"        }}")
                     write(f"    }}")
                     write(f"}}")
@@ -1552,8 +1553,8 @@ def generate(output_dir: str) -> None:
                     write(f"    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {{")
                     write(f"        let ty = ob.get_type();")
                     write(f"        match ty.name()?.extract::<String>()?.as_ref() {{")
-                    for item in sorted(trait.concrete_impl_pyids):
-                        write(f"            \"{item}\" => Ok(Self::{item}(ob.extract()?)),")
+                    for impl_pyid in sorted(trait.concrete_impl_pyids):
+                        write(f"            \"{impl_pyid}\" => Ok(Self::{impl_pyid}(ob.extract()?)),")
                     write(f"            _ => Err(PyValueError::new_err(\"invalid {trait.pyid}\")),")
                     write(f"        }}")
                     write(f"    }}")
@@ -1561,7 +1562,7 @@ def generate(output_dir: str) -> None:
 
                 current_file = None
 
-        elif isinstance(ty, Collection):
+        elif isinstance(some_type, Collection):
             # Collections are just impl blocks, write them to a special impls file
             # We'll handle them later
             pass
@@ -1574,9 +1575,9 @@ def generate(output_dir: str) -> None:
         f.write(file_header())
 
         # Collection impls
-        for ty in reachable_types.values():
-            if isinstance(ty, Collection):
-                collection = ty
+        for some_type in reachable_types.values():
+            if isinstance(some_type, Collection):
+                collection = some_type
                 item_name = substitute_item_type_directed_pair(collection.item_type.pyid)
                 if collection.collection_type is None:
                     struct_name = f"BpyPropCollection<'py, {item_name}<'py>>"
