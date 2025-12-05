@@ -6,6 +6,8 @@ use pyo3::exceptions::{PyIndexError, PyRuntimeError, PyStopIteration};
 
 use crate::NodeSocket;
 
+pub type DummyNullItems = String;
+pub type DummyDefaultItems = String;
 
 pub trait IntoItems<A> {
     const INTO_ITEMS: A;
