@@ -451,7 +451,7 @@ class Function:
             if isinstance(arg.typ, Trait) and len(arg.typ.concrete_impl_pyids) > 0:
                 generic_name = f"T{generic_counter}"
                 generic_counter += 1
-                trait_bound = f"Is{arg.typ.pyid}<'py>"
+                trait_bound = f"Is{arg.typ.pyid}<'py> + IntoPyObject<'py>"
                 trait_generics[i] = (generic_name, trait_bound)
 
         # Build generic parameters list
@@ -488,17 +488,24 @@ class Function:
                     else:
                         writer.write(f"            A::PYTHON_TYPE,")
                     continue
-                writer.write(f"            {sanitise_rs_arg(arg.pyid)}.into_pyobject(py)?,")
+                writer.write(f"            {sanitise_rs_arg(arg.pyid)},")
         writer.write(f"        );")
-        writer.write(f"        let kwargs = PyDict::new(py);")
-        for (i, arg) in enumerate(self.args):
-            if not arg.is_required:
-                if tdo is not None and tdo.arg_index == i:
-                    raise NotImplementedError(self)
-                writer.write(f"        if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{")
-                writer.write(f"            kwargs.set_item(\"{arg.pyid}\", v)?;")
-                writer.write(f"        }}")
-        writer.write(f"        let result = self.bound().call_method(\"{self.pyid}\", args, Some(&kwargs))?;")
+
+        # Check if there are any optional arguments
+        has_optional_args = any(not arg.is_required for arg in self.args)
+
+        if has_optional_args:
+            writer.write(f"        let kwargs = PyDict::new(py);")
+            for (i, arg) in enumerate(self.args):
+                if not arg.is_required:
+                    if tdo is not None and tdo.arg_index == i:
+                        raise NotImplementedError(self)
+                    writer.write(f"        if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{")
+                    writer.write(f"            kwargs.set_item(\"{arg.pyid}\", v)?;")
+                    writer.write(f"        }}")
+            writer.write(f"        let result = self.bound().call_method(\"{self.pyid}\", args, Some(&kwargs))?;")
+        else:
+            writer.write(f"        let result = self.bound().call_method(\"{self.pyid}\", args, None)?;")
         if self.return_type() == "()":
             writer.write(f"        Ok(())")
         elif tdo is not None:

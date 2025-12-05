@@ -208,7 +208,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<(UILayout<'py>, UILayout<'py>)> {
         let py = self.bound().py();
         let args = (
-            idname.into_pyobject(py)?,
+            idname,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = default_closed {
@@ -224,11 +224,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<(UILayout<'py>, UILayout<'py>)> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("panel_prop", args, Some(&kwargs))?;
+        let result = self.bound().call_method("panel_prop", args, None)?;
         Ok(result.extract()?)
     }
     fn column_flow(
@@ -285,8 +284,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("box", args, Some(&kwargs))?;
+        let result = self.bound().call_method("box", args, None)?;
         Ok(result.extract()?)
     }
     fn split(
@@ -313,8 +311,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("menu_pie", args, Some(&kwargs))?;
+        let result = self.bound().call_method("menu_pie", args, None)?;
         Ok(result.extract()?)
     }
     fn prop(
@@ -339,8 +336,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -398,11 +395,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("props_enum", args, Some(&kwargs))?;
+        let result = self.bound().call_method("props_enum", args, None)?;
         Ok(())
     }
     fn prop_menu_enum(
@@ -416,8 +412,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -448,9 +444,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            panel.into_pyobject(py)?,
+            data,
+            property,
+            panel,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -484,9 +480,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            menu.into_pyobject(py)?,
+            data,
+            property,
+            menu,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -517,8 +513,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = data_highlight {
@@ -545,9 +541,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            value.into_pyobject(py)?,
+            data,
+            property,
+            value,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -580,10 +576,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            search_data.into_pyobject(py)?,
-            search_property.into_pyobject(py)?,
+            data,
+            property,
+            search_data,
+            search_property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -615,8 +611,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
@@ -639,7 +635,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<(OperatorProperties<'py>)> {
         let py = self.bound().py();
         let args = (
-            operator.into_pyobject(py)?,
+            operator,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -683,8 +679,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<(OperatorProperties<'py>)> {
         let py = self.bound().py();
         let args = (
-            operator.into_pyobject(py)?,
-            menu.into_pyobject(py)?,
+            operator,
+            menu,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -719,8 +715,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            operator.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            operator,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = icon_only {
@@ -740,8 +736,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<(OperatorProperties<'py>)> {
         let py = self.bound().py();
         let args = (
-            operator.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            operator,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -800,7 +796,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            menu.into_pyobject(py)?,
+            menu,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -827,10 +823,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            menu.into_pyobject(py)?,
+            menu,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("menu_contents", args, Some(&kwargs))?;
+        let result = self.bound().call_method("menu_contents", args, None)?;
         Ok(())
     }
     fn popover(
@@ -844,7 +839,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            panel.into_pyobject(py)?,
+            panel,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -874,13 +869,12 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            space_type.into_pyobject(py)?,
-            region_type.into_pyobject(py)?,
-            context.into_pyobject(py)?,
-            category.into_pyobject(py)?,
+            space_type,
+            region_type,
+            context,
+            category,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("popover_group", args, Some(&kwargs))?;
+        let result = self.bound().call_method("popover_group", args, None)?;
         Ok(())
     }
     fn separator(
@@ -907,8 +901,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("separator_spacer", args, Some(&kwargs))?;
+        let result = self.bound().call_method("separator_spacer", args, None)?;
         Ok(())
     }
     fn progress(
@@ -948,11 +941,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            data.into_pyobject(py)?,
+            name,
+            data,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("context_pointer_set", args, Some(&kwargs))?;
+        let result = self.bound().call_method("context_pointer_set", args, None)?;
         Ok(())
     }
     fn context_string_set(
@@ -962,11 +954,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            value.into_pyobject(py)?,
+            name,
+            value,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("context_string_set", args, Some(&kwargs))?;
+        let result = self.bound().call_method("context_string_set", args, None)?;
         Ok(())
     }
     fn template_header(
@@ -975,8 +966,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_header", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_header", args, None)?;
         Ok(())
     }
     fn template_ID(
@@ -994,8 +984,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = new {
@@ -1039,8 +1029,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = new {
@@ -1074,11 +1064,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_matrix", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_matrix", args, None)?;
         Ok(())
     }
     fn template_any_ID(
@@ -1092,9 +1081,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            type_property.into_pyobject(py)?,
+            data,
+            property,
+            type_property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -1119,8 +1108,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = new {
@@ -1135,7 +1124,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_ID_tabs", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_action<T0: IsID<'py>>(
+    fn template_action<T0: IsID<'py> + IntoPyObject<'py>>(
         &self,
         id: &T0,
         new: Option<&str>,
@@ -1146,7 +1135,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            id.into_pyobject(py)?,
+            id,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = new {
@@ -1181,10 +1170,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            search_data.into_pyobject(py)?,
-            search_property.into_pyobject(py)?,
+            data,
+            property,
+            search_data,
+            search_property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = new {
@@ -1221,10 +1210,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            search_data.into_pyobject(py)?,
-            search_property.into_pyobject(py)?,
+            data,
+            property,
+            search_data,
+            search_property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = new {
@@ -1251,7 +1240,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_search_preview", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_path_builder<T0: IsID<'py>>(
+    fn template_path_builder<T0: IsID<'py> + IntoPyObject<'py>>(
         &self,
         data: &AnyType<'py>,
         property: &str,
@@ -1262,9 +1251,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            root.into_pyobject(py)?,
+            data,
+            property,
+            root,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -1285,8 +1274,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_modifiers", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_modifiers", args, None)?;
         Ok(())
     }
     fn template_strip_modifiers(
@@ -1295,8 +1283,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_strip_modifiers", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_strip_modifiers", args, None)?;
         Ok(())
     }
     fn template_collection_exporters(
@@ -1305,8 +1292,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_collection_exporters", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_collection_exporters", args, None)?;
         Ok(())
     }
     fn template_constraints(
@@ -1329,8 +1315,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_shaderfx", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_shaderfx", args, None)?;
         Ok(())
     }
     fn template_greasepencil_color(
@@ -1344,8 +1329,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = rows {
@@ -1363,19 +1348,18 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_greasepencil_color", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_constraint_header<T0: IsConstraint<'py>>(
+    fn template_constraint_header<T0: IsConstraint<'py> + IntoPyObject<'py>>(
         &self,
         data: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
+            data,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_constraint_header", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_constraint_header", args, None)?;
         Ok(())
     }
-    fn template_preview<T0: IsID<'py>, T1: IsID<'py>, T2: IsTextureSlot<'py>>(
+    fn template_preview<T0: IsID<'py> + IntoPyObject<'py>, T1: IsID<'py> + IntoPyObject<'py>, T2: IsTextureSlot<'py> + IntoPyObject<'py>>(
         &self,
         id: &T0,
         show_buttons: Option<bool>,
@@ -1385,7 +1369,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            id.into_pyobject(py)?,
+            id,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = show_buttons {
@@ -1416,8 +1400,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = type_ {
@@ -1448,11 +1432,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_curveprofile", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_curveprofile", args, None)?;
         Ok(())
     }
     fn template_color_ramp(
@@ -1463,8 +1446,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = expand {
@@ -1480,7 +1463,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            icon_value.into_pyobject(py)?,
+            icon_value,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = scale {
@@ -1499,8 +1482,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = show_labels {
@@ -1522,11 +1505,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_histogram", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_histogram", args, None)?;
         Ok(())
     }
     fn template_waveform(
@@ -1536,11 +1518,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_waveform", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_waveform", args, None)?;
         Ok(())
     }
     fn template_vectorscope(
@@ -1550,11 +1531,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_vectorscope", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_vectorscope", args, None)?;
         Ok(())
     }
     fn template_layers(
@@ -1567,14 +1547,13 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            used_layers_data.into_pyobject(py)?,
-            used_layers_property.into_pyobject(py)?,
-            active_layer.into_pyobject(py)?,
+            data,
+            property,
+            used_layers_data,
+            used_layers_property,
+            active_layer,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_layers", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_layers", args, None)?;
         Ok(())
     }
     fn template_color_picker(
@@ -1588,8 +1567,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = value_slider {
@@ -1615,8 +1594,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = color {
@@ -1632,11 +1611,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            image.into_pyobject(py)?,
-            image_user.into_pyobject(py)?,
+            image,
+            image_user,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_image_layers", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_image_layers", args, None)?;
         Ok(())
     }
     fn template_image(
@@ -1649,9 +1627,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            image_user.into_pyobject(py)?,
+            data,
+            property,
+            image_user,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = compact {
@@ -1670,7 +1648,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            image_settings.into_pyobject(py)?,
+            image_settings,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = color_management {
@@ -1685,10 +1663,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            stereo_3d_format.into_pyobject(py)?,
+            stereo_3d_format,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_image_stereo_3d", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_image_stereo_3d", args, None)?;
         Ok(())
     }
     fn template_image_views(
@@ -1697,10 +1674,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            image_settings.into_pyobject(py)?,
+            image_settings,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_image_views", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_image_views", args, None)?;
         Ok(())
     }
     fn template_movieclip(
@@ -1711,8 +1687,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = compact {
@@ -1728,11 +1704,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_track", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_track", args, None)?;
         Ok(())
     }
     fn template_marker(
@@ -1745,10 +1720,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            clip_user.into_pyobject(py)?,
-            track.into_pyobject(py)?,
+            data,
+            property,
+            clip_user,
+            track,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = compact {
@@ -1765,12 +1740,11 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
-            clip_user.into_pyobject(py)?,
+            data,
+            property,
+            clip_user,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_movieclip_information", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_movieclip_information", args, None)?;
         Ok(())
     }
     fn template_list(
@@ -1791,12 +1765,12 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            listtype_name.into_pyobject(py)?,
-            list_id.into_pyobject(py)?,
-            dataptr.into_pyobject(py)?,
-            propname.into_pyobject(py)?,
-            active_dataptr.into_pyobject(py)?,
-            active_propname.into_pyobject(py)?,
+            listtype_name,
+            list_id,
+            dataptr,
+            propname,
+            active_dataptr,
+            active_propname,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = item_dyntip_propname {
@@ -1829,8 +1803,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_running_jobs", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_running_jobs", args, None)?;
         Ok(())
     }
     fn template_operator_search(
@@ -1839,8 +1812,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_operator_search", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_operator_search", args, None)?;
         Ok(())
     }
     fn template_menu_search(
@@ -1849,8 +1821,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_menu_search", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_menu_search", args, None)?;
         Ok(())
     }
     fn template_header_3D_mode(
@@ -1859,8 +1830,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_header_3D_mode", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_header_3D_mode", args, None)?;
         Ok(())
     }
     fn template_edit_mode_selection(
@@ -1869,8 +1839,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_edit_mode_selection", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_edit_mode_selection", args, None)?;
         Ok(())
     }
     fn template_reports_banner(
@@ -1879,8 +1848,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_reports_banner", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_reports_banner", args, None)?;
         Ok(())
     }
     fn template_input_status(
@@ -1889,8 +1857,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_input_status", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_input_status", args, None)?;
         Ok(())
     }
     fn template_status_info(
@@ -1899,11 +1866,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_status_info", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_status_info", args, None)?;
         Ok(())
     }
-    fn template_node_link<T0: IsNodeTree<'py>, T1: IsNode<'py>, T2: IsNodeSocket<'py>>(
+    fn template_node_link<T0: IsNodeTree<'py> + IntoPyObject<'py>, T1: IsNode<'py> + IntoPyObject<'py>, T2: IsNodeSocket<'py> + IntoPyObject<'py>>(
         &self,
         ntree: &T0,
         node: &T1,
@@ -1911,15 +1877,14 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            ntree.into_pyobject(py)?,
-            node.into_pyobject(py)?,
-            socket.into_pyobject(py)?,
+            ntree,
+            node,
+            socket,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_node_link", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_node_link", args, None)?;
         Ok(())
     }
-    fn template_node_view<T0: IsNodeTree<'py>, T1: IsNode<'py>, T2: IsNodeSocket<'py>>(
+    fn template_node_view<T0: IsNodeTree<'py> + IntoPyObject<'py>, T1: IsNode<'py> + IntoPyObject<'py>, T2: IsNodeSocket<'py> + IntoPyObject<'py>>(
         &self,
         ntree: &T0,
         node: &T1,
@@ -1927,12 +1892,11 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            ntree.into_pyobject(py)?,
-            node.into_pyobject(py)?,
-            socket.into_pyobject(py)?,
+            ntree,
+            node,
+            socket,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_node_view", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_node_view", args, None)?;
         Ok(())
     }
     fn template_node_asset_menu_items(
@@ -1991,8 +1955,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_node_operator_asset_root_items", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_node_operator_asset_root_items", args, None)?;
         Ok(())
     }
     fn template_texture_user(
@@ -2001,8 +1964,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_texture_user", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_texture_user", args, None)?;
         Ok(())
     }
     fn template_keymap_item_properties(
@@ -2011,10 +1973,9 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            item.into_pyobject(py)?,
+            item,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_keymap_item_properties", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_keymap_item_properties", args, None)?;
         Ok(())
     }
     fn template_component_menu(
@@ -2025,8 +1986,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = name {
@@ -2042,11 +2003,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_colorspace_settings", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_colorspace_settings", args, None)?;
         Ok(())
     }
     fn template_colormanaged_view_settings(
@@ -2056,11 +2016,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_colormanaged_view_settings", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_colormanaged_view_settings", args, None)?;
         Ok(())
     }
     fn template_node_socket(
@@ -2084,11 +2043,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_cache_file", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_cache_file", args, None)?;
         Ok(())
     }
     fn template_cache_file_velocity(
@@ -2098,11 +2056,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_cache_file_velocity", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_cache_file_velocity", args, None)?;
         Ok(())
     }
     fn template_cache_file_time_settings(
@@ -2112,11 +2069,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_cache_file_time_settings", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_cache_file_time_settings", args, None)?;
         Ok(())
     }
     fn template_cache_file_layers(
@@ -2126,11 +2082,10 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_cache_file_layers", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_cache_file_layers", args, None)?;
         Ok(())
     }
     fn template_recent_files(
@@ -2147,16 +2102,15 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_recent_files", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn template_file_select_path<T0: IsFileSelectParams<'py>>(
+    fn template_file_select_path<T0: IsFileSelectParams<'py> + IntoPyObject<'py>>(
         &self,
         params: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            params.into_pyobject(py)?,
+            params,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_file_select_path", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_file_select_path", args, None)?;
         Ok(())
     }
     fn template_event_from_keymap_item(
@@ -2168,7 +2122,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            item.into_pyobject(py)?,
+            item,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -2191,12 +2145,11 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            context_layout.into_pyobject(py)?,
-            data.into_pyobject(py)?,
-            property.into_pyobject(py)?,
+            context_layout,
+            data,
+            property,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_light_linking_collection", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_light_linking_collection", args, None)?;
         Ok(())
     }
     fn template_bone_collection_tree(
@@ -2205,8 +2158,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_bone_collection_tree", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_bone_collection_tree", args, None)?;
         Ok(())
     }
     fn template_grease_pencil_layer_tree(
@@ -2215,8 +2167,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_grease_pencil_layer_tree", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_grease_pencil_layer_tree", args, None)?;
         Ok(())
     }
     fn template_node_tree_interface(
@@ -2225,22 +2176,20 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            interface.into_pyobject(py)?,
+            interface,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_node_tree_interface", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_node_tree_interface", args, None)?;
         Ok(())
     }
-    fn template_node_inputs<T0: IsNode<'py>>(
+    fn template_node_inputs<T0: IsNode<'py> + IntoPyObject<'py>>(
         &self,
         node: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            node.into_pyobject(py)?,
+            node,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_node_inputs", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_node_inputs", args, None)?;
         Ok(())
     }
     fn template_asset_shelf_popover(
@@ -2252,7 +2201,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            asset_shelf.into_pyobject(py)?,
+            asset_shelf,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = name {
@@ -2279,7 +2228,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     ) -> PyResult<(OperatorProperties<'py>)> {
         let py = self.bound().py();
         let args = (
-            operator.into_pyobject(py)?,
+            operator,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -2309,8 +2258,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("template_shape_key_tree", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_shape_key_tree", args, None)?;
         Ok(())
     }
 }

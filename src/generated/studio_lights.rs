@@ -54,11 +54,10 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
     ) -> PyResult<(StudioLight<'py>)> {
         let py = self.bound().py();
         let args = (
-            path.into_pyobject(py)?,
-            type_.into_pyobject(py)?,
+            path,
+            type_,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("load", args, Some(&kwargs))?;
+        let result = self.bound().call_method("load", args, None)?;
         Ok(result.extract()?)
     }
     fn new(
@@ -67,10 +66,9 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
     ) -> PyResult<(StudioLight<'py>)> {
         let py = self.bound().py();
         let args = (
-            path.into_pyobject(py)?,
+            path,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
     fn remove(
@@ -79,10 +77,9 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            studio_light.into_pyobject(py)?,
+            studio_light,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
     fn refresh(
@@ -91,8 +88,7 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("refresh", args, Some(&kwargs))?;
+        let result = self.bound().call_method("refresh", args, None)?;
         Ok(())
     }
 }

@@ -370,8 +370,7 @@ pub trait IsScreen<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("statusbar_info", args, Some(&kwargs))?;
+        let result = self.bound().call_method("statusbar_info", args, None)?;
         Ok(result.extract()?)
     }
 }

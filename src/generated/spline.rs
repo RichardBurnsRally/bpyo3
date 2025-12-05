@@ -439,10 +439,9 @@ pub trait IsSpline<'py>: BpyStruct<'py> {
     ) -> PyResult<(String)> {
         let py = self.bound().py();
         let args = (
-            direction.into_pyobject(py)?,
+            direction,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("valid_message", args, Some(&kwargs))?;
+        let result = self.bound().call_method("valid_message", args, None)?;
         Ok(result.extract()?)
     }
 }

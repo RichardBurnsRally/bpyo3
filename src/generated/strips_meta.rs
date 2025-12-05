@@ -56,13 +56,12 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            clip.into_pyobject(py)?,
-            channel.into_pyobject(py)?,
-            frame_start.into_pyobject(py)?,
+            name,
+            clip,
+            channel,
+            frame_start,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new_clip", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new_clip", args, None)?;
         Ok(result.extract()?)
     }
     fn new_mask(
@@ -74,13 +73,12 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            mask.into_pyobject(py)?,
-            channel.into_pyobject(py)?,
-            frame_start.into_pyobject(py)?,
+            name,
+            mask,
+            channel,
+            frame_start,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new_mask", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new_mask", args, None)?;
         Ok(result.extract()?)
     }
     fn new_scene(
@@ -92,13 +90,12 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            scene.into_pyobject(py)?,
-            channel.into_pyobject(py)?,
-            frame_start.into_pyobject(py)?,
+            name,
+            scene,
+            channel,
+            frame_start,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new_scene", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new_scene", args, None)?;
         Ok(result.extract()?)
     }
     fn new_image(
@@ -111,10 +108,10 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            filepath.into_pyobject(py)?,
-            channel.into_pyobject(py)?,
-            frame_start.into_pyobject(py)?,
+            name,
+            filepath,
+            channel,
+            frame_start,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = fit_method {
@@ -133,10 +130,10 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            filepath.into_pyobject(py)?,
-            channel.into_pyobject(py)?,
-            frame_start.into_pyobject(py)?,
+            name,
+            filepath,
+            channel,
+            frame_start,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = fit_method {
@@ -154,13 +151,12 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            filepath.into_pyobject(py)?,
-            channel.into_pyobject(py)?,
-            frame_start.into_pyobject(py)?,
+            name,
+            filepath,
+            channel,
+            frame_start,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new_sound", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new_sound", args, None)?;
         Ok(result.extract()?)
     }
     fn new_meta(
@@ -171,15 +167,14 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            channel.into_pyobject(py)?,
-            frame_start.into_pyobject(py)?,
+            name,
+            channel,
+            frame_start,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new_meta", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new_meta", args, None)?;
         Ok(result.extract()?)
     }
-    fn new_effect<T0: IsStrip<'py>, T1: IsStrip<'py>>(
+    fn new_effect<T0: IsStrip<'py> + IntoPyObject<'py>, T1: IsStrip<'py> + IntoPyObject<'py>>(
         &self,
         name: &str,
         type_: StripsMetaNewEffectType,
@@ -191,10 +186,10 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            type_.into_pyobject(py)?,
-            channel.into_pyobject(py)?,
-            frame_start.into_pyobject(py)?,
+            name,
+            type_,
+            channel,
+            frame_start,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = length {
@@ -209,16 +204,15 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_effect", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsStrip<'py>>(
+    fn remove<T0: IsStrip<'py> + IntoPyObject<'py>>(
         &self,
         sequence: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            sequence.into_pyobject(py)?,
+            sequence,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
 }

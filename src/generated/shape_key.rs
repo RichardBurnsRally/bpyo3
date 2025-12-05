@@ -242,8 +242,7 @@ pub trait IsShapeKey<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("normals_vertex_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method("normals_vertex_get", args, None)?;
         Ok(result.extract()?)
     }
     fn normals_polygon_get(
@@ -252,8 +251,7 @@ pub trait IsShapeKey<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("normals_polygon_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method("normals_polygon_get", args, None)?;
         Ok(result.extract()?)
     }
     fn normals_split_get(
@@ -262,8 +260,7 @@ pub trait IsShapeKey<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("normals_split_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method("normals_split_get", args, None)?;
         Ok(result.extract()?)
     }
 }

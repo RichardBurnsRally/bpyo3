@@ -838,10 +838,9 @@ pub trait IsScene<'py>: IsID<'py> {
     ) -> PyResult<(String)> {
         let py = self.bound().py();
         let args = (
-            view_layer.into_pyobject(py)?,
+            view_layer,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("statistics", args, Some(&kwargs))?;
+        let result = self.bound().call_method("statistics", args, None)?;
         Ok(result.extract()?)
     }
     fn frame_set(
@@ -851,7 +850,7 @@ pub trait IsScene<'py>: IsID<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            frame.into_pyobject(py)?,
+            frame,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = subframe {
@@ -866,10 +865,9 @@ pub trait IsScene<'py>: IsID<'py> {
     ) -> PyResult<([f32; 2])> {
         let py = self.bound().py();
         let args = (
-            object.into_pyobject(py)?,
+            object,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("uvedit_aspect", args, Some(&kwargs))?;
+        let result = self.bound().call_method("uvedit_aspect", args, None)?;
         Ok(result.extract()?)
     }
     fn ray_cast(
@@ -881,9 +879,9 @@ pub trait IsScene<'py>: IsID<'py> {
     ) -> PyResult<(bool, [f32; 3], [f32; 3], i64, Object<'py>, [[f32; 4]; 4])> {
         let py = self.bound().py();
         let args = (
-            depsgraph.into_pyobject(py)?,
-            origin.into_pyobject(py)?,
-            direction.into_pyobject(py)?,
+            depsgraph,
+            origin,
+            direction,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = distance {
@@ -898,8 +896,7 @@ pub trait IsScene<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("sequence_editor_create", args, Some(&kwargs))?;
+        let result = self.bound().call_method("sequence_editor_create", args, None)?;
         Ok(result.extract()?)
     }
     fn sequence_editor_clear(
@@ -908,8 +905,7 @@ pub trait IsScene<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("sequence_editor_clear", args, Some(&kwargs))?;
+        let result = self.bound().call_method("sequence_editor_clear", args, None)?;
         Ok(())
     }
 }

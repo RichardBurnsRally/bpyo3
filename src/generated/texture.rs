@@ -320,10 +320,9 @@ pub trait IsTexture<'py>: IsID<'py> {
     ) -> PyResult<([f32; 4])> {
         let py = self.bound().py();
         let args = (
-            value.into_pyobject(py)?,
+            value,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("evaluate", args, Some(&kwargs))?;
+        let result = self.bound().call_method("evaluate", args, None)?;
         Ok(result.extract()?)
     }
 }

@@ -53,10 +53,9 @@ pub trait IsViewLayers<'py>: BpyStruct<'py> {
     ) -> PyResult<(ViewLayer<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
+            name,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
     fn remove(
@@ -65,10 +64,9 @@ pub trait IsViewLayers<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            layer.into_pyobject(py)?,
+            layer,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
     fn move_(
@@ -78,11 +76,10 @@ pub trait IsViewLayers<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            from_index.into_pyobject(py)?,
-            to_index.into_pyobject(py)?,
+            from_index,
+            to_index,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("move", args, Some(&kwargs))?;
+        let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
 }

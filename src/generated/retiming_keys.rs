@@ -67,8 +67,7 @@ pub trait IsRetimingKeys<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("reset", args, Some(&kwargs))?;
+        let result = self.bound().call_method("reset", args, None)?;
         Ok(())
     }
 }

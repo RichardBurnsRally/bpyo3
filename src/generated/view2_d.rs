@@ -54,11 +54,10 @@ pub trait IsView2D<'py>: BpyStruct<'py> {
     ) -> PyResult<([f32; 2])> {
         let py = self.bound().py();
         let args = (
-            x.into_pyobject(py)?,
-            y.into_pyobject(py)?,
+            x,
+            y,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("region_to_view", args, Some(&kwargs))?;
+        let result = self.bound().call_method("region_to_view", args, None)?;
         Ok(result.extract()?)
     }
     fn view_to_region(
@@ -69,8 +68,8 @@ pub trait IsView2D<'py>: BpyStruct<'py> {
     ) -> PyResult<([i64; 2])> {
         let py = self.bound().py();
         let args = (
-            x.into_pyobject(py)?,
-            y.into_pyobject(py)?,
+            x,
+            y,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = clip {

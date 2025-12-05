@@ -159,8 +159,7 @@ pub trait IsSound<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("pack", args, Some(&kwargs))?;
+        let result = self.bound().call_method("pack", args, None)?;
         Ok(())
     }
     fn unpack(

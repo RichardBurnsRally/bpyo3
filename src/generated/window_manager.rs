@@ -268,7 +268,7 @@ pub trait IsWindowManager<'py>: IsID<'py> {
     ) -> PyResult<(Timer<'py>)> {
         let py = self.bound().py();
         let args = (
-            time_step.into_pyobject(py)?,
+            time_step,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = window {
@@ -283,10 +283,9 @@ pub trait IsWindowManager<'py>: IsID<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            timer.into_pyobject(py)?,
+            timer,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("event_timer_remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("event_timer_remove", args, None)?;
         Ok(())
     }
     fn progress_begin(
@@ -296,11 +295,10 @@ pub trait IsWindowManager<'py>: IsID<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            min.into_pyobject(py)?,
-            max.into_pyobject(py)?,
+            min,
+            max,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("progress_begin", args, Some(&kwargs))?;
+        let result = self.bound().call_method("progress_begin", args, None)?;
         Ok(())
     }
     fn progress_update(
@@ -309,10 +307,9 @@ pub trait IsWindowManager<'py>: IsID<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            value.into_pyobject(py)?,
+            value,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("progress_update", args, Some(&kwargs))?;
+        let result = self.bound().call_method("progress_update", args, None)?;
         Ok(())
     }
     fn progress_end(
@@ -321,8 +318,7 @@ pub trait IsWindowManager<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("progress_end", args, Some(&kwargs))?;
+        let result = self.bound().call_method("progress_end", args, None)?;
         Ok(())
     }
     fn print_undo_steps(
@@ -331,8 +327,7 @@ pub trait IsWindowManager<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("print_undo_steps", args, Some(&kwargs))?;
+        let result = self.bound().call_method("print_undo_steps", args, None)?;
         Ok(())
     }
 }

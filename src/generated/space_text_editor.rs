@@ -191,8 +191,7 @@ pub trait IsSpaceTextEditor<'py>: IsSpace<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("is_syntax_highlight_supported", args, Some(&kwargs))?;
+        let result = self.bound().call_method("is_syntax_highlight_supported", args, None)?;
         Ok(result.extract()?)
     }
     fn region_location_from_cursor(
@@ -202,11 +201,10 @@ pub trait IsSpaceTextEditor<'py>: IsSpace<'py> {
     ) -> PyResult<([i64; 2])> {
         let py = self.bound().py();
         let args = (
-            line.into_pyobject(py)?,
-            column.into_pyobject(py)?,
+            line,
+            column,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("region_location_from_cursor", args, Some(&kwargs))?;
+        let result = self.bound().call_method("region_location_from_cursor", args, None)?;
         Ok(result.extract()?)
     }
 }

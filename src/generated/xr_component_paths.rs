@@ -53,10 +53,9 @@ pub trait IsXrComponentPaths<'py>: BpyStruct<'py> {
     ) -> PyResult<(XrComponentPath<'py>)> {
         let py = self.bound().py();
         let args = (
-            path.into_pyobject(py)?,
+            path,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
     fn remove(
@@ -65,10 +64,9 @@ pub trait IsXrComponentPaths<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            component_path.into_pyobject(py)?,
+            component_path,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
     fn find(
@@ -77,10 +75,9 @@ pub trait IsXrComponentPaths<'py>: BpyStruct<'py> {
     ) -> PyResult<(XrComponentPath<'py>)> {
         let py = self.bound().py();
         let args = (
-            path.into_pyobject(py)?,
+            path,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("find", args, Some(&kwargs))?;
+        let result = self.bound().call_method("find", args, None)?;
         Ok(result.extract()?)
     }
 }

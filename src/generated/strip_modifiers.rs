@@ -61,23 +61,21 @@ pub trait IsStripModifiers<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStripModifier<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            type_.into_pyobject(py)?,
+            name,
+            type_,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsStripModifier<'py>>(
+    fn remove<T0: IsStripModifier<'py> + IntoPyObject<'py>>(
         &self,
         modifier: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            modifier.into_pyobject(py)?,
+            modifier,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
     fn clear(
@@ -86,8 +84,7 @@ pub trait IsStripModifiers<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("clear", args, Some(&kwargs))?;
+        let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
 }

@@ -53,10 +53,9 @@ pub trait IsStripElements<'py>: BpyStruct<'py> {
     ) -> PyResult<(StripElement<'py>)> {
         let py = self.bound().py();
         let args = (
-            filename.into_pyobject(py)?,
+            filename,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("append", args, Some(&kwargs))?;
+        let result = self.bound().call_method("append", args, None)?;
         Ok(result.extract()?)
     }
     fn pop(
@@ -65,10 +64,9 @@ pub trait IsStripElements<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            index.into_pyobject(py)?,
+            index,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("pop", args, Some(&kwargs))?;
+        let result = self.bound().call_method("pop", args, None)?;
         Ok(())
     }
 }

@@ -171,7 +171,7 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            idname.into_pyobject(py)?,
+            idname,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = cursor {
@@ -213,10 +213,9 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
     ) -> PyResult<(OperatorProperties<'py>)> {
         let py = self.bound().py();
         let args = (
-            operator.into_pyobject(py)?,
+            operator,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("operator_properties", args, Some(&kwargs))?;
+        let result = self.bound().call_method("operator_properties", args, None)?;
         Ok(result.extract()?)
     }
     fn gizmo_group_properties(
@@ -225,10 +224,9 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
     ) -> PyResult<(GizmoGroupProperties<'py>)> {
         let py = self.bound().py();
         let args = (
-            group.into_pyobject(py)?,
+            group,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("gizmo_group_properties", args, Some(&kwargs))?;
+        let result = self.bound().call_method("gizmo_group_properties", args, None)?;
         Ok(result.extract()?)
     }
     fn refresh_from_context(
@@ -237,8 +235,7 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("refresh_from_context", args, Some(&kwargs))?;
+        let result = self.bound().call_method("refresh_from_context", args, None)?;
         Ok(())
     }
 }

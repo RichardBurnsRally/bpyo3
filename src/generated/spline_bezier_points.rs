@@ -53,10 +53,9 @@ pub trait IsSplineBezierPoints<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            count.into_pyobject(py)?,
+            count,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("add", args, Some(&kwargs))?;
+        let result = self.bound().call_method("add", args, None)?;
         Ok(())
     }
 }

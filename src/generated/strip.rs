@@ -501,34 +501,31 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     ) -> PyResult<(StripElement<'py>)> {
         let py = self.bound().py();
         let args = (
-            frame.into_pyobject(py)?,
+            frame,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("strip_elem_from_frame", args, Some(&kwargs))?;
+        let result = self.bound().call_method("strip_elem_from_frame", args, None)?;
         Ok(result.extract()?)
     }
-    fn swap<T0: IsStrip<'py>>(
+    fn swap<T0: IsStrip<'py> + IntoPyObject<'py>>(
         &self,
         other: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            other.into_pyobject(py)?,
+            other,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("swap", args, Some(&kwargs))?;
+        let result = self.bound().call_method("swap", args, None)?;
         Ok(())
     }
-    fn move_to_meta<T0: IsStrip<'py>>(
+    fn move_to_meta<T0: IsStrip<'py> + IntoPyObject<'py>>(
         &self,
         meta_sequence: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            meta_sequence.into_pyobject(py)?,
+            meta_sequence,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("move_to_meta", args, Some(&kwargs))?;
+        let result = self.bound().call_method("move_to_meta", args, None)?;
         Ok(())
     }
     fn parent_meta(
@@ -537,8 +534,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("parent_meta", args, Some(&kwargs))?;
+        let result = self.bound().call_method("parent_meta", args, None)?;
         Ok(result.extract()?)
     }
     fn invalidate_cache(
@@ -547,10 +543,9 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            type_.into_pyobject(py)?,
+            type_,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("invalidate_cache", args, Some(&kwargs))?;
+        let result = self.bound().call_method("invalidate_cache", args, None)?;
         Ok(())
     }
     fn split(
@@ -561,8 +556,8 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     ) -> PyResult<(SomeStrip<'py>)> {
         let py = self.bound().py();
         let args = (
-            frame.into_pyobject(py)?,
-            split_method.into_pyobject(py)?,
+            frame,
+            split_method,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = ignore_connections {

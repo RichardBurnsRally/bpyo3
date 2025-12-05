@@ -183,11 +183,10 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            x.into_pyobject(py)?,
-            y.into_pyobject(py)?,
+            x,
+            y,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("cursor_warp", args, Some(&kwargs))?;
+        let result = self.bound().call_method("cursor_warp", args, None)?;
         Ok(())
     }
     fn cursor_set(
@@ -196,10 +195,9 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            cursor.into_pyobject(py)?,
+            cursor,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("cursor_set", args, Some(&kwargs))?;
+        let result = self.bound().call_method("cursor_set", args, None)?;
         Ok(())
     }
     fn cursor_modal_set(
@@ -208,10 +206,9 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            cursor.into_pyobject(py)?,
+            cursor,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("cursor_modal_set", args, Some(&kwargs))?;
+        let result = self.bound().call_method("cursor_modal_set", args, None)?;
         Ok(())
     }
     fn cursor_modal_restore(
@@ -220,8 +217,7 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("cursor_modal_restore", args, Some(&kwargs))?;
+        let result = self.bound().call_method("cursor_modal_restore", args, None)?;
         Ok(())
     }
     fn event_simulate(
@@ -239,8 +235,8 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
     ) -> PyResult<(Event<'py>)> {
         let py = self.bound().py();
         let args = (
-            type_.into_pyobject(py)?,
-            value.into_pyobject(py)?,
+            type_,
+            value,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = unicode {

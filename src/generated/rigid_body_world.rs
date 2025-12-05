@@ -112,12 +112,11 @@ pub trait IsRigidBodyWorld<'py>: BpyStruct<'py> {
     ) -> PyResult<([f32; 3], [f32; 3], [f32; 3], i64)> {
         let py = self.bound().py();
         let args = (
-            object.into_pyobject(py)?,
-            start.into_pyobject(py)?,
-            end.into_pyobject(py)?,
+            object,
+            start,
+            end,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("convex_sweep_test", args, Some(&kwargs))?;
+        let result = self.bound().call_method("convex_sweep_test", args, None)?;
         Ok(result.extract()?)
     }
 }

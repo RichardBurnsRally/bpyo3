@@ -59,10 +59,9 @@ pub trait IsShaderNodeTree<'py>: IsNodeTree<'py> {
     ) -> PyResult<(SomeShaderNode<'py>)> {
         let py = self.bound().py();
         let args = (
-            target.into_pyobject(py)?,
+            target,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("get_output_node", args, Some(&kwargs))?;
+        let result = self.bound().call_method("get_output_node", args, None)?;
         Ok(result.extract()?)
     }
 }

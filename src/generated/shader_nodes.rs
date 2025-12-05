@@ -55,8 +55,7 @@ pub trait IsShaderNodes<'py>: IsNodes<'py> {
         let args = (
             A::PYTHON_TYPE,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
 }

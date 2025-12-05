@@ -129,8 +129,7 @@ pub trait IsVolumeGrid<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("load", args, Some(&kwargs))?;
+        let result = self.bound().call_method("load", args, None)?;
         Ok(result.extract()?)
     }
     fn unload(
@@ -139,8 +138,7 @@ pub trait IsVolumeGrid<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("unload", args, Some(&kwargs))?;
+        let result = self.bound().call_method("unload", args, None)?;
         Ok(())
     }
 }

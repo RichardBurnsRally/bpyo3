@@ -138,14 +138,14 @@ pub trait IsSpaceFileBrowser<'py>: IsSpace<'py> {
     fn set_recent_folders_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("recent_folders_active", v)
     }
-    fn activate_asset_by_id<T0: IsID<'py>>(
+    fn activate_asset_by_id<T0: IsID<'py> + IntoPyObject<'py>>(
         &self,
         id_to_activate: &T0,
         deferred: Option<bool>,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            id_to_activate.into_pyobject(py)?,
+            id_to_activate,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = deferred {
@@ -174,8 +174,7 @@ pub trait IsSpaceFileBrowser<'py>: IsSpace<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("deselect_all", args, Some(&kwargs))?;
+        let result = self.bound().call_method("deselect_all", args, None)?;
         Ok(())
     }
 }

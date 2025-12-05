@@ -154,8 +154,7 @@ pub trait IsRegion<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("tag_redraw", args, Some(&kwargs))?;
+        let result = self.bound().call_method("tag_redraw", args, None)?;
         Ok(())
     }
     fn tag_refresh_ui(
@@ -164,8 +163,7 @@ pub trait IsRegion<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("tag_refresh_ui", args, Some(&kwargs))?;
+        let result = self.bound().call_method("tag_refresh_ui", args, None)?;
         Ok(())
     }
 }

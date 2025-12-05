@@ -212,11 +212,10 @@ pub trait IsSpaceNodeEditor<'py>: IsSpace<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            x.into_pyobject(py)?,
-            y.into_pyobject(py)?,
+            x,
+            y,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("cursor_location_from_region", args, Some(&kwargs))?;
+        let result = self.bound().call_method("cursor_location_from_region", args, None)?;
         Ok(())
     }
 }

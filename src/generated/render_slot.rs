@@ -91,10 +91,9 @@ pub trait IsRenderSlot<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            iuser.into_pyobject(py)?,
+            iuser,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("clear", args, Some(&kwargs))?;
+        let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
 }

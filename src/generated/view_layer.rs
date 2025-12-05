@@ -1107,8 +1107,7 @@ pub trait IsViewLayer<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("update", args, Some(&kwargs))?;
+        let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
 }

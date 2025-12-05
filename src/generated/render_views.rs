@@ -67,10 +67,9 @@ pub trait IsRenderViews<'py>: BpyStruct<'py> {
     ) -> PyResult<(SceneRenderView<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
+            name,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
     fn remove(
@@ -79,10 +78,9 @@ pub trait IsRenderViews<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            view.into_pyobject(py)?,
+            view,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
 }

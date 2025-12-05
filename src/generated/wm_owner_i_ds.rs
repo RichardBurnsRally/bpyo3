@@ -53,10 +53,9 @@ pub trait IswmOwnerIDs<'py>: BpyStruct<'py> {
     ) -> PyResult<(wmOwnerID<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
+            name,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
     fn remove(
@@ -65,10 +64,9 @@ pub trait IswmOwnerIDs<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            owner_id.into_pyobject(py)?,
+            owner_id,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
     fn clear(
@@ -77,8 +75,7 @@ pub trait IswmOwnerIDs<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("clear", args, Some(&kwargs))?;
+        let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
 }

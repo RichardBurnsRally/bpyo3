@@ -255,8 +255,7 @@ pub trait IsText<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("clear", args, Some(&kwargs))?;
+        let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
     fn write(
@@ -265,10 +264,9 @@ pub trait IsText<'py>: IsID<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            text.into_pyobject(py)?,
+            text,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("write", args, Some(&kwargs))?;
+        let result = self.bound().call_method("write", args, None)?;
         Ok(())
     }
     fn from_string(
@@ -277,10 +275,9 @@ pub trait IsText<'py>: IsID<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            text.into_pyobject(py)?,
+            text,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("from_string", args, Some(&kwargs))?;
+        let result = self.bound().call_method("from_string", args, None)?;
         Ok(())
     }
     fn as_string(
@@ -289,8 +286,7 @@ pub trait IsText<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("as_string", args, Some(&kwargs))?;
+        let result = self.bound().call_method("as_string", args, None)?;
         Ok(result.extract()?)
     }
     fn is_syntax_highlight_supported(
@@ -299,8 +295,7 @@ pub trait IsText<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("is_syntax_highlight_supported", args, Some(&kwargs))?;
+        let result = self.bound().call_method("is_syntax_highlight_supported", args, None)?;
         Ok(result.extract()?)
     }
     fn select_set(
@@ -312,13 +307,12 @@ pub trait IsText<'py>: IsID<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            line_start.into_pyobject(py)?,
-            char_start.into_pyobject(py)?,
-            line_end.into_pyobject(py)?,
-            char_end.into_pyobject(py)?,
+            line_start,
+            char_start,
+            line_end,
+            char_end,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("select_set", args, Some(&kwargs))?;
+        let result = self.bound().call_method("select_set", args, None)?;
         Ok(())
     }
     fn cursor_set(
@@ -329,7 +323,7 @@ pub trait IsText<'py>: IsID<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            line.into_pyobject(py)?,
+            line,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = character {
@@ -347,8 +341,7 @@ pub trait IsText<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("as_module", args, Some(&kwargs))?;
+        let result = self.bound().call_method("as_module", args, None)?;
         Ok(())
     }
 }

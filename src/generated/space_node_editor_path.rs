@@ -57,30 +57,28 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("clear", args, Some(&kwargs))?;
+        let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn start<T0: IsNodeTree<'py>>(
+    fn start<T0: IsNodeTree<'py> + IntoPyObject<'py>>(
         &self,
         node_tree: &T0,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            node_tree.into_pyobject(py)?,
+            node_tree,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("start", args, Some(&kwargs))?;
+        let result = self.bound().call_method("start", args, None)?;
         Ok(())
     }
-    fn append<T0: IsNodeTree<'py>, T1: IsNode<'py>>(
+    fn append<T0: IsNodeTree<'py> + IntoPyObject<'py>, T1: IsNode<'py> + IntoPyObject<'py>>(
         &self,
         node_tree: &T0,
         node: Option<&T1>,
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            node_tree.into_pyobject(py)?,
+            node_tree,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = node {
@@ -95,8 +93,7 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("pop", args, Some(&kwargs))?;
+        let result = self.bound().call_method("pop", args, None)?;
         Ok(())
     }
 }

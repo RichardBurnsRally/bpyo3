@@ -54,11 +54,10 @@ pub trait IsXrActionMapBindings<'py>: BpyStruct<'py> {
     ) -> PyResult<(XrActionMapBinding<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
-            replace_existing.into_pyobject(py)?,
+            name,
+            replace_existing,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
     fn new_from_binding(
@@ -67,10 +66,9 @@ pub trait IsXrActionMapBindings<'py>: BpyStruct<'py> {
     ) -> PyResult<(XrActionMapBinding<'py>)> {
         let py = self.bound().py();
         let args = (
-            binding.into_pyobject(py)?,
+            binding,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("new_from_binding", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new_from_binding", args, None)?;
         Ok(result.extract()?)
     }
     fn remove(
@@ -79,10 +77,9 @@ pub trait IsXrActionMapBindings<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            binding.into_pyobject(py)?,
+            binding,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
     fn find(
@@ -91,10 +88,9 @@ pub trait IsXrActionMapBindings<'py>: BpyStruct<'py> {
     ) -> PyResult<(XrActionMapBinding<'py>)> {
         let py = self.bound().py();
         let args = (
-            name.into_pyobject(py)?,
+            name,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("find", args, Some(&kwargs))?;
+        let result = self.bound().call_method("find", args, None)?;
         Ok(result.extract()?)
     }
 }

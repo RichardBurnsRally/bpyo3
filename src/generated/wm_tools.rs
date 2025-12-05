@@ -54,7 +54,7 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
     ) -> PyResult<(WorkSpaceTool<'py>)> {
         let py = self.bound().py();
         let args = (
-            mode.into_pyobject(py)?,
+            mode,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = create {
@@ -70,7 +70,7 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
     ) -> PyResult<(WorkSpaceTool<'py>)> {
         let py = self.bound().py();
         let args = (
-            mode.into_pyobject(py)?,
+            mode,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = create {
@@ -100,7 +100,7 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
     ) -> PyResult<(WorkSpaceTool<'py>)> {
         let py = self.bound().py();
         let args = (
-            mode.into_pyobject(py)?,
+            mode,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = create {

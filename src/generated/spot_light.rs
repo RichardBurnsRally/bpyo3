@@ -146,8 +146,7 @@ pub trait IsSpotLight<'py>: IsLight<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("inline_shader_nodes", args, Some(&kwargs))?;
+        let result = self.bound().call_method("inline_shader_nodes", args, None)?;
         Ok(())
     }
 }

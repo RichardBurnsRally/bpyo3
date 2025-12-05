@@ -131,12 +131,11 @@ pub trait IsVertexGroup<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            index.into_pyobject(py)?,
-            weight.into_pyobject(py)?,
-            type_.into_pyobject(py)?,
+            index,
+            weight,
+            type_,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("add", args, Some(&kwargs))?;
+        let result = self.bound().call_method("add", args, None)?;
         Ok(())
     }
     fn remove(
@@ -145,10 +144,9 @@ pub trait IsVertexGroup<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            index.into_pyobject(py)?,
+            index,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
     fn weight(
@@ -157,10 +155,9 @@ pub trait IsVertexGroup<'py>: BpyStruct<'py> {
     ) -> PyResult<(f32)> {
         let py = self.bound().py();
         let args = (
-            index.into_pyobject(py)?,
+            index,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("weight", args, Some(&kwargs))?;
+        let result = self.bound().call_method("weight", args, None)?;
         Ok(result.extract()?)
     }
 }

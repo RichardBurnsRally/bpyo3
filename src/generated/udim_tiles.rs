@@ -68,7 +68,7 @@ pub trait IsUDIMTiles<'py>: BpyStruct<'py> {
     ) -> PyResult<(UDIMTile<'py>)> {
         let py = self.bound().py();
         let args = (
-            tile_number.into_pyobject(py)?,
+            tile_number,
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = label {
@@ -83,10 +83,9 @@ pub trait IsUDIMTiles<'py>: BpyStruct<'py> {
     ) -> PyResult<(UDIMTile<'py>)> {
         let py = self.bound().py();
         let args = (
-            tile_number.into_pyobject(py)?,
+            tile_number,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("get", args, Some(&kwargs))?;
+        let result = self.bound().call_method("get", args, None)?;
         Ok(result.extract()?)
     }
     fn remove(
@@ -95,10 +94,9 @@ pub trait IsUDIMTiles<'py>: BpyStruct<'py> {
     ) -> PyResult<()> {
         let py = self.bound().py();
         let args = (
-            tile.into_pyobject(py)?,
+            tile,
         );
-        let kwargs = PyDict::new(py);
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
 }
