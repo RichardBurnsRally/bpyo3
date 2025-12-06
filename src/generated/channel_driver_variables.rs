@@ -49,7 +49,8 @@ impl<'py> ChannelDriverVariables<'py> {
 pub trait IsChannelDriverVariables<'py>: BpyStruct<'py> {
     fn new(
         &self,
-    ) -> PyResult<(DriverVariable<'py>)> {
+    ) -> PyResult<(DriverVariable<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -59,7 +60,8 @@ pub trait IsChannelDriverVariables<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         variable: &DriverVariable<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             variable,

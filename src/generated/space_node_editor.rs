@@ -113,7 +113,11 @@ pub trait IsSpaceNodeEditor<'py>: IsSpace<'py> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn set_node_tree(&self, v: Option<&impl IsNodeTree<'py>>) -> PyResult<()> {
+    fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsNodeTree<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("node_tree", v)
     }
     fn get_edit_tree(&self) -> PyResult<SomeNodeTree<'py>> {
@@ -138,7 +142,11 @@ pub trait IsSpaceNodeEditor<'py>: IsSpace<'py> {
         let x = self.bound().getattr("selected_node_group")?;
         x.extract()
     }
-    fn set_selected_node_group(&self, v: Option<&impl IsNodeTree<'py>>) -> PyResult<()> {
+    fn set_selected_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsNodeTree<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("selected_node_group", v)
     }
     fn get_show_annotation(&self) -> PyResult<bool> {
@@ -209,7 +217,8 @@ pub trait IsSpaceNodeEditor<'py>: IsSpace<'py> {
         &self,
         x: i64,
         y: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             x,

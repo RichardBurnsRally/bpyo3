@@ -52,7 +52,8 @@ impl<'py> CompositorNodeMapUV<'py> {
 pub trait IsCompositorNodeMapUV<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

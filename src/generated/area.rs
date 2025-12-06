@@ -173,7 +173,8 @@ pub trait IsArea<'py>: BpyStruct<'py> {
     }
     fn tag_redraw(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -183,7 +184,8 @@ pub trait IsArea<'py>: BpyStruct<'py> {
     fn header_text_set(
         &self,
         text: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             text,

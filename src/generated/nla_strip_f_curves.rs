@@ -51,7 +51,8 @@ pub trait IsNlaStripFCurves<'py>: BpyStruct<'py> {
         &self,
         data_path: &str,
         index: Option<i64>,
-    ) -> PyResult<(Option<FCurve<'py>>)> {
+    ) -> PyResult<(Option<FCurve<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
             data_path,

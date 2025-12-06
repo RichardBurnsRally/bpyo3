@@ -53,7 +53,8 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         clip: &MovieClip<'py>,
         channel: i64,
         frame_start: i64,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -70,7 +71,8 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         mask: &Mask<'py>,
         channel: i64,
         frame_start: i64,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -87,7 +89,8 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         scene: &Scene<'py>,
         channel: i64,
         frame_start: i64,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -105,7 +108,8 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         channel: i64,
         frame_start: i64,
         fit_method: Option<StripScaleMethodItems>,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -127,7 +131,8 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         channel: i64,
         frame_start: i64,
         fit_method: Option<StripScaleMethodItems>,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -148,7 +153,8 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         filepath: &str,
         channel: i64,
         frame_start: i64,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -164,7 +170,8 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         name: &str,
         channel: i64,
         frame_start: i64,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -174,7 +181,7 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_meta", args, None)?;
         Ok(result.extract()?)
     }
-    fn new_effect<T0: IsStrip<'py> + IntoPyObject<'py>, T1: IsStrip<'py> + IntoPyObject<'py>>(
+    fn new_effect<T0, T1>(
         &self,
         name: &str,
         type_: StripsTopLevelNewEffectType,
@@ -183,7 +190,13 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         length: Option<i64>,
         input1: Option<&T0>,
         input2: Option<&T1>,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    where
+        T0: IsStrip<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+        T1: IsStrip<'py>,
+        for<'a> &'a T1: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -204,10 +217,14 @@ pub trait IsStripsTopLevel<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_effect", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsStrip<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         sequence: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsStrip<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             sequence,

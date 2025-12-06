@@ -56,7 +56,8 @@ pub trait IsPaletteColors<'py>: BpyStruct<'py> {
     }
     fn new(
         &self,
-    ) -> PyResult<(PaletteColor<'py>)> {
+    ) -> PyResult<(PaletteColor<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -66,7 +67,8 @@ pub trait IsPaletteColors<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         color: &PaletteColor<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             color,
@@ -76,7 +78,8 @@ pub trait IsPaletteColors<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

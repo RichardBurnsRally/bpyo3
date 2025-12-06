@@ -355,7 +355,8 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)> {
+    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -366,13 +367,17 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn draw<T0: IsNode<'py> + IntoPyObject<'py>>(
+    fn draw<T0>(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
         node: &T0,
         text: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNode<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -383,11 +388,15 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn draw_color<T0: IsNode<'py> + IntoPyObject<'py>>(
+    fn draw_color<T0>(
         &self,
         context: &Context<'py>,
         node: &T0,
-    ) -> PyResult<([f32; 4])> {
+    ) -> PyResult<([f32; 4])>
+    where
+        T0: IsNode<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             context,

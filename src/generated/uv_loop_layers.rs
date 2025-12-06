@@ -65,7 +65,8 @@ pub trait IsUVLoopLayers<'py>: BpyStruct<'py> {
         &self,
         name: Option<&str>,
         do_init: Option<bool>,
-    ) -> PyResult<(MeshUVLoopLayer<'py>)> {
+    ) -> PyResult<(MeshUVLoopLayer<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -82,7 +83,8 @@ pub trait IsUVLoopLayers<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         layer: &MeshUVLoopLayer<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer,

@@ -54,10 +54,14 @@ pub trait IsGeometryNodeSimulationInput<'py>: IsGeometryNode<'py> {
         let x = self.bound().getattr("paired_output")?;
         x.extract()
     }
-    fn pair_with_output<T0: IsNodeInternal<'py> + IntoPyObject<'py>>(
+    fn pair_with_output<T0>(
         &self,
         output_node: &T0,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    where
+        T0: IsNodeInternal<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             output_node,

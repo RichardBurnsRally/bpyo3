@@ -50,7 +50,8 @@ pub trait IsFModifierEnvelopeControlPoints<'py>: BpyStruct<'py> {
     fn add(
         &self,
         frame: f32,
-    ) -> PyResult<(FModifierEnvelopeControlPoint<'py>)> {
+    ) -> PyResult<(FModifierEnvelopeControlPoint<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             frame,
@@ -61,7 +62,8 @@ pub trait IsFModifierEnvelopeControlPoints<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         point: &FModifierEnvelopeControlPoint<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             point,

@@ -125,7 +125,8 @@ pub trait IsVolumeGrid<'py>: BpyStruct<'py> {
     }
     fn load(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -134,7 +135,8 @@ pub trait IsVolumeGrid<'py>: BpyStruct<'py> {
     }
     fn unload(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

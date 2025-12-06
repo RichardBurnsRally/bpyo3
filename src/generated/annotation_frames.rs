@@ -51,7 +51,8 @@ pub trait IsAnnotationFrames<'py>: BpyStruct<'py> {
         &self,
         frame_number: i64,
         active: Option<bool>,
-    ) -> PyResult<(AnnotationFrame<'py>)> {
+    ) -> PyResult<(AnnotationFrame<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             frame_number,
@@ -66,7 +67,8 @@ pub trait IsAnnotationFrames<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         frame: &AnnotationFrame<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             frame,
@@ -77,7 +79,8 @@ pub trait IsAnnotationFrames<'py>: BpyStruct<'py> {
     fn copy(
         &self,
         source: &AnnotationFrame<'py>,
-    ) -> PyResult<(AnnotationFrame<'py>)> {
+    ) -> PyResult<(AnnotationFrame<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             source,

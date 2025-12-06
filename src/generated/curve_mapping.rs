@@ -116,7 +116,8 @@ pub trait IsCurveMapping<'py>: BpyStruct<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -125,7 +126,8 @@ pub trait IsCurveMapping<'py>: BpyStruct<'py> {
     }
     fn reset_view(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -134,7 +136,8 @@ pub trait IsCurveMapping<'py>: BpyStruct<'py> {
     }
     fn initialize(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -145,7 +148,8 @@ pub trait IsCurveMapping<'py>: BpyStruct<'py> {
         &self,
         curve: &CurveMap<'py>,
         position: f32,
-    ) -> PyResult<(f32)> {
+    ) -> PyResult<(f32)>
+    {
         let py = self.bound().py();
         let args = (
             curve,

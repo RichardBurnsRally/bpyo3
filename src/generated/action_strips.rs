@@ -50,7 +50,8 @@ pub trait IsActionStrips<'py>: BpyStruct<'py> {
     fn new(
         &self,
         type_: Option<ActionStripsNewType>,
-    ) -> PyResult<(SomeActionStrip<'py>)> {
+    ) -> PyResult<(SomeActionStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -61,10 +62,14 @@ pub trait IsActionStrips<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsActionStrip<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         anim_strip: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsActionStrip<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             anim_strip,

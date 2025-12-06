@@ -58,7 +58,8 @@ pub trait IsGreasePencilv3LayerGroup<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         parent_group: Option<&GreasePencilLayerGroup<'py>>,
-    ) -> PyResult<(GreasePencilLayerGroup<'py>)> {
+    ) -> PyResult<(GreasePencilLayerGroup<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -74,7 +75,8 @@ pub trait IsGreasePencilv3LayerGroup<'py>: BpyStruct<'py> {
         &self,
         layer_group: &GreasePencilLayerGroup<'py>,
         keep_children: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer_group,
@@ -90,7 +92,8 @@ pub trait IsGreasePencilv3LayerGroup<'py>: BpyStruct<'py> {
         &self,
         layer_group: &GreasePencilLayerGroup<'py>,
         type_: GreasePencilv3LayerGroupMoveType,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer_group,
@@ -102,7 +105,8 @@ pub trait IsGreasePencilv3LayerGroup<'py>: BpyStruct<'py> {
     fn move_top(
         &self,
         layer_group: &GreasePencilLayerGroup<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer_group,
@@ -113,7 +117,8 @@ pub trait IsGreasePencilv3LayerGroup<'py>: BpyStruct<'py> {
     fn move_bottom(
         &self,
         layer_group: &GreasePencilLayerGroup<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer_group,
@@ -125,7 +130,8 @@ pub trait IsGreasePencilv3LayerGroup<'py>: BpyStruct<'py> {
         &self,
         layer_group: &GreasePencilLayerGroup<'py>,
         parent_group: &GreasePencilLayerGroup<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer_group,

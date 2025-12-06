@@ -50,7 +50,8 @@ pub trait IsCollectionChildren<'py>: BpyStruct<'py> {
     fn link(
         &self,
         child: &Collection<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             child,
@@ -61,7 +62,8 @@ pub trait IsCollectionChildren<'py>: BpyStruct<'py> {
     fn unlink(
         &self,
         child: &Collection<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             child,

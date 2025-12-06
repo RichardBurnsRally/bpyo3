@@ -686,7 +686,8 @@ pub trait IsParticleSystem<'py>: BpyStruct<'py> {
         object: &Object<'py>,
         particle_no: Option<i64>,
         step: Option<i64>,
-    ) -> PyResult<([f32; 3])> {
+    ) -> PyResult<([f32; 3])>
+    {
         let py = self.bound().py();
         let args = (
             object,
@@ -707,7 +708,8 @@ pub trait IsParticleSystem<'py>: BpyStruct<'py> {
         particle: &Particle<'py>,
         particle_no: Option<i64>,
         uv_no: Option<i64>,
-    ) -> PyResult<([f32; 2])> {
+    ) -> PyResult<([f32; 2])>
+    {
         let py = self.bound().py();
         let args = (
             modifier,
@@ -729,7 +731,8 @@ pub trait IsParticleSystem<'py>: BpyStruct<'py> {
         particle: &Particle<'py>,
         particle_no: Option<i64>,
         vcol_no: Option<i64>,
-    ) -> PyResult<([f32; 3])> {
+    ) -> PyResult<([f32; 3])>
+    {
         let py = self.bound().py();
         let args = (
             modifier,

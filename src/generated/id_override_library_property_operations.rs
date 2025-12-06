@@ -47,7 +47,7 @@ impl<'py> IsIDOverrideLibraryPropertyOperations<'py> for IDOverrideLibraryProper
 impl<'py> IDOverrideLibraryPropertyOperations<'py> {
 }
 pub trait IsIDOverrideLibraryPropertyOperations<'py>: BpyStruct<'py> {
-    fn add<T0: IsID<'py> + IntoPyObject<'py>, T1: IsID<'py> + IntoPyObject<'py>>(
+    fn add<T0, T1>(
         &self,
         operation: IDOverrideLibraryPropertyOperationsAddOperation,
         use_id: Option<bool>,
@@ -57,7 +57,13 @@ pub trait IsIDOverrideLibraryPropertyOperations<'py>: BpyStruct<'py> {
         subitem_local_id: Option<&T1>,
         subitem_reference_index: Option<i64>,
         subitem_local_index: Option<i64>,
-    ) -> PyResult<(IDOverrideLibraryPropertyOperation<'py>)> {
+    ) -> PyResult<(IDOverrideLibraryPropertyOperation<'py>)>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+        T1: IsID<'py>,
+        for<'a> &'a T1: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             operation,
@@ -90,7 +96,8 @@ pub trait IsIDOverrideLibraryPropertyOperations<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         operation: &IDOverrideLibraryPropertyOperation<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             operation,

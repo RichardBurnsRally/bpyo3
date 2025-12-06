@@ -50,7 +50,8 @@ pub trait IswmOwnerIDs<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(wmOwnerID<'py>)> {
+    ) -> PyResult<(wmOwnerID<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -61,7 +62,8 @@ pub trait IswmOwnerIDs<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         owner_id: &wmOwnerID<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             owner_id,
@@ -71,7 +73,8 @@ pub trait IswmOwnerIDs<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

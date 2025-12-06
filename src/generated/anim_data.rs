@@ -147,7 +147,8 @@ pub trait IsAnimData<'py>: BpyStruct<'py> {
         &self,
         frame: f32,
         invert: Option<bool>,
-    ) -> PyResult<(f32)> {
+    ) -> PyResult<(f32)>
+    {
         let py = self.bound().py();
         let args = (
             frame,
@@ -164,7 +165,8 @@ pub trait IsAnimData<'py>: BpyStruct<'py> {
         prefix: Option<&str>,
         old_name: Option<&str>,
         new_name: Option<&str>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -262,7 +262,8 @@ pub trait IsMovieClip<'py>: IsID<'py> {
     }
     fn metadata(
         &self,
-    ) -> PyResult<(IDPropertyWrapPtr<'py>)> {
+    ) -> PyResult<(IDPropertyWrapPtr<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );

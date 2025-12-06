@@ -384,7 +384,20 @@ class Prop:
         writer.write(f"        x.extract()")
         writer.write(f"    }}")
         if not self.read_only:
-            writer.write(f"    {pub}fn set_{self.pyid}(&self, v: {self.arg_type()}) -> PyResult<()> {{")
+            # Check if property type is a Trait with concrete implementations
+            if isinstance(self.prop_type, Trait) and len(self.prop_type.concrete_impl_pyids) > 0:
+                # Use generic parameter for trait types (passed by reference to avoid clone)
+                # IntoPyObject is implemented on the reference, not the type itself
+                generic = "<T>"
+                param_type = "&T" if not self.nullable else "Option<&T>"
+                writer.write(f"    {pub}fn set_{self.pyid}{generic}(&self, v: {param_type}) -> PyResult<()>")
+                writer.write(f"    where")
+                writer.write(f"        T: Is{self.prop_type.pyid}<'py>,")
+                writer.write(f"        for<'a> &'a T: IntoPyObject<'py>,")
+                writer.write(f"    {{")
+            else:
+                param_type = self.arg_type()
+                writer.write(f"    {pub}fn set_{self.pyid}(&self, v: {param_type}) -> PyResult<()> {{")
             writer.write(f"        self.bound().setattr(\"{self.pyid}\", v)")
             writer.write(f"    }}")
 
@@ -451,20 +464,28 @@ class Function:
             if isinstance(arg.typ, Trait) and len(arg.typ.concrete_impl_pyids) > 0:
                 generic_name = f"T{generic_counter}"
                 generic_counter += 1
-                trait_bound = f"Is{arg.typ.pyid}<'py> + IntoPyObject<'py>"
+                # IntoPyObject is implemented on the reference, not the type itself
+                trait_bound = f"Is{arg.typ.pyid}<'py>"
                 trait_generics[i] = (generic_name, trait_bound)
 
-        # Build generic parameters list
-        generic_params = []
-        if tdo is not None:
-            if tdo.items_type is not None:
-                generic_params.append(f"{tdo.generic_type_param}: Is{tdo.trait_type}<'py> + IntoItems<{tdo.items_type}>")
-            else:
-                generic_params.append(f"{tdo.generic_type_param}: Is{tdo.trait_type}<'py>")
-        for generic_name, trait_bound in trait_generics.values():
-            generic_params.append(f"{generic_name}: {trait_bound}")
+        # Build generic parameters and where clauses
+        generic_param_names = []
+        where_clauses = []
 
-        generic = f"<{', '.join(generic_params)}>" if generic_params else ""
+        if tdo is not None:
+            generic_param_names.append(tdo.generic_type_param)
+            if tdo.items_type is not None:
+                where_clauses.append(f"{tdo.generic_type_param}: Is{tdo.trait_type}<'py> + IntoItems<{tdo.items_type}>")
+            else:
+                where_clauses.append(f"{tdo.generic_type_param}: Is{tdo.trait_type}<'py>")
+
+        for generic_name, trait_bound in trait_generics.values():
+            generic_param_names.append(generic_name)
+            where_clauses.append(f"{generic_name}: {trait_bound}")
+            # Add IntoPyObject bound for references to enable passing &T to Python
+            where_clauses.append(f"for<'a> &'a {generic_name}: IntoPyObject<'py>")
+
+        generic = f"<{', '.join(generic_param_names)}>" if generic_param_names else ""
 
         writer.write(f"    {pub}fn {self.rs_name()}{generic}(")
         writer.write(f"        &self,")
@@ -477,7 +498,12 @@ class Function:
             else:
                 arg_type = arg.arg_type()
             writer.write(f"        {sanitise_rs_arg(arg.pyid)}: {arg_type},")
-        writer.write(f"    ) -> PyResult<{self.return_type()}> {{")
+        writer.write(f"    ) -> PyResult<{self.return_type()}>")
+        if where_clauses:
+            writer.write(f"    where")
+            for clause in where_clauses:
+                writer.write(f"        {clause},")
+        writer.write(f"    {{")
         writer.write(f"        let py = self.bound().py();")
         writer.write(f"        let args = (")
         for (i, arg) in enumerate(self.args):

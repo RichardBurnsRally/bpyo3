@@ -1324,7 +1324,8 @@ pub trait IsPoseBone<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)> {
+    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1338,7 +1339,8 @@ pub trait IsPoseBone<'py>: BpyStruct<'py> {
     fn evaluate_envelope(
         &self,
         point: [f32; 3],
-    ) -> PyResult<(f32)> {
+    ) -> PyResult<(f32)>
+    {
         let py = self.bound().py();
         let args = (
             point,
@@ -1349,7 +1351,8 @@ pub trait IsPoseBone<'py>: BpyStruct<'py> {
     fn bbone_segment_index(
         &self,
         point: [f32; 3],
-    ) -> PyResult<(i64, f32)> {
+    ) -> PyResult<(i64, f32)>
+    {
         let py = self.bound().py();
         let args = (
             point,
@@ -1361,7 +1364,8 @@ pub trait IsPoseBone<'py>: BpyStruct<'py> {
         &self,
         index: i64,
         rest: Option<bool>,
-    ) -> PyResult<([[f32; 4]; 4])> {
+    ) -> PyResult<([[f32; 4]; 4])>
+    {
         let py = self.bound().py();
         let args = (
             index,
@@ -1378,7 +1382,8 @@ pub trait IsPoseBone<'py>: BpyStruct<'py> {
         rest: Option<bool>,
         ease: Option<bool>,
         offsets: Option<bool>,
-    ) -> PyResult<([f32; 3], f32, [f32; 3], f32)> {
+    ) -> PyResult<([f32; 3], f32, [f32; 3], f32)>
+    {
         let py = self.bound().py();
         let args = (
         );

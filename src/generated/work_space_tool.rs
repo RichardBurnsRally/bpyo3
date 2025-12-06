@@ -168,7 +168,8 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
         options: Option<HashSet<WorkSpaceToolSetupOptions>>,
         idname_fallback: Option<&str>,
         keymap_fallback: Option<&str>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             idname,
@@ -210,7 +211,8 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
     fn operator_properties(
         &self,
         operator: &str,
-    ) -> PyResult<(OperatorProperties<'py>)> {
+    ) -> PyResult<(OperatorProperties<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             operator,
@@ -221,7 +223,8 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
     fn gizmo_group_properties(
         &self,
         group: &str,
-    ) -> PyResult<(GizmoGroupProperties<'py>)> {
+    ) -> PyResult<(GizmoGroupProperties<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             group,
@@ -231,7 +234,8 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
     }
     fn refresh_from_context(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

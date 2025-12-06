@@ -69,7 +69,8 @@ pub trait IsKeyConfigurations<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(KeyConfig<'py>)> {
+    ) -> PyResult<(KeyConfig<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -80,7 +81,8 @@ pub trait IsKeyConfigurations<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         keyconfig: &KeyConfig<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             keyconfig,
@@ -95,7 +97,8 @@ pub trait IsKeyConfigurations<'py>: BpyStruct<'py> {
         properties: Option<&OperatorProperties<'py>>,
         include: Option<HashSet<EventTypeMaskItems>>,
         exclude: Option<HashSet<EventTypeMaskItems>>,
-    ) -> PyResult<(KeyMap<'py>, KeyMapItem<'py>)> {
+    ) -> PyResult<(KeyMap<'py>, KeyMapItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             idname,
@@ -119,7 +122,8 @@ pub trait IsKeyConfigurations<'py>: BpyStruct<'py> {
     fn update(
         &self,
         keep_properties: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

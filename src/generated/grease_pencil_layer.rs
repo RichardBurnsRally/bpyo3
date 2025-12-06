@@ -408,7 +408,8 @@ pub trait IsGreasePencilLayer<'py>: IsGreasePencilTreeNode<'py> {
     fn get_frame_at(
         &self,
         frame_number: i64,
-    ) -> PyResult<(GreasePencilFrame<'py>)> {
+    ) -> PyResult<(GreasePencilFrame<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             frame_number,
@@ -418,7 +419,8 @@ pub trait IsGreasePencilLayer<'py>: IsGreasePencilTreeNode<'py> {
     }
     fn current_frame(
         &self,
-    ) -> PyResult<(GreasePencilFrame<'py>)> {
+    ) -> PyResult<(GreasePencilFrame<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );

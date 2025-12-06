@@ -251,20 +251,25 @@ pub trait IsAction<'py>: IsID<'py> {
     }
     fn deselect_keys(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
         let result = self.bound().call_method("deselect_keys", args, None)?;
         Ok(())
     }
-    fn fcurve_ensure_for_datablock<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn fcurve_ensure_for_datablock<T0>(
         &self,
         datablock: &T0,
         data_path: &str,
         index: Option<i64>,
         group_name: Option<&str>,
-    ) -> PyResult<(FCurve<'py>)> {
+    ) -> PyResult<(FCurve<'py>)>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             datablock,
@@ -283,7 +288,8 @@ pub trait IsAction<'py>: IsID<'py> {
     fn flip_with_pose(
         &self,
         object: &Object<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             object,

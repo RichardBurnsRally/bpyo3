@@ -57,7 +57,8 @@ pub trait IsCacheFileLayers<'py>: BpyStruct<'py> {
     fn new(
         &self,
         filepath: &str,
-    ) -> PyResult<(CacheFileLayer<'py>)> {
+    ) -> PyResult<(CacheFileLayer<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             filepath,
@@ -68,7 +69,8 @@ pub trait IsCacheFileLayers<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         layer: &CacheFileLayer<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer,

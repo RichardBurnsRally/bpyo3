@@ -64,7 +64,8 @@ pub trait IsActionPoseMarkers<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(TimelineMarker<'py>)> {
+    ) -> PyResult<(TimelineMarker<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -75,7 +76,8 @@ pub trait IsActionPoseMarkers<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         marker: &TimelineMarker<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             marker,

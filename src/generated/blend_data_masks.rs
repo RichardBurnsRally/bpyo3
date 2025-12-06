@@ -50,7 +50,8 @@ pub trait IsBlendDataMasks<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,
@@ -61,7 +62,8 @@ pub trait IsBlendDataMasks<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Mask<'py>)> {
+    ) -> PyResult<(Mask<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -75,7 +77,8 @@ pub trait IsBlendDataMasks<'py>: BpyStruct<'py> {
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             mask,

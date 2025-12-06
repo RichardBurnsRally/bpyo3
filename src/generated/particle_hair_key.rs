@@ -177,7 +177,8 @@ pub trait IsParticleHairKey<'py>: BpyStruct<'py> {
         object: &Object<'py>,
         modifier: &ParticleSystemModifier<'py>,
         particle: &Particle<'py>,
-    ) -> PyResult<([f32; 3])> {
+    ) -> PyResult<([f32; 3])>
+    {
         let py = self.bound().py();
         let args = (
             object,
@@ -193,7 +194,8 @@ pub trait IsParticleHairKey<'py>: BpyStruct<'py> {
         modifier: &ParticleSystemModifier<'py>,
         particle: &Particle<'py>,
         co: [f32; 3],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             object,

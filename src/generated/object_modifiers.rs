@@ -51,13 +51,20 @@ pub trait IsObjectModifiers<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&impl IsModifier<'py>>) -> PyResult<()> {
+    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsModifier<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("active", v)
     }
-    fn new<A: IsModifier<'py> + IntoItems<ObjectModifierTypeItems>>(
+    fn new<A>(
         &self,
         name: &str,
-    ) -> PyResult<(A)> {
+    ) -> PyResult<(A)>
+    where
+        A: IsModifier<'py> + IntoItems<ObjectModifierTypeItems>,
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -66,10 +73,14 @@ pub trait IsObjectModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove<T0: IsModifier<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         modifier: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsModifier<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             modifier,
@@ -79,7 +90,8 @@ pub trait IsObjectModifiers<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -90,7 +102,8 @@ pub trait IsObjectModifiers<'py>: BpyStruct<'py> {
         &self,
         from_index: i64,
         to_index: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             from_index,

@@ -50,7 +50,8 @@ pub trait IsRetimingKeys<'py>: BpyStruct<'py> {
     fn add(
         &self,
         timeline_frame: Option<i64>,
-    ) -> PyResult<(RetimingKey<'py>)> {
+    ) -> PyResult<(RetimingKey<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -63,7 +64,8 @@ pub trait IsRetimingKeys<'py>: BpyStruct<'py> {
     }
     fn reset(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

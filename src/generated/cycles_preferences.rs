@@ -96,7 +96,8 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
     }
     fn get_num_gpu_devices(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -105,7 +106,8 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
     }
     fn has_active_device(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -114,7 +116,8 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
     }
     fn has_multi_device(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -123,7 +126,8 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
     }
     fn has_oidn_gpu_devices(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -132,7 +136,8 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
     }
     fn has_optixdenoiser_gpu_devices(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -141,7 +146,8 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
     }
     fn refresh_devices(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -366,7 +366,8 @@ pub trait IsScreen<'py>: IsID<'py> {
     }
     fn statusbar_info(
         &self,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );

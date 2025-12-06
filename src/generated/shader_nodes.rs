@@ -48,9 +48,12 @@ impl<'py> IsShaderNodes<'py> for ShaderNodes<'py> {}
 impl<'py> ShaderNodes<'py> {
 }
 pub trait IsShaderNodes<'py>: IsNodes<'py> {
-    fn new<A: IsShaderNode<'py>>(
+    fn new<A>(
         &self,
-    ) -> PyResult<(A)> {
+    ) -> PyResult<(A)>
+    where
+        A: IsShaderNode<'py>,
+    {
         let py = self.bound().py();
         let args = (
             A::PYTHON_TYPE,

@@ -52,7 +52,8 @@ impl<'py> CompositorNodeTransform<'py> {
 pub trait IsCompositorNodeTransform<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

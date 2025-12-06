@@ -52,7 +52,8 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
         data_path: &str,
         index: Option<i64>,
         group_name: Option<&str>,
-    ) -> PyResult<(FCurve<'py>)> {
+    ) -> PyResult<(FCurve<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             data_path,
@@ -71,7 +72,8 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
         &self,
         source: &FCurve<'py>,
         data_path: Option<&str>,
-    ) -> PyResult<(FCurve<'py>)> {
+    ) -> PyResult<(FCurve<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             source,
@@ -88,7 +90,8 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
         data_path: &str,
         index: Option<i64>,
         group_name: Option<&str>,
-    ) -> PyResult<(FCurve<'py>)> {
+    ) -> PyResult<(FCurve<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             data_path,
@@ -107,7 +110,8 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
         &self,
         data_path: &str,
         index: Option<i64>,
-    ) -> PyResult<(Option<FCurve<'py>>)> {
+    ) -> PyResult<(Option<FCurve<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
             data_path,
@@ -122,7 +126,8 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         fcurve: &FCurve<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             fcurve,
@@ -132,7 +137,8 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

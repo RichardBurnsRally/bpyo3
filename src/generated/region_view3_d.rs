@@ -400,7 +400,8 @@ pub trait IsRegionView3D<'py>: BpyStruct<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

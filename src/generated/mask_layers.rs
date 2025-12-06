@@ -57,7 +57,8 @@ pub trait IsMaskLayers<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: Option<&str>,
-    ) -> PyResult<(MaskLayer<'py>)> {
+    ) -> PyResult<(MaskLayer<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -71,7 +72,8 @@ pub trait IsMaskLayers<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         layer: &MaskLayer<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer,
@@ -81,7 +83,8 @@ pub trait IsMaskLayers<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

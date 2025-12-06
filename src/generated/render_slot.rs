@@ -88,7 +88,8 @@ pub trait IsRenderSlot<'py>: BpyStruct<'py> {
     fn clear(
         &self,
         iuser: &ImageUser<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             iuser,

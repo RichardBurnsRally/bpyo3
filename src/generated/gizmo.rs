@@ -650,7 +650,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
     fn draw(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -662,7 +663,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         select_id: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -678,7 +680,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         location: [i64; 2],
-    ) -> PyResult<(i64)> {
+    ) -> PyResult<(i64)>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -692,7 +695,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         context: &Context<'py>,
         event: &Event<'py>,
         tweak: HashSet<GizmoModalTweak>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)> {
+    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -704,7 +708,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
     }
     fn setup(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -715,7 +720,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         event: &Event<'py>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)> {
+    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -728,7 +734,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         cancel: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -739,7 +746,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
     }
     fn select_refresh(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -750,7 +758,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         &self,
         matrix: [[f32; 4]; 4],
         select_id: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             matrix,
@@ -767,7 +776,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         matrix: [[f32; 4]; 4],
         axis: Option<ObjectAxisItems>,
         select_id: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             matrix,
@@ -787,7 +797,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         matrix: [[f32; 4]; 4],
         axis: Option<ObjectAxisItems>,
         select_id: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             matrix,
@@ -808,7 +819,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         data: &AnyType<'py>,
         property: &str,
         index: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             target,
@@ -826,7 +838,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
         &self,
         operator: &str,
         index: Option<i64>,
-    ) -> PyResult<(OperatorProperties<'py>)> {
+    ) -> PyResult<(OperatorProperties<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             operator,
@@ -841,7 +854,8 @@ pub trait IsGizmo<'py>: BpyStruct<'py> {
     fn target_is_valid(
         &self,
         property: &str,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             property,

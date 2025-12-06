@@ -51,7 +51,8 @@ pub trait IsMovieTrackingPlaneMarkers<'py>: BpyStruct<'py> {
         &self,
         frame: i64,
         exact: Option<bool>,
-    ) -> PyResult<(MovieTrackingPlaneMarker<'py>)> {
+    ) -> PyResult<(MovieTrackingPlaneMarker<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             frame,
@@ -66,7 +67,8 @@ pub trait IsMovieTrackingPlaneMarkers<'py>: BpyStruct<'py> {
     fn insert_frame(
         &self,
         frame: i64,
-    ) -> PyResult<(MovieTrackingPlaneMarker<'py>)> {
+    ) -> PyResult<(MovieTrackingPlaneMarker<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             frame,
@@ -77,7 +79,8 @@ pub trait IsMovieTrackingPlaneMarkers<'py>: BpyStruct<'py> {
     fn delete_frame(
         &self,
         frame: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             frame,

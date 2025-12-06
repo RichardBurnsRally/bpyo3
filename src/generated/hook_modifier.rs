@@ -129,7 +129,8 @@ pub trait IsHookModifier<'py>: IsModifier<'py> {
     fn vertex_indices_set(
         &self,
         indices: [i64; 64],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             indices,

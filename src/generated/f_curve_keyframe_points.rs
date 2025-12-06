@@ -53,7 +53,8 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
         value: f32,
         options: Option<HashSet<FCurveKeyframePointsInsertOptions>>,
         keyframe_type: Option<BeztripleKeyframeTypeItems>,
-    ) -> PyResult<(Keyframe<'py>)> {
+    ) -> PyResult<(Keyframe<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             frame,
@@ -72,7 +73,8 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
     fn add(
         &self,
         count: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             count,
@@ -84,7 +86,8 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
         &self,
         keyframe: &Keyframe<'py>,
         fast: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             keyframe,
@@ -98,7 +101,8 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -107,7 +111,8 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
     }
     fn sort(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -116,7 +121,8 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
     }
     fn deduplicate(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -125,7 +131,8 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
     }
     fn handles_recalc(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

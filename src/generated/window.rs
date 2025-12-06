@@ -180,7 +180,8 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
         &self,
         x: i64,
         y: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             x,
@@ -192,7 +193,8 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
     fn cursor_set(
         &self,
         cursor: WindowCursorItems,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             cursor,
@@ -203,7 +205,8 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
     fn cursor_modal_set(
         &self,
         cursor: WindowCursorItems,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             cursor,
@@ -213,7 +216,8 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
     }
     fn cursor_modal_restore(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -232,7 +236,8 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
         alt: Option<bool>,
         oskey: Option<bool>,
         hyper: Option<bool>,
-    ) -> PyResult<(Event<'py>)> {
+    ) -> PyResult<(Event<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             type_,

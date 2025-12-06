@@ -165,7 +165,8 @@ pub trait IsOperator<'py>: BpyStruct<'py> {
         &self,
         type_: HashSet<WmReportItems>,
         message: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             type_,
@@ -176,7 +177,8 @@ pub trait IsOperator<'py>: BpyStruct<'py> {
     }
     fn is_repeat(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -186,7 +188,8 @@ pub trait IsOperator<'py>: BpyStruct<'py> {
     fn execute(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)> {
+    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -197,7 +200,8 @@ pub trait IsOperator<'py>: BpyStruct<'py> {
     fn check(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -209,7 +213,8 @@ pub trait IsOperator<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         event: &Event<'py>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)> {
+    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -222,7 +227,8 @@ pub trait IsOperator<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         event: &Event<'py>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)> {
+    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -234,7 +240,8 @@ pub trait IsOperator<'py>: BpyStruct<'py> {
     fn draw(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -245,7 +252,8 @@ pub trait IsOperator<'py>: BpyStruct<'py> {
     fn cancel(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,

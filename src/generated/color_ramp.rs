@@ -75,7 +75,8 @@ pub trait IsColorRamp<'py>: BpyStruct<'py> {
     fn evaluate(
         &self,
         position: f32,
-    ) -> PyResult<([f32; 4])> {
+    ) -> PyResult<([f32; 4])>
+    {
         let py = self.bound().py();
         let args = (
             position,

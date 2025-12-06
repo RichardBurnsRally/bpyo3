@@ -51,7 +51,8 @@ pub trait IsObjectShaderFx<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         type_: ObjectShaderfxTypeItems,
-    ) -> PyResult<(SomeShaderFx<'py>)> {
+    ) -> PyResult<(SomeShaderFx<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -60,10 +61,14 @@ pub trait IsObjectShaderFx<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsShaderFx<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         shader_fx: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsShaderFx<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             shader_fx,
@@ -73,7 +78,8 @@ pub trait IsObjectShaderFx<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

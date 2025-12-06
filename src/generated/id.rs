@@ -301,7 +301,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)> {
+    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -316,7 +317,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         mode: Option<IDRenameMode>,
-    ) -> PyResult<(IDIdRenameResult)> {
+    ) -> PyResult<(IDIdRenameResult)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -331,7 +333,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     fn evaluated_get(
         &self,
         depsgraph: &Depsgraph<'py>,
-    ) -> PyResult<(SomeID<'py>)> {
+    ) -> PyResult<(SomeID<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             depsgraph,
@@ -341,7 +344,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn copy(
         &self,
-    ) -> PyResult<(SomeID<'py>)> {
+    ) -> PyResult<(SomeID<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -350,7 +354,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn asset_mark(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -359,7 +364,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn asset_clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -368,7 +374,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn asset_generate_preview(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -378,7 +385,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     fn override_create(
         &self,
         remap_local_usages: Option<bool>,
-    ) -> PyResult<(SomeID<'py>)> {
+    ) -> PyResult<(SomeID<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -389,13 +397,17 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("override_create", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn override_hierarchy_create<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn override_hierarchy_create<T0>(
         &self,
         scene: &Scene<'py>,
         view_layer: &ViewLayer<'py>,
         reference: Option<&T0>,
         do_fully_editable: Option<bool>,
-    ) -> PyResult<(SomeID<'py>)> {
+    ) -> PyResult<(SomeID<'py>)>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             scene,
@@ -413,17 +425,22 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn user_clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
         let result = self.bound().call_method("user_clear", args, None)?;
         Ok(())
     }
-    fn user_remap<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn user_remap<T0>(
         &self,
         new_id: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             new_id,
@@ -436,7 +453,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
         clear_proxy: Option<bool>,
         clear_liboverride: Option<bool>,
         clear_asset_data: Option<bool>,
-    ) -> PyResult<(SomeID<'py>)> {
+    ) -> PyResult<(SomeID<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -453,10 +471,14 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("make_local", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn user_of_id<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn user_of_id<T0>(
         &self,
         id: &T0,
-    ) -> PyResult<(i64)> {
+    ) -> PyResult<(i64)>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             id,
@@ -466,7 +488,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn animation_data_create(
         &self,
-    ) -> PyResult<(AnimData<'py>)> {
+    ) -> PyResult<(AnimData<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -475,7 +498,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn animation_data_clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -485,7 +509,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     fn update_tag(
         &self,
         refresh: Option<HashSet<IDUpdateTagRefresh>>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -498,7 +523,8 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn preview_ensure(
         &self,
-    ) -> PyResult<(ImagePreview<'py>)> {
+    ) -> PyResult<(ImagePreview<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );

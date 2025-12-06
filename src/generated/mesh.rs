@@ -685,7 +685,8 @@ pub trait IsMesh<'py>: IsID<'py> {
         &self,
         matrix: [[f32; 4]; 4],
         shape_keys: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             matrix,
@@ -699,7 +700,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn flip_normals(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -709,7 +711,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     fn set_sharp_from_angle(
         &self,
         angle: Option<f32>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -722,7 +725,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn split_faces(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -732,7 +736,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     fn calc_tangents(
         &self,
         uvmap: Option<&str>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -745,7 +750,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn free_tangents(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -754,7 +760,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn calc_loop_triangles(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -765,7 +772,8 @@ pub trait IsMesh<'py>: IsID<'py> {
         &self,
         use_bitflags: Option<bool>,
         use_boundary_vertices_for_bitflags: Option<bool>,
-    ) -> PyResult<([i64; 1], i64)> {
+    ) -> PyResult<([i64; 1], i64)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -782,7 +790,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     fn normals_split_custom_set(
         &self,
         normals: Vec<[f32; 3]>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             normals,
@@ -793,7 +802,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     fn normals_split_custom_set_from_vertices(
         &self,
         normals: Vec<[f32; 3]>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             normals,
@@ -805,7 +815,8 @@ pub trait IsMesh<'py>: IsID<'py> {
         &self,
         calc_edges: Option<bool>,
         calc_edges_loose: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -821,7 +832,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn update_gpu_tag(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -832,7 +844,8 @@ pub trait IsMesh<'py>: IsID<'py> {
         &self,
         mesh: Option<&Mesh<'py>>,
         threshold: Option<f32>,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -848,7 +861,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn clear_geometry(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -859,7 +873,8 @@ pub trait IsMesh<'py>: IsID<'py> {
         &self,
         verbose: Option<bool>,
         clean_customdata: Option<bool>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -875,7 +890,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn validate_material_indices(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -884,7 +900,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn count_selected_items(
         &self,
-    ) -> PyResult<([i64; 3])> {
+    ) -> PyResult<([i64; 3])>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -893,7 +910,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn edge_creases_ensure(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -902,7 +920,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn edge_creases_remove(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -911,7 +930,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn shade_flat(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -920,7 +940,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn shade_smooth(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -929,7 +950,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn vertex_creases_ensure(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -938,7 +960,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn vertex_creases_remove(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -947,7 +970,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn vertex_paint_mask_ensure(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -956,7 +980,8 @@ pub trait IsMesh<'py>: IsID<'py> {
     }
     fn vertex_paint_mask_remove(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

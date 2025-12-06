@@ -48,9 +48,12 @@ impl<'py> IsGeometryNodes<'py> for GeometryNodes<'py> {}
 impl<'py> GeometryNodes<'py> {
 }
 pub trait IsGeometryNodes<'py>: IsNodes<'py> {
-    fn new<A: IsGeometryNode<'py>>(
+    fn new<A>(
         &self,
-    ) -> PyResult<(A)> {
+    ) -> PyResult<(A)>
+    where
+        A: IsGeometryNode<'py>,
+    {
         let py = self.bound().py();
         let args = (
             A::PYTHON_TYPE,

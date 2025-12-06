@@ -52,7 +52,8 @@ impl<'py> CompositorNodeAntiAliasing<'py> {
 pub trait IsCompositorNodeAntiAliasing<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

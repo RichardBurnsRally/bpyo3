@@ -52,7 +52,8 @@ impl<'py> CompositorNodeRGB<'py> {
 pub trait IsCompositorNodeRGB<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

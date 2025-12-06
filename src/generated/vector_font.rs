@@ -92,7 +92,8 @@ pub trait IsVectorFont<'py>: IsID<'py> {
     }
     fn pack(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -102,7 +103,8 @@ pub trait IsVectorFont<'py>: IsID<'py> {
     fn unpack(
         &self,
         method: Option<UnpackMethodItems>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

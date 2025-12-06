@@ -57,7 +57,8 @@ pub trait IsMovieTrackingObjects<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(MovieTrackingObject<'py>)> {
+    ) -> PyResult<(MovieTrackingObject<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -68,7 +69,8 @@ pub trait IsMovieTrackingObjects<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         object: &MovieTrackingObject<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             object,

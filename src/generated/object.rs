@@ -1191,7 +1191,11 @@ pub trait IsObject<'py>: IsID<'py> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
-    fn set_data(&self, v: Option<&impl IsID<'py>>) -> PyResult<()> {
+    fn set_data<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsID<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("data", v)
     }
     fn get_type(&self) -> PyResult<ObjectTypeItems> {
@@ -1926,7 +1930,8 @@ pub trait IsObject<'py>: IsID<'py> {
     fn select_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1941,7 +1946,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         state: bool,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             state,
@@ -1956,7 +1962,8 @@ pub trait IsObject<'py>: IsID<'py> {
     fn hide_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1971,7 +1978,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         state: bool,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             state,
@@ -1987,7 +1995,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         view_layer: Option<&ViewLayer<'py>>,
         viewport: Option<&SpaceView3D<'py>>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2004,7 +2013,8 @@ pub trait IsObject<'py>: IsID<'py> {
     fn holdout_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2018,7 +2028,8 @@ pub trait IsObject<'py>: IsID<'py> {
     fn indirect_only_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2032,7 +2043,8 @@ pub trait IsObject<'py>: IsID<'py> {
     fn local_view_get(
         &self,
         viewport: &SpaceView3D<'py>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             viewport,
@@ -2044,7 +2056,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         viewport: &SpaceView3D<'py>,
         state: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             viewport,
@@ -2056,7 +2069,8 @@ pub trait IsObject<'py>: IsID<'py> {
     fn visible_in_viewport_get(
         &self,
         viewport: &SpaceView3D<'py>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             viewport,
@@ -2070,7 +2084,8 @@ pub trait IsObject<'py>: IsID<'py> {
         matrix: Option<[[f32; 4]; 4]>,
         from_space: Option<ObjectConvertSpaceFromSpace>,
         to_space: Option<ObjectConvertSpaceToSpace>,
-    ) -> PyResult<([[f32; 4]; 4])> {
+    ) -> PyResult<([[f32; 4]; 4])>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2097,7 +2112,8 @@ pub trait IsObject<'py>: IsID<'py> {
         y: Option<i64>,
         scale_x: Option<f32>,
         scale_y: Option<f32>,
-    ) -> PyResult<([[f32; 4]; 4])> {
+    ) -> PyResult<([[f32; 4]; 4])>
+    {
         let py = self.bound().py();
         let args = (
             depsgraph,
@@ -2122,7 +2138,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         depsgraph: &Depsgraph<'py>,
         coordinates: [f32; 1],
-    ) -> PyResult<([f32; 3], f32)> {
+    ) -> PyResult<([f32; 3], f32)>
+    {
         let py = self.bound().py();
         let args = (
             depsgraph,
@@ -2135,7 +2152,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         depsgraph: &Depsgraph<'py>,
         scene: &Scene<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             depsgraph,
@@ -2148,7 +2166,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         vertex_index: Option<i64>,
         displacement: Option<[f32; 3]>,
-    ) -> PyResult<([f32; 3])> {
+    ) -> PyResult<([f32; 3])>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2166,7 +2185,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         vertex_index: Option<i64>,
         displacement: Option<[f32; 3]>,
-    ) -> PyResult<([f32; 3])> {
+    ) -> PyResult<([f32; 3])>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2182,7 +2202,8 @@ pub trait IsObject<'py>: IsID<'py> {
     }
     fn crazyspace_eval_clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2193,7 +2214,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         preserve_all_data_layers: Option<bool>,
         depsgraph: Option<&Depsgraph<'py>>,
-    ) -> PyResult<(Mesh<'py>)> {
+    ) -> PyResult<(Mesh<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2209,7 +2231,8 @@ pub trait IsObject<'py>: IsID<'py> {
     }
     fn to_mesh_clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2220,7 +2243,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         depsgraph: &Depsgraph<'py>,
         apply_modifiers: Option<bool>,
-    ) -> PyResult<(SomeCurve<'py>)> {
+    ) -> PyResult<(SomeCurve<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             depsgraph,
@@ -2234,7 +2258,8 @@ pub trait IsObject<'py>: IsID<'py> {
     }
     fn to_curve_clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2243,7 +2268,8 @@ pub trait IsObject<'py>: IsID<'py> {
     }
     fn find_armature(
         &self,
-    ) -> PyResult<(Object<'py>)> {
+    ) -> PyResult<(Object<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2254,7 +2280,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         name: Option<&str>,
         from_mix: Option<bool>,
-    ) -> PyResult<(ShapeKey<'py>)> {
+    ) -> PyResult<(ShapeKey<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2271,7 +2298,8 @@ pub trait IsObject<'py>: IsID<'py> {
     fn shape_key_remove(
         &self,
         key: &ShapeKey<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             key,
@@ -2281,7 +2309,8 @@ pub trait IsObject<'py>: IsID<'py> {
     }
     fn shape_key_clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2294,7 +2323,8 @@ pub trait IsObject<'py>: IsID<'py> {
         direction: [f32; 3],
         distance: Option<f32>,
         depsgraph: Option<&Depsgraph<'py>>,
-    ) -> PyResult<(bool, [f32; 3], [f32; 3], i64)> {
+    ) -> PyResult<(bool, [f32; 3], [f32; 3], i64)>
+    {
         let py = self.bound().py();
         let args = (
             origin,
@@ -2315,7 +2345,8 @@ pub trait IsObject<'py>: IsID<'py> {
         origin: [f32; 3],
         distance: Option<f32>,
         depsgraph: Option<&Depsgraph<'py>>,
-    ) -> PyResult<(bool, [f32; 3], [f32; 3], i64)> {
+    ) -> PyResult<(bool, [f32; 3], [f32; 3], i64)>
+    {
         let py = self.bound().py();
         let args = (
             origin,
@@ -2334,7 +2365,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         scene: &Scene<'py>,
         settings: ObjectIsModifiedSettings,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             scene,
@@ -2347,7 +2379,8 @@ pub trait IsObject<'py>: IsID<'py> {
         &self,
         scene: &Scene<'py>,
         settings: ObjectIsDeformModifiedSettings,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             scene,
@@ -2358,7 +2391,8 @@ pub trait IsObject<'py>: IsID<'py> {
     }
     fn update_from_editmode(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2367,7 +2401,8 @@ pub trait IsObject<'py>: IsID<'py> {
     }
     fn cache_release(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2376,7 +2411,8 @@ pub trait IsObject<'py>: IsID<'py> {
     }
     fn evaluated_geometry(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

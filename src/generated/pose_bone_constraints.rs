@@ -51,12 +51,19 @@ pub trait IsPoseBoneConstraints<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&impl IsConstraint<'py>>) -> PyResult<()> {
+    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsConstraint<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("active", v)
     }
-    fn new<A: IsConstraint<'py> + IntoItems<ConstraintTypeItems>>(
+    fn new<A>(
         &self,
-    ) -> PyResult<(A)> {
+    ) -> PyResult<(A)>
+    where
+        A: IsConstraint<'py> + IntoItems<ConstraintTypeItems>,
+    {
         let py = self.bound().py();
         let args = (
             A::INTO_ITEMS.into_pyobject(py)?,
@@ -64,10 +71,14 @@ pub trait IsPoseBoneConstraints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove<T0: IsConstraint<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         constraint: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsConstraint<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             constraint,
@@ -79,7 +90,8 @@ pub trait IsPoseBoneConstraints<'py>: BpyStruct<'py> {
         &self,
         from_index: i64,
         to_index: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             from_index,
@@ -88,10 +100,14 @@ pub trait IsPoseBoneConstraints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
-    fn copy<T0: IsConstraint<'py> + IntoPyObject<'py>>(
+    fn copy<T0>(
         &self,
         constraint: &T0,
-    ) -> PyResult<(SomeConstraint<'py>)> {
+    ) -> PyResult<(SomeConstraint<'py>)>
+    where
+        T0: IsConstraint<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             constraint,

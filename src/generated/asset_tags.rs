@@ -51,7 +51,8 @@ pub trait IsAssetTags<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         skip_if_exists: Option<bool>,
-    ) -> PyResult<(AssetTag<'py>)> {
+    ) -> PyResult<(AssetTag<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -66,7 +67,8 @@ pub trait IsAssetTags<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         tag: &AssetTag<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             tag,

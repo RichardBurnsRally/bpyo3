@@ -150,7 +150,8 @@ pub trait IsRegion<'py>: BpyStruct<'py> {
     }
     fn tag_redraw(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -159,7 +160,8 @@ pub trait IsRegion<'py>: BpyStruct<'py> {
     }
     fn tag_refresh_ui(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

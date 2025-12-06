@@ -50,7 +50,8 @@ pub trait IsMovieTrackingReconstructedCameras<'py>: BpyStruct<'py> {
     fn find_frame(
         &self,
         frame: Option<i64>,
-    ) -> PyResult<(MovieReconstructedCamera<'py>)> {
+    ) -> PyResult<(MovieReconstructedCamera<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -64,7 +65,8 @@ pub trait IsMovieTrackingReconstructedCameras<'py>: BpyStruct<'py> {
     fn matrix_from_frame(
         &self,
         frame: Option<i64>,
-    ) -> PyResult<([[f32; 4]; 4])> {
+    ) -> PyResult<([[f32; 4]; 4])>
+    {
         let py = self.bound().py();
         let args = (
         );

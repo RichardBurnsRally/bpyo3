@@ -248,7 +248,8 @@ pub trait IsBoneCollection<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)> {
+    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -262,7 +263,8 @@ pub trait IsBoneCollection<'py>: BpyStruct<'py> {
     fn assign(
         &self,
         bone: &AnyType<'py>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             bone,
@@ -273,7 +275,8 @@ pub trait IsBoneCollection<'py>: BpyStruct<'py> {
     fn unassign(
         &self,
         bone: &AnyType<'py>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             bone,

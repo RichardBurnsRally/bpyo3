@@ -51,7 +51,8 @@ pub trait IsCurveProfilePoints<'py>: BpyStruct<'py> {
         &self,
         x: f32,
         y: f32,
-    ) -> PyResult<(CurveProfilePoint<'py>)> {
+    ) -> PyResult<(CurveProfilePoint<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             x,
@@ -63,7 +64,8 @@ pub trait IsCurveProfilePoints<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         point: &CurveProfilePoint<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             point,

@@ -54,7 +54,8 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
         region_type: Option<RegionTypeItems>,
         modal: Option<bool>,
         tool: Option<bool>,
-    ) -> PyResult<(KeyMap<'py>)> {
+    ) -> PyResult<(KeyMap<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -78,7 +79,8 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         keymap: &KeyMap<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             keymap,
@@ -88,7 +90,8 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -100,7 +103,8 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
         name: &str,
         space_type: Option<SpaceTypeItems>,
         region_type: Option<RegionTypeItems>,
-    ) -> PyResult<(KeyMap<'py>)> {
+    ) -> PyResult<(KeyMap<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -118,7 +122,8 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
     fn find_match(
         &self,
         keymap: &KeyMap<'py>,
-    ) -> PyResult<(KeyMap<'py>)> {
+    ) -> PyResult<(KeyMap<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             keymap,
@@ -129,7 +134,8 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
     fn find_modal(
         &self,
         name: &str,
-    ) -> PyResult<(KeyMap<'py>)> {
+    ) -> PyResult<(KeyMap<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,

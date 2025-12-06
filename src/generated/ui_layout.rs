@@ -155,7 +155,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         heading: Option<&str>,
         heading_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)> {
+    ) -> PyResult<(UILayout<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -181,7 +182,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         heading: Option<&str>,
         heading_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)> {
+    ) -> PyResult<(UILayout<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -205,7 +207,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         idname: &str,
         default_closed: Option<bool>,
-    ) -> PyResult<(UILayout<'py>, UILayout<'py>)> {
+    ) -> PyResult<(UILayout<'py>, UILayout<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             idname,
@@ -221,7 +224,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<(UILayout<'py>, UILayout<'py>)> {
+    ) -> PyResult<(UILayout<'py>, UILayout<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -234,7 +238,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         columns: Option<i64>,
         align: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)> {
+    ) -> PyResult<(UILayout<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -255,7 +260,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         even_columns: Option<bool>,
         even_rows: Option<bool>,
         align: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)> {
+    ) -> PyResult<(UILayout<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -280,7 +286,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn box_(
         &self,
-    ) -> PyResult<(UILayout<'py>)> {
+    ) -> PyResult<(UILayout<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -291,7 +298,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         factor: Option<f32>,
         align: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)> {
+    ) -> PyResult<(UILayout<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -307,7 +315,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn menu_pie(
         &self,
-    ) -> PyResult<(UILayout<'py>)> {
+    ) -> PyResult<(UILayout<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -333,7 +342,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         index: Option<i64>,
         icon_value: Option<i64>,
         invert_checkbox: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -392,7 +402,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -409,7 +420,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         text_ctxt: Option<&str>,
         translate: Option<bool>,
         icon: Option<IconItems>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -441,7 +453,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         icon: Option<IconItems>,
         icon_only: Option<bool>,
         panel: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -477,7 +490,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         icon: Option<IconItems>,
         icon_only: Option<bool>,
         menu: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -510,7 +524,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         data_highlight: Option<&AnyType<'py>>,
         property_highlight: Option<&str>,
         icon_only: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -538,7 +553,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         text_ctxt: Option<&str>,
         translate: Option<bool>,
         icon: Option<IconItems>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -573,7 +589,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         icon: Option<IconItems>,
         results_are_suggestions: Option<bool>,
         item_search_property: Option<&str>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -608,7 +625,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         data: &AnyType<'py>,
         property: &str,
         index: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -632,7 +650,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         depress: Option<bool>,
         icon_value: Option<i64>,
         search_weight: Option<f32>,
-    ) -> PyResult<(OperatorProperties<'py>)> {
+    ) -> PyResult<(OperatorProperties<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             operator,
@@ -676,7 +695,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         depress: Option<bool>,
         icon_value: Option<i64>,
         menu: &str,
-    ) -> PyResult<(OperatorProperties<'py>)> {
+    ) -> PyResult<(OperatorProperties<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             operator,
@@ -712,7 +732,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         operator: &str,
         property: &str,
         icon_only: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             operator,
@@ -733,7 +754,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         text_ctxt: Option<&str>,
         translate: Option<bool>,
         icon: Option<IconItems>,
-    ) -> PyResult<(OperatorProperties<'py>)> {
+    ) -> PyResult<(OperatorProperties<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             operator,
@@ -762,7 +784,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         translate: Option<bool>,
         icon: Option<IconItems>,
         icon_value: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -793,7 +816,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         translate: Option<bool>,
         icon: Option<IconItems>,
         icon_value: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             menu,
@@ -820,7 +844,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     fn menu_contents(
         &self,
         menu: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             menu,
@@ -836,7 +861,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         translate: Option<bool>,
         icon: Option<IconItems>,
         icon_value: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             panel,
@@ -866,7 +892,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         region_type: RegionTypeItems,
         context: &str,
         category: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             space_type,
@@ -881,7 +908,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         factor: Option<f32>,
         type_: Option<UILayoutSeparatorType>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -897,7 +925,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn separator_spacer(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -911,7 +940,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         translate: Option<bool>,
         factor: Option<f32>,
         type_: Option<UILayoutProgressType>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -938,7 +968,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         data: &AnyType<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -951,7 +982,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         value: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -962,7 +994,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_header(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -981,7 +1014,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         text: Option<&str>,
         text_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1026,7 +1060,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         cols: Option<i64>,
         filter: Option<UILayoutTemplateIdPreviewFilter>,
         hide_buttons: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1061,7 +1096,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1078,7 +1114,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         text: Option<&str>,
         text_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1105,7 +1142,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         new: Option<&str>,
         menu: Option<&str>,
         filter: Option<UILayoutTemplateIdTabsFilter>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1124,7 +1162,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_ID_tabs", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_action<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn template_action<T0>(
         &self,
         id: &T0,
         new: Option<&str>,
@@ -1132,7 +1170,11 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         text: Option<&str>,
         text_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             id,
@@ -1167,7 +1209,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         text: Option<&str>,
         text_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1207,7 +1250,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         translate: Option<bool>,
         rows: Option<i64>,
         cols: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1240,7 +1284,7 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_search_preview", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_path_builder<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn template_path_builder<T0>(
         &self,
         data: &AnyType<'py>,
         property: &str,
@@ -1248,7 +1292,11 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         text: Option<&str>,
         text_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1270,7 +1318,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_modifiers(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1279,7 +1328,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_strip_modifiers(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1288,7 +1338,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_collection_exporters(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1298,7 +1349,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     fn template_constraints(
         &self,
         use_bone_constraints: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1311,7 +1363,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_shaderfx(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1326,7 +1379,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         cols: Option<i64>,
         scale: Option<f32>,
         filter: Option<UILayoutTemplateGreasepencilColorFilter>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1348,10 +1402,14 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_greasepencil_color", args, Some(&kwargs))?;
         Ok(())
     }
-    fn template_constraint_header<T0: IsConstraint<'py> + IntoPyObject<'py>>(
+    fn template_constraint_header<T0>(
         &self,
         data: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsConstraint<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1359,14 +1417,22 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_constraint_header", args, None)?;
         Ok(())
     }
-    fn template_preview<T0: IsID<'py> + IntoPyObject<'py>, T1: IsID<'py> + IntoPyObject<'py>, T2: IsTextureSlot<'py> + IntoPyObject<'py>>(
+    fn template_preview<T0, T1, T2>(
         &self,
         id: &T0,
         show_buttons: Option<bool>,
         parent: Option<&T1>,
         slot: Option<&T2>,
         preview_id: Option<&str>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+        T1: IsID<'py>,
+        for<'a> &'a T1: IntoPyObject<'py>,
+        T2: IsTextureSlot<'py>,
+        for<'a> &'a T2: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             id,
@@ -1397,7 +1463,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         use_negative_slope: Option<bool>,
         show_tone: Option<bool>,
         show_presets: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1429,7 +1496,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1443,7 +1511,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         data: &AnyType<'py>,
         property: &str,
         expand: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1460,7 +1529,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         icon_value: i64,
         scale: Option<f32>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             icon_value,
@@ -1479,7 +1549,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         show_labels: Option<bool>,
         scale: Option<f32>,
         scale_popup: Option<f32>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1502,7 +1573,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1515,7 +1587,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1528,7 +1601,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1544,7 +1618,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         used_layers_data: &AnyType<'py>,
         used_layers_property: &str,
         active_layer: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1564,7 +1639,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         lock: Option<bool>,
         lock_luminosity: Option<bool>,
         cubic: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1591,7 +1667,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         data: &AnyType<'py>,
         property: &str,
         color: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1608,7 +1685,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         image: &Image<'py>,
         image_user: &ImageUser<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             image,
@@ -1624,7 +1702,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         image_user: &ImageUser<'py>,
         compact: Option<bool>,
         multiview: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1645,7 +1724,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         image_settings: &ImageFormatSettings<'py>,
         color_management: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             image_settings,
@@ -1660,7 +1740,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     fn template_image_stereo_3d(
         &self,
         stereo_3d_format: &Stereo3dFormat<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             stereo_3d_format,
@@ -1671,7 +1752,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     fn template_image_views(
         &self,
         image_settings: &ImageFormatSettings<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             image_settings,
@@ -1684,7 +1766,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         data: &AnyType<'py>,
         property: &str,
         compact: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1701,7 +1784,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1717,7 +1801,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         clip_user: &MovieClipUser<'py>,
         track: &MovieTrackingTrack<'py>,
         compact: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1737,7 +1822,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         data: &AnyType<'py>,
         property: &str,
         clip_user: &MovieClipUser<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -1762,7 +1848,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         columns: Option<i64>,
         sort_reverse: Option<bool>,
         sort_lock: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             listtype_name,
@@ -1799,7 +1886,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_running_jobs(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1808,7 +1896,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_operator_search(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1817,7 +1906,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_menu_search(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1826,7 +1916,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_header_3D_mode(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1835,7 +1926,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_edit_mode_selection(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1844,7 +1936,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_reports_banner(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1853,7 +1946,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_input_status(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1862,19 +1956,28 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_status_info(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
         let result = self.bound().call_method("template_status_info", args, None)?;
         Ok(())
     }
-    fn template_node_link<T0: IsNodeTree<'py> + IntoPyObject<'py>, T1: IsNode<'py> + IntoPyObject<'py>, T2: IsNodeSocket<'py> + IntoPyObject<'py>>(
+    fn template_node_link<T0, T1, T2>(
         &self,
         ntree: &T0,
         node: &T1,
         socket: &T2,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNodeTree<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+        T1: IsNode<'py>,
+        for<'a> &'a T1: IntoPyObject<'py>,
+        T2: IsNodeSocket<'py>,
+        for<'a> &'a T2: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             ntree,
@@ -1884,12 +1987,20 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_node_link", args, None)?;
         Ok(())
     }
-    fn template_node_view<T0: IsNodeTree<'py> + IntoPyObject<'py>, T1: IsNode<'py> + IntoPyObject<'py>, T2: IsNodeSocket<'py> + IntoPyObject<'py>>(
+    fn template_node_view<T0, T1, T2>(
         &self,
         ntree: &T0,
         node: &T1,
         socket: &T2,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNodeTree<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+        T1: IsNode<'py>,
+        for<'a> &'a T1: IntoPyObject<'py>,
+        T2: IsNodeSocket<'py>,
+        for<'a> &'a T2: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             ntree,
@@ -1903,7 +2014,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         catalog_path: Option<&str>,
         operator: Option<UILayoutTemplateNodeAssetMenuItemsOperator>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1921,7 +2033,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         catalog_path: Option<&str>,
         skip_essentials: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1938,7 +2051,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     fn template_node_operator_asset_menu_items(
         &self,
         catalog_path: Option<&str>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1951,7 +2065,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_node_operator_asset_root_items(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1960,7 +2075,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_texture_user(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1970,7 +2086,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     fn template_keymap_item_properties(
         &self,
         item: &KeyMapItem<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -1983,7 +2100,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         data: &AnyType<'py>,
         property: &str,
         name: Option<&str>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -2000,7 +2118,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -2013,7 +2132,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -2025,7 +2145,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     fn template_node_socket(
         &self,
         color: Option<[f32; 4]>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2040,7 +2161,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -2053,7 +2175,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -2066,7 +2189,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -2079,7 +2203,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -2091,7 +2216,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     fn template_recent_files(
         &self,
         rows: Option<i64>,
-    ) -> PyResult<(i64)> {
+    ) -> PyResult<(i64)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2102,10 +2228,14 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_recent_files", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn template_file_select_path<T0: IsFileSelectParams<'py> + IntoPyObject<'py>>(
+    fn template_file_select_path<T0>(
         &self,
         params: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsFileSelectParams<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             params,
@@ -2119,7 +2249,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         text: Option<&str>,
         text_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -2142,7 +2273,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         context_layout: &UILayout<'py>,
         data: &AnyType<'py>,
         property: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context_layout,
@@ -2154,7 +2286,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_bone_collection_tree(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2163,7 +2296,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_grease_pencil_layer_tree(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -2173,7 +2307,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     fn template_node_tree_interface(
         &self,
         interface: &NodeTreeInterface<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             interface,
@@ -2181,10 +2316,14 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("template_node_tree_interface", args, None)?;
         Ok(())
     }
-    fn template_node_inputs<T0: IsNode<'py> + IntoPyObject<'py>>(
+    fn template_node_inputs<T0>(
         &self,
         node: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNode<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             node,
@@ -2198,7 +2337,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         name: Option<&str>,
         icon: Option<IconItems>,
         icon_value: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             asset_shelf,
@@ -2225,7 +2365,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
         icon: Option<IconItems>,
         cancel_text: Option<&str>,
         cancel_default: Option<bool>,
-    ) -> PyResult<(OperatorProperties<'py>)> {
+    ) -> PyResult<(OperatorProperties<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             operator,
@@ -2254,7 +2395,8 @@ pub trait IsUILayout<'py>: BpyStruct<'py> {
     }
     fn template_shape_key_tree(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

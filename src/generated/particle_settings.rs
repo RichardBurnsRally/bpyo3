@@ -1992,7 +1992,11 @@ pub trait IsParticleSettings<'py>: IsID<'py> {
         let x = self.bound().getattr("active_texture")?;
         x.extract()
     }
-    fn set_active_texture(&self, v: Option<&impl IsTexture<'py>>) -> PyResult<()> {
+    fn set_active_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsTexture<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("active_texture", v)
     }
     fn get_active_texture_index(&self) -> PyResult<i64> {

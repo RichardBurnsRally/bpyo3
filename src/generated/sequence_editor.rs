@@ -67,7 +67,11 @@ pub trait IsSequenceEditor<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("active_strip")?;
         x.extract()
     }
-    fn set_active_strip(&self, v: Option<&impl IsStrip<'py>>) -> PyResult<()> {
+    fn set_active_strip<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsStrip<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("active_strip", v)
     }
     fn get_selected_retiming_keys(&self) -> PyResult<bool> {
@@ -145,10 +149,14 @@ pub trait IsSequenceEditor<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("cache_final_size")?;
         x.extract()
     }
-    fn display_stack<T0: IsStrip<'py> + IntoPyObject<'py>>(
+    fn display_stack<T0>(
         &self,
         meta_sequence: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsStrip<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             meta_sequence,

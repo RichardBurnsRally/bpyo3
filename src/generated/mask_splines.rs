@@ -63,7 +63,8 @@ pub trait IsMaskSplines<'py>: BpyStruct<'py> {
     }
     fn new(
         &self,
-    ) -> PyResult<(MaskSpline<'py>)> {
+    ) -> PyResult<(MaskSpline<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -73,7 +74,8 @@ pub trait IsMaskSplines<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         spline: &MaskSpline<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             spline,

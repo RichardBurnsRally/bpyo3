@@ -50,7 +50,8 @@ pub trait IsBlendDataPointClouds<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(PointCloud<'py>)> {
+    ) -> PyResult<(PointCloud<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -64,7 +65,8 @@ pub trait IsBlendDataPointClouds<'py>: BpyStruct<'py> {
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             pointcloud,
@@ -85,7 +87,8 @@ pub trait IsBlendDataPointClouds<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

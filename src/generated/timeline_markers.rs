@@ -51,7 +51,8 @@ pub trait IsTimelineMarkers<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         frame: Option<i64>,
-    ) -> PyResult<(TimelineMarker<'py>)> {
+    ) -> PyResult<(TimelineMarker<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -66,7 +67,8 @@ pub trait IsTimelineMarkers<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         marker: &TimelineMarker<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             marker,
@@ -76,7 +78,8 @@ pub trait IsTimelineMarkers<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -109,7 +109,8 @@ pub trait IsRigidBodyWorld<'py>: BpyStruct<'py> {
         object: &Object<'py>,
         start: [f32; 3],
         end: [f32; 3],
-    ) -> PyResult<([f32; 3], [f32; 3], [f32; 3], i64)> {
+    ) -> PyResult<([f32; 3], [f32; 3], [f32; 3], i64)>
+    {
         let py = self.bound().py();
         let args = (
             object,

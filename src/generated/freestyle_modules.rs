@@ -49,7 +49,8 @@ impl<'py> FreestyleModules<'py> {
 pub trait IsFreestyleModules<'py>: BpyStruct<'py> {
     fn new(
         &self,
-    ) -> PyResult<(FreestyleModuleSettings<'py>)> {
+    ) -> PyResult<(FreestyleModuleSettings<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -59,7 +60,8 @@ pub trait IsFreestyleModules<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         module: &FreestyleModuleSettings<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             module,

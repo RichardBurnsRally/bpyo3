@@ -53,7 +53,8 @@ pub trait IsNodeOutputs<'py>: BpyStruct<'py> {
         name: &str,
         identifier: Option<&str>,
         use_multi_input: Option<bool>,
-    ) -> PyResult<(SomeNodeSocket<'py>)> {
+    ) -> PyResult<(SomeNodeSocket<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             type_,
@@ -69,10 +70,14 @@ pub trait IsNodeOutputs<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsNodeSocket<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         socket: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNodeSocket<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             socket,
@@ -82,7 +87,8 @@ pub trait IsNodeOutputs<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -93,7 +99,8 @@ pub trait IsNodeOutputs<'py>: BpyStruct<'py> {
         &self,
         from_index: i64,
         to_index: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             from_index,

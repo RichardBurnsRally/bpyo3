@@ -85,7 +85,8 @@ pub trait IsCurveProfile<'py>: BpyStruct<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -94,7 +95,8 @@ pub trait IsCurveProfile<'py>: BpyStruct<'py> {
     }
     fn reset_view(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -104,7 +106,8 @@ pub trait IsCurveProfile<'py>: BpyStruct<'py> {
     fn initialize(
         &self,
         totsegments: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             totsegments,
@@ -115,7 +118,8 @@ pub trait IsCurveProfile<'py>: BpyStruct<'py> {
     fn evaluate(
         &self,
         length_portion: f32,
-    ) -> PyResult<([f32; 2])> {
+    ) -> PyResult<([f32; 2])>
+    {
         let py = self.bound().py();
         let args = (
             length_portion,

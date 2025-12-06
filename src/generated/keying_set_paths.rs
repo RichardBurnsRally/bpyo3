@@ -61,14 +61,18 @@ pub trait IsKeyingSetPaths<'py>: BpyStruct<'py> {
     fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn add<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn add<T0>(
         &self,
         target_id: &T0,
         data_path: &str,
         index: Option<i64>,
         group_method: Option<KeyingsetPathGroupingItems>,
         group_name: Option<&str>,
-    ) -> PyResult<(KeyingSetPath<'py>)> {
+    ) -> PyResult<(KeyingSetPath<'py>)>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             target_id,
@@ -90,7 +94,8 @@ pub trait IsKeyingSetPaths<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         path: &KeyingSetPath<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             path,
@@ -100,7 +105,8 @@ pub trait IsKeyingSetPaths<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

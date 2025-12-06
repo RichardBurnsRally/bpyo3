@@ -47,10 +47,13 @@ impl<'py> IsBlendDataLights<'py> for BlendDataLights<'py> {}
 impl<'py> BlendDataLights<'py> {
 }
 pub trait IsBlendDataLights<'py>: BpyStruct<'py> {
-    fn new<A: IsLight<'py> + IntoItems<LightTypeItems>>(
+    fn new<A>(
         &self,
         name: &str,
-    ) -> PyResult<(A)> {
+    ) -> PyResult<(A)>
+    where
+        A: IsLight<'py> + IntoItems<LightTypeItems>,
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -59,13 +62,17 @@ pub trait IsBlendDataLights<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove<T0: IsLight<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         light: &T0,
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsLight<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             light,
@@ -86,7 +93,8 @@ pub trait IsBlendDataLights<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

@@ -65,7 +65,8 @@ pub trait IsLoopColors<'py>: BpyStruct<'py> {
         &self,
         name: Option<&str>,
         do_init: Option<bool>,
-    ) -> PyResult<(MeshLoopColorLayer<'py>)> {
+    ) -> PyResult<(MeshLoopColorLayer<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -82,7 +83,8 @@ pub trait IsLoopColors<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         layer: &MeshLoopColorLayer<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer,

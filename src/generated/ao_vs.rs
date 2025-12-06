@@ -49,7 +49,8 @@ impl<'py> AOVs<'py> {
 pub trait IsAOVs<'py>: BpyStruct<'py> {
     fn add(
         &self,
-    ) -> PyResult<(AOV<'py>)> {
+    ) -> PyResult<(AOV<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -59,7 +60,8 @@ pub trait IsAOVs<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         aov: &AOV<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             aov,

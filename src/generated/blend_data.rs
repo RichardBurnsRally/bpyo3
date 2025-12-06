@@ -230,10 +230,14 @@ pub trait IsBlendData<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("colorspace")?;
         x.extract()
     }
-    fn pack_linked_ids_hierarchy<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn pack_linked_ids_hierarchy<T0>(
         &self,
         root_id: &T0,
-    ) -> PyResult<(SomeID<'py>)> {
+    ) -> PyResult<(SomeID<'py>)>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             root_id,

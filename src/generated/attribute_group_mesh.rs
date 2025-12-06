@@ -51,7 +51,11 @@ pub trait IsAttributeGroupMesh<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&impl IsAttribute<'py>>) -> PyResult<()> {
+    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsAttribute<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("active", v)
     }
     fn get_active_index(&self) -> PyResult<i64> {
@@ -65,7 +69,11 @@ pub trait IsAttributeGroupMesh<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("active_color")?;
         x.extract()
     }
-    fn set_active_color(&self, v: Option<&impl IsAttribute<'py>>) -> PyResult<()> {
+    fn set_active_color<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsAttribute<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("active_color", v)
     }
     fn get_active_color_index(&self) -> PyResult<i64> {
@@ -96,11 +104,14 @@ pub trait IsAttributeGroupMesh<'py>: BpyStruct<'py> {
     fn set_active_color_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("active_color_name", v)
     }
-    fn new<A: IsAttribute<'py> + IntoItems<AttributeTypeItems>>(
+    fn new<A>(
         &self,
         name: &str,
         domain: AttributeDomainItems,
-    ) -> PyResult<(A)> {
+    ) -> PyResult<(A)>
+    where
+        A: IsAttribute<'py> + IntoItems<AttributeTypeItems>,
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -110,10 +121,14 @@ pub trait IsAttributeGroupMesh<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove<T0: IsAttribute<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         attribute: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsAttribute<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             attribute,
@@ -124,7 +139,8 @@ pub trait IsAttributeGroupMesh<'py>: BpyStruct<'py> {
     fn domain_size(
         &self,
         domain: AttributeDomainItems,
-    ) -> PyResult<(i64)> {
+    ) -> PyResult<(i64)>
+    {
         let py = self.bound().py();
         let args = (
             domain,

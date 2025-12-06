@@ -52,7 +52,8 @@ impl<'py> CompositorNodeExposure<'py> {
 pub trait IsCompositorNodeExposure<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

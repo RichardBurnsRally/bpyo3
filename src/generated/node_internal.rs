@@ -48,10 +48,14 @@ impl<'py> IsNodeInternal<'py> for NodeInternal<'py> {}
 impl<'py> NodeInternal<'py> {
 }
 pub trait IsNodeInternal<'py>: IsNode<'py> {
-    fn poll_instance<T0: IsNodeTree<'py> + IntoPyObject<'py>>(
+    fn poll_instance<T0>(
         &self,
         node_tree: &T0,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    where
+        T0: IsNodeTree<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             node_tree,
@@ -61,7 +65,8 @@ pub trait IsNodeInternal<'py>: IsNode<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -72,7 +77,8 @@ pub trait IsNodeInternal<'py>: IsNode<'py> {
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -85,7 +91,8 @@ pub trait IsNodeInternal<'py>: IsNode<'py> {
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,

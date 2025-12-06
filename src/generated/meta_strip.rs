@@ -161,7 +161,8 @@ pub trait IsMetaStrip<'py>: IsStrip<'py> {
     }
     fn separate(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -116,7 +116,8 @@ pub trait IsImagePackedFile<'py>: BpyStruct<'py> {
     }
     fn save(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

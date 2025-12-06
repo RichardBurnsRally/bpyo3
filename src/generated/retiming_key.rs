@@ -107,7 +107,8 @@ pub trait IsRetimingKey<'py>: BpyStruct<'py> {
     }
     fn remove(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

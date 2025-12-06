@@ -52,7 +52,11 @@ pub trait IsNodesModifier<'py>: IsModifier<'py> {
         let x = self.bound().getattr("node_group")?;
         x.extract()
     }
-    fn set_node_group(&self, v: Option<&impl IsNodeTree<'py>>) -> PyResult<()> {
+    fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsNodeTree<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("node_group", v)
     }
     fn get_bake_directory(&self) -> PyResult<String> {
@@ -140,7 +144,8 @@ pub trait IsNodesModifier<'py>: IsModifier<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)> {
+    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
         );

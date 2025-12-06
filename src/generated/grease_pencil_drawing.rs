@@ -70,7 +70,8 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
     fn add_strokes(
         &self,
         sizes: [i64; 1],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             sizes,
@@ -81,7 +82,8 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
     fn remove_strokes(
         &self,
         indices: Option<[i64; 1]>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -96,7 +98,8 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         &self,
         sizes: [i64; 1],
         indices: Option<[i64; 1]>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             sizes,
@@ -111,7 +114,8 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
     fn reorder_strokes(
         &self,
         new_indices: [i64; 1],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             new_indices,
@@ -123,7 +127,8 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         &self,
         type_: Option<CurvesTypeItems>,
         indices: Option<[i64; 1]>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -139,7 +144,8 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
     }
     fn tag_positions_changed(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -151,7 +157,8 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         vgroup_name: &str,
         indices_ptr: [i64; 1],
         weight: f32,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             vgroup_name,
@@ -165,7 +172,8 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         &self,
         vgroup_name: &str,
         indices_ptr: [i64; 1],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             vgroup_name,
@@ -180,7 +188,8 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         indices: [i64; 1],
         weights: [f32; 1],
         assign_mode: Option<GreasePencilDrawingSetVertexWeightsAssignMode>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             vertex_group_name,

@@ -153,7 +153,8 @@ pub trait IsMacro<'py>: BpyStruct<'py> {
         &self,
         type_: HashSet<WmReportItems>,
         message: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             type_,
@@ -165,7 +166,8 @@ pub trait IsMacro<'py>: BpyStruct<'py> {
     fn draw(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,

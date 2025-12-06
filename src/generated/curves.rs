@@ -250,7 +250,8 @@ pub trait IsCurves<'py>: IsID<'py> {
     fn add_curves(
         &self,
         sizes: [i64; 1],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             sizes,
@@ -261,7 +262,8 @@ pub trait IsCurves<'py>: IsID<'py> {
     fn remove_curves(
         &self,
         indices: Option<[i64; 1]>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -276,7 +278,8 @@ pub trait IsCurves<'py>: IsID<'py> {
         &self,
         sizes: [i64; 1],
         indices: Option<[i64; 1]>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             sizes,
@@ -291,7 +294,8 @@ pub trait IsCurves<'py>: IsID<'py> {
     fn reorder_curves(
         &self,
         new_indices: [i64; 1],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             new_indices,
@@ -303,7 +307,8 @@ pub trait IsCurves<'py>: IsID<'py> {
         &self,
         type_: Option<CurvesTypeItems>,
         indices: Option<[i64; 1]>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -321,7 +326,8 @@ pub trait IsCurves<'py>: IsID<'py> {
         &self,
         curves: Option<&Curves<'py>>,
         threshold: Option<f32>,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );

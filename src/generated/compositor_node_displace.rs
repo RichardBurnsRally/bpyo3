@@ -52,7 +52,8 @@ impl<'py> CompositorNodeDisplace<'py> {
 pub trait IsCompositorNodeDisplace<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

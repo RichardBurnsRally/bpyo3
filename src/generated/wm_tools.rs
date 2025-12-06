@@ -51,7 +51,8 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
         &self,
         mode: ContextModeItems,
         create: Option<bool>,
-    ) -> PyResult<(WorkSpaceTool<'py>)> {
+    ) -> PyResult<(WorkSpaceTool<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             mode,
@@ -67,7 +68,8 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
         &self,
         mode: SpaceImageModeAllItems,
         create: Option<bool>,
-    ) -> PyResult<(WorkSpaceTool<'py>)> {
+    ) -> PyResult<(WorkSpaceTool<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             mode,
@@ -82,7 +84,8 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
     fn from_space_node(
         &self,
         create: Option<bool>,
-    ) -> PyResult<(WorkSpaceTool<'py>)> {
+    ) -> PyResult<(WorkSpaceTool<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -97,7 +100,8 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
         &self,
         mode: SpaceSequencerViewTypeItems,
         create: Option<bool>,
-    ) -> PyResult<(WorkSpaceTool<'py>)> {
+    ) -> PyResult<(WorkSpaceTool<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             mode,

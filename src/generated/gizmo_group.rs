@@ -100,7 +100,8 @@ pub trait IsGizmoGroup<'py>: BpyStruct<'py> {
     fn setup(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -111,7 +112,8 @@ pub trait IsGizmoGroup<'py>: BpyStruct<'py> {
     fn refresh(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -122,7 +124,8 @@ pub trait IsGizmoGroup<'py>: BpyStruct<'py> {
     fn draw_prepare(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -134,7 +137,8 @@ pub trait IsGizmoGroup<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         gizmo: &Gizmo<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,

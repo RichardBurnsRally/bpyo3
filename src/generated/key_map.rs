@@ -187,7 +187,8 @@ pub trait IsKeyMap<'py>: BpyStruct<'py> {
     }
     fn active(
         &self,
-    ) -> PyResult<(KeyMap<'py>)> {
+    ) -> PyResult<(KeyMap<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -196,7 +197,8 @@ pub trait IsKeyMap<'py>: BpyStruct<'py> {
     }
     fn restore_to_default(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -206,7 +208,8 @@ pub trait IsKeyMap<'py>: BpyStruct<'py> {
     fn restore_item_to_default(
         &self,
         item: &KeyMapItem<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             item,

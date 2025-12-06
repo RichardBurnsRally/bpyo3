@@ -50,7 +50,8 @@ pub trait IsStripElements<'py>: BpyStruct<'py> {
     fn append(
         &self,
         filename: &str,
-    ) -> PyResult<(StripElement<'py>)> {
+    ) -> PyResult<(StripElement<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             filename,
@@ -61,7 +62,8 @@ pub trait IsStripElements<'py>: BpyStruct<'py> {
     fn pop(
         &self,
         index: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             index,

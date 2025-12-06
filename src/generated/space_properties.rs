@@ -199,7 +199,11 @@ pub trait IsSpaceProperties<'py>: IsSpace<'py> {
         let x = self.bound().getattr("pin_id")?;
         x.extract()
     }
-    fn set_pin_id(&self, v: Option<&impl IsID<'py>>) -> PyResult<()> {
+    fn set_pin_id<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsID<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("pin_id", v)
     }
     fn get_use_pin_id(&self) -> PyResult<bool> {

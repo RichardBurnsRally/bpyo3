@@ -52,7 +52,8 @@ impl<'py> CompositorNodeKeying<'py> {
 pub trait IsCompositorNodeKeying<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

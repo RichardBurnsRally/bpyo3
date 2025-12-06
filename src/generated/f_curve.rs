@@ -298,7 +298,8 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
     fn evaluate(
         &self,
         frame: f32,
-    ) -> PyResult<(f32)> {
+    ) -> PyResult<(f32)>
+    {
         let py = self.bound().py();
         let args = (
             frame,
@@ -308,7 +309,8 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -317,7 +319,8 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
     }
     fn range(
         &self,
-    ) -> PyResult<([f32; 2])> {
+    ) -> PyResult<([f32; 2])>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -327,7 +330,8 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
     fn update_autoflags(
         &self,
         data: &AnyType<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             data,
@@ -339,7 +343,8 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
         &self,
         start: i64,
         end: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             start,
@@ -352,7 +357,8 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
         &self,
         start: i64,
         end: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             start,
@@ -367,7 +373,8 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
         end: i64,
         step: Option<f32>,
         remove: Option<FCurveBakeRemove>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             start,

@@ -50,7 +50,8 @@ pub trait IsBlendDataScenes<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Scene<'py>)> {
+    ) -> PyResult<(Scene<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -62,7 +63,8 @@ pub trait IsBlendDataScenes<'py>: BpyStruct<'py> {
         &self,
         scene: &Scene<'py>,
         do_unlink: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             scene,
@@ -77,7 +79,8 @@ pub trait IsBlendDataScenes<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

@@ -187,7 +187,8 @@ pub trait IsSpaceTextEditor<'py>: IsSpace<'py> {
     }
     fn is_syntax_highlight_supported(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -198,7 +199,8 @@ pub trait IsSpaceTextEditor<'py>: IsSpace<'py> {
         &self,
         line: i64,
         column: i64,
-    ) -> PyResult<([i64; 2])> {
+    ) -> PyResult<([i64; 2])>
+    {
         let py = self.bound().py();
         let args = (
             line,

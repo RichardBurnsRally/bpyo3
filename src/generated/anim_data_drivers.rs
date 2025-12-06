@@ -51,7 +51,8 @@ pub trait IsAnimDataDrivers<'py>: BpyStruct<'py> {
         &self,
         data_path: &str,
         index: Option<i64>,
-    ) -> PyResult<(FCurve<'py>)> {
+    ) -> PyResult<(FCurve<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             data_path,
@@ -66,7 +67,8 @@ pub trait IsAnimDataDrivers<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         driver: &FCurve<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             driver,
@@ -77,7 +79,8 @@ pub trait IsAnimDataDrivers<'py>: BpyStruct<'py> {
     fn from_existing(
         &self,
         src_driver: Option<&FCurve<'py>>,
-    ) -> PyResult<(FCurve<'py>)> {
+    ) -> PyResult<(FCurve<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -92,7 +95,8 @@ pub trait IsAnimDataDrivers<'py>: BpyStruct<'py> {
         &self,
         data_path: &str,
         index: Option<i64>,
-    ) -> PyResult<(Option<FCurve<'py>>)> {
+    ) -> PyResult<(Option<FCurve<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
             data_path,

@@ -140,7 +140,11 @@ pub trait IsVertexWeightEditModifier<'py>: IsModifier<'py> {
         let x = self.bound().getattr("mask_texture")?;
         x.extract()
     }
-    fn set_mask_texture(&self, v: Option<&impl IsTexture<'py>>) -> PyResult<()> {
+    fn set_mask_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsTexture<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("mask_texture", v)
     }
     fn get_mask_tex_use_channel(&self) -> PyResult<VertexWeightEditModifierMaskTexUseChannel> {

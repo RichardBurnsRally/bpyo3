@@ -128,7 +128,8 @@ pub trait IsVertexGroup<'py>: BpyStruct<'py> {
         index: [i64; 1],
         weight: f32,
         type_: VertexGroupAddType,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             index,
@@ -141,7 +142,8 @@ pub trait IsVertexGroup<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         index: [i64; 1],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             index,
@@ -152,7 +154,8 @@ pub trait IsVertexGroup<'py>: BpyStruct<'py> {
     fn weight(
         &self,
         index: i64,
-    ) -> PyResult<(f32)> {
+    ) -> PyResult<(f32)>
+    {
         let py = self.bound().py();
         let args = (
             index,

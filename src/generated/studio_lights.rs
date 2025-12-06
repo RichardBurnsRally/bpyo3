@@ -51,7 +51,8 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
         &self,
         path: &str,
         type_: StudioLightsLoadType,
-    ) -> PyResult<(StudioLight<'py>)> {
+    ) -> PyResult<(StudioLight<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             path,
@@ -63,7 +64,8 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
     fn new(
         &self,
         path: &str,
-    ) -> PyResult<(StudioLight<'py>)> {
+    ) -> PyResult<(StudioLight<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             path,
@@ -74,7 +76,8 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         studio_light: &StudioLight<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             studio_light,
@@ -84,7 +87,8 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
     }
     fn refresh(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

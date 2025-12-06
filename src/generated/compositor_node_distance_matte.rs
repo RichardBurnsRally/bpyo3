@@ -52,7 +52,8 @@ impl<'py> CompositorNodeDistanceMatte<'py> {
 pub trait IsCompositorNodeDistanceMatte<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

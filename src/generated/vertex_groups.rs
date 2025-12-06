@@ -64,7 +64,8 @@ pub trait IsVertexGroups<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: Option<&str>,
-    ) -> PyResult<(VertexGroup<'py>)> {
+    ) -> PyResult<(VertexGroup<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -78,7 +79,8 @@ pub trait IsVertexGroups<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         group: &VertexGroup<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             group,
@@ -88,7 +90,8 @@ pub trait IsVertexGroups<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

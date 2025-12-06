@@ -54,7 +54,11 @@ pub trait IsShaderNodeCustomGroup<'py>: IsShaderNode<'py> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn set_node_tree(&self, v: Option<&impl IsNodeTree<'py>>) -> PyResult<()> {
+    fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsNodeTree<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("node_tree", v)
     }
 }

@@ -50,7 +50,8 @@ pub trait IsBlendDataPaintCurves<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

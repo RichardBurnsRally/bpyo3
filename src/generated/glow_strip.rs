@@ -57,7 +57,11 @@ pub trait IsGlowStrip<'py>: IsEffectStrip<'py> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    fn set_input_1(&self, v: &impl IsStrip<'py>) -> PyResult<()> {
+    fn set_input_1<T>(&self, v: &T) -> PyResult<()>
+    where
+        T: IsStrip<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("input_1", v)
     }
     fn get_threshold(&self) -> PyResult<f32> {

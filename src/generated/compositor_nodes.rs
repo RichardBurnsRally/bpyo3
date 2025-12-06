@@ -48,9 +48,12 @@ impl<'py> IsCompositorNodes<'py> for CompositorNodes<'py> {}
 impl<'py> CompositorNodes<'py> {
 }
 pub trait IsCompositorNodes<'py>: IsNodes<'py> {
-    fn new<A: IsCompositorNode<'py>>(
+    fn new<A>(
         &self,
-    ) -> PyResult<(A)> {
+    ) -> PyResult<(A)>
+    where
+        A: IsCompositorNode<'py>,
+    {
         let py = self.bound().py();
         let args = (
             A::PYTHON_TYPE,

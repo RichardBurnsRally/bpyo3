@@ -52,7 +52,8 @@ impl<'py> CompositorNodeCrop<'py> {
 pub trait IsCompositorNodeCrop<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

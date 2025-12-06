@@ -65,7 +65,8 @@ pub trait IsUDIMTiles<'py>: BpyStruct<'py> {
         &self,
         tile_number: i64,
         label: Option<&str>,
-    ) -> PyResult<(UDIMTile<'py>)> {
+    ) -> PyResult<(UDIMTile<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             tile_number,
@@ -80,7 +81,8 @@ pub trait IsUDIMTiles<'py>: BpyStruct<'py> {
     fn get(
         &self,
         tile_number: i64,
-    ) -> PyResult<(UDIMTile<'py>)> {
+    ) -> PyResult<(UDIMTile<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             tile_number,
@@ -91,7 +93,8 @@ pub trait IsUDIMTiles<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         tile: &UDIMTile<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             tile,

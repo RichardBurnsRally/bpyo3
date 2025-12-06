@@ -52,7 +52,8 @@ pub trait IsNlaStrips<'py>: BpyStruct<'py> {
         name: &str,
         start: i64,
         action: &Action<'py>,
-    ) -> PyResult<(NlaStrip<'py>)> {
+    ) -> PyResult<(NlaStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -65,7 +66,8 @@ pub trait IsNlaStrips<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         strip: &NlaStrip<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             strip,

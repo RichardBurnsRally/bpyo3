@@ -265,7 +265,8 @@ pub trait IsWindowManager<'py>: IsID<'py> {
         &self,
         time_step: f32,
         window: Option<&Window<'py>>,
-    ) -> PyResult<(Timer<'py>)> {
+    ) -> PyResult<(Timer<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             time_step,
@@ -280,7 +281,8 @@ pub trait IsWindowManager<'py>: IsID<'py> {
     fn event_timer_remove(
         &self,
         timer: &Timer<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             timer,
@@ -292,7 +294,8 @@ pub trait IsWindowManager<'py>: IsID<'py> {
         &self,
         min: f32,
         max: f32,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             min,
@@ -304,7 +307,8 @@ pub trait IsWindowManager<'py>: IsID<'py> {
     fn progress_update(
         &self,
         value: f32,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,
@@ -314,7 +318,8 @@ pub trait IsWindowManager<'py>: IsID<'py> {
     }
     fn progress_end(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -323,7 +328,8 @@ pub trait IsWindowManager<'py>: IsID<'py> {
     }
     fn print_undo_steps(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

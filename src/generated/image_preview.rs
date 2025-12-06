@@ -109,7 +109,8 @@ pub trait IsImagePreview<'py>: BpyStruct<'py> {
     }
     fn reload(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

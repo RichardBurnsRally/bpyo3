@@ -65,7 +65,8 @@ pub trait IsAnnotationLayers<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         set_active: Option<bool>,
-    ) -> PyResult<(AnnotationLayer<'py>)> {
+    ) -> PyResult<(AnnotationLayer<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -80,7 +81,8 @@ pub trait IsAnnotationLayers<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         layer: &AnnotationLayer<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer,

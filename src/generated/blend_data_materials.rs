@@ -50,7 +50,8 @@ pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Material<'py>)> {
+    ) -> PyResult<(Material<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -61,7 +62,8 @@ pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
     fn create_gpencil_data(
         &self,
         material: &Material<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             material,
@@ -72,7 +74,8 @@ pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
     fn remove_gpencil_data(
         &self,
         material: &Material<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             material,
@@ -86,7 +89,8 @@ pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             material,
@@ -107,7 +111,8 @@ pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

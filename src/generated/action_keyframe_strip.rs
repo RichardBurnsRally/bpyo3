@@ -56,7 +56,8 @@ pub trait IsActionKeyframeStrip<'py>: IsActionStrip<'py> {
         &self,
         slot: &ActionSlot<'py>,
         ensure: Option<bool>,
-    ) -> PyResult<(ActionChannelbag<'py>)> {
+    ) -> PyResult<(ActionChannelbag<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             slot,
@@ -75,7 +76,8 @@ pub trait IsActionKeyframeStrip<'py>: IsActionStrip<'py> {
         array_index: i64,
         value: f32,
         time: f32,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             slot,

@@ -75,7 +75,8 @@ pub trait IsIDOverrideLibrary<'py>: BpyStruct<'py> {
     }
     fn operations_update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -86,7 +87,8 @@ pub trait IsIDOverrideLibrary<'py>: BpyStruct<'py> {
         &self,
         do_hierarchy: Option<bool>,
         set_system_override: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -103,7 +105,8 @@ pub trait IsIDOverrideLibrary<'py>: BpyStruct<'py> {
     fn destroy(
         &self,
         do_hierarchy: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -121,7 +124,8 @@ pub trait IsIDOverrideLibrary<'py>: BpyStruct<'py> {
         residual_storage: Option<&Collection<'py>>,
         do_hierarchy_enforce: Option<bool>,
         do_whole_hierarchy: Option<bool>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             scene,

@@ -238,7 +238,8 @@ pub trait IsShapeKey<'py>: BpyStruct<'py> {
     }
     fn normals_vertex_get(
         &self,
-    ) -> PyResult<(f32)> {
+    ) -> PyResult<(f32)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -247,7 +248,8 @@ pub trait IsShapeKey<'py>: BpyStruct<'py> {
     }
     fn normals_polygon_get(
         &self,
-    ) -> PyResult<(f32)> {
+    ) -> PyResult<(f32)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -256,7 +258,8 @@ pub trait IsShapeKey<'py>: BpyStruct<'py> {
     }
     fn normals_split_get(
         &self,
-    ) -> PyResult<(f32)> {
+    ) -> PyResult<(f32)>
+    {
         let py = self.bound().py();
         let args = (
         );

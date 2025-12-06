@@ -58,7 +58,8 @@ pub trait IsMovieTrackingObjectTracks<'py>: BpyStruct<'py> {
         &self,
         name: Option<&str>,
         frame: Option<i64>,
-    ) -> PyResult<(MovieTrackingTrack<'py>)> {
+    ) -> PyResult<(MovieTrackingTrack<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );

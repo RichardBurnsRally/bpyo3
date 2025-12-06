@@ -51,7 +51,8 @@ pub trait IsCollectionExports<'py>: BpyStruct<'py> {
         &self,
         type_: AnnotationLayersActiveNote,
         name: Option<&str>,
-    ) -> PyResult<(CollectionExport<'py>)> {
+    ) -> PyResult<(CollectionExport<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             type_,
@@ -66,7 +67,8 @@ pub trait IsCollectionExports<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         exporter: &CollectionExport<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             exporter,
@@ -78,7 +80,8 @@ pub trait IsCollectionExports<'py>: BpyStruct<'py> {
         &self,
         from_index: i64,
         to_index: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             from_index,

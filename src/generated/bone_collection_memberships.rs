@@ -49,7 +49,8 @@ impl<'py> BoneCollectionMemberships<'py> {
 pub trait IsBoneCollectionMemberships<'py>: BpyStruct<'py> {
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

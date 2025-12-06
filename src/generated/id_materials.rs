@@ -50,7 +50,8 @@ pub trait IsIDMaterials<'py>: BpyStruct<'py> {
     fn append(
         &self,
         material: &Material<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             material,
@@ -61,7 +62,8 @@ pub trait IsIDMaterials<'py>: BpyStruct<'py> {
     fn pop(
         &self,
         index: Option<i64>,
-    ) -> PyResult<(Material<'py>)> {
+    ) -> PyResult<(Material<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -74,7 +76,8 @@ pub trait IsIDMaterials<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

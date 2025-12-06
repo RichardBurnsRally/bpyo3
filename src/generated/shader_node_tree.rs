@@ -56,7 +56,8 @@ pub trait IsShaderNodeTree<'py>: IsNodeTree<'py> {
     fn get_output_node(
         &self,
         target: ShaderNodeTreeGetOutputNodeTarget,
-    ) -> PyResult<(SomeShaderNode<'py>)> {
+    ) -> PyResult<(SomeShaderNode<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             target,

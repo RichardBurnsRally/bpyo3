@@ -416,7 +416,11 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn set_parent(&self, v: Option<&impl IsNode<'py>>) -> PyResult<()> {
+    fn set_parent<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsNode<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("parent", v)
     }
     fn get_warning_propagation(&self) -> PyResult<NodeWarningPropagation> {
@@ -563,7 +567,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)> {
+    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -577,7 +582,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     fn socket_value_update(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -585,10 +591,14 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("socket_value_update", args, None)?;
         Ok(())
     }
-    fn poll_instance<T0: IsNodeTree<'py> + IntoPyObject<'py>>(
+    fn poll_instance<T0>(
         &self,
         node_tree: &T0,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    where
+        T0: IsNodeTree<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             node_tree,
@@ -598,7 +608,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -608,7 +619,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     fn insert_link(
         &self,
         link: &NodeLink<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             link,
@@ -619,7 +631,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     fn init(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -627,10 +640,14 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("init", args, None)?;
         Ok(())
     }
-    fn copy<T0: IsNode<'py> + IntoPyObject<'py>>(
+    fn copy<T0>(
         &self,
         node: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNode<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             node,
@@ -640,7 +657,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     }
     fn free(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -651,7 +669,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -664,7 +683,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -675,7 +695,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     }
     fn draw_label(
         &self,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -684,7 +705,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     }
     fn debug_zone_body_lazy_function_graph(
         &self,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -693,7 +715,8 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     }
     fn debug_zone_lazy_function_graph(
         &self,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );

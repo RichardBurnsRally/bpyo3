@@ -527,7 +527,8 @@ pub trait IsImage<'py>: IsID<'py> {
         filepath: &str,
         scene: Option<&Scene<'py>>,
         quality: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             filepath,
@@ -547,7 +548,8 @@ pub trait IsImage<'py>: IsID<'py> {
         filepath: Option<&str>,
         quality: Option<i64>,
         save_copy: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -568,7 +570,8 @@ pub trait IsImage<'py>: IsID<'py> {
         &self,
         data: Option<&str>,
         data_len: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -585,7 +588,8 @@ pub trait IsImage<'py>: IsID<'py> {
     fn unpack(
         &self,
         method: Option<UnpackMethodItems>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -598,7 +602,8 @@ pub trait IsImage<'py>: IsID<'py> {
     }
     fn reload(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -607,7 +612,8 @@ pub trait IsImage<'py>: IsID<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -620,7 +626,8 @@ pub trait IsImage<'py>: IsID<'py> {
         height: i64,
         frame: Option<i64>,
         tile_index: Option<i64>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             width,
@@ -641,7 +648,8 @@ pub trait IsImage<'py>: IsID<'py> {
         frame: Option<i64>,
         layer_index: Option<i64>,
         pass_index: Option<i64>,
-    ) -> PyResult<(i64)> {
+    ) -> PyResult<(i64)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -663,7 +671,8 @@ pub trait IsImage<'py>: IsID<'py> {
         frame: Option<i64>,
         layer_index: Option<i64>,
         pass_index: Option<i64>,
-    ) -> PyResult<(i64)> {
+    ) -> PyResult<(i64)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -682,7 +691,8 @@ pub trait IsImage<'py>: IsID<'py> {
     }
     fn gl_free(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -692,7 +702,8 @@ pub trait IsImage<'py>: IsID<'py> {
     fn filepath_from_user(
         &self,
         image_user: Option<&ImageUser<'py>>,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -705,7 +716,8 @@ pub trait IsImage<'py>: IsID<'py> {
     }
     fn buffers_free(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

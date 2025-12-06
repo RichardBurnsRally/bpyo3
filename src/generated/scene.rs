@@ -625,7 +625,11 @@ pub trait IsScene<'py>: IsID<'py> {
         let x = self.bound().getattr("compositing_node_group")?;
         x.extract()
     }
-    fn set_compositing_node_group(&self, v: Option<&impl IsNodeTree<'py>>) -> PyResult<()> {
+    fn set_compositing_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsNodeTree<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("compositing_node_group", v)
     }
     fn get_use_nodes(&self) -> PyResult<bool> {
@@ -835,7 +839,8 @@ pub trait IsScene<'py>: IsID<'py> {
     fn statistics(
         &self,
         view_layer: &ViewLayer<'py>,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
             view_layer,
@@ -847,7 +852,8 @@ pub trait IsScene<'py>: IsID<'py> {
         &self,
         frame: i64,
         subframe: Option<f32>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             frame,
@@ -862,7 +868,8 @@ pub trait IsScene<'py>: IsID<'py> {
     fn uvedit_aspect(
         &self,
         object: &Object<'py>,
-    ) -> PyResult<([f32; 2])> {
+    ) -> PyResult<([f32; 2])>
+    {
         let py = self.bound().py();
         let args = (
             object,
@@ -876,7 +883,8 @@ pub trait IsScene<'py>: IsID<'py> {
         origin: [f32; 3],
         direction: [f32; 3],
         distance: Option<f32>,
-    ) -> PyResult<(bool, [f32; 3], [f32; 3], i64, Object<'py>, [[f32; 4]; 4])> {
+    ) -> PyResult<(bool, [f32; 3], [f32; 3], i64, Object<'py>, [[f32; 4]; 4])>
+    {
         let py = self.bound().py();
         let args = (
             depsgraph,
@@ -892,7 +900,8 @@ pub trait IsScene<'py>: IsID<'py> {
     }
     fn sequence_editor_create(
         &self,
-    ) -> PyResult<(SequenceEditor<'py>)> {
+    ) -> PyResult<(SequenceEditor<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -901,7 +910,8 @@ pub trait IsScene<'py>: IsID<'py> {
     }
     fn sequence_editor_clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

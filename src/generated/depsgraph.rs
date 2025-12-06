@@ -86,7 +86,8 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
     fn debug_relations_graphviz(
         &self,
         filepath: Option<&str>,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -101,7 +102,8 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
         &self,
         filepath: &str,
         output_filepath: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             filepath,
@@ -112,7 +114,8 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
     }
     fn debug_tag_update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -121,7 +124,8 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
     }
     fn debug_stats(
         &self,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -130,17 +134,22 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
-    fn id_eval_get<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn id_eval_get<T0>(
         &self,
         id: &T0,
-    ) -> PyResult<(SomeID<'py>)> {
+    ) -> PyResult<(SomeID<'py>)>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             id,
@@ -151,7 +160,8 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
     fn id_type_updated(
         &self,
         id_type: IdTypeItems,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             id_type,

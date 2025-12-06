@@ -50,7 +50,8 @@ pub trait IsXrUserPaths<'py>: BpyStruct<'py> {
     fn new(
         &self,
         path: &str,
-    ) -> PyResult<(XrUserPath<'py>)> {
+    ) -> PyResult<(XrUserPath<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             path,
@@ -61,7 +62,8 @@ pub trait IsXrUserPaths<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         user_path: &XrUserPath<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             user_path,
@@ -72,7 +74,8 @@ pub trait IsXrUserPaths<'py>: BpyStruct<'py> {
     fn find(
         &self,
         path: &str,
-    ) -> PyResult<(XrUserPath<'py>)> {
+    ) -> PyResult<(XrUserPath<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             path,

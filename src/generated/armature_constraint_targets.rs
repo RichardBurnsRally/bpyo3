@@ -49,7 +49,8 @@ impl<'py> ArmatureConstraintTargets<'py> {
 pub trait IsArmatureConstraintTargets<'py>: BpyStruct<'py> {
     fn new(
         &self,
-    ) -> PyResult<(ConstraintTargetBone<'py>)> {
+    ) -> PyResult<(ConstraintTargetBone<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -59,7 +60,8 @@ pub trait IsArmatureConstraintTargets<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         target: &ConstraintTargetBone<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             target,
@@ -69,7 +71,8 @@ pub trait IsArmatureConstraintTargets<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -57,7 +57,8 @@ pub trait IsArmatureEditBones<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(EditBone<'py>)> {
+    ) -> PyResult<(EditBone<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -68,7 +69,8 @@ pub trait IsArmatureEditBones<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         bone: &EditBone<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             bone,

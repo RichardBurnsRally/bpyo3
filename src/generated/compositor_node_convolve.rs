@@ -52,7 +52,8 @@ impl<'py> CompositorNodeConvolve<'py> {
 pub trait IsCompositorNodeConvolve<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

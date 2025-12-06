@@ -50,7 +50,8 @@ pub trait IsColorRampElements<'py>: BpyStruct<'py> {
     fn new(
         &self,
         position: f32,
-    ) -> PyResult<(ColorRampElement<'py>)> {
+    ) -> PyResult<(ColorRampElement<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             position,
@@ -61,7 +62,8 @@ pub trait IsColorRampElements<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         element: &ColorRampElement<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             element,

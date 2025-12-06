@@ -52,7 +52,8 @@ impl<'py> CompositorNodeDespeckle<'py> {
 pub trait IsCompositorNodeDespeckle<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

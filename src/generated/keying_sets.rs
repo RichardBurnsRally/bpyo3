@@ -65,7 +65,8 @@ pub trait IsKeyingSets<'py>: BpyStruct<'py> {
         &self,
         idname: Option<&str>,
         name: Option<&str>,
-    ) -> PyResult<(KeyingSet<'py>)> {
+    ) -> PyResult<(KeyingSet<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -51,7 +51,8 @@ pub trait IsXrActionMapBindings<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         replace_existing: bool,
-    ) -> PyResult<(XrActionMapBinding<'py>)> {
+    ) -> PyResult<(XrActionMapBinding<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -63,7 +64,8 @@ pub trait IsXrActionMapBindings<'py>: BpyStruct<'py> {
     fn new_from_binding(
         &self,
         binding: &XrActionMapBinding<'py>,
-    ) -> PyResult<(XrActionMapBinding<'py>)> {
+    ) -> PyResult<(XrActionMapBinding<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             binding,
@@ -74,7 +76,8 @@ pub trait IsXrActionMapBindings<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         binding: &XrActionMapBinding<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             binding,
@@ -85,7 +88,8 @@ pub trait IsXrActionMapBindings<'py>: BpyStruct<'py> {
     fn find(
         &self,
         name: &str,
-    ) -> PyResult<(XrActionMapBinding<'py>)> {
+    ) -> PyResult<(XrActionMapBinding<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,

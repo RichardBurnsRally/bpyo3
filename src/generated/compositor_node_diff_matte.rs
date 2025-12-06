@@ -52,7 +52,8 @@ impl<'py> CompositorNodeDiffMatte<'py> {
 pub trait IsCompositorNodeDiffMatte<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

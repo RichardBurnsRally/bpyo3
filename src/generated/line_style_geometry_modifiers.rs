@@ -51,7 +51,8 @@ pub trait IsLineStyleGeometryModifiers<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         type_: LinestyleGeometryModifierTypeItems,
-    ) -> PyResult<(SomeLineStyleGeometryModifier<'py>)> {
+    ) -> PyResult<(SomeLineStyleGeometryModifier<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -60,10 +61,14 @@ pub trait IsLineStyleGeometryModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsLineStyleGeometryModifier<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         modifier: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsLineStyleGeometryModifier<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             modifier,

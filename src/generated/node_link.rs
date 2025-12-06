@@ -167,7 +167,8 @@ pub trait IsNodeLink<'py>: BpyStruct<'py> {
     fn swap_multi_input_sort_id(
         &self,
         other: &NodeLink<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             other,

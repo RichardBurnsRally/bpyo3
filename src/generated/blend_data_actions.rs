@@ -50,7 +50,8 @@ pub trait IsBlendDataActions<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Action<'py>)> {
+    ) -> PyResult<(Action<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -64,7 +65,8 @@ pub trait IsBlendDataActions<'py>: BpyStruct<'py> {
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             action,
@@ -85,7 +87,8 @@ pub trait IsBlendDataActions<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

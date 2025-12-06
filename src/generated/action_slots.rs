@@ -58,7 +58,8 @@ pub trait IsActionSlots<'py>: BpyStruct<'py> {
         &self,
         id_type: IdTypeItems,
         name: &str,
-    ) -> PyResult<(ActionSlot<'py>)> {
+    ) -> PyResult<(ActionSlot<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             id_type,
@@ -70,7 +71,8 @@ pub trait IsActionSlots<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         action_slot: &ActionSlot<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             action_slot,

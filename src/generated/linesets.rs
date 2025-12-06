@@ -61,7 +61,8 @@ pub trait IsLinesets<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(FreestyleLineSet<'py>)> {
+    ) -> PyResult<(FreestyleLineSet<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -72,7 +73,8 @@ pub trait IsLinesets<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         lineset: &FreestyleLineSet<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             lineset,

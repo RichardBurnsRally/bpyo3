@@ -47,11 +47,15 @@ impl<'py> IsBlendDataObjects<'py> for BlendDataObjects<'py> {}
 impl<'py> BlendDataObjects<'py> {
 }
 pub trait IsBlendDataObjects<'py>: BpyStruct<'py> {
-    fn new<T0: IsID<'py> + IntoPyObject<'py>>(
+    fn new<T0>(
         &self,
         name: &str,
         object_data: Option<&T0>,
-    ) -> PyResult<(Object<'py>)> {
+    ) -> PyResult<(Object<'py>)>
+    where
+        T0: IsID<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -66,7 +70,8 @@ pub trait IsBlendDataObjects<'py>: BpyStruct<'py> {
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             object,
@@ -87,7 +92,8 @@ pub trait IsBlendDataObjects<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

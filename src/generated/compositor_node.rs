@@ -51,7 +51,8 @@ impl<'py> CompositorNode<'py> {
 pub trait IsCompositorNode<'py>: IsNodeInternal<'py> {
     fn tag_need_exec(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -60,7 +61,8 @@ pub trait IsCompositorNode<'py>: IsNodeInternal<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

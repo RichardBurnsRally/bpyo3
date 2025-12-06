@@ -201,7 +201,8 @@ pub trait IsMovieStrip<'py>: IsStrip<'py> {
     }
     fn reload_if_needed(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -210,7 +211,8 @@ pub trait IsMovieStrip<'py>: IsStrip<'py> {
     }
     fn metadata(
         &self,
-    ) -> PyResult<(IDPropertyWrapPtr<'py>)> {
+    ) -> PyResult<(IDPropertyWrapPtr<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );

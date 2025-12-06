@@ -57,7 +57,8 @@ pub trait IsCurveSplines<'py>: BpyStruct<'py> {
     fn new(
         &self,
         type_: CurveSplinesNewType,
-    ) -> PyResult<(Spline<'py>)> {
+    ) -> PyResult<(Spline<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             type_,
@@ -68,7 +69,8 @@ pub trait IsCurveSplines<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         spline: &Spline<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             spline,
@@ -78,7 +80,8 @@ pub trait IsCurveSplines<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

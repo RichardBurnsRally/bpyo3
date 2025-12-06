@@ -269,7 +269,8 @@ pub trait IsArmature<'py>: IsID<'py> {
     fn transform(
         &self,
         matrix: [[f32; 4]; 4],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             matrix,

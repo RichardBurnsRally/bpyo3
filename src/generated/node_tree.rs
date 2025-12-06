@@ -207,7 +207,8 @@ pub trait IsNodeTree<'py>: IsID<'py> {
     fn interface_update(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -215,10 +216,14 @@ pub trait IsNodeTree<'py>: IsID<'py> {
         let result = self.bound().call_method("interface_update", args, None)?;
         Ok(())
     }
-    fn contains_tree<T0: IsNodeTree<'py> + IntoPyObject<'py>>(
+    fn contains_tree<T0>(
         &self,
         sub_tree: &T0,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    where
+        T0: IsNodeTree<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             sub_tree,
@@ -228,7 +233,8 @@ pub trait IsNodeTree<'py>: IsID<'py> {
     }
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -237,7 +243,8 @@ pub trait IsNodeTree<'py>: IsID<'py> {
     }
     fn debug_lazy_function_graph(
         &self,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );

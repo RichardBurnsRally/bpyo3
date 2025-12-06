@@ -78,7 +78,8 @@ pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
     fn poll(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -90,7 +91,8 @@ pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         ks: &KeyingSet<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -104,7 +106,8 @@ pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
         context: &Context<'py>,
         ks: &KeyingSet<'py>,
         data: &AnyType<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,

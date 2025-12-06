@@ -224,7 +224,8 @@ pub trait IsLattice<'py>: IsID<'py> {
         &self,
         matrix: [[f32; 4]; 4],
         shape_keys: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             matrix,
@@ -238,7 +239,8 @@ pub trait IsLattice<'py>: IsID<'py> {
     }
     fn update_gpu_tag(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -249,7 +251,8 @@ pub trait IsLattice<'py>: IsID<'py> {
         &self,
         lattice: Option<&Lattice<'py>>,
         threshold: Option<f32>,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );

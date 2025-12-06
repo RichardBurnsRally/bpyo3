@@ -341,7 +341,8 @@ pub trait IsWorld<'py>: IsID<'py> {
     }
     fn inline_shader_nodes(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

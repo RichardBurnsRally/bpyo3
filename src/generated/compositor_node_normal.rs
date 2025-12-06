@@ -52,7 +52,8 @@ impl<'py> CompositorNodeNormal<'py> {
 pub trait IsCompositorNodeNormal<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

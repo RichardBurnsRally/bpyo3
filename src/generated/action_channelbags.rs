@@ -50,7 +50,8 @@ pub trait IsActionChannelbags<'py>: BpyStruct<'py> {
     fn new(
         &self,
         slot: &ActionSlot<'py>,
-    ) -> PyResult<(ActionChannelbag<'py>)> {
+    ) -> PyResult<(ActionChannelbag<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             slot,
@@ -61,7 +62,8 @@ pub trait IsActionChannelbags<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         channelbag: &ActionChannelbag<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             channelbag,

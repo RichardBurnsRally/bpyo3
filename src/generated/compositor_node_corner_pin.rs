@@ -52,7 +52,8 @@ impl<'py> CompositorNodeCornerPin<'py> {
 pub trait IsCompositorNodeCornerPin<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

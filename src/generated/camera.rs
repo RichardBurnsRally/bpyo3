@@ -1143,7 +1143,8 @@ pub trait IsCamera<'py>: IsID<'py> {
     fn view_frame(
         &self,
         scene: Option<&Scene<'py>>,
-    ) -> PyResult<([f32; 3], [f32; 3], [f32; 3], [f32; 3])> {
+    ) -> PyResult<([f32; 3], [f32; 3], [f32; 3], [f32; 3])>
+    {
         let py = self.bound().py();
         let args = (
         );

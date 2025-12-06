@@ -53,14 +53,19 @@ pub trait IsNodeTreeInterfaceSocketTexture<'py>: IsNodeTreeInterfaceSocket<'py> 
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: Option<&impl IsTexture<'py>>) -> PyResult<()> {
+    fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsTexture<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("default_value", v)
     }
     fn draw(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             context,
@@ -69,12 +74,18 @@ pub trait IsNodeTreeInterfaceSocketTexture<'py>: IsNodeTreeInterfaceSocket<'py> 
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn init_socket<T0: IsNode<'py> + IntoPyObject<'py>, T1: IsNodeSocket<'py> + IntoPyObject<'py>>(
+    fn init_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,
         data_path: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNode<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+        T1: IsNodeSocket<'py>,
+        for<'a> &'a T1: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             node,
@@ -84,11 +95,17 @@ pub trait IsNodeTreeInterfaceSocketTexture<'py>: IsNodeTreeInterfaceSocket<'py> 
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
-    fn from_socket<T0: IsNode<'py> + IntoPyObject<'py>, T1: IsNodeSocket<'py> + IntoPyObject<'py>>(
+    fn from_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNode<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+        T1: IsNodeSocket<'py>,
+        for<'a> &'a T1: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             node,

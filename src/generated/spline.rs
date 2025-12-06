@@ -422,7 +422,8 @@ pub trait IsSpline<'py>: BpyStruct<'py> {
     fn calc_length(
         &self,
         resolution: Option<i64>,
-    ) -> PyResult<(f32)> {
+    ) -> PyResult<(f32)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -436,7 +437,8 @@ pub trait IsSpline<'py>: BpyStruct<'py> {
     fn valid_message(
         &self,
         direction: i64,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
             direction,

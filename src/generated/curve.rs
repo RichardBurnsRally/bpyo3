@@ -699,7 +699,8 @@ pub trait IsCurve<'py>: IsID<'py> {
         &self,
         matrix: [[f32; 4]; 4],
         shape_keys: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             matrix,
@@ -713,7 +714,8 @@ pub trait IsCurve<'py>: IsID<'py> {
     }
     fn validate_material_indices(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -722,7 +724,8 @@ pub trait IsCurve<'py>: IsID<'py> {
     }
     fn update_gpu_tag(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

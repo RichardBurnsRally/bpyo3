@@ -62,7 +62,11 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&impl IsNodeTreeInterfaceItem<'py>>) -> PyResult<()> {
+    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsNodeTreeInterfaceItem<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("active", v)
     }
     fn new_socket(
@@ -72,7 +76,8 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         in_out: Option<NodeTreeInterfaceNewSocketInOut>,
         socket_type: Option<AnnotationLayersActiveNote>,
         parent: Option<&NodeTreeInterfacePanel<'py>>,
-    ) -> PyResult<(SomeNodeTreeInterfaceSocket<'py>)> {
+    ) -> PyResult<(SomeNodeTreeInterfaceSocket<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -98,7 +103,8 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         name: &str,
         description: Option<&str>,
         default_closed: Option<bool>,
-    ) -> PyResult<(NodeTreeInterfacePanel<'py>)> {
+    ) -> PyResult<(NodeTreeInterfacePanel<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -113,10 +119,14 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_panel", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn copy<T0: IsNodeTreeInterfaceItem<'py> + IntoPyObject<'py>>(
+    fn copy<T0>(
         &self,
         item: &T0,
-    ) -> PyResult<(SomeNodeTreeInterfaceItem<'py>)> {
+    ) -> PyResult<(SomeNodeTreeInterfaceItem<'py>)>
+    where
+        T0: IsNodeTreeInterfaceItem<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -124,11 +134,15 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("copy", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsNodeTreeInterfaceItem<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         item: &T0,
         move_content_to_parent: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNodeTreeInterfaceItem<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -142,18 +156,23 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn move_<T0: IsNodeTreeInterfaceItem<'py> + IntoPyObject<'py>>(
+    fn move_<T0>(
         &self,
         item: &T0,
         to_position: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNodeTreeInterfaceItem<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -162,12 +181,16 @@ pub trait IsNodeTreeInterface<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
-    fn move_to_parent<T0: IsNodeTreeInterfaceItem<'py> + IntoPyObject<'py>>(
+    fn move_to_parent<T0>(
         &self,
         item: &T0,
         parent: &NodeTreeInterfacePanel<'py>,
         to_position: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNodeTreeInterfaceItem<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             item,

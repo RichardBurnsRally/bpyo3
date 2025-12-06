@@ -50,7 +50,8 @@ pub trait IsNodeMenuSwitchItems<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(NodeEnumItem<'py>)> {
+    ) -> PyResult<(NodeEnumItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -61,7 +62,8 @@ pub trait IsNodeMenuSwitchItems<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         item: &NodeEnumItem<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -71,7 +73,8 @@ pub trait IsNodeMenuSwitchItems<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -82,7 +85,8 @@ pub trait IsNodeMenuSwitchItems<'py>: BpyStruct<'py> {
         &self,
         from_index: i64,
         to_index: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             from_index,

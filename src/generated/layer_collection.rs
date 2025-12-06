@@ -193,7 +193,8 @@ pub trait IsLayerCollection<'py>: BpyStruct<'py> {
     }
     fn visible_get(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -202,7 +203,8 @@ pub trait IsLayerCollection<'py>: BpyStruct<'py> {
     }
     fn has_objects(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -212,7 +214,8 @@ pub trait IsLayerCollection<'py>: BpyStruct<'py> {
     fn has_selected_objects(
         &self,
         view_layer: &ViewLayer<'py>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             view_layer,

@@ -51,7 +51,8 @@ pub trait IsCurveMapPoints<'py>: BpyStruct<'py> {
         &self,
         position: f32,
         value: f32,
-    ) -> PyResult<(CurveMapPoint<'py>)> {
+    ) -> PyResult<(CurveMapPoint<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             position,
@@ -63,7 +64,8 @@ pub trait IsCurveMapPoints<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         point: &CurveMapPoint<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             point,

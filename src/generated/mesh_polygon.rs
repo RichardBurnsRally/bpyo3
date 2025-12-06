@@ -271,7 +271,8 @@ pub trait IsMeshPolygon<'py>: BpyStruct<'py> {
     }
     fn flip(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -51,7 +51,8 @@ pub trait IsNodeGeometryForeachGeometryElementInputItems<'py>: BpyStruct<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(ForeachGeometryElementInputItem<'py>)> {
+    ) -> PyResult<(ForeachGeometryElementInputItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             socket_type,
@@ -63,7 +64,8 @@ pub trait IsNodeGeometryForeachGeometryElementInputItems<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         item: &ForeachGeometryElementInputItem<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -73,7 +75,8 @@ pub trait IsNodeGeometryForeachGeometryElementInputItems<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -84,7 +87,8 @@ pub trait IsNodeGeometryForeachGeometryElementInputItems<'py>: BpyStruct<'py> {
         &self,
         from_index: i64,
         to_index: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             from_index,

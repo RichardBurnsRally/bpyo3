@@ -165,7 +165,8 @@ pub trait IsLibrary<'py>: IsID<'py> {
     }
     fn reload(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

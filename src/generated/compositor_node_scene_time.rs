@@ -52,7 +52,8 @@ impl<'py> CompositorNodeSceneTime<'py> {
 pub trait IsCompositorNodeSceneTime<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

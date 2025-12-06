@@ -64,7 +64,8 @@ pub trait IsRenderViews<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(SceneRenderView<'py>)> {
+    ) -> PyResult<(SceneRenderView<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -75,7 +76,8 @@ pub trait IsRenderViews<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         view: &SceneRenderView<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             view,

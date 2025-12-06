@@ -51,13 +51,18 @@ pub trait IsFCurveModifiers<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&impl IsFModifier<'py>>) -> PyResult<()> {
+    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsFModifier<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("active", v)
     }
     fn new(
         &self,
         type_: FmodifierTypeItems,
-    ) -> PyResult<(SomeFModifier<'py>)> {
+    ) -> PyResult<(SomeFModifier<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             type_,
@@ -65,10 +70,14 @@ pub trait IsFCurveModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsFModifier<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         modifier: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsFModifier<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             modifier,

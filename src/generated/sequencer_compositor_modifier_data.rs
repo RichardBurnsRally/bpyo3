@@ -52,7 +52,11 @@ pub trait IsSequencerCompositorModifierData<'py>: IsStripModifier<'py> {
         let x = self.bound().getattr("node_group")?;
         x.extract()
     }
-    fn set_node_group(&self, v: Option<&impl IsNodeTree<'py>>) -> PyResult<()> {
+    fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsNodeTree<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("node_group", v)
     }
     fn get_open_mask_input_panel(&self) -> PyResult<bool> {

@@ -57,14 +57,22 @@ pub trait IsColorMixStrip<'py>: IsEffectStrip<'py> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    fn set_input_1(&self, v: &impl IsStrip<'py>) -> PyResult<()> {
+    fn set_input_1<T>(&self, v: &T) -> PyResult<()>
+    where
+        T: IsStrip<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("input_1", v)
     }
     fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_2")?;
         x.extract()
     }
-    fn set_input_2(&self, v: &impl IsStrip<'py>) -> PyResult<()> {
+    fn set_input_2<T>(&self, v: &T) -> PyResult<()>
+    where
+        T: IsStrip<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("input_2", v)
     }
     fn get_blend_effect(&self) -> PyResult<ColorMixStripBlendEffect> {

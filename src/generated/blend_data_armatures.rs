@@ -50,7 +50,8 @@ pub trait IsBlendDataArmatures<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Armature<'py>)> {
+    ) -> PyResult<(Armature<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -64,7 +65,8 @@ pub trait IsBlendDataArmatures<'py>: BpyStruct<'py> {
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             armature,
@@ -85,7 +87,8 @@ pub trait IsBlendDataArmatures<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

@@ -51,7 +51,8 @@ pub trait IsBlendDataFonts<'py>: BpyStruct<'py> {
         &self,
         filepath: &str,
         check_existing: Option<bool>,
-    ) -> PyResult<(VectorFont<'py>)> {
+    ) -> PyResult<(VectorFont<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             filepath,
@@ -69,7 +70,8 @@ pub trait IsBlendDataFonts<'py>: BpyStruct<'py> {
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             vfont,
@@ -90,7 +92,8 @@ pub trait IsBlendDataFonts<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

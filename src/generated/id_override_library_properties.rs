@@ -50,7 +50,8 @@ pub trait IsIDOverrideLibraryProperties<'py>: BpyStruct<'py> {
     fn add(
         &self,
         rna_path: &str,
-    ) -> PyResult<(IDOverrideLibraryProperty<'py>)> {
+    ) -> PyResult<(IDOverrideLibraryProperty<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             rna_path,
@@ -61,7 +62,8 @@ pub trait IsIDOverrideLibraryProperties<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         property: &IDOverrideLibraryProperty<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             property,

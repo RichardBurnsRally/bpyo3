@@ -50,7 +50,8 @@ pub trait IsGizmos<'py>: BpyStruct<'py> {
     fn new(
         &self,
         type_: &str,
-    ) -> PyResult<(Gizmo<'py>)> {
+    ) -> PyResult<(Gizmo<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             type_,
@@ -61,7 +62,8 @@ pub trait IsGizmos<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         gizmo: &Gizmo<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             gizmo,
@@ -71,7 +73,8 @@ pub trait IsGizmos<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

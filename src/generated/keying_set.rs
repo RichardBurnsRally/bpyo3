@@ -210,7 +210,8 @@ pub trait IsKeyingSet<'py>: BpyStruct<'py> {
     }
     fn refresh(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

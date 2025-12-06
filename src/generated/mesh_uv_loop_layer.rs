@@ -168,7 +168,8 @@ pub trait IsMeshUVLoopLayer<'py>: BpyStruct<'py> {
     }
     fn pin_ensure(
         &self,
-    ) -> PyResult<(BoolAttribute<'py>)> {
+    ) -> PyResult<(BoolAttribute<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );

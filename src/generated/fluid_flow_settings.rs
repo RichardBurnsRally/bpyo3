@@ -226,7 +226,11 @@ pub trait IsFluidFlowSettings<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("noise_texture")?;
         x.extract()
     }
-    fn set_noise_texture(&self, v: Option<&impl IsTexture<'py>>) -> PyResult<()> {
+    fn set_noise_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsTexture<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("noise_texture", v)
     }
     fn get_texture_size(&self) -> PyResult<f32> {

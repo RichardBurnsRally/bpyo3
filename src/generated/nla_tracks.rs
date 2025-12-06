@@ -57,7 +57,8 @@ pub trait IsNlaTracks<'py>: BpyStruct<'py> {
     fn new(
         &self,
         prev: Option<&NlaTrack<'py>>,
-    ) -> PyResult<(NlaTrack<'py>)> {
+    ) -> PyResult<(NlaTrack<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -71,7 +72,8 @@ pub trait IsNlaTracks<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         track: &NlaTrack<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             track,

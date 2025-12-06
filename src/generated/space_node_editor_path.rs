@@ -53,17 +53,22 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn start<T0: IsNodeTree<'py> + IntoPyObject<'py>>(
+    fn start<T0>(
         &self,
         node_tree: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNodeTree<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             node_tree,
@@ -71,11 +76,17 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("start", args, None)?;
         Ok(())
     }
-    fn append<T0: IsNodeTree<'py> + IntoPyObject<'py>, T1: IsNode<'py> + IntoPyObject<'py>>(
+    fn append<T0, T1>(
         &self,
         node_tree: &T0,
         node: Option<&T1>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsNodeTree<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+        T1: IsNode<'py>,
+        for<'a> &'a T1: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             node_tree,
@@ -89,7 +100,8 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
     }
     fn pop(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

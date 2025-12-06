@@ -52,7 +52,8 @@ impl<'py> CompositorNodeDoubleEdgeMask<'py> {
 pub trait IsCompositorNodeDoubleEdgeMask<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -52,7 +52,8 @@ impl<'py> CompositorNodeKuwahara<'py> {
 pub trait IsCompositorNodeKuwahara<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -182,7 +182,8 @@ pub trait IsActionSlot<'py>: BpyStruct<'py> {
     }
     fn users(
         &self,
-    ) -> PyResult<(BpyPropCollection<'py, SomeID<'py>>)> {
+    ) -> PyResult<(BpyPropCollection<'py, SomeID<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -191,7 +192,8 @@ pub trait IsActionSlot<'py>: BpyStruct<'py> {
     }
     fn duplicate(
         &self,
-    ) -> PyResult<(ActionSlot<'py>)> {
+    ) -> PyResult<(ActionSlot<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );

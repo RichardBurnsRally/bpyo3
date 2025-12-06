@@ -51,14 +51,19 @@ pub trait IsStripModifiers<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&impl IsStripModifier<'py>>) -> PyResult<()> {
+    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsStripModifier<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("active", v)
     }
     fn new(
         &self,
         name: &str,
         type_: StripModifierTypeItems,
-    ) -> PyResult<(SomeStripModifier<'py>)> {
+    ) -> PyResult<(SomeStripModifier<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -67,10 +72,14 @@ pub trait IsStripModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsStripModifier<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         modifier: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsStripModifier<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             modifier,
@@ -80,7 +89,8 @@ pub trait IsStripModifiers<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -123,7 +123,11 @@ pub trait IsDriverTarget<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    fn set_id(&self, v: Option<&impl IsID<'py>>) -> PyResult<()> {
+    fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsID<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("id", v)
     }
     fn get_id_type(&self) -> PyResult<IdTypeItems> {

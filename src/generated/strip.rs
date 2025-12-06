@@ -484,7 +484,8 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)> {
+    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -498,7 +499,8 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     fn strip_elem_from_frame(
         &self,
         frame: i64,
-    ) -> PyResult<(StripElement<'py>)> {
+    ) -> PyResult<(StripElement<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             frame,
@@ -506,10 +508,14 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("strip_elem_from_frame", args, None)?;
         Ok(result.extract()?)
     }
-    fn swap<T0: IsStrip<'py> + IntoPyObject<'py>>(
+    fn swap<T0>(
         &self,
         other: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsStrip<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             other,
@@ -517,10 +523,14 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("swap", args, None)?;
         Ok(())
     }
-    fn move_to_meta<T0: IsStrip<'py> + IntoPyObject<'py>>(
+    fn move_to_meta<T0>(
         &self,
         meta_sequence: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsStrip<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             meta_sequence,
@@ -530,7 +540,8 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     }
     fn parent_meta(
         &self,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -540,7 +551,8 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     fn invalidate_cache(
         &self,
         type_: StripInvalidateCacheType,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             type_,
@@ -553,7 +565,8 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         frame: i64,
         split_method: StripSplitSplitMethod,
         ignore_connections: Option<bool>,
-    ) -> PyResult<(SomeStrip<'py>)> {
+    ) -> PyResult<(SomeStrip<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             frame,

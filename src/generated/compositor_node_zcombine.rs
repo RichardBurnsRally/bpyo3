@@ -52,7 +52,8 @@ impl<'py> CompositorNodeZcombine<'py> {
 pub trait IsCompositorNodeZcombine<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

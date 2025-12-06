@@ -50,7 +50,8 @@ pub trait IsSplinePoints<'py>: BpyStruct<'py> {
     fn add(
         &self,
         count: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             count,

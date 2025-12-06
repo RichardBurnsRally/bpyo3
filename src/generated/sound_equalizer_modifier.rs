@@ -56,7 +56,8 @@ pub trait IsSoundEqualizerModifier<'py>: IsStripModifier<'py> {
         &self,
         min_freq: f32,
         max_freq: f32,
-    ) -> PyResult<(EQCurveMappingData<'py>)> {
+    ) -> PyResult<(EQCurveMappingData<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             min_freq,
@@ -67,7 +68,8 @@ pub trait IsSoundEqualizerModifier<'py>: IsStripModifier<'py> {
     }
     fn clear_soundeqs(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

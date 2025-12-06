@@ -50,7 +50,8 @@ pub trait IsGreasePencilFrames<'py>: BpyStruct<'py> {
     fn new(
         &self,
         frame_number: i64,
-    ) -> PyResult<(GreasePencilFrame<'py>)> {
+    ) -> PyResult<(GreasePencilFrame<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             frame_number,
@@ -61,7 +62,8 @@ pub trait IsGreasePencilFrames<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         frame_number: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             frame_number,
@@ -74,7 +76,8 @@ pub trait IsGreasePencilFrames<'py>: BpyStruct<'py> {
         from_frame_number: i64,
         to_frame_number: i64,
         instance_drawing: Option<bool>,
-    ) -> PyResult<(GreasePencilFrame<'py>)> {
+    ) -> PyResult<(GreasePencilFrame<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             from_frame_number,
@@ -91,7 +94,8 @@ pub trait IsGreasePencilFrames<'py>: BpyStruct<'py> {
         &self,
         from_frame_number: i64,
         to_frame_number: i64,
-    ) -> PyResult<(GreasePencilFrame<'py>)> {
+    ) -> PyResult<(GreasePencilFrame<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             from_frame_number,

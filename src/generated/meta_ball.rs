@@ -252,7 +252,8 @@ pub trait IsMetaBall<'py>: IsID<'py> {
     fn transform(
         &self,
         matrix: [[f32; 4]; 4],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             matrix,
@@ -262,7 +263,8 @@ pub trait IsMetaBall<'py>: IsID<'py> {
     }
     fn update_gpu_tag(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

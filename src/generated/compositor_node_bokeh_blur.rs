@@ -52,7 +52,8 @@ impl<'py> CompositorNodeBokehBlur<'py> {
 pub trait IsCompositorNodeBokehBlur<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

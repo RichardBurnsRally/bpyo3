@@ -49,7 +49,8 @@ impl<'py> CameraBackgroundImages<'py> {
 pub trait IsCameraBackgroundImages<'py>: BpyStruct<'py> {
     fn new(
         &self,
-    ) -> PyResult<(CameraBackgroundImage<'py>)> {
+    ) -> PyResult<(CameraBackgroundImage<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -59,7 +60,8 @@ pub trait IsCameraBackgroundImages<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         image: &CameraBackgroundImage<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             image,
@@ -69,7 +71,8 @@ pub trait IsCameraBackgroundImages<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

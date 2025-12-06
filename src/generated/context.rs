@@ -129,7 +129,8 @@ pub trait IsContext<'py>: BpyStruct<'py> {
     }
     fn evaluated_depsgraph_get(
         &self,
-    ) -> PyResult<(Depsgraph<'py>)> {
+    ) -> PyResult<(Depsgraph<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -138,7 +139,8 @@ pub trait IsContext<'py>: BpyStruct<'py> {
     }
     fn copy(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

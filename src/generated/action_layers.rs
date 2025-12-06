@@ -50,7 +50,8 @@ pub trait IsActionLayers<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(ActionLayer<'py>)> {
+    ) -> PyResult<(ActionLayer<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -61,7 +62,8 @@ pub trait IsActionLayers<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         anim_layer: &ActionLayer<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             anim_layer,

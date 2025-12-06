@@ -51,7 +51,8 @@ pub trait IsLineStyleThicknessModifiers<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         type_: LinestyleThicknessModifierTypeItems,
-    ) -> PyResult<(SomeLineStyleThicknessModifier<'py>)> {
+    ) -> PyResult<(SomeLineStyleThicknessModifier<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -60,10 +61,14 @@ pub trait IsLineStyleThicknessModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsLineStyleThicknessModifier<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         modifier: &T0,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsLineStyleThicknessModifier<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             modifier,

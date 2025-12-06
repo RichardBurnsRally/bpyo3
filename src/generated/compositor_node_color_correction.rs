@@ -52,7 +52,8 @@ impl<'py> CompositorNodeColorCorrection<'py> {
 pub trait IsCompositorNodeColorCorrection<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

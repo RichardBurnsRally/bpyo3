@@ -50,7 +50,8 @@ pub trait IsLightgroups<'py>: BpyStruct<'py> {
     fn add(
         &self,
         name: Option<&str>,
-    ) -> PyResult<(Lightgroup<'py>)> {
+    ) -> PyResult<(Lightgroup<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -64,7 +65,8 @@ pub trait IsLightgroups<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         lightgroup: &Lightgroup<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             lightgroup,

@@ -1066,7 +1066,8 @@ pub trait IsEditBone<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)> {
+    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -1080,7 +1081,8 @@ pub trait IsEditBone<'py>: BpyStruct<'py> {
     fn align_roll(
         &self,
         vector: [f32; 3],
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             vector,

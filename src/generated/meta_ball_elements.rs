@@ -54,7 +54,8 @@ pub trait IsMetaBallElements<'py>: BpyStruct<'py> {
     fn new(
         &self,
         type_: Option<MetaelemTypeItems>,
-    ) -> PyResult<(MetaElement<'py>)> {
+    ) -> PyResult<(MetaElement<'py>)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -68,7 +69,8 @@ pub trait IsMetaBallElements<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         element: &MetaElement<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             element,
@@ -78,7 +80,8 @@ pub trait IsMetaBallElements<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

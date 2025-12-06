@@ -50,7 +50,8 @@ pub trait IsViewLayers<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(ViewLayer<'py>)> {
+    ) -> PyResult<(ViewLayer<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -61,7 +62,8 @@ pub trait IsViewLayers<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         layer: &ViewLayer<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             layer,
@@ -73,7 +75,8 @@ pub trait IsViewLayers<'py>: BpyStruct<'py> {
         &self,
         from_index: i64,
         to_index: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             from_index,

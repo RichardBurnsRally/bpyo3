@@ -135,7 +135,8 @@ pub trait IsSunLight<'py>: IsLight<'py> {
     }
     fn inline_shader_nodes(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

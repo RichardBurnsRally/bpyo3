@@ -52,7 +52,8 @@ impl<'py> CompositorNodeSplit<'py> {
 pub trait IsCompositorNodeSplit<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

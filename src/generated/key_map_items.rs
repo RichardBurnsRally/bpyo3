@@ -62,7 +62,8 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         direction: Option<EventDirectionItems>,
         repeat: Option<bool>,
         head: Option<bool>,
-    ) -> PyResult<(KeyMapItem<'py>)> {
+    ) -> PyResult<(KeyMapItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             idname,
@@ -117,7 +118,8 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         key_modifier: Option<EventTypeItems>,
         direction: Option<EventDirectionItems>,
         repeat: Option<bool>,
-    ) -> PyResult<(KeyMapItem<'py>)> {
+    ) -> PyResult<(KeyMapItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             propvalue,
@@ -159,7 +161,8 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         &self,
         item: &KeyMapItem<'py>,
         head: Option<bool>,
-    ) -> PyResult<(KeyMapItem<'py>)> {
+    ) -> PyResult<(KeyMapItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -174,7 +177,8 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         item: &KeyMapItem<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -185,7 +189,8 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
     fn from_id(
         &self,
         id: i64,
-    ) -> PyResult<(KeyMapItem<'py>)> {
+    ) -> PyResult<(KeyMapItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             id,
@@ -199,7 +204,8 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         properties: Option<&OperatorProperties<'py>>,
         include: Option<HashSet<EventTypeMaskItems>>,
         exclude: Option<HashSet<EventTypeMaskItems>>,
-    ) -> PyResult<(KeyMapItem<'py>)> {
+    ) -> PyResult<(KeyMapItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             idname,
@@ -221,7 +227,8 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         &self,
         keymap: &KeyMap<'py>,
         item: &KeyMapItem<'py>,
-    ) -> PyResult<(KeyMapItem<'py>)> {
+    ) -> PyResult<(KeyMapItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             keymap,
@@ -233,7 +240,8 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
     fn match_event(
         &self,
         event: &Event<'py>,
-    ) -> PyResult<(KeyMapItem<'py>)> {
+    ) -> PyResult<(KeyMapItem<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             event,

@@ -51,7 +51,8 @@ pub trait IsView2D<'py>: BpyStruct<'py> {
         &self,
         x: f32,
         y: f32,
-    ) -> PyResult<([f32; 2])> {
+    ) -> PyResult<([f32; 2])>
+    {
         let py = self.bound().py();
         let args = (
             x,
@@ -65,7 +66,8 @@ pub trait IsView2D<'py>: BpyStruct<'py> {
         x: f32,
         y: f32,
         clip: Option<bool>,
-    ) -> PyResult<([i64; 2])> {
+    ) -> PyResult<([i64; 2])>
+    {
         let py = self.bound().py();
         let args = (
             x,

@@ -53,7 +53,11 @@ pub trait IsNodeSocketTexture<'py>: IsNodeSocketStandard<'py> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: Option<&impl IsTexture<'py>>) -> PyResult<()> {
+    fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsTexture<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("default_value", v)
     }
 }

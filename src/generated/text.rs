@@ -251,7 +251,8 @@ pub trait IsText<'py>: IsID<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -261,7 +262,8 @@ pub trait IsText<'py>: IsID<'py> {
     fn write(
         &self,
         text: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             text,
@@ -272,7 +274,8 @@ pub trait IsText<'py>: IsID<'py> {
     fn from_string(
         &self,
         text: &str,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             text,
@@ -282,7 +285,8 @@ pub trait IsText<'py>: IsID<'py> {
     }
     fn as_string(
         &self,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -291,7 +295,8 @@ pub trait IsText<'py>: IsID<'py> {
     }
     fn is_syntax_highlight_supported(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );
@@ -304,7 +309,8 @@ pub trait IsText<'py>: IsID<'py> {
         char_start: i64,
         line_end: i64,
         char_end: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             line_start,
@@ -320,7 +326,8 @@ pub trait IsText<'py>: IsID<'py> {
         line: i64,
         character: Option<i64>,
         select: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             line,
@@ -337,7 +344,8 @@ pub trait IsText<'py>: IsID<'py> {
     }
     fn as_module(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

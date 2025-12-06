@@ -52,7 +52,8 @@ impl<'py> CompositorNodeSwitch<'py> {
 pub trait IsCompositorNodeSwitch<'py>: IsCompositorNode<'py> {
     fn update(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -471,7 +471,8 @@ pub trait IsKeyMapItem<'py>: BpyStruct<'py> {
     fn compare(
         &self,
         item: &KeyMapItem<'py>,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             item,
@@ -482,7 +483,8 @@ pub trait IsKeyMapItem<'py>: BpyStruct<'py> {
     fn to_string(
         &self,
         compact: Option<bool>,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );

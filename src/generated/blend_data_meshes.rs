@@ -50,7 +50,8 @@ pub trait IsBlendDataMeshes<'py>: BpyStruct<'py> {
     fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Mesh<'py>)> {
+    ) -> PyResult<(Mesh<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -63,7 +64,8 @@ pub trait IsBlendDataMeshes<'py>: BpyStruct<'py> {
         object: &Object<'py>,
         preserve_all_data_layers: Option<bool>,
         depsgraph: Option<&Depsgraph<'py>>,
-    ) -> PyResult<(Mesh<'py>)> {
+    ) -> PyResult<(Mesh<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             object,
@@ -84,7 +86,8 @@ pub trait IsBlendDataMeshes<'py>: BpyStruct<'py> {
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             mesh,
@@ -105,7 +108,8 @@ pub trait IsBlendDataMeshes<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

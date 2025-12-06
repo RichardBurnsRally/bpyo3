@@ -701,7 +701,8 @@ pub trait IsRenderSettings<'py>: BpyStruct<'py> {
         frame: Option<i64>,
         preview: Option<bool>,
         view: Option<&str>,
-    ) -> PyResult<(String)> {
+    ) -> PyResult<(String)>
+    {
         let py = self.bound().py();
         let args = (
         );

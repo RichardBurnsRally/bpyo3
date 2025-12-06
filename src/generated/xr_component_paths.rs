@@ -50,7 +50,8 @@ pub trait IsXrComponentPaths<'py>: BpyStruct<'py> {
     fn new(
         &self,
         path: &str,
-    ) -> PyResult<(XrComponentPath<'py>)> {
+    ) -> PyResult<(XrComponentPath<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             path,
@@ -61,7 +62,8 @@ pub trait IsXrComponentPaths<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         component_path: &XrComponentPath<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             component_path,
@@ -72,7 +74,8 @@ pub trait IsXrComponentPaths<'py>: BpyStruct<'py> {
     fn find(
         &self,
         path: &str,
-    ) -> PyResult<(XrComponentPath<'py>)> {
+    ) -> PyResult<(XrComponentPath<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             path,

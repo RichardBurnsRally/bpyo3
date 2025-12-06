@@ -47,13 +47,19 @@ impl<'py> IsNodeLinks<'py> for NodeLinks<'py> {}
 impl<'py> NodeLinks<'py> {
 }
 pub trait IsNodeLinks<'py>: BpyStruct<'py> {
-    fn new<T0: IsNodeSocket<'py> + IntoPyObject<'py>, T1: IsNodeSocket<'py> + IntoPyObject<'py>>(
+    fn new<T0, T1>(
         &self,
         input: &T0,
         output: &T1,
         verify_limits: Option<bool>,
         handle_dynamic_sockets: Option<bool>,
-    ) -> PyResult<(NodeLink<'py>)> {
+    ) -> PyResult<(NodeLink<'py>)>
+    where
+        T0: IsNodeSocket<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+        T1: IsNodeSocket<'py>,
+        for<'a> &'a T1: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             input,
@@ -72,7 +78,8 @@ pub trait IsNodeLinks<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         link: &NodeLink<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             link,
@@ -82,7 +89,8 @@ pub trait IsNodeLinks<'py>: BpyStruct<'py> {
     }
     fn clear(
         &self,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
         );

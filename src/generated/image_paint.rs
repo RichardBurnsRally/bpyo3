@@ -192,7 +192,8 @@ pub trait IsImagePaint<'py>: IsPaint<'py> {
     }
     fn detect_data(
         &self,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
         );

@@ -734,7 +734,11 @@ pub trait IsDynamicPaintSurface<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("init_texture")?;
         x.extract()
     }
-    fn set_init_texture(&self, v: Option<&impl IsTexture<'py>>) -> PyResult<()> {
+    fn set_init_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsTexture<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("init_texture", v)
     }
     fn get_init_layername(&self) -> PyResult<String> {
@@ -963,7 +967,8 @@ pub trait IsDynamicPaintSurface<'py>: BpyStruct<'py> {
         &self,
         object: &Object<'py>,
         index: i64,
-    ) -> PyResult<(bool)> {
+    ) -> PyResult<(bool)>
+    {
         let py = self.bound().py();
         let args = (
             object,

@@ -76,7 +76,8 @@ pub trait IsBoneCollections<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         parent: Option<&BoneCollection<'py>>,
-    ) -> PyResult<(BoneCollection<'py>)> {
+    ) -> PyResult<(BoneCollection<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -91,7 +92,8 @@ pub trait IsBoneCollections<'py>: BpyStruct<'py> {
     fn remove(
         &self,
         bone_collection: &BoneCollection<'py>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             bone_collection,
@@ -103,7 +105,8 @@ pub trait IsBoneCollections<'py>: BpyStruct<'py> {
         &self,
         from_index: i64,
         to_index: i64,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             from_index,

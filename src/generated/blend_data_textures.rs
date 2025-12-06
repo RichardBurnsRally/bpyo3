@@ -51,7 +51,8 @@ pub trait IsBlendDataTextures<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         type_: TextureTypeItems,
-    ) -> PyResult<(SomeTexture<'py>)> {
+    ) -> PyResult<(SomeTexture<'py>)>
+    {
         let py = self.bound().py();
         let args = (
             name,
@@ -60,13 +61,17 @@ pub trait IsBlendDataTextures<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0: IsTexture<'py> + IntoPyObject<'py>>(
+    fn remove<T0>(
         &self,
         texture: &T0,
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    where
+        T0: IsTexture<'py>,
+        for<'a> &'a T0: IntoPyObject<'py>,
+    {
         let py = self.bound().py();
         let args = (
             texture,
@@ -87,7 +92,8 @@ pub trait IsBlendDataTextures<'py>: BpyStruct<'py> {
     fn tag(
         &self,
         value: bool,
-    ) -> PyResult<()> {
+    ) -> PyResult<()>
+    {
         let py = self.bound().py();
         let args = (
             value,

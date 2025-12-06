@@ -51,7 +51,11 @@ pub trait IsTextureSlot<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    fn set_texture(&self, v: Option<&impl IsTexture<'py>>) -> PyResult<()> {
+    fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsTexture<'py>,
+        for<'a> &'a T: IntoPyObject<'py>,
+    {
         self.bound().setattr("texture", v)
     }
     fn get_name(&self) -> PyResult<String> {
