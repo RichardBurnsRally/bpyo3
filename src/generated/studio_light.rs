@@ -108,39 +108,36 @@ impl<'py> IntoPyObject<'py> for StudioLight<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStudioLight<'py> for StudioLight<'py> {}
 impl<'py> StudioLight<'py> {
-}
-pub trait IsStudioLight<'py>: BpyStruct<'py> {
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-    fn get_is_user_defined(&self) -> PyResult<bool> {
+    pub fn get_is_user_defined(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_user_defined")?;
         x.extract()
     }
-    fn get_has_specular_highlight_pass(&self) -> PyResult<bool> {
+    pub fn get_has_specular_highlight_pass(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_specular_highlight_pass")?;
         x.extract()
     }
-    fn get_type(&self) -> PyResult<StudioLightType> {
+    pub fn get_type(&self) -> PyResult<StudioLightType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_path(&self) -> PyResult<String> {
+    pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
-    fn get_solid_lights(&self) -> PyResult<BpyPropCollection<'py, UserSolidLight<'py>>> {
+    pub fn get_solid_lights(&self) -> PyResult<BpyPropCollection<'py, UserSolidLight<'py>>> {
         let x = self.bound().getattr("solid_lights")?;
         x.extract()
     }
-    fn get_light_ambient(&self) -> PyResult<[f32; 3]> {
+    pub fn get_light_ambient(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("light_ambient")?;
         x.extract()
     }

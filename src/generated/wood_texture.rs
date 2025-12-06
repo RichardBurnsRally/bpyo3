@@ -47,57 +47,54 @@ impl<'py> IntoPyObject<'py> for WoodTexture<'py> {
 }
 impl<'py> IsTexture<'py> for WoodTexture<'py> {}
 impl<'py> IsID<'py> for WoodTexture<'py> {}
-impl<'py> IsWoodTexture<'py> for WoodTexture<'py> {}
 impl<'py> WoodTexture<'py> {
-}
-pub trait IsWoodTexture<'py>: IsTexture<'py> {
-    fn get_noise_scale(&self) -> PyResult<f32> {
+    pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
-    fn set_noise_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
-    fn get_turbulence(&self) -> PyResult<f32> {
+    pub fn get_turbulence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbulence")?;
         x.extract()
     }
-    fn set_turbulence(&self, v: f32) -> PyResult<()> {
+    pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbulence", v)
     }
-    fn get_noise_basis(&self) -> PyResult<WoodTextureNoiseBasis> {
+    pub fn get_noise_basis(&self) -> PyResult<WoodTextureNoiseBasis> {
         let x = self.bound().getattr("noise_basis")?;
         x.extract()
     }
-    fn set_noise_basis(&self, v: WoodTextureNoiseBasis) -> PyResult<()> {
+    pub fn set_noise_basis(&self, v: WoodTextureNoiseBasis) -> PyResult<()> {
         self.bound().setattr("noise_basis", v)
     }
-    fn get_noise_type(&self) -> PyResult<WoodTextureNoiseType> {
+    pub fn get_noise_type(&self) -> PyResult<WoodTextureNoiseType> {
         let x = self.bound().getattr("noise_type")?;
         x.extract()
     }
-    fn set_noise_type(&self, v: WoodTextureNoiseType) -> PyResult<()> {
+    pub fn set_noise_type(&self, v: WoodTextureNoiseType) -> PyResult<()> {
         self.bound().setattr("noise_type", v)
     }
-    fn get_wood_type(&self) -> PyResult<WoodTextureWoodType> {
+    pub fn get_wood_type(&self) -> PyResult<WoodTextureWoodType> {
         let x = self.bound().getattr("wood_type")?;
         x.extract()
     }
-    fn set_wood_type(&self, v: WoodTextureWoodType) -> PyResult<()> {
+    pub fn set_wood_type(&self, v: WoodTextureWoodType) -> PyResult<()> {
         self.bound().setattr("wood_type", v)
     }
-    fn get_noise_basis_2(&self) -> PyResult<WoodTextureNoiseBasis2> {
+    pub fn get_noise_basis_2(&self) -> PyResult<WoodTextureNoiseBasis2> {
         let x = self.bound().getattr("noise_basis_2")?;
         x.extract()
     }
-    fn set_noise_basis_2(&self, v: WoodTextureNoiseBasis2) -> PyResult<()> {
+    pub fn set_noise_basis_2(&self, v: WoodTextureNoiseBasis2) -> PyResult<()> {
         self.bound().setattr("noise_basis_2", v)
     }
-    fn get_nabla(&self) -> PyResult<f32> {
+    pub fn get_nabla(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nabla")?;
         x.extract()
     }
-    fn set_nabla(&self, v: f32) -> PyResult<()> {
+    pub fn set_nabla(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nabla", v)
     }
 }

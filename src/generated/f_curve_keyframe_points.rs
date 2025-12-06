@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for FCurveKeyframePoints<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFCurveKeyframePoints<'py> for FCurveKeyframePoints<'py> {}
 impl<'py> FCurveKeyframePoints<'py> {
-}
-pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
-    fn insert(
+    pub fn insert(
         &self,
         frame: f32,
         value: f32,
@@ -72,7 +69,7 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("insert", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn add(
+    pub fn add(
         &self,
         count: i64,
     ) -> PyResult<()>
@@ -84,7 +81,7 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(())
     }
-    fn remove(
+    pub fn remove(
         &self,
         keyframe: &Keyframe<'py>,
         fast: Option<bool>,
@@ -101,7 +98,7 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {
@@ -111,7 +108,7 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn sort(
+    pub fn sort(
         &self,
     ) -> PyResult<()>
     {
@@ -121,7 +118,7 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("sort", args, None)?;
         Ok(())
     }
-    fn deduplicate(
+    pub fn deduplicate(
         &self,
     ) -> PyResult<()>
     {
@@ -131,7 +128,7 @@ pub trait IsFCurveKeyframePoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("deduplicate", args, None)?;
         Ok(())
     }
-    fn handles_recalc(
+    pub fn handles_recalc(
         &self,
     ) -> PyResult<()>
     {

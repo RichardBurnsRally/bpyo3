@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeMeshCone<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeMeshCone<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshCone<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshCone<'py> {}
-impl<'py> IsGeometryNodeMeshCone<'py> for GeometryNodeMeshCone<'py> {}
 impl<'py> GeometryNodeMeshCone<'py> {
-}
-pub trait IsGeometryNodeMeshCone<'py>: IsGeometryNode<'py> {
-    fn get_fill_type(&self) -> PyResult<NodeGeometryMeshCircleFillTypeItems> {
+    pub fn get_fill_type(&self) -> PyResult<NodeGeometryMeshCircleFillTypeItems> {
         let x = self.bound().getattr("fill_type")?;
         x.extract()
     }
-    fn set_fill_type(&self, v: NodeGeometryMeshCircleFillTypeItems) -> PyResult<()> {
+    pub fn set_fill_type(&self, v: NodeGeometryMeshCircleFillTypeItems) -> PyResult<()> {
         self.bound().setattr("fill_type", v)
     }
 }

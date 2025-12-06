@@ -45,99 +45,96 @@ impl<'py> IntoPyObject<'py> for ThemeCommonCurves<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeCommonCurves<'py> for ThemeCommonCurves<'py> {}
 impl<'py> ThemeCommonCurves<'py> {
-}
-pub trait IsThemeCommonCurves<'py>: BpyStruct<'py> {
-    fn get_handle_free(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_free(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_free")?;
         x.extract()
     }
-    fn set_handle_free(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_free(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_free", v)
     }
-    fn get_handle_sel_free(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_sel_free(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_sel_free")?;
         x.extract()
     }
-    fn set_handle_sel_free(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_sel_free(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_sel_free", v)
     }
-    fn get_handle_auto(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_auto(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_auto")?;
         x.extract()
     }
-    fn set_handle_auto(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_auto(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_auto", v)
     }
-    fn get_handle_sel_auto(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_sel_auto(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_sel_auto")?;
         x.extract()
     }
-    fn set_handle_sel_auto(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_sel_auto(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_sel_auto", v)
     }
-    fn get_handle_vect(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_vect(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_vect")?;
         x.extract()
     }
-    fn set_handle_vect(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_vect(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_vect", v)
     }
-    fn get_handle_sel_vect(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_sel_vect(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_sel_vect")?;
         x.extract()
     }
-    fn set_handle_sel_vect(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_sel_vect(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_sel_vect", v)
     }
-    fn get_handle_align(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_align(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_align")?;
         x.extract()
     }
-    fn set_handle_align(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_align(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_align", v)
     }
-    fn get_handle_sel_align(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_sel_align(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_sel_align")?;
         x.extract()
     }
-    fn set_handle_sel_align(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_sel_align(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_sel_align", v)
     }
-    fn get_handle_auto_clamped(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_auto_clamped(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_auto_clamped")?;
         x.extract()
     }
-    fn set_handle_auto_clamped(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_auto_clamped(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_auto_clamped", v)
     }
-    fn get_handle_sel_auto_clamped(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_sel_auto_clamped(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_sel_auto_clamped")?;
         x.extract()
     }
-    fn set_handle_sel_auto_clamped(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_sel_auto_clamped(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_sel_auto_clamped", v)
     }
-    fn get_handle_vertex(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_vertex(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_vertex")?;
         x.extract()
     }
-    fn set_handle_vertex(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_vertex(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_vertex", v)
     }
-    fn get_handle_vertex_select(&self) -> PyResult<[f32; 3]> {
+    pub fn get_handle_vertex_select(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_vertex_select")?;
         x.extract()
     }
-    fn set_handle_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_handle_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_vertex_select", v)
     }
-    fn get_handle_vertex_size(&self) -> PyResult<i64> {
+    pub fn get_handle_vertex_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("handle_vertex_size")?;
         x.extract()
     }
-    fn set_handle_vertex_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_handle_vertex_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("handle_vertex_size", v)
     }
 }

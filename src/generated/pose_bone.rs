@@ -882,448 +882,445 @@ impl<'py> IntoPyObject<'py> for PoseBone<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPoseBone<'py> for PoseBone<'py> {}
 impl<'py> PoseBone<'py> {
-}
-pub trait IsPoseBone<'py>: BpyStruct<'py> {
-    fn get_constraints(&self) -> PyResult<PoseBoneConstraints<'py>> {
+    pub fn get_constraints(&self) -> PyResult<PoseBoneConstraints<'py>> {
         let x = self.bound().getattr("constraints")?;
         x.extract()
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_motion_path(&self) -> PyResult<MotionPath<'py>> {
+    pub fn get_motion_path(&self) -> PyResult<MotionPath<'py>> {
         let x = self.bound().getattr("motion_path")?;
         x.extract()
     }
-    fn get_bone(&self) -> PyResult<Bone<'py>> {
+    pub fn get_bone(&self) -> PyResult<Bone<'py>> {
         let x = self.bound().getattr("bone")?;
         x.extract()
     }
-    fn get_parent(&self) -> PyResult<PoseBone<'py>> {
+    pub fn get_parent(&self) -> PyResult<PoseBone<'py>> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn get_child(&self) -> PyResult<PoseBone<'py>> {
+    pub fn get_child(&self) -> PyResult<PoseBone<'py>> {
         let x = self.bound().getattr("child")?;
         x.extract()
     }
-    fn get_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_scale(&self) -> PyResult<[f32; 3]> {
+    pub fn get_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
+    pub fn get_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation_quaternion")?;
         x.extract()
     }
-    fn set_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation_quaternion", v)
     }
-    fn get_rotation_axis_angle(&self) -> PyResult<[f32; 4]> {
+    pub fn get_rotation_axis_angle(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation_axis_angle")?;
         x.extract()
     }
-    fn set_rotation_axis_angle(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_rotation_axis_angle(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation_axis_angle", v)
     }
-    fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
+    pub fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation_euler")?;
         x.extract()
     }
-    fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation_euler", v)
     }
-    fn get_rotation_mode(&self) -> PyResult<ObjectRotationModeItems> {
+    pub fn get_rotation_mode(&self) -> PyResult<ObjectRotationModeItems> {
         let x = self.bound().getattr("rotation_mode")?;
         x.extract()
     }
-    fn set_rotation_mode(&self, v: ObjectRotationModeItems) -> PyResult<()> {
+    pub fn set_rotation_mode(&self, v: ObjectRotationModeItems) -> PyResult<()> {
         self.bound().setattr("rotation_mode", v)
     }
-    fn get_bbone_rollin(&self) -> PyResult<f32> {
+    pub fn get_bbone_rollin(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bbone_rollin")?;
         x.extract()
     }
-    fn set_bbone_rollin(&self, v: f32) -> PyResult<()> {
+    pub fn set_bbone_rollin(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bbone_rollin", v)
     }
-    fn get_bbone_rollout(&self) -> PyResult<f32> {
+    pub fn get_bbone_rollout(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bbone_rollout")?;
         x.extract()
     }
-    fn set_bbone_rollout(&self, v: f32) -> PyResult<()> {
+    pub fn set_bbone_rollout(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bbone_rollout", v)
     }
-    fn get_bbone_curveinx(&self) -> PyResult<f32> {
+    pub fn get_bbone_curveinx(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bbone_curveinx")?;
         x.extract()
     }
-    fn set_bbone_curveinx(&self, v: f32) -> PyResult<()> {
+    pub fn set_bbone_curveinx(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bbone_curveinx", v)
     }
-    fn get_bbone_curveinz(&self) -> PyResult<f32> {
+    pub fn get_bbone_curveinz(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bbone_curveinz")?;
         x.extract()
     }
-    fn set_bbone_curveinz(&self, v: f32) -> PyResult<()> {
+    pub fn set_bbone_curveinz(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bbone_curveinz", v)
     }
-    fn get_bbone_curveoutx(&self) -> PyResult<f32> {
+    pub fn get_bbone_curveoutx(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bbone_curveoutx")?;
         x.extract()
     }
-    fn set_bbone_curveoutx(&self, v: f32) -> PyResult<()> {
+    pub fn set_bbone_curveoutx(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bbone_curveoutx", v)
     }
-    fn get_bbone_curveoutz(&self) -> PyResult<f32> {
+    pub fn get_bbone_curveoutz(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bbone_curveoutz")?;
         x.extract()
     }
-    fn set_bbone_curveoutz(&self, v: f32) -> PyResult<()> {
+    pub fn set_bbone_curveoutz(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bbone_curveoutz", v)
     }
-    fn get_bbone_easein(&self) -> PyResult<f32> {
+    pub fn get_bbone_easein(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bbone_easein")?;
         x.extract()
     }
-    fn set_bbone_easein(&self, v: f32) -> PyResult<()> {
+    pub fn set_bbone_easein(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bbone_easein", v)
     }
-    fn get_bbone_easeout(&self) -> PyResult<f32> {
+    pub fn get_bbone_easeout(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bbone_easeout")?;
         x.extract()
     }
-    fn set_bbone_easeout(&self, v: f32) -> PyResult<()> {
+    pub fn set_bbone_easeout(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bbone_easeout", v)
     }
-    fn get_bbone_scalein(&self) -> PyResult<[f32; 3]> {
+    pub fn get_bbone_scalein(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bbone_scalein")?;
         x.extract()
     }
-    fn set_bbone_scalein(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_bbone_scalein(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bbone_scalein", v)
     }
-    fn get_bbone_scaleout(&self) -> PyResult<[f32; 3]> {
+    pub fn get_bbone_scaleout(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bbone_scaleout")?;
         x.extract()
     }
-    fn set_bbone_scaleout(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_bbone_scaleout(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bbone_scaleout", v)
     }
-    fn get_bbone_custom_handle_start(&self) -> PyResult<PoseBone<'py>> {
+    pub fn get_bbone_custom_handle_start(&self) -> PyResult<PoseBone<'py>> {
         let x = self.bound().getattr("bbone_custom_handle_start")?;
         x.extract()
     }
-    fn get_bbone_custom_handle_end(&self) -> PyResult<PoseBone<'py>> {
+    pub fn get_bbone_custom_handle_end(&self) -> PyResult<PoseBone<'py>> {
         let x = self.bound().getattr("bbone_custom_handle_end")?;
         x.extract()
     }
-    fn get_matrix_channel(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_channel(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_channel")?;
         x.extract()
     }
-    fn get_matrix_basis(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_basis(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_basis")?;
         x.extract()
     }
-    fn set_matrix_basis(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_matrix_basis(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("matrix_basis", v)
     }
-    fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix")?;
         x.extract()
     }
-    fn set_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("matrix", v)
     }
-    fn get_head(&self) -> PyResult<[f32; 3]> {
+    pub fn get_head(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("head")?;
         x.extract()
     }
-    fn get_tail(&self) -> PyResult<[f32; 3]> {
+    pub fn get_tail(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("tail")?;
         x.extract()
     }
-    fn get_length(&self) -> PyResult<f32> {
+    pub fn get_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("length")?;
         x.extract()
     }
-    fn get_is_in_ik_chain(&self) -> PyResult<bool> {
+    pub fn get_is_in_ik_chain(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_in_ik_chain")?;
         x.extract()
     }
-    fn get_lock_ik_x(&self) -> PyResult<bool> {
+    pub fn get_lock_ik_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_ik_x")?;
         x.extract()
     }
-    fn set_lock_ik_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_ik_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_ik_x", v)
     }
-    fn get_lock_ik_y(&self) -> PyResult<bool> {
+    pub fn get_lock_ik_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_ik_y")?;
         x.extract()
     }
-    fn set_lock_ik_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_ik_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_ik_y", v)
     }
-    fn get_lock_ik_z(&self) -> PyResult<bool> {
+    pub fn get_lock_ik_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_ik_z")?;
         x.extract()
     }
-    fn set_lock_ik_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_ik_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_ik_z", v)
     }
-    fn get_use_ik_limit_x(&self) -> PyResult<bool> {
+    pub fn get_use_ik_limit_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_ik_limit_x")?;
         x.extract()
     }
-    fn set_use_ik_limit_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_ik_limit_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_ik_limit_x", v)
     }
-    fn get_use_ik_limit_y(&self) -> PyResult<bool> {
+    pub fn get_use_ik_limit_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_ik_limit_y")?;
         x.extract()
     }
-    fn set_use_ik_limit_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_ik_limit_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_ik_limit_y", v)
     }
-    fn get_use_ik_limit_z(&self) -> PyResult<bool> {
+    pub fn get_use_ik_limit_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_ik_limit_z")?;
         x.extract()
     }
-    fn set_use_ik_limit_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_ik_limit_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_ik_limit_z", v)
     }
-    fn get_use_ik_rotation_control(&self) -> PyResult<bool> {
+    pub fn get_use_ik_rotation_control(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_ik_rotation_control")?;
         x.extract()
     }
-    fn set_use_ik_rotation_control(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_ik_rotation_control(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_ik_rotation_control", v)
     }
-    fn get_use_ik_linear_control(&self) -> PyResult<bool> {
+    pub fn get_use_ik_linear_control(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_ik_linear_control")?;
         x.extract()
     }
-    fn set_use_ik_linear_control(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_ik_linear_control(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_ik_linear_control", v)
     }
-    fn get_ik_min_x(&self) -> PyResult<f32> {
+    pub fn get_ik_min_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_min_x")?;
         x.extract()
     }
-    fn set_ik_min_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_min_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_min_x", v)
     }
-    fn get_ik_max_x(&self) -> PyResult<f32> {
+    pub fn get_ik_max_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_max_x")?;
         x.extract()
     }
-    fn set_ik_max_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_max_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_max_x", v)
     }
-    fn get_ik_min_y(&self) -> PyResult<f32> {
+    pub fn get_ik_min_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_min_y")?;
         x.extract()
     }
-    fn set_ik_min_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_min_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_min_y", v)
     }
-    fn get_ik_max_y(&self) -> PyResult<f32> {
+    pub fn get_ik_max_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_max_y")?;
         x.extract()
     }
-    fn set_ik_max_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_max_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_max_y", v)
     }
-    fn get_ik_min_z(&self) -> PyResult<f32> {
+    pub fn get_ik_min_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_min_z")?;
         x.extract()
     }
-    fn set_ik_min_z(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_min_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_min_z", v)
     }
-    fn get_ik_max_z(&self) -> PyResult<f32> {
+    pub fn get_ik_max_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_max_z")?;
         x.extract()
     }
-    fn set_ik_max_z(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_max_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_max_z", v)
     }
-    fn get_ik_stiffness_x(&self) -> PyResult<f32> {
+    pub fn get_ik_stiffness_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_stiffness_x")?;
         x.extract()
     }
-    fn set_ik_stiffness_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_stiffness_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_stiffness_x", v)
     }
-    fn get_ik_stiffness_y(&self) -> PyResult<f32> {
+    pub fn get_ik_stiffness_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_stiffness_y")?;
         x.extract()
     }
-    fn set_ik_stiffness_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_stiffness_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_stiffness_y", v)
     }
-    fn get_ik_stiffness_z(&self) -> PyResult<f32> {
+    pub fn get_ik_stiffness_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_stiffness_z")?;
         x.extract()
     }
-    fn set_ik_stiffness_z(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_stiffness_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_stiffness_z", v)
     }
-    fn get_ik_stretch(&self) -> PyResult<f32> {
+    pub fn get_ik_stretch(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_stretch")?;
         x.extract()
     }
-    fn set_ik_stretch(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_stretch(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_stretch", v)
     }
-    fn get_ik_rotation_weight(&self) -> PyResult<f32> {
+    pub fn get_ik_rotation_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_rotation_weight")?;
         x.extract()
     }
-    fn set_ik_rotation_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_rotation_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_rotation_weight", v)
     }
-    fn get_ik_linear_weight(&self) -> PyResult<f32> {
+    pub fn get_ik_linear_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ik_linear_weight")?;
         x.extract()
     }
-    fn set_ik_linear_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_ik_linear_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ik_linear_weight", v)
     }
-    fn get_custom_shape(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_custom_shape(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("custom_shape")?;
         x.extract()
     }
-    fn set_custom_shape(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_custom_shape(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("custom_shape", v)
     }
-    fn get_custom_shape_scale_xyz(&self) -> PyResult<[f32; 3]> {
+    pub fn get_custom_shape_scale_xyz(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("custom_shape_scale_xyz")?;
         x.extract()
     }
-    fn set_custom_shape_scale_xyz(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_custom_shape_scale_xyz(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("custom_shape_scale_xyz", v)
     }
-    fn get_custom_shape_translation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_custom_shape_translation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("custom_shape_translation")?;
         x.extract()
     }
-    fn set_custom_shape_translation(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_custom_shape_translation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("custom_shape_translation", v)
     }
-    fn get_custom_shape_rotation_euler(&self) -> PyResult<[f32; 3]> {
+    pub fn get_custom_shape_rotation_euler(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("custom_shape_rotation_euler")?;
         x.extract()
     }
-    fn set_custom_shape_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_custom_shape_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("custom_shape_rotation_euler", v)
     }
-    fn get_use_transform_at_custom_shape(&self) -> PyResult<bool> {
+    pub fn get_use_transform_at_custom_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform_at_custom_shape")?;
         x.extract()
     }
-    fn set_use_transform_at_custom_shape(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transform_at_custom_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform_at_custom_shape", v)
     }
-    fn get_use_transform_around_custom_shape(&self) -> PyResult<bool> {
+    pub fn get_use_transform_around_custom_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform_around_custom_shape")?;
         x.extract()
     }
-    fn set_use_transform_around_custom_shape(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transform_around_custom_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform_around_custom_shape", v)
     }
-    fn get_use_custom_shape_bone_size(&self) -> PyResult<bool> {
+    pub fn get_use_custom_shape_bone_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_shape_bone_size")?;
         x.extract()
     }
-    fn set_use_custom_shape_bone_size(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_shape_bone_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_shape_bone_size", v)
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_custom_shape_transform(&self) -> PyResult<Option<PoseBone<'py>>> {
+    pub fn get_custom_shape_transform(&self) -> PyResult<Option<PoseBone<'py>>> {
         let x = self.bound().getattr("custom_shape_transform")?;
         x.extract()
     }
-    fn set_custom_shape_transform(&self, v: Option<&PoseBone<'py>>) -> PyResult<()> {
+    pub fn set_custom_shape_transform(&self, v: Option<&PoseBone<'py>>) -> PyResult<()> {
         self.bound().setattr("custom_shape_transform", v)
     }
-    fn get_custom_shape_wire_width(&self) -> PyResult<f32> {
+    pub fn get_custom_shape_wire_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("custom_shape_wire_width")?;
         x.extract()
     }
-    fn set_custom_shape_wire_width(&self, v: f32) -> PyResult<()> {
+    pub fn set_custom_shape_wire_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("custom_shape_wire_width", v)
     }
-    fn get_color(&self) -> PyResult<BoneColor<'py>> {
+    pub fn get_color(&self) -> PyResult<BoneColor<'py>> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn get_lock_location(&self) -> PyResult<[bool; 3]> {
+    pub fn get_lock_location(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("lock_location")?;
         x.extract()
     }
-    fn set_lock_location(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_lock_location(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("lock_location", v)
     }
-    fn get_lock_rotation(&self) -> PyResult<[bool; 3]> {
+    pub fn get_lock_rotation(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("lock_rotation")?;
         x.extract()
     }
-    fn set_lock_rotation(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_lock_rotation(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("lock_rotation", v)
     }
-    fn get_lock_rotation_w(&self) -> PyResult<bool> {
+    pub fn get_lock_rotation_w(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotation_w")?;
         x.extract()
     }
-    fn set_lock_rotation_w(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_rotation_w(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_rotation_w", v)
     }
-    fn get_lock_rotations_4d(&self) -> PyResult<bool> {
+    pub fn get_lock_rotations_4d(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotations_4d")?;
         x.extract()
     }
-    fn set_lock_rotations_4d(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_rotations_4d(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_rotations_4d", v)
     }
-    fn get_lock_scale(&self) -> PyResult<[bool; 3]> {
+    pub fn get_lock_scale(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("lock_scale")?;
         x.extract()
     }
-    fn set_lock_scale(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_lock_scale(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("lock_scale", v)
     }
-    fn bl_system_properties_get(
+    pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
     ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
@@ -1338,7 +1335,7 @@ pub trait IsPoseBone<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn evaluate_envelope(
+    pub fn evaluate_envelope(
         &self,
         point: [f32; 3],
     ) -> PyResult<(f32)>
@@ -1350,7 +1347,7 @@ pub trait IsPoseBone<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("evaluate_envelope", args, None)?;
         Ok(result.extract()?)
     }
-    fn bbone_segment_index(
+    pub fn bbone_segment_index(
         &self,
         point: [f32; 3],
     ) -> PyResult<(i64, f32)>
@@ -1362,7 +1359,7 @@ pub trait IsPoseBone<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("bbone_segment_index", args, None)?;
         Ok(result.extract()?)
     }
-    fn bbone_segment_matrix(
+    pub fn bbone_segment_matrix(
         &self,
         index: i64,
         rest: Option<bool>,
@@ -1379,7 +1376,7 @@ pub trait IsPoseBone<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("bbone_segment_matrix", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn compute_bbone_handles(
+    pub fn compute_bbone_handles(
         &self,
         rest: Option<bool>,
         ease: Option<bool>,

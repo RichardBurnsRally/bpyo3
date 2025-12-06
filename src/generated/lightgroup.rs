@@ -76,15 +76,12 @@ impl<'py> IntoPyObject<'py> for Lightgroup<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLightgroup<'py> for Lightgroup<'py> {}
 impl<'py> Lightgroup<'py> {
-}
-pub trait IsLightgroup<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
 }

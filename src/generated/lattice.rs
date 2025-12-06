@@ -146,83 +146,80 @@ impl<'py> IntoPyObject<'py> for Lattice<'py> {
     }
 }
 impl<'py> IsID<'py> for Lattice<'py> {}
-impl<'py> IsLattice<'py> for Lattice<'py> {}
 impl<'py> Lattice<'py> {
-}
-pub trait IsLattice<'py>: IsID<'py> {
-    fn get_points_u(&self) -> PyResult<i64> {
+    pub fn get_points_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_u")?;
         x.extract()
     }
-    fn set_points_u(&self, v: i64) -> PyResult<()> {
+    pub fn set_points_u(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("points_u", v)
     }
-    fn get_points_v(&self) -> PyResult<i64> {
+    pub fn get_points_v(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_v")?;
         x.extract()
     }
-    fn set_points_v(&self, v: i64) -> PyResult<()> {
+    pub fn set_points_v(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("points_v", v)
     }
-    fn get_points_w(&self) -> PyResult<i64> {
+    pub fn get_points_w(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_w")?;
         x.extract()
     }
-    fn set_points_w(&self, v: i64) -> PyResult<()> {
+    pub fn set_points_w(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("points_w", v)
     }
-    fn get_interpolation_type_u(&self) -> PyResult<LatticeInterpolationTypeU> {
+    pub fn get_interpolation_type_u(&self) -> PyResult<LatticeInterpolationTypeU> {
         let x = self.bound().getattr("interpolation_type_u")?;
         x.extract()
     }
-    fn set_interpolation_type_u(&self, v: LatticeInterpolationTypeU) -> PyResult<()> {
+    pub fn set_interpolation_type_u(&self, v: LatticeInterpolationTypeU) -> PyResult<()> {
         self.bound().setattr("interpolation_type_u", v)
     }
-    fn get_interpolation_type_v(&self) -> PyResult<LatticeInterpolationTypeV> {
+    pub fn get_interpolation_type_v(&self) -> PyResult<LatticeInterpolationTypeV> {
         let x = self.bound().getattr("interpolation_type_v")?;
         x.extract()
     }
-    fn set_interpolation_type_v(&self, v: LatticeInterpolationTypeV) -> PyResult<()> {
+    pub fn set_interpolation_type_v(&self, v: LatticeInterpolationTypeV) -> PyResult<()> {
         self.bound().setattr("interpolation_type_v", v)
     }
-    fn get_interpolation_type_w(&self) -> PyResult<LatticeInterpolationTypeW> {
+    pub fn get_interpolation_type_w(&self) -> PyResult<LatticeInterpolationTypeW> {
         let x = self.bound().getattr("interpolation_type_w")?;
         x.extract()
     }
-    fn set_interpolation_type_w(&self, v: LatticeInterpolationTypeW) -> PyResult<()> {
+    pub fn set_interpolation_type_w(&self, v: LatticeInterpolationTypeW) -> PyResult<()> {
         self.bound().setattr("interpolation_type_w", v)
     }
-    fn get_use_outside(&self) -> PyResult<bool> {
+    pub fn get_use_outside(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_outside")?;
         x.extract()
     }
-    fn set_use_outside(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_outside(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_outside", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_shape_keys(&self) -> PyResult<Key<'py>> {
+    pub fn get_shape_keys(&self) -> PyResult<Key<'py>> {
         let x = self.bound().getattr("shape_keys")?;
         x.extract()
     }
-    fn get_points(&self) -> PyResult<BpyPropCollection<'py, LatticePoint<'py>>> {
+    pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, LatticePoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
-    fn get_is_editmode(&self) -> PyResult<bool> {
+    pub fn get_is_editmode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editmode")?;
         x.extract()
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn transform(
+    pub fn transform(
         &self,
         matrix: [[f32; 4]; 4],
         shape_keys: Option<bool>,
@@ -239,7 +236,7 @@ pub trait IsLattice<'py>: IsID<'py> {
         let result = self.bound().call_method("transform", args, Some(&kwargs))?;
         Ok(())
     }
-    fn update_gpu_tag(
+    pub fn update_gpu_tag(
         &self,
     ) -> PyResult<()>
     {
@@ -249,7 +246,7 @@ pub trait IsLattice<'py>: IsID<'py> {
         let result = self.bound().call_method("update_gpu_tag", args, None)?;
         Ok(())
     }
-    fn unit_test_compare(
+    pub fn unit_test_compare(
         &self,
         lattice: Option<&Lattice<'py>>,
         threshold: Option<f32>,

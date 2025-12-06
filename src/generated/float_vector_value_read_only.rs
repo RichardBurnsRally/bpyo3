@@ -87,11 +87,8 @@ impl<'py> IntoPyObject<'py> for FloatVectorValueReadOnly<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFloatVectorValueReadOnly<'py> for FloatVectorValueReadOnly<'py> {}
 impl<'py> FloatVectorValueReadOnly<'py> {
-}
-pub trait IsFloatVectorValueReadOnly<'py>: BpyStruct<'py> {
-    fn get_vector(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()
     }

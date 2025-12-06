@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for WorldLighting<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsWorldLighting<'py> for WorldLighting<'py> {}
 impl<'py> WorldLighting<'py> {
-}
-pub trait IsWorldLighting<'py>: BpyStruct<'py> {
-    fn get_ao_factor(&self) -> PyResult<f32> {
+    pub fn get_ao_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ao_factor")?;
         x.extract()
     }
-    fn set_ao_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_ao_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ao_factor", v)
     }
-    fn get_distance(&self) -> PyResult<f32> {
+    pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
-    fn set_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
 }

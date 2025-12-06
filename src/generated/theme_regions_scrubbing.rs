@@ -45,36 +45,33 @@ impl<'py> IntoPyObject<'py> for ThemeRegionsScrubbing<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeRegionsScrubbing<'py> for ThemeRegionsScrubbing<'py> {}
 impl<'py> ThemeRegionsScrubbing<'py> {
-}
-pub trait IsThemeRegionsScrubbing<'py>: BpyStruct<'py> {
-    fn get_back(&self) -> PyResult<[f32; 4]> {
+    pub fn get_back(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("back")?;
         x.extract()
     }
-    fn set_back(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_back(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("back", v)
     }
-    fn get_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("text")?;
         x.extract()
     }
-    fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("text", v)
     }
-    fn get_time_marker(&self) -> PyResult<[f32; 4]> {
+    pub fn get_time_marker(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("time_marker")?;
         x.extract()
     }
-    fn set_time_marker(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_time_marker(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("time_marker", v)
     }
-    fn get_time_marker_selected(&self) -> PyResult<[f32; 4]> {
+    pub fn get_time_marker_selected(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("time_marker_selected")?;
         x.extract()
     }
-    fn set_time_marker_selected(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_time_marker_selected(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("time_marker_selected", v)
     }
 }

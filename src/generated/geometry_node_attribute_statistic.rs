@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeAttributeStatistic<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeAttributeStatistic<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeAttributeStatistic<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeAttributeStatistic<'py> {}
-impl<'py> IsGeometryNodeAttributeStatistic<'py> for GeometryNodeAttributeStatistic<'py> {}
 impl<'py> GeometryNodeAttributeStatistic<'py> {
-}
-pub trait IsGeometryNodeAttributeStatistic<'py>: IsGeometryNode<'py> {
-    fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
-    fn get_domain(&self) -> PyResult<AttributeDomainItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

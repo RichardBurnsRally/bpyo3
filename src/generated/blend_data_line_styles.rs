@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataLineStyles<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataLineStyles<'py> for BlendDataLineStyles<'py> {}
 impl<'py> BlendDataLineStyles<'py> {
-}
-pub trait IsBlendDataLineStyles<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>
@@ -61,7 +58,7 @@ pub trait IsBlendDataLineStyles<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(FreestyleLineStyle<'py>)>
@@ -73,7 +70,7 @@ pub trait IsBlendDataLineStyles<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         linestyle: &FreestyleLineStyle<'py>,
         do_unlink: Option<bool>,

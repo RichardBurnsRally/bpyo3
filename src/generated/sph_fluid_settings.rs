@@ -45,148 +45,145 @@ impl<'py> IntoPyObject<'py> for SPHFluidSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSPHFluidSettings<'py> for SPHFluidSettings<'py> {}
 impl<'py> SPHFluidSettings<'py> {
-}
-pub trait IsSPHFluidSettings<'py>: BpyStruct<'py> {
-    fn get_solver(&self) -> PyResult<SPHFluidSettingsSolver> {
+    pub fn get_solver(&self) -> PyResult<SPHFluidSettingsSolver> {
         let x = self.bound().getattr("solver")?;
         x.extract()
     }
-    fn set_solver(&self, v: SPHFluidSettingsSolver) -> PyResult<()> {
+    pub fn set_solver(&self, v: SPHFluidSettingsSolver) -> PyResult<()> {
         self.bound().setattr("solver", v)
     }
-    fn get_spring_force(&self) -> PyResult<f32> {
+    pub fn get_spring_force(&self) -> PyResult<f32> {
         let x = self.bound().getattr("spring_force")?;
         x.extract()
     }
-    fn set_spring_force(&self, v: f32) -> PyResult<()> {
+    pub fn set_spring_force(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("spring_force", v)
     }
-    fn get_fluid_radius(&self) -> PyResult<f32> {
+    pub fn get_fluid_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fluid_radius")?;
         x.extract()
     }
-    fn set_fluid_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_fluid_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fluid_radius", v)
     }
-    fn get_rest_length(&self) -> PyResult<f32> {
+    pub fn get_rest_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rest_length")?;
         x.extract()
     }
-    fn set_rest_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_rest_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rest_length", v)
     }
-    fn get_use_viscoelastic_springs(&self) -> PyResult<bool> {
+    pub fn get_use_viscoelastic_springs(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_viscoelastic_springs")?;
         x.extract()
     }
-    fn set_use_viscoelastic_springs(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_viscoelastic_springs(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_viscoelastic_springs", v)
     }
-    fn get_use_initial_rest_length(&self) -> PyResult<bool> {
+    pub fn get_use_initial_rest_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_initial_rest_length")?;
         x.extract()
     }
-    fn set_use_initial_rest_length(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_initial_rest_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_initial_rest_length", v)
     }
-    fn get_plasticity(&self) -> PyResult<f32> {
+    pub fn get_plasticity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("plasticity")?;
         x.extract()
     }
-    fn set_plasticity(&self, v: f32) -> PyResult<()> {
+    pub fn set_plasticity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("plasticity", v)
     }
-    fn get_yield_ratio(&self) -> PyResult<f32> {
+    pub fn get_yield_ratio(&self) -> PyResult<f32> {
         let x = self.bound().getattr("yield_ratio")?;
         x.extract()
     }
-    fn set_yield_ratio(&self, v: f32) -> PyResult<()> {
+    pub fn set_yield_ratio(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("yield_ratio", v)
     }
-    fn get_spring_frames(&self) -> PyResult<i64> {
+    pub fn get_spring_frames(&self) -> PyResult<i64> {
         let x = self.bound().getattr("spring_frames")?;
         x.extract()
     }
-    fn set_spring_frames(&self, v: i64) -> PyResult<()> {
+    pub fn set_spring_frames(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("spring_frames", v)
     }
-    fn get_linear_viscosity(&self) -> PyResult<f32> {
+    pub fn get_linear_viscosity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("linear_viscosity")?;
         x.extract()
     }
-    fn set_linear_viscosity(&self, v: f32) -> PyResult<()> {
+    pub fn set_linear_viscosity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("linear_viscosity", v)
     }
-    fn get_stiff_viscosity(&self) -> PyResult<f32> {
+    pub fn get_stiff_viscosity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("stiff_viscosity")?;
         x.extract()
     }
-    fn set_stiff_viscosity(&self, v: f32) -> PyResult<()> {
+    pub fn set_stiff_viscosity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("stiff_viscosity", v)
     }
-    fn get_stiffness(&self) -> PyResult<f32> {
+    pub fn get_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("stiffness")?;
         x.extract()
     }
-    fn set_stiffness(&self, v: f32) -> PyResult<()> {
+    pub fn set_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("stiffness", v)
     }
-    fn get_repulsion(&self) -> PyResult<f32> {
+    pub fn get_repulsion(&self) -> PyResult<f32> {
         let x = self.bound().getattr("repulsion")?;
         x.extract()
     }
-    fn set_repulsion(&self, v: f32) -> PyResult<()> {
+    pub fn set_repulsion(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("repulsion", v)
     }
-    fn get_rest_density(&self) -> PyResult<f32> {
+    pub fn get_rest_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rest_density")?;
         x.extract()
     }
-    fn set_rest_density(&self, v: f32) -> PyResult<()> {
+    pub fn set_rest_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rest_density", v)
     }
-    fn get_buoyancy(&self) -> PyResult<f32> {
+    pub fn get_buoyancy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("buoyancy")?;
         x.extract()
     }
-    fn set_buoyancy(&self, v: f32) -> PyResult<()> {
+    pub fn set_buoyancy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("buoyancy", v)
     }
-    fn get_use_factor_repulsion(&self) -> PyResult<bool> {
+    pub fn get_use_factor_repulsion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_repulsion")?;
         x.extract()
     }
-    fn set_use_factor_repulsion(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_factor_repulsion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_repulsion", v)
     }
-    fn get_use_factor_density(&self) -> PyResult<bool> {
+    pub fn get_use_factor_density(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_density")?;
         x.extract()
     }
-    fn set_use_factor_density(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_factor_density(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_density", v)
     }
-    fn get_use_factor_radius(&self) -> PyResult<bool> {
+    pub fn get_use_factor_radius(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_radius")?;
         x.extract()
     }
-    fn set_use_factor_radius(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_factor_radius(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_radius", v)
     }
-    fn get_use_factor_stiff_viscosity(&self) -> PyResult<bool> {
+    pub fn get_use_factor_stiff_viscosity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_stiff_viscosity")?;
         x.extract()
     }
-    fn set_use_factor_stiff_viscosity(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_factor_stiff_viscosity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_stiff_viscosity", v)
     }
-    fn get_use_factor_rest_length(&self) -> PyResult<bool> {
+    pub fn get_use_factor_rest_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_rest_length")?;
         x.extract()
     }
-    fn set_use_factor_rest_length(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_factor_rest_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_rest_length", v)
     }
 }

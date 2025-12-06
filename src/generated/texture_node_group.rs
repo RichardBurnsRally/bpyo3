@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for TextureNodeGroup<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeGroup<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeGroup<'py> {}
 impl<'py> IsNode<'py> for TextureNodeGroup<'py> {}
-impl<'py> IsTextureNodeGroup<'py> for TextureNodeGroup<'py> {}
 impl<'py> TextureNodeGroup<'py> {
-}
-pub trait IsTextureNodeGroup<'py>: IsTextureNode<'py> {
-    fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
+    pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
         for<'a> &'a T: IntoPyObject<'py>,

@@ -189,115 +189,112 @@ impl<'py> IntoPyObject<'py> for FCurve<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFCurve<'py> for FCurve<'py> {}
 impl<'py> FCurve<'py> {
-}
-pub trait IsFCurve<'py>: BpyStruct<'py> {
-    fn get_extrapolation(&self) -> PyResult<FCurveExtrapolation> {
+    pub fn get_extrapolation(&self) -> PyResult<FCurveExtrapolation> {
         let x = self.bound().getattr("extrapolation")?;
         x.extract()
     }
-    fn set_extrapolation(&self, v: FCurveExtrapolation) -> PyResult<()> {
+    pub fn set_extrapolation(&self, v: FCurveExtrapolation) -> PyResult<()> {
         self.bound().setattr("extrapolation", v)
     }
-    fn get_driver(&self) -> PyResult<Driver<'py>> {
+    pub fn get_driver(&self) -> PyResult<Driver<'py>> {
         let x = self.bound().getattr("driver")?;
         x.extract()
     }
-    fn get_group(&self) -> PyResult<Option<ActionGroup<'py>>> {
+    pub fn get_group(&self) -> PyResult<Option<ActionGroup<'py>>> {
         let x = self.bound().getattr("group")?;
         x.extract()
     }
-    fn set_group(&self, v: Option<&ActionGroup<'py>>) -> PyResult<()> {
+    pub fn set_group(&self, v: Option<&ActionGroup<'py>>) -> PyResult<()> {
         self.bound().setattr("group", v)
     }
-    fn get_data_path(&self) -> PyResult<String> {
+    pub fn get_data_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("data_path")?;
         x.extract()
     }
-    fn set_data_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_data_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("data_path", v)
     }
-    fn get_array_index(&self) -> PyResult<i64> {
+    pub fn get_array_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("array_index")?;
         x.extract()
     }
-    fn set_array_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_array_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("array_index", v)
     }
-    fn get_color_mode(&self) -> PyResult<FCurveColorMode> {
+    pub fn get_color_mode(&self) -> PyResult<FCurveColorMode> {
         let x = self.bound().getattr("color_mode")?;
         x.extract()
     }
-    fn set_color_mode(&self, v: FCurveColorMode) -> PyResult<()> {
+    pub fn set_color_mode(&self, v: FCurveColorMode) -> PyResult<()> {
         self.bound().setattr("color_mode", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_lock(&self) -> PyResult<bool> {
+    pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
-    fn set_lock(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
-    fn get_mute(&self) -> PyResult<bool> {
+    pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
-    fn set_mute(&self, v: bool) -> PyResult<()> {
+    pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
-    fn get_auto_smoothing(&self) -> PyResult<FcurveAutoSmoothingItems> {
+    pub fn get_auto_smoothing(&self) -> PyResult<FcurveAutoSmoothingItems> {
         let x = self.bound().getattr("auto_smoothing")?;
         x.extract()
     }
-    fn set_auto_smoothing(&self, v: FcurveAutoSmoothingItems) -> PyResult<()> {
+    pub fn set_auto_smoothing(&self, v: FcurveAutoSmoothingItems) -> PyResult<()> {
         self.bound().setattr("auto_smoothing", v)
     }
-    fn get_is_valid(&self) -> PyResult<bool> {
+    pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
-    fn set_is_valid(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_valid", v)
     }
-    fn get_is_empty(&self) -> PyResult<bool> {
+    pub fn get_is_empty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_empty")?;
         x.extract()
     }
-    fn get_sampled_points(&self) -> PyResult<BpyPropCollection<'py, FCurveSample<'py>>> {
+    pub fn get_sampled_points(&self) -> PyResult<BpyPropCollection<'py, FCurveSample<'py>>> {
         let x = self.bound().getattr("sampled_points")?;
         x.extract()
     }
-    fn get_keyframe_points(&self) -> PyResult<FCurveKeyframePoints<'py>> {
+    pub fn get_keyframe_points(&self) -> PyResult<FCurveKeyframePoints<'py>> {
         let x = self.bound().getattr("keyframe_points")?;
         x.extract()
     }
-    fn get_modifiers(&self) -> PyResult<FCurveModifiers<'py>> {
+    pub fn get_modifiers(&self) -> PyResult<FCurveModifiers<'py>> {
         let x = self.bound().getattr("modifiers")?;
         x.extract()
     }
-    fn evaluate(
+    pub fn evaluate(
         &self,
         frame: f32,
     ) -> PyResult<(f32)>
@@ -309,7 +306,7 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("evaluate", args, None)?;
         Ok(result.extract()?)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {
@@ -319,7 +316,7 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
-    fn range(
+    pub fn range(
         &self,
     ) -> PyResult<([f32; 2])>
     {
@@ -329,7 +326,7 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("range", args, None)?;
         Ok(result.extract()?)
     }
-    fn update_autoflags(
+    pub fn update_autoflags(
         &self,
         data: &AnyType<'py>,
     ) -> PyResult<()>
@@ -341,7 +338,7 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("update_autoflags", args, None)?;
         Ok(())
     }
-    fn convert_to_samples(
+    pub fn convert_to_samples(
         &self,
         start: i64,
         end: i64,
@@ -355,7 +352,7 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("convert_to_samples", args, None)?;
         Ok(())
     }
-    fn convert_to_keyframes(
+    pub fn convert_to_keyframes(
         &self,
         start: i64,
         end: i64,
@@ -369,7 +366,7 @@ pub trait IsFCurve<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("convert_to_keyframes", args, None)?;
         Ok(())
     }
-    fn bake(
+    pub fn bake(
         &self,
         start: i64,
         end: i64,

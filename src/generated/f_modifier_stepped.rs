@@ -46,50 +46,47 @@ impl<'py> IntoPyObject<'py> for FModifierStepped<'py> {
     }
 }
 impl<'py> IsFModifier<'py> for FModifierStepped<'py> {}
-impl<'py> IsFModifierStepped<'py> for FModifierStepped<'py> {}
 impl<'py> FModifierStepped<'py> {
-}
-pub trait IsFModifierStepped<'py>: IsFModifier<'py> {
-    fn get_frame_step(&self) -> PyResult<f32> {
+    pub fn get_frame_step(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_step")?;
         x.extract()
     }
-    fn set_frame_step(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_step(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_step", v)
     }
-    fn get_frame_offset(&self) -> PyResult<f32> {
+    pub fn get_frame_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
-    fn set_frame_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
-    fn get_use_frame_start(&self) -> PyResult<bool> {
+    pub fn get_use_frame_start(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_frame_start")?;
         x.extract()
     }
-    fn set_use_frame_start(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_frame_start(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_frame_start", v)
     }
-    fn get_use_frame_end(&self) -> PyResult<bool> {
+    pub fn get_use_frame_end(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_frame_end")?;
         x.extract()
     }
-    fn set_use_frame_end(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_frame_end(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_frame_end", v)
     }
-    fn get_frame_start(&self) -> PyResult<f32> {
+    pub fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<f32> {
+    pub fn get_frame_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
 }

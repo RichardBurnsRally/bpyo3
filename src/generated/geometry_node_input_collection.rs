@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputCollection<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputCollection<'py> {}
-impl<'py> IsGeometryNodeInputCollection<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> GeometryNodeInputCollection<'py> {
-}
-pub trait IsGeometryNodeInputCollection<'py>: IsGeometryNode<'py> {
-    fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
-    fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("collection", v)
     }
 }

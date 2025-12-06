@@ -46,89 +46,86 @@ impl<'py> IntoPyObject<'py> for HookModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for HookModifier<'py> {}
-impl<'py> IsHookModifier<'py> for HookModifier<'py> {}
 impl<'py> HookModifier<'py> {
-}
-pub trait IsHookModifier<'py>: IsModifier<'py> {
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
-    fn get_falloff_type(&self) -> PyResult<HookModifierFalloffType> {
+    pub fn get_falloff_type(&self) -> PyResult<HookModifierFalloffType> {
         let x = self.bound().getattr("falloff_type")?;
         x.extract()
     }
-    fn set_falloff_type(&self, v: HookModifierFalloffType) -> PyResult<()> {
+    pub fn set_falloff_type(&self, v: HookModifierFalloffType) -> PyResult<()> {
         self.bound().setattr("falloff_type", v)
     }
-    fn get_falloff_radius(&self) -> PyResult<f32> {
+    pub fn get_falloff_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("falloff_radius")?;
         x.extract()
     }
-    fn set_falloff_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_falloff_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("falloff_radius", v)
     }
-    fn get_falloff_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_falloff_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("falloff_curve")?;
         x.extract()
     }
-    fn get_center(&self) -> PyResult<[f32; 3]> {
+    pub fn get_center(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("center")?;
         x.extract()
     }
-    fn set_center(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_center(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("center", v)
     }
-    fn get_matrix_inverse(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_inverse(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_inverse")?;
         x.extract()
     }
-    fn set_matrix_inverse(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_matrix_inverse(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("matrix_inverse", v)
     }
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_use_falloff_uniform(&self) -> PyResult<bool> {
+    pub fn get_use_falloff_uniform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_falloff_uniform")?;
         x.extract()
     }
-    fn set_use_falloff_uniform(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_falloff_uniform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_falloff_uniform", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_vertex_indices(&self) -> PyResult<[i64; 64]> {
+    pub fn get_vertex_indices(&self) -> PyResult<[i64; 64]> {
         let x = self.bound().getattr("vertex_indices")?;
         x.extract()
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn vertex_indices_set(
+    pub fn vertex_indices_set(
         &self,
         indices: [i64; 64],
     ) -> PyResult<()>

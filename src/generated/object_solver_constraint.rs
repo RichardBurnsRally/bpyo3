@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for ObjectSolverConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for ObjectSolverConstraint<'py> {}
-impl<'py> IsObjectSolverConstraint<'py> for ObjectSolverConstraint<'py> {}
 impl<'py> ObjectSolverConstraint<'py> {
-}
-pub trait IsObjectSolverConstraint<'py>: IsConstraint<'py> {
-    fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
+    pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
-    fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
+    pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
-    fn get_use_active_clip(&self) -> PyResult<bool> {
+    pub fn get_use_active_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_active_clip")?;
         x.extract()
     }
-    fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_active_clip", v)
     }
-    fn get_set_inverse_pending(&self) -> PyResult<bool> {
+    pub fn get_set_inverse_pending(&self) -> PyResult<bool> {
         let x = self.bound().getattr("set_inverse_pending")?;
         x.extract()
     }
-    fn set_set_inverse_pending(&self, v: bool) -> PyResult<()> {
+    pub fn set_set_inverse_pending(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("set_inverse_pending", v)
     }
-    fn get_object(&self) -> PyResult<String> {
+    pub fn get_object(&self) -> PyResult<String> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: &str) -> PyResult<()> {
+    pub fn set_object(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("camera")?;
         x.extract()
     }
-    fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("camera", v)
     }
 }

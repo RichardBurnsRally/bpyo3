@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for IDMaterials<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsIDMaterials<'py> for IDMaterials<'py> {}
 impl<'py> IDMaterials<'py> {
-}
-pub trait IsIDMaterials<'py>: BpyStruct<'py> {
-    fn append(
+    pub fn append(
         &self,
         material: &Material<'py>,
     ) -> PyResult<()>
@@ -61,7 +58,7 @@ pub trait IsIDMaterials<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("append", args, None)?;
         Ok(())
     }
-    fn pop(
+    pub fn pop(
         &self,
         index: Option<i64>,
     ) -> PyResult<(Material<'py>)>
@@ -76,7 +73,7 @@ pub trait IsIDMaterials<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("pop", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

@@ -86,29 +86,26 @@ impl<'py> IntoPyObject<'py> for MaterialSlot<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMaterialSlot<'py> for MaterialSlot<'py> {}
 impl<'py> MaterialSlot<'py> {
-}
-pub trait IsMaterialSlot<'py>: BpyStruct<'py> {
-    fn get_link(&self) -> PyResult<MaterialSlotLink> {
+    pub fn get_link(&self) -> PyResult<MaterialSlotLink> {
         let x = self.bound().getattr("link")?;
         x.extract()
     }
-    fn set_link(&self, v: MaterialSlotLink) -> PyResult<()> {
+    pub fn set_link(&self, v: MaterialSlotLink) -> PyResult<()> {
         self.bound().setattr("link", v)
     }
-    fn get_material(&self) -> PyResult<Option<Material<'py>>> {
+    pub fn get_material(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material")?;
         x.extract()
     }
-    fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
+    pub fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material", v)
     }
-    fn get_slot_index(&self) -> PyResult<i64> {
+    pub fn get_slot_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("slot_index")?;
         x.extract()
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }

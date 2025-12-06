@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for FunctionNodeProjectPoint<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeProjectPoint<'py> {}
-impl<'py> IsFunctionNodeProjectPoint<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> FunctionNodeProjectPoint<'py> {
-}
-pub trait IsFunctionNodeProjectPoint<'py>: IsFunctionNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeProjectPointInputNodeSocketVectorXYZ {

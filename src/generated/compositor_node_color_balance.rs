@@ -48,25 +48,22 @@ impl<'py> IntoPyObject<'py> for CompositorNodeColorBalance<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeColorBalance<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeColorBalance<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeColorBalance<'py> {}
-impl<'py> IsCompositorNodeColorBalance<'py> for CompositorNodeColorBalance<'py> {}
 impl<'py> CompositorNodeColorBalance<'py> {
-}
-pub trait IsCompositorNodeColorBalance<'py>: IsCompositorNode<'py> {
-    fn get_input_whitepoint(&self) -> PyResult<[f32; 3]> {
+    pub fn get_input_whitepoint(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("input_whitepoint")?;
         x.extract()
     }
-    fn set_input_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_input_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("input_whitepoint", v)
     }
-    fn get_output_whitepoint(&self) -> PyResult<[f32; 3]> {
+    pub fn get_output_whitepoint(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("output_whitepoint")?;
         x.extract()
     }
-    fn set_output_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_output_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("output_whitepoint", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

@@ -110,29 +110,26 @@ impl<'py> IntoPyObject<'py> for SequenceTimelineChannel<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSequenceTimelineChannel<'py> for SequenceTimelineChannel<'py> {}
 impl<'py> SequenceTimelineChannel<'py> {
-}
-pub trait IsSequenceTimelineChannel<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_lock(&self) -> PyResult<bool> {
+    pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
-    fn set_lock(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
-    fn get_mute(&self) -> PyResult<bool> {
+    pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
-    fn set_mute(&self, v: bool) -> PyResult<()> {
+    pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
 }

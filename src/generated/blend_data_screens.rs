@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataScreens<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataScreens<'py> for BlendDataScreens<'py> {}
 impl<'py> BlendDataScreens<'py> {
-}
-pub trait IsBlendDataScreens<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

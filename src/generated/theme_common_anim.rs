@@ -45,169 +45,166 @@ impl<'py> IntoPyObject<'py> for ThemeCommonAnim<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeCommonAnim<'py> for ThemeCommonAnim<'py> {}
 impl<'py> ThemeCommonAnim<'py> {
-}
-pub trait IsThemeCommonAnim<'py>: BpyStruct<'py> {
-    fn get_playhead(&self) -> PyResult<[f32; 3]> {
+    pub fn get_playhead(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("playhead")?;
         x.extract()
     }
-    fn set_playhead(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_playhead(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("playhead", v)
     }
-    fn get_preview_range(&self) -> PyResult<[f32; 4]> {
+    pub fn get_preview_range(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("preview_range")?;
         x.extract()
     }
-    fn set_preview_range(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_preview_range(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("preview_range", v)
     }
-    fn get_scene_strip_range(&self) -> PyResult<[f32; 4]> {
+    pub fn get_scene_strip_range(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("scene_strip_range")?;
         x.extract()
     }
-    fn set_scene_strip_range(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_scene_strip_range(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("scene_strip_range", v)
     }
-    fn get_channels(&self) -> PyResult<[f32; 4]> {
+    pub fn get_channels(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
-    fn set_channels(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_channels(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("channels", v)
     }
-    fn get_channels_sub(&self) -> PyResult<[f32; 4]> {
+    pub fn get_channels_sub(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("channels_sub")?;
         x.extract()
     }
-    fn set_channels_sub(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_channels_sub(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("channels_sub", v)
     }
-    fn get_channel_group(&self) -> PyResult<[f32; 4]> {
+    pub fn get_channel_group(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("channel_group")?;
         x.extract()
     }
-    fn set_channel_group(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_channel_group(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("channel_group", v)
     }
-    fn get_channel_group_active(&self) -> PyResult<[f32; 4]> {
+    pub fn get_channel_group_active(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("channel_group_active")?;
         x.extract()
     }
-    fn set_channel_group_active(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_channel_group_active(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("channel_group_active", v)
     }
-    fn get_channel(&self) -> PyResult<[f32; 4]> {
+    pub fn get_channel(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("channel")?;
         x.extract()
     }
-    fn set_channel(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_channel(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("channel", v)
     }
-    fn get_channel_selected(&self) -> PyResult<[f32; 4]> {
+    pub fn get_channel_selected(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("channel_selected")?;
         x.extract()
     }
-    fn set_channel_selected(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_channel_selected(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("channel_selected", v)
     }
-    fn get_keyframe(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe")?;
         x.extract()
     }
-    fn set_keyframe(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe", v)
     }
-    fn get_keyframe_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_selected")?;
         x.extract()
     }
-    fn set_keyframe_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_selected", v)
     }
-    fn get_keyframe_extreme(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_extreme(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_extreme")?;
         x.extract()
     }
-    fn set_keyframe_extreme(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_extreme(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_extreme", v)
     }
-    fn get_keyframe_extreme_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_extreme_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_extreme_selected")?;
         x.extract()
     }
-    fn set_keyframe_extreme_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_extreme_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_extreme_selected", v)
     }
-    fn get_keyframe_breakdown(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_breakdown(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_breakdown")?;
         x.extract()
     }
-    fn set_keyframe_breakdown(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_breakdown(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_breakdown", v)
     }
-    fn get_keyframe_breakdown_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_breakdown_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_breakdown_selected")?;
         x.extract()
     }
-    fn set_keyframe_breakdown_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_breakdown_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_breakdown_selected", v)
     }
-    fn get_keyframe_jitter(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_jitter(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_jitter")?;
         x.extract()
     }
-    fn set_keyframe_jitter(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_jitter(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_jitter", v)
     }
-    fn get_keyframe_jitter_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_jitter_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_jitter_selected")?;
         x.extract()
     }
-    fn set_keyframe_jitter_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_jitter_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_jitter_selected", v)
     }
-    fn get_keyframe_moving_hold(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_moving_hold(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_moving_hold")?;
         x.extract()
     }
-    fn set_keyframe_moving_hold(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_moving_hold(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_moving_hold", v)
     }
-    fn get_keyframe_moving_hold_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_moving_hold_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_moving_hold_selected")?;
         x.extract()
     }
-    fn set_keyframe_moving_hold_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_moving_hold_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_moving_hold_selected", v)
     }
-    fn get_keyframe_generated(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_generated(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_generated")?;
         x.extract()
     }
-    fn set_keyframe_generated(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_generated(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_generated", v)
     }
-    fn get_keyframe_generated_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_keyframe_generated_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("keyframe_generated_selected")?;
         x.extract()
     }
-    fn set_keyframe_generated_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_keyframe_generated_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("keyframe_generated_selected", v)
     }
-    fn get_long_key(&self) -> PyResult<[f32; 4]> {
+    pub fn get_long_key(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("long_key")?;
         x.extract()
     }
-    fn set_long_key(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_long_key(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("long_key", v)
     }
-    fn get_long_key_selected(&self) -> PyResult<[f32; 4]> {
+    pub fn get_long_key_selected(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("long_key_selected")?;
         x.extract()
     }
-    fn set_long_key_selected(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_long_key_selected(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("long_key_selected", v)
     }
 }

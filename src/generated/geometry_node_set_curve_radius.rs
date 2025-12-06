@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSetCurveRadius<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetCurveRadius<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetCurveRadius<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetCurveRadius<'py> {}
-impl<'py> IsGeometryNodeSetCurveRadius<'py> for GeometryNodeSetCurveRadius<'py> {}
 impl<'py> GeometryNodeSetCurveRadius<'py> {
-}
-pub trait IsGeometryNodeSetCurveRadius<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetCurveRadiusInputNodeSocketGeometry {

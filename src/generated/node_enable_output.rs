@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeEnableOutput<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeEnableOutput<'py> {}
 impl<'py> IsNode<'py> for NodeEnableOutput<'py> {}
-impl<'py> IsNodeEnableOutput<'py> for NodeEnableOutput<'py> {}
 impl<'py> NodeEnableOutput<'py> {
-}
-pub trait IsNodeEnableOutput<'py>: IsNodeInternal<'py> {
-    fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

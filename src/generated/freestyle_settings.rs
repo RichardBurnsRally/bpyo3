@@ -45,92 +45,89 @@ impl<'py> IntoPyObject<'py> for FreestyleSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFreestyleSettings<'py> for FreestyleSettings<'py> {}
 impl<'py> FreestyleSettings<'py> {
-}
-pub trait IsFreestyleSettings<'py>: BpyStruct<'py> {
-    fn get_modules(&self) -> PyResult<FreestyleModules<'py>> {
+    pub fn get_modules(&self) -> PyResult<FreestyleModules<'py>> {
         let x = self.bound().getattr("modules")?;
         x.extract()
     }
-    fn get_mode(&self) -> PyResult<FreestyleSettingsMode> {
+    pub fn get_mode(&self) -> PyResult<FreestyleSettingsMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: FreestyleSettingsMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: FreestyleSettingsMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_use_culling(&self) -> PyResult<bool> {
+    pub fn get_use_culling(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_culling")?;
         x.extract()
     }
-    fn set_use_culling(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_culling(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_culling", v)
     }
-    fn get_use_suggestive_contours(&self) -> PyResult<bool> {
+    pub fn get_use_suggestive_contours(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_suggestive_contours")?;
         x.extract()
     }
-    fn set_use_suggestive_contours(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_suggestive_contours(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_suggestive_contours", v)
     }
-    fn get_use_ridges_and_valleys(&self) -> PyResult<bool> {
+    pub fn get_use_ridges_and_valleys(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_ridges_and_valleys")?;
         x.extract()
     }
-    fn set_use_ridges_and_valleys(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_ridges_and_valleys(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_ridges_and_valleys", v)
     }
-    fn get_use_material_boundaries(&self) -> PyResult<bool> {
+    pub fn get_use_material_boundaries(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_boundaries")?;
         x.extract()
     }
-    fn set_use_material_boundaries(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_material_boundaries(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_boundaries", v)
     }
-    fn get_use_smoothness(&self) -> PyResult<bool> {
+    pub fn get_use_smoothness(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smoothness")?;
         x.extract()
     }
-    fn set_use_smoothness(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smoothness(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smoothness", v)
     }
-    fn get_use_view_map_cache(&self) -> PyResult<bool> {
+    pub fn get_use_view_map_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_view_map_cache")?;
         x.extract()
     }
-    fn set_use_view_map_cache(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_view_map_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_view_map_cache", v)
     }
-    fn get_as_render_pass(&self) -> PyResult<bool> {
+    pub fn get_as_render_pass(&self) -> PyResult<bool> {
         let x = self.bound().getattr("as_render_pass")?;
         x.extract()
     }
-    fn set_as_render_pass(&self, v: bool) -> PyResult<()> {
+    pub fn set_as_render_pass(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("as_render_pass", v)
     }
-    fn get_sphere_radius(&self) -> PyResult<f32> {
+    pub fn get_sphere_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sphere_radius")?;
         x.extract()
     }
-    fn set_sphere_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_sphere_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sphere_radius", v)
     }
-    fn get_kr_derivative_epsilon(&self) -> PyResult<f32> {
+    pub fn get_kr_derivative_epsilon(&self) -> PyResult<f32> {
         let x = self.bound().getattr("kr_derivative_epsilon")?;
         x.extract()
     }
-    fn set_kr_derivative_epsilon(&self, v: f32) -> PyResult<()> {
+    pub fn set_kr_derivative_epsilon(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("kr_derivative_epsilon", v)
     }
-    fn get_crease_angle(&self) -> PyResult<f32> {
+    pub fn get_crease_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("crease_angle")?;
         x.extract()
     }
-    fn set_crease_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_crease_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("crease_angle", v)
     }
-    fn get_linesets(&self) -> PyResult<Linesets<'py>> {
+    pub fn get_linesets(&self) -> PyResult<Linesets<'py>> {
         let x = self.bound().getattr("linesets")?;
         x.extract()
     }

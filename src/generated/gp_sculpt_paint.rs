@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for GpSculptPaint<'py> {
     }
 }
 impl<'py> IsPaint<'py> for GpSculptPaint<'py> {}
-impl<'py> IsGpSculptPaint<'py> for GpSculptPaint<'py> {}
 impl<'py> GpSculptPaint<'py> {
-}
-pub trait IsGpSculptPaint<'py>: IsPaint<'py> {
 }

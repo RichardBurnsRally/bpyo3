@@ -46,71 +46,68 @@ impl<'py> IntoPyObject<'py> for FModifierNoise<'py> {
     }
 }
 impl<'py> IsFModifier<'py> for FModifierNoise<'py> {}
-impl<'py> IsFModifierNoise<'py> for FModifierNoise<'py> {}
 impl<'py> FModifierNoise<'py> {
-}
-pub trait IsFModifierNoise<'py>: IsFModifier<'py> {
-    fn get_blend_type(&self) -> PyResult<FModifierNoiseBlendType> {
+    pub fn get_blend_type(&self) -> PyResult<FModifierNoiseBlendType> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()
     }
-    fn set_blend_type(&self, v: FModifierNoiseBlendType) -> PyResult<()> {
+    pub fn set_blend_type(&self, v: FModifierNoiseBlendType) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
-    fn get_scale(&self) -> PyResult<f32> {
+    pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
-    fn get_phase(&self) -> PyResult<f32> {
+    pub fn get_phase(&self) -> PyResult<f32> {
         let x = self.bound().getattr("phase")?;
         x.extract()
     }
-    fn set_phase(&self, v: f32) -> PyResult<()> {
+    pub fn set_phase(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("phase", v)
     }
-    fn get_offset(&self) -> PyResult<f32> {
+    pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_lacunarity(&self) -> PyResult<f32> {
+    pub fn get_lacunarity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lacunarity")?;
         x.extract()
     }
-    fn set_lacunarity(&self, v: f32) -> PyResult<()> {
+    pub fn set_lacunarity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lacunarity", v)
     }
-    fn get_roughness(&self) -> PyResult<f32> {
+    pub fn get_roughness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("roughness")?;
         x.extract()
     }
-    fn set_roughness(&self, v: f32) -> PyResult<()> {
+    pub fn set_roughness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("roughness", v)
     }
-    fn get_depth(&self) -> PyResult<i64> {
+    pub fn get_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("depth")?;
         x.extract()
     }
-    fn set_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("depth", v)
     }
-    fn get_use_legacy_noise(&self) -> PyResult<bool> {
+    pub fn get_use_legacy_noise(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_legacy_noise")?;
         x.extract()
     }
-    fn set_use_legacy_noise(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_legacy_noise(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_legacy_noise", v)
     }
 }

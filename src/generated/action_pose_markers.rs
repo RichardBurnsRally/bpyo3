@@ -45,25 +45,22 @@ impl<'py> IntoPyObject<'py> for ActionPoseMarkers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionPoseMarkers<'py> for ActionPoseMarkers<'py> {}
 impl<'py> ActionPoseMarkers<'py> {
-}
-pub trait IsActionPoseMarkers<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<TimelineMarker<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<TimelineMarker<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&TimelineMarker<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&TimelineMarker<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(TimelineMarker<'py>)>
@@ -75,7 +72,7 @@ pub trait IsActionPoseMarkers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         marker: &TimelineMarker<'py>,
     ) -> PyResult<()>

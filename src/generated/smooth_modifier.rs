@@ -46,57 +46,54 @@ impl<'py> IntoPyObject<'py> for SmoothModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for SmoothModifier<'py> {}
-impl<'py> IsSmoothModifier<'py> for SmoothModifier<'py> {}
 impl<'py> SmoothModifier<'py> {
-}
-pub trait IsSmoothModifier<'py>: IsModifier<'py> {
-    fn get_use_x(&self) -> PyResult<bool> {
+    pub fn get_use_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x")?;
         x.extract()
     }
-    fn set_use_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_x", v)
     }
-    fn get_use_y(&self) -> PyResult<bool> {
+    pub fn get_use_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_y")?;
         x.extract()
     }
-    fn set_use_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_y", v)
     }
-    fn get_use_z(&self) -> PyResult<bool> {
+    pub fn get_use_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_z")?;
         x.extract()
     }
-    fn set_use_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_z", v)
     }
-    fn get_factor(&self) -> PyResult<f32> {
+    pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;
         x.extract()
     }
-    fn set_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor", v)
     }
-    fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
-    fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }

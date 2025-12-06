@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for LineStyleTextureSlots<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLineStyleTextureSlots<'py> for LineStyleTextureSlots<'py> {}
 impl<'py> LineStyleTextureSlots<'py> {
-}
-pub trait IsLineStyleTextureSlots<'py>: BpyStruct<'py> {
 }

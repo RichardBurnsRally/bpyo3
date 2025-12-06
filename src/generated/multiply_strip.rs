@@ -47,30 +47,27 @@ impl<'py> IntoPyObject<'py> for MultiplyStrip<'py> {
 }
 impl<'py> IsEffectStrip<'py> for MultiplyStrip<'py> {}
 impl<'py> IsStrip<'py> for MultiplyStrip<'py> {}
-impl<'py> IsMultiplyStrip<'py> for MultiplyStrip<'py> {}
 impl<'py> MultiplyStrip<'py> {
-}
-pub trait IsMultiplyStrip<'py>: IsEffectStrip<'py> {
-    fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
-    fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
+    pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    fn set_input_1<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_1", v)
     }
-    fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
+    pub fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_2")?;
         x.extract()
     }
-    fn set_input_2<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_2<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
         for<'a> &'a T: IntoPyObject<'py>,

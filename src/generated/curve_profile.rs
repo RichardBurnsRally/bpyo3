@@ -45,47 +45,44 @@ impl<'py> IntoPyObject<'py> for CurveProfile<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurveProfile<'py> for CurveProfile<'py> {}
 impl<'py> CurveProfile<'py> {
-}
-pub trait IsCurveProfile<'py>: BpyStruct<'py> {
-    fn get_preset(&self) -> PyResult<CurveProfilePreset> {
+    pub fn get_preset(&self) -> PyResult<CurveProfilePreset> {
         let x = self.bound().getattr("preset")?;
         x.extract()
     }
-    fn set_preset(&self, v: CurveProfilePreset) -> PyResult<()> {
+    pub fn set_preset(&self, v: CurveProfilePreset) -> PyResult<()> {
         self.bound().setattr("preset", v)
     }
-    fn get_use_clip(&self) -> PyResult<bool> {
+    pub fn get_use_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clip")?;
         x.extract()
     }
-    fn set_use_clip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clip", v)
     }
-    fn get_use_sample_straight_edges(&self) -> PyResult<bool> {
+    pub fn get_use_sample_straight_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sample_straight_edges")?;
         x.extract()
     }
-    fn set_use_sample_straight_edges(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sample_straight_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sample_straight_edges", v)
     }
-    fn get_use_sample_even_lengths(&self) -> PyResult<bool> {
+    pub fn get_use_sample_even_lengths(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sample_even_lengths")?;
         x.extract()
     }
-    fn set_use_sample_even_lengths(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sample_even_lengths(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sample_even_lengths", v)
     }
-    fn get_points(&self) -> PyResult<CurveProfilePoints<'py>> {
+    pub fn get_points(&self) -> PyResult<CurveProfilePoints<'py>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
-    fn get_segments(&self) -> PyResult<BpyPropCollection<'py, CurveProfilePoint<'py>>> {
+    pub fn get_segments(&self) -> PyResult<BpyPropCollection<'py, CurveProfilePoint<'py>>> {
         let x = self.bound().getattr("segments")?;
         x.extract()
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {
@@ -95,7 +92,7 @@ pub trait IsCurveProfile<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
-    fn reset_view(
+    pub fn reset_view(
         &self,
     ) -> PyResult<()>
     {
@@ -105,7 +102,7 @@ pub trait IsCurveProfile<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("reset_view", args, None)?;
         Ok(())
     }
-    fn initialize(
+    pub fn initialize(
         &self,
         totsegments: i64,
     ) -> PyResult<()>
@@ -117,7 +114,7 @@ pub trait IsCurveProfile<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("initialize", args, None)?;
         Ok(())
     }
-    fn evaluate(
+    pub fn evaluate(
         &self,
         length_portion: f32,
     ) -> PyResult<([f32; 2])>

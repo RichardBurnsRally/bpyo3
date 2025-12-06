@@ -77,36 +77,33 @@ impl<'py> IntoPyObject<'py> for RBRExportMessage<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRExportMessage<'py> {}
-impl<'py> IsRBRExportMessage<'py> for RBRExportMessage<'py> {}
 impl<'py> RBRExportMessage<'py> {
-}
-pub trait IsRBRExportMessage<'py>: IsPropertyGroup<'py> {
-    fn get_message(&self) -> PyResult<String> {
+    pub fn get_message(&self) -> PyResult<String> {
         let x = self.bound().getattr("message")?;
         x.extract()
     }
-    fn set_message(&self, v: &str) -> PyResult<()> {
+    pub fn set_message(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("message", v)
     }
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_material(&self) -> PyResult<Option<Material<'py>>> {
+    pub fn get_material(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material")?;
         x.extract()
     }
-    fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
+    pub fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material", v)
     }
-    fn get_node_name(&self) -> PyResult<String> {
+    pub fn get_node_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("node_name")?;
         x.extract()
     }
-    fn set_node_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_node_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("node_name", v)
     }
 }

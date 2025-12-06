@@ -48,8 +48,5 @@ impl<'py> IntoPyObject<'py> for TextureNodeTexClouds<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeTexClouds<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeTexClouds<'py> {}
 impl<'py> IsNode<'py> for TextureNodeTexClouds<'py> {}
-impl<'py> IsTextureNodeTexClouds<'py> for TextureNodeTexClouds<'py> {}
 impl<'py> TextureNodeTexClouds<'py> {
-}
-pub trait IsTextureNodeTexClouds<'py>: IsTextureNode<'py> {
 }

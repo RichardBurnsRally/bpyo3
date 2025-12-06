@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for LayerObjects<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLayerObjects<'py> for LayerObjects<'py> {}
 impl<'py> LayerObjects<'py> {
-}
-pub trait IsLayerObjects<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_selected(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
+    pub fn get_selected(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
         let x = self.bound().getattr("selected")?;
         x.extract()
     }

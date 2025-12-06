@@ -98,15 +98,12 @@ impl<'py> IntoPyObject<'py> for Int2AttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsInt2AttributeValue<'py> for Int2AttributeValue<'py> {}
 impl<'py> Int2AttributeValue<'py> {
-}
-pub trait IsInt2AttributeValue<'py>: BpyStruct<'py> {
-    fn get_value(&self) -> PyResult<[i64; 2]> {
+    pub fn get_value(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_value(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

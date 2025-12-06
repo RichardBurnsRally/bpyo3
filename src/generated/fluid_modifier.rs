@@ -46,27 +46,24 @@ impl<'py> IntoPyObject<'py> for FluidModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for FluidModifier<'py> {}
-impl<'py> IsFluidModifier<'py> for FluidModifier<'py> {}
 impl<'py> FluidModifier<'py> {
-}
-pub trait IsFluidModifier<'py>: IsModifier<'py> {
-    fn get_domain_settings(&self) -> PyResult<FluidDomainSettings<'py>> {
+    pub fn get_domain_settings(&self) -> PyResult<FluidDomainSettings<'py>> {
         let x = self.bound().getattr("domain_settings")?;
         x.extract()
     }
-    fn get_flow_settings(&self) -> PyResult<FluidFlowSettings<'py>> {
+    pub fn get_flow_settings(&self) -> PyResult<FluidFlowSettings<'py>> {
         let x = self.bound().getattr("flow_settings")?;
         x.extract()
     }
-    fn get_effector_settings(&self) -> PyResult<FluidEffectorSettings<'py>> {
+    pub fn get_effector_settings(&self) -> PyResult<FluidEffectorSettings<'py>> {
         let x = self.bound().getattr("effector_settings")?;
         x.extract()
     }
-    fn get_fluid_type(&self) -> PyResult<FluidModifierFluidType> {
+    pub fn get_fluid_type(&self) -> PyResult<FluidModifierFluidType> {
         let x = self.bound().getattr("fluid_type")?;
         x.extract()
     }
-    fn set_fluid_type(&self, v: FluidModifierFluidType) -> PyResult<()> {
+    pub fn set_fluid_type(&self, v: FluidModifierFluidType) -> PyResult<()> {
         self.bound().setattr("fluid_type", v)
     }
 }

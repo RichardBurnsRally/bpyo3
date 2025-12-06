@@ -48,25 +48,22 @@ impl<'py> IntoPyObject<'py> for CompositorNodeRLayers<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeRLayers<'py> {}
-impl<'py> IsCompositorNodeRLayers<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> CompositorNodeRLayers<'py> {
-}
-pub trait IsCompositorNodeRLayers<'py>: IsCompositorNode<'py> {
-    fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
+    pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;
         x.extract()
     }
-    fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
+    pub fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
         self.bound().setattr("scene", v)
     }
-    fn get_layer(&self) -> PyResult<CompositorNodeRLayersLayer> {
+    pub fn get_layer(&self) -> PyResult<CompositorNodeRLayersLayer> {
         let x = self.bound().getattr("layer")?;
         x.extract()
     }
-    fn set_layer(&self, v: CompositorNodeRLayersLayer) -> PyResult<()> {
+    pub fn set_layer(&self, v: CompositorNodeRLayersLayer) -> PyResult<()> {
         self.bound().setattr("layer", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

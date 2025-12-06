@@ -48,8 +48,5 @@ impl<'py> IntoPyObject<'py> for TextureNodeCoordinates<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeCoordinates<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeCoordinates<'py> {}
 impl<'py> IsNode<'py> for TextureNodeCoordinates<'py> {}
-impl<'py> IsTextureNodeCoordinates<'py> for TextureNodeCoordinates<'py> {}
 impl<'py> TextureNodeCoordinates<'py> {
-}
-pub trait IsTextureNodeCoordinates<'py>: IsTextureNode<'py> {
 }

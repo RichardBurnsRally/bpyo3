@@ -46,50 +46,47 @@ impl<'py> IntoPyObject<'py> for FModifierFunctionGenerator<'py> {
     }
 }
 impl<'py> IsFModifier<'py> for FModifierFunctionGenerator<'py> {}
-impl<'py> IsFModifierFunctionGenerator<'py> for FModifierFunctionGenerator<'py> {}
 impl<'py> FModifierFunctionGenerator<'py> {
-}
-pub trait IsFModifierFunctionGenerator<'py>: IsFModifier<'py> {
-    fn get_amplitude(&self) -> PyResult<f32> {
+    pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
-    fn set_amplitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
-    fn get_phase_multiplier(&self) -> PyResult<f32> {
+    pub fn get_phase_multiplier(&self) -> PyResult<f32> {
         let x = self.bound().getattr("phase_multiplier")?;
         x.extract()
     }
-    fn set_phase_multiplier(&self, v: f32) -> PyResult<()> {
+    pub fn set_phase_multiplier(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("phase_multiplier", v)
     }
-    fn get_phase_offset(&self) -> PyResult<f32> {
+    pub fn get_phase_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("phase_offset")?;
         x.extract()
     }
-    fn set_phase_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_phase_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("phase_offset", v)
     }
-    fn get_value_offset(&self) -> PyResult<f32> {
+    pub fn get_value_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("value_offset")?;
         x.extract()
     }
-    fn set_value_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_value_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("value_offset", v)
     }
-    fn get_use_additive(&self) -> PyResult<bool> {
+    pub fn get_use_additive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_additive")?;
         x.extract()
     }
-    fn set_use_additive(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_additive(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_additive", v)
     }
-    fn get_function_type(&self) -> PyResult<FModifierFunctionGeneratorFunctionType> {
+    pub fn get_function_type(&self) -> PyResult<FModifierFunctionGeneratorFunctionType> {
         let x = self.bound().getattr("function_type")?;
         x.extract()
     }
-    fn set_function_type(&self, v: FModifierFunctionGeneratorFunctionType) -> PyResult<()> {
+    pub fn set_function_type(&self, v: FModifierFunctionGeneratorFunctionType) -> PyResult<()> {
         self.bound().setattr("function_type", v)
     }
 }

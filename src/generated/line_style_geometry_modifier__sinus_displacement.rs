@@ -47,47 +47,44 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_SinusDisplacement<'py>
 }
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_SinusDisplacement<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_SinusDisplacement<'py> {}
-impl<'py> IsLineStyleGeometryModifier_SinusDisplacement<'py> for LineStyleGeometryModifier_SinusDisplacement<'py> {}
 impl<'py> LineStyleGeometryModifier_SinusDisplacement<'py> {
-}
-pub trait IsLineStyleGeometryModifier_SinusDisplacement<'py>: IsLineStyleGeometryModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_wavelength(&self) -> PyResult<f32> {
+    pub fn get_wavelength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wavelength")?;
         x.extract()
     }
-    fn set_wavelength(&self, v: f32) -> PyResult<()> {
+    pub fn set_wavelength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wavelength", v)
     }
-    fn get_amplitude(&self) -> PyResult<f32> {
+    pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
-    fn set_amplitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
-    fn get_phase(&self) -> PyResult<f32> {
+    pub fn get_phase(&self) -> PyResult<f32> {
         let x = self.bound().getattr("phase")?;
         x.extract()
     }
-    fn set_phase(&self, v: f32) -> PyResult<()> {
+    pub fn set_phase(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("phase", v)
     }
 }

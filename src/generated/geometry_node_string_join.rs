@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeStringJoin<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeStringJoin<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeStringJoin<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeStringJoin<'py> {}
-impl<'py> IsGeometryNodeStringJoin<'py> for GeometryNodeStringJoin<'py> {}
 impl<'py> GeometryNodeStringJoin<'py> {
-}
-pub trait IsGeometryNodeStringJoin<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeStringJoinInputNodeSocketString {

@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for ObjectConstraints<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsObjectConstraints<'py> for ObjectConstraints<'py> {}
 impl<'py> ObjectConstraints<'py> {
-}
-pub trait IsObjectConstraints<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<SomeConstraint<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<SomeConstraint<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsConstraint<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active", v)
     }
-    fn new<A>(
+    pub fn new<A>(
         &self,
     ) -> PyResult<(A)>
     where
@@ -73,7 +70,7 @@ pub trait IsObjectConstraints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         constraint: &T0,
     ) -> PyResult<()>
@@ -88,7 +85,7 @@ pub trait IsObjectConstraints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {
@@ -98,7 +95,7 @@ pub trait IsObjectConstraints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn move_(
+    pub fn move_(
         &self,
         from_index: i64,
         to_index: i64,
@@ -112,7 +109,7 @@ pub trait IsObjectConstraints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
-    fn copy<T0>(
+    pub fn copy<T0>(
         &self,
         constraint: &T0,
     ) -> PyResult<(SomeConstraint<'py>)>

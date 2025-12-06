@@ -46,11 +46,8 @@ impl<'py> IntoPyObject<'py> for Float4x4Attribute<'py> {
     }
 }
 impl<'py> IsAttribute<'py> for Float4x4Attribute<'py> {}
-impl<'py> IsFloat4x4Attribute<'py> for Float4x4Attribute<'py> {}
 impl<'py> Float4x4Attribute<'py> {
-}
-pub trait IsFloat4x4Attribute<'py>: IsAttribute<'py> {
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, Float4x4AttributeValue<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, Float4x4AttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }

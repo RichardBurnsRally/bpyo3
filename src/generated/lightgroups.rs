@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for Lightgroups<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLightgroups<'py> for Lightgroups<'py> {}
 impl<'py> Lightgroups<'py> {
-}
-pub trait IsLightgroups<'py>: BpyStruct<'py> {
-    fn add(
+    pub fn add(
         &self,
         name: Option<&str>,
     ) -> PyResult<(Lightgroup<'py>)>
@@ -64,7 +61,7 @@ pub trait IsLightgroups<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         lightgroup: &Lightgroup<'py>,
     ) -> PyResult<()>

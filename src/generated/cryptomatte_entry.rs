@@ -86,15 +86,12 @@ impl<'py> IntoPyObject<'py> for CryptomatteEntry<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCryptomatteEntry<'py> for CryptomatteEntry<'py> {}
 impl<'py> CryptomatteEntry<'py> {
-}
-pub trait IsCryptomatteEntry<'py>: BpyStruct<'py> {
-    fn get_encoded_hash(&self) -> PyResult<f32> {
+    pub fn get_encoded_hash(&self) -> PyResult<f32> {
         let x = self.bound().getattr("encoded_hash")?;
         x.extract()
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }

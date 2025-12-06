@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeDistributePointsOnFaces<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeDistributePointsOnFaces<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDistributePointsOnFaces<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDistributePointsOnFaces<'py> {}
-impl<'py> IsGeometryNodeDistributePointsOnFaces<'py> for GeometryNodeDistributePointsOnFaces<'py> {}
 impl<'py> GeometryNodeDistributePointsOnFaces<'py> {
-}
-pub trait IsGeometryNodeDistributePointsOnFaces<'py>: IsGeometryNode<'py> {
-    fn get_distribute_method(&self) -> PyResult<GeometryNodeDistributePointsOnFacesDistributeMethod> {
+    pub fn get_distribute_method(&self) -> PyResult<GeometryNodeDistributePointsOnFacesDistributeMethod> {
         let x = self.bound().getattr("distribute_method")?;
         x.extract()
     }
-    fn set_distribute_method(&self, v: GeometryNodeDistributePointsOnFacesDistributeMethod) -> PyResult<()> {
+    pub fn set_distribute_method(&self, v: GeometryNodeDistributePointsOnFacesDistributeMethod) -> PyResult<()> {
         self.bound().setattr("distribute_method", v)
     }
-    fn get_use_legacy_normal(&self) -> PyResult<bool> {
+    pub fn get_use_legacy_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_legacy_normal")?;
         x.extract()
     }
-    fn set_use_legacy_normal(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_legacy_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_legacy_normal", v)
     }
 }

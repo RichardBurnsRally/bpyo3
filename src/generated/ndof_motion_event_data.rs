@@ -45,23 +45,20 @@ impl<'py> IntoPyObject<'py> for NDOFMotionEventData<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNDOFMotionEventData<'py> for NDOFMotionEventData<'py> {}
 impl<'py> NDOFMotionEventData<'py> {
-}
-pub trait IsNDOFMotionEventData<'py>: BpyStruct<'py> {
-    fn get_translation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_translation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("translation")?;
         x.extract()
     }
-    fn get_rotation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn get_progress(&self) -> PyResult<NDOFMotionEventDataProgress> {
+    pub fn get_progress(&self) -> PyResult<NDOFMotionEventDataProgress> {
         let x = self.bound().getattr("progress")?;
         x.extract()
     }
-    fn get_time_delta(&self) -> PyResult<f32> {
+    pub fn get_time_delta(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_delta")?;
         x.extract()
     }

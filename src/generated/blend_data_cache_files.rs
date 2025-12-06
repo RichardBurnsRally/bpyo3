@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataCacheFiles<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataCacheFiles<'py> for BlendDataCacheFiles<'py> {}
 impl<'py> BlendDataCacheFiles<'py> {
-}
-pub trait IsBlendDataCacheFiles<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

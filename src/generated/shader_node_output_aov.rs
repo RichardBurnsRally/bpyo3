@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeOutputAOV<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputAOV<'py> {}
-impl<'py> IsShaderNodeOutputAOV<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> ShaderNodeOutputAOV<'py> {
-}
-pub trait IsShaderNodeOutputAOV<'py>: IsShaderNode<'py> {
-    fn get_aov_name(&self) -> PyResult<String> {
+    pub fn get_aov_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("aov_name")?;
         x.extract()
     }
-    fn set_aov_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_aov_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("aov_name", v)
     }
 }

@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeSocketVectorVelocity4D<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketVectorVelocity4D<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketVectorVelocity4D<'py> {}
-impl<'py> IsNodeSocketVectorVelocity4D<'py> for NodeSocketVectorVelocity4D<'py> {}
 impl<'py> NodeSocketVectorVelocity4D<'py> {
-}
-pub trait IsNodeSocketVectorVelocity4D<'py>: IsNodeSocketStandard<'py> {
-    fn get_default_value(&self) -> PyResult<[f32; 4]> {
+    pub fn get_default_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_default_value(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
 }

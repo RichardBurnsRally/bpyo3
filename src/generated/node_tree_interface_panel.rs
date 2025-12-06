@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfacePanel<'py> {
     }
 }
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfacePanel<'py> {}
-impl<'py> IsNodeTreeInterfacePanel<'py> for NodeTreeInterfacePanel<'py> {}
 impl<'py> NodeTreeInterfacePanel<'py> {
-}
-pub trait IsNodeTreeInterfacePanel<'py>: IsNodeTreeInterfaceItem<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_description(&self) -> PyResult<String> {
+    pub fn get_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("description")?;
         x.extract()
     }
-    fn set_description(&self, v: &str) -> PyResult<()> {
+    pub fn set_description(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("description", v)
     }
-    fn get_default_closed(&self) -> PyResult<bool> {
+    pub fn get_default_closed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("default_closed")?;
         x.extract()
     }
-    fn set_default_closed(&self, v: bool) -> PyResult<()> {
+    pub fn set_default_closed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("default_closed", v)
     }
-    fn get_interface_items(&self) -> PyResult<BpyPropCollection<'py, SomeNodeTreeInterfaceItem<'py>>> {
+    pub fn get_interface_items(&self) -> PyResult<BpyPropCollection<'py, SomeNodeTreeInterfaceItem<'py>>> {
         let x = self.bound().getattr("interface_items")?;
         x.extract()
     }
-    fn get_persistent_uid(&self) -> PyResult<i64> {
+    pub fn get_persistent_uid(&self) -> PyResult<i64> {
         let x = self.bound().getattr("persistent_uid")?;
         x.extract()
     }

@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for LibraryWeakReference<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLibraryWeakReference<'py> for LibraryWeakReference<'py> {}
 impl<'py> LibraryWeakReference<'py> {
-}
-pub trait IsLibraryWeakReference<'py>: BpyStruct<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_id_name(&self) -> PyResult<String> {
+    pub fn get_id_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("id_name")?;
         x.extract()
     }
-    fn set_id_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_id_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("id_name", v)
     }
 }

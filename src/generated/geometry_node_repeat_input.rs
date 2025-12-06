@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeRepeatInput<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeRepeatInput<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeRepeatInput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeRepeatInput<'py> {}
-impl<'py> IsGeometryNodeRepeatInput<'py> for GeometryNodeRepeatInput<'py> {}
 impl<'py> GeometryNodeRepeatInput<'py> {
-}
-pub trait IsGeometryNodeRepeatInput<'py>: IsGeometryNode<'py> {
-    fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
+    pub fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("paired_output")?;
         x.extract()
     }
-    fn pair_with_output<T0>(
+    pub fn pair_with_output<T0>(
         &self,
         output_node: &T0,
     ) -> PyResult<(bool)>

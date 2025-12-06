@@ -45,61 +45,58 @@ impl<'py> IntoPyObject<'py> for ColorMapping<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsColorMapping<'py> for ColorMapping<'py> {}
 impl<'py> ColorMapping<'py> {
-}
-pub trait IsColorMapping<'py>: BpyStruct<'py> {
-    fn get_use_color_ramp(&self) -> PyResult<bool> {
+    pub fn get_use_color_ramp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_color_ramp")?;
         x.extract()
     }
-    fn set_use_color_ramp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_color_ramp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_color_ramp", v)
     }
-    fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
+    pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         x.extract()
     }
-    fn get_brightness(&self) -> PyResult<f32> {
+    pub fn get_brightness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brightness")?;
         x.extract()
     }
-    fn set_brightness(&self, v: f32) -> PyResult<()> {
+    pub fn set_brightness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brightness", v)
     }
-    fn get_contrast(&self) -> PyResult<f32> {
+    pub fn get_contrast(&self) -> PyResult<f32> {
         let x = self.bound().getattr("contrast")?;
         x.extract()
     }
-    fn set_contrast(&self, v: f32) -> PyResult<()> {
+    pub fn set_contrast(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("contrast", v)
     }
-    fn get_saturation(&self) -> PyResult<f32> {
+    pub fn get_saturation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("saturation")?;
         x.extract()
     }
-    fn set_saturation(&self, v: f32) -> PyResult<()> {
+    pub fn set_saturation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("saturation", v)
     }
-    fn get_blend_type(&self) -> PyResult<ColorMappingBlendType> {
+    pub fn get_blend_type(&self) -> PyResult<ColorMappingBlendType> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()
     }
-    fn set_blend_type(&self, v: ColorMappingBlendType) -> PyResult<()> {
+    pub fn set_blend_type(&self, v: ColorMappingBlendType) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
-    fn get_blend_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_blend_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("blend_color")?;
         x.extract()
     }
-    fn set_blend_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_blend_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("blend_color", v)
     }
-    fn get_blend_factor(&self) -> PyResult<f32> {
+    pub fn get_blend_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blend_factor")?;
         x.extract()
     }
-    fn set_blend_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_blend_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blend_factor", v)
     }
 }

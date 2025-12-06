@@ -47,37 +47,34 @@ impl<'py> IntoPyObject<'py> for NodeClosureOutput<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeClosureOutput<'py> {}
 impl<'py> IsNode<'py> for NodeClosureOutput<'py> {}
-impl<'py> IsNodeClosureOutput<'py> for NodeClosureOutput<'py> {}
 impl<'py> NodeClosureOutput<'py> {
-}
-pub trait IsNodeClosureOutput<'py>: IsNodeInternal<'py> {
-    fn get_input_items(&self) -> PyResult<NodeClosureInputItems<'py>> {
+    pub fn get_input_items(&self) -> PyResult<NodeClosureInputItems<'py>> {
         let x = self.bound().getattr("input_items")?;
         x.extract()
     }
-    fn get_output_items(&self) -> PyResult<NodeClosureOutputItems<'py>> {
+    pub fn get_output_items(&self) -> PyResult<NodeClosureOutputItems<'py>> {
         let x = self.bound().getattr("output_items")?;
         x.extract()
     }
-    fn get_active_input_index(&self) -> PyResult<i64> {
+    pub fn get_active_input_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_input_index")?;
         x.extract()
     }
-    fn set_active_input_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_input_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_input_index", v)
     }
-    fn get_active_output_index(&self) -> PyResult<i64> {
+    pub fn get_active_output_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_output_index")?;
         x.extract()
     }
-    fn set_active_output_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_output_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_output_index", v)
     }
-    fn get_define_signature(&self) -> PyResult<bool> {
+    pub fn get_define_signature(&self) -> PyResult<bool> {
         let x = self.bound().getattr("define_signature")?;
         x.extract()
     }
-    fn set_define_signature(&self, v: bool) -> PyResult<()> {
+    pub fn set_define_signature(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("define_signature", v)
     }
 }

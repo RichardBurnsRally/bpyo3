@@ -114,22 +114,19 @@ impl<'py> IntoPyObject<'py> for ByteColorAttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsByteColorAttributeValue<'py> for ByteColorAttributeValue<'py> {}
 impl<'py> ByteColorAttributeValue<'py> {
-}
-pub trait IsByteColorAttributeValue<'py>: BpyStruct<'py> {
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_color_srgb(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color_srgb(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color_srgb")?;
         x.extract()
     }
-    fn set_color_srgb(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_color_srgb(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color_srgb", v)
     }
 }

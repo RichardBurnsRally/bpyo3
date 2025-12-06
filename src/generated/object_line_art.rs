@@ -45,43 +45,40 @@ impl<'py> IntoPyObject<'py> for ObjectLineArt<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsObjectLineArt<'py> for ObjectLineArt<'py> {}
 impl<'py> ObjectLineArt<'py> {
-}
-pub trait IsObjectLineArt<'py>: BpyStruct<'py> {
-    fn get_usage(&self) -> PyResult<ObjectLineArtUsage> {
+    pub fn get_usage(&self) -> PyResult<ObjectLineArtUsage> {
         let x = self.bound().getattr("usage")?;
         x.extract()
     }
-    fn set_usage(&self, v: ObjectLineArtUsage) -> PyResult<()> {
+    pub fn set_usage(&self, v: ObjectLineArtUsage) -> PyResult<()> {
         self.bound().setattr("usage", v)
     }
-    fn get_use_crease_override(&self) -> PyResult<bool> {
+    pub fn get_use_crease_override(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_crease_override")?;
         x.extract()
     }
-    fn set_use_crease_override(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_crease_override(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_crease_override", v)
     }
-    fn get_crease_threshold(&self) -> PyResult<f32> {
+    pub fn get_crease_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("crease_threshold")?;
         x.extract()
     }
-    fn set_crease_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_crease_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("crease_threshold", v)
     }
-    fn get_use_intersection_priority_override(&self) -> PyResult<bool> {
+    pub fn get_use_intersection_priority_override(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_intersection_priority_override")?;
         x.extract()
     }
-    fn set_use_intersection_priority_override(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_intersection_priority_override(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_intersection_priority_override", v)
     }
-    fn get_intersection_priority(&self) -> PyResult<i64> {
+    pub fn get_intersection_priority(&self) -> PyResult<i64> {
         let x = self.bound().getattr("intersection_priority")?;
         x.extract()
     }
-    fn set_intersection_priority(&self, v: i64) -> PyResult<()> {
+    pub fn set_intersection_priority(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("intersection_priority", v)
     }
 }

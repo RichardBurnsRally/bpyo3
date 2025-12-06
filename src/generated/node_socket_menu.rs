@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeSocketMenu<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketMenu<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketMenu<'py> {}
-impl<'py> IsNodeSocketMenu<'py> for NodeSocketMenu<'py> {}
 impl<'py> NodeSocketMenu<'py> {
-}
-pub trait IsNodeSocketMenu<'py>: IsNodeSocketStandard<'py> {
-    fn get_default_value(&self) -> PyResult<DummyNullItems> {
+    pub fn get_default_value(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: DummyNullItems) -> PyResult<()> {
+    pub fn set_default_value(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
 }

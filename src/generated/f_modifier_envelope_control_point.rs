@@ -124,29 +124,26 @@ impl<'py> IntoPyObject<'py> for FModifierEnvelopeControlPoint<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFModifierEnvelopeControlPoint<'py> for FModifierEnvelopeControlPoint<'py> {}
 impl<'py> FModifierEnvelopeControlPoint<'py> {
-}
-pub trait IsFModifierEnvelopeControlPoint<'py>: BpyStruct<'py> {
-    fn get_min(&self) -> PyResult<f32> {
+    pub fn get_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min")?;
         x.extract()
     }
-    fn set_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min", v)
     }
-    fn get_max(&self) -> PyResult<f32> {
+    pub fn get_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max")?;
         x.extract()
     }
-    fn set_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max", v)
     }
-    fn get_frame(&self) -> PyResult<f32> {
+    pub fn get_frame(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
-    fn set_frame(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
 }

@@ -96,19 +96,16 @@ impl<'py> IntoPyObject<'py> for ParticleDupliWeight<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsParticleDupliWeight<'py> for ParticleDupliWeight<'py> {}
 impl<'py> ParticleDupliWeight<'py> {
-}
-pub trait IsParticleDupliWeight<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_count(&self) -> PyResult<i64> {
+    pub fn get_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
-    fn set_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
 }

@@ -46,211 +46,208 @@ impl<'py> IntoPyObject<'py> for RBRSceneSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRSceneSettings<'py> {}
-impl<'py> IsRBRSceneSettings<'py> for RBRSceneSettings<'py> {}
 impl<'py> RBRSceneSettings<'py> {
-}
-pub trait IsRBRSceneSettings<'py>: IsPropertyGroup<'py> {
-    fn get_geom_block_specular_glossiness(&self) -> PyResult<f32> {
+    pub fn get_geom_block_specular_glossiness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("geom_block_specular_glossiness")?;
         x.extract()
     }
-    fn set_geom_block_specular_glossiness(&self, v: f32) -> PyResult<()> {
+    pub fn set_geom_block_specular_glossiness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("geom_block_specular_glossiness", v)
     }
-    fn get_tint_set_morning(&self) -> PyResult<bool> {
+    pub fn get_tint_set_morning(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_morning")?;
         x.extract()
     }
-    fn set_tint_set_morning(&self, v: bool) -> PyResult<()> {
+    pub fn set_tint_set_morning(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_morning", v)
     }
-    fn get_tint_set_noon(&self) -> PyResult<bool> {
+    pub fn get_tint_set_noon(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_noon")?;
         x.extract()
     }
-    fn set_tint_set_noon(&self, v: bool) -> PyResult<()> {
+    pub fn set_tint_set_noon(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_noon", v)
     }
-    fn get_tint_set_evening(&self) -> PyResult<bool> {
+    pub fn get_tint_set_evening(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_evening")?;
         x.extract()
     }
-    fn set_tint_set_evening(&self, v: bool) -> PyResult<()> {
+    pub fn set_tint_set_evening(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_evening", v)
     }
-    fn get_tint_set_overcast(&self) -> PyResult<bool> {
+    pub fn get_tint_set_overcast(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_overcast")?;
         x.extract()
     }
-    fn set_tint_set_overcast(&self, v: bool) -> PyResult<()> {
+    pub fn set_tint_set_overcast(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_overcast", v)
     }
-    fn get_surface_type_dry(&self) -> PyResult<bool> {
+    pub fn get_surface_type_dry(&self) -> PyResult<bool> {
         let x = self.bound().getattr("surface_type_dry")?;
         x.extract()
     }
-    fn set_surface_type_dry(&self, v: bool) -> PyResult<()> {
+    pub fn set_surface_type_dry(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("surface_type_dry", v)
     }
-    fn get_surface_type_damp(&self) -> PyResult<bool> {
+    pub fn get_surface_type_damp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("surface_type_damp")?;
         x.extract()
     }
-    fn set_surface_type_damp(&self, v: bool) -> PyResult<()> {
+    pub fn set_surface_type_damp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("surface_type_damp", v)
     }
-    fn get_surface_type_wet(&self) -> PyResult<bool> {
+    pub fn get_surface_type_wet(&self) -> PyResult<bool> {
         let x = self.bound().getattr("surface_type_wet")?;
         x.extract()
     }
-    fn set_surface_type_wet(&self, v: bool) -> PyResult<()> {
+    pub fn set_surface_type_wet(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("surface_type_wet", v)
     }
-    fn get_active_tint_set(&self) -> PyResult<DummyNullItems> {
+    pub fn get_active_tint_set(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("active_tint_set")?;
         x.extract()
     }
-    fn set_active_tint_set(&self, v: DummyNullItems) -> PyResult<()> {
+    pub fn set_active_tint_set(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("active_tint_set", v)
     }
-    fn get_active_tint_set_int(&self) -> PyResult<i64> {
+    pub fn get_active_tint_set_int(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_tint_set_int")?;
         x.extract()
     }
-    fn set_active_tint_set_int(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_tint_set_int(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_tint_set_int", v)
     }
-    fn get_active_surface_type(&self) -> PyResult<DummyNullItems> {
+    pub fn get_active_surface_type(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("active_surface_type")?;
         x.extract()
     }
-    fn set_active_surface_type(&self, v: DummyNullItems) -> PyResult<()> {
+    pub fn set_active_surface_type(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("active_surface_type", v)
     }
-    fn get_active_surface_age(&self) -> PyResult<RBRSceneSettingsActiveSurfaceAge> {
+    pub fn get_active_surface_age(&self) -> PyResult<RBRSceneSettingsActiveSurfaceAge> {
         let x = self.bound().getattr("active_surface_age")?;
         x.extract()
     }
-    fn set_active_surface_age(&self, v: RBRSceneSettingsActiveSurfaceAge) -> PyResult<()> {
+    pub fn set_active_surface_age(&self, v: RBRSceneSettingsActiveSurfaceAge) -> PyResult<()> {
         self.bound().setattr("active_surface_age", v)
     }
-    fn get_world_weathers_morning(&self) -> PyResult<BpyPropCollection<'py, RBRWorldWeatherPtr<'py>>> {
+    pub fn get_world_weathers_morning(&self) -> PyResult<BpyPropCollection<'py, RBRWorldWeatherPtr<'py>>> {
         let x = self.bound().getattr("world_weathers_morning")?;
         x.extract()
     }
-    fn get_world_weathers_noon(&self) -> PyResult<BpyPropCollection<'py, RBRWorldWeatherPtr<'py>>> {
+    pub fn get_world_weathers_noon(&self) -> PyResult<BpyPropCollection<'py, RBRWorldWeatherPtr<'py>>> {
         let x = self.bound().getattr("world_weathers_noon")?;
         x.extract()
     }
-    fn get_world_weathers_evening(&self) -> PyResult<BpyPropCollection<'py, RBRWorldWeatherPtr<'py>>> {
+    pub fn get_world_weathers_evening(&self) -> PyResult<BpyPropCollection<'py, RBRWorldWeatherPtr<'py>>> {
         let x = self.bound().getattr("world_weathers_evening")?;
         x.extract()
     }
-    fn get_world_weathers_overcast(&self) -> PyResult<BpyPropCollection<'py, RBRWorldWeatherPtr<'py>>> {
+    pub fn get_world_weathers_overcast(&self) -> PyResult<BpyPropCollection<'py, RBRWorldWeatherPtr<'py>>> {
         let x = self.bound().getattr("world_weathers_overcast")?;
         x.extract()
     }
-    fn get_active_world_weather(&self) -> PyResult<i64> {
+    pub fn get_active_world_weather(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_world_weather")?;
         x.extract()
     }
-    fn set_active_world_weather(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_world_weather(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_world_weather", v)
     }
-    fn get_container_objects(&self) -> PyResult<BpyPropCollection<'py, RBRContainerObject<'py>>> {
+    pub fn get_container_objects(&self) -> PyResult<BpyPropCollection<'py, RBRContainerObject<'py>>> {
         let x = self.bound().getattr("container_objects")?;
         x.extract()
     }
-    fn get_active_container_object(&self) -> PyResult<i64> {
+    pub fn get_active_container_object(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_container_object")?;
         x.extract()
     }
-    fn set_active_container_object(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_container_object(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_container_object", v)
     }
-    fn get_export_to(&self) -> PyResult<String> {
+    pub fn get_export_to(&self) -> PyResult<String> {
         let x = self.bound().getattr("export_to")?;
         x.extract()
     }
-    fn set_export_to(&self, v: &str) -> PyResult<()> {
+    pub fn set_export_to(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("export_to", v)
     }
-    fn get_track_id(&self) -> PyResult<i64> {
+    pub fn get_track_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("track_id")?;
         x.extract()
     }
-    fn set_track_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_track_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("track_id", v)
     }
-    fn get_track_name(&self) -> PyResult<String> {
+    pub fn get_track_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("track_name")?;
         x.extract()
     }
-    fn set_track_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_track_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("track_name", v)
     }
-    fn get_author(&self) -> PyResult<String> {
+    pub fn get_author(&self) -> PyResult<String> {
         let x = self.bound().getattr("author")?;
         x.extract()
     }
-    fn set_author(&self, v: &str) -> PyResult<()> {
+    pub fn set_author(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("author", v)
     }
-    fn get_country_code(&self) -> PyResult<String> {
+    pub fn get_country_code(&self) -> PyResult<String> {
         let x = self.bound().getattr("country_code")?;
         x.extract()
     }
-    fn set_country_code(&self, v: &str) -> PyResult<()> {
+    pub fn set_country_code(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("country_code", v)
     }
-    fn get_particles(&self) -> PyResult<String> {
+    pub fn get_particles(&self) -> PyResult<String> {
         let x = self.bound().getattr("particles")?;
         x.extract()
     }
-    fn set_particles(&self, v: &str) -> PyResult<()> {
+    pub fn set_particles(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("particles", v)
     }
-    fn get_surface(&self) -> PyResult<RBRSceneSettingsSurface> {
+    pub fn get_surface(&self) -> PyResult<RBRSceneSettingsSurface> {
         let x = self.bound().getattr("surface")?;
         x.extract()
     }
-    fn set_surface(&self, v: RBRSceneSettingsSurface) -> PyResult<()> {
+    pub fn set_surface(&self, v: RBRSceneSettingsSurface) -> PyResult<()> {
         self.bound().setattr("surface", v)
     }
-    fn get_export_errors(&self) -> PyResult<BpyPropCollection<'py, RBRExportMessage<'py>>> {
+    pub fn get_export_errors(&self) -> PyResult<BpyPropCollection<'py, RBRExportMessage<'py>>> {
         let x = self.bound().getattr("export_errors")?;
         x.extract()
     }
-    fn get_export_warnings(&self) -> PyResult<BpyPropCollection<'py, RBRExportMessage<'py>>> {
+    pub fn get_export_warnings(&self) -> PyResult<BpyPropCollection<'py, RBRExportMessage<'py>>> {
         let x = self.bound().getattr("export_warnings")?;
         x.extract()
     }
-    fn get_driveline(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_driveline(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("driveline")?;
         x.extract()
     }
-    fn set_driveline(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_driveline(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("driveline", v)
     }
-    fn get_car_location(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_car_location(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("car_location")?;
         x.extract()
     }
-    fn set_car_location(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_car_location(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("car_location", v)
     }
-    fn get_brake_wall(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_brake_wall(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("brake_wall")?;
         x.extract()
     }
-    fn set_brake_wall(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_brake_wall(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("brake_wall", v)
     }
-    fn get_registration_zone(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_registration_zone(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("registration_zone")?;
         x.extract()
     }
-    fn set_registration_zone(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_registration_zone(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("registration_zone", v)
     }
 }

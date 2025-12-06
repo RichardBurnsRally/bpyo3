@@ -48,29 +48,26 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexIES<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexIES<'py> {}
-impl<'py> IsShaderNodeTexIES<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> ShaderNodeTexIES<'py> {
-}
-pub trait IsShaderNodeTexIES<'py>: IsShaderNode<'py> {
-    fn get_ies(&self) -> PyResult<Option<Text<'py>>> {
+    pub fn get_ies(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("ies")?;
         x.extract()
     }
-    fn set_ies(&self, v: Option<&Text<'py>>) -> PyResult<()> {
+    pub fn set_ies(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("ies", v)
     }
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_mode(&self) -> PyResult<ShaderNodeTexIESMode> {
+    pub fn get_mode(&self) -> PyResult<ShaderNodeTexIESMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: ShaderNodeTexIESMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: ShaderNodeTexIESMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

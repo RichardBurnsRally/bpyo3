@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataMovieClips<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataMovieClips<'py> for BlendDataMovieClips<'py> {}
 impl<'py> BlendDataMovieClips<'py> {
-}
-pub trait IsBlendDataMovieClips<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>
@@ -61,7 +58,7 @@ pub trait IsBlendDataMovieClips<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
-    fn remove(
+    pub fn remove(
         &self,
         clip: &MovieClip<'py>,
         do_unlink: Option<bool>,
@@ -86,7 +83,7 @@ pub trait IsBlendDataMovieClips<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn load(
+    pub fn load(
         &self,
         filepath: &str,
         check_existing: Option<bool>,

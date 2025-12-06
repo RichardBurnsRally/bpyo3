@@ -47,61 +47,58 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_PerlinNoise1D<'py> {
 }
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_PerlinNoise1D<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_PerlinNoise1D<'py> {}
-impl<'py> IsLineStyleGeometryModifier_PerlinNoise1D<'py> for LineStyleGeometryModifier_PerlinNoise1D<'py> {}
 impl<'py> LineStyleGeometryModifier_PerlinNoise1D<'py> {
-}
-pub trait IsLineStyleGeometryModifier_PerlinNoise1D<'py>: IsLineStyleGeometryModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_frequency(&self) -> PyResult<f32> {
+    pub fn get_frequency(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frequency")?;
         x.extract()
     }
-    fn set_frequency(&self, v: f32) -> PyResult<()> {
+    pub fn set_frequency(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frequency", v)
     }
-    fn get_amplitude(&self) -> PyResult<f32> {
+    pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
-    fn set_amplitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
-    fn get_octaves(&self) -> PyResult<i64> {
+    pub fn get_octaves(&self) -> PyResult<i64> {
         let x = self.bound().getattr("octaves")?;
         x.extract()
     }
-    fn set_octaves(&self, v: i64) -> PyResult<()> {
+    pub fn set_octaves(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("octaves", v)
     }
-    fn get_angle(&self) -> PyResult<f32> {
+    pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
-    fn set_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
-    fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
-    fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
 }

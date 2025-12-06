@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeSubsurfaceScattering<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeSubsurfaceScattering<'py> {}
-impl<'py> IsShaderNodeSubsurfaceScattering<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> ShaderNodeSubsurfaceScattering<'py> {
-}
-pub trait IsShaderNodeSubsurfaceScattering<'py>: IsShaderNode<'py> {
-    fn get_falloff(&self) -> PyResult<ShaderNodeSubsurfaceScatteringFalloff> {
+    pub fn get_falloff(&self) -> PyResult<ShaderNodeSubsurfaceScatteringFalloff> {
         let x = self.bound().getattr("falloff")?;
         x.extract()
     }
-    fn set_falloff(&self, v: ShaderNodeSubsurfaceScatteringFalloff) -> PyResult<()> {
+    pub fn set_falloff(&self, v: ShaderNodeSubsurfaceScatteringFalloff) -> PyResult<()> {
         self.bound().setattr("falloff", v)
     }
 }

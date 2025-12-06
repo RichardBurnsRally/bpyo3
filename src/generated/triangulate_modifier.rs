@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for TriangulateModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for TriangulateModifier<'py> {}
-impl<'py> IsTriangulateModifier<'py> for TriangulateModifier<'py> {}
 impl<'py> TriangulateModifier<'py> {
-}
-pub trait IsTriangulateModifier<'py>: IsModifier<'py> {
-    fn get_quad_method(&self) -> PyResult<ModifierTriangulateQuadMethodItems> {
+    pub fn get_quad_method(&self) -> PyResult<ModifierTriangulateQuadMethodItems> {
         let x = self.bound().getattr("quad_method")?;
         x.extract()
     }
-    fn set_quad_method(&self, v: ModifierTriangulateQuadMethodItems) -> PyResult<()> {
+    pub fn set_quad_method(&self, v: ModifierTriangulateQuadMethodItems) -> PyResult<()> {
         self.bound().setattr("quad_method", v)
     }
-    fn get_ngon_method(&self) -> PyResult<ModifierTriangulateNgonMethodItems> {
+    pub fn get_ngon_method(&self) -> PyResult<ModifierTriangulateNgonMethodItems> {
         let x = self.bound().getattr("ngon_method")?;
         x.extract()
     }
-    fn set_ngon_method(&self, v: ModifierTriangulateNgonMethodItems) -> PyResult<()> {
+    pub fn set_ngon_method(&self, v: ModifierTriangulateNgonMethodItems) -> PyResult<()> {
         self.bound().setattr("ngon_method", v)
     }
-    fn get_min_vertices(&self) -> PyResult<i64> {
+    pub fn get_min_vertices(&self) -> PyResult<i64> {
         let x = self.bound().getattr("min_vertices")?;
         x.extract()
     }
-    fn set_min_vertices(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_vertices(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("min_vertices", v)
     }
-    fn get_keep_custom_normals(&self) -> PyResult<bool> {
+    pub fn get_keep_custom_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep_custom_normals")?;
         x.extract()
     }
-    fn set_keep_custom_normals(&self, v: bool) -> PyResult<()> {
+    pub fn set_keep_custom_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("keep_custom_normals", v)
     }
 }

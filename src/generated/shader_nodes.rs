@@ -45,12 +45,8 @@ impl<'py> IntoPyObject<'py> for ShaderNodes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodes<'py> for ShaderNodes<'py> {}
-impl<'py> IsShaderNodes<'py> for ShaderNodes<'py> {}
 impl<'py> ShaderNodes<'py> {
-}
-pub trait IsShaderNodes<'py>: IsNodes<'py> {
-    fn new<A>(
+    pub fn new<A>(
         &self,
     ) -> PyResult<(A)>
     where

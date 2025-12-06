@@ -76,22 +76,19 @@ impl<'py> IntoPyObject<'py> for NodeEnumItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeEnumItem<'py> for NodeEnumItem<'py> {}
 impl<'py> NodeEnumItem<'py> {
-}
-pub trait IsNodeEnumItem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_description(&self) -> PyResult<String> {
+    pub fn get_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("description")?;
         x.extract()
     }
-    fn set_description(&self, v: &str) -> PyResult<()> {
+    pub fn set_description(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("description", v)
     }
 }

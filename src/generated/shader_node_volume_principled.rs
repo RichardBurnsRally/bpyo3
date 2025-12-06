@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeVolumePrincipled<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeVolumePrincipled<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVolumePrincipled<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVolumePrincipled<'py> {}
-impl<'py> IsShaderNodeVolumePrincipled<'py> for ShaderNodeVolumePrincipled<'py> {}
 impl<'py> ShaderNodeVolumePrincipled<'py> {
-}
-pub trait IsShaderNodeVolumePrincipled<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeVolumePrincipledInputNodeSocketColor {

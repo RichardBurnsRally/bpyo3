@@ -46,68 +46,65 @@ impl<'py> IntoPyObject<'py> for RBRMeshSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRMeshSettings<'py> {}
-impl<'py> IsRBRMeshSettings<'py> for RBRMeshSettings<'py> {}
 impl<'py> RBRMeshSettings<'py> {
-}
-pub trait IsRBRMeshSettings<'py>: IsPropertyGroup<'py> {
-    fn get_mesh_type(&self) -> PyResult<RBRMeshSettingsMeshType> {
+    pub fn get_mesh_type(&self) -> PyResult<RBRMeshSettingsMeshType> {
         let x = self.bound().getattr("mesh_type")?;
         x.extract()
     }
-    fn set_mesh_type(&self, v: RBRMeshSettingsMeshType) -> PyResult<()> {
+    pub fn set_mesh_type(&self, v: RBRMeshSettingsMeshType) -> PyResult<()> {
         self.bound().setattr("mesh_type", v)
     }
-    fn get_interactive_object_colmesh(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_interactive_object_colmesh(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("interactive_object_colmesh")?;
         x.extract()
     }
-    fn set_interactive_object_colmesh(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_interactive_object_colmesh(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("interactive_object_colmesh", v)
     }
-    fn get_interactive_object_physics(&self) -> PyResult<RBRMeshSettingsInteractiveObjectPhysics> {
+    pub fn get_interactive_object_physics(&self) -> PyResult<RBRMeshSettingsInteractiveObjectPhysics> {
         let x = self.bound().getattr("interactive_object_physics")?;
         x.extract()
     }
-    fn set_interactive_object_physics(&self, v: RBRMeshSettingsInteractiveObjectPhysics) -> PyResult<()> {
+    pub fn set_interactive_object_physics(&self, v: RBRMeshSettingsInteractiveObjectPhysics) -> PyResult<()> {
         self.bound().setattr("interactive_object_physics", v)
     }
-    fn get_interactive_object_apply_modifiers(&self) -> PyResult<bool> {
+    pub fn get_interactive_object_apply_modifiers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("interactive_object_apply_modifiers")?;
         x.extract()
     }
-    fn set_interactive_object_apply_modifiers(&self, v: bool) -> PyResult<()> {
+    pub fn set_interactive_object_apply_modifiers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("interactive_object_apply_modifiers", v)
     }
-    fn get_scm_physics(&self) -> PyResult<RBRMeshSettingsScmPhysics> {
+    pub fn get_scm_physics(&self) -> PyResult<RBRMeshSettingsScmPhysics> {
         let x = self.bound().getattr("scm_physics")?;
         x.extract()
     }
-    fn set_scm_physics(&self, v: RBRMeshSettingsScmPhysics) -> PyResult<()> {
+    pub fn set_scm_physics(&self, v: RBRMeshSettingsScmPhysics) -> PyResult<()> {
         self.bound().setattr("scm_physics", v)
     }
-    fn get_scm_physics_bush_density(&self) -> PyResult<RBRMeshSettingsScmPhysicsBushDensity> {
+    pub fn get_scm_physics_bush_density(&self) -> PyResult<RBRMeshSettingsScmPhysicsBushDensity> {
         let x = self.bound().getattr("scm_physics_bush_density")?;
         x.extract()
     }
-    fn set_scm_physics_bush_density(&self, v: RBRMeshSettingsScmPhysicsBushDensity) -> PyResult<()> {
+    pub fn set_scm_physics_bush_density(&self, v: RBRMeshSettingsScmPhysicsBushDensity) -> PyResult<()> {
         self.bound().setattr("scm_physics_bush_density", v)
     }
-    fn get_scm_physics_size(&self) -> PyResult<RBRMeshSettingsScmPhysicsSize> {
+    pub fn get_scm_physics_size(&self) -> PyResult<RBRMeshSettingsScmPhysicsSize> {
         let x = self.bound().getattr("scm_physics_size")?;
         x.extract()
     }
-    fn set_scm_physics_size(&self, v: RBRMeshSettingsScmPhysicsSize) -> PyResult<()> {
+    pub fn set_scm_physics_size(&self, v: RBRMeshSettingsScmPhysicsSize) -> PyResult<()> {
         self.bound().setattr("scm_physics_size", v)
     }
-    fn get_fence(&self) -> PyResult<RBRFenceSettings<'py>> {
+    pub fn get_fence(&self) -> PyResult<RBRFenceSettings<'py>> {
         let x = self.bound().getattr("fence")?;
         x.extract()
     }
-    fn get_water_splash_weather(&self) -> PyResult<RBRMeshSettingsWaterSplashWeather> {
+    pub fn get_water_splash_weather(&self) -> PyResult<RBRMeshSettingsWaterSplashWeather> {
         let x = self.bound().getattr("water_splash_weather")?;
         x.extract()
     }
-    fn set_water_splash_weather(&self, v: RBRMeshSettingsWaterSplashWeather) -> PyResult<()> {
+    pub fn set_water_splash_weather(&self, v: RBRMeshSettingsWaterSplashWeather) -> PyResult<()> {
         self.bound().setattr("water_splash_weather", v)
     }
 }

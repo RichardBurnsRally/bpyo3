@@ -45,660 +45,657 @@ impl<'py> IntoPyObject<'py> for RenderSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRenderSettings<'py> for RenderSettings<'py> {}
 impl<'py> RenderSettings<'py> {
-}
-pub trait IsRenderSettings<'py>: BpyStruct<'py> {
-    fn get_image_settings(&self) -> PyResult<ImageFormatSettings<'py>> {
+    pub fn get_image_settings(&self) -> PyResult<ImageFormatSettings<'py>> {
         let x = self.bound().getattr("image_settings")?;
         x.extract()
     }
-    fn get_resolution_x(&self) -> PyResult<i64> {
+    pub fn get_resolution_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_x")?;
         x.extract()
     }
-    fn set_resolution_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_x(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_x", v)
     }
-    fn get_resolution_y(&self) -> PyResult<i64> {
+    pub fn get_resolution_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_y")?;
         x.extract()
     }
-    fn set_resolution_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_y(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_y", v)
     }
-    fn get_resolution_percentage(&self) -> PyResult<i64> {
+    pub fn get_resolution_percentage(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_percentage")?;
         x.extract()
     }
-    fn set_resolution_percentage(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_percentage(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_percentage", v)
     }
-    fn get_preview_pixel_size(&self) -> PyResult<RenderSettingsPreviewPixelSize> {
+    pub fn get_preview_pixel_size(&self) -> PyResult<RenderSettingsPreviewPixelSize> {
         let x = self.bound().getattr("preview_pixel_size")?;
         x.extract()
     }
-    fn set_preview_pixel_size(&self, v: RenderSettingsPreviewPixelSize) -> PyResult<()> {
+    pub fn set_preview_pixel_size(&self, v: RenderSettingsPreviewPixelSize) -> PyResult<()> {
         self.bound().setattr("preview_pixel_size", v)
     }
-    fn get_pixel_aspect_x(&self) -> PyResult<f32> {
+    pub fn get_pixel_aspect_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pixel_aspect_x")?;
         x.extract()
     }
-    fn set_pixel_aspect_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_pixel_aspect_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pixel_aspect_x", v)
     }
-    fn get_pixel_aspect_y(&self) -> PyResult<f32> {
+    pub fn get_pixel_aspect_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pixel_aspect_y")?;
         x.extract()
     }
-    fn set_pixel_aspect_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_pixel_aspect_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pixel_aspect_y", v)
     }
-    fn get_ppm_factor(&self) -> PyResult<f32> {
+    pub fn get_ppm_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ppm_factor")?;
         x.extract()
     }
-    fn set_ppm_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_ppm_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ppm_factor", v)
     }
-    fn get_ppm_base(&self) -> PyResult<f32> {
+    pub fn get_ppm_base(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ppm_base")?;
         x.extract()
     }
-    fn set_ppm_base(&self, v: f32) -> PyResult<()> {
+    pub fn set_ppm_base(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ppm_base", v)
     }
-    fn get_ffmpeg(&self) -> PyResult<FFmpegSettings<'py>> {
+    pub fn get_ffmpeg(&self) -> PyResult<FFmpegSettings<'py>> {
         let x = self.bound().getattr("ffmpeg")?;
         x.extract()
     }
-    fn get_fps(&self) -> PyResult<i64> {
+    pub fn get_fps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("fps")?;
         x.extract()
     }
-    fn set_fps(&self, v: i64) -> PyResult<()> {
+    pub fn set_fps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("fps", v)
     }
-    fn get_fps_base(&self) -> PyResult<f32> {
+    pub fn get_fps_base(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fps_base")?;
         x.extract()
     }
-    fn set_fps_base(&self, v: f32) -> PyResult<()> {
+    pub fn set_fps_base(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fps_base", v)
     }
-    fn get_frame_map_old(&self) -> PyResult<i64> {
+    pub fn get_frame_map_old(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_map_old")?;
         x.extract()
     }
-    fn set_frame_map_old(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_map_old(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_map_old", v)
     }
-    fn get_frame_map_new(&self) -> PyResult<i64> {
+    pub fn get_frame_map_new(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_map_new")?;
         x.extract()
     }
-    fn set_frame_map_new(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_map_new(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_map_new", v)
     }
-    fn get_dither_intensity(&self) -> PyResult<f32> {
+    pub fn get_dither_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("dither_intensity")?;
         x.extract()
     }
-    fn set_dither_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_dither_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("dither_intensity", v)
     }
-    fn get_filter_size(&self) -> PyResult<f32> {
+    pub fn get_filter_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("filter_size")?;
         x.extract()
     }
-    fn set_filter_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_filter_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("filter_size", v)
     }
-    fn get_film_transparent(&self) -> PyResult<bool> {
+    pub fn get_film_transparent(&self) -> PyResult<bool> {
         let x = self.bound().getattr("film_transparent")?;
         x.extract()
     }
-    fn set_film_transparent(&self, v: bool) -> PyResult<()> {
+    pub fn set_film_transparent(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("film_transparent", v)
     }
-    fn get_use_freestyle(&self) -> PyResult<bool> {
+    pub fn get_use_freestyle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_freestyle")?;
         x.extract()
     }
-    fn set_use_freestyle(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_freestyle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_freestyle", v)
     }
-    fn get_threads(&self) -> PyResult<i64> {
+    pub fn get_threads(&self) -> PyResult<i64> {
         let x = self.bound().getattr("threads")?;
         x.extract()
     }
-    fn set_threads(&self, v: i64) -> PyResult<()> {
+    pub fn set_threads(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("threads", v)
     }
-    fn get_threads_mode(&self) -> PyResult<RenderSettingsThreadsMode> {
+    pub fn get_threads_mode(&self) -> PyResult<RenderSettingsThreadsMode> {
         let x = self.bound().getattr("threads_mode")?;
         x.extract()
     }
-    fn set_threads_mode(&self, v: RenderSettingsThreadsMode) -> PyResult<()> {
+    pub fn set_threads_mode(&self, v: RenderSettingsThreadsMode) -> PyResult<()> {
         self.bound().setattr("threads_mode", v)
     }
-    fn get_use_motion_blur(&self) -> PyResult<bool> {
+    pub fn get_use_motion_blur(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_motion_blur")?;
         x.extract()
     }
-    fn set_use_motion_blur(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_motion_blur(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_motion_blur", v)
     }
-    fn get_motion_blur_shutter(&self) -> PyResult<f32> {
+    pub fn get_motion_blur_shutter(&self) -> PyResult<f32> {
         let x = self.bound().getattr("motion_blur_shutter")?;
         x.extract()
     }
-    fn set_motion_blur_shutter(&self, v: f32) -> PyResult<()> {
+    pub fn set_motion_blur_shutter(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("motion_blur_shutter", v)
     }
-    fn get_motion_blur_position(&self) -> PyResult<RenderSettingsMotionBlurPosition> {
+    pub fn get_motion_blur_position(&self) -> PyResult<RenderSettingsMotionBlurPosition> {
         let x = self.bound().getattr("motion_blur_position")?;
         x.extract()
     }
-    fn set_motion_blur_position(&self, v: RenderSettingsMotionBlurPosition) -> PyResult<()> {
+    pub fn set_motion_blur_position(&self, v: RenderSettingsMotionBlurPosition) -> PyResult<()> {
         self.bound().setattr("motion_blur_position", v)
     }
-    fn get_motion_blur_shutter_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_motion_blur_shutter_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("motion_blur_shutter_curve")?;
         x.extract()
     }
-    fn get_hair_type(&self) -> PyResult<RenderSettingsHairType> {
+    pub fn get_hair_type(&self) -> PyResult<RenderSettingsHairType> {
         let x = self.bound().getattr("hair_type")?;
         x.extract()
     }
-    fn set_hair_type(&self, v: RenderSettingsHairType) -> PyResult<()> {
+    pub fn set_hair_type(&self, v: RenderSettingsHairType) -> PyResult<()> {
         self.bound().setattr("hair_type", v)
     }
-    fn get_hair_subdiv(&self) -> PyResult<i64> {
+    pub fn get_hair_subdiv(&self) -> PyResult<i64> {
         let x = self.bound().getattr("hair_subdiv")?;
         x.extract()
     }
-    fn set_hair_subdiv(&self, v: i64) -> PyResult<()> {
+    pub fn set_hair_subdiv(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("hair_subdiv", v)
     }
-    fn get_use_high_quality_normals(&self) -> PyResult<bool> {
+    pub fn get_use_high_quality_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_high_quality_normals")?;
         x.extract()
     }
-    fn set_use_high_quality_normals(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_high_quality_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_high_quality_normals", v)
     }
-    fn get_use_border(&self) -> PyResult<bool> {
+    pub fn get_use_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_border")?;
         x.extract()
     }
-    fn set_use_border(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_border", v)
     }
-    fn get_border_min_x(&self) -> PyResult<f32> {
+    pub fn get_border_min_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("border_min_x")?;
         x.extract()
     }
-    fn set_border_min_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_border_min_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("border_min_x", v)
     }
-    fn get_border_min_y(&self) -> PyResult<f32> {
+    pub fn get_border_min_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("border_min_y")?;
         x.extract()
     }
-    fn set_border_min_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_border_min_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("border_min_y", v)
     }
-    fn get_border_max_x(&self) -> PyResult<f32> {
+    pub fn get_border_max_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("border_max_x")?;
         x.extract()
     }
-    fn set_border_max_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_border_max_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("border_max_x", v)
     }
-    fn get_border_max_y(&self) -> PyResult<f32> {
+    pub fn get_border_max_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("border_max_y")?;
         x.extract()
     }
-    fn set_border_max_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_border_max_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("border_max_y", v)
     }
-    fn get_use_crop_to_border(&self) -> PyResult<bool> {
+    pub fn get_use_crop_to_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_crop_to_border")?;
         x.extract()
     }
-    fn set_use_crop_to_border(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_crop_to_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_crop_to_border", v)
     }
-    fn get_use_placeholder(&self) -> PyResult<bool> {
+    pub fn get_use_placeholder(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_placeholder")?;
         x.extract()
     }
-    fn set_use_placeholder(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_placeholder(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_placeholder", v)
     }
-    fn get_use_overwrite(&self) -> PyResult<bool> {
+    pub fn get_use_overwrite(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_overwrite")?;
         x.extract()
     }
-    fn set_use_overwrite(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_overwrite(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_overwrite", v)
     }
-    fn get_use_compositing(&self) -> PyResult<bool> {
+    pub fn get_use_compositing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_compositing")?;
         x.extract()
     }
-    fn set_use_compositing(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_compositing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_compositing", v)
     }
-    fn get_use_sequencer(&self) -> PyResult<bool> {
+    pub fn get_use_sequencer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sequencer")?;
         x.extract()
     }
-    fn set_use_sequencer(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sequencer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sequencer", v)
     }
-    fn get_use_file_extension(&self) -> PyResult<bool> {
+    pub fn get_use_file_extension(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_file_extension")?;
         x.extract()
     }
-    fn set_use_file_extension(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_file_extension(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_file_extension", v)
     }
-    fn get_file_extension(&self) -> PyResult<String> {
+    pub fn get_file_extension(&self) -> PyResult<String> {
         let x = self.bound().getattr("file_extension")?;
         x.extract()
     }
-    fn get_is_movie_format(&self) -> PyResult<bool> {
+    pub fn get_is_movie_format(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_movie_format")?;
         x.extract()
     }
-    fn get_use_lock_interface(&self) -> PyResult<bool> {
+    pub fn get_use_lock_interface(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_lock_interface")?;
         x.extract()
     }
-    fn set_use_lock_interface(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_lock_interface(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_lock_interface", v)
     }
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_use_render_cache(&self) -> PyResult<bool> {
+    pub fn get_use_render_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_render_cache")?;
         x.extract()
     }
-    fn set_use_render_cache(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_render_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_render_cache", v)
     }
-    fn get_use_stamp_time(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_time")?;
         x.extract()
     }
-    fn set_use_stamp_time(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_time", v)
     }
-    fn get_use_stamp_date(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_date(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_date")?;
         x.extract()
     }
-    fn set_use_stamp_date(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_date(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_date", v)
     }
-    fn get_use_stamp_frame(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_frame(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_frame")?;
         x.extract()
     }
-    fn set_use_stamp_frame(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_frame(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_frame", v)
     }
-    fn get_use_stamp_frame_range(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_frame_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_frame_range")?;
         x.extract()
     }
-    fn set_use_stamp_frame_range(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_frame_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_frame_range", v)
     }
-    fn get_use_stamp_camera(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_camera")?;
         x.extract()
     }
-    fn set_use_stamp_camera(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_camera(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_camera", v)
     }
-    fn get_use_stamp_lens(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_lens(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_lens")?;
         x.extract()
     }
-    fn set_use_stamp_lens(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_lens(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_lens", v)
     }
-    fn get_use_stamp_scene(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_scene(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_scene")?;
         x.extract()
     }
-    fn set_use_stamp_scene(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_scene(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_scene", v)
     }
-    fn get_use_stamp_note(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_note(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_note")?;
         x.extract()
     }
-    fn set_use_stamp_note(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_note(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_note", v)
     }
-    fn get_use_stamp_marker(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_marker(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_marker")?;
         x.extract()
     }
-    fn set_use_stamp_marker(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_marker(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_marker", v)
     }
-    fn get_use_stamp_filename(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_filename(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_filename")?;
         x.extract()
     }
-    fn set_use_stamp_filename(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_filename(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_filename", v)
     }
-    fn get_use_stamp_sequencer_strip(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_sequencer_strip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_sequencer_strip")?;
         x.extract()
     }
-    fn set_use_stamp_sequencer_strip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_sequencer_strip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_sequencer_strip", v)
     }
-    fn get_use_stamp_render_time(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_render_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_render_time")?;
         x.extract()
     }
-    fn set_use_stamp_render_time(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_render_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_render_time", v)
     }
-    fn get_stamp_note_text(&self) -> PyResult<String> {
+    pub fn get_stamp_note_text(&self) -> PyResult<String> {
         let x = self.bound().getattr("stamp_note_text")?;
         x.extract()
     }
-    fn set_stamp_note_text(&self, v: &str) -> PyResult<()> {
+    pub fn set_stamp_note_text(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("stamp_note_text", v)
     }
-    fn get_use_stamp(&self) -> PyResult<bool> {
+    pub fn get_use_stamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp")?;
         x.extract()
     }
-    fn set_use_stamp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp", v)
     }
-    fn get_use_stamp_labels(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_labels(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_labels")?;
         x.extract()
     }
-    fn set_use_stamp_labels(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_labels(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_labels", v)
     }
-    fn get_metadata_input(&self) -> PyResult<RenderSettingsMetadataInput> {
+    pub fn get_metadata_input(&self) -> PyResult<RenderSettingsMetadataInput> {
         let x = self.bound().getattr("metadata_input")?;
         x.extract()
     }
-    fn set_metadata_input(&self, v: RenderSettingsMetadataInput) -> PyResult<()> {
+    pub fn set_metadata_input(&self, v: RenderSettingsMetadataInput) -> PyResult<()> {
         self.bound().setattr("metadata_input", v)
     }
-    fn get_use_stamp_memory(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_memory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_memory")?;
         x.extract()
     }
-    fn set_use_stamp_memory(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_memory(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_memory", v)
     }
-    fn get_use_stamp_hostname(&self) -> PyResult<bool> {
+    pub fn get_use_stamp_hostname(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stamp_hostname")?;
         x.extract()
     }
-    fn set_use_stamp_hostname(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stamp_hostname(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stamp_hostname", v)
     }
-    fn get_stamp_font_size(&self) -> PyResult<i64> {
+    pub fn get_stamp_font_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("stamp_font_size")?;
         x.extract()
     }
-    fn set_stamp_font_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_stamp_font_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("stamp_font_size", v)
     }
-    fn get_stamp_foreground(&self) -> PyResult<[f32; 4]> {
+    pub fn get_stamp_foreground(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("stamp_foreground")?;
         x.extract()
     }
-    fn set_stamp_foreground(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_stamp_foreground(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("stamp_foreground", v)
     }
-    fn get_stamp_background(&self) -> PyResult<[f32; 4]> {
+    pub fn get_stamp_background(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("stamp_background")?;
         x.extract()
     }
-    fn set_stamp_background(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_stamp_background(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("stamp_background", v)
     }
-    fn get_sequencer_gl_preview(&self) -> PyResult<ShadingTypeItems> {
+    pub fn get_sequencer_gl_preview(&self) -> PyResult<ShadingTypeItems> {
         let x = self.bound().getattr("sequencer_gl_preview")?;
         x.extract()
     }
-    fn set_sequencer_gl_preview(&self, v: ShadingTypeItems) -> PyResult<()> {
+    pub fn set_sequencer_gl_preview(&self, v: ShadingTypeItems) -> PyResult<()> {
         self.bound().setattr("sequencer_gl_preview", v)
     }
-    fn get_use_sequencer_override_scene_strip(&self) -> PyResult<bool> {
+    pub fn get_use_sequencer_override_scene_strip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sequencer_override_scene_strip")?;
         x.extract()
     }
-    fn set_use_sequencer_override_scene_strip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sequencer_override_scene_strip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sequencer_override_scene_strip", v)
     }
-    fn get_use_single_layer(&self) -> PyResult<bool> {
+    pub fn get_use_single_layer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_single_layer")?;
         x.extract()
     }
-    fn set_use_single_layer(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_single_layer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_single_layer", v)
     }
-    fn get_views(&self) -> PyResult<RenderViews<'py>> {
+    pub fn get_views(&self) -> PyResult<RenderViews<'py>> {
         let x = self.bound().getattr("views")?;
         x.extract()
     }
-    fn get_stereo_views(&self) -> PyResult<BpyPropCollection<'py, SceneRenderView<'py>>> {
+    pub fn get_stereo_views(&self) -> PyResult<BpyPropCollection<'py, SceneRenderView<'py>>> {
         let x = self.bound().getattr("stereo_views")?;
         x.extract()
     }
-    fn get_use_multiview(&self) -> PyResult<bool> {
+    pub fn get_use_multiview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multiview")?;
         x.extract()
     }
-    fn set_use_multiview(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_multiview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multiview", v)
     }
-    fn get_views_format(&self) -> PyResult<RenderSettingsViewsFormat> {
+    pub fn get_views_format(&self) -> PyResult<RenderSettingsViewsFormat> {
         let x = self.bound().getattr("views_format")?;
         x.extract()
     }
-    fn set_views_format(&self, v: RenderSettingsViewsFormat) -> PyResult<()> {
+    pub fn set_views_format(&self, v: RenderSettingsViewsFormat) -> PyResult<()> {
         self.bound().setattr("views_format", v)
     }
-    fn get_engine(&self) -> PyResult<RenderSettingsEngine> {
+    pub fn get_engine(&self) -> PyResult<RenderSettingsEngine> {
         let x = self.bound().getattr("engine")?;
         x.extract()
     }
-    fn set_engine(&self, v: RenderSettingsEngine) -> PyResult<()> {
+    pub fn set_engine(&self, v: RenderSettingsEngine) -> PyResult<()> {
         self.bound().setattr("engine", v)
     }
-    fn get_has_multiple_engines(&self) -> PyResult<bool> {
+    pub fn get_has_multiple_engines(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_multiple_engines")?;
         x.extract()
     }
-    fn get_use_spherical_stereo(&self) -> PyResult<bool> {
+    pub fn get_use_spherical_stereo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_spherical_stereo")?;
         x.extract()
     }
-    fn get_use_simplify(&self) -> PyResult<bool> {
+    pub fn get_use_simplify(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_simplify")?;
         x.extract()
     }
-    fn set_use_simplify(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_simplify(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_simplify", v)
     }
-    fn get_simplify_subdivision(&self) -> PyResult<i64> {
+    pub fn get_simplify_subdivision(&self) -> PyResult<i64> {
         let x = self.bound().getattr("simplify_subdivision")?;
         x.extract()
     }
-    fn set_simplify_subdivision(&self, v: i64) -> PyResult<()> {
+    pub fn set_simplify_subdivision(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("simplify_subdivision", v)
     }
-    fn get_simplify_child_particles(&self) -> PyResult<f32> {
+    pub fn get_simplify_child_particles(&self) -> PyResult<f32> {
         let x = self.bound().getattr("simplify_child_particles")?;
         x.extract()
     }
-    fn set_simplify_child_particles(&self, v: f32) -> PyResult<()> {
+    pub fn set_simplify_child_particles(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("simplify_child_particles", v)
     }
-    fn get_simplify_subdivision_render(&self) -> PyResult<i64> {
+    pub fn get_simplify_subdivision_render(&self) -> PyResult<i64> {
         let x = self.bound().getattr("simplify_subdivision_render")?;
         x.extract()
     }
-    fn set_simplify_subdivision_render(&self, v: i64) -> PyResult<()> {
+    pub fn set_simplify_subdivision_render(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("simplify_subdivision_render", v)
     }
-    fn get_simplify_child_particles_render(&self) -> PyResult<f32> {
+    pub fn get_simplify_child_particles_render(&self) -> PyResult<f32> {
         let x = self.bound().getattr("simplify_child_particles_render")?;
         x.extract()
     }
-    fn set_simplify_child_particles_render(&self, v: f32) -> PyResult<()> {
+    pub fn set_simplify_child_particles_render(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("simplify_child_particles_render", v)
     }
-    fn get_simplify_volumes(&self) -> PyResult<f32> {
+    pub fn get_simplify_volumes(&self) -> PyResult<f32> {
         let x = self.bound().getattr("simplify_volumes")?;
         x.extract()
     }
-    fn set_simplify_volumes(&self, v: f32) -> PyResult<()> {
+    pub fn set_simplify_volumes(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("simplify_volumes", v)
     }
-    fn get_use_simplify_normals(&self) -> PyResult<bool> {
+    pub fn get_use_simplify_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_simplify_normals")?;
         x.extract()
     }
-    fn set_use_simplify_normals(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_simplify_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_simplify_normals", v)
     }
-    fn get_simplify_gpencil(&self) -> PyResult<bool> {
+    pub fn get_simplify_gpencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("simplify_gpencil")?;
         x.extract()
     }
-    fn set_simplify_gpencil(&self, v: bool) -> PyResult<()> {
+    pub fn set_simplify_gpencil(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("simplify_gpencil", v)
     }
-    fn get_simplify_gpencil_onplay(&self) -> PyResult<bool> {
+    pub fn get_simplify_gpencil_onplay(&self) -> PyResult<bool> {
         let x = self.bound().getattr("simplify_gpencil_onplay")?;
         x.extract()
     }
-    fn set_simplify_gpencil_onplay(&self, v: bool) -> PyResult<()> {
+    pub fn set_simplify_gpencil_onplay(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("simplify_gpencil_onplay", v)
     }
-    fn get_simplify_gpencil_antialiasing(&self) -> PyResult<bool> {
+    pub fn get_simplify_gpencil_antialiasing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("simplify_gpencil_antialiasing")?;
         x.extract()
     }
-    fn set_simplify_gpencil_antialiasing(&self, v: bool) -> PyResult<()> {
+    pub fn set_simplify_gpencil_antialiasing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("simplify_gpencil_antialiasing", v)
     }
-    fn get_simplify_gpencil_view_fill(&self) -> PyResult<bool> {
+    pub fn get_simplify_gpencil_view_fill(&self) -> PyResult<bool> {
         let x = self.bound().getattr("simplify_gpencil_view_fill")?;
         x.extract()
     }
-    fn set_simplify_gpencil_view_fill(&self, v: bool) -> PyResult<()> {
+    pub fn set_simplify_gpencil_view_fill(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("simplify_gpencil_view_fill", v)
     }
-    fn get_simplify_gpencil_modifier(&self) -> PyResult<bool> {
+    pub fn get_simplify_gpencil_modifier(&self) -> PyResult<bool> {
         let x = self.bound().getattr("simplify_gpencil_modifier")?;
         x.extract()
     }
-    fn set_simplify_gpencil_modifier(&self, v: bool) -> PyResult<()> {
+    pub fn set_simplify_gpencil_modifier(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("simplify_gpencil_modifier", v)
     }
-    fn get_simplify_gpencil_shader_fx(&self) -> PyResult<bool> {
+    pub fn get_simplify_gpencil_shader_fx(&self) -> PyResult<bool> {
         let x = self.bound().getattr("simplify_gpencil_shader_fx")?;
         x.extract()
     }
-    fn set_simplify_gpencil_shader_fx(&self, v: bool) -> PyResult<()> {
+    pub fn set_simplify_gpencil_shader_fx(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("simplify_gpencil_shader_fx", v)
     }
-    fn get_simplify_gpencil_tint(&self) -> PyResult<bool> {
+    pub fn get_simplify_gpencil_tint(&self) -> PyResult<bool> {
         let x = self.bound().getattr("simplify_gpencil_tint")?;
         x.extract()
     }
-    fn set_simplify_gpencil_tint(&self, v: bool) -> PyResult<()> {
+    pub fn set_simplify_gpencil_tint(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("simplify_gpencil_tint", v)
     }
-    fn get_use_persistent_data(&self) -> PyResult<bool> {
+    pub fn get_use_persistent_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_persistent_data")?;
         x.extract()
     }
-    fn set_use_persistent_data(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_persistent_data(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_persistent_data", v)
     }
-    fn get_line_thickness_mode(&self) -> PyResult<RenderSettingsLineThicknessMode> {
+    pub fn get_line_thickness_mode(&self) -> PyResult<RenderSettingsLineThicknessMode> {
         let x = self.bound().getattr("line_thickness_mode")?;
         x.extract()
     }
-    fn set_line_thickness_mode(&self, v: RenderSettingsLineThicknessMode) -> PyResult<()> {
+    pub fn set_line_thickness_mode(&self, v: RenderSettingsLineThicknessMode) -> PyResult<()> {
         self.bound().setattr("line_thickness_mode", v)
     }
-    fn get_line_thickness(&self) -> PyResult<f32> {
+    pub fn get_line_thickness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("line_thickness")?;
         x.extract()
     }
-    fn set_line_thickness(&self, v: f32) -> PyResult<()> {
+    pub fn set_line_thickness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("line_thickness", v)
     }
-    fn get_bake(&self) -> PyResult<BakeSettings<'py>> {
+    pub fn get_bake(&self) -> PyResult<BakeSettings<'py>> {
         let x = self.bound().getattr("bake")?;
         x.extract()
     }
-    fn get_compositor_device(&self) -> PyResult<RenderSettingsCompositorDevice> {
+    pub fn get_compositor_device(&self) -> PyResult<RenderSettingsCompositorDevice> {
         let x = self.bound().getattr("compositor_device")?;
         x.extract()
     }
-    fn set_compositor_device(&self, v: RenderSettingsCompositorDevice) -> PyResult<()> {
+    pub fn set_compositor_device(&self, v: RenderSettingsCompositorDevice) -> PyResult<()> {
         self.bound().setattr("compositor_device", v)
     }
-    fn get_compositor_precision(&self) -> PyResult<RenderSettingsCompositorPrecision> {
+    pub fn get_compositor_precision(&self) -> PyResult<RenderSettingsCompositorPrecision> {
         let x = self.bound().getattr("compositor_precision")?;
         x.extract()
     }
-    fn set_compositor_precision(&self, v: RenderSettingsCompositorPrecision) -> PyResult<()> {
+    pub fn set_compositor_precision(&self, v: RenderSettingsCompositorPrecision) -> PyResult<()> {
         self.bound().setattr("compositor_precision", v)
     }
-    fn get_compositor_denoise_device(&self) -> PyResult<RenderSettingsCompositorDenoiseDevice> {
+    pub fn get_compositor_denoise_device(&self) -> PyResult<RenderSettingsCompositorDenoiseDevice> {
         let x = self.bound().getattr("compositor_denoise_device")?;
         x.extract()
     }
-    fn set_compositor_denoise_device(&self, v: RenderSettingsCompositorDenoiseDevice) -> PyResult<()> {
+    pub fn set_compositor_denoise_device(&self, v: RenderSettingsCompositorDenoiseDevice) -> PyResult<()> {
         self.bound().setattr("compositor_denoise_device", v)
     }
-    fn get_compositor_denoise_preview_quality(&self) -> PyResult<RenderSettingsCompositorDenoisePreviewQuality> {
+    pub fn get_compositor_denoise_preview_quality(&self) -> PyResult<RenderSettingsCompositorDenoisePreviewQuality> {
         let x = self.bound().getattr("compositor_denoise_preview_quality")?;
         x.extract()
     }
-    fn set_compositor_denoise_preview_quality(&self, v: RenderSettingsCompositorDenoisePreviewQuality) -> PyResult<()> {
+    pub fn set_compositor_denoise_preview_quality(&self, v: RenderSettingsCompositorDenoisePreviewQuality) -> PyResult<()> {
         self.bound().setattr("compositor_denoise_preview_quality", v)
     }
-    fn get_compositor_denoise_final_quality(&self) -> PyResult<RenderSettingsCompositorDenoiseFinalQuality> {
+    pub fn get_compositor_denoise_final_quality(&self) -> PyResult<RenderSettingsCompositorDenoiseFinalQuality> {
         let x = self.bound().getattr("compositor_denoise_final_quality")?;
         x.extract()
     }
-    fn set_compositor_denoise_final_quality(&self, v: RenderSettingsCompositorDenoiseFinalQuality) -> PyResult<()> {
+    pub fn set_compositor_denoise_final_quality(&self, v: RenderSettingsCompositorDenoiseFinalQuality) -> PyResult<()> {
         self.bound().setattr("compositor_denoise_final_quality", v)
     }
-    fn frame_path(
+    pub fn frame_path(
         &self,
         frame: Option<i64>,
         preview: Option<bool>,

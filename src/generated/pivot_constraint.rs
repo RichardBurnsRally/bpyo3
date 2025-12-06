@@ -46,57 +46,54 @@ impl<'py> IntoPyObject<'py> for PivotConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for PivotConstraint<'py> {}
-impl<'py> IsPivotConstraint<'py> for PivotConstraint<'py> {}
 impl<'py> PivotConstraint<'py> {
-}
-pub trait IsPivotConstraint<'py>: IsConstraint<'py> {
-    fn get_head_tail(&self) -> PyResult<f32> {
+    pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()
     }
-    fn set_head_tail(&self, v: f32) -> PyResult<()> {
+    pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("head_tail", v)
     }
-    fn get_use_bbone_shape(&self) -> PyResult<bool> {
+    pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bbone_shape")?;
         x.extract()
     }
-    fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bbone_shape", v)
     }
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_use_relative_location(&self) -> PyResult<bool> {
+    pub fn get_use_relative_location(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_relative_location")?;
         x.extract()
     }
-    fn set_use_relative_location(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_relative_location(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_relative_location", v)
     }
-    fn get_offset(&self) -> PyResult<[f32; 3]> {
+    pub fn get_offset(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_offset(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_rotation_range(&self) -> PyResult<PivotConstraintRotationRange> {
+    pub fn get_rotation_range(&self) -> PyResult<PivotConstraintRotationRange> {
         let x = self.bound().getattr("rotation_range")?;
         x.extract()
     }
-    fn set_rotation_range(&self, v: PivotConstraintRotationRange) -> PyResult<()> {
+    pub fn set_rotation_range(&self, v: PivotConstraintRotationRange) -> PyResult<()> {
         self.bound().setattr("rotation_range", v)
     }
 }

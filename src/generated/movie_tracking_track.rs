@@ -416,206 +416,203 @@ impl<'py> IntoPyObject<'py> for MovieTrackingTrack<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingTrack<'py> for MovieTrackingTrack<'py> {}
 impl<'py> MovieTrackingTrack<'py> {
-}
-pub trait IsMovieTrackingTrack<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_frames_limit(&self) -> PyResult<i64> {
+    pub fn get_frames_limit(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frames_limit")?;
         x.extract()
     }
-    fn set_frames_limit(&self, v: i64) -> PyResult<()> {
+    pub fn set_frames_limit(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frames_limit", v)
     }
-    fn get_pattern_match(&self) -> PyResult<MovieTrackingTrackPatternMatch> {
+    pub fn get_pattern_match(&self) -> PyResult<MovieTrackingTrackPatternMatch> {
         let x = self.bound().getattr("pattern_match")?;
         x.extract()
     }
-    fn set_pattern_match(&self, v: MovieTrackingTrackPatternMatch) -> PyResult<()> {
+    pub fn set_pattern_match(&self, v: MovieTrackingTrackPatternMatch) -> PyResult<()> {
         self.bound().setattr("pattern_match", v)
     }
-    fn get_margin(&self) -> PyResult<i64> {
+    pub fn get_margin(&self) -> PyResult<i64> {
         let x = self.bound().getattr("margin")?;
         x.extract()
     }
-    fn set_margin(&self, v: i64) -> PyResult<()> {
+    pub fn set_margin(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("margin", v)
     }
-    fn get_motion_model(&self) -> PyResult<MovieTrackingTrackMotionModel> {
+    pub fn get_motion_model(&self) -> PyResult<MovieTrackingTrackMotionModel> {
         let x = self.bound().getattr("motion_model")?;
         x.extract()
     }
-    fn set_motion_model(&self, v: MovieTrackingTrackMotionModel) -> PyResult<()> {
+    pub fn set_motion_model(&self, v: MovieTrackingTrackMotionModel) -> PyResult<()> {
         self.bound().setattr("motion_model", v)
     }
-    fn get_correlation_min(&self) -> PyResult<f32> {
+    pub fn get_correlation_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("correlation_min")?;
         x.extract()
     }
-    fn set_correlation_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_correlation_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("correlation_min", v)
     }
-    fn get_use_brute(&self) -> PyResult<bool> {
+    pub fn get_use_brute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_brute")?;
         x.extract()
     }
-    fn set_use_brute(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_brute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_brute", v)
     }
-    fn get_use_mask(&self) -> PyResult<bool> {
+    pub fn get_use_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mask")?;
         x.extract()
     }
-    fn set_use_mask(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mask(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mask", v)
     }
-    fn get_use_normalization(&self) -> PyResult<bool> {
+    pub fn get_use_normalization(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normalization")?;
         x.extract()
     }
-    fn set_use_normalization(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_normalization(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normalization", v)
     }
-    fn get_markers(&self) -> PyResult<MovieTrackingMarkers<'py>> {
+    pub fn get_markers(&self) -> PyResult<MovieTrackingMarkers<'py>> {
         let x = self.bound().getattr("markers")?;
         x.extract()
     }
-    fn get_use_red_channel(&self) -> PyResult<bool> {
+    pub fn get_use_red_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_red_channel")?;
         x.extract()
     }
-    fn set_use_red_channel(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_red_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_red_channel", v)
     }
-    fn get_use_green_channel(&self) -> PyResult<bool> {
+    pub fn get_use_green_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_green_channel")?;
         x.extract()
     }
-    fn set_use_green_channel(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_green_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_green_channel", v)
     }
-    fn get_use_blue_channel(&self) -> PyResult<bool> {
+    pub fn get_use_blue_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_blue_channel")?;
         x.extract()
     }
-    fn set_use_blue_channel(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_blue_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_blue_channel", v)
     }
-    fn get_use_grayscale_preview(&self) -> PyResult<bool> {
+    pub fn get_use_grayscale_preview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_grayscale_preview")?;
         x.extract()
     }
-    fn set_use_grayscale_preview(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_grayscale_preview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_grayscale_preview", v)
     }
-    fn get_use_alpha_preview(&self) -> PyResult<bool> {
+    pub fn get_use_alpha_preview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_alpha_preview")?;
         x.extract()
     }
-    fn set_use_alpha_preview(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_alpha_preview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_alpha_preview", v)
     }
-    fn get_has_bundle(&self) -> PyResult<bool> {
+    pub fn get_has_bundle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_bundle")?;
         x.extract()
     }
-    fn get_bundle(&self) -> PyResult<[f32; 3]> {
+    pub fn get_bundle(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bundle")?;
         x.extract()
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_select_anchor(&self) -> PyResult<bool> {
+    pub fn get_select_anchor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_anchor")?;
         x.extract()
     }
-    fn set_select_anchor(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_anchor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_anchor", v)
     }
-    fn get_select_pattern(&self) -> PyResult<bool> {
+    pub fn get_select_pattern(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_pattern")?;
         x.extract()
     }
-    fn set_select_pattern(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_pattern(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_pattern", v)
     }
-    fn get_select_search(&self) -> PyResult<bool> {
+    pub fn get_select_search(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_search")?;
         x.extract()
     }
-    fn set_select_search(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_search(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_search", v)
     }
-    fn get_lock(&self) -> PyResult<bool> {
+    pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
-    fn set_lock(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
-    fn get_use_custom_color(&self) -> PyResult<bool> {
+    pub fn get_use_custom_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_color")?;
         x.extract()
     }
-    fn set_use_custom_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_color", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_average_error(&self) -> PyResult<f32> {
+    pub fn get_average_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("average_error")?;
         x.extract()
     }
-    fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
+    pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
         let x = self.bound().getattr("annotation")?;
         x.extract()
     }
-    fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
+    pub fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
         self.bound().setattr("annotation", v)
     }
-    fn get_weight(&self) -> PyResult<f32> {
+    pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
-    fn set_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
-    fn get_weight_stab(&self) -> PyResult<f32> {
+    pub fn get_weight_stab(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_stab")?;
         x.extract()
     }
-    fn set_weight_stab(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight_stab(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_stab", v)
     }
-    fn get_offset(&self) -> PyResult<[f32; 2]> {
+    pub fn get_offset(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
 }

@@ -47,8 +47,5 @@ impl<'py> IntoPyObject<'py> for NodeSocketShader<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketShader<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketShader<'py> {}
-impl<'py> IsNodeSocketShader<'py> for NodeSocketShader<'py> {}
 impl<'py> NodeSocketShader<'py> {
-}
-pub trait IsNodeSocketShader<'py>: IsNodeSocketStandard<'py> {
 }

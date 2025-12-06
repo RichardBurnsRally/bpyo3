@@ -47,68 +47,65 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_Blueprint<'py> {
 }
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_Blueprint<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_Blueprint<'py> {}
-impl<'py> IsLineStyleGeometryModifier_Blueprint<'py> for LineStyleGeometryModifier_Blueprint<'py> {}
 impl<'py> LineStyleGeometryModifier_Blueprint<'py> {
-}
-pub trait IsLineStyleGeometryModifier_Blueprint<'py>: IsLineStyleGeometryModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_shape(&self) -> PyResult<LineStyleGeometryModifier_BlueprintShape> {
+    pub fn get_shape(&self) -> PyResult<LineStyleGeometryModifier_BlueprintShape> {
         let x = self.bound().getattr("shape")?;
         x.extract()
     }
-    fn set_shape(&self, v: LineStyleGeometryModifier_BlueprintShape) -> PyResult<()> {
+    pub fn set_shape(&self, v: LineStyleGeometryModifier_BlueprintShape) -> PyResult<()> {
         self.bound().setattr("shape", v)
     }
-    fn get_rounds(&self) -> PyResult<i64> {
+    pub fn get_rounds(&self) -> PyResult<i64> {
         let x = self.bound().getattr("rounds")?;
         x.extract()
     }
-    fn set_rounds(&self, v: i64) -> PyResult<()> {
+    pub fn set_rounds(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("rounds", v)
     }
-    fn get_backbone_length(&self) -> PyResult<f32> {
+    pub fn get_backbone_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("backbone_length")?;
         x.extract()
     }
-    fn set_backbone_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_backbone_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("backbone_length", v)
     }
-    fn get_random_radius(&self) -> PyResult<i64> {
+    pub fn get_random_radius(&self) -> PyResult<i64> {
         let x = self.bound().getattr("random_radius")?;
         x.extract()
     }
-    fn set_random_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_random_radius(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("random_radius", v)
     }
-    fn get_random_center(&self) -> PyResult<i64> {
+    pub fn get_random_center(&self) -> PyResult<i64> {
         let x = self.bound().getattr("random_center")?;
         x.extract()
     }
-    fn set_random_center(&self, v: i64) -> PyResult<()> {
+    pub fn set_random_center(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("random_center", v)
     }
-    fn get_random_backbone(&self) -> PyResult<i64> {
+    pub fn get_random_backbone(&self) -> PyResult<i64> {
         let x = self.bound().getattr("random_backbone")?;
         x.extract()
     }
-    fn set_random_backbone(&self, v: i64) -> PyResult<()> {
+    pub fn set_random_backbone(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("random_backbone", v)
     }
 }

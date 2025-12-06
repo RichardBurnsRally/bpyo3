@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeMeshUVSphere<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeMeshUVSphere<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshUVSphere<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshUVSphere<'py> {}
-impl<'py> IsGeometryNodeMeshUVSphere<'py> for GeometryNodeMeshUVSphere<'py> {}
 impl<'py> GeometryNodeMeshUVSphere<'py> {
-}
-pub trait IsGeometryNodeMeshUVSphere<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMeshUVSphereInputNodeSocketInt {

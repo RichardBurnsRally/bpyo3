@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeSceneTime<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeSceneTime<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeSceneTime<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeSceneTime<'py> {}
-impl<'py> IsCompositorNodeSceneTime<'py> for CompositorNodeSceneTime<'py> {}
 impl<'py> CompositorNodeSceneTime<'py> {
-}
-pub trait IsCompositorNodeSceneTime<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

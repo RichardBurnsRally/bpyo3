@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeBooleanMath<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeBooleanMath<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeBooleanMath<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeBooleanMath<'py> {}
-impl<'py> IsFunctionNodeBooleanMath<'py> for FunctionNodeBooleanMath<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeBooleanMath<'py> {}
 impl<'py> FunctionNodeBooleanMath<'py> {
-}
-pub trait IsFunctionNodeBooleanMath<'py>: IsFunctionNode<'py> {
-    fn get_operation(&self) -> PyResult<NodeBooleanMathItems> {
+    pub fn get_operation(&self) -> PyResult<NodeBooleanMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
-    fn set_operation(&self, v: NodeBooleanMathItems) -> PyResult<()> {
+    pub fn set_operation(&self, v: NodeBooleanMathItems) -> PyResult<()> {
         self.bound().setattr("operation", v)
     }
 }

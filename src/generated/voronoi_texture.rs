@@ -47,78 +47,75 @@ impl<'py> IntoPyObject<'py> for VoronoiTexture<'py> {
 }
 impl<'py> IsTexture<'py> for VoronoiTexture<'py> {}
 impl<'py> IsID<'py> for VoronoiTexture<'py> {}
-impl<'py> IsVoronoiTexture<'py> for VoronoiTexture<'py> {}
 impl<'py> VoronoiTexture<'py> {
-}
-pub trait IsVoronoiTexture<'py>: IsTexture<'py> {
-    fn get_weight_1(&self) -> PyResult<f32> {
+    pub fn get_weight_1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_1")?;
         x.extract()
     }
-    fn set_weight_1(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight_1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_1", v)
     }
-    fn get_weight_2(&self) -> PyResult<f32> {
+    pub fn get_weight_2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_2")?;
         x.extract()
     }
-    fn set_weight_2(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight_2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_2", v)
     }
-    fn get_weight_3(&self) -> PyResult<f32> {
+    pub fn get_weight_3(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_3")?;
         x.extract()
     }
-    fn set_weight_3(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight_3(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_3", v)
     }
-    fn get_weight_4(&self) -> PyResult<f32> {
+    pub fn get_weight_4(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_4")?;
         x.extract()
     }
-    fn set_weight_4(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight_4(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_4", v)
     }
-    fn get_minkovsky_exponent(&self) -> PyResult<f32> {
+    pub fn get_minkovsky_exponent(&self) -> PyResult<f32> {
         let x = self.bound().getattr("minkovsky_exponent")?;
         x.extract()
     }
-    fn set_minkovsky_exponent(&self, v: f32) -> PyResult<()> {
+    pub fn set_minkovsky_exponent(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("minkovsky_exponent", v)
     }
-    fn get_distance_metric(&self) -> PyResult<VoronoiTextureDistanceMetric> {
+    pub fn get_distance_metric(&self) -> PyResult<VoronoiTextureDistanceMetric> {
         let x = self.bound().getattr("distance_metric")?;
         x.extract()
     }
-    fn set_distance_metric(&self, v: VoronoiTextureDistanceMetric) -> PyResult<()> {
+    pub fn set_distance_metric(&self, v: VoronoiTextureDistanceMetric) -> PyResult<()> {
         self.bound().setattr("distance_metric", v)
     }
-    fn get_color_mode(&self) -> PyResult<VoronoiTextureColorMode> {
+    pub fn get_color_mode(&self) -> PyResult<VoronoiTextureColorMode> {
         let x = self.bound().getattr("color_mode")?;
         x.extract()
     }
-    fn set_color_mode(&self, v: VoronoiTextureColorMode) -> PyResult<()> {
+    pub fn set_color_mode(&self, v: VoronoiTextureColorMode) -> PyResult<()> {
         self.bound().setattr("color_mode", v)
     }
-    fn get_noise_intensity(&self) -> PyResult<f32> {
+    pub fn get_noise_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_intensity")?;
         x.extract()
     }
-    fn set_noise_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_noise_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_intensity", v)
     }
-    fn get_noise_scale(&self) -> PyResult<f32> {
+    pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
-    fn set_noise_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
-    fn get_nabla(&self) -> PyResult<f32> {
+    pub fn get_nabla(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nabla")?;
         x.extract()
     }
-    fn set_nabla(&self, v: f32) -> PyResult<()> {
+    pub fn set_nabla(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nabla", v)
     }
 }

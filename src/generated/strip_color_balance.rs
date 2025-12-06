@@ -45,9 +45,5 @@ impl<'py> IntoPyObject<'py> for StripColorBalance<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStripColorBalanceData<'py> for StripColorBalance<'py> {}
-impl<'py> IsStripColorBalance<'py> for StripColorBalance<'py> {}
 impl<'py> StripColorBalance<'py> {
-}
-pub trait IsStripColorBalance<'py>: IsStripColorBalanceData<'py> {
 }

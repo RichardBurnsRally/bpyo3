@@ -104,33 +104,30 @@ impl<'py> IntoPyObject<'py> for NodeGeometryViewerItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeGeometryViewerItem<'py> for NodeGeometryViewerItem<'py> {}
 impl<'py> NodeGeometryViewerItem<'py> {
-}
-pub trait IsNodeGeometryViewerItem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("socket_type")?;
         x.extract()
     }
-    fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn get_auto_remove(&self) -> PyResult<bool> {
+    pub fn get_auto_remove(&self) -> PyResult<bool> {
         let x = self.bound().getattr("auto_remove")?;
         x.extract()
     }
-    fn set_auto_remove(&self, v: bool) -> PyResult<()> {
+    pub fn set_auto_remove(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("auto_remove", v)
     }
 }

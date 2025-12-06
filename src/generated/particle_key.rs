@@ -160,43 +160,40 @@ impl<'py> IntoPyObject<'py> for ParticleKey<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsParticleKey<'py> for ParticleKey<'py> {}
 impl<'py> ParticleKey<'py> {
-}
-pub trait IsParticleKey<'py>: BpyStruct<'py> {
-    fn get_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_velocity(&self) -> PyResult<[f32; 3]> {
+    pub fn get_velocity(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("velocity")?;
         x.extract()
     }
-    fn set_velocity(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_velocity(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("velocity", v)
     }
-    fn get_rotation(&self) -> PyResult<[f32; 4]> {
+    pub fn get_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_angular_velocity(&self) -> PyResult<[f32; 3]> {
+    pub fn get_angular_velocity(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("angular_velocity")?;
         x.extract()
     }
-    fn set_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("angular_velocity", v)
     }
-    fn get_time(&self) -> PyResult<f32> {
+    pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;
         x.extract()
     }
-    fn set_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time", v)
     }
 }

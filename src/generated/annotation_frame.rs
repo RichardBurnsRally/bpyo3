@@ -110,26 +110,23 @@ impl<'py> IntoPyObject<'py> for AnnotationFrame<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnnotationFrame<'py> for AnnotationFrame<'py> {}
 impl<'py> AnnotationFrame<'py> {
-}
-pub trait IsAnnotationFrame<'py>: BpyStruct<'py> {
-    fn get_strokes(&self) -> PyResult<BpyPropCollection<'py, AnnotationStroke<'py>>> {
+    pub fn get_strokes(&self) -> PyResult<BpyPropCollection<'py, AnnotationStroke<'py>>> {
         let x = self.bound().getattr("strokes")?;
         x.extract()
     }
-    fn get_frame_number(&self) -> PyResult<i64> {
+    pub fn get_frame_number(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_number")?;
         x.extract()
     }
-    fn set_frame_number(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_number(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_number", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
 }

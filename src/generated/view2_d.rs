@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for View2D<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsView2D<'py> for View2D<'py> {}
 impl<'py> View2D<'py> {
-}
-pub trait IsView2D<'py>: BpyStruct<'py> {
-    fn region_to_view(
+    pub fn region_to_view(
         &self,
         x: f32,
         y: f32,
@@ -63,7 +60,7 @@ pub trait IsView2D<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("region_to_view", args, None)?;
         Ok(result.extract()?)
     }
-    fn view_to_region(
+    pub fn view_to_region(
         &self,
         x: f32,
         y: f32,

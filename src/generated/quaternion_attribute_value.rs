@@ -98,15 +98,12 @@ impl<'py> IntoPyObject<'py> for QuaternionAttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsQuaternionAttributeValue<'py> for QuaternionAttributeValue<'py> {}
 impl<'py> QuaternionAttributeValue<'py> {
-}
-pub trait IsQuaternionAttributeValue<'py>: BpyStruct<'py> {
-    fn get_value(&self) -> PyResult<[f32; 4]> {
+    pub fn get_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_value(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBrightContrast<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBrightContrast<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBrightContrast<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBrightContrast<'py> {}
-impl<'py> IsShaderNodeBrightContrast<'py> for ShaderNodeBrightContrast<'py> {}
 impl<'py> ShaderNodeBrightContrast<'py> {
-}
-pub trait IsShaderNodeBrightContrast<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeBrightContrastInputNodeSocketColor {

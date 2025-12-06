@@ -46,99 +46,96 @@ impl<'py> IntoPyObject<'py> for BatchRenameAction<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for BatchRenameAction<'py> {}
-impl<'py> IsBatchRenameAction<'py> for BatchRenameAction<'py> {}
 impl<'py> BatchRenameAction<'py> {
-}
-pub trait IsBatchRenameAction<'py>: IsPropertyGroup<'py> {
-    fn get_type(&self) -> PyResult<BatchRenameActionType> {
+    pub fn get_type(&self) -> PyResult<BatchRenameActionType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: BatchRenameActionType) -> PyResult<()> {
+    pub fn set_type(&self, v: BatchRenameActionType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_set_name(&self) -> PyResult<String> {
+    pub fn get_set_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("set_name")?;
         x.extract()
     }
-    fn set_set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("set_name", v)
     }
-    fn get_set_method(&self) -> PyResult<BatchRenameActionSetMethod> {
+    pub fn get_set_method(&self) -> PyResult<BatchRenameActionSetMethod> {
         let x = self.bound().getattr("set_method")?;
         x.extract()
     }
-    fn set_set_method(&self, v: BatchRenameActionSetMethod) -> PyResult<()> {
+    pub fn set_set_method(&self, v: BatchRenameActionSetMethod) -> PyResult<()> {
         self.bound().setattr("set_method", v)
     }
-    fn get_strip_chars(&self) -> PyResult<HashSet<BatchRenameActionStripChars>> {
+    pub fn get_strip_chars(&self) -> PyResult<HashSet<BatchRenameActionStripChars>> {
         let x = self.bound().getattr("strip_chars")?;
         x.extract()
     }
-    fn set_strip_chars(&self, v: HashSet<BatchRenameActionStripChars>) -> PyResult<()> {
+    pub fn set_strip_chars(&self, v: HashSet<BatchRenameActionStripChars>) -> PyResult<()> {
         self.bound().setattr("strip_chars", v)
     }
-    fn get_strip_part(&self) -> PyResult<HashSet<BatchRenameActionStripPart>> {
+    pub fn get_strip_part(&self) -> PyResult<HashSet<BatchRenameActionStripPart>> {
         let x = self.bound().getattr("strip_part")?;
         x.extract()
     }
-    fn set_strip_part(&self, v: HashSet<BatchRenameActionStripPart>) -> PyResult<()> {
+    pub fn set_strip_part(&self, v: HashSet<BatchRenameActionStripPart>) -> PyResult<()> {
         self.bound().setattr("strip_part", v)
     }
-    fn get_replace_src(&self) -> PyResult<String> {
+    pub fn get_replace_src(&self) -> PyResult<String> {
         let x = self.bound().getattr("replace_src")?;
         x.extract()
     }
-    fn set_replace_src(&self, v: &str) -> PyResult<()> {
+    pub fn set_replace_src(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("replace_src", v)
     }
-    fn get_replace_dst(&self) -> PyResult<String> {
+    pub fn get_replace_dst(&self) -> PyResult<String> {
         let x = self.bound().getattr("replace_dst")?;
         x.extract()
     }
-    fn set_replace_dst(&self, v: &str) -> PyResult<()> {
+    pub fn set_replace_dst(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("replace_dst", v)
     }
-    fn get_replace_match_case(&self) -> PyResult<bool> {
+    pub fn get_replace_match_case(&self) -> PyResult<bool> {
         let x = self.bound().getattr("replace_match_case")?;
         x.extract()
     }
-    fn set_replace_match_case(&self, v: bool) -> PyResult<()> {
+    pub fn set_replace_match_case(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("replace_match_case", v)
     }
-    fn get_use_replace_regex_src(&self) -> PyResult<bool> {
+    pub fn get_use_replace_regex_src(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_replace_regex_src")?;
         x.extract()
     }
-    fn set_use_replace_regex_src(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_replace_regex_src(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_replace_regex_src", v)
     }
-    fn get_use_replace_regex_dst(&self) -> PyResult<bool> {
+    pub fn get_use_replace_regex_dst(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_replace_regex_dst")?;
         x.extract()
     }
-    fn set_use_replace_regex_dst(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_replace_regex_dst(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_replace_regex_dst", v)
     }
-    fn get_case_method(&self) -> PyResult<BatchRenameActionCaseMethod> {
+    pub fn get_case_method(&self) -> PyResult<BatchRenameActionCaseMethod> {
         let x = self.bound().getattr("case_method")?;
         x.extract()
     }
-    fn set_case_method(&self, v: BatchRenameActionCaseMethod) -> PyResult<()> {
+    pub fn set_case_method(&self, v: BatchRenameActionCaseMethod) -> PyResult<()> {
         self.bound().setattr("case_method", v)
     }
-    fn get_op_add(&self) -> PyResult<bool> {
+    pub fn get_op_add(&self) -> PyResult<bool> {
         let x = self.bound().getattr("op_add")?;
         x.extract()
     }
-    fn set_op_add(&self, v: bool) -> PyResult<()> {
+    pub fn set_op_add(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("op_add", v)
     }
-    fn get_op_remove(&self) -> PyResult<bool> {
+    pub fn get_op_remove(&self) -> PyResult<bool> {
         let x = self.bound().getattr("op_remove")?;
         x.extract()
     }
-    fn set_op_remove(&self, v: bool) -> PyResult<()> {
+    pub fn set_op_remove(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("op_remove", v)
     }
 }

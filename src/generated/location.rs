@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for Location<'py> {
     }
 }
 impl<'py> IsKeyingSetInfo<'py> for Location<'py> {}
-impl<'py> IsLocation<'py> for Location<'py> {}
 impl<'py> Location<'py> {
-}
-pub trait IsLocation<'py>: IsKeyingSetInfo<'py> {
 }

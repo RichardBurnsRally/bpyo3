@@ -45,36 +45,33 @@ impl<'py> IntoPyObject<'py> for VolumeRender<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsVolumeRender<'py> for VolumeRender<'py> {}
 impl<'py> VolumeRender<'py> {
-}
-pub trait IsVolumeRender<'py>: BpyStruct<'py> {
-    fn get_precision(&self) -> PyResult<VolumeRenderPrecision> {
+    pub fn get_precision(&self) -> PyResult<VolumeRenderPrecision> {
         let x = self.bound().getattr("precision")?;
         x.extract()
     }
-    fn set_precision(&self, v: VolumeRenderPrecision) -> PyResult<()> {
+    pub fn set_precision(&self, v: VolumeRenderPrecision) -> PyResult<()> {
         self.bound().setattr("precision", v)
     }
-    fn get_space(&self) -> PyResult<VolumeRenderSpace> {
+    pub fn get_space(&self) -> PyResult<VolumeRenderSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn set_space(&self, v: VolumeRenderSpace) -> PyResult<()> {
+    pub fn set_space(&self, v: VolumeRenderSpace) -> PyResult<()> {
         self.bound().setattr("space", v)
     }
-    fn get_step_size(&self) -> PyResult<f32> {
+    pub fn get_step_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("step_size")?;
         x.extract()
     }
-    fn set_step_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_step_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("step_size", v)
     }
-    fn get_clipping(&self) -> PyResult<f32> {
+    pub fn get_clipping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clipping")?;
         x.extract()
     }
-    fn set_clipping(&self, v: f32) -> PyResult<()> {
+    pub fn set_clipping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clipping", v)
     }
 }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for SplineBezierPoints<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSplineBezierPoints<'py> for SplineBezierPoints<'py> {}
 impl<'py> SplineBezierPoints<'py> {
-}
-pub trait IsSplineBezierPoints<'py>: BpyStruct<'py> {
-    fn add(
+    pub fn add(
         &self,
         count: i64,
     ) -> PyResult<()>

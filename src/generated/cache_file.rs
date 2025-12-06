@@ -167,96 +167,93 @@ impl<'py> IntoPyObject<'py> for CacheFile<'py> {
     }
 }
 impl<'py> IsID<'py> for CacheFile<'py> {}
-impl<'py> IsCacheFile<'py> for CacheFile<'py> {}
 impl<'py> CacheFile<'py> {
-}
-pub trait IsCacheFile<'py>: IsID<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_is_sequence(&self) -> PyResult<bool> {
+    pub fn get_is_sequence(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_sequence")?;
         x.extract()
     }
-    fn set_is_sequence(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_sequence(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_sequence", v)
     }
-    fn get_override_frame(&self) -> PyResult<bool> {
+    pub fn get_override_frame(&self) -> PyResult<bool> {
         let x = self.bound().getattr("override_frame")?;
         x.extract()
     }
-    fn set_override_frame(&self, v: bool) -> PyResult<()> {
+    pub fn set_override_frame(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("override_frame", v)
     }
-    fn get_frame(&self) -> PyResult<f32> {
+    pub fn get_frame(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
-    fn set_frame(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
-    fn get_frame_offset(&self) -> PyResult<f32> {
+    pub fn get_frame_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
-    fn set_frame_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
-    fn get_forward_axis(&self) -> PyResult<ObjectAxisItems> {
+    pub fn get_forward_axis(&self) -> PyResult<ObjectAxisItems> {
         let x = self.bound().getattr("forward_axis")?;
         x.extract()
     }
-    fn set_forward_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
+    pub fn set_forward_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
         self.bound().setattr("forward_axis", v)
     }
-    fn get_up_axis(&self) -> PyResult<ObjectAxisItems> {
+    pub fn get_up_axis(&self) -> PyResult<ObjectAxisItems> {
         let x = self.bound().getattr("up_axis")?;
         x.extract()
     }
-    fn set_up_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
+    pub fn set_up_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
         self.bound().setattr("up_axis", v)
     }
-    fn get_scale(&self) -> PyResult<f32> {
+    pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_object_paths(&self) -> PyResult<CacheObjectPaths<'py>> {
+    pub fn get_object_paths(&self) -> PyResult<CacheObjectPaths<'py>> {
         let x = self.bound().getattr("object_paths")?;
         x.extract()
     }
-    fn get_velocity_name(&self) -> PyResult<String> {
+    pub fn get_velocity_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("velocity_name")?;
         x.extract()
     }
-    fn set_velocity_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_velocity_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("velocity_name", v)
     }
-    fn get_velocity_unit(&self) -> PyResult<VelocityUnitItems> {
+    pub fn get_velocity_unit(&self) -> PyResult<VelocityUnitItems> {
         let x = self.bound().getattr("velocity_unit")?;
         x.extract()
     }
-    fn set_velocity_unit(&self, v: VelocityUnitItems) -> PyResult<()> {
+    pub fn set_velocity_unit(&self, v: VelocityUnitItems) -> PyResult<()> {
         self.bound().setattr("velocity_unit", v)
     }
-    fn get_layers(&self) -> PyResult<CacheFileLayers<'py>> {
+    pub fn get_layers(&self) -> PyResult<CacheFileLayers<'py>> {
         let x = self.bound().getattr("layers")?;
         x.extract()
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }

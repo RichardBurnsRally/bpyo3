@@ -97,26 +97,23 @@ impl<'py> IntoPyObject<'py> for SelectionSet<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for SelectionSet<'py> {}
-impl<'py> IsSelectionSet<'py> for SelectionSet<'py> {}
 impl<'py> SelectionSet<'py> {
-}
-pub trait IsSelectionSet<'py>: IsPropertyGroup<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_bone_ids(&self) -> PyResult<BpyPropCollection<'py, SelectionEntry<'py>>> {
+    pub fn get_bone_ids(&self) -> PyResult<BpyPropCollection<'py, SelectionEntry<'py>>> {
         let x = self.bound().getattr("bone_ids")?;
         x.extract()
     }
-    fn get_is_selected(&self) -> PyResult<bool> {
+    pub fn get_is_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_selected")?;
         x.extract()
     }
-    fn set_is_selected(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_selected", v)
     }
 }

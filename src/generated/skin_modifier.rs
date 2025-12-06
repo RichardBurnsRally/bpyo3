@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for SkinModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for SkinModifier<'py> {}
-impl<'py> IsSkinModifier<'py> for SkinModifier<'py> {}
 impl<'py> SkinModifier<'py> {
-}
-pub trait IsSkinModifier<'py>: IsModifier<'py> {
-    fn get_branch_smoothing(&self) -> PyResult<f32> {
+    pub fn get_branch_smoothing(&self) -> PyResult<f32> {
         let x = self.bound().getattr("branch_smoothing")?;
         x.extract()
     }
-    fn set_branch_smoothing(&self, v: f32) -> PyResult<()> {
+    pub fn set_branch_smoothing(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("branch_smoothing", v)
     }
-    fn get_use_smooth_shade(&self) -> PyResult<bool> {
+    pub fn get_use_smooth_shade(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth_shade")?;
         x.extract()
     }
-    fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth_shade", v)
     }
-    fn get_use_x_symmetry(&self) -> PyResult<bool> {
+    pub fn get_use_x_symmetry(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x_symmetry")?;
         x.extract()
     }
-    fn set_use_x_symmetry(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_x_symmetry(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_x_symmetry", v)
     }
-    fn get_use_y_symmetry(&self) -> PyResult<bool> {
+    pub fn get_use_y_symmetry(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_y_symmetry")?;
         x.extract()
     }
-    fn set_use_y_symmetry(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_y_symmetry(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_y_symmetry", v)
     }
-    fn get_use_z_symmetry(&self) -> PyResult<bool> {
+    pub fn get_use_z_symmetry(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_z_symmetry")?;
         x.extract()
     }
-    fn set_use_z_symmetry(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_z_symmetry(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_z_symmetry", v)
     }
 }

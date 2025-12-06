@@ -46,176 +46,173 @@ impl<'py> IntoPyObject<'py> for SpaceNodeEditor<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpaceNodeEditor<'py> {}
-impl<'py> IsSpaceNodeEditor<'py> for SpaceNodeEditor<'py> {}
 impl<'py> SpaceNodeEditor<'py> {
-}
-pub trait IsSpaceNodeEditor<'py>: IsSpace<'py> {
-    fn get_show_region_toolbar(&self) -> PyResult<bool> {
+    pub fn get_show_region_toolbar(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_toolbar")?;
         x.extract()
     }
-    fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_toolbar", v)
     }
-    fn get_show_region_ui(&self) -> PyResult<bool> {
+    pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()
     }
-    fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
-    fn get_show_region_asset_shelf(&self) -> PyResult<bool> {
+    pub fn get_show_region_asset_shelf(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_asset_shelf")?;
         x.extract()
     }
-    fn set_show_region_asset_shelf(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_asset_shelf(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_asset_shelf", v)
     }
-    fn get_tree_type(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_tree_type(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("tree_type")?;
         x.extract()
     }
-    fn set_tree_type(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
+    pub fn set_tree_type(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("tree_type", v)
     }
-    fn get_texture_type(&self) -> PyResult<SpaceNodeEditorTextureType> {
+    pub fn get_texture_type(&self) -> PyResult<SpaceNodeEditorTextureType> {
         let x = self.bound().getattr("texture_type")?;
         x.extract()
     }
-    fn set_texture_type(&self, v: SpaceNodeEditorTextureType) -> PyResult<()> {
+    pub fn set_texture_type(&self, v: SpaceNodeEditorTextureType) -> PyResult<()> {
         self.bound().setattr("texture_type", v)
     }
-    fn get_shader_type(&self) -> PyResult<SpaceNodeEditorShaderType> {
+    pub fn get_shader_type(&self) -> PyResult<SpaceNodeEditorShaderType> {
         let x = self.bound().getattr("shader_type")?;
         x.extract()
     }
-    fn set_shader_type(&self, v: SpaceNodeEditorShaderType) -> PyResult<()> {
+    pub fn set_shader_type(&self, v: SpaceNodeEditorShaderType) -> PyResult<()> {
         self.bound().setattr("shader_type", v)
     }
-    fn get_node_tree_sub_type(&self) -> PyResult<DummyNullItems> {
+    pub fn get_node_tree_sub_type(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("node_tree_sub_type")?;
         x.extract()
     }
-    fn set_node_tree_sub_type(&self, v: DummyNullItems) -> PyResult<()> {
+    pub fn set_node_tree_sub_type(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("node_tree_sub_type", v)
     }
-    fn get_id(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    fn get_id_from(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_id_from(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id_from")?;
         x.extract()
     }
-    fn get_path(&self) -> PyResult<SpaceNodeEditorPath<'py>> {
+    pub fn get_path(&self) -> PyResult<SpaceNodeEditorPath<'py>> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
-    fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
+    pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("node_tree", v)
     }
-    fn get_edit_tree(&self) -> PyResult<SomeNodeTree<'py>> {
+    pub fn get_edit_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("edit_tree")?;
         x.extract()
     }
-    fn get_pin(&self) -> PyResult<bool> {
+    pub fn get_pin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pin")?;
         x.extract()
     }
-    fn set_pin(&self, v: bool) -> PyResult<()> {
+    pub fn set_pin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pin", v)
     }
-    fn get_show_backdrop(&self) -> PyResult<bool> {
+    pub fn get_show_backdrop(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_backdrop")?;
         x.extract()
     }
-    fn set_show_backdrop(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_backdrop(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_backdrop", v)
     }
-    fn get_selected_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
+    pub fn get_selected_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("selected_node_group")?;
         x.extract()
     }
-    fn set_selected_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_selected_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("selected_node_group", v)
     }
-    fn get_show_annotation(&self) -> PyResult<bool> {
+    pub fn get_show_annotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_annotation")?;
         x.extract()
     }
-    fn set_show_annotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_annotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_annotation", v)
     }
-    fn get_backdrop_zoom(&self) -> PyResult<f32> {
+    pub fn get_backdrop_zoom(&self) -> PyResult<f32> {
         let x = self.bound().getattr("backdrop_zoom")?;
         x.extract()
     }
-    fn set_backdrop_zoom(&self, v: f32) -> PyResult<()> {
+    pub fn set_backdrop_zoom(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("backdrop_zoom", v)
     }
-    fn get_backdrop_offset(&self) -> PyResult<[f32; 2]> {
+    pub fn get_backdrop_offset(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("backdrop_offset")?;
         x.extract()
     }
-    fn set_backdrop_offset(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_backdrop_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("backdrop_offset", v)
     }
-    fn get_backdrop_channels(&self) -> PyResult<SpaceNodeEditorBackdropChannels> {
+    pub fn get_backdrop_channels(&self) -> PyResult<SpaceNodeEditorBackdropChannels> {
         let x = self.bound().getattr("backdrop_channels")?;
         x.extract()
     }
-    fn set_backdrop_channels(&self, v: SpaceNodeEditorBackdropChannels) -> PyResult<()> {
+    pub fn set_backdrop_channels(&self, v: SpaceNodeEditorBackdropChannels) -> PyResult<()> {
         self.bound().setattr("backdrop_channels", v)
     }
-    fn get_cursor_location(&self) -> PyResult<[f32; 2]> {
+    pub fn get_cursor_location(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("cursor_location")?;
         x.extract()
     }
-    fn set_cursor_location(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_cursor_location(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("cursor_location", v)
     }
-    fn get_insert_offset_direction(&self) -> PyResult<SpaceNodeEditorInsertOffsetDirection> {
+    pub fn get_insert_offset_direction(&self) -> PyResult<SpaceNodeEditorInsertOffsetDirection> {
         let x = self.bound().getattr("insert_offset_direction")?;
         x.extract()
     }
-    fn set_insert_offset_direction(&self, v: SpaceNodeEditorInsertOffsetDirection) -> PyResult<()> {
+    pub fn set_insert_offset_direction(&self, v: SpaceNodeEditorInsertOffsetDirection) -> PyResult<()> {
         self.bound().setattr("insert_offset_direction", v)
     }
-    fn get_show_gizmo(&self) -> PyResult<bool> {
+    pub fn get_show_gizmo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo")?;
         x.extract()
     }
-    fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo", v)
     }
-    fn get_show_gizmo_active_node(&self) -> PyResult<bool> {
+    pub fn get_show_gizmo_active_node(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo_active_node")?;
         x.extract()
     }
-    fn set_show_gizmo_active_node(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_gizmo_active_node(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo_active_node", v)
     }
-    fn get_overlay(&self) -> PyResult<SpaceNodeOverlay<'py>> {
+    pub fn get_overlay(&self) -> PyResult<SpaceNodeOverlay<'py>> {
         let x = self.bound().getattr("overlay")?;
         x.extract()
     }
-    fn get_supports_previews(&self) -> PyResult<bool> {
+    pub fn get_supports_previews(&self) -> PyResult<bool> {
         let x = self.bound().getattr("supports_previews")?;
         x.extract()
     }
-    fn cursor_location_from_region(
+    pub fn cursor_location_from_region(
         &self,
         x: i64,
         y: i64,

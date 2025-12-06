@@ -77,27 +77,24 @@ impl<'py> IntoPyObject<'py> for PointCloud<'py> {
     }
 }
 impl<'py> IsID<'py> for PointCloud<'py> {}
-impl<'py> IsPointCloud<'py> for PointCloud<'py> {}
 impl<'py> PointCloud<'py> {
-}
-pub trait IsPointCloud<'py>: IsID<'py> {
-    fn get_points(&self) -> PyResult<BpyPropCollection<'py, Point<'py>>> {
+    pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, Point<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
-    fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
+    pub fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
-    fn get_attributes(&self) -> PyResult<AttributeGroupPointCloud<'py>> {
+    pub fn get_attributes(&self) -> PyResult<AttributeGroupPointCloud<'py>> {
         let x = self.bound().getattr("attributes")?;
         x.extract()
     }
-    fn get_color_attributes(&self) -> PyResult<AttributeGroupPointCloud<'py>> {
+    pub fn get_color_attributes(&self) -> PyResult<AttributeGroupPointCloud<'py>> {
         let x = self.bound().getattr("color_attributes")?;
         x.extract()
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }

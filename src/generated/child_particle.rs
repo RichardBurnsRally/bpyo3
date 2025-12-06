@@ -76,8 +76,5 @@ impl<'py> IntoPyObject<'py> for ChildParticle<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsChildParticle<'py> for ChildParticle<'py> {}
 impl<'py> ChildParticle<'py> {
-}
-pub trait IsChildParticle<'py>: BpyStruct<'py> {
 }

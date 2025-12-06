@@ -46,64 +46,61 @@ impl<'py> IntoPyObject<'py> for FModifierLimits<'py> {
     }
 }
 impl<'py> IsFModifier<'py> for FModifierLimits<'py> {}
-impl<'py> IsFModifierLimits<'py> for FModifierLimits<'py> {}
 impl<'py> FModifierLimits<'py> {
-}
-pub trait IsFModifierLimits<'py>: IsFModifier<'py> {
-    fn get_use_min_x(&self) -> PyResult<bool> {
+    pub fn get_use_min_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_min_x")?;
         x.extract()
     }
-    fn set_use_min_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_min_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_min_x", v)
     }
-    fn get_use_min_y(&self) -> PyResult<bool> {
+    pub fn get_use_min_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_min_y")?;
         x.extract()
     }
-    fn set_use_min_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_min_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_min_y", v)
     }
-    fn get_use_max_x(&self) -> PyResult<bool> {
+    pub fn get_use_max_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_max_x")?;
         x.extract()
     }
-    fn set_use_max_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_max_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_max_x", v)
     }
-    fn get_use_max_y(&self) -> PyResult<bool> {
+    pub fn get_use_max_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_max_y")?;
         x.extract()
     }
-    fn set_use_max_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_max_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_max_y", v)
     }
-    fn get_min_x(&self) -> PyResult<f32> {
+    pub fn get_min_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_x")?;
         x.extract()
     }
-    fn set_min_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_min_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min_x", v)
     }
-    fn get_min_y(&self) -> PyResult<f32> {
+    pub fn get_min_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_y")?;
         x.extract()
     }
-    fn set_min_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_min_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min_y", v)
     }
-    fn get_max_x(&self) -> PyResult<f32> {
+    pub fn get_max_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_x")?;
         x.extract()
     }
-    fn set_max_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_max_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_x", v)
     }
-    fn get_max_y(&self) -> PyResult<f32> {
+    pub fn get_max_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_y")?;
         x.extract()
     }
-    fn set_max_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_max_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_y", v)
     }
 }

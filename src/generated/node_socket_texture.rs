@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeSocketTexture<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketTexture<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketTexture<'py> {}
-impl<'py> IsNodeSocketTexture<'py> for NodeSocketTexture<'py> {}
 impl<'py> NodeSocketTexture<'py> {
-}
-pub trait IsNodeSocketTexture<'py>: IsNodeSocketStandard<'py> {
-    fn get_default_value(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_default_value(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,

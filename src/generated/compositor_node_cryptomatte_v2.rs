@@ -48,121 +48,118 @@ impl<'py> IntoPyObject<'py> for CompositorNodeCryptomatteV2<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeCryptomatteV2<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeCryptomatteV2<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeCryptomatteV2<'py> {}
-impl<'py> IsCompositorNodeCryptomatteV2<'py> for CompositorNodeCryptomatteV2<'py> {}
 impl<'py> CompositorNodeCryptomatteV2<'py> {
-}
-pub trait IsCompositorNodeCryptomatteV2<'py>: IsCompositorNode<'py> {
-    fn get_source(&self) -> PyResult<CompositorNodeCryptomatteV2Source> {
+    pub fn get_source(&self) -> PyResult<CompositorNodeCryptomatteV2Source> {
         let x = self.bound().getattr("source")?;
         x.extract()
     }
-    fn set_source(&self, v: CompositorNodeCryptomatteV2Source) -> PyResult<()> {
+    pub fn set_source(&self, v: CompositorNodeCryptomatteV2Source) -> PyResult<()> {
         self.bound().setattr("source", v)
     }
-    fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
+    pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;
         x.extract()
     }
-    fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
+    pub fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
         self.bound().setattr("scene", v)
     }
-    fn get_image(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()
     }
-    fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
-    fn get_matte_id(&self) -> PyResult<String> {
+    pub fn get_matte_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("matte_id")?;
         x.extract()
     }
-    fn set_matte_id(&self, v: &str) -> PyResult<()> {
+    pub fn set_matte_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("matte_id", v)
     }
-    fn get_add(&self) -> PyResult<[f32; 3]> {
+    pub fn get_add(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("add")?;
         x.extract()
     }
-    fn set_add(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_add(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("add", v)
     }
-    fn get_remove(&self) -> PyResult<[f32; 3]> {
+    pub fn get_remove(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("remove")?;
         x.extract()
     }
-    fn set_remove(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_remove(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("remove", v)
     }
-    fn get_layer_name(&self) -> PyResult<CompositorNodeCryptomatteV2LayerName> {
+    pub fn get_layer_name(&self) -> PyResult<CompositorNodeCryptomatteV2LayerName> {
         let x = self.bound().getattr("layer_name")?;
         x.extract()
     }
-    fn set_layer_name(&self, v: CompositorNodeCryptomatteV2LayerName) -> PyResult<()> {
+    pub fn set_layer_name(&self, v: CompositorNodeCryptomatteV2LayerName) -> PyResult<()> {
         self.bound().setattr("layer_name", v)
     }
-    fn get_entries(&self) -> PyResult<BpyPropCollection<'py, CryptomatteEntry<'py>>> {
+    pub fn get_entries(&self) -> PyResult<BpyPropCollection<'py, CryptomatteEntry<'py>>> {
         let x = self.bound().getattr("entries")?;
         x.extract()
     }
-    fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
-    fn set_frame_duration(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_duration(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_offset(&self) -> PyResult<i64> {
+    pub fn get_frame_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
-    fn set_frame_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
-    fn get_use_cyclic(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
-    fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
-    fn get_use_auto_refresh(&self) -> PyResult<bool> {
+    pub fn get_use_auto_refresh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_refresh")?;
         x.extract()
     }
-    fn set_use_auto_refresh(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_refresh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_refresh", v)
     }
-    fn get_layer(&self) -> PyResult<CompositorNodeCryptomatteV2Layer> {
+    pub fn get_layer(&self) -> PyResult<CompositorNodeCryptomatteV2Layer> {
         let x = self.bound().getattr("layer")?;
         x.extract()
     }
-    fn set_layer(&self, v: CompositorNodeCryptomatteV2Layer) -> PyResult<()> {
+    pub fn set_layer(&self, v: CompositorNodeCryptomatteV2Layer) -> PyResult<()> {
         self.bound().setattr("layer", v)
     }
-    fn get_has_layers(&self) -> PyResult<bool> {
+    pub fn get_has_layers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_layers")?;
         x.extract()
     }
-    fn get_view(&self) -> PyResult<CompositorNodeCryptomatteV2View> {
+    pub fn get_view(&self) -> PyResult<CompositorNodeCryptomatteV2View> {
         let x = self.bound().getattr("view")?;
         x.extract()
     }
-    fn set_view(&self, v: CompositorNodeCryptomatteV2View) -> PyResult<()> {
+    pub fn set_view(&self, v: CompositorNodeCryptomatteV2View) -> PyResult<()> {
         self.bound().setattr("view", v)
     }
-    fn get_has_views(&self) -> PyResult<bool> {
+    pub fn get_has_views(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_views")?;
         x.extract()
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

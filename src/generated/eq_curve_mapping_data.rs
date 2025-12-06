@@ -76,11 +76,8 @@ impl<'py> IntoPyObject<'py> for EQCurveMappingData<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsEQCurveMappingData<'py> for EQCurveMappingData<'py> {}
 impl<'py> EQCurveMappingData<'py> {
-}
-pub trait IsEQCurveMappingData<'py>: BpyStruct<'py> {
-    fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_mapping")?;
         x.extract()
     }

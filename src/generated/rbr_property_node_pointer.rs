@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for RBRPropertyNodePointer<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRPropertyNodePointer<'py> {}
-impl<'py> IsRBRPropertyNodePointer<'py> for RBRPropertyNodePointer<'py> {}
 impl<'py> RBRPropertyNodePointer<'py> {
-}
-pub trait IsRBRPropertyNodePointer<'py>: IsPropertyGroup<'py> {
-    fn get_node_name(&self) -> PyResult<String> {
+    pub fn get_node_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("node_name")?;
         x.extract()
     }
-    fn set_node_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_node_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("node_name", v)
     }
-    fn get_nodetree_pointer(&self) -> PyResult<String> {
+    pub fn get_nodetree_pointer(&self) -> PyResult<String> {
         let x = self.bound().getattr("nodetree_pointer")?;
         x.extract()
     }
-    fn set_nodetree_pointer(&self, v: &str) -> PyResult<()> {
+    pub fn set_nodetree_pointer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("nodetree_pointer", v)
     }
 }

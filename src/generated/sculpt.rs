@@ -46,226 +46,223 @@ impl<'py> IntoPyObject<'py> for Sculpt<'py> {
     }
 }
 impl<'py> IsPaint<'py> for Sculpt<'py> {}
-impl<'py> IsSculpt<'py> for Sculpt<'py> {}
 impl<'py> Sculpt<'py> {
-}
-pub trait IsSculpt<'py>: IsPaint<'py> {
-    fn get_lock_x(&self) -> PyResult<bool> {
+    pub fn get_lock_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_x")?;
         x.extract()
     }
-    fn set_lock_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_x", v)
     }
-    fn get_lock_y(&self) -> PyResult<bool> {
+    pub fn get_lock_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_y")?;
         x.extract()
     }
-    fn set_lock_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_y", v)
     }
-    fn get_lock_z(&self) -> PyResult<bool> {
+    pub fn get_lock_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_z")?;
         x.extract()
     }
-    fn set_lock_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_z", v)
     }
-    fn get_use_deform_only(&self) -> PyResult<bool> {
+    pub fn get_use_deform_only(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deform_only")?;
         x.extract()
     }
-    fn set_use_deform_only(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_deform_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deform_only", v)
     }
-    fn get_detail_size(&self) -> PyResult<f32> {
+    pub fn get_detail_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("detail_size")?;
         x.extract()
     }
-    fn set_detail_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_detail_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("detail_size", v)
     }
-    fn get_detail_percent(&self) -> PyResult<f32> {
+    pub fn get_detail_percent(&self) -> PyResult<f32> {
         let x = self.bound().getattr("detail_percent")?;
         x.extract()
     }
-    fn set_detail_percent(&self, v: f32) -> PyResult<()> {
+    pub fn set_detail_percent(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("detail_percent", v)
     }
-    fn get_constant_detail_resolution(&self) -> PyResult<f32> {
+    pub fn get_constant_detail_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("constant_detail_resolution")?;
         x.extract()
     }
-    fn set_constant_detail_resolution(&self, v: f32) -> PyResult<()> {
+    pub fn set_constant_detail_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("constant_detail_resolution", v)
     }
-    fn get_use_automasking_topology(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_topology(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_topology")?;
         x.extract()
     }
-    fn set_use_automasking_topology(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_topology(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_topology", v)
     }
-    fn get_use_automasking_face_sets(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_face_sets(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_face_sets")?;
         x.extract()
     }
-    fn set_use_automasking_face_sets(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_face_sets(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_face_sets", v)
     }
-    fn get_use_automasking_boundary_edges(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_boundary_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_boundary_edges")?;
         x.extract()
     }
-    fn set_use_automasking_boundary_edges(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_boundary_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_boundary_edges", v)
     }
-    fn get_use_automasking_boundary_face_sets(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_boundary_face_sets(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_boundary_face_sets")?;
         x.extract()
     }
-    fn set_use_automasking_boundary_face_sets(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_boundary_face_sets(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_boundary_face_sets", v)
     }
-    fn get_use_automasking_cavity(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_cavity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_cavity")?;
         x.extract()
     }
-    fn set_use_automasking_cavity(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_cavity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_cavity", v)
     }
-    fn get_use_automasking_cavity_inverted(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_cavity_inverted(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_cavity_inverted")?;
         x.extract()
     }
-    fn set_use_automasking_cavity_inverted(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_cavity_inverted(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_cavity_inverted", v)
     }
-    fn get_use_automasking_custom_cavity_curve(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_custom_cavity_curve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_custom_cavity_curve")?;
         x.extract()
     }
-    fn set_use_automasking_custom_cavity_curve(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_custom_cavity_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_custom_cavity_curve", v)
     }
-    fn get_automasking_boundary_edges_propagation_steps(&self) -> PyResult<i64> {
+    pub fn get_automasking_boundary_edges_propagation_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("automasking_boundary_edges_propagation_steps")?;
         x.extract()
     }
-    fn set_automasking_boundary_edges_propagation_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_automasking_boundary_edges_propagation_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("automasking_boundary_edges_propagation_steps", v)
     }
-    fn get_automasking_cavity_factor(&self) -> PyResult<f32> {
+    pub fn get_automasking_cavity_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_cavity_factor")?;
         x.extract()
     }
-    fn set_automasking_cavity_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_automasking_cavity_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_cavity_factor", v)
     }
-    fn get_automasking_cavity_blur_steps(&self) -> PyResult<i64> {
+    pub fn get_automasking_cavity_blur_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("automasking_cavity_blur_steps")?;
         x.extract()
     }
-    fn set_automasking_cavity_blur_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_automasking_cavity_blur_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("automasking_cavity_blur_steps", v)
     }
-    fn get_automasking_cavity_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_automasking_cavity_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("automasking_cavity_curve")?;
         x.extract()
     }
-    fn get_automasking_cavity_curve_op(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_automasking_cavity_curve_op(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("automasking_cavity_curve_op")?;
         x.extract()
     }
-    fn get_use_automasking_start_normal(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_start_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_start_normal")?;
         x.extract()
     }
-    fn set_use_automasking_start_normal(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_start_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_start_normal", v)
     }
-    fn get_use_automasking_view_normal(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_view_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_view_normal")?;
         x.extract()
     }
-    fn set_use_automasking_view_normal(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_view_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_view_normal", v)
     }
-    fn get_use_automasking_view_occlusion(&self) -> PyResult<bool> {
+    pub fn get_use_automasking_view_occlusion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_view_occlusion")?;
         x.extract()
     }
-    fn set_use_automasking_view_occlusion(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_automasking_view_occlusion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_view_occlusion", v)
     }
-    fn get_automasking_start_normal_limit(&self) -> PyResult<f32> {
+    pub fn get_automasking_start_normal_limit(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_start_normal_limit")?;
         x.extract()
     }
-    fn set_automasking_start_normal_limit(&self, v: f32) -> PyResult<()> {
+    pub fn set_automasking_start_normal_limit(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_start_normal_limit", v)
     }
-    fn get_automasking_start_normal_falloff(&self) -> PyResult<f32> {
+    pub fn get_automasking_start_normal_falloff(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_start_normal_falloff")?;
         x.extract()
     }
-    fn set_automasking_start_normal_falloff(&self, v: f32) -> PyResult<()> {
+    pub fn set_automasking_start_normal_falloff(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_start_normal_falloff", v)
     }
-    fn get_automasking_view_normal_limit(&self) -> PyResult<f32> {
+    pub fn get_automasking_view_normal_limit(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_view_normal_limit")?;
         x.extract()
     }
-    fn set_automasking_view_normal_limit(&self, v: f32) -> PyResult<()> {
+    pub fn set_automasking_view_normal_limit(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_view_normal_limit", v)
     }
-    fn get_automasking_view_normal_falloff(&self) -> PyResult<f32> {
+    pub fn get_automasking_view_normal_falloff(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_view_normal_falloff")?;
         x.extract()
     }
-    fn set_automasking_view_normal_falloff(&self, v: f32) -> PyResult<()> {
+    pub fn set_automasking_view_normal_falloff(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_view_normal_falloff", v)
     }
-    fn get_symmetrize_direction(&self) -> PyResult<SymmetrizeDirectionItems> {
+    pub fn get_symmetrize_direction(&self) -> PyResult<SymmetrizeDirectionItems> {
         let x = self.bound().getattr("symmetrize_direction")?;
         x.extract()
     }
-    fn set_symmetrize_direction(&self, v: SymmetrizeDirectionItems) -> PyResult<()> {
+    pub fn set_symmetrize_direction(&self, v: SymmetrizeDirectionItems) -> PyResult<()> {
         self.bound().setattr("symmetrize_direction", v)
     }
-    fn get_detail_refine_method(&self) -> PyResult<SculptDetailRefineMethod> {
+    pub fn get_detail_refine_method(&self) -> PyResult<SculptDetailRefineMethod> {
         let x = self.bound().getattr("detail_refine_method")?;
         x.extract()
     }
-    fn set_detail_refine_method(&self, v: SculptDetailRefineMethod) -> PyResult<()> {
+    pub fn set_detail_refine_method(&self, v: SculptDetailRefineMethod) -> PyResult<()> {
         self.bound().setattr("detail_refine_method", v)
     }
-    fn get_detail_type_method(&self) -> PyResult<SculptDetailTypeMethod> {
+    pub fn get_detail_type_method(&self) -> PyResult<SculptDetailTypeMethod> {
         let x = self.bound().getattr("detail_type_method")?;
         x.extract()
     }
-    fn set_detail_type_method(&self, v: SculptDetailTypeMethod) -> PyResult<()> {
+    pub fn set_detail_type_method(&self, v: SculptDetailTypeMethod) -> PyResult<()> {
         self.bound().setattr("detail_type_method", v)
     }
-    fn get_gravity(&self) -> PyResult<f32> {
+    pub fn get_gravity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gravity")?;
         x.extract()
     }
-    fn set_gravity(&self, v: f32) -> PyResult<()> {
+    pub fn set_gravity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gravity", v)
     }
-    fn get_transform_mode(&self) -> PyResult<SculptTransformMode> {
+    pub fn get_transform_mode(&self) -> PyResult<SculptTransformMode> {
         let x = self.bound().getattr("transform_mode")?;
         x.extract()
     }
-    fn set_transform_mode(&self, v: SculptTransformMode) -> PyResult<()> {
+    pub fn set_transform_mode(&self, v: SculptTransformMode) -> PyResult<()> {
         self.bound().setattr("transform_mode", v)
     }
-    fn get_gravity_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_gravity_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("gravity_object")?;
         x.extract()
     }
-    fn set_gravity_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_gravity_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("gravity_object", v)
     }
 }

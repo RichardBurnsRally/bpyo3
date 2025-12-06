@@ -45,25 +45,22 @@ impl<'py> IntoPyObject<'py> for UDIMTiles<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUDIMTiles<'py> for UDIMTiles<'py> {}
 impl<'py> UDIMTiles<'py> {
-}
-pub trait IsUDIMTiles<'py>: BpyStruct<'py> {
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active(&self) -> PyResult<UDIMTile<'py>> {
+    pub fn get_active(&self) -> PyResult<UDIMTile<'py>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: &UDIMTile<'py>) -> PyResult<()> {
+    pub fn set_active(&self, v: &UDIMTile<'py>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         tile_number: i64,
         label: Option<&str>,
@@ -80,7 +77,7 @@ pub trait IsUDIMTiles<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn get(
+    pub fn get(
         &self,
         tile_number: i64,
     ) -> PyResult<(UDIMTile<'py>)>
@@ -92,7 +89,7 @@ pub trait IsUDIMTiles<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("get", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         tile: &UDIMTile<'py>,
     ) -> PyResult<()>

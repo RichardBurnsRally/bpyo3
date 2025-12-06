@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeDeformCurvesOnSurface<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeDeformCurvesOnSurface<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDeformCurvesOnSurface<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDeformCurvesOnSurface<'py> {}
-impl<'py> IsGeometryNodeDeformCurvesOnSurface<'py> for GeometryNodeDeformCurvesOnSurface<'py> {}
 impl<'py> GeometryNodeDeformCurvesOnSurface<'py> {
-}
-pub trait IsGeometryNodeDeformCurvesOnSurface<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeDeformCurvesOnSurfaceInputNodeSocketGeometry {

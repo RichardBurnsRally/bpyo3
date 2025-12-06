@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeProximity<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeProximity<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeProximity<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeProximity<'py> {}
-impl<'py> IsGeometryNodeProximity<'py> for GeometryNodeProximity<'py> {}
 impl<'py> GeometryNodeProximity<'py> {
-}
-pub trait IsGeometryNodeProximity<'py>: IsGeometryNode<'py> {
-    fn get_target_element(&self) -> PyResult<GeometryNodeProximityTargetElement> {
+    pub fn get_target_element(&self) -> PyResult<GeometryNodeProximityTargetElement> {
         let x = self.bound().getattr("target_element")?;
         x.extract()
     }
-    fn set_target_element(&self, v: GeometryNodeProximityTargetElement) -> PyResult<()> {
+    pub fn set_target_element(&self, v: GeometryNodeProximityTargetElement) -> PyResult<()> {
         self.bound().setattr("target_element", v)
     }
 }

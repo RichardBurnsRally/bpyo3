@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
-impl<'py> IsGeometryNodeCurvePrimitiveQuadrilateral<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
 impl<'py> GeometryNodeCurvePrimitiveQuadrilateral<'py> {
-}
-pub trait IsGeometryNodeCurvePrimitiveQuadrilateral<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveQuadrilateralMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveQuadrilateralMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeCurvePrimitiveQuadrilateralMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeCurvePrimitiveQuadrilateralMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

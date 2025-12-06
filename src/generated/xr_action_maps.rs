@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for XrActionMaps<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrActionMaps<'py> for XrActionMaps<'py> {}
 impl<'py> XrActionMaps<'py> {
-}
-pub trait IsXrActionMaps<'py>: BpyStruct<'py> {
 }

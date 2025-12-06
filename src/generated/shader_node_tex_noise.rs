@@ -48,37 +48,34 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexNoise<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexNoise<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexNoise<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexNoise<'py> {}
-impl<'py> IsShaderNodeTexNoise<'py> for ShaderNodeTexNoise<'py> {}
 impl<'py> ShaderNodeTexNoise<'py> {
-}
-pub trait IsShaderNodeTexNoise<'py>: IsShaderNode<'py> {
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }
-    fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexNoiseNoiseDimensions> {
+    pub fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexNoiseNoiseDimensions> {
         let x = self.bound().getattr("noise_dimensions")?;
         x.extract()
     }
-    fn set_noise_dimensions(&self, v: ShaderNodeTexNoiseNoiseDimensions) -> PyResult<()> {
+    pub fn set_noise_dimensions(&self, v: ShaderNodeTexNoiseNoiseDimensions) -> PyResult<()> {
         self.bound().setattr("noise_dimensions", v)
     }
-    fn get_noise_type(&self) -> PyResult<ShaderNodeTexNoiseNoiseType> {
+    pub fn get_noise_type(&self) -> PyResult<ShaderNodeTexNoiseNoiseType> {
         let x = self.bound().getattr("noise_type")?;
         x.extract()
     }
-    fn set_noise_type(&self, v: ShaderNodeTexNoiseNoiseType) -> PyResult<()> {
+    pub fn set_noise_type(&self, v: ShaderNodeTexNoiseNoiseType) -> PyResult<()> {
         self.bound().setattr("noise_type", v)
     }
-    fn get_normalize(&self) -> PyResult<bool> {
+    pub fn get_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("normalize")?;
         x.extract()
     }
-    fn set_normalize(&self, v: bool) -> PyResult<()> {
+    pub fn set_normalize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("normalize", v)
     }
 }

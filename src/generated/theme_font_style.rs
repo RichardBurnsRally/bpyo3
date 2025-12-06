@@ -45,57 +45,54 @@ impl<'py> IntoPyObject<'py> for ThemeFontStyle<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeFontStyle<'py> for ThemeFontStyle<'py> {}
 impl<'py> ThemeFontStyle<'py> {
-}
-pub trait IsThemeFontStyle<'py>: BpyStruct<'py> {
-    fn get_points(&self) -> PyResult<f32> {
+    pub fn get_points(&self) -> PyResult<f32> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
-    fn set_points(&self, v: f32) -> PyResult<()> {
+    pub fn set_points(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("points", v)
     }
-    fn get_character_weight(&self) -> PyResult<i64> {
+    pub fn get_character_weight(&self) -> PyResult<i64> {
         let x = self.bound().getattr("character_weight")?;
         x.extract()
     }
-    fn set_character_weight(&self, v: i64) -> PyResult<()> {
+    pub fn set_character_weight(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("character_weight", v)
     }
-    fn get_shadow(&self) -> PyResult<i64> {
+    pub fn get_shadow(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow")?;
         x.extract()
     }
-    fn set_shadow(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow", v)
     }
-    fn get_shadow_offset_x(&self) -> PyResult<i64> {
+    pub fn get_shadow_offset_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_offset_x")?;
         x.extract()
     }
-    fn set_shadow_offset_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_offset_x(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_offset_x", v)
     }
-    fn get_shadow_offset_y(&self) -> PyResult<i64> {
+    pub fn get_shadow_offset_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_offset_y")?;
         x.extract()
     }
-    fn set_shadow_offset_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_offset_y(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_offset_y", v)
     }
-    fn get_shadow_alpha(&self) -> PyResult<f32> {
+    pub fn get_shadow_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_alpha")?;
         x.extract()
     }
-    fn set_shadow_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_alpha", v)
     }
-    fn get_shadow_value(&self) -> PyResult<f32> {
+    pub fn get_shadow_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_value")?;
         x.extract()
     }
-    fn set_shadow_value(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_value", v)
     }
 }

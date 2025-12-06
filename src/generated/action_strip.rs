@@ -76,51 +76,9 @@ impl<'py> IntoPyObject<'py> for ActionStrip<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionStrip<'py> for ActionStrip<'py> {}
 impl<'py> ActionStrip<'py> {
-}
-pub trait IsActionStrip<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<ActionStripType> {
+    pub fn get_type(&self) -> PyResult<ActionStripType> {
         let x = self.bound().getattr("type")?;
         x.extract()
-    }
-}
-pub enum SomeActionStrip<'py> {
-    ActionKeyframeStrip(ActionKeyframeStrip<'py>),
-}
-impl<'py> IsActionStrip<'py> for SomeActionStrip<'py> {}
-impl<'py> BpyStruct<'py> for SomeActionStrip<'py> {
-    const PYTHON_TYPE: &'static str = "ActionStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == ActionKeyframeStrip::PYTHON_TYPE {
-            return Self::ActionKeyframeStrip(ActionKeyframeStrip::unchecked_from_bound(raw));
-        }
-        panic!();
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        match self {
-            Self::ActionKeyframeStrip(x) => x.bound(),
-        }
-    }
-}
-impl<'py> IntoPyObject<'py> for SomeActionStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        match self {
-            Self::ActionKeyframeStrip(x) => x.into_pyobject(py),
-        }
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SomeActionStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "ActionKeyframeStrip" => Ok(Self::ActionKeyframeStrip(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid ActionStrip")),
-        }
     }
 }

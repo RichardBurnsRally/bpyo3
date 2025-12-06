@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for AssetLibraryCollection<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAssetLibraryCollection<'py> for AssetLibraryCollection<'py> {}
 impl<'py> AssetLibraryCollection<'py> {
-}
-pub trait IsAssetLibraryCollection<'py>: BpyStruct<'py> {
 }

@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for KeyingSetsAll<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyingSetsAll<'py> for KeyingSetsAll<'py> {}
 impl<'py> KeyingSetsAll<'py> {
-}
-pub trait IsKeyingSetsAll<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<KeyingSet<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<KeyingSet<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&KeyingSet<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&KeyingSet<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
 }

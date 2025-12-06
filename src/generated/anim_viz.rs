@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for AnimViz<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnimViz<'py> for AnimViz<'py> {}
 impl<'py> AnimViz<'py> {
-}
-pub trait IsAnimViz<'py>: BpyStruct<'py> {
-    fn get_motion_path(&self) -> PyResult<AnimVizMotionPaths<'py>> {
+    pub fn get_motion_path(&self) -> PyResult<AnimVizMotionPaths<'py>> {
         let x = self.bound().getattr("motion_path")?;
         x.extract()
     }

@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeDespeckle<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeDespeckle<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeDespeckle<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeDespeckle<'py> {}
-impl<'py> IsCompositorNodeDespeckle<'py> for CompositorNodeDespeckle<'py> {}
 impl<'py> CompositorNodeDespeckle<'py> {
-}
-pub trait IsCompositorNodeDespeckle<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

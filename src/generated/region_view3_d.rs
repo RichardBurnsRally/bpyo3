@@ -290,117 +290,114 @@ impl<'py> IntoPyObject<'py> for RegionView3D<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRegionView3D<'py> for RegionView3D<'py> {}
 impl<'py> RegionView3D<'py> {
-}
-pub trait IsRegionView3D<'py>: BpyStruct<'py> {
-    fn get_lock_rotation(&self) -> PyResult<bool> {
+    pub fn get_lock_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotation")?;
         x.extract()
     }
-    fn set_lock_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_rotation", v)
     }
-    fn get_show_sync_view(&self) -> PyResult<bool> {
+    pub fn get_show_sync_view(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_sync_view")?;
         x.extract()
     }
-    fn set_show_sync_view(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_sync_view(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_sync_view", v)
     }
-    fn get_use_box_clip(&self) -> PyResult<bool> {
+    pub fn get_use_box_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_box_clip")?;
         x.extract()
     }
-    fn set_use_box_clip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_box_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_box_clip", v)
     }
-    fn get_perspective_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_perspective_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("perspective_matrix")?;
         x.extract()
     }
-    fn get_window_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_window_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("window_matrix")?;
         x.extract()
     }
-    fn get_view_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_view_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("view_matrix")?;
         x.extract()
     }
-    fn set_view_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_view_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("view_matrix", v)
     }
-    fn get_view_perspective(&self) -> PyResult<RegionView3DViewPerspective> {
+    pub fn get_view_perspective(&self) -> PyResult<RegionView3DViewPerspective> {
         let x = self.bound().getattr("view_perspective")?;
         x.extract()
     }
-    fn set_view_perspective(&self, v: RegionView3DViewPerspective) -> PyResult<()> {
+    pub fn set_view_perspective(&self, v: RegionView3DViewPerspective) -> PyResult<()> {
         self.bound().setattr("view_perspective", v)
     }
-    fn get_is_perspective(&self) -> PyResult<bool> {
+    pub fn get_is_perspective(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_perspective")?;
         x.extract()
     }
-    fn set_is_perspective(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_perspective(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_perspective", v)
     }
-    fn get_is_orthographic_side_view(&self) -> PyResult<bool> {
+    pub fn get_is_orthographic_side_view(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_orthographic_side_view")?;
         x.extract()
     }
-    fn set_is_orthographic_side_view(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_orthographic_side_view(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_orthographic_side_view", v)
     }
-    fn get_use_clip_planes(&self) -> PyResult<bool> {
+    pub fn get_use_clip_planes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clip_planes")?;
         x.extract()
     }
-    fn set_use_clip_planes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_clip_planes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clip_planes", v)
     }
-    fn get_clip_planes(&self) -> PyResult<[[f32; 4]; 6]> {
+    pub fn get_clip_planes(&self) -> PyResult<[[f32; 4]; 6]> {
         let x = self.bound().getattr("clip_planes")?;
         x.extract()
     }
-    fn set_clip_planes(&self, v: [[f32; 4]; 6]) -> PyResult<()> {
+    pub fn set_clip_planes(&self, v: [[f32; 4]; 6]) -> PyResult<()> {
         self.bound().setattr("clip_planes", v)
     }
-    fn get_view_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_view_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("view_location")?;
         x.extract()
     }
-    fn set_view_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_view_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("view_location", v)
     }
-    fn get_view_rotation(&self) -> PyResult<[f32; 4]> {
+    pub fn get_view_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("view_rotation")?;
         x.extract()
     }
-    fn set_view_rotation(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_view_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("view_rotation", v)
     }
-    fn get_view_distance(&self) -> PyResult<f32> {
+    pub fn get_view_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("view_distance")?;
         x.extract()
     }
-    fn set_view_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_view_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("view_distance", v)
     }
-    fn get_view_camera_zoom(&self) -> PyResult<f32> {
+    pub fn get_view_camera_zoom(&self) -> PyResult<f32> {
         let x = self.bound().getattr("view_camera_zoom")?;
         x.extract()
     }
-    fn set_view_camera_zoom(&self, v: f32) -> PyResult<()> {
+    pub fn set_view_camera_zoom(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("view_camera_zoom", v)
     }
-    fn get_view_camera_offset(&self) -> PyResult<[f32; 2]> {
+    pub fn get_view_camera_offset(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("view_camera_offset")?;
         x.extract()
     }
-    fn set_view_camera_offset(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_view_camera_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("view_camera_offset", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

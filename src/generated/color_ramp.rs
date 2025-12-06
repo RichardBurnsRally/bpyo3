@@ -45,36 +45,33 @@ impl<'py> IntoPyObject<'py> for ColorRamp<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsColorRamp<'py> for ColorRamp<'py> {}
 impl<'py> ColorRamp<'py> {
-}
-pub trait IsColorRamp<'py>: BpyStruct<'py> {
-    fn get_elements(&self) -> PyResult<ColorRampElements<'py>> {
+    pub fn get_elements(&self) -> PyResult<ColorRampElements<'py>> {
         let x = self.bound().getattr("elements")?;
         x.extract()
     }
-    fn get_interpolation(&self) -> PyResult<ColorRampInterpolation> {
+    pub fn get_interpolation(&self) -> PyResult<ColorRampInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
-    fn set_interpolation(&self, v: ColorRampInterpolation) -> PyResult<()> {
+    pub fn set_interpolation(&self, v: ColorRampInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
-    fn get_hue_interpolation(&self) -> PyResult<ColorRampHueInterpolation> {
+    pub fn get_hue_interpolation(&self) -> PyResult<ColorRampHueInterpolation> {
         let x = self.bound().getattr("hue_interpolation")?;
         x.extract()
     }
-    fn set_hue_interpolation(&self, v: ColorRampHueInterpolation) -> PyResult<()> {
+    pub fn set_hue_interpolation(&self, v: ColorRampHueInterpolation) -> PyResult<()> {
         self.bound().setattr("hue_interpolation", v)
     }
-    fn get_color_mode(&self) -> PyResult<ColorRampColorMode> {
+    pub fn get_color_mode(&self) -> PyResult<ColorRampColorMode> {
         let x = self.bound().getattr("color_mode")?;
         x.extract()
     }
-    fn set_color_mode(&self, v: ColorRampColorMode) -> PyResult<()> {
+    pub fn set_color_mode(&self, v: ColorRampColorMode) -> PyResult<()> {
         self.bound().setattr("color_mode", v)
     }
-    fn evaluate(
+    pub fn evaluate(
         &self,
         position: f32,
     ) -> PyResult<([f32; 4])>

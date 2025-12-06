@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSetGreasePencilColor<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGreasePencilColor<'py> {}
-impl<'py> IsGeometryNodeSetGreasePencilColor<'py> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> GeometryNodeSetGreasePencilColor<'py> {
-}
-pub trait IsGeometryNodeSetGreasePencilColor<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeSetGreasePencilColorMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeSetGreasePencilColorMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeSetGreasePencilColorMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeSetGreasePencilColorMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

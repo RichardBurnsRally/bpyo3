@@ -45,37 +45,34 @@ impl<'py> IntoPyObject<'py> for IDOverrideLibrary<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsIDOverrideLibrary<'py> for IDOverrideLibrary<'py> {}
 impl<'py> IDOverrideLibrary<'py> {
-}
-pub trait IsIDOverrideLibrary<'py>: BpyStruct<'py> {
-    fn get_reference(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_reference(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("reference")?;
         x.extract()
     }
-    fn get_hierarchy_root(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_hierarchy_root(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("hierarchy_root")?;
         x.extract()
     }
-    fn get_is_in_hierarchy(&self) -> PyResult<bool> {
+    pub fn get_is_in_hierarchy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_in_hierarchy")?;
         x.extract()
     }
-    fn set_is_in_hierarchy(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_in_hierarchy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_in_hierarchy", v)
     }
-    fn get_is_system_override(&self) -> PyResult<bool> {
+    pub fn get_is_system_override(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_system_override")?;
         x.extract()
     }
-    fn set_is_system_override(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_system_override(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_system_override", v)
     }
-    fn get_properties(&self) -> PyResult<IDOverrideLibraryProperties<'py>> {
+    pub fn get_properties(&self) -> PyResult<IDOverrideLibraryProperties<'py>> {
         let x = self.bound().getattr("properties")?;
         x.extract()
     }
-    fn operations_update(
+    pub fn operations_update(
         &self,
     ) -> PyResult<()>
     {
@@ -85,7 +82,7 @@ pub trait IsIDOverrideLibrary<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("operations_update", args, None)?;
         Ok(())
     }
-    fn reset(
+    pub fn reset(
         &self,
         do_hierarchy: Option<bool>,
         set_system_override: Option<bool>,
@@ -104,7 +101,7 @@ pub trait IsIDOverrideLibrary<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("reset", args, Some(&kwargs))?;
         Ok(())
     }
-    fn destroy(
+    pub fn destroy(
         &self,
         do_hierarchy: Option<bool>,
     ) -> PyResult<()>
@@ -119,7 +116,7 @@ pub trait IsIDOverrideLibrary<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("destroy", args, Some(&kwargs))?;
         Ok(())
     }
-    fn resync(
+    pub fn resync(
         &self,
         scene: &Scene<'py>,
         view_layer: Option<&ViewLayer<'py>>,

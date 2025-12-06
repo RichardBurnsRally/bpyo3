@@ -45,47 +45,44 @@ impl<'py> IntoPyObject<'py> for MaskParent<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMaskParent<'py> for MaskParent<'py> {}
 impl<'py> MaskParent<'py> {
-}
-pub trait IsMaskParent<'py>: BpyStruct<'py> {
-    fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
+    pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("id", v)
     }
-    fn get_id_type(&self) -> PyResult<MaskParentIdType> {
+    pub fn get_id_type(&self) -> PyResult<MaskParentIdType> {
         let x = self.bound().getattr("id_type")?;
         x.extract()
     }
-    fn set_id_type(&self, v: MaskParentIdType) -> PyResult<()> {
+    pub fn set_id_type(&self, v: MaskParentIdType) -> PyResult<()> {
         self.bound().setattr("id_type", v)
     }
-    fn get_type(&self) -> PyResult<MaskParentType> {
+    pub fn get_type(&self) -> PyResult<MaskParentType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: MaskParentType) -> PyResult<()> {
+    pub fn set_type(&self, v: MaskParentType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_parent(&self) -> PyResult<String> {
+    pub fn get_parent(&self) -> PyResult<String> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn set_parent(&self, v: &str) -> PyResult<()> {
+    pub fn set_parent(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("parent", v)
     }
-    fn get_sub_parent(&self) -> PyResult<String> {
+    pub fn get_sub_parent(&self) -> PyResult<String> {
         let x = self.bound().getattr("sub_parent")?;
         x.extract()
     }
-    fn set_sub_parent(&self, v: &str) -> PyResult<()> {
+    pub fn set_sub_parent(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("sub_parent", v)
     }
 }

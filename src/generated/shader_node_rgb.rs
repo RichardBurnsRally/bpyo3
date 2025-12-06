@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeRGB<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeRGB<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeRGB<'py> {}
-impl<'py> IsShaderNodeRGB<'py> for ShaderNodeRGB<'py> {}
 impl<'py> ShaderNodeRGB<'py> {
-}
-pub trait IsShaderNodeRGB<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeRGBOutputNodeSocketColor {

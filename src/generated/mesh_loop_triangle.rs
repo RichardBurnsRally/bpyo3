@@ -146,43 +146,40 @@ impl<'py> IntoPyObject<'py> for MeshLoopTriangle<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshLoopTriangle<'py> for MeshLoopTriangle<'py> {}
 impl<'py> MeshLoopTriangle<'py> {
-}
-pub trait IsMeshLoopTriangle<'py>: BpyStruct<'py> {
-    fn get_vertices(&self) -> PyResult<[i64; 3]> {
+    pub fn get_vertices(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("vertices")?;
         x.extract()
     }
-    fn get_loops(&self) -> PyResult<[i64; 3]> {
+    pub fn get_loops(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("loops")?;
         x.extract()
     }
-    fn get_polygon_index(&self) -> PyResult<i64> {
+    pub fn get_polygon_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("polygon_index")?;
         x.extract()
     }
-    fn get_normal(&self) -> PyResult<[f32; 3]> {
+    pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
-    fn get_split_normals(&self) -> PyResult<[[f32; 3]; 3]> {
+    pub fn get_split_normals(&self) -> PyResult<[[f32; 3]; 3]> {
         let x = self.bound().getattr("split_normals")?;
         x.extract()
     }
-    fn get_area(&self) -> PyResult<f32> {
+    pub fn get_area(&self) -> PyResult<f32> {
         let x = self.bound().getattr("area")?;
         x.extract()
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-    fn get_material_index(&self) -> PyResult<i64> {
+    pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
-    fn get_use_smooth(&self) -> PyResult<bool> {
+    pub fn get_use_smooth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth")?;
         x.extract()
     }

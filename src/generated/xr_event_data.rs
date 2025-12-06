@@ -45,59 +45,56 @@ impl<'py> IntoPyObject<'py> for XrEventData<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrEventData<'py> for XrEventData<'py> {}
 impl<'py> XrEventData<'py> {
-}
-pub trait IsXrEventData<'py>: BpyStruct<'py> {
-    fn get_action_set(&self) -> PyResult<String> {
+    pub fn get_action_set(&self) -> PyResult<String> {
         let x = self.bound().getattr("action_set")?;
         x.extract()
     }
-    fn get_action(&self) -> PyResult<String> {
+    pub fn get_action(&self) -> PyResult<String> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
-    fn get_user_path(&self) -> PyResult<String> {
+    pub fn get_user_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("user_path")?;
         x.extract()
     }
-    fn get_user_path_other(&self) -> PyResult<String> {
+    pub fn get_user_path_other(&self) -> PyResult<String> {
         let x = self.bound().getattr("user_path_other")?;
         x.extract()
     }
-    fn get_type(&self) -> PyResult<XrEventDataType> {
+    pub fn get_type(&self) -> PyResult<XrEventDataType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_state(&self) -> PyResult<[f32; 2]> {
+    pub fn get_state(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("state")?;
         x.extract()
     }
-    fn get_state_other(&self) -> PyResult<[f32; 2]> {
+    pub fn get_state_other(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("state_other")?;
         x.extract()
     }
-    fn get_float_threshold(&self) -> PyResult<f32> {
+    pub fn get_float_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("float_threshold")?;
         x.extract()
     }
-    fn get_controller_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_controller_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("controller_location")?;
         x.extract()
     }
-    fn get_controller_rotation(&self) -> PyResult<[f32; 4]> {
+    pub fn get_controller_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("controller_rotation")?;
         x.extract()
     }
-    fn get_controller_location_other(&self) -> PyResult<[f32; 3]> {
+    pub fn get_controller_location_other(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("controller_location_other")?;
         x.extract()
     }
-    fn get_controller_rotation_other(&self) -> PyResult<[f32; 4]> {
+    pub fn get_controller_rotation_other(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("controller_rotation_other")?;
         x.extract()
     }
-    fn get_bimanual(&self) -> PyResult<bool> {
+    pub fn get_bimanual(&self) -> PyResult<bool> {
         let x = self.bound().getattr("bimanual")?;
         x.extract()
     }

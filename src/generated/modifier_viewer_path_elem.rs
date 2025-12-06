@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for ModifierViewerPathElem<'py> {
     }
 }
 impl<'py> IsViewerPathElem<'py> for ModifierViewerPathElem<'py> {}
-impl<'py> IsModifierViewerPathElem<'py> for ModifierViewerPathElem<'py> {}
 impl<'py> ModifierViewerPathElem<'py> {
-}
-pub trait IsModifierViewerPathElem<'py>: IsViewerPathElem<'py> {
-    fn get_modifier_uid(&self) -> PyResult<i64> {
+    pub fn get_modifier_uid(&self) -> PyResult<i64> {
         let x = self.bound().getattr("modifier_uid")?;
         x.extract()
     }
-    fn set_modifier_uid(&self, v: i64) -> PyResult<()> {
+    pub fn set_modifier_uid(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("modifier_uid", v)
     }
 }

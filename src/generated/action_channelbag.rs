@@ -86,23 +86,20 @@ impl<'py> IntoPyObject<'py> for ActionChannelbag<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionChannelbag<'py> for ActionChannelbag<'py> {}
 impl<'py> ActionChannelbag<'py> {
-}
-pub trait IsActionChannelbag<'py>: BpyStruct<'py> {
-    fn get_slot_handle(&self) -> PyResult<i64> {
+    pub fn get_slot_handle(&self) -> PyResult<i64> {
         let x = self.bound().getattr("slot_handle")?;
         x.extract()
     }
-    fn get_slot(&self) -> PyResult<ActionSlot<'py>> {
+    pub fn get_slot(&self) -> PyResult<ActionSlot<'py>> {
         let x = self.bound().getattr("slot")?;
         x.extract()
     }
-    fn get_fcurves(&self) -> PyResult<ActionChannelbagFCurves<'py>> {
+    pub fn get_fcurves(&self) -> PyResult<ActionChannelbagFCurves<'py>> {
         let x = self.bound().getattr("fcurves")?;
         x.extract()
     }
-    fn get_groups(&self) -> PyResult<ActionChannelbagGroups<'py>> {
+    pub fn get_groups(&self) -> PyResult<ActionChannelbagGroups<'py>> {
         let x = self.bound().getattr("groups")?;
         x.extract()
     }

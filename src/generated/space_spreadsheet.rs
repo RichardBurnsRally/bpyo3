@@ -46,96 +46,93 @@ impl<'py> IntoPyObject<'py> for SpaceSpreadsheet<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpaceSpreadsheet<'py> {}
-impl<'py> IsSpaceSpreadsheet<'py> for SpaceSpreadsheet<'py> {}
 impl<'py> SpaceSpreadsheet<'py> {
-}
-pub trait IsSpaceSpreadsheet<'py>: IsSpace<'py> {
-    fn get_show_region_footer(&self) -> PyResult<bool> {
+    pub fn get_show_region_footer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_footer")?;
         x.extract()
     }
-    fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_footer", v)
     }
-    fn get_show_region_toolbar(&self) -> PyResult<bool> {
+    pub fn get_show_region_toolbar(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_toolbar")?;
         x.extract()
     }
-    fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_toolbar", v)
     }
-    fn get_show_region_channels(&self) -> PyResult<bool> {
+    pub fn get_show_region_channels(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_channels")?;
         x.extract()
     }
-    fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_channels", v)
     }
-    fn get_show_region_ui(&self) -> PyResult<bool> {
+    pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()
     }
-    fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
-    fn get_is_pinned(&self) -> PyResult<bool> {
+    pub fn get_is_pinned(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_pinned")?;
         x.extract()
     }
-    fn set_is_pinned(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_pinned(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_pinned", v)
     }
-    fn get_show_internal_attributes(&self) -> PyResult<bool> {
+    pub fn get_show_internal_attributes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_internal_attributes")?;
         x.extract()
     }
-    fn set_show_internal_attributes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_internal_attributes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_internal_attributes", v)
     }
-    fn get_use_filter(&self) -> PyResult<bool> {
+    pub fn get_use_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter")?;
         x.extract()
     }
-    fn set_use_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter", v)
     }
-    fn get_viewer_path(&self) -> PyResult<ViewerPath<'py>> {
+    pub fn get_viewer_path(&self) -> PyResult<ViewerPath<'py>> {
         let x = self.bound().getattr("viewer_path")?;
         x.extract()
     }
-    fn get_show_only_selected(&self) -> PyResult<bool> {
+    pub fn get_show_only_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_selected")?;
         x.extract()
     }
-    fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_selected", v)
     }
-    fn get_geometry_component_type(&self) -> PyResult<GeometryComponentTypeItems> {
+    pub fn get_geometry_component_type(&self) -> PyResult<GeometryComponentTypeItems> {
         let x = self.bound().getattr("geometry_component_type")?;
         x.extract()
     }
-    fn set_geometry_component_type(&self, v: GeometryComponentTypeItems) -> PyResult<()> {
+    pub fn set_geometry_component_type(&self, v: GeometryComponentTypeItems) -> PyResult<()> {
         self.bound().setattr("geometry_component_type", v)
     }
-    fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
+    pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("attribute_domain")?;
         x.extract()
     }
-    fn set_attribute_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
+    pub fn set_attribute_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("attribute_domain", v)
     }
-    fn get_object_eval_state(&self) -> PyResult<SpaceSpreadsheetObjectEvalState> {
+    pub fn get_object_eval_state(&self) -> PyResult<SpaceSpreadsheetObjectEvalState> {
         let x = self.bound().getattr("object_eval_state")?;
         x.extract()
     }
-    fn set_object_eval_state(&self, v: SpaceSpreadsheetObjectEvalState) -> PyResult<()> {
+    pub fn set_object_eval_state(&self, v: SpaceSpreadsheetObjectEvalState) -> PyResult<()> {
         self.bound().setattr("object_eval_state", v)
     }
-    fn get_tables(&self) -> PyResult<SpreadsheetTables<'py>> {
+    pub fn get_tables(&self) -> PyResult<SpreadsheetTables<'py>> {
         let x = self.bound().getattr("tables")?;
         x.extract()
     }
-    fn get_row_filters(&self) -> PyResult<BpyPropCollection<'py, SpreadsheetRowFilter<'py>>> {
+    pub fn get_row_filters(&self) -> PyResult<BpyPropCollection<'py, SpreadsheetRowFilter<'py>>> {
         let x = self.bound().getattr("row_filters")?;
         x.extract()
     }

@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeDeleteGeometry<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeDeleteGeometry<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDeleteGeometry<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDeleteGeometry<'py> {}
-impl<'py> IsGeometryNodeDeleteGeometry<'py> for GeometryNodeDeleteGeometry<'py> {}
 impl<'py> GeometryNodeDeleteGeometry<'py> {
-}
-pub trait IsGeometryNodeDeleteGeometry<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeDeleteGeometryMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeDeleteGeometryMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeDeleteGeometryMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeDeleteGeometryMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_domain(&self) -> PyResult<AttributeDomainWithoutCornerItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainWithoutCornerItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainWithoutCornerItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainWithoutCornerItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

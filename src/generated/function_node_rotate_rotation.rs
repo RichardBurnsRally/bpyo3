@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeRotateRotation<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeRotateRotation<'py> {}
-impl<'py> IsFunctionNodeRotateRotation<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> FunctionNodeRotateRotation<'py> {
-}
-pub trait IsFunctionNodeRotateRotation<'py>: IsFunctionNode<'py> {
-    fn get_rotation_space(&self) -> PyResult<FunctionNodeRotateRotationRotationSpace> {
+    pub fn get_rotation_space(&self) -> PyResult<FunctionNodeRotateRotationRotationSpace> {
         let x = self.bound().getattr("rotation_space")?;
         x.extract()
     }
-    fn set_rotation_space(&self, v: FunctionNodeRotateRotationRotationSpace) -> PyResult<()> {
+    pub fn set_rotation_space(&self, v: FunctionNodeRotateRotationRotationSpace) -> PyResult<()> {
         self.bound().setattr("rotation_space", v)
     }
 }

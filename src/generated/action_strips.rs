@@ -45,14 +45,11 @@ impl<'py> IntoPyObject<'py> for ActionStrips<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionStrips<'py> for ActionStrips<'py> {}
 impl<'py> ActionStrips<'py> {
-}
-pub trait IsActionStrips<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         type_: Option<ActionStripsNewType>,
-    ) -> PyResult<(SomeActionStrip<'py>)>
+    ) -> PyResult<(ActionStrip<'py>)>
     {
         let py = self.bound().py();
         let args = (
@@ -64,13 +61,10 @@ pub trait IsActionStrips<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove<T0>(
+    pub fn remove(
         &self,
-        anim_strip: &T0,
+        anim_strip: &ActionStrip<'py>,
     ) -> PyResult<()>
-    where
-        T0: IsActionStrip<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

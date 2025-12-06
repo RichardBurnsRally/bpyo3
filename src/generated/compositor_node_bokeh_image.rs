@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeBokehImage<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeBokehImage<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeBokehImage<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeBokehImage<'py> {}
-impl<'py> IsCompositorNodeBokehImage<'py> for CompositorNodeBokehImage<'py> {}
 impl<'py> CompositorNodeBokehImage<'py> {
-}
-pub trait IsCompositorNodeBokehImage<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

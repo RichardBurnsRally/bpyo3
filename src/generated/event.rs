@@ -45,119 +45,116 @@ impl<'py> IntoPyObject<'py> for Event<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsEvent<'py> for Event<'py> {}
 impl<'py> Event<'py> {
-}
-pub trait IsEvent<'py>: BpyStruct<'py> {
-    fn get_ascii(&self) -> PyResult<String> {
+    pub fn get_ascii(&self) -> PyResult<String> {
         let x = self.bound().getattr("ascii")?;
         x.extract()
     }
-    fn get_unicode(&self) -> PyResult<String> {
+    pub fn get_unicode(&self) -> PyResult<String> {
         let x = self.bound().getattr("unicode")?;
         x.extract()
     }
-    fn get_value(&self) -> PyResult<EventValueItems> {
+    pub fn get_value(&self) -> PyResult<EventValueItems> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn get_value_prev(&self) -> PyResult<EventValueItems> {
+    pub fn get_value_prev(&self) -> PyResult<EventValueItems> {
         let x = self.bound().getattr("value_prev")?;
         x.extract()
     }
-    fn get_type(&self) -> PyResult<EventTypeItems> {
+    pub fn get_type(&self) -> PyResult<EventTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_type_prev(&self) -> PyResult<EventTypeItems> {
+    pub fn get_type_prev(&self) -> PyResult<EventTypeItems> {
         let x = self.bound().getattr("type_prev")?;
         x.extract()
     }
-    fn get_direction(&self) -> PyResult<EventDirectionItems> {
+    pub fn get_direction(&self) -> PyResult<EventDirectionItems> {
         let x = self.bound().getattr("direction")?;
         x.extract()
     }
-    fn get_is_repeat(&self) -> PyResult<bool> {
+    pub fn get_is_repeat(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_repeat")?;
         x.extract()
     }
-    fn get_is_consecutive(&self) -> PyResult<bool> {
+    pub fn get_is_consecutive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_consecutive")?;
         x.extract()
     }
-    fn get_mouse_x(&self) -> PyResult<i64> {
+    pub fn get_mouse_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_x")?;
         x.extract()
     }
-    fn get_mouse_y(&self) -> PyResult<i64> {
+    pub fn get_mouse_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_y")?;
         x.extract()
     }
-    fn get_mouse_region_x(&self) -> PyResult<i64> {
+    pub fn get_mouse_region_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_region_x")?;
         x.extract()
     }
-    fn get_mouse_region_y(&self) -> PyResult<i64> {
+    pub fn get_mouse_region_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_region_y")?;
         x.extract()
     }
-    fn get_mouse_prev_x(&self) -> PyResult<i64> {
+    pub fn get_mouse_prev_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_prev_x")?;
         x.extract()
     }
-    fn get_mouse_prev_y(&self) -> PyResult<i64> {
+    pub fn get_mouse_prev_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_prev_y")?;
         x.extract()
     }
-    fn get_mouse_prev_press_x(&self) -> PyResult<i64> {
+    pub fn get_mouse_prev_press_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_prev_press_x")?;
         x.extract()
     }
-    fn get_mouse_prev_press_y(&self) -> PyResult<i64> {
+    pub fn get_mouse_prev_press_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_prev_press_y")?;
         x.extract()
     }
-    fn get_pressure(&self) -> PyResult<f32> {
+    pub fn get_pressure(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pressure")?;
         x.extract()
     }
-    fn get_tilt(&self) -> PyResult<[f32; 2]> {
+    pub fn get_tilt(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("tilt")?;
         x.extract()
     }
-    fn get_is_tablet(&self) -> PyResult<bool> {
+    pub fn get_is_tablet(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_tablet")?;
         x.extract()
     }
-    fn get_is_mouse_absolute(&self) -> PyResult<bool> {
+    pub fn get_is_mouse_absolute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_mouse_absolute")?;
         x.extract()
     }
-    fn get_ndof_motion(&self) -> PyResult<NDOFMotionEventData<'py>> {
+    pub fn get_ndof_motion(&self) -> PyResult<NDOFMotionEventData<'py>> {
         let x = self.bound().getattr("ndof_motion")?;
         x.extract()
     }
-    fn get_xr(&self) -> PyResult<XrEventData<'py>> {
+    pub fn get_xr(&self) -> PyResult<XrEventData<'py>> {
         let x = self.bound().getattr("xr")?;
         x.extract()
     }
-    fn get_shift(&self) -> PyResult<bool> {
+    pub fn get_shift(&self) -> PyResult<bool> {
         let x = self.bound().getattr("shift")?;
         x.extract()
     }
-    fn get_ctrl(&self) -> PyResult<bool> {
+    pub fn get_ctrl(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ctrl")?;
         x.extract()
     }
-    fn get_alt(&self) -> PyResult<bool> {
+    pub fn get_alt(&self) -> PyResult<bool> {
         let x = self.bound().getattr("alt")?;
         x.extract()
     }
-    fn get_oskey(&self) -> PyResult<bool> {
+    pub fn get_oskey(&self) -> PyResult<bool> {
         let x = self.bound().getattr("oskey")?;
         x.extract()
     }
-    fn get_hyper(&self) -> PyResult<bool> {
+    pub fn get_hyper(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hyper")?;
         x.extract()
     }

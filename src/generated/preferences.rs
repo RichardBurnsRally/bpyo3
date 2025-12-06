@@ -45,103 +45,100 @@ impl<'py> IntoPyObject<'py> for Preferences<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPreferences<'py> for Preferences<'py> {}
 impl<'py> Preferences<'py> {
-}
-pub trait IsPreferences<'py>: BpyStruct<'py> {
-    fn get_active_section(&self) -> PyResult<PreferenceSectionItems> {
+    pub fn get_active_section(&self) -> PyResult<PreferenceSectionItems> {
         let x = self.bound().getattr("active_section")?;
         x.extract()
     }
-    fn set_active_section(&self, v: PreferenceSectionItems) -> PyResult<()> {
+    pub fn set_active_section(&self, v: PreferenceSectionItems) -> PyResult<()> {
         self.bound().setattr("active_section", v)
     }
-    fn get_app_template(&self) -> PyResult<String> {
+    pub fn get_app_template(&self) -> PyResult<String> {
         let x = self.bound().getattr("app_template")?;
         x.extract()
     }
-    fn set_app_template(&self, v: &str) -> PyResult<()> {
+    pub fn set_app_template(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("app_template", v)
     }
-    fn get_themes(&self) -> PyResult<BpyPropCollection<'py, Theme<'py>>> {
+    pub fn get_themes(&self) -> PyResult<BpyPropCollection<'py, Theme<'py>>> {
         let x = self.bound().getattr("themes")?;
         x.extract()
     }
-    fn get_ui_styles(&self) -> PyResult<BpyPropCollection<'py, ThemeStyle<'py>>> {
+    pub fn get_ui_styles(&self) -> PyResult<BpyPropCollection<'py, ThemeStyle<'py>>> {
         let x = self.bound().getattr("ui_styles")?;
         x.extract()
     }
-    fn get_addons(&self) -> PyResult<Addons<'py>> {
+    pub fn get_addons(&self) -> PyResult<Addons<'py>> {
         let x = self.bound().getattr("addons")?;
         x.extract()
     }
-    fn get_autoexec_paths(&self) -> PyResult<PathCompareCollection<'py>> {
+    pub fn get_autoexec_paths(&self) -> PyResult<PathCompareCollection<'py>> {
         let x = self.bound().getattr("autoexec_paths")?;
         x.extract()
     }
-    fn get_use_recent_searches(&self) -> PyResult<bool> {
+    pub fn get_use_recent_searches(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_recent_searches")?;
         x.extract()
     }
-    fn set_use_recent_searches(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_recent_searches(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_recent_searches", v)
     }
-    fn get_view(&self) -> PyResult<PreferencesView<'py>> {
+    pub fn get_view(&self) -> PyResult<PreferencesView<'py>> {
         let x = self.bound().getattr("view")?;
         x.extract()
     }
-    fn get_edit(&self) -> PyResult<PreferencesEdit<'py>> {
+    pub fn get_edit(&self) -> PyResult<PreferencesEdit<'py>> {
         let x = self.bound().getattr("edit")?;
         x.extract()
     }
-    fn get_inputs(&self) -> PyResult<PreferencesInput<'py>> {
+    pub fn get_inputs(&self) -> PyResult<PreferencesInput<'py>> {
         let x = self.bound().getattr("inputs")?;
         x.extract()
     }
-    fn get_keymap(&self) -> PyResult<PreferencesKeymap<'py>> {
+    pub fn get_keymap(&self) -> PyResult<PreferencesKeymap<'py>> {
         let x = self.bound().getattr("keymap")?;
         x.extract()
     }
-    fn get_filepaths(&self) -> PyResult<PreferencesFilePaths<'py>> {
+    pub fn get_filepaths(&self) -> PyResult<PreferencesFilePaths<'py>> {
         let x = self.bound().getattr("filepaths")?;
         x.extract()
     }
-    fn get_extensions(&self) -> PyResult<PreferencesExtensions<'py>> {
+    pub fn get_extensions(&self) -> PyResult<PreferencesExtensions<'py>> {
         let x = self.bound().getattr("extensions")?;
         x.extract()
     }
-    fn get_system(&self) -> PyResult<PreferencesSystem<'py>> {
+    pub fn get_system(&self) -> PyResult<PreferencesSystem<'py>> {
         let x = self.bound().getattr("system")?;
         x.extract()
     }
-    fn get_apps(&self) -> PyResult<PreferencesApps<'py>> {
+    pub fn get_apps(&self) -> PyResult<PreferencesApps<'py>> {
         let x = self.bound().getattr("apps")?;
         x.extract()
     }
-    fn get_experimental(&self) -> PyResult<PreferencesExperimental<'py>> {
+    pub fn get_experimental(&self) -> PyResult<PreferencesExperimental<'py>> {
         let x = self.bound().getattr("experimental")?;
         x.extract()
     }
-    fn get_version(&self) -> PyResult<[i64; 3]> {
+    pub fn get_version(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("version")?;
         x.extract()
     }
-    fn get_studio_lights(&self) -> PyResult<StudioLights<'py>> {
+    pub fn get_studio_lights(&self) -> PyResult<StudioLights<'py>> {
         let x = self.bound().getattr("studio_lights")?;
         x.extract()
     }
-    fn get_use_preferences_save(&self) -> PyResult<bool> {
+    pub fn get_use_preferences_save(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_preferences_save")?;
         x.extract()
     }
-    fn set_use_preferences_save(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_preferences_save(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_preferences_save", v)
     }
-    fn get_is_dirty(&self) -> PyResult<bool> {
+    pub fn get_is_dirty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_dirty")?;
         x.extract()
     }
-    fn set_is_dirty(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_dirty(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_dirty", v)
     }
 }

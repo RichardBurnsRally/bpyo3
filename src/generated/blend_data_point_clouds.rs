@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataPointClouds<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataPointClouds<'py> for BlendDataPointClouds<'py> {}
 impl<'py> BlendDataPointClouds<'py> {
-}
-pub trait IsBlendDataPointClouds<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(PointCloud<'py>)>
@@ -61,7 +58,7 @@ pub trait IsBlendDataPointClouds<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         pointcloud: &PointCloud<'py>,
         do_unlink: Option<bool>,
@@ -86,7 +83,7 @@ pub trait IsBlendDataPointClouds<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

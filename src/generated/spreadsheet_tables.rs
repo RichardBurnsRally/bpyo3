@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for SpreadsheetTables<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpreadsheetTables<'py> for SpreadsheetTables<'py> {}
 impl<'py> SpreadsheetTables<'py> {
-}
-pub trait IsSpreadsheetTables<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<SpreadsheetTable<'py>> {
+    pub fn get_active(&self) -> PyResult<SpreadsheetTable<'py>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }

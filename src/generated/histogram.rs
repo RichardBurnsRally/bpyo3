@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for Histogram<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsHistogram<'py> for Histogram<'py> {}
 impl<'py> Histogram<'py> {
-}
-pub trait IsHistogram<'py>: BpyStruct<'py> {
-    fn get_mode(&self) -> PyResult<HistogramMode> {
+    pub fn get_mode(&self) -> PyResult<HistogramMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: HistogramMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: HistogramMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_show_line(&self) -> PyResult<bool> {
+    pub fn get_show_line(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_line")?;
         x.extract()
     }
-    fn set_show_line(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_line(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_line", v)
     }
 }

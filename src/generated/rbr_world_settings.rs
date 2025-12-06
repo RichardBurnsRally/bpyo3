@@ -46,260 +46,257 @@ impl<'py> IntoPyObject<'py> for RBRWorldSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRWorldSettings<'py> {}
-impl<'py> IsRBRWorldSettings<'py> for RBRWorldSettings<'py> {}
 impl<'py> RBRWorldSettings<'py> {
-}
-pub trait IsRBRWorldSettings<'py>: IsPropertyGroup<'py> {
-    fn get_weather(&self) -> PyResult<RBRWorldSettingsWeather> {
+    pub fn get_weather(&self) -> PyResult<RBRWorldSettingsWeather> {
         let x = self.bound().getattr("weather")?;
         x.extract()
     }
-    fn set_weather(&self, v: RBRWorldSettingsWeather) -> PyResult<()> {
+    pub fn set_weather(&self, v: RBRWorldSettingsWeather) -> PyResult<()> {
         self.bound().setattr("weather", v)
     }
-    fn get_sky(&self) -> PyResult<RBRWorldSettingsSky> {
+    pub fn get_sky(&self) -> PyResult<RBRWorldSettingsSky> {
         let x = self.bound().getattr("sky")?;
         x.extract()
     }
-    fn set_sky(&self, v: RBRWorldSettingsSky) -> PyResult<()> {
+    pub fn set_sky(&self, v: RBRWorldSettingsSky) -> PyResult<()> {
         self.bound().setattr("sky", v)
     }
-    fn get_auto_balance(&self) -> PyResult<bool> {
+    pub fn get_auto_balance(&self) -> PyResult<bool> {
         let x = self.bound().getattr("auto_balance")?;
         x.extract()
     }
-    fn set_auto_balance(&self, v: bool) -> PyResult<()> {
+    pub fn set_auto_balance(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("auto_balance", v)
     }
-    fn get_sun(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_sun(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("sun")?;
         x.extract()
     }
-    fn set_sun(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_sun(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("sun", v)
     }
-    fn get_light_direction(&self) -> PyResult<[f32; 3]> {
+    pub fn get_light_direction(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("light_direction")?;
         x.extract()
     }
-    fn set_light_direction(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_light_direction(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("light_direction", v)
     }
-    fn get_cloud_name(&self) -> PyResult<RBRWorldSettingsCloudName> {
+    pub fn get_cloud_name(&self) -> PyResult<RBRWorldSettingsCloudName> {
         let x = self.bound().getattr("cloud_name")?;
         x.extract()
     }
-    fn set_cloud_name(&self, v: RBRWorldSettingsCloudName) -> PyResult<()> {
+    pub fn set_cloud_name(&self, v: RBRWorldSettingsCloudName) -> PyResult<()> {
         self.bound().setattr("cloud_name", v)
     }
-    fn get_extinction(&self) -> PyResult<f32> {
+    pub fn get_extinction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("extinction")?;
         x.extract()
     }
-    fn set_extinction(&self, v: f32) -> PyResult<()> {
+    pub fn set_extinction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("extinction", v)
     }
-    fn get_terrain_reflectance_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_terrain_reflectance_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("terrain_reflectance_color")?;
         x.extract()
     }
-    fn set_terrain_reflectance_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_terrain_reflectance_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("terrain_reflectance_color", v)
     }
-    fn get_terrain_reflectance_multiplier(&self) -> PyResult<f32> {
+    pub fn get_terrain_reflectance_multiplier(&self) -> PyResult<f32> {
         let x = self.bound().getattr("terrain_reflectance_multiplier")?;
         x.extract()
     }
-    fn set_terrain_reflectance_multiplier(&self, v: f32) -> PyResult<()> {
+    pub fn set_terrain_reflectance_multiplier(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("terrain_reflectance_multiplier", v)
     }
-    fn get_specular_glossiness(&self) -> PyResult<f32> {
+    pub fn get_specular_glossiness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("specular_glossiness")?;
         x.extract()
     }
-    fn set_specular_glossiness(&self, v: f32) -> PyResult<()> {
+    pub fn set_specular_glossiness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("specular_glossiness", v)
     }
-    fn get_specular_alpha(&self) -> PyResult<f32> {
+    pub fn get_specular_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("specular_alpha")?;
         x.extract()
     }
-    fn set_specular_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_specular_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("specular_alpha", v)
     }
-    fn get_use_fog(&self) -> PyResult<bool> {
+    pub fn get_use_fog(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fog")?;
         x.extract()
     }
-    fn set_use_fog(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fog(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fog", v)
     }
-    fn get_fog_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_fog_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("fog_color")?;
         x.extract()
     }
-    fn set_fog_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_fog_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("fog_color", v)
     }
-    fn get_fog_start(&self) -> PyResult<f32> {
+    pub fn get_fog_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fog_start")?;
         x.extract()
     }
-    fn set_fog_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_fog_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fog_start", v)
     }
-    fn get_fog_end(&self) -> PyResult<f32> {
+    pub fn get_fog_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fog_end")?;
         x.extract()
     }
-    fn set_fog_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_fog_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fog_end", v)
     }
-    fn get_superbowl_fog_start(&self) -> PyResult<f32> {
+    pub fn get_superbowl_fog_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("superbowl_fog_start")?;
         x.extract()
     }
-    fn set_superbowl_fog_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_superbowl_fog_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("superbowl_fog_start", v)
     }
-    fn get_superbowl_fog_end(&self) -> PyResult<f32> {
+    pub fn get_superbowl_fog_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("superbowl_fog_end")?;
         x.extract()
     }
-    fn set_superbowl_fog_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_superbowl_fog_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("superbowl_fog_end", v)
     }
-    fn get_greenstein_value(&self) -> PyResult<f32> {
+    pub fn get_greenstein_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("greenstein_value")?;
         x.extract()
     }
-    fn set_greenstein_value(&self, v: f32) -> PyResult<()> {
+    pub fn set_greenstein_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("greenstein_value", v)
     }
-    fn get_inscattering(&self) -> PyResult<f32> {
+    pub fn get_inscattering(&self) -> PyResult<f32> {
         let x = self.bound().getattr("inscattering")?;
         x.extract()
     }
-    fn set_inscattering(&self, v: f32) -> PyResult<()> {
+    pub fn set_inscattering(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("inscattering", v)
     }
-    fn get_mie_multiplier(&self) -> PyResult<f32> {
+    pub fn get_mie_multiplier(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mie_multiplier")?;
         x.extract()
     }
-    fn set_mie_multiplier(&self, v: f32) -> PyResult<()> {
+    pub fn set_mie_multiplier(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mie_multiplier", v)
     }
-    fn get_rayleigh_multiplier(&self) -> PyResult<f32> {
+    pub fn get_rayleigh_multiplier(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rayleigh_multiplier")?;
         x.extract()
     }
-    fn set_rayleigh_multiplier(&self, v: f32) -> PyResult<()> {
+    pub fn set_rayleigh_multiplier(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rayleigh_multiplier", v)
     }
-    fn get_skybox_saturation(&self) -> PyResult<f32> {
+    pub fn get_skybox_saturation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("skybox_saturation")?;
         x.extract()
     }
-    fn set_skybox_saturation(&self, v: f32) -> PyResult<()> {
+    pub fn set_skybox_saturation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("skybox_saturation", v)
     }
-    fn get_skybox_scale(&self) -> PyResult<f32> {
+    pub fn get_skybox_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("skybox_scale")?;
         x.extract()
     }
-    fn set_skybox_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_skybox_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("skybox_scale", v)
     }
-    fn get_superbowl_scale(&self) -> PyResult<f32> {
+    pub fn get_superbowl_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("superbowl_scale")?;
         x.extract()
     }
-    fn set_superbowl_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_superbowl_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("superbowl_scale", v)
     }
-    fn get_sun_intensity(&self) -> PyResult<f32> {
+    pub fn get_sun_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_intensity")?;
         x.extract()
     }
-    fn set_sun_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_intensity", v)
     }
-    fn get_sun_offset(&self) -> PyResult<f32> {
+    pub fn get_sun_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_offset")?;
         x.extract()
     }
-    fn set_sun_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_offset", v)
     }
-    fn get_turbidity(&self) -> PyResult<f32> {
+    pub fn get_turbidity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbidity")?;
         x.extract()
     }
-    fn set_turbidity(&self, v: f32) -> PyResult<()> {
+    pub fn set_turbidity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbidity", v)
     }
-    fn get_ambient(&self) -> PyResult<[f32; 3]> {
+    pub fn get_ambient(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("ambient")?;
         x.extract()
     }
-    fn set_ambient(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_ambient(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("ambient", v)
     }
-    fn get_car_ambient_lighting(&self) -> PyResult<f32> {
+    pub fn get_car_ambient_lighting(&self) -> PyResult<f32> {
         let x = self.bound().getattr("car_ambient_lighting")?;
         x.extract()
     }
-    fn set_car_ambient_lighting(&self, v: f32) -> PyResult<()> {
+    pub fn set_car_ambient_lighting(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("car_ambient_lighting", v)
     }
-    fn get_car_diffuse_lighting(&self) -> PyResult<f32> {
+    pub fn get_car_diffuse_lighting(&self) -> PyResult<f32> {
         let x = self.bound().getattr("car_diffuse_lighting")?;
         x.extract()
     }
-    fn set_car_diffuse_lighting(&self, v: f32) -> PyResult<()> {
+    pub fn set_car_diffuse_lighting(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("car_diffuse_lighting", v)
     }
-    fn get_car_deep_shadow_alpha(&self) -> PyResult<f32> {
+    pub fn get_car_deep_shadow_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("car_deep_shadow_alpha")?;
         x.extract()
     }
-    fn set_car_deep_shadow_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_car_deep_shadow_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("car_deep_shadow_alpha", v)
     }
-    fn get_car_shadow_alpha(&self) -> PyResult<f32> {
+    pub fn get_car_shadow_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("car_shadow_alpha")?;
         x.extract()
     }
-    fn set_car_shadow_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_car_shadow_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("car_shadow_alpha", v)
     }
-    fn get_character_lighting(&self) -> PyResult<f32> {
+    pub fn get_character_lighting(&self) -> PyResult<f32> {
         let x = self.bound().getattr("character_lighting")?;
         x.extract()
     }
-    fn set_character_lighting(&self, v: f32) -> PyResult<()> {
+    pub fn set_character_lighting(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("character_lighting", v)
     }
-    fn get_cloud_scale(&self) -> PyResult<f32> {
+    pub fn get_cloud_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("cloud_scale")?;
         x.extract()
     }
-    fn set_cloud_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_cloud_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("cloud_scale", v)
     }
-    fn get_mipmapbias(&self) -> PyResult<f32> {
+    pub fn get_mipmapbias(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mipmapbias")?;
         x.extract()
     }
-    fn set_mipmapbias(&self, v: f32) -> PyResult<()> {
+    pub fn set_mipmapbias(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mipmapbias", v)
     }
-    fn get_particle_lighting(&self) -> PyResult<f32> {
+    pub fn get_particle_lighting(&self) -> PyResult<f32> {
         let x = self.bound().getattr("particle_lighting")?;
         x.extract()
     }
-    fn set_particle_lighting(&self, v: f32) -> PyResult<()> {
+    pub fn set_particle_lighting(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("particle_lighting", v)
     }
 }

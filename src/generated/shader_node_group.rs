@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeGroup<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeGroup<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeGroup<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeGroup<'py> {}
-impl<'py> IsShaderNodeGroup<'py> for ShaderNodeGroup<'py> {}
 impl<'py> ShaderNodeGroup<'py> {
-}
-pub trait IsShaderNodeGroup<'py>: IsShaderNode<'py> {
-    fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
+    pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
         for<'a> &'a T: IntoPyObject<'py>,

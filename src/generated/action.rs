@@ -184,74 +184,71 @@ impl<'py> IntoPyObject<'py> for Action<'py> {
     }
 }
 impl<'py> IsID<'py> for Action<'py> {}
-impl<'py> IsAction<'py> for Action<'py> {}
 impl<'py> Action<'py> {
-}
-pub trait IsAction<'py>: IsID<'py> {
-    fn get_is_empty(&self) -> PyResult<bool> {
+    pub fn get_is_empty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_empty")?;
         x.extract()
     }
-    fn get_is_action_legacy(&self) -> PyResult<bool> {
+    pub fn get_is_action_legacy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_action_legacy")?;
         x.extract()
     }
-    fn get_is_action_layered(&self) -> PyResult<bool> {
+    pub fn get_is_action_layered(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_action_layered")?;
         x.extract()
     }
-    fn get_slots(&self) -> PyResult<ActionSlots<'py>> {
+    pub fn get_slots(&self) -> PyResult<ActionSlots<'py>> {
         let x = self.bound().getattr("slots")?;
         x.extract()
     }
-    fn get_layers(&self) -> PyResult<ActionLayers<'py>> {
+    pub fn get_layers(&self) -> PyResult<ActionLayers<'py>> {
         let x = self.bound().getattr("layers")?;
         x.extract()
     }
-    fn get_pose_markers(&self) -> PyResult<ActionPoseMarkers<'py>> {
+    pub fn get_pose_markers(&self) -> PyResult<ActionPoseMarkers<'py>> {
         let x = self.bound().getattr("pose_markers")?;
         x.extract()
     }
-    fn get_use_frame_range(&self) -> PyResult<bool> {
+    pub fn get_use_frame_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_frame_range")?;
         x.extract()
     }
-    fn set_use_frame_range(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_frame_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_frame_range", v)
     }
-    fn get_use_cyclic(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
-    fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
-    fn get_frame_start(&self) -> PyResult<f32> {
+    pub fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<f32> {
+    pub fn get_frame_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
-    fn get_frame_range(&self) -> PyResult<[f32; 2]> {
+    pub fn get_frame_range(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("frame_range")?;
         x.extract()
     }
-    fn set_frame_range(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_frame_range(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("frame_range", v)
     }
-    fn get_curve_frame_range(&self) -> PyResult<[f32; 2]> {
+    pub fn get_curve_frame_range(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("curve_frame_range")?;
         x.extract()
     }
-    fn deselect_keys(
+    pub fn deselect_keys(
         &self,
     ) -> PyResult<()>
     {
@@ -261,7 +258,7 @@ pub trait IsAction<'py>: IsID<'py> {
         let result = self.bound().call_method("deselect_keys", args, None)?;
         Ok(())
     }
-    fn fcurve_ensure_for_datablock<T0>(
+    pub fn fcurve_ensure_for_datablock<T0>(
         &self,
         datablock: &T0,
         data_path: &str,
@@ -287,7 +284,7 @@ pub trait IsAction<'py>: IsID<'py> {
         let result = self.bound().call_method("fcurve_ensure_for_datablock", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn flip_with_pose(
+    pub fn flip_with_pose(
         &self,
         object: &Object<'py>,
     ) -> PyResult<()>

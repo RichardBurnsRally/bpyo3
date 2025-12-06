@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeWireframe<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeWireframe<'py> {}
-impl<'py> IsShaderNodeWireframe<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> ShaderNodeWireframe<'py> {
-}
-pub trait IsShaderNodeWireframe<'py>: IsShaderNode<'py> {
-    fn get_use_pixel_size(&self) -> PyResult<bool> {
+    pub fn get_use_pixel_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pixel_size")?;
         x.extract()
     }
-    fn set_use_pixel_size(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pixel_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pixel_size", v)
     }
 }

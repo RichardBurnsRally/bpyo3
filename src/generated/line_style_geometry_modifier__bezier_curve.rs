@@ -47,33 +47,30 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_BezierCurve<'py> {
 }
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_BezierCurve<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_BezierCurve<'py> {}
-impl<'py> IsLineStyleGeometryModifier_BezierCurve<'py> for LineStyleGeometryModifier_BezierCurve<'py> {}
 impl<'py> LineStyleGeometryModifier_BezierCurve<'py> {
-}
-pub trait IsLineStyleGeometryModifier_BezierCurve<'py>: IsLineStyleGeometryModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_error(&self) -> PyResult<f32> {
+    pub fn get_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("error")?;
         x.extract()
     }
-    fn set_error(&self, v: f32) -> PyResult<()> {
+    pub fn set_error(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("error", v)
     }
 }

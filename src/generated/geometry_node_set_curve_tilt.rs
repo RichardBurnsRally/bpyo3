@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSetCurveTilt<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetCurveTilt<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetCurveTilt<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetCurveTilt<'py> {}
-impl<'py> IsGeometryNodeSetCurveTilt<'py> for GeometryNodeSetCurveTilt<'py> {}
 impl<'py> GeometryNodeSetCurveTilt<'py> {
-}
-pub trait IsGeometryNodeSetCurveTilt<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetCurveTiltInputNodeSocketGeometry {

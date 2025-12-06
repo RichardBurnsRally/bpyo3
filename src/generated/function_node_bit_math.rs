@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeBitMath<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeBitMath<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeBitMath<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeBitMath<'py> {}
-impl<'py> IsFunctionNodeBitMath<'py> for FunctionNodeBitMath<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeBitMath<'py> {}
 impl<'py> FunctionNodeBitMath<'py> {
-}
-pub trait IsFunctionNodeBitMath<'py>: IsFunctionNode<'py> {
-    fn get_operation(&self) -> PyResult<FunctionNodeBitMathOperation> {
+    pub fn get_operation(&self) -> PyResult<FunctionNodeBitMathOperation> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
-    fn set_operation(&self, v: FunctionNodeBitMathOperation) -> PyResult<()> {
+    pub fn set_operation(&self, v: FunctionNodeBitMathOperation) -> PyResult<()> {
         self.bound().setattr("operation", v)
     }
 }

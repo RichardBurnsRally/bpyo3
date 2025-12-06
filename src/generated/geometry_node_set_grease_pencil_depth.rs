@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSetGreasePencilDepth<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
-impl<'py> IsGeometryNodeSetGreasePencilDepth<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> GeometryNodeSetGreasePencilDepth<'py> {
-}
-pub trait IsGeometryNodeSetGreasePencilDepth<'py>: IsGeometryNode<'py> {
-    fn get_depth_order(&self) -> PyResult<StrokeDepthOrderItems> {
+    pub fn get_depth_order(&self) -> PyResult<StrokeDepthOrderItems> {
         let x = self.bound().getattr("depth_order")?;
         x.extract()
     }
-    fn set_depth_order(&self, v: StrokeDepthOrderItems) -> PyResult<()> {
+    pub fn set_depth_order(&self, v: StrokeDepthOrderItems) -> PyResult<()> {
         self.bound().setattr("depth_order", v)
     }
 }

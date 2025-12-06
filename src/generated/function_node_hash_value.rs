@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeHashValue<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeHashValue<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeHashValue<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeHashValue<'py> {}
-impl<'py> IsFunctionNodeHashValue<'py> for FunctionNodeHashValue<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeHashValue<'py> {}
 impl<'py> FunctionNodeHashValue<'py> {
-}
-pub trait IsFunctionNodeHashValue<'py>: IsFunctionNode<'py> {
-    fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

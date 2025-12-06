@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeSocketIntFactor<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketIntFactor<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketIntFactor<'py> {}
-impl<'py> IsNodeSocketIntFactor<'py> for NodeSocketIntFactor<'py> {}
 impl<'py> NodeSocketIntFactor<'py> {
-}
-pub trait IsNodeSocketIntFactor<'py>: IsNodeSocketStandard<'py> {
-    fn get_default_value(&self) -> PyResult<i64> {
+    pub fn get_default_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_value(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
 }

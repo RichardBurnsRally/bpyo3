@@ -96,18 +96,15 @@ impl<'py> IntoPyObject<'py> for RetimingKey<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRetimingKey<'py> for RetimingKey<'py> {}
 impl<'py> RetimingKey<'py> {
-}
-pub trait IsRetimingKey<'py>: BpyStruct<'py> {
-    fn get_timeline_frame(&self) -> PyResult<i64> {
+    pub fn get_timeline_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("timeline_frame")?;
         x.extract()
     }
-    fn set_timeline_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_timeline_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("timeline_frame", v)
     }
-    fn remove(
+    pub fn remove(
         &self,
     ) -> PyResult<()>
     {

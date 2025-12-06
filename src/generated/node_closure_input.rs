@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeClosureInput<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeClosureInput<'py> {}
 impl<'py> IsNode<'py> for NodeClosureInput<'py> {}
-impl<'py> IsNodeClosureInput<'py> for NodeClosureInput<'py> {}
 impl<'py> NodeClosureInput<'py> {
-}
-pub trait IsNodeClosureInput<'py>: IsNodeInternal<'py> {
-    fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
+    pub fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("paired_output")?;
         x.extract()
     }
-    fn pair_with_output<T0>(
+    pub fn pair_with_output<T0>(
         &self,
         output_node: &T0,
     ) -> PyResult<(bool)>

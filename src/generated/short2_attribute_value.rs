@@ -98,15 +98,12 @@ impl<'py> IntoPyObject<'py> for Short2AttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsShort2AttributeValue<'py> for Short2AttributeValue<'py> {}
 impl<'py> Short2AttributeValue<'py> {
-}
-pub trait IsShort2AttributeValue<'py>: BpyStruct<'py> {
-    fn get_value(&self) -> PyResult<[i64; 2]> {
+    pub fn get_value(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_value(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

@@ -45,64 +45,61 @@ impl<'py> IntoPyObject<'py> for UnitSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUnitSettings<'py> for UnitSettings<'py> {}
 impl<'py> UnitSettings<'py> {
-}
-pub trait IsUnitSettings<'py>: BpyStruct<'py> {
-    fn get_system(&self) -> PyResult<UnitSettingsSystem> {
+    pub fn get_system(&self) -> PyResult<UnitSettingsSystem> {
         let x = self.bound().getattr("system")?;
         x.extract()
     }
-    fn set_system(&self, v: UnitSettingsSystem) -> PyResult<()> {
+    pub fn set_system(&self, v: UnitSettingsSystem) -> PyResult<()> {
         self.bound().setattr("system", v)
     }
-    fn get_system_rotation(&self) -> PyResult<UnitSettingsSystemRotation> {
+    pub fn get_system_rotation(&self) -> PyResult<UnitSettingsSystemRotation> {
         let x = self.bound().getattr("system_rotation")?;
         x.extract()
     }
-    fn set_system_rotation(&self, v: UnitSettingsSystemRotation) -> PyResult<()> {
+    pub fn set_system_rotation(&self, v: UnitSettingsSystemRotation) -> PyResult<()> {
         self.bound().setattr("system_rotation", v)
     }
-    fn get_scale_length(&self) -> PyResult<f32> {
+    pub fn get_scale_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_length")?;
         x.extract()
     }
-    fn set_scale_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_length", v)
     }
-    fn get_use_separate(&self) -> PyResult<bool> {
+    pub fn get_use_separate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_separate")?;
         x.extract()
     }
-    fn set_use_separate(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_separate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_separate", v)
     }
-    fn get_length_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_length_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("length_unit")?;
         x.extract()
     }
-    fn set_length_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
+    pub fn set_length_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("length_unit", v)
     }
-    fn get_mass_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_mass_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("mass_unit")?;
         x.extract()
     }
-    fn set_mass_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
+    pub fn set_mass_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("mass_unit", v)
     }
-    fn get_time_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_time_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("time_unit")?;
         x.extract()
     }
-    fn set_time_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
+    pub fn set_time_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("time_unit", v)
     }
-    fn get_temperature_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_temperature_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("temperature_unit")?;
         x.extract()
     }
-    fn set_temperature_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
+    pub fn set_temperature_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("temperature_unit", v)
     }
 }

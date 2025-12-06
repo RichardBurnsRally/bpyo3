@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeDenoise<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeDenoise<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeDenoise<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeDenoise<'py> {}
-impl<'py> IsCompositorNodeDenoise<'py> for CompositorNodeDenoise<'py> {}
 impl<'py> CompositorNodeDenoise<'py> {
-}
-pub trait IsCompositorNodeDenoise<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

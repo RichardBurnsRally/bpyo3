@@ -45,25 +45,22 @@ impl<'py> IntoPyObject<'py> for MaskSplines<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMaskSplines<'py> for MaskSplines<'py> {}
 impl<'py> MaskSplines<'py> {
-}
-pub trait IsMaskSplines<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<MaskSpline<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<MaskSpline<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&MaskSpline<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&MaskSpline<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_active_point(&self) -> PyResult<Option<MaskSplinePoint<'py>>> {
+    pub fn get_active_point(&self) -> PyResult<Option<MaskSplinePoint<'py>>> {
         let x = self.bound().getattr("active_point")?;
         x.extract()
     }
-    fn set_active_point(&self, v: Option<&MaskSplinePoint<'py>>) -> PyResult<()> {
+    pub fn set_active_point(&self, v: Option<&MaskSplinePoint<'py>>) -> PyResult<()> {
         self.bound().setattr("active_point", v)
     }
-    fn new(
+    pub fn new(
         &self,
     ) -> PyResult<(MaskSpline<'py>)>
     {
@@ -73,7 +70,7 @@ pub trait IsMaskSplines<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         spline: &MaskSpline<'py>,
     ) -> PyResult<()>

@@ -45,481 +45,478 @@ impl<'py> IntoPyObject<'py> for PreferencesView<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPreferencesView<'py> for PreferencesView<'py> {}
 impl<'py> PreferencesView<'py> {
-}
-pub trait IsPreferencesView<'py>: BpyStruct<'py> {
-    fn get_ui_scale(&self) -> PyResult<f32> {
+    pub fn get_ui_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ui_scale")?;
         x.extract()
     }
-    fn set_ui_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_ui_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ui_scale", v)
     }
-    fn get_border_width(&self) -> PyResult<i64> {
+    pub fn get_border_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("border_width")?;
         x.extract()
     }
-    fn set_border_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_border_width(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("border_width", v)
     }
-    fn get_ui_line_width(&self) -> PyResult<PreferencesViewUiLineWidth> {
+    pub fn get_ui_line_width(&self) -> PyResult<PreferencesViewUiLineWidth> {
         let x = self.bound().getattr("ui_line_width")?;
         x.extract()
     }
-    fn set_ui_line_width(&self, v: PreferencesViewUiLineWidth) -> PyResult<()> {
+    pub fn set_ui_line_width(&self, v: PreferencesViewUiLineWidth) -> PyResult<()> {
         self.bound().setattr("ui_line_width", v)
     }
-    fn get_show_tooltips(&self) -> PyResult<bool> {
+    pub fn get_show_tooltips(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_tooltips")?;
         x.extract()
     }
-    fn set_show_tooltips(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_tooltips(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_tooltips", v)
     }
-    fn get_show_tooltips_python(&self) -> PyResult<bool> {
+    pub fn get_show_tooltips_python(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_tooltips_python")?;
         x.extract()
     }
-    fn set_show_tooltips_python(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_tooltips_python(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_tooltips_python", v)
     }
-    fn get_show_developer_ui(&self) -> PyResult<bool> {
+    pub fn get_show_developer_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_developer_ui")?;
         x.extract()
     }
-    fn set_show_developer_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_developer_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_developer_ui", v)
     }
-    fn get_show_area_handle(&self) -> PyResult<bool> {
+    pub fn get_show_area_handle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_area_handle")?;
         x.extract()
     }
-    fn set_show_area_handle(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_area_handle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_area_handle", v)
     }
-    fn get_show_number_arrows(&self) -> PyResult<bool> {
+    pub fn get_show_number_arrows(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_number_arrows")?;
         x.extract()
     }
-    fn set_show_number_arrows(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_number_arrows(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_number_arrows", v)
     }
-    fn get_show_object_info(&self) -> PyResult<bool> {
+    pub fn get_show_object_info(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_info")?;
         x.extract()
     }
-    fn set_show_object_info(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_object_info(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_info", v)
     }
-    fn get_show_view_name(&self) -> PyResult<bool> {
+    pub fn get_show_view_name(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_view_name")?;
         x.extract()
     }
-    fn set_show_view_name(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_view_name(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_view_name", v)
     }
-    fn get_show_splash(&self) -> PyResult<bool> {
+    pub fn get_show_splash(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_splash")?;
         x.extract()
     }
-    fn set_show_splash(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_splash(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_splash", v)
     }
-    fn get_show_playback_fps(&self) -> PyResult<bool> {
+    pub fn get_show_playback_fps(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_playback_fps")?;
         x.extract()
     }
-    fn set_show_playback_fps(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_playback_fps(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_playback_fps", v)
     }
-    fn get_playback_fps_samples(&self) -> PyResult<i64> {
+    pub fn get_playback_fps_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("playback_fps_samples")?;
         x.extract()
     }
-    fn set_playback_fps_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_playback_fps_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("playback_fps_samples", v)
     }
-    fn get_use_fresnel_edit(&self) -> PyResult<bool> {
+    pub fn get_use_fresnel_edit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fresnel_edit")?;
         x.extract()
     }
-    fn set_use_fresnel_edit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fresnel_edit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fresnel_edit", v)
     }
-    fn get_show_addons_enabled_only(&self) -> PyResult<bool> {
+    pub fn get_show_addons_enabled_only(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_addons_enabled_only")?;
         x.extract()
     }
-    fn set_show_addons_enabled_only(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_addons_enabled_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_addons_enabled_only", v)
     }
-    fn get_factor_display_type(&self) -> PyResult<PreferencesViewFactorDisplayType> {
+    pub fn get_factor_display_type(&self) -> PyResult<PreferencesViewFactorDisplayType> {
         let x = self.bound().getattr("factor_display_type")?;
         x.extract()
     }
-    fn set_factor_display_type(&self, v: PreferencesViewFactorDisplayType) -> PyResult<()> {
+    pub fn set_factor_display_type(&self, v: PreferencesViewFactorDisplayType) -> PyResult<()> {
         self.bound().setattr("factor_display_type", v)
     }
-    fn get_use_weight_color_range(&self) -> PyResult<bool> {
+    pub fn get_use_weight_color_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_weight_color_range")?;
         x.extract()
     }
-    fn set_use_weight_color_range(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_weight_color_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_weight_color_range", v)
     }
-    fn get_weight_color_range(&self) -> PyResult<ColorRamp<'py>> {
+    pub fn get_weight_color_range(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("weight_color_range")?;
         x.extract()
     }
-    fn get_show_navigate_ui(&self) -> PyResult<bool> {
+    pub fn get_show_navigate_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_navigate_ui")?;
         x.extract()
     }
-    fn set_show_navigate_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_navigate_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_navigate_ui", v)
     }
-    fn get_use_mouse_over_open(&self) -> PyResult<bool> {
+    pub fn get_use_mouse_over_open(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mouse_over_open")?;
         x.extract()
     }
-    fn set_use_mouse_over_open(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mouse_over_open(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mouse_over_open", v)
     }
-    fn get_menu_close_leave(&self) -> PyResult<bool> {
+    pub fn get_menu_close_leave(&self) -> PyResult<bool> {
         let x = self.bound().getattr("menu_close_leave")?;
         x.extract()
     }
-    fn set_menu_close_leave(&self, v: bool) -> PyResult<()> {
+    pub fn set_menu_close_leave(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("menu_close_leave", v)
     }
-    fn get_open_toplevel_delay(&self) -> PyResult<i64> {
+    pub fn get_open_toplevel_delay(&self) -> PyResult<i64> {
         let x = self.bound().getattr("open_toplevel_delay")?;
         x.extract()
     }
-    fn set_open_toplevel_delay(&self, v: i64) -> PyResult<()> {
+    pub fn set_open_toplevel_delay(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("open_toplevel_delay", v)
     }
-    fn get_open_sublevel_delay(&self) -> PyResult<i64> {
+    pub fn get_open_sublevel_delay(&self) -> PyResult<i64> {
         let x = self.bound().getattr("open_sublevel_delay")?;
         x.extract()
     }
-    fn set_open_sublevel_delay(&self, v: i64) -> PyResult<()> {
+    pub fn set_open_sublevel_delay(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("open_sublevel_delay", v)
     }
-    fn get_color_picker_type(&self) -> PyResult<PreferencesViewColorPickerType> {
+    pub fn get_color_picker_type(&self) -> PyResult<PreferencesViewColorPickerType> {
         let x = self.bound().getattr("color_picker_type")?;
         x.extract()
     }
-    fn set_color_picker_type(&self, v: PreferencesViewColorPickerType) -> PyResult<()> {
+    pub fn set_color_picker_type(&self, v: PreferencesViewColorPickerType) -> PyResult<()> {
         self.bound().setattr("color_picker_type", v)
     }
-    fn get_pie_initial_timeout(&self) -> PyResult<i64> {
+    pub fn get_pie_initial_timeout(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pie_initial_timeout")?;
         x.extract()
     }
-    fn set_pie_initial_timeout(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_initial_timeout(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pie_initial_timeout", v)
     }
-    fn get_pie_tap_timeout(&self) -> PyResult<i64> {
+    pub fn get_pie_tap_timeout(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pie_tap_timeout")?;
         x.extract()
     }
-    fn set_pie_tap_timeout(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_tap_timeout(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pie_tap_timeout", v)
     }
-    fn get_pie_animation_timeout(&self) -> PyResult<i64> {
+    pub fn get_pie_animation_timeout(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pie_animation_timeout")?;
         x.extract()
     }
-    fn set_pie_animation_timeout(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_animation_timeout(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pie_animation_timeout", v)
     }
-    fn get_pie_menu_radius(&self) -> PyResult<i64> {
+    pub fn get_pie_menu_radius(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pie_menu_radius")?;
         x.extract()
     }
-    fn set_pie_menu_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_menu_radius(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pie_menu_radius", v)
     }
-    fn get_pie_menu_threshold(&self) -> PyResult<i64> {
+    pub fn get_pie_menu_threshold(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pie_menu_threshold")?;
         x.extract()
     }
-    fn set_pie_menu_threshold(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_menu_threshold(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pie_menu_threshold", v)
     }
-    fn get_pie_menu_confirm(&self) -> PyResult<i64> {
+    pub fn get_pie_menu_confirm(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pie_menu_confirm")?;
         x.extract()
     }
-    fn set_pie_menu_confirm(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_menu_confirm(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pie_menu_confirm", v)
     }
-    fn get_use_save_prompt(&self) -> PyResult<bool> {
+    pub fn get_use_save_prompt(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_save_prompt")?;
         x.extract()
     }
-    fn set_use_save_prompt(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_save_prompt(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_save_prompt", v)
     }
-    fn get_show_column_layout(&self) -> PyResult<bool> {
+    pub fn get_show_column_layout(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_column_layout")?;
         x.extract()
     }
-    fn set_show_column_layout(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_column_layout(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_column_layout", v)
     }
-    fn get_use_filter_brushes_by_tool(&self) -> PyResult<bool> {
+    pub fn get_use_filter_brushes_by_tool(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_brushes_by_tool")?;
         x.extract()
     }
-    fn set_use_filter_brushes_by_tool(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_brushes_by_tool(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_brushes_by_tool", v)
     }
-    fn get_header_align(&self) -> PyResult<PreferencesViewHeaderAlign> {
+    pub fn get_header_align(&self) -> PyResult<PreferencesViewHeaderAlign> {
         let x = self.bound().getattr("header_align")?;
         x.extract()
     }
-    fn set_header_align(&self, v: PreferencesViewHeaderAlign) -> PyResult<()> {
+    pub fn set_header_align(&self, v: PreferencesViewHeaderAlign) -> PyResult<()> {
         self.bound().setattr("header_align", v)
     }
-    fn get_render_display_type(&self) -> PyResult<PreferencesViewRenderDisplayType> {
+    pub fn get_render_display_type(&self) -> PyResult<PreferencesViewRenderDisplayType> {
         let x = self.bound().getattr("render_display_type")?;
         x.extract()
     }
-    fn set_render_display_type(&self, v: PreferencesViewRenderDisplayType) -> PyResult<()> {
+    pub fn set_render_display_type(&self, v: PreferencesViewRenderDisplayType) -> PyResult<()> {
         self.bound().setattr("render_display_type", v)
     }
-    fn get_filebrowser_display_type(&self) -> PyResult<PreferencesViewFilebrowserDisplayType> {
+    pub fn get_filebrowser_display_type(&self) -> PyResult<PreferencesViewFilebrowserDisplayType> {
         let x = self.bound().getattr("filebrowser_display_type")?;
         x.extract()
     }
-    fn set_filebrowser_display_type(&self, v: PreferencesViewFilebrowserDisplayType) -> PyResult<()> {
+    pub fn set_filebrowser_display_type(&self, v: PreferencesViewFilebrowserDisplayType) -> PyResult<()> {
         self.bound().setattr("filebrowser_display_type", v)
     }
-    fn get_preferences_display_type(&self) -> PyResult<PreferencesViewPreferencesDisplayType> {
+    pub fn get_preferences_display_type(&self) -> PyResult<PreferencesViewPreferencesDisplayType> {
         let x = self.bound().getattr("preferences_display_type")?;
         x.extract()
     }
-    fn set_preferences_display_type(&self, v: PreferencesViewPreferencesDisplayType) -> PyResult<()> {
+    pub fn set_preferences_display_type(&self, v: PreferencesViewPreferencesDisplayType) -> PyResult<()> {
         self.bound().setattr("preferences_display_type", v)
     }
-    fn get_mini_axis_type(&self) -> PyResult<PreferencesViewMiniAxisType> {
+    pub fn get_mini_axis_type(&self) -> PyResult<PreferencesViewMiniAxisType> {
         let x = self.bound().getattr("mini_axis_type")?;
         x.extract()
     }
-    fn set_mini_axis_type(&self, v: PreferencesViewMiniAxisType) -> PyResult<()> {
+    pub fn set_mini_axis_type(&self, v: PreferencesViewMiniAxisType) -> PyResult<()> {
         self.bound().setattr("mini_axis_type", v)
     }
-    fn get_mini_axis_size(&self) -> PyResult<i64> {
+    pub fn get_mini_axis_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mini_axis_size")?;
         x.extract()
     }
-    fn set_mini_axis_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_mini_axis_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("mini_axis_size", v)
     }
-    fn get_mini_axis_brightness(&self) -> PyResult<i64> {
+    pub fn get_mini_axis_brightness(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mini_axis_brightness")?;
         x.extract()
     }
-    fn set_mini_axis_brightness(&self, v: i64) -> PyResult<()> {
+    pub fn set_mini_axis_brightness(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("mini_axis_brightness", v)
     }
-    fn get_smooth_view(&self) -> PyResult<i64> {
+    pub fn get_smooth_view(&self) -> PyResult<i64> {
         let x = self.bound().getattr("smooth_view")?;
         x.extract()
     }
-    fn set_smooth_view(&self, v: i64) -> PyResult<()> {
+    pub fn set_smooth_view(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("smooth_view", v)
     }
-    fn get_rotation_angle(&self) -> PyResult<f32> {
+    pub fn get_rotation_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation_angle")?;
         x.extract()
     }
-    fn set_rotation_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_rotation_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation_angle", v)
     }
-    fn get_show_gizmo(&self) -> PyResult<bool> {
+    pub fn get_show_gizmo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo")?;
         x.extract()
     }
-    fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo", v)
     }
-    fn get_gizmo_size(&self) -> PyResult<i64> {
+    pub fn get_gizmo_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gizmo_size")?;
         x.extract()
     }
-    fn set_gizmo_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_gizmo_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gizmo_size", v)
     }
-    fn get_gizmo_size_navigate_v3d(&self) -> PyResult<i64> {
+    pub fn get_gizmo_size_navigate_v3d(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gizmo_size_navigate_v3d")?;
         x.extract()
     }
-    fn set_gizmo_size_navigate_v3d(&self, v: i64) -> PyResult<()> {
+    pub fn set_gizmo_size_navigate_v3d(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gizmo_size_navigate_v3d", v)
     }
-    fn get_lookdev_sphere_size(&self) -> PyResult<i64> {
+    pub fn get_lookdev_sphere_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("lookdev_sphere_size")?;
         x.extract()
     }
-    fn set_lookdev_sphere_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_lookdev_sphere_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("lookdev_sphere_size", v)
     }
-    fn get_view2d_grid_spacing_min(&self) -> PyResult<i64> {
+    pub fn get_view2d_grid_spacing_min(&self) -> PyResult<i64> {
         let x = self.bound().getattr("view2d_grid_spacing_min")?;
         x.extract()
     }
-    fn set_view2d_grid_spacing_min(&self, v: i64) -> PyResult<()> {
+    pub fn set_view2d_grid_spacing_min(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("view2d_grid_spacing_min", v)
     }
-    fn get_timecode_style(&self) -> PyResult<PreferencesViewTimecodeStyle> {
+    pub fn get_timecode_style(&self) -> PyResult<PreferencesViewTimecodeStyle> {
         let x = self.bound().getattr("timecode_style")?;
         x.extract()
     }
-    fn set_timecode_style(&self, v: PreferencesViewTimecodeStyle) -> PyResult<()> {
+    pub fn set_timecode_style(&self, v: PreferencesViewTimecodeStyle) -> PyResult<()> {
         self.bound().setattr("timecode_style", v)
     }
-    fn get_view_frame_type(&self) -> PyResult<PreferencesViewViewFrameType> {
+    pub fn get_view_frame_type(&self) -> PyResult<PreferencesViewViewFrameType> {
         let x = self.bound().getattr("view_frame_type")?;
         x.extract()
     }
-    fn set_view_frame_type(&self, v: PreferencesViewViewFrameType) -> PyResult<()> {
+    pub fn set_view_frame_type(&self, v: PreferencesViewViewFrameType) -> PyResult<()> {
         self.bound().setattr("view_frame_type", v)
     }
-    fn get_view_frame_keyframes(&self) -> PyResult<i64> {
+    pub fn get_view_frame_keyframes(&self) -> PyResult<i64> {
         let x = self.bound().getattr("view_frame_keyframes")?;
         x.extract()
     }
-    fn set_view_frame_keyframes(&self, v: i64) -> PyResult<()> {
+    pub fn set_view_frame_keyframes(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("view_frame_keyframes", v)
     }
-    fn get_view_frame_seconds(&self) -> PyResult<f32> {
+    pub fn get_view_frame_seconds(&self) -> PyResult<f32> {
         let x = self.bound().getattr("view_frame_seconds")?;
         x.extract()
     }
-    fn set_view_frame_seconds(&self, v: f32) -> PyResult<()> {
+    pub fn set_view_frame_seconds(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("view_frame_seconds", v)
     }
-    fn get_use_text_antialiasing(&self) -> PyResult<bool> {
+    pub fn get_use_text_antialiasing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_text_antialiasing")?;
         x.extract()
     }
-    fn set_use_text_antialiasing(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_text_antialiasing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_text_antialiasing", v)
     }
-    fn get_use_text_render_subpixelaa(&self) -> PyResult<bool> {
+    pub fn get_use_text_render_subpixelaa(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_text_render_subpixelaa")?;
         x.extract()
     }
-    fn set_use_text_render_subpixelaa(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_text_render_subpixelaa(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_text_render_subpixelaa", v)
     }
-    fn get_text_hinting(&self) -> PyResult<PreferencesViewTextHinting> {
+    pub fn get_text_hinting(&self) -> PyResult<PreferencesViewTextHinting> {
         let x = self.bound().getattr("text_hinting")?;
         x.extract()
     }
-    fn set_text_hinting(&self, v: PreferencesViewTextHinting) -> PyResult<()> {
+    pub fn set_text_hinting(&self, v: PreferencesViewTextHinting) -> PyResult<()> {
         self.bound().setattr("text_hinting", v)
     }
-    fn get_font_path_ui(&self) -> PyResult<String> {
+    pub fn get_font_path_ui(&self) -> PyResult<String> {
         let x = self.bound().getattr("font_path_ui")?;
         x.extract()
     }
-    fn set_font_path_ui(&self, v: &str) -> PyResult<()> {
+    pub fn set_font_path_ui(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("font_path_ui", v)
     }
-    fn get_font_path_ui_mono(&self) -> PyResult<String> {
+    pub fn get_font_path_ui_mono(&self) -> PyResult<String> {
         let x = self.bound().getattr("font_path_ui_mono")?;
         x.extract()
     }
-    fn set_font_path_ui_mono(&self, v: &str) -> PyResult<()> {
+    pub fn set_font_path_ui_mono(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("font_path_ui_mono", v)
     }
-    fn get_language(&self) -> PyResult<PreferencesViewLanguage> {
+    pub fn get_language(&self) -> PyResult<PreferencesViewLanguage> {
         let x = self.bound().getattr("language")?;
         x.extract()
     }
-    fn set_language(&self, v: PreferencesViewLanguage) -> PyResult<()> {
+    pub fn set_language(&self, v: PreferencesViewLanguage) -> PyResult<()> {
         self.bound().setattr("language", v)
     }
-    fn get_use_translate_tooltips(&self) -> PyResult<bool> {
+    pub fn get_use_translate_tooltips(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_translate_tooltips")?;
         x.extract()
     }
-    fn set_use_translate_tooltips(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_translate_tooltips(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_translate_tooltips", v)
     }
-    fn get_use_translate_interface(&self) -> PyResult<bool> {
+    pub fn get_use_translate_interface(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_translate_interface")?;
         x.extract()
     }
-    fn set_use_translate_interface(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_translate_interface(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_translate_interface", v)
     }
-    fn get_use_translate_reports(&self) -> PyResult<bool> {
+    pub fn get_use_translate_reports(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_translate_reports")?;
         x.extract()
     }
-    fn set_use_translate_reports(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_translate_reports(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_translate_reports", v)
     }
-    fn get_use_translate_new_dataname(&self) -> PyResult<bool> {
+    pub fn get_use_translate_new_dataname(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_translate_new_dataname")?;
         x.extract()
     }
-    fn set_use_translate_new_dataname(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_translate_new_dataname(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_translate_new_dataname", v)
     }
-    fn get_show_statusbar_memory(&self) -> PyResult<bool> {
+    pub fn get_show_statusbar_memory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_statusbar_memory")?;
         x.extract()
     }
-    fn set_show_statusbar_memory(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_statusbar_memory(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_statusbar_memory", v)
     }
-    fn get_show_statusbar_vram(&self) -> PyResult<bool> {
+    pub fn get_show_statusbar_vram(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_statusbar_vram")?;
         x.extract()
     }
-    fn set_show_statusbar_vram(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_statusbar_vram(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_statusbar_vram", v)
     }
-    fn get_show_statusbar_version(&self) -> PyResult<bool> {
+    pub fn get_show_statusbar_version(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_statusbar_version")?;
         x.extract()
     }
-    fn set_show_statusbar_version(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_statusbar_version(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_statusbar_version", v)
     }
-    fn get_show_statusbar_stats(&self) -> PyResult<bool> {
+    pub fn get_show_statusbar_stats(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_statusbar_stats")?;
         x.extract()
     }
-    fn set_show_statusbar_stats(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_statusbar_stats(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_statusbar_stats", v)
     }
-    fn get_show_statusbar_scene_duration(&self) -> PyResult<bool> {
+    pub fn get_show_statusbar_scene_duration(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_statusbar_scene_duration")?;
         x.extract()
     }
-    fn set_show_statusbar_scene_duration(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_statusbar_scene_duration(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_statusbar_scene_duration", v)
     }
-    fn get_show_extensions_updates(&self) -> PyResult<bool> {
+    pub fn get_show_extensions_updates(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_extensions_updates")?;
         x.extract()
     }
-    fn set_show_extensions_updates(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_extensions_updates(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_extensions_updates", v)
     }
-    fn get_use_reduce_motion(&self) -> PyResult<bool> {
+    pub fn get_use_reduce_motion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_reduce_motion")?;
         x.extract()
     }
-    fn set_use_reduce_motion(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_reduce_motion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_reduce_motion", v)
     }
 }

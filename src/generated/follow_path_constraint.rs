@@ -46,64 +46,61 @@ impl<'py> IntoPyObject<'py> for FollowPathConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for FollowPathConstraint<'py> {}
-impl<'py> IsFollowPathConstraint<'py> for FollowPathConstraint<'py> {}
 impl<'py> FollowPathConstraint<'py> {
-}
-pub trait IsFollowPathConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_offset(&self) -> PyResult<f32> {
+    pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_offset_factor(&self) -> PyResult<f32> {
+    pub fn get_offset_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_factor")?;
         x.extract()
     }
-    fn set_offset_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_factor", v)
     }
-    fn get_forward_axis(&self) -> PyResult<FollowPathConstraintForwardAxis> {
+    pub fn get_forward_axis(&self) -> PyResult<FollowPathConstraintForwardAxis> {
         let x = self.bound().getattr("forward_axis")?;
         x.extract()
     }
-    fn set_forward_axis(&self, v: FollowPathConstraintForwardAxis) -> PyResult<()> {
+    pub fn set_forward_axis(&self, v: FollowPathConstraintForwardAxis) -> PyResult<()> {
         self.bound().setattr("forward_axis", v)
     }
-    fn get_up_axis(&self) -> PyResult<FollowPathConstraintUpAxis> {
+    pub fn get_up_axis(&self) -> PyResult<FollowPathConstraintUpAxis> {
         let x = self.bound().getattr("up_axis")?;
         x.extract()
     }
-    fn set_up_axis(&self, v: FollowPathConstraintUpAxis) -> PyResult<()> {
+    pub fn set_up_axis(&self, v: FollowPathConstraintUpAxis) -> PyResult<()> {
         self.bound().setattr("up_axis", v)
     }
-    fn get_use_curve_follow(&self) -> PyResult<bool> {
+    pub fn get_use_curve_follow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_curve_follow")?;
         x.extract()
     }
-    fn set_use_curve_follow(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_curve_follow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_curve_follow", v)
     }
-    fn get_use_fixed_location(&self) -> PyResult<bool> {
+    pub fn get_use_fixed_location(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fixed_location")?;
         x.extract()
     }
-    fn set_use_fixed_location(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fixed_location(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fixed_location", v)
     }
-    fn get_use_curve_radius(&self) -> PyResult<bool> {
+    pub fn get_use_curve_radius(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_curve_radius")?;
         x.extract()
     }
-    fn set_use_curve_radius(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_curve_radius(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_curve_radius", v)
     }
 }

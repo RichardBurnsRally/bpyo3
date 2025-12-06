@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for AOVs<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAOVs<'py> for AOVs<'py> {}
 impl<'py> AOVs<'py> {
-}
-pub trait IsAOVs<'py>: BpyStruct<'py> {
-    fn add(
+    pub fn add(
         &self,
     ) -> PyResult<(AOV<'py>)>
     {
@@ -59,7 +56,7 @@ pub trait IsAOVs<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         aov: &AOV<'py>,
     ) -> PyResult<()>

@@ -45,99 +45,96 @@ impl<'py> IntoPyObject<'py> for ClothCollisionSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsClothCollisionSettings<'py> for ClothCollisionSettings<'py> {}
 impl<'py> ClothCollisionSettings<'py> {
-}
-pub trait IsClothCollisionSettings<'py>: BpyStruct<'py> {
-    fn get_use_collision(&self) -> PyResult<bool> {
+    pub fn get_use_collision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_collision")?;
         x.extract()
     }
-    fn set_use_collision(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_collision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_collision", v)
     }
-    fn get_distance_min(&self) -> PyResult<f32> {
+    pub fn get_distance_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance_min")?;
         x.extract()
     }
-    fn set_distance_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance_min", v)
     }
-    fn get_friction(&self) -> PyResult<f32> {
+    pub fn get_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("friction")?;
         x.extract()
     }
-    fn set_friction(&self, v: f32) -> PyResult<()> {
+    pub fn set_friction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("friction", v)
     }
-    fn get_damping(&self) -> PyResult<f32> {
+    pub fn get_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping")?;
         x.extract()
     }
-    fn set_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping", v)
     }
-    fn get_collision_quality(&self) -> PyResult<i64> {
+    pub fn get_collision_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("collision_quality")?;
         x.extract()
     }
-    fn set_collision_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_collision_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("collision_quality", v)
     }
-    fn get_impulse_clamp(&self) -> PyResult<f32> {
+    pub fn get_impulse_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("impulse_clamp")?;
         x.extract()
     }
-    fn set_impulse_clamp(&self, v: f32) -> PyResult<()> {
+    pub fn set_impulse_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("impulse_clamp", v)
     }
-    fn get_use_self_collision(&self) -> PyResult<bool> {
+    pub fn get_use_self_collision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_self_collision")?;
         x.extract()
     }
-    fn set_use_self_collision(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_self_collision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_self_collision", v)
     }
-    fn get_self_distance_min(&self) -> PyResult<f32> {
+    pub fn get_self_distance_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("self_distance_min")?;
         x.extract()
     }
-    fn set_self_distance_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_self_distance_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("self_distance_min", v)
     }
-    fn get_self_friction(&self) -> PyResult<f32> {
+    pub fn get_self_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("self_friction")?;
         x.extract()
     }
-    fn set_self_friction(&self, v: f32) -> PyResult<()> {
+    pub fn set_self_friction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("self_friction", v)
     }
-    fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
-    fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("collection", v)
     }
-    fn get_vertex_group_self_collisions(&self) -> PyResult<String> {
+    pub fn get_vertex_group_self_collisions(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_self_collisions")?;
         x.extract()
     }
-    fn set_vertex_group_self_collisions(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_self_collisions(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_self_collisions", v)
     }
-    fn get_vertex_group_object_collisions(&self) -> PyResult<String> {
+    pub fn get_vertex_group_object_collisions(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_object_collisions")?;
         x.extract()
     }
-    fn set_vertex_group_object_collisions(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_object_collisions(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_object_collisions", v)
     }
-    fn get_self_impulse_clamp(&self) -> PyResult<f32> {
+    pub fn get_self_impulse_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("self_impulse_clamp")?;
         x.extract()
     }
-    fn set_self_impulse_clamp(&self, v: f32) -> PyResult<()> {
+    pub fn set_self_impulse_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("self_impulse_clamp", v)
     }
 }

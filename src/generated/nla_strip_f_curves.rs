@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for NlaStripFCurves<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNlaStripFCurves<'py> for NlaStripFCurves<'py> {}
 impl<'py> NlaStripFCurves<'py> {
-}
-pub trait IsNlaStripFCurves<'py>: BpyStruct<'py> {
-    fn find(
+    pub fn find(
         &self,
         data_path: &str,
         index: Option<i64>,

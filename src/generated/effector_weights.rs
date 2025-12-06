@@ -45,127 +45,124 @@ impl<'py> IntoPyObject<'py> for EffectorWeights<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsEffectorWeights<'py> for EffectorWeights<'py> {}
 impl<'py> EffectorWeights<'py> {
-}
-pub trait IsEffectorWeights<'py>: BpyStruct<'py> {
-    fn get_apply_to_hair_growing(&self) -> PyResult<bool> {
+    pub fn get_apply_to_hair_growing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("apply_to_hair_growing")?;
         x.extract()
     }
-    fn set_apply_to_hair_growing(&self, v: bool) -> PyResult<()> {
+    pub fn set_apply_to_hair_growing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("apply_to_hair_growing", v)
     }
-    fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
-    fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("collection", v)
     }
-    fn get_gravity(&self) -> PyResult<f32> {
+    pub fn get_gravity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gravity")?;
         x.extract()
     }
-    fn set_gravity(&self, v: f32) -> PyResult<()> {
+    pub fn set_gravity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gravity", v)
     }
-    fn get_all(&self) -> PyResult<f32> {
+    pub fn get_all(&self) -> PyResult<f32> {
         let x = self.bound().getattr("all")?;
         x.extract()
     }
-    fn set_all(&self, v: f32) -> PyResult<()> {
+    pub fn set_all(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("all", v)
     }
-    fn get_force(&self) -> PyResult<f32> {
+    pub fn get_force(&self) -> PyResult<f32> {
         let x = self.bound().getattr("force")?;
         x.extract()
     }
-    fn set_force(&self, v: f32) -> PyResult<()> {
+    pub fn set_force(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("force", v)
     }
-    fn get_vortex(&self) -> PyResult<f32> {
+    pub fn get_vortex(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vortex")?;
         x.extract()
     }
-    fn set_vortex(&self, v: f32) -> PyResult<()> {
+    pub fn set_vortex(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vortex", v)
     }
-    fn get_magnetic(&self) -> PyResult<f32> {
+    pub fn get_magnetic(&self) -> PyResult<f32> {
         let x = self.bound().getattr("magnetic")?;
         x.extract()
     }
-    fn set_magnetic(&self, v: f32) -> PyResult<()> {
+    pub fn set_magnetic(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("magnetic", v)
     }
-    fn get_wind(&self) -> PyResult<f32> {
+    pub fn get_wind(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wind")?;
         x.extract()
     }
-    fn set_wind(&self, v: f32) -> PyResult<()> {
+    pub fn set_wind(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wind", v)
     }
-    fn get_curve_guide(&self) -> PyResult<f32> {
+    pub fn get_curve_guide(&self) -> PyResult<f32> {
         let x = self.bound().getattr("curve_guide")?;
         x.extract()
     }
-    fn set_curve_guide(&self, v: f32) -> PyResult<()> {
+    pub fn set_curve_guide(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("curve_guide", v)
     }
-    fn get_texture(&self) -> PyResult<f32> {
+    pub fn get_texture(&self) -> PyResult<f32> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    fn set_texture(&self, v: f32) -> PyResult<()> {
+    pub fn set_texture(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("texture", v)
     }
-    fn get_harmonic(&self) -> PyResult<f32> {
+    pub fn get_harmonic(&self) -> PyResult<f32> {
         let x = self.bound().getattr("harmonic")?;
         x.extract()
     }
-    fn set_harmonic(&self, v: f32) -> PyResult<()> {
+    pub fn set_harmonic(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("harmonic", v)
     }
-    fn get_charge(&self) -> PyResult<f32> {
+    pub fn get_charge(&self) -> PyResult<f32> {
         let x = self.bound().getattr("charge")?;
         x.extract()
     }
-    fn set_charge(&self, v: f32) -> PyResult<()> {
+    pub fn set_charge(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("charge", v)
     }
-    fn get_lennardjones(&self) -> PyResult<f32> {
+    pub fn get_lennardjones(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lennardjones")?;
         x.extract()
     }
-    fn set_lennardjones(&self, v: f32) -> PyResult<()> {
+    pub fn set_lennardjones(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lennardjones", v)
     }
-    fn get_boid(&self) -> PyResult<f32> {
+    pub fn get_boid(&self) -> PyResult<f32> {
         let x = self.bound().getattr("boid")?;
         x.extract()
     }
-    fn set_boid(&self, v: f32) -> PyResult<()> {
+    pub fn set_boid(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("boid", v)
     }
-    fn get_turbulence(&self) -> PyResult<f32> {
+    pub fn get_turbulence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbulence")?;
         x.extract()
     }
-    fn set_turbulence(&self, v: f32) -> PyResult<()> {
+    pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbulence", v)
     }
-    fn get_drag(&self) -> PyResult<f32> {
+    pub fn get_drag(&self) -> PyResult<f32> {
         let x = self.bound().getattr("drag")?;
         x.extract()
     }
-    fn set_drag(&self, v: f32) -> PyResult<()> {
+    pub fn set_drag(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("drag", v)
     }
-    fn get_smokeflow(&self) -> PyResult<f32> {
+    pub fn get_smokeflow(&self) -> PyResult<f32> {
         let x = self.bound().getattr("smokeflow")?;
         x.extract()
     }
-    fn set_smokeflow(&self, v: f32) -> PyResult<()> {
+    pub fn set_smokeflow(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("smokeflow", v)
     }
 }

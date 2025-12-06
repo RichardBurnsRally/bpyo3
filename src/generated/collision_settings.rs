@@ -45,113 +45,110 @@ impl<'py> IntoPyObject<'py> for CollisionSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCollisionSettings<'py> for CollisionSettings<'py> {}
 impl<'py> CollisionSettings<'py> {
-}
-pub trait IsCollisionSettings<'py>: BpyStruct<'py> {
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_damping_factor(&self) -> PyResult<f32> {
+    pub fn get_damping_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_factor")?;
         x.extract()
     }
-    fn set_damping_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_damping_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_factor", v)
     }
-    fn get_damping_random(&self) -> PyResult<f32> {
+    pub fn get_damping_random(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_random")?;
         x.extract()
     }
-    fn set_damping_random(&self, v: f32) -> PyResult<()> {
+    pub fn set_damping_random(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_random", v)
     }
-    fn get_friction_factor(&self) -> PyResult<f32> {
+    pub fn get_friction_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("friction_factor")?;
         x.extract()
     }
-    fn set_friction_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_friction_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("friction_factor", v)
     }
-    fn get_friction_random(&self) -> PyResult<f32> {
+    pub fn get_friction_random(&self) -> PyResult<f32> {
         let x = self.bound().getattr("friction_random")?;
         x.extract()
     }
-    fn set_friction_random(&self, v: f32) -> PyResult<()> {
+    pub fn set_friction_random(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("friction_random", v)
     }
-    fn get_permeability(&self) -> PyResult<f32> {
+    pub fn get_permeability(&self) -> PyResult<f32> {
         let x = self.bound().getattr("permeability")?;
         x.extract()
     }
-    fn set_permeability(&self, v: f32) -> PyResult<()> {
+    pub fn set_permeability(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("permeability", v)
     }
-    fn get_use_particle_kill(&self) -> PyResult<bool> {
+    pub fn get_use_particle_kill(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_particle_kill")?;
         x.extract()
     }
-    fn set_use_particle_kill(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_particle_kill(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_particle_kill", v)
     }
-    fn get_stickiness(&self) -> PyResult<f32> {
+    pub fn get_stickiness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("stickiness")?;
         x.extract()
     }
-    fn set_stickiness(&self, v: f32) -> PyResult<()> {
+    pub fn set_stickiness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("stickiness", v)
     }
-    fn get_thickness_inner(&self) -> PyResult<f32> {
+    pub fn get_thickness_inner(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_inner")?;
         x.extract()
     }
-    fn set_thickness_inner(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_inner(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_inner", v)
     }
-    fn get_thickness_outer(&self) -> PyResult<f32> {
+    pub fn get_thickness_outer(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_outer")?;
         x.extract()
     }
-    fn set_thickness_outer(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_outer(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_outer", v)
     }
-    fn get_damping(&self) -> PyResult<f32> {
+    pub fn get_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping")?;
         x.extract()
     }
-    fn set_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping", v)
     }
-    fn get_absorption(&self) -> PyResult<f32> {
+    pub fn get_absorption(&self) -> PyResult<f32> {
         let x = self.bound().getattr("absorption")?;
         x.extract()
     }
-    fn set_absorption(&self, v: f32) -> PyResult<()> {
+    pub fn set_absorption(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("absorption", v)
     }
-    fn get_cloth_friction(&self) -> PyResult<f32> {
+    pub fn get_cloth_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("cloth_friction")?;
         x.extract()
     }
-    fn set_cloth_friction(&self, v: f32) -> PyResult<()> {
+    pub fn set_cloth_friction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("cloth_friction", v)
     }
-    fn get_use_culling(&self) -> PyResult<bool> {
+    pub fn get_use_culling(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_culling")?;
         x.extract()
     }
-    fn set_use_culling(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_culling(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_culling", v)
     }
-    fn get_use_normal(&self) -> PyResult<bool> {
+    pub fn get_use_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal")?;
         x.extract()
     }
-    fn set_use_normal(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal", v)
     }
 }

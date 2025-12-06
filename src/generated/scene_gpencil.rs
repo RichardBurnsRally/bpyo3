@@ -45,36 +45,33 @@ impl<'py> IntoPyObject<'py> for SceneGpencil<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSceneGpencil<'py> for SceneGpencil<'py> {}
 impl<'py> SceneGpencil<'py> {
-}
-pub trait IsSceneGpencil<'py>: BpyStruct<'py> {
-    fn get_antialias_threshold(&self) -> PyResult<f32> {
+    pub fn get_antialias_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("antialias_threshold")?;
         x.extract()
     }
-    fn set_antialias_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_antialias_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("antialias_threshold", v)
     }
-    fn get_antialias_threshold_render(&self) -> PyResult<f32> {
+    pub fn get_antialias_threshold_render(&self) -> PyResult<f32> {
         let x = self.bound().getattr("antialias_threshold_render")?;
         x.extract()
     }
-    fn set_antialias_threshold_render(&self, v: f32) -> PyResult<()> {
+    pub fn set_antialias_threshold_render(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("antialias_threshold_render", v)
     }
-    fn get_aa_samples(&self) -> PyResult<i64> {
+    pub fn get_aa_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("aa_samples")?;
         x.extract()
     }
-    fn set_aa_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_aa_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("aa_samples", v)
     }
-    fn get_motion_blur_steps(&self) -> PyResult<i64> {
+    pub fn get_motion_blur_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("motion_blur_steps")?;
         x.extract()
     }
-    fn set_motion_blur_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_motion_blur_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("motion_blur_steps", v)
     }
 }

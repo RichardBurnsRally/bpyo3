@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeTool3DCursor<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeTool3DCursor<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeTool3DCursor<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeTool3DCursor<'py> {}
-impl<'py> IsGeometryNodeTool3DCursor<'py> for GeometryNodeTool3DCursor<'py> {}
 impl<'py> GeometryNodeTool3DCursor<'py> {
-}
-pub trait IsGeometryNodeTool3DCursor<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeTool3DCursorOutputNodeSocketVectorTranslation {

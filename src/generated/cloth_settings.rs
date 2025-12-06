@@ -45,404 +45,401 @@ impl<'py> IntoPyObject<'py> for ClothSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsClothSettings<'py> for ClothSettings<'py> {}
 impl<'py> ClothSettings<'py> {
-}
-pub trait IsClothSettings<'py>: BpyStruct<'py> {
-    fn get_goal_min(&self) -> PyResult<f32> {
+    pub fn get_goal_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("goal_min")?;
         x.extract()
     }
-    fn set_goal_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_goal_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("goal_min", v)
     }
-    fn get_goal_max(&self) -> PyResult<f32> {
+    pub fn get_goal_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("goal_max")?;
         x.extract()
     }
-    fn set_goal_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_goal_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("goal_max", v)
     }
-    fn get_goal_default(&self) -> PyResult<f32> {
+    pub fn get_goal_default(&self) -> PyResult<f32> {
         let x = self.bound().getattr("goal_default")?;
         x.extract()
     }
-    fn set_goal_default(&self, v: f32) -> PyResult<()> {
+    pub fn set_goal_default(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("goal_default", v)
     }
-    fn get_goal_spring(&self) -> PyResult<f32> {
+    pub fn get_goal_spring(&self) -> PyResult<f32> {
         let x = self.bound().getattr("goal_spring")?;
         x.extract()
     }
-    fn set_goal_spring(&self, v: f32) -> PyResult<()> {
+    pub fn set_goal_spring(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("goal_spring", v)
     }
-    fn get_goal_friction(&self) -> PyResult<f32> {
+    pub fn get_goal_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("goal_friction")?;
         x.extract()
     }
-    fn set_goal_friction(&self, v: f32) -> PyResult<()> {
+    pub fn set_goal_friction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("goal_friction", v)
     }
-    fn get_internal_friction(&self) -> PyResult<f32> {
+    pub fn get_internal_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("internal_friction")?;
         x.extract()
     }
-    fn set_internal_friction(&self, v: f32) -> PyResult<()> {
+    pub fn set_internal_friction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("internal_friction", v)
     }
-    fn get_collider_friction(&self) -> PyResult<f32> {
+    pub fn get_collider_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("collider_friction")?;
         x.extract()
     }
-    fn set_collider_friction(&self, v: f32) -> PyResult<()> {
+    pub fn set_collider_friction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("collider_friction", v)
     }
-    fn get_density_target(&self) -> PyResult<f32> {
+    pub fn get_density_target(&self) -> PyResult<f32> {
         let x = self.bound().getattr("density_target")?;
         x.extract()
     }
-    fn set_density_target(&self, v: f32) -> PyResult<()> {
+    pub fn set_density_target(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("density_target", v)
     }
-    fn get_density_strength(&self) -> PyResult<f32> {
+    pub fn get_density_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("density_strength")?;
         x.extract()
     }
-    fn set_density_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_density_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("density_strength", v)
     }
-    fn get_mass(&self) -> PyResult<f32> {
+    pub fn get_mass(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mass")?;
         x.extract()
     }
-    fn set_mass(&self, v: f32) -> PyResult<()> {
+    pub fn set_mass(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mass", v)
     }
-    fn get_vertex_group_mass(&self) -> PyResult<String> {
+    pub fn get_vertex_group_mass(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_mass")?;
         x.extract()
     }
-    fn set_vertex_group_mass(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_mass(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_mass", v)
     }
-    fn get_gravity(&self) -> PyResult<[f32; 3]> {
+    pub fn get_gravity(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("gravity")?;
         x.extract()
     }
-    fn set_gravity(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_gravity(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("gravity", v)
     }
-    fn get_air_damping(&self) -> PyResult<f32> {
+    pub fn get_air_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("air_damping")?;
         x.extract()
     }
-    fn set_air_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_air_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("air_damping", v)
     }
-    fn get_pin_stiffness(&self) -> PyResult<f32> {
+    pub fn get_pin_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pin_stiffness")?;
         x.extract()
     }
-    fn set_pin_stiffness(&self, v: f32) -> PyResult<()> {
+    pub fn set_pin_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pin_stiffness", v)
     }
-    fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
-    fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
-    fn get_time_scale(&self) -> PyResult<f32> {
+    pub fn get_time_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_scale")?;
         x.extract()
     }
-    fn set_time_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_time_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time_scale", v)
     }
-    fn get_vertex_group_shrink(&self) -> PyResult<String> {
+    pub fn get_vertex_group_shrink(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_shrink")?;
         x.extract()
     }
-    fn set_vertex_group_shrink(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_shrink(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_shrink", v)
     }
-    fn get_shrink_min(&self) -> PyResult<f32> {
+    pub fn get_shrink_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shrink_min")?;
         x.extract()
     }
-    fn set_shrink_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_shrink_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shrink_min", v)
     }
-    fn get_shrink_max(&self) -> PyResult<f32> {
+    pub fn get_shrink_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shrink_max")?;
         x.extract()
     }
-    fn set_shrink_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_shrink_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shrink_max", v)
     }
-    fn get_voxel_cell_size(&self) -> PyResult<f32> {
+    pub fn get_voxel_cell_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("voxel_cell_size")?;
         x.extract()
     }
-    fn set_voxel_cell_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_voxel_cell_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("voxel_cell_size", v)
     }
-    fn get_tension_damping(&self) -> PyResult<f32> {
+    pub fn get_tension_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tension_damping")?;
         x.extract()
     }
-    fn set_tension_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_tension_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tension_damping", v)
     }
-    fn get_compression_damping(&self) -> PyResult<f32> {
+    pub fn get_compression_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("compression_damping")?;
         x.extract()
     }
-    fn set_compression_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_compression_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("compression_damping", v)
     }
-    fn get_shear_damping(&self) -> PyResult<f32> {
+    pub fn get_shear_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shear_damping")?;
         x.extract()
     }
-    fn set_shear_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_shear_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shear_damping", v)
     }
-    fn get_tension_stiffness(&self) -> PyResult<f32> {
+    pub fn get_tension_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tension_stiffness")?;
         x.extract()
     }
-    fn set_tension_stiffness(&self, v: f32) -> PyResult<()> {
+    pub fn set_tension_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tension_stiffness", v)
     }
-    fn get_tension_stiffness_max(&self) -> PyResult<f32> {
+    pub fn get_tension_stiffness_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tension_stiffness_max")?;
         x.extract()
     }
-    fn set_tension_stiffness_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_tension_stiffness_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tension_stiffness_max", v)
     }
-    fn get_compression_stiffness(&self) -> PyResult<f32> {
+    pub fn get_compression_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("compression_stiffness")?;
         x.extract()
     }
-    fn set_compression_stiffness(&self, v: f32) -> PyResult<()> {
+    pub fn set_compression_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("compression_stiffness", v)
     }
-    fn get_compression_stiffness_max(&self) -> PyResult<f32> {
+    pub fn get_compression_stiffness_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("compression_stiffness_max")?;
         x.extract()
     }
-    fn set_compression_stiffness_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_compression_stiffness_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("compression_stiffness_max", v)
     }
-    fn get_shear_stiffness(&self) -> PyResult<f32> {
+    pub fn get_shear_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shear_stiffness")?;
         x.extract()
     }
-    fn set_shear_stiffness(&self, v: f32) -> PyResult<()> {
+    pub fn set_shear_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shear_stiffness", v)
     }
-    fn get_shear_stiffness_max(&self) -> PyResult<f32> {
+    pub fn get_shear_stiffness_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shear_stiffness_max")?;
         x.extract()
     }
-    fn set_shear_stiffness_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_shear_stiffness_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shear_stiffness_max", v)
     }
-    fn get_sewing_force_max(&self) -> PyResult<f32> {
+    pub fn get_sewing_force_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sewing_force_max")?;
         x.extract()
     }
-    fn set_sewing_force_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_sewing_force_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sewing_force_max", v)
     }
-    fn get_vertex_group_structural_stiffness(&self) -> PyResult<String> {
+    pub fn get_vertex_group_structural_stiffness(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_structural_stiffness")?;
         x.extract()
     }
-    fn set_vertex_group_structural_stiffness(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_structural_stiffness(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_structural_stiffness", v)
     }
-    fn get_vertex_group_shear_stiffness(&self) -> PyResult<String> {
+    pub fn get_vertex_group_shear_stiffness(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_shear_stiffness")?;
         x.extract()
     }
-    fn set_vertex_group_shear_stiffness(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_shear_stiffness(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_shear_stiffness", v)
     }
-    fn get_bending_stiffness(&self) -> PyResult<f32> {
+    pub fn get_bending_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bending_stiffness")?;
         x.extract()
     }
-    fn set_bending_stiffness(&self, v: f32) -> PyResult<()> {
+    pub fn set_bending_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bending_stiffness", v)
     }
-    fn get_bending_stiffness_max(&self) -> PyResult<f32> {
+    pub fn get_bending_stiffness_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bending_stiffness_max")?;
         x.extract()
     }
-    fn set_bending_stiffness_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_bending_stiffness_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bending_stiffness_max", v)
     }
-    fn get_bending_damping(&self) -> PyResult<f32> {
+    pub fn get_bending_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bending_damping")?;
         x.extract()
     }
-    fn set_bending_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_bending_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bending_damping", v)
     }
-    fn get_use_sewing_springs(&self) -> PyResult<bool> {
+    pub fn get_use_sewing_springs(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sewing_springs")?;
         x.extract()
     }
-    fn set_use_sewing_springs(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sewing_springs(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sewing_springs", v)
     }
-    fn get_vertex_group_bending(&self) -> PyResult<String> {
+    pub fn get_vertex_group_bending(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_bending")?;
         x.extract()
     }
-    fn set_vertex_group_bending(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_bending(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_bending", v)
     }
-    fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
+    pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
         let x = self.bound().getattr("effector_weights")?;
         x.extract()
     }
-    fn get_rest_shape_key(&self) -> PyResult<Option<ShapeKey<'py>>> {
+    pub fn get_rest_shape_key(&self) -> PyResult<Option<ShapeKey<'py>>> {
         let x = self.bound().getattr("rest_shape_key")?;
         x.extract()
     }
-    fn set_rest_shape_key(&self, v: Option<&ShapeKey<'py>>) -> PyResult<()> {
+    pub fn set_rest_shape_key(&self, v: Option<&ShapeKey<'py>>) -> PyResult<()> {
         self.bound().setattr("rest_shape_key", v)
     }
-    fn get_use_dynamic_mesh(&self) -> PyResult<bool> {
+    pub fn get_use_dynamic_mesh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dynamic_mesh")?;
         x.extract()
     }
-    fn set_use_dynamic_mesh(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_dynamic_mesh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dynamic_mesh", v)
     }
-    fn get_bending_model(&self) -> PyResult<ClothSettingsBendingModel> {
+    pub fn get_bending_model(&self) -> PyResult<ClothSettingsBendingModel> {
         let x = self.bound().getattr("bending_model")?;
         x.extract()
     }
-    fn set_bending_model(&self, v: ClothSettingsBendingModel) -> PyResult<()> {
+    pub fn set_bending_model(&self, v: ClothSettingsBendingModel) -> PyResult<()> {
         self.bound().setattr("bending_model", v)
     }
-    fn get_use_internal_springs(&self) -> PyResult<bool> {
+    pub fn get_use_internal_springs(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_internal_springs")?;
         x.extract()
     }
-    fn set_use_internal_springs(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_internal_springs(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_internal_springs", v)
     }
-    fn get_internal_spring_normal_check(&self) -> PyResult<bool> {
+    pub fn get_internal_spring_normal_check(&self) -> PyResult<bool> {
         let x = self.bound().getattr("internal_spring_normal_check")?;
         x.extract()
     }
-    fn set_internal_spring_normal_check(&self, v: bool) -> PyResult<()> {
+    pub fn set_internal_spring_normal_check(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("internal_spring_normal_check", v)
     }
-    fn get_internal_spring_max_length(&self) -> PyResult<f32> {
+    pub fn get_internal_spring_max_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("internal_spring_max_length")?;
         x.extract()
     }
-    fn set_internal_spring_max_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_internal_spring_max_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("internal_spring_max_length", v)
     }
-    fn get_internal_spring_max_diversion(&self) -> PyResult<f32> {
+    pub fn get_internal_spring_max_diversion(&self) -> PyResult<f32> {
         let x = self.bound().getattr("internal_spring_max_diversion")?;
         x.extract()
     }
-    fn set_internal_spring_max_diversion(&self, v: f32) -> PyResult<()> {
+    pub fn set_internal_spring_max_diversion(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("internal_spring_max_diversion", v)
     }
-    fn get_internal_tension_stiffness(&self) -> PyResult<f32> {
+    pub fn get_internal_tension_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("internal_tension_stiffness")?;
         x.extract()
     }
-    fn set_internal_tension_stiffness(&self, v: f32) -> PyResult<()> {
+    pub fn set_internal_tension_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("internal_tension_stiffness", v)
     }
-    fn get_internal_tension_stiffness_max(&self) -> PyResult<f32> {
+    pub fn get_internal_tension_stiffness_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("internal_tension_stiffness_max")?;
         x.extract()
     }
-    fn set_internal_tension_stiffness_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_internal_tension_stiffness_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("internal_tension_stiffness_max", v)
     }
-    fn get_internal_compression_stiffness(&self) -> PyResult<f32> {
+    pub fn get_internal_compression_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("internal_compression_stiffness")?;
         x.extract()
     }
-    fn set_internal_compression_stiffness(&self, v: f32) -> PyResult<()> {
+    pub fn set_internal_compression_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("internal_compression_stiffness", v)
     }
-    fn get_internal_compression_stiffness_max(&self) -> PyResult<f32> {
+    pub fn get_internal_compression_stiffness_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("internal_compression_stiffness_max")?;
         x.extract()
     }
-    fn set_internal_compression_stiffness_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_internal_compression_stiffness_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("internal_compression_stiffness_max", v)
     }
-    fn get_vertex_group_intern(&self) -> PyResult<String> {
+    pub fn get_vertex_group_intern(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_intern")?;
         x.extract()
     }
-    fn set_vertex_group_intern(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_intern(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_intern", v)
     }
-    fn get_use_pressure(&self) -> PyResult<bool> {
+    pub fn get_use_pressure(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pressure")?;
         x.extract()
     }
-    fn set_use_pressure(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pressure(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pressure", v)
     }
-    fn get_use_pressure_volume(&self) -> PyResult<bool> {
+    pub fn get_use_pressure_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pressure_volume")?;
         x.extract()
     }
-    fn set_use_pressure_volume(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pressure_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pressure_volume", v)
     }
-    fn get_uniform_pressure_force(&self) -> PyResult<f32> {
+    pub fn get_uniform_pressure_force(&self) -> PyResult<f32> {
         let x = self.bound().getattr("uniform_pressure_force")?;
         x.extract()
     }
-    fn set_uniform_pressure_force(&self, v: f32) -> PyResult<()> {
+    pub fn set_uniform_pressure_force(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("uniform_pressure_force", v)
     }
-    fn get_target_volume(&self) -> PyResult<f32> {
+    pub fn get_target_volume(&self) -> PyResult<f32> {
         let x = self.bound().getattr("target_volume")?;
         x.extract()
     }
-    fn set_target_volume(&self, v: f32) -> PyResult<()> {
+    pub fn set_target_volume(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("target_volume", v)
     }
-    fn get_pressure_factor(&self) -> PyResult<f32> {
+    pub fn get_pressure_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pressure_factor")?;
         x.extract()
     }
-    fn set_pressure_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_pressure_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pressure_factor", v)
     }
-    fn get_fluid_density(&self) -> PyResult<f32> {
+    pub fn get_fluid_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fluid_density")?;
         x.extract()
     }
-    fn set_fluid_density(&self, v: f32) -> PyResult<()> {
+    pub fn set_fluid_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fluid_density", v)
     }
-    fn get_vertex_group_pressure(&self) -> PyResult<String> {
+    pub fn get_vertex_group_pressure(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_pressure")?;
         x.extract()
     }
-    fn set_vertex_group_pressure(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_pressure(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_pressure", v)
     }
 }

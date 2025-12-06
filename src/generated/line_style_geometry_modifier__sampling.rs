@@ -47,33 +47,30 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_Sampling<'py> {
 }
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_Sampling<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_Sampling<'py> {}
-impl<'py> IsLineStyleGeometryModifier_Sampling<'py> for LineStyleGeometryModifier_Sampling<'py> {}
 impl<'py> LineStyleGeometryModifier_Sampling<'py> {
-}
-pub trait IsLineStyleGeometryModifier_Sampling<'py>: IsLineStyleGeometryModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_sampling(&self) -> PyResult<f32> {
+    pub fn get_sampling(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sampling")?;
         x.extract()
     }
-    fn set_sampling(&self, v: f32) -> PyResult<()> {
+    pub fn set_sampling(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sampling", v)
     }
 }

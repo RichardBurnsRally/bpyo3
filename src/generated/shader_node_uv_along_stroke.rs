@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeUVAlongStroke<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeUVAlongStroke<'py> {}
-impl<'py> IsShaderNodeUVAlongStroke<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> ShaderNodeUVAlongStroke<'py> {
-}
-pub trait IsShaderNodeUVAlongStroke<'py>: IsShaderNode<'py> {
-    fn get_use_tips(&self) -> PyResult<bool> {
+    pub fn get_use_tips(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tips")?;
         x.extract()
     }
-    fn set_use_tips(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_tips(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_tips", v)
     }
 }

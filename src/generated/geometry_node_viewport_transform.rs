@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeViewportTransform<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeViewportTransform<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeViewportTransform<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeViewportTransform<'py> {}
-impl<'py> IsGeometryNodeViewportTransform<'py> for GeometryNodeViewportTransform<'py> {}
 impl<'py> GeometryNodeViewportTransform<'py> {
-}
-pub trait IsGeometryNodeViewportTransform<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeViewportTransformOutputNodeSocketMatrix {

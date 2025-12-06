@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeHairInfo<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeHairInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeHairInfo<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeHairInfo<'py> {}
-impl<'py> IsShaderNodeHairInfo<'py> for ShaderNodeHairInfo<'py> {}
 impl<'py> ShaderNodeHairInfo<'py> {
-}
-pub trait IsShaderNodeHairInfo<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeHairInfoOutputNodeSocketFloat {

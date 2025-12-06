@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSetGreasePencilSoftness<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetGreasePencilSoftness<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetGreasePencilSoftness<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGreasePencilSoftness<'py> {}
-impl<'py> IsGeometryNodeSetGreasePencilSoftness<'py> for GeometryNodeSetGreasePencilSoftness<'py> {}
 impl<'py> GeometryNodeSetGreasePencilSoftness<'py> {
-}
-pub trait IsGeometryNodeSetGreasePencilSoftness<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetGreasePencilSoftnessInputNodeSocketGeometry {

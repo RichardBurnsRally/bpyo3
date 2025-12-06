@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for MeshPolygons<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshPolygons<'py> for MeshPolygons<'py> {}
 impl<'py> MeshPolygons<'py> {
-}
-pub trait IsMeshPolygons<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<i64> {
+    pub fn get_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn add(
+    pub fn add(
         &self,
         count: i64,
     ) -> PyResult<()>

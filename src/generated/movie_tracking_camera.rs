@@ -45,155 +45,152 @@ impl<'py> IntoPyObject<'py> for MovieTrackingCamera<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingCamera<'py> for MovieTrackingCamera<'py> {}
 impl<'py> MovieTrackingCamera<'py> {
-}
-pub trait IsMovieTrackingCamera<'py>: BpyStruct<'py> {
-    fn get_distortion_model(&self) -> PyResult<MovieTrackingCameraDistortionModel> {
+    pub fn get_distortion_model(&self) -> PyResult<MovieTrackingCameraDistortionModel> {
         let x = self.bound().getattr("distortion_model")?;
         x.extract()
     }
-    fn set_distortion_model(&self, v: MovieTrackingCameraDistortionModel) -> PyResult<()> {
+    pub fn set_distortion_model(&self, v: MovieTrackingCameraDistortionModel) -> PyResult<()> {
         self.bound().setattr("distortion_model", v)
     }
-    fn get_sensor_width(&self) -> PyResult<f32> {
+    pub fn get_sensor_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sensor_width")?;
         x.extract()
     }
-    fn set_sensor_width(&self, v: f32) -> PyResult<()> {
+    pub fn set_sensor_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sensor_width", v)
     }
-    fn get_focal_length(&self) -> PyResult<f32> {
+    pub fn get_focal_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("focal_length")?;
         x.extract()
     }
-    fn set_focal_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_focal_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("focal_length", v)
     }
-    fn get_focal_length_pixels(&self) -> PyResult<f32> {
+    pub fn get_focal_length_pixels(&self) -> PyResult<f32> {
         let x = self.bound().getattr("focal_length_pixels")?;
         x.extract()
     }
-    fn set_focal_length_pixels(&self, v: f32) -> PyResult<()> {
+    pub fn set_focal_length_pixels(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("focal_length_pixels", v)
     }
-    fn get_units(&self) -> PyResult<MovieTrackingCameraUnits> {
+    pub fn get_units(&self) -> PyResult<MovieTrackingCameraUnits> {
         let x = self.bound().getattr("units")?;
         x.extract()
     }
-    fn set_units(&self, v: MovieTrackingCameraUnits) -> PyResult<()> {
+    pub fn set_units(&self, v: MovieTrackingCameraUnits) -> PyResult<()> {
         self.bound().setattr("units", v)
     }
-    fn get_principal_point(&self) -> PyResult<[f32; 2]> {
+    pub fn get_principal_point(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("principal_point")?;
         x.extract()
     }
-    fn set_principal_point(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_principal_point(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("principal_point", v)
     }
-    fn get_principal_point_pixels(&self) -> PyResult<[f32; 2]> {
+    pub fn get_principal_point_pixels(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("principal_point_pixels")?;
         x.extract()
     }
-    fn set_principal_point_pixels(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_principal_point_pixels(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("principal_point_pixels", v)
     }
-    fn get_k1(&self) -> PyResult<f32> {
+    pub fn get_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("k1")?;
         x.extract()
     }
-    fn set_k1(&self, v: f32) -> PyResult<()> {
+    pub fn set_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("k1", v)
     }
-    fn get_k2(&self) -> PyResult<f32> {
+    pub fn get_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("k2")?;
         x.extract()
     }
-    fn set_k2(&self, v: f32) -> PyResult<()> {
+    pub fn set_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("k2", v)
     }
-    fn get_k3(&self) -> PyResult<f32> {
+    pub fn get_k3(&self) -> PyResult<f32> {
         let x = self.bound().getattr("k3")?;
         x.extract()
     }
-    fn set_k3(&self, v: f32) -> PyResult<()> {
+    pub fn set_k3(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("k3", v)
     }
-    fn get_division_k1(&self) -> PyResult<f32> {
+    pub fn get_division_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("division_k1")?;
         x.extract()
     }
-    fn set_division_k1(&self, v: f32) -> PyResult<()> {
+    pub fn set_division_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("division_k1", v)
     }
-    fn get_division_k2(&self) -> PyResult<f32> {
+    pub fn get_division_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("division_k2")?;
         x.extract()
     }
-    fn set_division_k2(&self, v: f32) -> PyResult<()> {
+    pub fn set_division_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("division_k2", v)
     }
-    fn get_nuke_k1(&self) -> PyResult<f32> {
+    pub fn get_nuke_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nuke_k1")?;
         x.extract()
     }
-    fn set_nuke_k1(&self, v: f32) -> PyResult<()> {
+    pub fn set_nuke_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nuke_k1", v)
     }
-    fn get_nuke_k2(&self) -> PyResult<f32> {
+    pub fn get_nuke_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nuke_k2")?;
         x.extract()
     }
-    fn set_nuke_k2(&self, v: f32) -> PyResult<()> {
+    pub fn set_nuke_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nuke_k2", v)
     }
-    fn get_brown_k1(&self) -> PyResult<f32> {
+    pub fn get_brown_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_k1")?;
         x.extract()
     }
-    fn set_brown_k1(&self, v: f32) -> PyResult<()> {
+    pub fn set_brown_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_k1", v)
     }
-    fn get_brown_k2(&self) -> PyResult<f32> {
+    pub fn get_brown_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_k2")?;
         x.extract()
     }
-    fn set_brown_k2(&self, v: f32) -> PyResult<()> {
+    pub fn set_brown_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_k2", v)
     }
-    fn get_brown_k3(&self) -> PyResult<f32> {
+    pub fn get_brown_k3(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_k3")?;
         x.extract()
     }
-    fn set_brown_k3(&self, v: f32) -> PyResult<()> {
+    pub fn set_brown_k3(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_k3", v)
     }
-    fn get_brown_k4(&self) -> PyResult<f32> {
+    pub fn get_brown_k4(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_k4")?;
         x.extract()
     }
-    fn set_brown_k4(&self, v: f32) -> PyResult<()> {
+    pub fn set_brown_k4(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_k4", v)
     }
-    fn get_brown_p1(&self) -> PyResult<f32> {
+    pub fn get_brown_p1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_p1")?;
         x.extract()
     }
-    fn set_brown_p1(&self, v: f32) -> PyResult<()> {
+    pub fn set_brown_p1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_p1", v)
     }
-    fn get_brown_p2(&self) -> PyResult<f32> {
+    pub fn get_brown_p2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_p2")?;
         x.extract()
     }
-    fn set_brown_p2(&self, v: f32) -> PyResult<()> {
+    pub fn set_brown_p2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_p2", v)
     }
-    fn get_pixel_aspect(&self) -> PyResult<f32> {
+    pub fn get_pixel_aspect(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pixel_aspect")?;
         x.extract()
     }
-    fn set_pixel_aspect(&self, v: f32) -> PyResult<()> {
+    pub fn set_pixel_aspect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pixel_aspect", v)
     }
 }

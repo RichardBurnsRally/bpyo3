@@ -48,25 +48,22 @@ impl<'py> IntoPyObject<'py> for CompositorNodeRelativeToPixel<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeRelativeToPixel<'py> {}
-impl<'py> IsCompositorNodeRelativeToPixel<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> CompositorNodeRelativeToPixel<'py> {
-}
-pub trait IsCompositorNodeRelativeToPixel<'py>: IsCompositorNode<'py> {
-    fn get_data_type(&self) -> PyResult<CompositorNodeRelativeToPixelDataType> {
+    pub fn get_data_type(&self) -> PyResult<CompositorNodeRelativeToPixelDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: CompositorNodeRelativeToPixelDataType) -> PyResult<()> {
+    pub fn set_data_type(&self, v: CompositorNodeRelativeToPixelDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
-    fn get_reference_dimension(&self) -> PyResult<CompositorNodeRelativeToPixelReferenceDimension> {
+    pub fn get_reference_dimension(&self) -> PyResult<CompositorNodeRelativeToPixelReferenceDimension> {
         let x = self.bound().getattr("reference_dimension")?;
         x.extract()
     }
-    fn set_reference_dimension(&self, v: CompositorNodeRelativeToPixelReferenceDimension) -> PyResult<()> {
+    pub fn set_reference_dimension(&self, v: CompositorNodeRelativeToPixelReferenceDimension) -> PyResult<()> {
         self.bound().setattr("reference_dimension", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

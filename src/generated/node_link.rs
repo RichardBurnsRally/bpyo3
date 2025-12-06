@@ -124,49 +124,46 @@ impl<'py> IntoPyObject<'py> for NodeLink<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeLink<'py> for NodeLink<'py> {}
 impl<'py> NodeLink<'py> {
-}
-pub trait IsNodeLink<'py>: BpyStruct<'py> {
-    fn get_is_valid(&self) -> PyResult<bool> {
+    pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
-    fn set_is_valid(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_valid", v)
     }
-    fn get_is_muted(&self) -> PyResult<bool> {
+    pub fn get_is_muted(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_muted")?;
         x.extract()
     }
-    fn set_is_muted(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_muted(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_muted", v)
     }
-    fn get_from_node(&self) -> PyResult<SomeNode<'py>> {
+    pub fn get_from_node(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("from_node")?;
         x.extract()
     }
-    fn get_to_node(&self) -> PyResult<SomeNode<'py>> {
+    pub fn get_to_node(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("to_node")?;
         x.extract()
     }
-    fn get_from_socket(&self) -> PyResult<SomeNodeSocket<'py>> {
+    pub fn get_from_socket(&self) -> PyResult<SomeNodeSocket<'py>> {
         let x = self.bound().getattr("from_socket")?;
         x.extract()
     }
-    fn get_to_socket(&self) -> PyResult<SomeNodeSocket<'py>> {
+    pub fn get_to_socket(&self) -> PyResult<SomeNodeSocket<'py>> {
         let x = self.bound().getattr("to_socket")?;
         x.extract()
     }
-    fn get_is_hidden(&self) -> PyResult<bool> {
+    pub fn get_is_hidden(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_hidden")?;
         x.extract()
     }
-    fn get_multi_input_sort_id(&self) -> PyResult<i64> {
+    pub fn get_multi_input_sort_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("multi_input_sort_id")?;
         x.extract()
     }
-    fn swap_multi_input_sort_id(
+    pub fn swap_multi_input_sort_id(
         &self,
         other: &NodeLink<'py>,
     ) -> PyResult<()>

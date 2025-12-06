@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeSocketVectorXYZ2D<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketVectorXYZ2D<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketVectorXYZ2D<'py> {}
-impl<'py> IsNodeSocketVectorXYZ2D<'py> for NodeSocketVectorXYZ2D<'py> {}
 impl<'py> NodeSocketVectorXYZ2D<'py> {
-}
-pub trait IsNodeSocketVectorXYZ2D<'py>: IsNodeSocketStandard<'py> {
-    fn get_default_value(&self) -> PyResult<[f32; 2]> {
+    pub fn get_default_value(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_default_value(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
 }

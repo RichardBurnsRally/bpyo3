@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTree<'py> {
 }
 impl<'py> IsNodeTree<'py> for ShaderNodeTree<'py> {}
 impl<'py> IsID<'py> for ShaderNodeTree<'py> {}
-impl<'py> IsShaderNodeTree<'py> for ShaderNodeTree<'py> {}
 impl<'py> ShaderNodeTree<'py> {
-}
-pub trait IsShaderNodeTree<'py>: IsNodeTree<'py> {
-    fn get_nodes(&self) -> PyResult<ShaderNodes<'py>> {
+    pub fn get_nodes(&self) -> PyResult<ShaderNodes<'py>> {
         let x = self.bound().getattr("nodes")?;
         x.extract()
     }
-    fn get_output_node(
+    pub fn get_output_node(
         &self,
         target: ShaderNodeTreeGetOutputNodeTarget,
     ) -> PyResult<(SomeShaderNode<'py>)>

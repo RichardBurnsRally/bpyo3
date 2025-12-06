@@ -48,25 +48,22 @@ impl<'py> IntoPyObject<'py> for CompositorNodeConvertColorSpace<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeConvertColorSpace<'py> {}
-impl<'py> IsCompositorNodeConvertColorSpace<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> CompositorNodeConvertColorSpace<'py> {
-}
-pub trait IsCompositorNodeConvertColorSpace<'py>: IsCompositorNode<'py> {
-    fn get_from_color_space(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
+    pub fn get_from_color_space(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
         let x = self.bound().getattr("from_color_space")?;
         x.extract()
     }
-    fn set_from_color_space(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
+    pub fn set_from_color_space(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
         self.bound().setattr("from_color_space", v)
     }
-    fn get_to_color_space(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
+    pub fn get_to_color_space(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
         let x = self.bound().getattr("to_color_space")?;
         x.extract()
     }
-    fn set_to_color_space(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
+    pub fn set_to_color_space(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
         self.bound().setattr("to_color_space", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

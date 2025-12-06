@@ -47,8 +47,5 @@ impl<'py> IntoPyObject<'py> for NodeSocketBundle<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketBundle<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketBundle<'py> {}
-impl<'py> IsNodeSocketBundle<'py> for NodeSocketBundle<'py> {}
 impl<'py> NodeSocketBundle<'py> {
-}
-pub trait IsNodeSocketBundle<'py>: IsNodeSocketStandard<'py> {
 }

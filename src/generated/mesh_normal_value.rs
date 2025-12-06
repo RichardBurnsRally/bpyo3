@@ -87,11 +87,8 @@ impl<'py> IntoPyObject<'py> for MeshNormalValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshNormalValue<'py> for MeshNormalValue<'py> {}
 impl<'py> MeshNormalValue<'py> {
-}
-pub trait IsMeshNormalValue<'py>: BpyStruct<'py> {
-    fn get_vector(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()
     }

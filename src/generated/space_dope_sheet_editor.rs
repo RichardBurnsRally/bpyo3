@@ -46,176 +46,173 @@ impl<'py> IntoPyObject<'py> for SpaceDopeSheetEditor<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpaceDopeSheetEditor<'py> {}
-impl<'py> IsSpaceDopeSheetEditor<'py> for SpaceDopeSheetEditor<'py> {}
 impl<'py> SpaceDopeSheetEditor<'py> {
-}
-pub trait IsSpaceDopeSheetEditor<'py>: IsSpace<'py> {
-    fn get_show_region_footer(&self) -> PyResult<bool> {
+    pub fn get_show_region_footer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_footer")?;
         x.extract()
     }
-    fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_footer", v)
     }
-    fn get_show_region_channels(&self) -> PyResult<bool> {
+    pub fn get_show_region_channels(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_channels")?;
         x.extract()
     }
-    fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_channels", v)
     }
-    fn get_show_region_ui(&self) -> PyResult<bool> {
+    pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()
     }
-    fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
-    fn get_show_region_hud(&self) -> PyResult<bool> {
+    pub fn get_show_region_hud(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_hud")?;
         x.extract()
     }
-    fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_hud", v)
     }
-    fn get_mode(&self) -> PyResult<SpaceDopeSheetEditorMode> {
+    pub fn get_mode(&self) -> PyResult<SpaceDopeSheetEditorMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: SpaceDopeSheetEditorMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: SpaceDopeSheetEditorMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_ui_mode(&self) -> PyResult<SpaceDopeSheetEditorUiMode> {
+    pub fn get_ui_mode(&self) -> PyResult<SpaceDopeSheetEditorUiMode> {
         let x = self.bound().getattr("ui_mode")?;
         x.extract()
     }
-    fn set_ui_mode(&self, v: SpaceDopeSheetEditorUiMode) -> PyResult<()> {
+    pub fn set_ui_mode(&self, v: SpaceDopeSheetEditorUiMode) -> PyResult<()> {
         self.bound().setattr("ui_mode", v)
     }
-    fn get_show_seconds(&self) -> PyResult<bool> {
+    pub fn get_show_seconds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_seconds")?;
         x.extract()
     }
-    fn set_show_seconds(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_seconds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_seconds", v)
     }
-    fn get_show_sliders(&self) -> PyResult<bool> {
+    pub fn get_show_sliders(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_sliders")?;
         x.extract()
     }
-    fn set_show_sliders(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_sliders(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_sliders", v)
     }
-    fn get_show_pose_markers(&self) -> PyResult<bool> {
+    pub fn get_show_pose_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_pose_markers")?;
         x.extract()
     }
-    fn set_show_pose_markers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_pose_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_pose_markers", v)
     }
-    fn get_show_interpolation(&self) -> PyResult<bool> {
+    pub fn get_show_interpolation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_interpolation")?;
         x.extract()
     }
-    fn set_show_interpolation(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_interpolation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_interpolation", v)
     }
-    fn get_show_extremes(&self) -> PyResult<bool> {
+    pub fn get_show_extremes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_extremes")?;
         x.extract()
     }
-    fn set_show_extremes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_extremes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_extremes", v)
     }
-    fn get_show_markers(&self) -> PyResult<bool> {
+    pub fn get_show_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_markers")?;
         x.extract()
     }
-    fn set_show_markers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_markers", v)
     }
-    fn get_use_auto_merge_keyframes(&self) -> PyResult<bool> {
+    pub fn get_use_auto_merge_keyframes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_merge_keyframes")?;
         x.extract()
     }
-    fn set_use_auto_merge_keyframes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_merge_keyframes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_merge_keyframes", v)
     }
-    fn get_use_realtime_update(&self) -> PyResult<bool> {
+    pub fn get_use_realtime_update(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_realtime_update")?;
         x.extract()
     }
-    fn set_use_realtime_update(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_realtime_update(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_realtime_update", v)
     }
-    fn get_use_marker_sync(&self) -> PyResult<bool> {
+    pub fn get_use_marker_sync(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_marker_sync")?;
         x.extract()
     }
-    fn set_use_marker_sync(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_marker_sync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_marker_sync", v)
     }
-    fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
+    pub fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
         let x = self.bound().getattr("dopesheet")?;
         x.extract()
     }
-    fn get_show_cache(&self) -> PyResult<bool> {
+    pub fn get_show_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache")?;
         x.extract()
     }
-    fn set_show_cache(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cache", v)
     }
-    fn get_cache_softbody(&self) -> PyResult<bool> {
+    pub fn get_cache_softbody(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_softbody")?;
         x.extract()
     }
-    fn set_cache_softbody(&self, v: bool) -> PyResult<()> {
+    pub fn set_cache_softbody(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_softbody", v)
     }
-    fn get_cache_particles(&self) -> PyResult<bool> {
+    pub fn get_cache_particles(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_particles")?;
         x.extract()
     }
-    fn set_cache_particles(&self, v: bool) -> PyResult<()> {
+    pub fn set_cache_particles(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_particles", v)
     }
-    fn get_cache_cloth(&self) -> PyResult<bool> {
+    pub fn get_cache_cloth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_cloth")?;
         x.extract()
     }
-    fn set_cache_cloth(&self, v: bool) -> PyResult<()> {
+    pub fn set_cache_cloth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_cloth", v)
     }
-    fn get_cache_smoke(&self) -> PyResult<bool> {
+    pub fn get_cache_smoke(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_smoke")?;
         x.extract()
     }
-    fn set_cache_smoke(&self, v: bool) -> PyResult<()> {
+    pub fn set_cache_smoke(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_smoke", v)
     }
-    fn get_cache_simulation_nodes(&self) -> PyResult<bool> {
+    pub fn get_cache_simulation_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_simulation_nodes")?;
         x.extract()
     }
-    fn set_cache_simulation_nodes(&self, v: bool) -> PyResult<()> {
+    pub fn set_cache_simulation_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_simulation_nodes", v)
     }
-    fn get_cache_dynamicpaint(&self) -> PyResult<bool> {
+    pub fn get_cache_dynamicpaint(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_dynamicpaint")?;
         x.extract()
     }
-    fn set_cache_dynamicpaint(&self, v: bool) -> PyResult<()> {
+    pub fn set_cache_dynamicpaint(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_dynamicpaint", v)
     }
-    fn get_cache_rigidbody(&self) -> PyResult<bool> {
+    pub fn get_cache_rigidbody(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_rigidbody")?;
         x.extract()
     }
-    fn set_cache_rigidbody(&self, v: bool) -> PyResult<()> {
+    pub fn set_cache_rigidbody(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_rigidbody", v)
     }
-    fn get_overlays(&self) -> PyResult<SpaceDopeSheetOverlay<'py>> {
+    pub fn get_overlays(&self) -> PyResult<SpaceDopeSheetOverlay<'py>> {
         let x = self.bound().getattr("overlays")?;
         x.extract()
     }

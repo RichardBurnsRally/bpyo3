@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeHueSaturation<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeHueSaturation<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeHueSaturation<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeHueSaturation<'py> {}
-impl<'py> IsShaderNodeHueSaturation<'py> for ShaderNodeHueSaturation<'py> {}
 impl<'py> ShaderNodeHueSaturation<'py> {
-}
-pub trait IsShaderNodeHueSaturation<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeHueSaturationInputNodeSocketFloat {

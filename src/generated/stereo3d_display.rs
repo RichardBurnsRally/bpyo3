@@ -45,43 +45,40 @@ impl<'py> IntoPyObject<'py> for Stereo3dDisplay<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStereo3dDisplay<'py> for Stereo3dDisplay<'py> {}
 impl<'py> Stereo3dDisplay<'py> {
-}
-pub trait IsStereo3dDisplay<'py>: BpyStruct<'py> {
-    fn get_display_mode(&self) -> PyResult<Stereo3DDisplayItems> {
+    pub fn get_display_mode(&self) -> PyResult<Stereo3DDisplayItems> {
         let x = self.bound().getattr("display_mode")?;
         x.extract()
     }
-    fn set_display_mode(&self, v: Stereo3DDisplayItems) -> PyResult<()> {
+    pub fn set_display_mode(&self, v: Stereo3DDisplayItems) -> PyResult<()> {
         self.bound().setattr("display_mode", v)
     }
-    fn get_anaglyph_type(&self) -> PyResult<Stereo3DAnaglyphTypeItems> {
+    pub fn get_anaglyph_type(&self) -> PyResult<Stereo3DAnaglyphTypeItems> {
         let x = self.bound().getattr("anaglyph_type")?;
         x.extract()
     }
-    fn set_anaglyph_type(&self, v: Stereo3DAnaglyphTypeItems) -> PyResult<()> {
+    pub fn set_anaglyph_type(&self, v: Stereo3DAnaglyphTypeItems) -> PyResult<()> {
         self.bound().setattr("anaglyph_type", v)
     }
-    fn get_interlace_type(&self) -> PyResult<Stereo3DInterlaceTypeItems> {
+    pub fn get_interlace_type(&self) -> PyResult<Stereo3DInterlaceTypeItems> {
         let x = self.bound().getattr("interlace_type")?;
         x.extract()
     }
-    fn set_interlace_type(&self, v: Stereo3DInterlaceTypeItems) -> PyResult<()> {
+    pub fn set_interlace_type(&self, v: Stereo3DInterlaceTypeItems) -> PyResult<()> {
         self.bound().setattr("interlace_type", v)
     }
-    fn get_use_interlace_swap(&self) -> PyResult<bool> {
+    pub fn get_use_interlace_swap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_interlace_swap")?;
         x.extract()
     }
-    fn set_use_interlace_swap(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_interlace_swap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_interlace_swap", v)
     }
-    fn get_use_sidebyside_crosseyed(&self) -> PyResult<bool> {
+    pub fn get_use_sidebyside_crosseyed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sidebyside_crosseyed")?;
         x.extract()
     }
-    fn set_use_sidebyside_crosseyed(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sidebyside_crosseyed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sidebyside_crosseyed", v)
     }
 }

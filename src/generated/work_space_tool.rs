@@ -107,57 +107,54 @@ impl<'py> IntoPyObject<'py> for WorkSpaceTool<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsWorkSpaceTool<'py> for WorkSpaceTool<'py> {}
 impl<'py> WorkSpaceTool<'py> {
-}
-pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
-    fn get_idname(&self) -> PyResult<String> {
+    pub fn get_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("idname")?;
         x.extract()
     }
-    fn set_idname(&self, v: &str) -> PyResult<()> {
+    pub fn set_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("idname", v)
     }
-    fn get_idname_fallback(&self) -> PyResult<String> {
+    pub fn get_idname_fallback(&self) -> PyResult<String> {
         let x = self.bound().getattr("idname_fallback")?;
         x.extract()
     }
-    fn set_idname_fallback(&self, v: &str) -> PyResult<()> {
+    pub fn set_idname_fallback(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("idname_fallback", v)
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-    fn get_space_type(&self) -> PyResult<SpaceTypeItems> {
+    pub fn get_space_type(&self) -> PyResult<SpaceTypeItems> {
         let x = self.bound().getattr("space_type")?;
         x.extract()
     }
-    fn get_mode(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_mode(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn get_use_paint_canvas(&self) -> PyResult<bool> {
+    pub fn get_use_paint_canvas(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_paint_canvas")?;
         x.extract()
     }
-    fn get_has_datablock(&self) -> PyResult<bool> {
+    pub fn get_has_datablock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_datablock")?;
         x.extract()
     }
-    fn get_use_brushes(&self) -> PyResult<bool> {
+    pub fn get_use_brushes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_brushes")?;
         x.extract()
     }
-    fn get_brush_type(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_brush_type(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("brush_type")?;
         x.extract()
     }
-    fn get_widget(&self) -> PyResult<String> {
+    pub fn get_widget(&self) -> PyResult<String> {
         let x = self.bound().getattr("widget")?;
         x.extract()
     }
-    fn setup(
+    pub fn setup(
         &self,
         idname: &str,
         cursor: Option<WindowCursorItems>,
@@ -210,7 +207,7 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("setup", args, Some(&kwargs))?;
         Ok(())
     }
-    fn operator_properties(
+    pub fn operator_properties(
         &self,
         operator: &str,
     ) -> PyResult<(OperatorProperties<'py>)>
@@ -222,7 +219,7 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("operator_properties", args, None)?;
         Ok(result.extract()?)
     }
-    fn gizmo_group_properties(
+    pub fn gizmo_group_properties(
         &self,
         group: &str,
     ) -> PyResult<(GizmoGroupProperties<'py>)>
@@ -234,7 +231,7 @@ pub trait IsWorkSpaceTool<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("gizmo_group_properties", args, None)?;
         Ok(result.extract()?)
     }
-    fn refresh_from_context(
+    pub fn refresh_from_context(
         &self,
     ) -> PyResult<()>
     {

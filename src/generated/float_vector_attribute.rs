@@ -46,11 +46,8 @@ impl<'py> IntoPyObject<'py> for FloatVectorAttribute<'py> {
     }
 }
 impl<'py> IsAttribute<'py> for FloatVectorAttribute<'py> {}
-impl<'py> IsFloatVectorAttribute<'py> for FloatVectorAttribute<'py> {}
 impl<'py> FloatVectorAttribute<'py> {
-}
-pub trait IsFloatVectorAttribute<'py>: IsAttribute<'py> {
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, FloatVectorAttributeValue<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, FloatVectorAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }

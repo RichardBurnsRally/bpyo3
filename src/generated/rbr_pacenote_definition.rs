@@ -125,29 +125,26 @@ impl<'py> IntoPyObject<'py> for RBRPacenoteDefinition<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRPacenoteDefinition<'py> {}
-impl<'py> IsRBRPacenoteDefinition<'py> for RBRPacenoteDefinition<'py> {}
 impl<'py> RBRPacenoteDefinition<'py> {
-}
-pub trait IsRBRPacenoteDefinition<'py>: IsPropertyGroup<'py> {
-    fn get_location(&self) -> PyResult<f32> {
+    pub fn get_location(&self) -> PyResult<f32> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: f32) -> PyResult<()> {
+    pub fn set_location(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_flags(&self) -> PyResult<i64> {
+    pub fn get_flags(&self) -> PyResult<i64> {
         let x = self.bound().getattr("flags")?;
         x.extract()
     }
-    fn set_flags(&self, v: i64) -> PyResult<()> {
+    pub fn set_flags(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("flags", v)
     }
-    fn get_pacenote_id(&self) -> PyResult<i64> {
+    pub fn get_pacenote_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pacenote_id")?;
         x.extract()
     }
-    fn set_pacenote_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_pacenote_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pacenote_id", v)
     }
 }

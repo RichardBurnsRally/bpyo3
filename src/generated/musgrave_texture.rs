@@ -47,78 +47,75 @@ impl<'py> IntoPyObject<'py> for MusgraveTexture<'py> {
 }
 impl<'py> IsTexture<'py> for MusgraveTexture<'py> {}
 impl<'py> IsID<'py> for MusgraveTexture<'py> {}
-impl<'py> IsMusgraveTexture<'py> for MusgraveTexture<'py> {}
 impl<'py> MusgraveTexture<'py> {
-}
-pub trait IsMusgraveTexture<'py>: IsTexture<'py> {
-    fn get_musgrave_type(&self) -> PyResult<MusgraveTextureMusgraveType> {
+    pub fn get_musgrave_type(&self) -> PyResult<MusgraveTextureMusgraveType> {
         let x = self.bound().getattr("musgrave_type")?;
         x.extract()
     }
-    fn set_musgrave_type(&self, v: MusgraveTextureMusgraveType) -> PyResult<()> {
+    pub fn set_musgrave_type(&self, v: MusgraveTextureMusgraveType) -> PyResult<()> {
         self.bound().setattr("musgrave_type", v)
     }
-    fn get_dimension_max(&self) -> PyResult<f32> {
+    pub fn get_dimension_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("dimension_max")?;
         x.extract()
     }
-    fn set_dimension_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_dimension_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("dimension_max", v)
     }
-    fn get_lacunarity(&self) -> PyResult<f32> {
+    pub fn get_lacunarity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lacunarity")?;
         x.extract()
     }
-    fn set_lacunarity(&self, v: f32) -> PyResult<()> {
+    pub fn set_lacunarity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lacunarity", v)
     }
-    fn get_octaves(&self) -> PyResult<f32> {
+    pub fn get_octaves(&self) -> PyResult<f32> {
         let x = self.bound().getattr("octaves")?;
         x.extract()
     }
-    fn set_octaves(&self, v: f32) -> PyResult<()> {
+    pub fn set_octaves(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("octaves", v)
     }
-    fn get_offset(&self) -> PyResult<f32> {
+    pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_gain(&self) -> PyResult<f32> {
+    pub fn get_gain(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gain")?;
         x.extract()
     }
-    fn set_gain(&self, v: f32) -> PyResult<()> {
+    pub fn set_gain(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gain", v)
     }
-    fn get_noise_intensity(&self) -> PyResult<f32> {
+    pub fn get_noise_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_intensity")?;
         x.extract()
     }
-    fn set_noise_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_noise_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_intensity", v)
     }
-    fn get_noise_scale(&self) -> PyResult<f32> {
+    pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
-    fn set_noise_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
-    fn get_noise_basis(&self) -> PyResult<MusgraveTextureNoiseBasis> {
+    pub fn get_noise_basis(&self) -> PyResult<MusgraveTextureNoiseBasis> {
         let x = self.bound().getattr("noise_basis")?;
         x.extract()
     }
-    fn set_noise_basis(&self, v: MusgraveTextureNoiseBasis) -> PyResult<()> {
+    pub fn set_noise_basis(&self, v: MusgraveTextureNoiseBasis) -> PyResult<()> {
         self.bound().setattr("noise_basis", v)
     }
-    fn get_nabla(&self) -> PyResult<f32> {
+    pub fn get_nabla(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nabla")?;
         x.extract()
     }
-    fn set_nabla(&self, v: f32) -> PyResult<()> {
+    pub fn set_nabla(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nabla", v)
     }
 }

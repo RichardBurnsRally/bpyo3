@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeTriangulate<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeTriangulate<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeTriangulate<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeTriangulate<'py> {}
-impl<'py> IsGeometryNodeTriangulate<'py> for GeometryNodeTriangulate<'py> {}
 impl<'py> GeometryNodeTriangulate<'py> {
-}
-pub trait IsGeometryNodeTriangulate<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeTriangulateInputNodeSocketGeometry {

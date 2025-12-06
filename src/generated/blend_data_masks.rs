@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataMasks<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataMasks<'py> for BlendDataMasks<'py> {}
 impl<'py> BlendDataMasks<'py> {
-}
-pub trait IsBlendDataMasks<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>
@@ -61,7 +58,7 @@ pub trait IsBlendDataMasks<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(Mask<'py>)>
@@ -73,7 +70,7 @@ pub trait IsBlendDataMasks<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         mask: &Mask<'py>,
         do_unlink: Option<bool>,

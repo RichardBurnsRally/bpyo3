@@ -114,71 +114,68 @@ impl<'py> IntoPyObject<'py> for Window<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsWindow<'py> for Window<'py> {}
 impl<'py> Window<'py> {
-}
-pub trait IsWindow<'py>: BpyStruct<'py> {
-    fn get_parent(&self) -> PyResult<Window<'py>> {
+    pub fn get_parent(&self) -> PyResult<Window<'py>> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn get_scene(&self) -> PyResult<Scene<'py>> {
+    pub fn get_scene(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene")?;
         x.extract()
     }
-    fn set_scene(&self, v: &Scene<'py>) -> PyResult<()> {
+    pub fn set_scene(&self, v: &Scene<'py>) -> PyResult<()> {
         self.bound().setattr("scene", v)
     }
-    fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
+    pub fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
         let x = self.bound().getattr("workspace")?;
         x.extract()
     }
-    fn set_workspace(&self, v: &WorkSpace<'py>) -> PyResult<()> {
+    pub fn set_workspace(&self, v: &WorkSpace<'py>) -> PyResult<()> {
         self.bound().setattr("workspace", v)
     }
-    fn get_screen(&self) -> PyResult<Screen<'py>> {
+    pub fn get_screen(&self) -> PyResult<Screen<'py>> {
         let x = self.bound().getattr("screen")?;
         x.extract()
     }
-    fn set_screen(&self, v: &Screen<'py>) -> PyResult<()> {
+    pub fn set_screen(&self, v: &Screen<'py>) -> PyResult<()> {
         self.bound().setattr("screen", v)
     }
-    fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
+    pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer")?;
         x.extract()
     }
-    fn set_view_layer(&self, v: &ViewLayer<'py>) -> PyResult<()> {
+    pub fn set_view_layer(&self, v: &ViewLayer<'py>) -> PyResult<()> {
         self.bound().setattr("view_layer", v)
     }
-    fn get_x(&self) -> PyResult<i64> {
+    pub fn get_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
-    fn get_y(&self) -> PyResult<i64> {
+    pub fn get_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
-    fn get_width(&self) -> PyResult<i64> {
+    pub fn get_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
-    fn get_height(&self) -> PyResult<i64> {
+    pub fn get_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
-    fn get_stereo_3d_display(&self) -> PyResult<Stereo3dDisplay<'py>> {
+    pub fn get_stereo_3d_display(&self) -> PyResult<Stereo3dDisplay<'py>> {
         let x = self.bound().getattr("stereo_3d_display")?;
         x.extract()
     }
-    fn get_support_hdr_color(&self) -> PyResult<bool> {
+    pub fn get_support_hdr_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("support_hdr_color")?;
         x.extract()
     }
-    fn get_modal_operators(&self) -> PyResult<BpyPropCollection<'py, Operator<'py>>> {
+    pub fn get_modal_operators(&self) -> PyResult<BpyPropCollection<'py, Operator<'py>>> {
         let x = self.bound().getattr("modal_operators")?;
         x.extract()
     }
-    fn cursor_warp(
+    pub fn cursor_warp(
         &self,
         x: i64,
         y: i64,
@@ -192,7 +189,7 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("cursor_warp", args, None)?;
         Ok(())
     }
-    fn cursor_set(
+    pub fn cursor_set(
         &self,
         cursor: WindowCursorItems,
     ) -> PyResult<()>
@@ -204,7 +201,7 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("cursor_set", args, None)?;
         Ok(())
     }
-    fn cursor_modal_set(
+    pub fn cursor_modal_set(
         &self,
         cursor: WindowCursorItems,
     ) -> PyResult<()>
@@ -216,7 +213,7 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("cursor_modal_set", args, None)?;
         Ok(())
     }
-    fn cursor_modal_restore(
+    pub fn cursor_modal_restore(
         &self,
     ) -> PyResult<()>
     {
@@ -226,7 +223,7 @@ pub trait IsWindow<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("cursor_modal_restore", args, None)?;
         Ok(())
     }
-    fn event_simulate(
+    pub fn event_simulate(
         &self,
         type_: EventTypeItems,
         value: EventValueItems,

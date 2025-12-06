@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for FreestyleModules<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFreestyleModules<'py> for FreestyleModules<'py> {}
 impl<'py> FreestyleModules<'py> {
-}
-pub trait IsFreestyleModules<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
     ) -> PyResult<(FreestyleModuleSettings<'py>)>
     {
@@ -59,7 +56,7 @@ pub trait IsFreestyleModules<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         module: &FreestyleModuleSettings<'py>,
     ) -> PyResult<()>

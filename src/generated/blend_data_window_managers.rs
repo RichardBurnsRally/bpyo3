@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataWindowManagers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataWindowManagers<'py> for BlendDataWindowManagers<'py> {}
 impl<'py> BlendDataWindowManagers<'py> {
-}
-pub trait IsBlendDataWindowManagers<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

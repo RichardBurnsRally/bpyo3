@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for CurveMapPoints<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurveMapPoints<'py> for CurveMapPoints<'py> {}
 impl<'py> CurveMapPoints<'py> {
-}
-pub trait IsCurveMapPoints<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         position: f32,
         value: f32,
@@ -63,7 +60,7 @@ pub trait IsCurveMapPoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         point: &CurveMapPoint<'py>,
     ) -> PyResult<()>

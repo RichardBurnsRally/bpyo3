@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for CyclesView3DShadingSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesView3DShadingSettings<'py> {}
-impl<'py> IsCyclesView3DShadingSettings<'py> for CyclesView3DShadingSettings<'py> {}
 impl<'py> CyclesView3DShadingSettings<'py> {
-}
-pub trait IsCyclesView3DShadingSettings<'py>: IsPropertyGroup<'py> {
-    fn get_render_pass(&self) -> PyResult<CyclesView3DShadingSettingsRenderPass> {
+    pub fn get_render_pass(&self) -> PyResult<CyclesView3DShadingSettingsRenderPass> {
         let x = self.bound().getattr("render_pass")?;
         x.extract()
     }
-    fn set_render_pass(&self, v: CyclesView3DShadingSettingsRenderPass) -> PyResult<()> {
+    pub fn set_render_pass(&self, v: CyclesView3DShadingSettingsRenderPass) -> PyResult<()> {
         self.bound().setattr("render_pass", v)
     }
-    fn get_show_active_pixels(&self) -> PyResult<bool> {
+    pub fn get_show_active_pixels(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_active_pixels")?;
         x.extract()
     }
-    fn set_show_active_pixels(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_active_pixels(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_active_pixels", v)
     }
 }

@@ -126,29 +126,26 @@ impl<'py> IntoPyObject<'py> for ColorRampElement<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsColorRampElement<'py> for ColorRampElement<'py> {}
 impl<'py> ColorRampElement<'py> {
-}
-pub trait IsColorRampElement<'py>: BpyStruct<'py> {
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_alpha(&self) -> PyResult<f32> {
+    pub fn get_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
-    fn set_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
-    fn get_position(&self) -> PyResult<f32> {
+    pub fn get_position(&self) -> PyResult<f32> {
         let x = self.bound().getattr("position")?;
         x.extract()
     }
-    fn set_position(&self, v: f32) -> PyResult<()> {
+    pub fn set_position(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("position", v)
     }
 }

@@ -219,109 +219,106 @@ impl<'py> IntoPyObject<'py> for Collection<'py> {
     }
 }
 impl<'py> IsID<'py> for Collection<'py> {}
-impl<'py> IsCollection<'py> for Collection<'py> {}
 impl<'py> Collection<'py> {
-}
-pub trait IsCollection<'py>: IsID<'py> {
-    fn get_instance_offset(&self) -> PyResult<[f32; 3]> {
+    pub fn get_instance_offset(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("instance_offset")?;
         x.extract()
     }
-    fn set_instance_offset(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_instance_offset(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("instance_offset", v)
     }
-    fn get_objects(&self) -> PyResult<CollectionObjects<'py>> {
+    pub fn get_objects(&self) -> PyResult<CollectionObjects<'py>> {
         let x = self.bound().getattr("objects")?;
         x.extract()
     }
-    fn get_all_objects(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
+    pub fn get_all_objects(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
         let x = self.bound().getattr("all_objects")?;
         x.extract()
     }
-    fn get_children(&self) -> PyResult<CollectionChildren<'py>> {
+    pub fn get_children(&self) -> PyResult<CollectionChildren<'py>> {
         let x = self.bound().getattr("children")?;
         x.extract()
     }
-    fn get_collection_objects(&self) -> PyResult<BpyPropCollection<'py, CollectionObject<'py>>> {
+    pub fn get_collection_objects(&self) -> PyResult<BpyPropCollection<'py, CollectionObject<'py>>> {
         let x = self.bound().getattr("collection_objects")?;
         x.extract()
     }
-    fn get_collection_children(&self) -> PyResult<BpyPropCollection<'py, CollectionChild<'py>>> {
+    pub fn get_collection_children(&self) -> PyResult<BpyPropCollection<'py, CollectionChild<'py>>> {
         let x = self.bound().getattr("collection_children")?;
         x.extract()
     }
-    fn get_exporters(&self) -> PyResult<CollectionExports<'py>> {
+    pub fn get_exporters(&self) -> PyResult<CollectionExports<'py>> {
         let x = self.bound().getattr("exporters")?;
         x.extract()
     }
-    fn get_active_exporter_index(&self) -> PyResult<i64> {
+    pub fn get_active_exporter_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_exporter_index")?;
         x.extract()
     }
-    fn set_active_exporter_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_exporter_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_exporter_index", v)
     }
-    fn get_hide_select(&self) -> PyResult<bool> {
+    pub fn get_hide_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_select")?;
         x.extract()
     }
-    fn set_hide_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_select", v)
     }
-    fn get_hide_viewport(&self) -> PyResult<bool> {
+    pub fn get_hide_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_viewport")?;
         x.extract()
     }
-    fn set_hide_viewport(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_viewport", v)
     }
-    fn get_hide_render(&self) -> PyResult<bool> {
+    pub fn get_hide_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_render")?;
         x.extract()
     }
-    fn set_hide_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_render", v)
     }
-    fn get_lineart_usage(&self) -> PyResult<CollectionLineartUsage> {
+    pub fn get_lineart_usage(&self) -> PyResult<CollectionLineartUsage> {
         let x = self.bound().getattr("lineart_usage")?;
         x.extract()
     }
-    fn set_lineart_usage(&self, v: CollectionLineartUsage) -> PyResult<()> {
+    pub fn set_lineart_usage(&self, v: CollectionLineartUsage) -> PyResult<()> {
         self.bound().setattr("lineart_usage", v)
     }
-    fn get_lineart_use_intersection_mask(&self) -> PyResult<bool> {
+    pub fn get_lineart_use_intersection_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lineart_use_intersection_mask")?;
         x.extract()
     }
-    fn set_lineart_use_intersection_mask(&self, v: bool) -> PyResult<()> {
+    pub fn set_lineart_use_intersection_mask(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lineart_use_intersection_mask", v)
     }
-    fn get_lineart_intersection_mask(&self) -> PyResult<[bool; 8]> {
+    pub fn get_lineart_intersection_mask(&self) -> PyResult<[bool; 8]> {
         let x = self.bound().getattr("lineart_intersection_mask")?;
         x.extract()
     }
-    fn set_lineart_intersection_mask(&self, v: [bool; 8]) -> PyResult<()> {
+    pub fn set_lineart_intersection_mask(&self, v: [bool; 8]) -> PyResult<()> {
         self.bound().setattr("lineart_intersection_mask", v)
     }
-    fn get_lineart_intersection_priority(&self) -> PyResult<i64> {
+    pub fn get_lineart_intersection_priority(&self) -> PyResult<i64> {
         let x = self.bound().getattr("lineart_intersection_priority")?;
         x.extract()
     }
-    fn set_lineart_intersection_priority(&self, v: i64) -> PyResult<()> {
+    pub fn set_lineart_intersection_priority(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("lineart_intersection_priority", v)
     }
-    fn get_use_lineart_intersection_priority(&self) -> PyResult<bool> {
+    pub fn get_use_lineart_intersection_priority(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_lineart_intersection_priority")?;
         x.extract()
     }
-    fn set_use_lineart_intersection_priority(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_lineart_intersection_priority(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_lineart_intersection_priority", v)
     }
-    fn get_color_tag(&self) -> PyResult<CollectionColorItems> {
+    pub fn get_color_tag(&self) -> PyResult<CollectionColorItems> {
         let x = self.bound().getattr("color_tag")?;
         x.extract()
     }
-    fn set_color_tag(&self, v: CollectionColorItems) -> PyResult<()> {
+    pub fn set_color_tag(&self, v: CollectionColorItems) -> PyResult<()> {
         self.bound().setattr("color_tag", v)
     }
 }

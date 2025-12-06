@@ -86,11 +86,8 @@ impl<'py> IntoPyObject<'py> for IndexSwitchItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsIndexSwitchItem<'py> for IndexSwitchItem<'py> {}
 impl<'py> IndexSwitchItem<'py> {
-}
-pub trait IsIndexSwitchItem<'py>: BpyStruct<'py> {
-    fn get_identifier(&self) -> PyResult<i64> {
+    pub fn get_identifier(&self) -> PyResult<i64> {
         let x = self.bound().getattr("identifier")?;
         x.extract()
     }

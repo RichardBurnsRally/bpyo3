@@ -47,95 +47,92 @@ impl<'py> IntoPyObject<'py> for GeometryNodeTree<'py> {
 }
 impl<'py> IsNodeTree<'py> for GeometryNodeTree<'py> {}
 impl<'py> IsID<'py> for GeometryNodeTree<'py> {}
-impl<'py> IsGeometryNodeTree<'py> for GeometryNodeTree<'py> {}
 impl<'py> GeometryNodeTree<'py> {
-}
-pub trait IsGeometryNodeTree<'py>: IsNodeTree<'py> {
-    fn get_is_tool(&self) -> PyResult<bool> {
+    pub fn get_is_tool(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_tool")?;
         x.extract()
     }
-    fn set_is_tool(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_tool(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_tool", v)
     }
-    fn get_is_modifier(&self) -> PyResult<bool> {
+    pub fn get_is_modifier(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_modifier")?;
         x.extract()
     }
-    fn set_is_modifier(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_modifier(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_modifier", v)
     }
-    fn get_is_mode_object(&self) -> PyResult<bool> {
+    pub fn get_is_mode_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_mode_object")?;
         x.extract()
     }
-    fn set_is_mode_object(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_mode_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_mode_object", v)
     }
-    fn get_is_mode_edit(&self) -> PyResult<bool> {
+    pub fn get_is_mode_edit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_mode_edit")?;
         x.extract()
     }
-    fn set_is_mode_edit(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_mode_edit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_mode_edit", v)
     }
-    fn get_is_mode_sculpt(&self) -> PyResult<bool> {
+    pub fn get_is_mode_sculpt(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_mode_sculpt")?;
         x.extract()
     }
-    fn set_is_mode_sculpt(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_mode_sculpt(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_mode_sculpt", v)
     }
-    fn get_is_mode_paint(&self) -> PyResult<bool> {
+    pub fn get_is_mode_paint(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_mode_paint")?;
         x.extract()
     }
-    fn set_is_mode_paint(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_mode_paint(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_mode_paint", v)
     }
-    fn get_is_type_mesh(&self) -> PyResult<bool> {
+    pub fn get_is_type_mesh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_type_mesh")?;
         x.extract()
     }
-    fn set_is_type_mesh(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_type_mesh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_type_mesh", v)
     }
-    fn get_is_type_curve(&self) -> PyResult<bool> {
+    pub fn get_is_type_curve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_type_curve")?;
         x.extract()
     }
-    fn set_is_type_curve(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_type_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_type_curve", v)
     }
-    fn get_is_type_pointcloud(&self) -> PyResult<bool> {
+    pub fn get_is_type_pointcloud(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_type_pointcloud")?;
         x.extract()
     }
-    fn set_is_type_pointcloud(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_type_pointcloud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_type_pointcloud", v)
     }
-    fn get_use_wait_for_click(&self) -> PyResult<bool> {
+    pub fn get_use_wait_for_click(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_wait_for_click")?;
         x.extract()
     }
-    fn set_use_wait_for_click(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_wait_for_click(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_wait_for_click", v)
     }
-    fn get_is_type_grease_pencil(&self) -> PyResult<bool> {
+    pub fn get_is_type_grease_pencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_type_grease_pencil")?;
         x.extract()
     }
-    fn set_is_type_grease_pencil(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_type_grease_pencil(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_type_grease_pencil", v)
     }
-    fn get_show_modifier_manage_panel(&self) -> PyResult<bool> {
+    pub fn get_show_modifier_manage_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_modifier_manage_panel")?;
         x.extract()
     }
-    fn set_show_modifier_manage_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_modifier_manage_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_modifier_manage_panel", v)
     }
-    fn get_nodes(&self) -> PyResult<GeometryNodes<'py>> {
+    pub fn get_nodes(&self) -> PyResult<GeometryNodes<'py>> {
         let x = self.bound().getattr("nodes")?;
         x.extract()
     }

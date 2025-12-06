@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for NodeOutputs<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeOutputs<'py> for NodeOutputs<'py> {}
 impl<'py> NodeOutputs<'py> {
-}
-pub trait IsNodeOutputs<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         type_: &str,
         name: &str,
@@ -72,7 +69,7 @@ pub trait IsNodeOutputs<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         socket: &T0,
     ) -> PyResult<()>
@@ -87,7 +84,7 @@ pub trait IsNodeOutputs<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {
@@ -97,7 +94,7 @@ pub trait IsNodeOutputs<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn move_(
+    pub fn move_(
         &self,
         from_index: i64,
         to_index: i64,

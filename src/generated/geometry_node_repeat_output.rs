@@ -48,33 +48,30 @@ impl<'py> IntoPyObject<'py> for GeometryNodeRepeatOutput<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeRepeatOutput<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeRepeatOutput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeRepeatOutput<'py> {}
-impl<'py> IsGeometryNodeRepeatOutput<'py> for GeometryNodeRepeatOutput<'py> {}
 impl<'py> GeometryNodeRepeatOutput<'py> {
-}
-pub trait IsGeometryNodeRepeatOutput<'py>: IsGeometryNode<'py> {
-    fn get_repeat_items(&self) -> PyResult<NodeGeometryRepeatOutputItems<'py>> {
+    pub fn get_repeat_items(&self) -> PyResult<NodeGeometryRepeatOutputItems<'py>> {
         let x = self.bound().getattr("repeat_items")?;
         x.extract()
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
+    pub fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
         let x = self.bound().getattr("active_item")?;
         x.extract()
     }
-    fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
+    pub fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
         self.bound().setattr("active_item", v)
     }
-    fn get_inspection_index(&self) -> PyResult<i64> {
+    pub fn get_inspection_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("inspection_index")?;
         x.extract()
     }
-    fn set_inspection_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_inspection_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("inspection_index", v)
     }
 }

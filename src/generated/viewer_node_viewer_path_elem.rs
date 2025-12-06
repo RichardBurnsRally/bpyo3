@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for ViewerNodeViewerPathElem<'py> {
     }
 }
 impl<'py> IsViewerPathElem<'py> for ViewerNodeViewerPathElem<'py> {}
-impl<'py> IsViewerNodeViewerPathElem<'py> for ViewerNodeViewerPathElem<'py> {}
 impl<'py> ViewerNodeViewerPathElem<'py> {
-}
-pub trait IsViewerNodeViewerPathElem<'py>: IsViewerPathElem<'py> {
-    fn get_node_id(&self) -> PyResult<i64> {
+    pub fn get_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("node_id")?;
         x.extract()
     }
-    fn set_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_node_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("node_id", v)
     }
 }

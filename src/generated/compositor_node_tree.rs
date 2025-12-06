@@ -47,18 +47,15 @@ impl<'py> IntoPyObject<'py> for CompositorNodeTree<'py> {
 }
 impl<'py> IsNodeTree<'py> for CompositorNodeTree<'py> {}
 impl<'py> IsID<'py> for CompositorNodeTree<'py> {}
-impl<'py> IsCompositorNodeTree<'py> for CompositorNodeTree<'py> {}
 impl<'py> CompositorNodeTree<'py> {
-}
-pub trait IsCompositorNodeTree<'py>: IsNodeTree<'py> {
-    fn get_use_viewer_border(&self) -> PyResult<bool> {
+    pub fn get_use_viewer_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_viewer_border")?;
         x.extract()
     }
-    fn set_use_viewer_border(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_viewer_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_viewer_border", v)
     }
-    fn get_nodes(&self) -> PyResult<CompositorNodes<'py>> {
+    pub fn get_nodes(&self) -> PyResult<CompositorNodes<'py>> {
         let x = self.bound().getattr("nodes")?;
         x.extract()
     }

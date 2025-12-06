@@ -46,92 +46,89 @@ impl<'py> IntoPyObject<'py> for RBRObjectSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRObjectSettings<'py> {}
-impl<'py> IsRBRObjectSettings<'py> for RBRObjectSettings<'py> {}
 impl<'py> RBRObjectSettings<'py> {
-}
-pub trait IsRBRObjectSettings<'py>: IsPropertyGroup<'py> {
-    fn get_contains_instances(&self) -> PyResult<bool> {
+    pub fn get_contains_instances(&self) -> PyResult<bool> {
         let x = self.bound().getattr("contains_instances")?;
         x.extract()
     }
-    fn set_contains_instances(&self, v: bool) -> PyResult<()> {
+    pub fn set_contains_instances(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("contains_instances", v)
     }
-    fn get_contains_mesh_data(&self) -> PyResult<bool> {
+    pub fn get_contains_mesh_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("contains_mesh_data")?;
         x.extract()
     }
-    fn set_contains_mesh_data(&self, v: bool) -> PyResult<()> {
+    pub fn set_contains_mesh_data(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("contains_mesh_data", v)
     }
-    fn get_tint_set_morning(&self) -> PyResult<bool> {
+    pub fn get_tint_set_morning(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_morning")?;
         x.extract()
     }
-    fn set_tint_set_morning(&self, v: bool) -> PyResult<()> {
+    pub fn set_tint_set_morning(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_morning", v)
     }
-    fn get_tint_set_noon(&self) -> PyResult<bool> {
+    pub fn get_tint_set_noon(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_noon")?;
         x.extract()
     }
-    fn set_tint_set_noon(&self, v: bool) -> PyResult<()> {
+    pub fn set_tint_set_noon(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_noon", v)
     }
-    fn get_tint_set_evening(&self) -> PyResult<bool> {
+    pub fn get_tint_set_evening(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_evening")?;
         x.extract()
     }
-    fn set_tint_set_evening(&self, v: bool) -> PyResult<()> {
+    pub fn set_tint_set_evening(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_evening", v)
     }
-    fn get_tint_set_overcast(&self) -> PyResult<bool> {
+    pub fn get_tint_set_overcast(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_overcast")?;
         x.extract()
     }
-    fn set_tint_set_overcast(&self, v: bool) -> PyResult<()> {
+    pub fn set_tint_set_overcast(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_overcast", v)
     }
-    fn get_anim_name(&self) -> PyResult<String> {
+    pub fn get_anim_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("anim_name")?;
         x.extract()
     }
-    fn set_anim_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_anim_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("anim_name", v)
     }
-    fn get_anim_randomised(&self) -> PyResult<i64> {
+    pub fn get_anim_randomised(&self) -> PyResult<i64> {
         let x = self.bound().getattr("anim_randomised")?;
         x.extract()
     }
-    fn set_anim_randomised(&self, v: i64) -> PyResult<()> {
+    pub fn set_anim_randomised(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("anim_randomised", v)
     }
-    fn get_anim_id(&self) -> PyResult<i64> {
+    pub fn get_anim_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("anim_id")?;
         x.extract()
     }
-    fn set_anim_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_anim_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("anim_id", v)
     }
-    fn get_anim_container_id(&self) -> PyResult<i64> {
+    pub fn get_anim_container_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("anim_container_id")?;
         x.extract()
     }
-    fn set_anim_container_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_anim_container_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("anim_container_id", v)
     }
-    fn get_anim_lua_load_script_name(&self) -> PyResult<String> {
+    pub fn get_anim_lua_load_script_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("anim_lua_load_script_name")?;
         x.extract()
     }
-    fn set_anim_lua_load_script_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_anim_lua_load_script_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("anim_lua_load_script_name", v)
     }
-    fn get_anim_lua_run_script_name(&self) -> PyResult<String> {
+    pub fn get_anim_lua_run_script_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("anim_lua_run_script_name")?;
         x.extract()
     }
-    fn set_anim_lua_run_script_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_anim_lua_run_script_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("anim_lua_run_script_name", v)
     }
 }

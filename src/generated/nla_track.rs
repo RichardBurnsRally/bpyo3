@@ -152,55 +152,52 @@ impl<'py> IntoPyObject<'py> for NlaTrack<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNlaTrack<'py> for NlaTrack<'py> {}
 impl<'py> NlaTrack<'py> {
-}
-pub trait IsNlaTrack<'py>: BpyStruct<'py> {
-    fn get_strips(&self) -> PyResult<NlaStrips<'py>> {
+    pub fn get_strips(&self) -> PyResult<NlaStrips<'py>> {
         let x = self.bound().getattr("strips")?;
         x.extract()
     }
-    fn get_is_override_data(&self) -> PyResult<bool> {
+    pub fn get_is_override_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_override_data")?;
         x.extract()
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_active(&self) -> PyResult<bool> {
+    pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn get_is_solo(&self) -> PyResult<bool> {
+    pub fn get_is_solo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_solo")?;
         x.extract()
     }
-    fn set_is_solo(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_solo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_solo", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_mute(&self) -> PyResult<bool> {
+    pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
-    fn set_mute(&self, v: bool) -> PyResult<()> {
+    pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
-    fn get_lock(&self) -> PyResult<bool> {
+    pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
-    fn set_lock(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
 }

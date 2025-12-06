@@ -48,47 +48,44 @@ impl<'py> IntoPyObject<'py> for CompositorNodeOutputFile<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeOutputFile<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeOutputFile<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeOutputFile<'py> {}
-impl<'py> IsCompositorNodeOutputFile<'py> for CompositorNodeOutputFile<'py> {}
 impl<'py> CompositorNodeOutputFile<'py> {
-}
-pub trait IsCompositorNodeOutputFile<'py>: IsCompositorNode<'py> {
-    fn get_file_output_items(&self) -> PyResult<NodeCompositorFileOutputItems<'py>> {
+    pub fn get_file_output_items(&self) -> PyResult<NodeCompositorFileOutputItems<'py>> {
         let x = self.bound().getattr("file_output_items")?;
         x.extract()
     }
-    fn get_active_item_index(&self) -> PyResult<i64> {
+    pub fn get_active_item_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_item_index")?;
         x.extract()
     }
-    fn set_active_item_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_item_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_item_index", v)
     }
-    fn get_directory(&self) -> PyResult<String> {
+    pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()
     }
-    fn set_directory(&self, v: &str) -> PyResult<()> {
+    pub fn set_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("directory", v)
     }
-    fn get_file_name(&self) -> PyResult<String> {
+    pub fn get_file_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("file_name")?;
         x.extract()
     }
-    fn set_file_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_file_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("file_name", v)
     }
-    fn get_format(&self) -> PyResult<ImageFormatSettings<'py>> {
+    pub fn get_format(&self) -> PyResult<ImageFormatSettings<'py>> {
         let x = self.bound().getattr("format")?;
         x.extract()
     }
-    fn get_save_as_render(&self) -> PyResult<bool> {
+    pub fn get_save_as_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("save_as_render")?;
         x.extract()
     }
-    fn set_save_as_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_save_as_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("save_as_render", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

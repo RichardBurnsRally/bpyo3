@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for BoidRuleGoal<'py> {
     }
 }
 impl<'py> IsBoidRule<'py> for BoidRuleGoal<'py> {}
-impl<'py> IsBoidRuleGoal<'py> for BoidRuleGoal<'py> {}
 impl<'py> BoidRuleGoal<'py> {
-}
-pub trait IsBoidRuleGoal<'py>: IsBoidRule<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_use_predict(&self) -> PyResult<bool> {
+    pub fn get_use_predict(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_predict")?;
         x.extract()
     }
-    fn set_use_predict(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_predict(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_predict", v)
     }
 }

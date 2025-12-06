@@ -48,23 +48,20 @@ impl<'py> IntoPyObject<'py> for FunctionNodeAlignRotationToVector<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAlignRotationToVector<'py> {}
-impl<'py> IsFunctionNodeAlignRotationToVector<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> FunctionNodeAlignRotationToVector<'py> {
-}
-pub trait IsFunctionNodeAlignRotationToVector<'py>: IsFunctionNode<'py> {
-    fn get_axis(&self) -> PyResult<FunctionNodeAlignRotationToVectorAxis> {
+    pub fn get_axis(&self) -> PyResult<FunctionNodeAlignRotationToVectorAxis> {
         let x = self.bound().getattr("axis")?;
         x.extract()
     }
-    fn set_axis(&self, v: FunctionNodeAlignRotationToVectorAxis) -> PyResult<()> {
+    pub fn set_axis(&self, v: FunctionNodeAlignRotationToVectorAxis) -> PyResult<()> {
         self.bound().setattr("axis", v)
     }
-    fn get_pivot_axis(&self) -> PyResult<FunctionNodeAlignRotationToVectorPivotAxis> {
+    pub fn get_pivot_axis(&self) -> PyResult<FunctionNodeAlignRotationToVectorPivotAxis> {
         let x = self.bound().getattr("pivot_axis")?;
         x.extract()
     }
-    fn set_pivot_axis(&self, v: FunctionNodeAlignRotationToVectorPivotAxis) -> PyResult<()> {
+    pub fn set_pivot_axis(&self, v: FunctionNodeAlignRotationToVectorPivotAxis) -> PyResult<()> {
         self.bound().setattr("pivot_axis", v)
     }
 }

@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeScale<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeScale<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeScale<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeScale<'py> {}
-impl<'py> IsCompositorNodeScale<'py> for CompositorNodeScale<'py> {}
 impl<'py> CompositorNodeScale<'py> {
-}
-pub trait IsCompositorNodeScale<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

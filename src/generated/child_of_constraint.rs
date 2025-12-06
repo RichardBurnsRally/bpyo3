@@ -46,99 +46,96 @@ impl<'py> IntoPyObject<'py> for ChildOfConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for ChildOfConstraint<'py> {}
-impl<'py> IsChildOfConstraint<'py> for ChildOfConstraint<'py> {}
 impl<'py> ChildOfConstraint<'py> {
-}
-pub trait IsChildOfConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_use_location_x(&self) -> PyResult<bool> {
+    pub fn get_use_location_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_location_x")?;
         x.extract()
     }
-    fn set_use_location_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_location_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_location_x", v)
     }
-    fn get_use_location_y(&self) -> PyResult<bool> {
+    pub fn get_use_location_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_location_y")?;
         x.extract()
     }
-    fn set_use_location_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_location_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_location_y", v)
     }
-    fn get_use_location_z(&self) -> PyResult<bool> {
+    pub fn get_use_location_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_location_z")?;
         x.extract()
     }
-    fn set_use_location_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_location_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_location_z", v)
     }
-    fn get_use_rotation_x(&self) -> PyResult<bool> {
+    pub fn get_use_rotation_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotation_x")?;
         x.extract()
     }
-    fn set_use_rotation_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rotation_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotation_x", v)
     }
-    fn get_use_rotation_y(&self) -> PyResult<bool> {
+    pub fn get_use_rotation_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotation_y")?;
         x.extract()
     }
-    fn set_use_rotation_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rotation_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotation_y", v)
     }
-    fn get_use_rotation_z(&self) -> PyResult<bool> {
+    pub fn get_use_rotation_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotation_z")?;
         x.extract()
     }
-    fn set_use_rotation_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rotation_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotation_z", v)
     }
-    fn get_use_scale_x(&self) -> PyResult<bool> {
+    pub fn get_use_scale_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scale_x")?;
         x.extract()
     }
-    fn set_use_scale_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scale_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scale_x", v)
     }
-    fn get_use_scale_y(&self) -> PyResult<bool> {
+    pub fn get_use_scale_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scale_y")?;
         x.extract()
     }
-    fn set_use_scale_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scale_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scale_y", v)
     }
-    fn get_use_scale_z(&self) -> PyResult<bool> {
+    pub fn get_use_scale_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scale_z")?;
         x.extract()
     }
-    fn set_use_scale_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scale_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scale_z", v)
     }
-    fn get_set_inverse_pending(&self) -> PyResult<bool> {
+    pub fn get_set_inverse_pending(&self) -> PyResult<bool> {
         let x = self.bound().getattr("set_inverse_pending")?;
         x.extract()
     }
-    fn set_set_inverse_pending(&self, v: bool) -> PyResult<()> {
+    pub fn set_set_inverse_pending(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("set_inverse_pending", v)
     }
-    fn get_inverse_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_inverse_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("inverse_matrix")?;
         x.extract()
     }
-    fn set_inverse_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_inverse_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("inverse_matrix", v)
     }
 }

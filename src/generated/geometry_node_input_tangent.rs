@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputTangent<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputTangent<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputTangent<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputTangent<'py> {}
-impl<'py> IsGeometryNodeInputTangent<'py> for GeometryNodeInputTangent<'py> {}
 impl<'py> GeometryNodeInputTangent<'py> {
-}
-pub trait IsGeometryNodeInputTangent<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputTangentOutputNodeSocketVector {

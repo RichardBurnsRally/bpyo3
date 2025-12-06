@@ -48,29 +48,26 @@ impl<'py> IntoPyObject<'py> for ShaderNodeAmbientOcclusion<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeAmbientOcclusion<'py> {}
-impl<'py> IsShaderNodeAmbientOcclusion<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> ShaderNodeAmbientOcclusion<'py> {
-}
-pub trait IsShaderNodeAmbientOcclusion<'py>: IsShaderNode<'py> {
-    fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
-    fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
-    fn get_inside(&self) -> PyResult<bool> {
+    pub fn get_inside(&self) -> PyResult<bool> {
         let x = self.bound().getattr("inside")?;
         x.extract()
     }
-    fn set_inside(&self, v: bool) -> PyResult<()> {
+    pub fn set_inside(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("inside", v)
     }
-    fn get_only_local(&self) -> PyResult<bool> {
+    pub fn get_only_local(&self) -> PyResult<bool> {
         let x = self.bound().getattr("only_local")?;
         x.extract()
     }
-    fn set_only_local(&self, v: bool) -> PyResult<()> {
+    pub fn set_only_local(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("only_local", v)
     }
 }

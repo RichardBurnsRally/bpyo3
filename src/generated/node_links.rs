@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for NodeLinks<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeLinks<'py> for NodeLinks<'py> {}
 impl<'py> NodeLinks<'py> {
-}
-pub trait IsNodeLinks<'py>: BpyStruct<'py> {
-    fn new<T0, T1>(
+    pub fn new<T0, T1>(
         &self,
         input: &T0,
         output: &T1,
@@ -77,7 +74,7 @@ pub trait IsNodeLinks<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         link: &NodeLink<'py>,
     ) -> PyResult<()>
@@ -89,7 +86,7 @@ pub trait IsNodeLinks<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

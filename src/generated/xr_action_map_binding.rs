@@ -128,61 +128,58 @@ impl<'py> IntoPyObject<'py> for XrActionMapBinding<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrActionMapBinding<'py> for XrActionMapBinding<'py> {}
 impl<'py> XrActionMapBinding<'py> {
-}
-pub trait IsXrActionMapBinding<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_profile(&self) -> PyResult<String> {
+    pub fn get_profile(&self) -> PyResult<String> {
         let x = self.bound().getattr("profile")?;
         x.extract()
     }
-    fn set_profile(&self, v: &str) -> PyResult<()> {
+    pub fn set_profile(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("profile", v)
     }
-    fn get_component_paths(&self) -> PyResult<XrComponentPaths<'py>> {
+    pub fn get_component_paths(&self) -> PyResult<XrComponentPaths<'py>> {
         let x = self.bound().getattr("component_paths")?;
         x.extract()
     }
-    fn get_threshold(&self) -> PyResult<f32> {
+    pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
-    fn set_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
-    fn get_axis0_region(&self) -> PyResult<XrActionMapBindingAxis0Region> {
+    pub fn get_axis0_region(&self) -> PyResult<XrActionMapBindingAxis0Region> {
         let x = self.bound().getattr("axis0_region")?;
         x.extract()
     }
-    fn set_axis0_region(&self, v: XrActionMapBindingAxis0Region) -> PyResult<()> {
+    pub fn set_axis0_region(&self, v: XrActionMapBindingAxis0Region) -> PyResult<()> {
         self.bound().setattr("axis0_region", v)
     }
-    fn get_axis1_region(&self) -> PyResult<XrActionMapBindingAxis1Region> {
+    pub fn get_axis1_region(&self) -> PyResult<XrActionMapBindingAxis1Region> {
         let x = self.bound().getattr("axis1_region")?;
         x.extract()
     }
-    fn set_axis1_region(&self, v: XrActionMapBindingAxis1Region) -> PyResult<()> {
+    pub fn set_axis1_region(&self, v: XrActionMapBindingAxis1Region) -> PyResult<()> {
         self.bound().setattr("axis1_region", v)
     }
-    fn get_pose_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_pose_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("pose_location")?;
         x.extract()
     }
-    fn set_pose_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_pose_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("pose_location", v)
     }
-    fn get_pose_rotation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_pose_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("pose_rotation")?;
         x.extract()
     }
-    fn set_pose_rotation(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_pose_rotation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("pose_rotation", v)
     }
 }

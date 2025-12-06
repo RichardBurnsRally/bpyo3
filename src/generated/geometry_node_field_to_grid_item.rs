@@ -94,29 +94,26 @@ impl<'py> IntoPyObject<'py> for GeometryNodeFieldToGridItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGeometryNodeFieldToGridItem<'py> for GeometryNodeFieldToGridItem<'py> {}
 impl<'py> GeometryNodeFieldToGridItem<'py> {
-}
-pub trait IsGeometryNodeFieldToGridItem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
-    fn get_identifier(&self) -> PyResult<i64> {
+    pub fn get_identifier(&self) -> PyResult<i64> {
         let x = self.bound().getattr("identifier")?;
         x.extract()
     }

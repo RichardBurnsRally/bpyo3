@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeGridDivergence<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeGridDivergence<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGridDivergence<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGridDivergence<'py> {}
-impl<'py> IsGeometryNodeGridDivergence<'py> for GeometryNodeGridDivergence<'py> {}
 impl<'py> GeometryNodeGridDivergence<'py> {
-}
-pub trait IsGeometryNodeGridDivergence<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeGridDivergenceInputNodeSocketVector {

@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeMixShader<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeMixShader<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMixShader<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMixShader<'py> {}
-impl<'py> IsShaderNodeMixShader<'py> for ShaderNodeMixShader<'py> {}
 impl<'py> ShaderNodeMixShader<'py> {
-}
-pub trait IsShaderNodeMixShader<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeMixShaderInputNodeSocketFloatFactor {

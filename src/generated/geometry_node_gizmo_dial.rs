@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeGizmoDial<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeGizmoDial<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGizmoDial<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGizmoDial<'py> {}
-impl<'py> IsGeometryNodeGizmoDial<'py> for GeometryNodeGizmoDial<'py> {}
 impl<'py> GeometryNodeGizmoDial<'py> {
-}
-pub trait IsGeometryNodeGizmoDial<'py>: IsGeometryNode<'py> {
-    fn get_color_id(&self) -> PyResult<GeometryNodesGizmoColorItems> {
+    pub fn get_color_id(&self) -> PyResult<GeometryNodesGizmoColorItems> {
         let x = self.bound().getattr("color_id")?;
         x.extract()
     }
-    fn set_color_id(&self, v: GeometryNodesGizmoColorItems) -> PyResult<()> {
+    pub fn set_color_id(&self, v: GeometryNodesGizmoColorItems) -> PyResult<()> {
         self.bound().setattr("color_id", v)
     }
 }

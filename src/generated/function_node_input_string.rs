@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeInputString<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeInputString<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeInputString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputString<'py> {}
-impl<'py> IsFunctionNodeInputString<'py> for FunctionNodeInputString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputString<'py> {}
 impl<'py> FunctionNodeInputString<'py> {
-}
-pub trait IsFunctionNodeInputString<'py>: IsFunctionNode<'py> {
-    fn get_string(&self) -> PyResult<String> {
+    pub fn get_string(&self) -> PyResult<String> {
         let x = self.bound().getattr("string")?;
         x.extract()
     }
-    fn set_string(&self, v: &str) -> PyResult<()> {
+    pub fn set_string(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("string", v)
     }
 }

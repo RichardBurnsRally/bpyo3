@@ -45,51 +45,9 @@ impl<'py> IntoPyObject<'py> for IKParam<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsIKParam<'py> for IKParam<'py> {}
 impl<'py> IKParam<'py> {
-}
-pub trait IsIKParam<'py>: BpyStruct<'py> {
-    fn get_ik_solver(&self) -> PyResult<IKParamIkSolver> {
+    pub fn get_ik_solver(&self) -> PyResult<IKParamIkSolver> {
         let x = self.bound().getattr("ik_solver")?;
         x.extract()
-    }
-}
-pub enum SomeIKParam<'py> {
-    Itasc(Itasc<'py>),
-}
-impl<'py> IsIKParam<'py> for SomeIKParam<'py> {}
-impl<'py> BpyStruct<'py> for SomeIKParam<'py> {
-    const PYTHON_TYPE: &'static str = "IKParam";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == Itasc::PYTHON_TYPE {
-            return Self::Itasc(Itasc::unchecked_from_bound(raw));
-        }
-        panic!();
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        match self {
-            Self::Itasc(x) => x.bound(),
-        }
-    }
-}
-impl<'py> IntoPyObject<'py> for SomeIKParam<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        match self {
-            Self::Itasc(x) => x.into_pyobject(py),
-        }
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SomeIKParam<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "Itasc" => Ok(Self::Itasc(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid IKParam")),
-        }
     }
 }

@@ -46,19 +46,16 @@ impl<'py> IntoPyObject<'py> for CurvesModifier<'py> {
     }
 }
 impl<'py> IsStripModifier<'py> for CurvesModifier<'py> {}
-impl<'py> IsCurvesModifier<'py> for CurvesModifier<'py> {}
 impl<'py> CurvesModifier<'py> {
-}
-pub trait IsCurvesModifier<'py>: IsStripModifier<'py> {
-    fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_mapping")?;
         x.extract()
     }
-    fn get_open_mask_input_panel(&self) -> PyResult<bool> {
+    pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_mask_input_panel")?;
         x.extract()
     }
-    fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_mask_input_panel", v)
     }
 }

@@ -45,47 +45,44 @@ impl<'py> IntoPyObject<'py> for Pose<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPose<'py> for Pose<'py> {}
 impl<'py> Pose<'py> {
-}
-pub trait IsPose<'py>: BpyStruct<'py> {
-    fn get_bones(&self) -> PyResult<BpyPropCollection<'py, PoseBone<'py>>> {
+    pub fn get_bones(&self) -> PyResult<BpyPropCollection<'py, PoseBone<'py>>> {
         let x = self.bound().getattr("bones")?;
         x.extract()
     }
-    fn get_ik_solver(&self) -> PyResult<PoseIkSolver> {
+    pub fn get_ik_solver(&self) -> PyResult<PoseIkSolver> {
         let x = self.bound().getattr("ik_solver")?;
         x.extract()
     }
-    fn set_ik_solver(&self, v: PoseIkSolver) -> PyResult<()> {
+    pub fn set_ik_solver(&self, v: PoseIkSolver) -> PyResult<()> {
         self.bound().setattr("ik_solver", v)
     }
-    fn get_ik_param(&self) -> PyResult<SomeIKParam<'py>> {
+    pub fn get_ik_param(&self) -> PyResult<IKParam<'py>> {
         let x = self.bound().getattr("ik_param")?;
         x.extract()
     }
-    fn get_use_mirror_x(&self) -> PyResult<bool> {
+    pub fn get_use_mirror_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_x")?;
         x.extract()
     }
-    fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_x", v)
     }
-    fn get_use_mirror_relative(&self) -> PyResult<bool> {
+    pub fn get_use_mirror_relative(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_relative")?;
         x.extract()
     }
-    fn set_use_mirror_relative(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mirror_relative(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_relative", v)
     }
-    fn get_use_auto_ik(&self) -> PyResult<bool> {
+    pub fn get_use_auto_ik(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_ik")?;
         x.extract()
     }
-    fn set_use_auto_ik(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_ik(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_ik", v)
     }
-    fn get_animation_visualization(&self) -> PyResult<AnimViz<'py>> {
+    pub fn get_animation_visualization(&self) -> PyResult<AnimViz<'py>> {
         let x = self.bound().getattr("animation_visualization")?;
         x.extract()
     }

@@ -47,22 +47,19 @@ impl<'py> IntoPyObject<'py> for BlendTexture<'py> {
 }
 impl<'py> IsTexture<'py> for BlendTexture<'py> {}
 impl<'py> IsID<'py> for BlendTexture<'py> {}
-impl<'py> IsBlendTexture<'py> for BlendTexture<'py> {}
 impl<'py> BlendTexture<'py> {
-}
-pub trait IsBlendTexture<'py>: IsTexture<'py> {
-    fn get_progression(&self) -> PyResult<BlendTextureProgression> {
+    pub fn get_progression(&self) -> PyResult<BlendTextureProgression> {
         let x = self.bound().getattr("progression")?;
         x.extract()
     }
-    fn set_progression(&self, v: BlendTextureProgression) -> PyResult<()> {
+    pub fn set_progression(&self, v: BlendTextureProgression) -> PyResult<()> {
         self.bound().setattr("progression", v)
     }
-    fn get_use_flip_axis(&self) -> PyResult<BlendTextureUseFlipAxis> {
+    pub fn get_use_flip_axis(&self) -> PyResult<BlendTextureUseFlipAxis> {
         let x = self.bound().getattr("use_flip_axis")?;
         x.extract()
     }
-    fn set_use_flip_axis(&self, v: BlendTextureUseFlipAxis) -> PyResult<()> {
+    pub fn set_use_flip_axis(&self, v: BlendTextureUseFlipAxis) -> PyResult<()> {
         self.bound().setattr("use_flip_axis", v)
     }
 }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ChannelDriverVariables<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsChannelDriverVariables<'py> for ChannelDriverVariables<'py> {}
 impl<'py> ChannelDriverVariables<'py> {
-}
-pub trait IsChannelDriverVariables<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
     ) -> PyResult<(DriverVariable<'py>)>
     {
@@ -59,7 +56,7 @@ pub trait IsChannelDriverVariables<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         variable: &DriverVariable<'py>,
     ) -> PyResult<()>

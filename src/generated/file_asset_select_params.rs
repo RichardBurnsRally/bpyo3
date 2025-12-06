@@ -45,48 +45,44 @@ impl<'py> IntoPyObject<'py> for FileAssetSelectParams<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFileSelectParams<'py> for FileAssetSelectParams<'py> {}
-impl<'py> IsFileAssetSelectParams<'py> for FileAssetSelectParams<'py> {}
 impl<'py> FileAssetSelectParams<'py> {
-}
-pub trait IsFileAssetSelectParams<'py>: IsFileSelectParams<'py> {
-    fn get_asset_library_reference(&self) -> PyResult<FileAssetSelectParamsAssetLibraryReference> {
+    pub fn get_asset_library_reference(&self) -> PyResult<FileAssetSelectParamsAssetLibraryReference> {
         let x = self.bound().getattr("asset_library_reference")?;
         x.extract()
     }
-    fn set_asset_library_reference(&self, v: FileAssetSelectParamsAssetLibraryReference) -> PyResult<()> {
+    pub fn set_asset_library_reference(&self, v: FileAssetSelectParamsAssetLibraryReference) -> PyResult<()> {
         self.bound().setattr("asset_library_reference", v)
     }
-    fn get_catalog_id(&self) -> PyResult<String> {
+    pub fn get_catalog_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("catalog_id")?;
         x.extract()
     }
-    fn set_catalog_id(&self, v: &str) -> PyResult<()> {
+    pub fn set_catalog_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("catalog_id", v)
     }
-    fn get_filter_asset_id(&self) -> PyResult<FileAssetSelectIDFilter<'py>> {
+    pub fn get_filter_asset_id(&self) -> PyResult<FileAssetSelectIDFilter<'py>> {
         let x = self.bound().getattr("filter_asset_id")?;
         x.extract()
     }
-    fn get_import_method(&self) -> PyResult<FileAssetSelectParamsImportMethod> {
+    pub fn get_import_method(&self) -> PyResult<FileAssetSelectParamsImportMethod> {
         let x = self.bound().getattr("import_method")?;
         x.extract()
     }
-    fn set_import_method(&self, v: FileAssetSelectParamsImportMethod) -> PyResult<()> {
+    pub fn set_import_method(&self, v: FileAssetSelectParamsImportMethod) -> PyResult<()> {
         self.bound().setattr("import_method", v)
     }
-    fn get_instance_collections_on_link(&self) -> PyResult<bool> {
+    pub fn get_instance_collections_on_link(&self) -> PyResult<bool> {
         let x = self.bound().getattr("instance_collections_on_link")?;
         x.extract()
     }
-    fn set_instance_collections_on_link(&self, v: bool) -> PyResult<()> {
+    pub fn set_instance_collections_on_link(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("instance_collections_on_link", v)
     }
-    fn get_instance_collections_on_append(&self) -> PyResult<bool> {
+    pub fn get_instance_collections_on_append(&self) -> PyResult<bool> {
         let x = self.bound().getattr("instance_collections_on_append")?;
         x.extract()
     }
-    fn set_instance_collections_on_append(&self, v: bool) -> PyResult<()> {
+    pub fn set_instance_collections_on_append(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("instance_collections_on_append", v)
     }
 }

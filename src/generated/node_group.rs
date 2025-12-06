@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeGroup<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeGroup<'py> {}
 impl<'py> IsNode<'py> for NodeGroup<'py> {}
-impl<'py> IsNodeGroup<'py> for NodeGroup<'py> {}
 impl<'py> NodeGroup<'py> {
-}
-pub trait IsNodeGroup<'py>: IsNodeInternal<'py> {
-    fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
+    pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
         for<'a> &'a T: IntoPyObject<'py>,

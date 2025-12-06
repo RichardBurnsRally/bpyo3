@@ -46,92 +46,89 @@ impl<'py> IntoPyObject<'py> for IV_Preferences<'py> {
     }
 }
 impl<'py> IsAddonPreferences<'py> for IV_Preferences<'py> {}
-impl<'py> IsIV_Preferences<'py> for IV_Preferences<'py> {}
 impl<'py> IV_Preferences<'py> {
-}
-pub trait IsIV_Preferences<'py>: IsAddonPreferences<'py> {
-    fn get_panel_filter(&self) -> PyResult<String> {
+    pub fn get_panel_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("panel_filter")?;
         x.extract()
     }
-    fn set_panel_filter(&self, v: &str) -> PyResult<()> {
+    pub fn set_panel_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("panel_filter", v)
     }
-    fn get_show_panel_icons(&self) -> PyResult<bool> {
+    pub fn get_show_panel_icons(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_panel_icons")?;
         x.extract()
     }
-    fn set_show_panel_icons(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_panel_icons(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_panel_icons", v)
     }
-    fn get_show_history(&self) -> PyResult<bool> {
+    pub fn get_show_history(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_history")?;
         x.extract()
     }
-    fn set_show_history(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_history(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_history", v)
     }
-    fn get_show_brush_icons(&self) -> PyResult<bool> {
+    pub fn get_show_brush_icons(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_brush_icons")?;
         x.extract()
     }
-    fn set_show_brush_icons(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_brush_icons(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_brush_icons", v)
     }
-    fn get_show_matcap_icons(&self) -> PyResult<bool> {
+    pub fn get_show_matcap_icons(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_matcap_icons")?;
         x.extract()
     }
-    fn set_show_matcap_icons(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_matcap_icons(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_matcap_icons", v)
     }
-    fn get_show_event_icons(&self) -> PyResult<bool> {
+    pub fn get_show_event_icons(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_event_icons")?;
         x.extract()
     }
-    fn set_show_event_icons(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_event_icons(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_event_icons", v)
     }
-    fn get_show_colorset_icons(&self) -> PyResult<bool> {
+    pub fn get_show_colorset_icons(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_colorset_icons")?;
         x.extract()
     }
-    fn set_show_colorset_icons(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_colorset_icons(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_colorset_icons", v)
     }
-    fn get_copy_on_select(&self) -> PyResult<bool> {
+    pub fn get_copy_on_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("copy_on_select")?;
         x.extract()
     }
-    fn set_copy_on_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_copy_on_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("copy_on_select", v)
     }
-    fn get_close_on_select(&self) -> PyResult<bool> {
+    pub fn get_close_on_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("close_on_select")?;
         x.extract()
     }
-    fn set_close_on_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_close_on_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("close_on_select", v)
     }
-    fn get_auto_focus_filter(&self) -> PyResult<bool> {
+    pub fn get_auto_focus_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("auto_focus_filter")?;
         x.extract()
     }
-    fn set_auto_focus_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_auto_focus_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("auto_focus_filter", v)
     }
-    fn get_show_panel(&self) -> PyResult<bool> {
+    pub fn get_show_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_panel")?;
         x.extract()
     }
-    fn set_show_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_panel", v)
     }
-    fn get_show_header(&self) -> PyResult<bool> {
+    pub fn get_show_header(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_header")?;
         x.extract()
     }
-    fn set_show_header(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_header(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_header", v)
     }
 }

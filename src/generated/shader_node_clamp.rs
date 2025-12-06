@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeClamp<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeClamp<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeClamp<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeClamp<'py> {}
-impl<'py> IsShaderNodeClamp<'py> for ShaderNodeClamp<'py> {}
 impl<'py> ShaderNodeClamp<'py> {
-}
-pub trait IsShaderNodeClamp<'py>: IsShaderNode<'py> {
-    fn get_clamp_type(&self) -> PyResult<NodeClampItems> {
+    pub fn get_clamp_type(&self) -> PyResult<NodeClampItems> {
         let x = self.bound().getattr("clamp_type")?;
         x.extract()
     }
-    fn set_clamp_type(&self, v: NodeClampItems) -> PyResult<()> {
+    pub fn set_clamp_type(&self, v: NodeClampItems) -> PyResult<()> {
         self.bound().setattr("clamp_type", v)
     }
 }

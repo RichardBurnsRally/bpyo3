@@ -173,81 +173,78 @@ impl<'py> IntoPyObject<'py> for BoneCollection<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBoneCollection<'py> for BoneCollection<'py> {}
 impl<'py> BoneCollection<'py> {
-}
-pub trait IsBoneCollection<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_is_expanded(&self) -> PyResult<bool> {
+    pub fn get_is_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_expanded")?;
         x.extract()
     }
-    fn set_is_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_expanded", v)
     }
-    fn get_is_visible(&self) -> PyResult<bool> {
+    pub fn get_is_visible(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_visible")?;
         x.extract()
     }
-    fn set_is_visible(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_visible(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_visible", v)
     }
-    fn get_is_visible_ancestors(&self) -> PyResult<bool> {
+    pub fn get_is_visible_ancestors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_visible_ancestors")?;
         x.extract()
     }
-    fn get_is_visible_effectively(&self) -> PyResult<bool> {
+    pub fn get_is_visible_effectively(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_visible_effectively")?;
         x.extract()
     }
-    fn get_is_solo(&self) -> PyResult<bool> {
+    pub fn get_is_solo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_solo")?;
         x.extract()
     }
-    fn set_is_solo(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_solo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_solo", v)
     }
-    fn get_is_local_override(&self) -> PyResult<bool> {
+    pub fn get_is_local_override(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_local_override")?;
         x.extract()
     }
-    fn get_is_editable(&self) -> PyResult<bool> {
+    pub fn get_is_editable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editable")?;
         x.extract()
     }
-    fn get_bones(&self) -> PyResult<BpyPropCollection<'py, Bone<'py>>> {
+    pub fn get_bones(&self) -> PyResult<BpyPropCollection<'py, Bone<'py>>> {
         let x = self.bound().getattr("bones")?;
         x.extract()
     }
-    fn get_children(&self) -> PyResult<BpyPropCollection<'py, BoneCollection<'py>>> {
+    pub fn get_children(&self) -> PyResult<BpyPropCollection<'py, BoneCollection<'py>>> {
         let x = self.bound().getattr("children")?;
         x.extract()
     }
-    fn get_parent(&self) -> PyResult<Option<BoneCollection<'py>>> {
+    pub fn get_parent(&self) -> PyResult<Option<BoneCollection<'py>>> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn set_parent(&self, v: Option<&BoneCollection<'py>>) -> PyResult<()> {
+    pub fn set_parent(&self, v: Option<&BoneCollection<'py>>) -> PyResult<()> {
         self.bound().setattr("parent", v)
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-    fn get_child_number(&self) -> PyResult<i64> {
+    pub fn get_child_number(&self) -> PyResult<i64> {
         let x = self.bound().getattr("child_number")?;
         x.extract()
     }
-    fn set_child_number(&self, v: i64) -> PyResult<()> {
+    pub fn set_child_number(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("child_number", v)
     }
-    fn bl_system_properties_get(
+    pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
     ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
@@ -262,7 +259,7 @@ pub trait IsBoneCollection<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn assign(
+    pub fn assign(
         &self,
         bone: &AnyType<'py>,
     ) -> PyResult<(bool)>
@@ -274,7 +271,7 @@ pub trait IsBoneCollection<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("assign", args, None)?;
         Ok(result.extract()?)
     }
-    fn unassign(
+    pub fn unassign(
         &self,
         bone: &AnyType<'py>,
     ) -> PyResult<(bool)>

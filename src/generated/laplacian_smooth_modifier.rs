@@ -46,78 +46,75 @@ impl<'py> IntoPyObject<'py> for LaplacianSmoothModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for LaplacianSmoothModifier<'py> {}
-impl<'py> IsLaplacianSmoothModifier<'py> for LaplacianSmoothModifier<'py> {}
 impl<'py> LaplacianSmoothModifier<'py> {
-}
-pub trait IsLaplacianSmoothModifier<'py>: IsModifier<'py> {
-    fn get_use_x(&self) -> PyResult<bool> {
+    pub fn get_use_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x")?;
         x.extract()
     }
-    fn set_use_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_x", v)
     }
-    fn get_use_y(&self) -> PyResult<bool> {
+    pub fn get_use_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_y")?;
         x.extract()
     }
-    fn set_use_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_y", v)
     }
-    fn get_use_z(&self) -> PyResult<bool> {
+    pub fn get_use_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_z")?;
         x.extract()
     }
-    fn set_use_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_z", v)
     }
-    fn get_use_volume_preserve(&self) -> PyResult<bool> {
+    pub fn get_use_volume_preserve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_volume_preserve")?;
         x.extract()
     }
-    fn set_use_volume_preserve(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_volume_preserve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_volume_preserve", v)
     }
-    fn get_use_normalized(&self) -> PyResult<bool> {
+    pub fn get_use_normalized(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normalized")?;
         x.extract()
     }
-    fn set_use_normalized(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_normalized(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normalized", v)
     }
-    fn get_lambda_factor(&self) -> PyResult<f32> {
+    pub fn get_lambda_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lambda_factor")?;
         x.extract()
     }
-    fn set_lambda_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_lambda_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lambda_factor", v)
     }
-    fn get_lambda_border(&self) -> PyResult<f32> {
+    pub fn get_lambda_border(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lambda_border")?;
         x.extract()
     }
-    fn set_lambda_border(&self, v: f32) -> PyResult<()> {
+    pub fn set_lambda_border(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lambda_border", v)
     }
-    fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
-    fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }

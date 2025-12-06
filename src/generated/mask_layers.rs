@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for MaskLayers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMaskLayers<'py> for MaskLayers<'py> {}
 impl<'py> MaskLayers<'py> {
-}
-pub trait IsMaskLayers<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<MaskLayer<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<MaskLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&MaskLayer<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&MaskLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: Option<&str>,
     ) -> PyResult<(MaskLayer<'py>)>
@@ -71,7 +68,7 @@ pub trait IsMaskLayers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         layer: &MaskLayer<'py>,
     ) -> PyResult<()>
@@ -83,7 +80,7 @@ pub trait IsMaskLayers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

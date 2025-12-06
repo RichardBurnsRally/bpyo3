@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for ShaderFxFlip<'py> {
     }
 }
 impl<'py> IsShaderFx<'py> for ShaderFxFlip<'py> {}
-impl<'py> IsShaderFxFlip<'py> for ShaderFxFlip<'py> {}
 impl<'py> ShaderFxFlip<'py> {
-}
-pub trait IsShaderFxFlip<'py>: IsShaderFx<'py> {
-    fn get_use_flip_x(&self) -> PyResult<bool> {
+    pub fn get_use_flip_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_x")?;
         x.extract()
     }
-    fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_x", v)
     }
-    fn get_use_flip_y(&self) -> PyResult<bool> {
+    pub fn get_use_flip_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_y")?;
         x.extract()
     }
-    fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_y", v)
     }
 }

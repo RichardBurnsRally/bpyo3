@@ -45,94 +45,91 @@ impl<'py> IntoPyObject<'py> for PointCache<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPointCache<'py> for PointCache<'py> {}
 impl<'py> PointCache<'py> {
-}
-pub trait IsPointCache<'py>: BpyStruct<'py> {
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
-    fn get_frame_step(&self) -> PyResult<i64> {
+    pub fn get_frame_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_step")?;
         x.extract()
     }
-    fn set_frame_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_step", v)
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-    fn set_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("index", v)
     }
-    fn get_is_baked(&self) -> PyResult<bool> {
+    pub fn get_is_baked(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_baked")?;
         x.extract()
     }
-    fn get_is_baking(&self) -> PyResult<bool> {
+    pub fn get_is_baking(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_baking")?;
         x.extract()
     }
-    fn get_use_disk_cache(&self) -> PyResult<bool> {
+    pub fn get_use_disk_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_disk_cache")?;
         x.extract()
     }
-    fn set_use_disk_cache(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_disk_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_disk_cache", v)
     }
-    fn get_is_outdated(&self) -> PyResult<bool> {
+    pub fn get_is_outdated(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_outdated")?;
         x.extract()
     }
-    fn get_is_frame_skip(&self) -> PyResult<bool> {
+    pub fn get_is_frame_skip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_frame_skip")?;
         x.extract()
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_info(&self) -> PyResult<String> {
+    pub fn get_info(&self) -> PyResult<String> {
         let x = self.bound().getattr("info")?;
         x.extract()
     }
-    fn get_use_external(&self) -> PyResult<bool> {
+    pub fn get_use_external(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_external")?;
         x.extract()
     }
-    fn set_use_external(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_external(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_external", v)
     }
-    fn get_use_library_path(&self) -> PyResult<bool> {
+    pub fn get_use_library_path(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_library_path")?;
         x.extract()
     }
-    fn set_use_library_path(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_library_path(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_library_path", v)
     }
-    fn get_point_caches(&self) -> PyResult<PointCaches<'py>> {
+    pub fn get_point_caches(&self) -> PyResult<PointCaches<'py>> {
         let x = self.bound().getattr("point_caches")?;
         x.extract()
     }

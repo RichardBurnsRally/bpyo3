@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for ThemeSpreadsheet<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeSpreadsheet<'py> for ThemeSpreadsheet<'py> {}
 impl<'py> ThemeSpreadsheet<'py> {
-}
-pub trait IsThemeSpreadsheet<'py>: BpyStruct<'py> {
-    fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
+    pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("row_alternate")?;
         x.extract()
     }
-    fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("row_alternate", v)
     }
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }

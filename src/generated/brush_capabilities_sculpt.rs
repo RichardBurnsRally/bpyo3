@@ -45,111 +45,108 @@ impl<'py> IntoPyObject<'py> for BrushCapabilitiesSculpt<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBrushCapabilitiesSculpt<'py> for BrushCapabilitiesSculpt<'py> {}
 impl<'py> BrushCapabilitiesSculpt<'py> {
-}
-pub trait IsBrushCapabilitiesSculpt<'py>: BpyStruct<'py> {
-    fn get_has_accumulate(&self) -> PyResult<bool> {
+    pub fn get_has_accumulate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_accumulate")?;
         x.extract()
     }
-    fn get_has_auto_smooth(&self) -> PyResult<bool> {
+    pub fn get_has_auto_smooth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_auto_smooth")?;
         x.extract()
     }
-    fn get_has_topology_rake(&self) -> PyResult<bool> {
+    pub fn get_has_topology_rake(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_topology_rake")?;
         x.extract()
     }
-    fn get_has_height(&self) -> PyResult<bool> {
+    pub fn get_has_height(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_height")?;
         x.extract()
     }
-    fn get_has_plane_depth(&self) -> PyResult<bool> {
+    pub fn get_has_plane_depth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_plane_depth")?;
         x.extract()
     }
-    fn get_has_plane_height(&self) -> PyResult<bool> {
+    pub fn get_has_plane_height(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_plane_height")?;
         x.extract()
     }
-    fn get_has_jitter(&self) -> PyResult<bool> {
+    pub fn get_has_jitter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_jitter")?;
         x.extract()
     }
-    fn get_has_normal_weight(&self) -> PyResult<bool> {
+    pub fn get_has_normal_weight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_normal_weight")?;
         x.extract()
     }
-    fn get_has_rake_factor(&self) -> PyResult<bool> {
+    pub fn get_has_rake_factor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_rake_factor")?;
         x.extract()
     }
-    fn get_has_persistence(&self) -> PyResult<bool> {
+    pub fn get_has_persistence(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_persistence")?;
         x.extract()
     }
-    fn get_has_pinch_factor(&self) -> PyResult<bool> {
+    pub fn get_has_pinch_factor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_pinch_factor")?;
         x.extract()
     }
-    fn get_has_plane_offset(&self) -> PyResult<bool> {
+    pub fn get_has_plane_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_plane_offset")?;
         x.extract()
     }
-    fn get_has_random_texture_angle(&self) -> PyResult<bool> {
+    pub fn get_has_random_texture_angle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_random_texture_angle")?;
         x.extract()
     }
-    fn get_has_sculpt_plane(&self) -> PyResult<bool> {
+    pub fn get_has_sculpt_plane(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_sculpt_plane")?;
         x.extract()
     }
-    fn get_has_color(&self) -> PyResult<bool> {
+    pub fn get_has_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_color")?;
         x.extract()
     }
-    fn get_has_secondary_color(&self) -> PyResult<bool> {
+    pub fn get_has_secondary_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_secondary_color")?;
         x.extract()
     }
-    fn get_has_smooth_stroke(&self) -> PyResult<bool> {
+    pub fn get_has_smooth_stroke(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_smooth_stroke")?;
         x.extract()
     }
-    fn get_has_space_attenuation(&self) -> PyResult<bool> {
+    pub fn get_has_space_attenuation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_space_attenuation")?;
         x.extract()
     }
-    fn get_has_strength_pressure(&self) -> PyResult<bool> {
+    pub fn get_has_strength_pressure(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_strength_pressure")?;
         x.extract()
     }
-    fn get_has_size_pressure(&self) -> PyResult<bool> {
+    pub fn get_has_size_pressure(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_size_pressure")?;
         x.extract()
     }
-    fn get_has_auto_smooth_pressure(&self) -> PyResult<bool> {
+    pub fn get_has_auto_smooth_pressure(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_auto_smooth_pressure")?;
         x.extract()
     }
-    fn get_has_hardness_pressure(&self) -> PyResult<bool> {
+    pub fn get_has_hardness_pressure(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_hardness_pressure")?;
         x.extract()
     }
-    fn get_has_direction(&self) -> PyResult<bool> {
+    pub fn get_has_direction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_direction")?;
         x.extract()
     }
-    fn get_has_gravity(&self) -> PyResult<bool> {
+    pub fn get_has_gravity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_gravity")?;
         x.extract()
     }
-    fn get_has_tilt(&self) -> PyResult<bool> {
+    pub fn get_has_tilt(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_tilt")?;
         x.extract()
     }
-    fn get_has_dyntopo(&self) -> PyResult<bool> {
+    pub fn get_has_dyntopo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_dyntopo")?;
         x.extract()
     }

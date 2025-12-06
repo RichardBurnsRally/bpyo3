@@ -159,86 +159,83 @@ impl<'py> IntoPyObject<'py> for ShapeKey<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsShapeKey<'py> for ShapeKey<'py> {}
 impl<'py> ShapeKey<'py> {
-}
-pub trait IsShapeKey<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_frame(&self) -> PyResult<f32> {
+    pub fn get_frame(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
-    fn get_value(&self) -> PyResult<f32> {
+    pub fn get_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: f32) -> PyResult<()> {
+    pub fn set_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
-    fn get_interpolation(&self) -> PyResult<ShapeKeyInterpolation> {
+    pub fn get_interpolation(&self) -> PyResult<ShapeKeyInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
-    fn set_interpolation(&self, v: ShapeKeyInterpolation) -> PyResult<()> {
+    pub fn set_interpolation(&self, v: ShapeKeyInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_relative_key(&self) -> PyResult<ShapeKey<'py>> {
+    pub fn get_relative_key(&self) -> PyResult<ShapeKey<'py>> {
         let x = self.bound().getattr("relative_key")?;
         x.extract()
     }
-    fn set_relative_key(&self, v: &ShapeKey<'py>) -> PyResult<()> {
+    pub fn set_relative_key(&self, v: &ShapeKey<'py>) -> PyResult<()> {
         self.bound().setattr("relative_key", v)
     }
-    fn get_mute(&self) -> PyResult<bool> {
+    pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
-    fn set_mute(&self, v: bool) -> PyResult<()> {
+    pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
-    fn get_lock_shape(&self) -> PyResult<bool> {
+    pub fn get_lock_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_shape")?;
         x.extract()
     }
-    fn set_lock_shape(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_shape", v)
     }
-    fn get_slider_min(&self) -> PyResult<f32> {
+    pub fn get_slider_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("slider_min")?;
         x.extract()
     }
-    fn set_slider_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_slider_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("slider_min", v)
     }
-    fn get_slider_max(&self) -> PyResult<f32> {
+    pub fn get_slider_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("slider_max")?;
         x.extract()
     }
-    fn set_slider_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_slider_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("slider_max", v)
     }
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, UnknownType<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, UnknownType<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
-    fn get_points(&self) -> PyResult<BpyPropCollection<'py, ShapeKeyPoint<'py>>> {
+    pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, ShapeKeyPoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
-    fn normals_vertex_get(
+    pub fn normals_vertex_get(
         &self,
     ) -> PyResult<(f32)>
     {
@@ -248,7 +245,7 @@ pub trait IsShapeKey<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("normals_vertex_get", args, None)?;
         Ok(result.extract()?)
     }
-    fn normals_polygon_get(
+    pub fn normals_polygon_get(
         &self,
     ) -> PyResult<(f32)>
     {
@@ -258,7 +255,7 @@ pub trait IsShapeKey<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("normals_polygon_get", args, None)?;
         Ok(result.extract()?)
     }
-    fn normals_split_get(
+    pub fn normals_split_get(
         &self,
     ) -> PyResult<(f32)>
     {

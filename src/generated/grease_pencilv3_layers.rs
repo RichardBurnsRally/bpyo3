@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for GreasePencilv3Layers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGreasePencilv3Layers<'py> for GreasePencilv3Layers<'py> {}
 impl<'py> GreasePencilv3Layers<'py> {
-}
-pub trait IsGreasePencilv3Layers<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<GreasePencilLayer<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<GreasePencilLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&GreasePencilLayer<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&GreasePencilLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         set_active: Option<bool>,
@@ -77,7 +74,7 @@ pub trait IsGreasePencilv3Layers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         layer: &GreasePencilLayer<'py>,
     ) -> PyResult<()>
@@ -89,7 +86,7 @@ pub trait IsGreasePencilv3Layers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn move_(
+    pub fn move_(
         &self,
         layer: &GreasePencilLayer<'py>,
         type_: GreasePencilv3LayersMoveType,
@@ -103,7 +100,7 @@ pub trait IsGreasePencilv3Layers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
-    fn move_top(
+    pub fn move_top(
         &self,
         layer: &GreasePencilLayer<'py>,
     ) -> PyResult<()>
@@ -115,7 +112,7 @@ pub trait IsGreasePencilv3Layers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("move_top", args, None)?;
         Ok(())
     }
-    fn move_bottom(
+    pub fn move_bottom(
         &self,
         layer: &GreasePencilLayer<'py>,
     ) -> PyResult<()>
@@ -127,7 +124,7 @@ pub trait IsGreasePencilv3Layers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("move_bottom", args, None)?;
         Ok(())
     }
-    fn move_to_layer_group(
+    pub fn move_to_layer_group(
         &self,
         layer: &GreasePencilLayer<'py>,
         layer_group: &GreasePencilLayerGroup<'py>,

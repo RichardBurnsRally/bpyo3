@@ -45,23 +45,20 @@ impl<'py> IntoPyObject<'py> for BrushCapabilitiesImagePaint<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBrushCapabilitiesImagePaint<'py> for BrushCapabilitiesImagePaint<'py> {}
 impl<'py> BrushCapabilitiesImagePaint<'py> {
-}
-pub trait IsBrushCapabilitiesImagePaint<'py>: BpyStruct<'py> {
-    fn get_has_accumulate(&self) -> PyResult<bool> {
+    pub fn get_has_accumulate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_accumulate")?;
         x.extract()
     }
-    fn get_has_space_attenuation(&self) -> PyResult<bool> {
+    pub fn get_has_space_attenuation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_space_attenuation")?;
         x.extract()
     }
-    fn get_has_radius(&self) -> PyResult<bool> {
+    pub fn get_has_radius(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_radius")?;
         x.extract()
     }
-    fn get_has_color(&self) -> PyResult<bool> {
+    pub fn get_has_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_color")?;
         x.extract()
     }

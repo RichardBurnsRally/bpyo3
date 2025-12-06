@@ -47,8 +47,5 @@ impl<'py> IntoPyObject<'py> for LightProbePlane<'py> {
 }
 impl<'py> IsLightProbe<'py> for LightProbePlane<'py> {}
 impl<'py> IsID<'py> for LightProbePlane<'py> {}
-impl<'py> IsLightProbePlane<'py> for LightProbePlane<'py> {}
 impl<'py> LightProbePlane<'py> {
-}
-pub trait IsLightProbePlane<'py>: IsLightProbe<'py> {
 }

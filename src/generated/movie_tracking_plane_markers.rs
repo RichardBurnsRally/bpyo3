@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for MovieTrackingPlaneMarkers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingPlaneMarkers<'py> for MovieTrackingPlaneMarkers<'py> {}
 impl<'py> MovieTrackingPlaneMarkers<'py> {
-}
-pub trait IsMovieTrackingPlaneMarkers<'py>: BpyStruct<'py> {
-    fn find_frame(
+    pub fn find_frame(
         &self,
         frame: i64,
         exact: Option<bool>,
@@ -66,7 +63,7 @@ pub trait IsMovieTrackingPlaneMarkers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("find_frame", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn insert_frame(
+    pub fn insert_frame(
         &self,
         frame: i64,
     ) -> PyResult<(MovieTrackingPlaneMarker<'py>)>
@@ -78,7 +75,7 @@ pub trait IsMovieTrackingPlaneMarkers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("insert_frame", args, None)?;
         Ok(result.extract()?)
     }
-    fn delete_frame(
+    pub fn delete_frame(
         &self,
         frame: i64,
     ) -> PyResult<()>

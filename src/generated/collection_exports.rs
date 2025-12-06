@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for CollectionExports<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCollectionExports<'py> for CollectionExports<'py> {}
 impl<'py> CollectionExports<'py> {
-}
-pub trait IsCollectionExports<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         type_: AnnotationLayersActiveNote,
         name: Option<&str>,
@@ -66,7 +63,7 @@ pub trait IsCollectionExports<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         exporter: &CollectionExport<'py>,
     ) -> PyResult<()>
@@ -78,7 +75,7 @@ pub trait IsCollectionExports<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn move_(
+    pub fn move_(
         &self,
         from_index: i64,
         to_index: i64,

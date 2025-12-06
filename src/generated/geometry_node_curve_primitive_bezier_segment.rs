@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {}
-impl<'py> IsGeometryNodeCurvePrimitiveBezierSegment<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {}
 impl<'py> GeometryNodeCurvePrimitiveBezierSegment<'py> {
-}
-pub trait IsGeometryNodeCurvePrimitiveBezierSegment<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveBezierSegmentMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveBezierSegmentMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeCurvePrimitiveBezierSegmentMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeCurvePrimitiveBezierSegmentMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

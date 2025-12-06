@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for FloorConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for FloorConstraint<'py> {}
-impl<'py> IsFloorConstraint<'py> for FloorConstraint<'py> {}
 impl<'py> FloorConstraint<'py> {
-}
-pub trait IsFloorConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_floor_location(&self) -> PyResult<FloorConstraintFloorLocation> {
+    pub fn get_floor_location(&self) -> PyResult<FloorConstraintFloorLocation> {
         let x = self.bound().getattr("floor_location")?;
         x.extract()
     }
-    fn set_floor_location(&self, v: FloorConstraintFloorLocation) -> PyResult<()> {
+    pub fn set_floor_location(&self, v: FloorConstraintFloorLocation) -> PyResult<()> {
         self.bound().setattr("floor_location", v)
     }
-    fn get_use_rotation(&self) -> PyResult<bool> {
+    pub fn get_use_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotation")?;
         x.extract()
     }
-    fn set_use_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotation", v)
     }
-    fn get_offset(&self) -> PyResult<f32> {
+    pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
 }

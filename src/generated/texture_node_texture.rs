@@ -48,26 +48,23 @@ impl<'py> IntoPyObject<'py> for TextureNodeTexture<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeTexture<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeTexture<'py> {}
 impl<'py> IsNode<'py> for TextureNodeTexture<'py> {}
-impl<'py> IsTextureNodeTexture<'py> for TextureNodeTexture<'py> {}
 impl<'py> TextureNodeTexture<'py> {
-}
-pub trait IsTextureNodeTexture<'py>: IsTextureNode<'py> {
-    fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("texture", v)
     }
-    fn get_node_output(&self) -> PyResult<i64> {
+    pub fn get_node_output(&self) -> PyResult<i64> {
         let x = self.bound().getattr("node_output")?;
         x.extract()
     }
-    fn set_node_output(&self, v: i64) -> PyResult<()> {
+    pub fn set_node_output(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("node_output", v)
     }
 }

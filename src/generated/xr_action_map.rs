@@ -96,26 +96,23 @@ impl<'py> IntoPyObject<'py> for XrActionMap<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrActionMap<'py> for XrActionMap<'py> {}
 impl<'py> XrActionMap<'py> {
-}
-pub trait IsXrActionMap<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_actionmap_items(&self) -> PyResult<XrActionMapItems<'py>> {
+    pub fn get_actionmap_items(&self) -> PyResult<XrActionMapItems<'py>> {
         let x = self.bound().getattr("actionmap_items")?;
         x.extract()
     }
-    fn get_selected_item(&self) -> PyResult<i64> {
+    pub fn get_selected_item(&self) -> PyResult<i64> {
         let x = self.bound().getattr("selected_item")?;
         x.extract()
     }
-    fn set_selected_item(&self, v: i64) -> PyResult<()> {
+    pub fn set_selected_item(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("selected_item", v)
     }
 }

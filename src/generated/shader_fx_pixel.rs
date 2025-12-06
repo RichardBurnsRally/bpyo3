@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for ShaderFxPixel<'py> {
     }
 }
 impl<'py> IsShaderFx<'py> for ShaderFxPixel<'py> {}
-impl<'py> IsShaderFxPixel<'py> for ShaderFxPixel<'py> {}
 impl<'py> ShaderFxPixel<'py> {
-}
-pub trait IsShaderFxPixel<'py>: IsShaderFx<'py> {
-    fn get_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_size(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_size(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_use_antialiasing(&self) -> PyResult<bool> {
+    pub fn get_use_antialiasing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_antialiasing")?;
         x.extract()
     }
-    fn set_use_antialiasing(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_antialiasing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_antialiasing", v)
     }
 }

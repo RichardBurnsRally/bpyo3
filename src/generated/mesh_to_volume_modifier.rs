@@ -46,50 +46,47 @@ impl<'py> IntoPyObject<'py> for MeshToVolumeModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for MeshToVolumeModifier<'py> {}
-impl<'py> IsMeshToVolumeModifier<'py> for MeshToVolumeModifier<'py> {}
 impl<'py> MeshToVolumeModifier<'py> {
-}
-pub trait IsMeshToVolumeModifier<'py>: IsModifier<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_resolution_mode(&self) -> PyResult<MeshToVolumeModifierResolutionMode> {
+    pub fn get_resolution_mode(&self) -> PyResult<MeshToVolumeModifierResolutionMode> {
         let x = self.bound().getattr("resolution_mode")?;
         x.extract()
     }
-    fn set_resolution_mode(&self, v: MeshToVolumeModifierResolutionMode) -> PyResult<()> {
+    pub fn set_resolution_mode(&self, v: MeshToVolumeModifierResolutionMode) -> PyResult<()> {
         self.bound().setattr("resolution_mode", v)
     }
-    fn get_voxel_size(&self) -> PyResult<f32> {
+    pub fn get_voxel_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("voxel_size")?;
         x.extract()
     }
-    fn set_voxel_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_voxel_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("voxel_size", v)
     }
-    fn get_voxel_amount(&self) -> PyResult<i64> {
+    pub fn get_voxel_amount(&self) -> PyResult<i64> {
         let x = self.bound().getattr("voxel_amount")?;
         x.extract()
     }
-    fn set_voxel_amount(&self, v: i64) -> PyResult<()> {
+    pub fn set_voxel_amount(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("voxel_amount", v)
     }
-    fn get_interior_band_width(&self) -> PyResult<f32> {
+    pub fn get_interior_band_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("interior_band_width")?;
         x.extract()
     }
-    fn set_interior_band_width(&self, v: f32) -> PyResult<()> {
+    pub fn set_interior_band_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("interior_band_width", v)
     }
-    fn get_density(&self) -> PyResult<f32> {
+    pub fn get_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("density")?;
         x.extract()
     }
-    fn set_density(&self, v: f32) -> PyResult<()> {
+    pub fn set_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("density", v)
     }
 }

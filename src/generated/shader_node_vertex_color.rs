@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeVertexColor<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeVertexColor<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVertexColor<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVertexColor<'py> {}
-impl<'py> IsShaderNodeVertexColor<'py> for ShaderNodeVertexColor<'py> {}
 impl<'py> ShaderNodeVertexColor<'py> {
-}
-pub trait IsShaderNodeVertexColor<'py>: IsShaderNode<'py> {
-    fn get_layer_name(&self) -> PyResult<String> {
+    pub fn get_layer_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("layer_name")?;
         x.extract()
     }
-    fn set_layer_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_layer_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("layer_name", v)
     }
 }

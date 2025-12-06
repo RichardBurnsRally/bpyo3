@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for FunctionNodeReplaceString<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeReplaceString<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeReplaceString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeReplaceString<'py> {}
-impl<'py> IsFunctionNodeReplaceString<'py> for FunctionNodeReplaceString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeReplaceString<'py> {}
 impl<'py> FunctionNodeReplaceString<'py> {
-}
-pub trait IsFunctionNodeReplaceString<'py>: IsFunctionNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeReplaceStringInputNodeSocketString {

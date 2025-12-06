@@ -97,22 +97,19 @@ impl<'py> IntoPyObject<'py> for BlExtDummyGroup<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for BlExtDummyGroup<'py> {}
-impl<'py> IsBlExtDummyGroup<'py> for BlExtDummyGroup<'py> {}
 impl<'py> BlExtDummyGroup<'py> {
-}
-pub trait IsBlExtDummyGroup<'py>: IsPropertyGroup<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_show_tag(&self) -> PyResult<bool> {
+    pub fn get_show_tag(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_tag")?;
         x.extract()
     }
-    fn set_show_tag(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_tag(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_tag", v)
     }
 }

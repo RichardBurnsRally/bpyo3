@@ -46,223 +46,220 @@ impl<'py> IntoPyObject<'py> for SpaceSequenceEditor<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpaceSequenceEditor<'py> {}
-impl<'py> IsSpaceSequenceEditor<'py> for SpaceSequenceEditor<'py> {}
 impl<'py> SpaceSequenceEditor<'py> {
-}
-pub trait IsSpaceSequenceEditor<'py>: IsSpace<'py> {
-    fn get_show_region_tool_header(&self) -> PyResult<bool> {
+    pub fn get_show_region_tool_header(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_tool_header")?;
         x.extract()
     }
-    fn set_show_region_tool_header(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_tool_header(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_tool_header", v)
     }
-    fn get_show_region_footer(&self) -> PyResult<bool> {
+    pub fn get_show_region_footer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_footer")?;
         x.extract()
     }
-    fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_footer", v)
     }
-    fn get_show_region_toolbar(&self) -> PyResult<bool> {
+    pub fn get_show_region_toolbar(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_toolbar")?;
         x.extract()
     }
-    fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_toolbar", v)
     }
-    fn get_show_region_channels(&self) -> PyResult<bool> {
+    pub fn get_show_region_channels(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_channels")?;
         x.extract()
     }
-    fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_channels", v)
     }
-    fn get_show_region_ui(&self) -> PyResult<bool> {
+    pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()
     }
-    fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
-    fn get_show_region_hud(&self) -> PyResult<bool> {
+    pub fn get_show_region_hud(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_hud")?;
         x.extract()
     }
-    fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_hud", v)
     }
-    fn get_view_type(&self) -> PyResult<SpaceSequencerViewTypeItems> {
+    pub fn get_view_type(&self) -> PyResult<SpaceSequencerViewTypeItems> {
         let x = self.bound().getattr("view_type")?;
         x.extract()
     }
-    fn set_view_type(&self, v: SpaceSequencerViewTypeItems) -> PyResult<()> {
+    pub fn set_view_type(&self, v: SpaceSequencerViewTypeItems) -> PyResult<()> {
         self.bound().setattr("view_type", v)
     }
-    fn get_display_mode(&self) -> PyResult<SpaceSequenceEditorDisplayMode> {
+    pub fn get_display_mode(&self) -> PyResult<SpaceSequenceEditorDisplayMode> {
         let x = self.bound().getattr("display_mode")?;
         x.extract()
     }
-    fn set_display_mode(&self, v: SpaceSequenceEditorDisplayMode) -> PyResult<()> {
+    pub fn set_display_mode(&self, v: SpaceSequenceEditorDisplayMode) -> PyResult<()> {
         self.bound().setattr("display_mode", v)
     }
-    fn get_show_frames(&self) -> PyResult<bool> {
+    pub fn get_show_frames(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_frames")?;
         x.extract()
     }
-    fn set_show_frames(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_frames(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_frames", v)
     }
-    fn get_use_marker_sync(&self) -> PyResult<bool> {
+    pub fn get_use_marker_sync(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_marker_sync")?;
         x.extract()
     }
-    fn set_use_marker_sync(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_marker_sync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_marker_sync", v)
     }
-    fn get_show_seconds(&self) -> PyResult<bool> {
+    pub fn get_show_seconds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_seconds")?;
         x.extract()
     }
-    fn set_show_seconds(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_seconds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_seconds", v)
     }
-    fn get_show_markers(&self) -> PyResult<bool> {
+    pub fn get_show_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_markers")?;
         x.extract()
     }
-    fn set_show_markers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_markers", v)
     }
-    fn get_display_channel(&self) -> PyResult<i64> {
+    pub fn get_display_channel(&self) -> PyResult<i64> {
         let x = self.bound().getattr("display_channel")?;
         x.extract()
     }
-    fn set_display_channel(&self, v: i64) -> PyResult<()> {
+    pub fn set_display_channel(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("display_channel", v)
     }
-    fn get_preview_channels(&self) -> PyResult<SpaceSequenceEditorPreviewChannels> {
+    pub fn get_preview_channels(&self) -> PyResult<SpaceSequenceEditorPreviewChannels> {
         let x = self.bound().getattr("preview_channels")?;
         x.extract()
     }
-    fn set_preview_channels(&self, v: SpaceSequenceEditorPreviewChannels) -> PyResult<()> {
+    pub fn set_preview_channels(&self, v: SpaceSequenceEditorPreviewChannels) -> PyResult<()> {
         self.bound().setattr("preview_channels", v)
     }
-    fn get_use_zoom_to_fit(&self) -> PyResult<bool> {
+    pub fn get_use_zoom_to_fit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_zoom_to_fit")?;
         x.extract()
     }
-    fn set_use_zoom_to_fit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_zoom_to_fit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_zoom_to_fit", v)
     }
-    fn get_show_overexposed(&self) -> PyResult<i64> {
+    pub fn get_show_overexposed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("show_overexposed")?;
         x.extract()
     }
-    fn set_show_overexposed(&self, v: i64) -> PyResult<()> {
+    pub fn set_show_overexposed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("show_overexposed", v)
     }
-    fn get_proxy_render_size(&self) -> PyResult<SpaceSequenceEditorProxyRenderSize> {
+    pub fn get_proxy_render_size(&self) -> PyResult<SpaceSequenceEditorProxyRenderSize> {
         let x = self.bound().getattr("proxy_render_size")?;
         x.extract()
     }
-    fn set_proxy_render_size(&self, v: SpaceSequenceEditorProxyRenderSize) -> PyResult<()> {
+    pub fn set_proxy_render_size(&self, v: SpaceSequenceEditorProxyRenderSize) -> PyResult<()> {
         self.bound().setattr("proxy_render_size", v)
     }
-    fn get_use_proxies(&self) -> PyResult<bool> {
+    pub fn get_use_proxies(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxies")?;
         x.extract()
     }
-    fn set_use_proxies(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proxies(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxies", v)
     }
-    fn get_use_clamp_view(&self) -> PyResult<bool> {
+    pub fn get_use_clamp_view(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clamp_view")?;
         x.extract()
     }
-    fn set_use_clamp_view(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_clamp_view(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clamp_view", v)
     }
-    fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
+    pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
         let x = self.bound().getattr("annotation")?;
         x.extract()
     }
-    fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
+    pub fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
         self.bound().setattr("annotation", v)
     }
-    fn get_overlay_frame_type(&self) -> PyResult<SpaceSequenceEditorOverlayFrameType> {
+    pub fn get_overlay_frame_type(&self) -> PyResult<SpaceSequenceEditorOverlayFrameType> {
         let x = self.bound().getattr("overlay_frame_type")?;
         x.extract()
     }
-    fn set_overlay_frame_type(&self, v: SpaceSequenceEditorOverlayFrameType) -> PyResult<()> {
+    pub fn set_overlay_frame_type(&self, v: SpaceSequenceEditorOverlayFrameType) -> PyResult<()> {
         self.bound().setattr("overlay_frame_type", v)
     }
-    fn get_show_transform_preview(&self) -> PyResult<bool> {
+    pub fn get_show_transform_preview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_transform_preview")?;
         x.extract()
     }
-    fn set_show_transform_preview(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_transform_preview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_transform_preview", v)
     }
-    fn get_show_gizmo(&self) -> PyResult<bool> {
+    pub fn get_show_gizmo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo")?;
         x.extract()
     }
-    fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo", v)
     }
-    fn get_show_gizmo_navigate(&self) -> PyResult<bool> {
+    pub fn get_show_gizmo_navigate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo_navigate")?;
         x.extract()
     }
-    fn set_show_gizmo_navigate(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_gizmo_navigate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo_navigate", v)
     }
-    fn get_show_gizmo_context(&self) -> PyResult<bool> {
+    pub fn get_show_gizmo_context(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo_context")?;
         x.extract()
     }
-    fn set_show_gizmo_context(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_gizmo_context(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo_context", v)
     }
-    fn get_show_gizmo_tool(&self) -> PyResult<bool> {
+    pub fn get_show_gizmo_tool(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo_tool")?;
         x.extract()
     }
-    fn set_show_gizmo_tool(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_gizmo_tool(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo_tool", v)
     }
-    fn get_show_overlays(&self) -> PyResult<bool> {
+    pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()
     }
-    fn set_show_overlays(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_overlays", v)
     }
-    fn get_preview_overlay(&self) -> PyResult<SequencerPreviewOverlay<'py>> {
+    pub fn get_preview_overlay(&self) -> PyResult<SequencerPreviewOverlay<'py>> {
         let x = self.bound().getattr("preview_overlay")?;
         x.extract()
     }
-    fn get_timeline_overlay(&self) -> PyResult<SequencerTimelineOverlay<'py>> {
+    pub fn get_timeline_overlay(&self) -> PyResult<SequencerTimelineOverlay<'py>> {
         let x = self.bound().getattr("timeline_overlay")?;
         x.extract()
     }
-    fn get_cache_overlay(&self) -> PyResult<SequencerCacheOverlay<'py>> {
+    pub fn get_cache_overlay(&self) -> PyResult<SequencerCacheOverlay<'py>> {
         let x = self.bound().getattr("cache_overlay")?;
         x.extract()
     }
-    fn get_cursor_location(&self) -> PyResult<[f32; 2]> {
+    pub fn get_cursor_location(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("cursor_location")?;
         x.extract()
     }
-    fn set_cursor_location(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_cursor_location(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("cursor_location", v)
     }
-    fn get_zoom_percentage(&self) -> PyResult<f32> {
+    pub fn get_zoom_percentage(&self) -> PyResult<f32> {
         let x = self.bound().getattr("zoom_percentage")?;
         x.extract()
     }
-    fn set_zoom_percentage(&self, v: f32) -> PyResult<()> {
+    pub fn set_zoom_percentage(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("zoom_percentage", v)
     }
 }

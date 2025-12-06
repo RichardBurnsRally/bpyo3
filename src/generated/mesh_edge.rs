@@ -168,50 +168,47 @@ impl<'py> IntoPyObject<'py> for MeshEdge<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshEdge<'py> for MeshEdge<'py> {}
 impl<'py> MeshEdge<'py> {
-}
-pub trait IsMeshEdge<'py>: BpyStruct<'py> {
-    fn get_vertices(&self) -> PyResult<[i64; 2]> {
+    pub fn get_vertices(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("vertices")?;
         x.extract()
     }
-    fn set_vertices(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_vertices(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("vertices", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
-    fn get_use_seam(&self) -> PyResult<bool> {
+    pub fn get_use_seam(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_seam")?;
         x.extract()
     }
-    fn set_use_seam(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_seam(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_seam", v)
     }
-    fn get_use_edge_sharp(&self) -> PyResult<bool> {
+    pub fn get_use_edge_sharp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_sharp")?;
         x.extract()
     }
-    fn set_use_edge_sharp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_edge_sharp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_sharp", v)
     }
-    fn get_is_loose(&self) -> PyResult<bool> {
+    pub fn get_is_loose(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_loose")?;
         x.extract()
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataImages<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataImages<'py> for BlendDataImages<'py> {}
 impl<'py> BlendDataImages<'py> {
-}
-pub trait IsBlendDataImages<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         width: i64,
@@ -86,7 +83,7 @@ pub trait IsBlendDataImages<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn load(
+    pub fn load(
         &self,
         filepath: &str,
         check_existing: Option<bool>,
@@ -103,7 +100,7 @@ pub trait IsBlendDataImages<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("load", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         image: &Image<'py>,
         do_unlink: Option<bool>,
@@ -128,7 +125,7 @@ pub trait IsBlendDataImages<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

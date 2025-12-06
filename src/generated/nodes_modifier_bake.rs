@@ -145,68 +145,65 @@ impl<'py> IntoPyObject<'py> for NodesModifierBake<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodesModifierBake<'py> for NodesModifierBake<'py> {}
 impl<'py> NodesModifierBake<'py> {
-}
-pub trait IsNodesModifierBake<'py>: BpyStruct<'py> {
-    fn get_directory(&self) -> PyResult<String> {
+    pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()
     }
-    fn set_directory(&self, v: &str) -> PyResult<()> {
+    pub fn set_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("directory", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
-    fn get_use_custom_simulation_frame_range(&self) -> PyResult<bool> {
+    pub fn get_use_custom_simulation_frame_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_simulation_frame_range")?;
         x.extract()
     }
-    fn set_use_custom_simulation_frame_range(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_simulation_frame_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_simulation_frame_range", v)
     }
-    fn get_use_custom_path(&self) -> PyResult<bool> {
+    pub fn get_use_custom_path(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_path")?;
         x.extract()
     }
-    fn set_use_custom_path(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_path(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_path", v)
     }
-    fn get_bake_target(&self) -> PyResult<NodesModifierBakeBakeTarget> {
+    pub fn get_bake_target(&self) -> PyResult<NodesModifierBakeBakeTarget> {
         let x = self.bound().getattr("bake_target")?;
         x.extract()
     }
-    fn set_bake_target(&self, v: NodesModifierBakeBakeTarget) -> PyResult<()> {
+    pub fn set_bake_target(&self, v: NodesModifierBakeBakeTarget) -> PyResult<()> {
         self.bound().setattr("bake_target", v)
     }
-    fn get_bake_mode(&self) -> PyResult<NodesModifierBakeBakeMode> {
+    pub fn get_bake_mode(&self) -> PyResult<NodesModifierBakeBakeMode> {
         let x = self.bound().getattr("bake_mode")?;
         x.extract()
     }
-    fn set_bake_mode(&self, v: NodesModifierBakeBakeMode) -> PyResult<()> {
+    pub fn set_bake_mode(&self, v: NodesModifierBakeBakeMode) -> PyResult<()> {
         self.bound().setattr("bake_mode", v)
     }
-    fn get_bake_id(&self) -> PyResult<i64> {
+    pub fn get_bake_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("bake_id")?;
         x.extract()
     }
-    fn get_node(&self) -> PyResult<SomeNode<'py>> {
+    pub fn get_node(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("node")?;
         x.extract()
     }
-    fn get_data_blocks(&self) -> PyResult<NodesModifierBakeDataBlocks<'py>> {
+    pub fn get_data_blocks(&self) -> PyResult<NodesModifierBakeDataBlocks<'py>> {
         let x = self.bound().getattr("data_blocks")?;
         x.extract()
     }

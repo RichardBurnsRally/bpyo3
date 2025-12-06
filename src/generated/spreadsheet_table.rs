@@ -76,15 +76,12 @@ impl<'py> IntoPyObject<'py> for SpreadsheetTable<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpreadsheetTable<'py> for SpreadsheetTable<'py> {}
 impl<'py> SpreadsheetTable<'py> {
-}
-pub trait IsSpreadsheetTable<'py>: BpyStruct<'py> {
-    fn get_id(&self) -> PyResult<SomeSpreadsheetTableID<'py>> {
+    pub fn get_id(&self) -> PyResult<SpreadsheetTableID<'py>> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    fn get_columns(&self) -> PyResult<BpyPropCollection<'py, SpreadsheetColumn<'py>>> {
+    pub fn get_columns(&self) -> PyResult<BpyPropCollection<'py, SpreadsheetColumn<'py>>> {
         let x = self.bound().getattr("columns")?;
         x.extract()
     }

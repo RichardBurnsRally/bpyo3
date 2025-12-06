@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeDisplacement<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeDisplacement<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeDisplacement<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeDisplacement<'py> {}
-impl<'py> IsShaderNodeDisplacement<'py> for ShaderNodeDisplacement<'py> {}
 impl<'py> ShaderNodeDisplacement<'py> {
-}
-pub trait IsShaderNodeDisplacement<'py>: IsShaderNode<'py> {
-    fn get_space(&self) -> PyResult<ShaderNodeDisplacementSpace> {
+    pub fn get_space(&self) -> PyResult<ShaderNodeDisplacementSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn set_space(&self, v: ShaderNodeDisplacementSpace) -> PyResult<()> {
+    pub fn set_space(&self, v: ShaderNodeDisplacementSpace) -> PyResult<()> {
         self.bound().setattr("space", v)
     }
 }

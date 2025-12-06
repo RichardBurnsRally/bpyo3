@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ViewerPath<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsViewerPath<'py> for ViewerPath<'py> {}
 impl<'py> ViewerPath<'py> {
-}
-pub trait IsViewerPath<'py>: BpyStruct<'py> {
-    fn get_path(&self) -> PyResult<BpyPropCollection<'py, SomeViewerPathElem<'py>>> {
+    pub fn get_path(&self) -> PyResult<BpyPropCollection<'py, SomeViewerPathElem<'py>>> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }

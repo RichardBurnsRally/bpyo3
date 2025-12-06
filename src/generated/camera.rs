@@ -729,420 +729,417 @@ impl<'py> IntoPyObject<'py> for Camera<'py> {
     }
 }
 impl<'py> IsID<'py> for Camera<'py> {}
-impl<'py> IsCamera<'py> for Camera<'py> {}
 impl<'py> Camera<'py> {
-}
-pub trait IsCamera<'py>: IsID<'py> {
-    fn get_type(&self) -> PyResult<CameraType> {
+    pub fn get_type(&self) -> PyResult<CameraType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: CameraType) -> PyResult<()> {
+    pub fn set_type(&self, v: CameraType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_sensor_fit(&self) -> PyResult<CameraSensorFit> {
+    pub fn get_sensor_fit(&self) -> PyResult<CameraSensorFit> {
         let x = self.bound().getattr("sensor_fit")?;
         x.extract()
     }
-    fn set_sensor_fit(&self, v: CameraSensorFit) -> PyResult<()> {
+    pub fn set_sensor_fit(&self, v: CameraSensorFit) -> PyResult<()> {
         self.bound().setattr("sensor_fit", v)
     }
-    fn get_passepartout_alpha(&self) -> PyResult<f32> {
+    pub fn get_passepartout_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("passepartout_alpha")?;
         x.extract()
     }
-    fn set_passepartout_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_passepartout_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("passepartout_alpha", v)
     }
-    fn get_angle_x(&self) -> PyResult<f32> {
+    pub fn get_angle_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_x")?;
         x.extract()
     }
-    fn set_angle_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_x", v)
     }
-    fn get_angle_y(&self) -> PyResult<f32> {
+    pub fn get_angle_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_y")?;
         x.extract()
     }
-    fn set_angle_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_y", v)
     }
-    fn get_angle(&self) -> PyResult<f32> {
+    pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
-    fn set_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
-    fn get_clip_start(&self) -> PyResult<f32> {
+    pub fn get_clip_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_start")?;
         x.extract()
     }
-    fn set_clip_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_clip_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_start", v)
     }
-    fn get_clip_end(&self) -> PyResult<f32> {
+    pub fn get_clip_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_end")?;
         x.extract()
     }
-    fn set_clip_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_clip_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_end", v)
     }
-    fn get_lens(&self) -> PyResult<f32> {
+    pub fn get_lens(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lens")?;
         x.extract()
     }
-    fn set_lens(&self, v: f32) -> PyResult<()> {
+    pub fn set_lens(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lens", v)
     }
-    fn get_sensor_width(&self) -> PyResult<f32> {
+    pub fn get_sensor_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sensor_width")?;
         x.extract()
     }
-    fn set_sensor_width(&self, v: f32) -> PyResult<()> {
+    pub fn set_sensor_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sensor_width", v)
     }
-    fn get_sensor_height(&self) -> PyResult<f32> {
+    pub fn get_sensor_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sensor_height")?;
         x.extract()
     }
-    fn set_sensor_height(&self, v: f32) -> PyResult<()> {
+    pub fn set_sensor_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sensor_height", v)
     }
-    fn get_ortho_scale(&self) -> PyResult<f32> {
+    pub fn get_ortho_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ortho_scale")?;
         x.extract()
     }
-    fn set_ortho_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_ortho_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ortho_scale", v)
     }
-    fn get_display_size(&self) -> PyResult<f32> {
+    pub fn get_display_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("display_size")?;
         x.extract()
     }
-    fn set_display_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_display_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("display_size", v)
     }
-    fn get_shift_x(&self) -> PyResult<f32> {
+    pub fn get_shift_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shift_x")?;
         x.extract()
     }
-    fn set_shift_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_shift_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shift_x", v)
     }
-    fn get_shift_y(&self) -> PyResult<f32> {
+    pub fn get_shift_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shift_y")?;
         x.extract()
     }
-    fn set_shift_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_shift_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shift_y", v)
     }
-    fn get_stereo(&self) -> PyResult<CameraStereoData<'py>> {
+    pub fn get_stereo(&self) -> PyResult<CameraStereoData<'py>> {
         let x = self.bound().getattr("stereo")?;
         x.extract()
     }
-    fn get_show_limits(&self) -> PyResult<bool> {
+    pub fn get_show_limits(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_limits")?;
         x.extract()
     }
-    fn set_show_limits(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_limits(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_limits", v)
     }
-    fn get_show_mist(&self) -> PyResult<bool> {
+    pub fn get_show_mist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_mist")?;
         x.extract()
     }
-    fn set_show_mist(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_mist(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_mist", v)
     }
-    fn get_show_passepartout(&self) -> PyResult<bool> {
+    pub fn get_show_passepartout(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_passepartout")?;
         x.extract()
     }
-    fn set_show_passepartout(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_passepartout(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_passepartout", v)
     }
-    fn get_show_safe_areas(&self) -> PyResult<bool> {
+    pub fn get_show_safe_areas(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_safe_areas")?;
         x.extract()
     }
-    fn set_show_safe_areas(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_safe_areas(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_safe_areas", v)
     }
-    fn get_show_safe_center(&self) -> PyResult<bool> {
+    pub fn get_show_safe_center(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_safe_center")?;
         x.extract()
     }
-    fn set_show_safe_center(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_safe_center(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_safe_center", v)
     }
-    fn get_show_name(&self) -> PyResult<bool> {
+    pub fn get_show_name(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_name")?;
         x.extract()
     }
-    fn set_show_name(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_name(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_name", v)
     }
-    fn get_show_sensor(&self) -> PyResult<bool> {
+    pub fn get_show_sensor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_sensor")?;
         x.extract()
     }
-    fn set_show_sensor(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_sensor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_sensor", v)
     }
-    fn get_show_background_images(&self) -> PyResult<bool> {
+    pub fn get_show_background_images(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_background_images")?;
         x.extract()
     }
-    fn set_show_background_images(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_background_images(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_background_images", v)
     }
-    fn get_lens_unit(&self) -> PyResult<CameraLensUnit> {
+    pub fn get_lens_unit(&self) -> PyResult<CameraLensUnit> {
         let x = self.bound().getattr("lens_unit")?;
         x.extract()
     }
-    fn set_lens_unit(&self, v: CameraLensUnit) -> PyResult<()> {
+    pub fn set_lens_unit(&self, v: CameraLensUnit) -> PyResult<()> {
         self.bound().setattr("lens_unit", v)
     }
-    fn get_composition_guide_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_composition_guide_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("composition_guide_color")?;
         x.extract()
     }
-    fn set_composition_guide_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_composition_guide_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("composition_guide_color", v)
     }
-    fn get_show_composition_center(&self) -> PyResult<bool> {
+    pub fn get_show_composition_center(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_center")?;
         x.extract()
     }
-    fn set_show_composition_center(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_composition_center(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_center", v)
     }
-    fn get_show_composition_center_diagonal(&self) -> PyResult<bool> {
+    pub fn get_show_composition_center_diagonal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_center_diagonal")?;
         x.extract()
     }
-    fn set_show_composition_center_diagonal(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_composition_center_diagonal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_center_diagonal", v)
     }
-    fn get_show_composition_thirds(&self) -> PyResult<bool> {
+    pub fn get_show_composition_thirds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_thirds")?;
         x.extract()
     }
-    fn set_show_composition_thirds(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_composition_thirds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_thirds", v)
     }
-    fn get_show_composition_golden(&self) -> PyResult<bool> {
+    pub fn get_show_composition_golden(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_golden")?;
         x.extract()
     }
-    fn set_show_composition_golden(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_composition_golden(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_golden", v)
     }
-    fn get_show_composition_golden_tria_a(&self) -> PyResult<bool> {
+    pub fn get_show_composition_golden_tria_a(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_golden_tria_a")?;
         x.extract()
     }
-    fn set_show_composition_golden_tria_a(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_composition_golden_tria_a(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_golden_tria_a", v)
     }
-    fn get_show_composition_golden_tria_b(&self) -> PyResult<bool> {
+    pub fn get_show_composition_golden_tria_b(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_golden_tria_b")?;
         x.extract()
     }
-    fn set_show_composition_golden_tria_b(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_composition_golden_tria_b(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_golden_tria_b", v)
     }
-    fn get_show_composition_harmony_tri_a(&self) -> PyResult<bool> {
+    pub fn get_show_composition_harmony_tri_a(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_harmony_tri_a")?;
         x.extract()
     }
-    fn set_show_composition_harmony_tri_a(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_composition_harmony_tri_a(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_harmony_tri_a", v)
     }
-    fn get_show_composition_harmony_tri_b(&self) -> PyResult<bool> {
+    pub fn get_show_composition_harmony_tri_b(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_harmony_tri_b")?;
         x.extract()
     }
-    fn set_show_composition_harmony_tri_b(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_composition_harmony_tri_b(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_harmony_tri_b", v)
     }
-    fn get_panorama_type(&self) -> PyResult<CameraPanoramaType> {
+    pub fn get_panorama_type(&self) -> PyResult<CameraPanoramaType> {
         let x = self.bound().getattr("panorama_type")?;
         x.extract()
     }
-    fn set_panorama_type(&self, v: CameraPanoramaType) -> PyResult<()> {
+    pub fn set_panorama_type(&self, v: CameraPanoramaType) -> PyResult<()> {
         self.bound().setattr("panorama_type", v)
     }
-    fn get_fisheye_fov(&self) -> PyResult<f32> {
+    pub fn get_fisheye_fov(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_fov")?;
         x.extract()
     }
-    fn set_fisheye_fov(&self, v: f32) -> PyResult<()> {
+    pub fn set_fisheye_fov(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_fov", v)
     }
-    fn get_fisheye_lens(&self) -> PyResult<f32> {
+    pub fn get_fisheye_lens(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_lens")?;
         x.extract()
     }
-    fn set_fisheye_lens(&self, v: f32) -> PyResult<()> {
+    pub fn set_fisheye_lens(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_lens", v)
     }
-    fn get_latitude_min(&self) -> PyResult<f32> {
+    pub fn get_latitude_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("latitude_min")?;
         x.extract()
     }
-    fn set_latitude_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_latitude_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("latitude_min", v)
     }
-    fn get_latitude_max(&self) -> PyResult<f32> {
+    pub fn get_latitude_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("latitude_max")?;
         x.extract()
     }
-    fn set_latitude_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_latitude_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("latitude_max", v)
     }
-    fn get_longitude_min(&self) -> PyResult<f32> {
+    pub fn get_longitude_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("longitude_min")?;
         x.extract()
     }
-    fn set_longitude_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_longitude_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("longitude_min", v)
     }
-    fn get_longitude_max(&self) -> PyResult<f32> {
+    pub fn get_longitude_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("longitude_max")?;
         x.extract()
     }
-    fn set_longitude_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_longitude_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("longitude_max", v)
     }
-    fn get_fisheye_polynomial_k0(&self) -> PyResult<f32> {
+    pub fn get_fisheye_polynomial_k0(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k0")?;
         x.extract()
     }
-    fn set_fisheye_polynomial_k0(&self, v: f32) -> PyResult<()> {
+    pub fn set_fisheye_polynomial_k0(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k0", v)
     }
-    fn get_fisheye_polynomial_k1(&self) -> PyResult<f32> {
+    pub fn get_fisheye_polynomial_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k1")?;
         x.extract()
     }
-    fn set_fisheye_polynomial_k1(&self, v: f32) -> PyResult<()> {
+    pub fn set_fisheye_polynomial_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k1", v)
     }
-    fn get_fisheye_polynomial_k2(&self) -> PyResult<f32> {
+    pub fn get_fisheye_polynomial_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k2")?;
         x.extract()
     }
-    fn set_fisheye_polynomial_k2(&self, v: f32) -> PyResult<()> {
+    pub fn set_fisheye_polynomial_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k2", v)
     }
-    fn get_fisheye_polynomial_k3(&self) -> PyResult<f32> {
+    pub fn get_fisheye_polynomial_k3(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k3")?;
         x.extract()
     }
-    fn set_fisheye_polynomial_k3(&self, v: f32) -> PyResult<()> {
+    pub fn set_fisheye_polynomial_k3(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k3", v)
     }
-    fn get_fisheye_polynomial_k4(&self) -> PyResult<f32> {
+    pub fn get_fisheye_polynomial_k4(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k4")?;
         x.extract()
     }
-    fn set_fisheye_polynomial_k4(&self, v: f32) -> PyResult<()> {
+    pub fn set_fisheye_polynomial_k4(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k4", v)
     }
-    fn get_central_cylindrical_range_u_min(&self) -> PyResult<f32> {
+    pub fn get_central_cylindrical_range_u_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_range_u_min")?;
         x.extract()
     }
-    fn set_central_cylindrical_range_u_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_central_cylindrical_range_u_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_range_u_min", v)
     }
-    fn get_central_cylindrical_range_u_max(&self) -> PyResult<f32> {
+    pub fn get_central_cylindrical_range_u_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_range_u_max")?;
         x.extract()
     }
-    fn set_central_cylindrical_range_u_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_central_cylindrical_range_u_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_range_u_max", v)
     }
-    fn get_central_cylindrical_range_v_min(&self) -> PyResult<f32> {
+    pub fn get_central_cylindrical_range_v_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_range_v_min")?;
         x.extract()
     }
-    fn set_central_cylindrical_range_v_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_central_cylindrical_range_v_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_range_v_min", v)
     }
-    fn get_central_cylindrical_range_v_max(&self) -> PyResult<f32> {
+    pub fn get_central_cylindrical_range_v_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_range_v_max")?;
         x.extract()
     }
-    fn set_central_cylindrical_range_v_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_central_cylindrical_range_v_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_range_v_max", v)
     }
-    fn get_central_cylindrical_radius(&self) -> PyResult<f32> {
+    pub fn get_central_cylindrical_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_radius")?;
         x.extract()
     }
-    fn set_central_cylindrical_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_central_cylindrical_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_radius", v)
     }
-    fn get_custom_filepath(&self) -> PyResult<String> {
+    pub fn get_custom_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("custom_filepath")?;
         x.extract()
     }
-    fn set_custom_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_custom_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("custom_filepath", v)
     }
-    fn get_custom_shader(&self) -> PyResult<Option<Text<'py>>> {
+    pub fn get_custom_shader(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("custom_shader")?;
         x.extract()
     }
-    fn set_custom_shader(&self, v: Option<&Text<'py>>) -> PyResult<()> {
+    pub fn set_custom_shader(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("custom_shader", v)
     }
-    fn get_custom_mode(&self) -> PyResult<CameraCustomMode> {
+    pub fn get_custom_mode(&self) -> PyResult<CameraCustomMode> {
         let x = self.bound().getattr("custom_mode")?;
         x.extract()
     }
-    fn set_custom_mode(&self, v: CameraCustomMode) -> PyResult<()> {
+    pub fn set_custom_mode(&self, v: CameraCustomMode) -> PyResult<()> {
         self.bound().setattr("custom_mode", v)
     }
-    fn get_custom_bytecode(&self) -> PyResult<String> {
+    pub fn get_custom_bytecode(&self) -> PyResult<String> {
         let x = self.bound().getattr("custom_bytecode")?;
         x.extract()
     }
-    fn set_custom_bytecode(&self, v: &str) -> PyResult<()> {
+    pub fn set_custom_bytecode(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("custom_bytecode", v)
     }
-    fn get_custom_bytecode_hash(&self) -> PyResult<String> {
+    pub fn get_custom_bytecode_hash(&self) -> PyResult<String> {
         let x = self.bound().getattr("custom_bytecode_hash")?;
         x.extract()
     }
-    fn set_custom_bytecode_hash(&self, v: &str) -> PyResult<()> {
+    pub fn set_custom_bytecode_hash(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("custom_bytecode_hash", v)
     }
-    fn get_dof(&self) -> PyResult<CameraDOFSettings<'py>> {
+    pub fn get_dof(&self) -> PyResult<CameraDOFSettings<'py>> {
         let x = self.bound().getattr("dof")?;
         x.extract()
     }
-    fn get_background_images(&self) -> PyResult<CameraBackgroundImages<'py>> {
+    pub fn get_background_images(&self) -> PyResult<CameraBackgroundImages<'py>> {
         let x = self.bound().getattr("background_images")?;
         x.extract()
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn get_cycles_custom(&self) -> PyResult<CyclesCustomCameraSettings<'py>> {
+    pub fn get_cycles_custom(&self) -> PyResult<CyclesCustomCameraSettings<'py>> {
         let x = self.bound().getattr("cycles_custom")?;
         x.extract()
     }
-    fn get_rbr_camera_settings(&self) -> PyResult<RBRCameraSettings<'py>> {
+    pub fn get_rbr_camera_settings(&self) -> PyResult<RBRCameraSettings<'py>> {
         let x = self.bound().getattr("rbr_camera_settings")?;
         x.extract()
     }
-    fn view_frame(
+    pub fn view_frame(
         &self,
         scene: Option<&Scene<'py>>,
     ) -> PyResult<([f32; 3], [f32; 3], [f32; 3], [f32; 3])>

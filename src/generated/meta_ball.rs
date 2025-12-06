@@ -178,80 +178,77 @@ impl<'py> IntoPyObject<'py> for MetaBall<'py> {
     }
 }
 impl<'py> IsID<'py> for MetaBall<'py> {}
-impl<'py> IsMetaBall<'py> for MetaBall<'py> {}
 impl<'py> MetaBall<'py> {
-}
-pub trait IsMetaBall<'py>: IsID<'py> {
-    fn get_elements(&self) -> PyResult<MetaBallElements<'py>> {
+    pub fn get_elements(&self) -> PyResult<MetaBallElements<'py>> {
         let x = self.bound().getattr("elements")?;
         x.extract()
     }
-    fn get_update_method(&self) -> PyResult<MetaBallUpdateMethod> {
+    pub fn get_update_method(&self) -> PyResult<MetaBallUpdateMethod> {
         let x = self.bound().getattr("update_method")?;
         x.extract()
     }
-    fn set_update_method(&self, v: MetaBallUpdateMethod) -> PyResult<()> {
+    pub fn set_update_method(&self, v: MetaBallUpdateMethod) -> PyResult<()> {
         self.bound().setattr("update_method", v)
     }
-    fn get_resolution(&self) -> PyResult<f32> {
+    pub fn get_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("resolution")?;
         x.extract()
     }
-    fn set_resolution(&self, v: f32) -> PyResult<()> {
+    pub fn set_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("resolution", v)
     }
-    fn get_render_resolution(&self) -> PyResult<f32> {
+    pub fn get_render_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("render_resolution")?;
         x.extract()
     }
-    fn set_render_resolution(&self, v: f32) -> PyResult<()> {
+    pub fn set_render_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("render_resolution", v)
     }
-    fn get_threshold(&self) -> PyResult<f32> {
+    pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
-    fn set_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
-    fn get_use_auto_texspace(&self) -> PyResult<bool> {
+    pub fn get_use_auto_texspace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_texspace")?;
         x.extract()
     }
-    fn set_use_auto_texspace(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_texspace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_texspace", v)
     }
-    fn get_texspace_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_texspace_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("texspace_location")?;
         x.extract()
     }
-    fn set_texspace_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_texspace_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("texspace_location", v)
     }
-    fn get_texspace_size(&self) -> PyResult<[f32; 3]> {
+    pub fn get_texspace_size(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("texspace_size")?;
         x.extract()
     }
-    fn set_texspace_size(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_texspace_size(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("texspace_size", v)
     }
-    fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
+    pub fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
-    fn get_is_editmode(&self) -> PyResult<bool> {
+    pub fn get_is_editmode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editmode")?;
         x.extract()
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn get_cycles(&self) -> PyResult<CyclesMeshSettings<'py>> {
+    pub fn get_cycles(&self) -> PyResult<CyclesMeshSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         x.extract()
     }
-    fn transform(
+    pub fn transform(
         &self,
         matrix: [[f32; 4]; 4],
     ) -> PyResult<()>
@@ -263,7 +260,7 @@ pub trait IsMetaBall<'py>: IsID<'py> {
         let result = self.bound().call_method("transform", args, None)?;
         Ok(())
     }
-    fn update_gpu_tag(
+    pub fn update_gpu_tag(
         &self,
     ) -> PyResult<()>
     {

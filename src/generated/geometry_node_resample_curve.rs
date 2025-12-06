@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeResampleCurve<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeResampleCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeResampleCurve<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeResampleCurve<'py> {}
-impl<'py> IsGeometryNodeResampleCurve<'py> for GeometryNodeResampleCurve<'py> {}
 impl<'py> GeometryNodeResampleCurve<'py> {
-}
-pub trait IsGeometryNodeResampleCurve<'py>: IsGeometryNode<'py> {
-    fn get_keep_last_segment(&self) -> PyResult<bool> {
+    pub fn get_keep_last_segment(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep_last_segment")?;
         x.extract()
     }
-    fn set_keep_last_segment(&self, v: bool) -> PyResult<()> {
+    pub fn set_keep_last_segment(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("keep_last_segment", v)
     }
 }

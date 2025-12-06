@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeWavelength<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeWavelength<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeWavelength<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeWavelength<'py> {}
-impl<'py> IsShaderNodeWavelength<'py> for ShaderNodeWavelength<'py> {}
 impl<'py> ShaderNodeWavelength<'py> {
-}
-pub trait IsShaderNodeWavelength<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeWavelengthInputNodeSocketFloatWavelength {

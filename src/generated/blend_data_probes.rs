@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataProbes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataProbes<'py> for BlendDataProbes<'py> {}
 impl<'py> BlendDataProbes<'py> {
-}
-pub trait IsBlendDataProbes<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         type_: LightprobesTypeItems,
@@ -63,7 +60,7 @@ pub trait IsBlendDataProbes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         lightprobe: &T0,
         do_unlink: Option<bool>,
@@ -91,7 +88,7 @@ pub trait IsBlendDataProbes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

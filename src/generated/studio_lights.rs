@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for StudioLights<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStudioLights<'py> for StudioLights<'py> {}
 impl<'py> StudioLights<'py> {
-}
-pub trait IsStudioLights<'py>: BpyStruct<'py> {
-    fn load(
+    pub fn load(
         &self,
         path: &str,
         type_: StudioLightsLoadType,
@@ -63,7 +60,7 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("load", args, None)?;
         Ok(result.extract()?)
     }
-    fn new(
+    pub fn new(
         &self,
         path: &str,
     ) -> PyResult<(StudioLight<'py>)>
@@ -75,7 +72,7 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         studio_light: &StudioLight<'py>,
     ) -> PyResult<()>
@@ -87,7 +84,7 @@ pub trait IsStudioLights<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn refresh(
+    pub fn refresh(
         &self,
     ) -> PyResult<()>
     {

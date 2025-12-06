@@ -76,15 +76,12 @@ impl<'py> IntoPyObject<'py> for TextLine<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTextLine<'py> for TextLine<'py> {}
 impl<'py> TextLine<'py> {
-}
-pub trait IsTextLine<'py>: BpyStruct<'py> {
-    fn get_body(&self) -> PyResult<String> {
+    pub fn get_body(&self) -> PyResult<String> {
         let x = self.bound().getattr("body")?;
         x.extract()
     }
-    fn set_body(&self, v: &str) -> PyResult<()> {
+    pub fn set_body(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("body", v)
     }
 }

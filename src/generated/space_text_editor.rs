@@ -46,148 +46,145 @@ impl<'py> IntoPyObject<'py> for SpaceTextEditor<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpaceTextEditor<'py> {}
-impl<'py> IsSpaceTextEditor<'py> for SpaceTextEditor<'py> {}
 impl<'py> SpaceTextEditor<'py> {
-}
-pub trait IsSpaceTextEditor<'py>: IsSpace<'py> {
-    fn get_show_region_footer(&self) -> PyResult<bool> {
+    pub fn get_show_region_footer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_footer")?;
         x.extract()
     }
-    fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_footer", v)
     }
-    fn get_show_region_ui(&self) -> PyResult<bool> {
+    pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()
     }
-    fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
-    fn get_text(&self) -> PyResult<Option<Text<'py>>> {
+    pub fn get_text(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("text")?;
         x.extract()
     }
-    fn set_text(&self, v: Option<&Text<'py>>) -> PyResult<()> {
+    pub fn set_text(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("text", v)
     }
-    fn get_show_word_wrap(&self) -> PyResult<bool> {
+    pub fn get_show_word_wrap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_word_wrap")?;
         x.extract()
     }
-    fn set_show_word_wrap(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_word_wrap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_word_wrap", v)
     }
-    fn get_show_line_numbers(&self) -> PyResult<bool> {
+    pub fn get_show_line_numbers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_line_numbers")?;
         x.extract()
     }
-    fn set_show_line_numbers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_line_numbers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_line_numbers", v)
     }
-    fn get_show_syntax_highlight(&self) -> PyResult<bool> {
+    pub fn get_show_syntax_highlight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_syntax_highlight")?;
         x.extract()
     }
-    fn set_show_syntax_highlight(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_syntax_highlight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_syntax_highlight", v)
     }
-    fn get_show_line_highlight(&self) -> PyResult<bool> {
+    pub fn get_show_line_highlight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_line_highlight")?;
         x.extract()
     }
-    fn set_show_line_highlight(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_line_highlight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_line_highlight", v)
     }
-    fn get_tab_width(&self) -> PyResult<i64> {
+    pub fn get_tab_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("tab_width")?;
         x.extract()
     }
-    fn set_tab_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_tab_width(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("tab_width", v)
     }
-    fn get_font_size(&self) -> PyResult<i64> {
+    pub fn get_font_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("font_size")?;
         x.extract()
     }
-    fn set_font_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_font_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("font_size", v)
     }
-    fn get_show_margin(&self) -> PyResult<bool> {
+    pub fn get_show_margin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_margin")?;
         x.extract()
     }
-    fn set_show_margin(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_margin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_margin", v)
     }
-    fn get_margin_column(&self) -> PyResult<i64> {
+    pub fn get_margin_column(&self) -> PyResult<i64> {
         let x = self.bound().getattr("margin_column")?;
         x.extract()
     }
-    fn set_margin_column(&self, v: i64) -> PyResult<()> {
+    pub fn set_margin_column(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("margin_column", v)
     }
-    fn get_top(&self) -> PyResult<i64> {
+    pub fn get_top(&self) -> PyResult<i64> {
         let x = self.bound().getattr("top")?;
         x.extract()
     }
-    fn set_top(&self, v: i64) -> PyResult<()> {
+    pub fn set_top(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("top", v)
     }
-    fn get_visible_lines(&self) -> PyResult<i64> {
+    pub fn get_visible_lines(&self) -> PyResult<i64> {
         let x = self.bound().getattr("visible_lines")?;
         x.extract()
     }
-    fn get_use_overwrite(&self) -> PyResult<bool> {
+    pub fn get_use_overwrite(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_overwrite")?;
         x.extract()
     }
-    fn set_use_overwrite(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_overwrite(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_overwrite", v)
     }
-    fn get_use_live_edit(&self) -> PyResult<bool> {
+    pub fn get_use_live_edit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_live_edit")?;
         x.extract()
     }
-    fn set_use_live_edit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_live_edit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_live_edit", v)
     }
-    fn get_use_find_all(&self) -> PyResult<bool> {
+    pub fn get_use_find_all(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_find_all")?;
         x.extract()
     }
-    fn set_use_find_all(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_find_all(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_find_all", v)
     }
-    fn get_use_find_wrap(&self) -> PyResult<bool> {
+    pub fn get_use_find_wrap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_find_wrap")?;
         x.extract()
     }
-    fn set_use_find_wrap(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_find_wrap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_find_wrap", v)
     }
-    fn get_use_match_case(&self) -> PyResult<bool> {
+    pub fn get_use_match_case(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_match_case")?;
         x.extract()
     }
-    fn set_use_match_case(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_match_case(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_match_case", v)
     }
-    fn get_find_text(&self) -> PyResult<String> {
+    pub fn get_find_text(&self) -> PyResult<String> {
         let x = self.bound().getattr("find_text")?;
         x.extract()
     }
-    fn set_find_text(&self, v: &str) -> PyResult<()> {
+    pub fn set_find_text(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("find_text", v)
     }
-    fn get_replace_text(&self) -> PyResult<String> {
+    pub fn get_replace_text(&self) -> PyResult<String> {
         let x = self.bound().getattr("replace_text")?;
         x.extract()
     }
-    fn set_replace_text(&self, v: &str) -> PyResult<()> {
+    pub fn set_replace_text(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("replace_text", v)
     }
-    fn is_syntax_highlight_supported(
+    pub fn is_syntax_highlight_supported(
         &self,
     ) -> PyResult<(bool)>
     {
@@ -197,7 +194,7 @@ pub trait IsSpaceTextEditor<'py>: IsSpace<'py> {
         let result = self.bound().call_method("is_syntax_highlight_supported", args, None)?;
         Ok(result.extract()?)
     }
-    fn region_location_from_cursor(
+    pub fn region_location_from_cursor(
         &self,
         line: i64,
         column: i64,

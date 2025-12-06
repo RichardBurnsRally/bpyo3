@@ -96,29 +96,26 @@ impl<'py> IntoPyObject<'py> for ConsoleLine<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsConsoleLine<'py> for ConsoleLine<'py> {}
 impl<'py> ConsoleLine<'py> {
-}
-pub trait IsConsoleLine<'py>: BpyStruct<'py> {
-    fn get_body(&self) -> PyResult<String> {
+    pub fn get_body(&self) -> PyResult<String> {
         let x = self.bound().getattr("body")?;
         x.extract()
     }
-    fn set_body(&self, v: &str) -> PyResult<()> {
+    pub fn set_body(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("body", v)
     }
-    fn get_current_character(&self) -> PyResult<i64> {
+    pub fn get_current_character(&self) -> PyResult<i64> {
         let x = self.bound().getattr("current_character")?;
         x.extract()
     }
-    fn set_current_character(&self, v: i64) -> PyResult<()> {
+    pub fn set_current_character(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("current_character", v)
     }
-    fn get_type(&self) -> PyResult<ConsoleLineType> {
+    pub fn get_type(&self) -> PyResult<ConsoleLineType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: ConsoleLineType) -> PyResult<()> {
+    pub fn set_type(&self, v: ConsoleLineType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
 }

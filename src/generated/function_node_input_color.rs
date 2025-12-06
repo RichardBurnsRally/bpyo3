@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeInputColor<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeInputColor<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeInputColor<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputColor<'py> {}
-impl<'py> IsFunctionNodeInputColor<'py> for FunctionNodeInputColor<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputColor<'py> {}
 impl<'py> FunctionNodeInputColor<'py> {
-}
-pub trait IsFunctionNodeInputColor<'py>: IsFunctionNode<'py> {
-    fn get_value(&self) -> PyResult<[f32; 4]> {
+    pub fn get_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_value(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

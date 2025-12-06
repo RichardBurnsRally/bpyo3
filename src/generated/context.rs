@@ -45,91 +45,88 @@ impl<'py> IntoPyObject<'py> for Context<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsContext<'py> for Context<'py> {}
 impl<'py> Context<'py> {
-}
-pub trait IsContext<'py>: BpyStruct<'py> {
-    fn get_window_manager(&self) -> PyResult<WindowManager<'py>> {
+    pub fn get_window_manager(&self) -> PyResult<WindowManager<'py>> {
         let x = self.bound().getattr("window_manager")?;
         x.extract()
     }
-    fn get_window(&self) -> PyResult<Window<'py>> {
+    pub fn get_window(&self) -> PyResult<Window<'py>> {
         let x = self.bound().getattr("window")?;
         x.extract()
     }
-    fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
+    pub fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
         let x = self.bound().getattr("workspace")?;
         x.extract()
     }
-    fn get_screen(&self) -> PyResult<Screen<'py>> {
+    pub fn get_screen(&self) -> PyResult<Screen<'py>> {
         let x = self.bound().getattr("screen")?;
         x.extract()
     }
-    fn get_area(&self) -> PyResult<Area<'py>> {
+    pub fn get_area(&self) -> PyResult<Area<'py>> {
         let x = self.bound().getattr("area")?;
         x.extract()
     }
-    fn get_space_data(&self) -> PyResult<SomeSpace<'py>> {
+    pub fn get_space_data(&self) -> PyResult<SomeSpace<'py>> {
         let x = self.bound().getattr("space_data")?;
         x.extract()
     }
-    fn get_region(&self) -> PyResult<Region<'py>> {
+    pub fn get_region(&self) -> PyResult<Region<'py>> {
         let x = self.bound().getattr("region")?;
         x.extract()
     }
-    fn get_region_popup(&self) -> PyResult<Region<'py>> {
+    pub fn get_region_popup(&self) -> PyResult<Region<'py>> {
         let x = self.bound().getattr("region_popup")?;
         x.extract()
     }
-    fn get_region_data(&self) -> PyResult<RegionView3D<'py>> {
+    pub fn get_region_data(&self) -> PyResult<RegionView3D<'py>> {
         let x = self.bound().getattr("region_data")?;
         x.extract()
     }
-    fn get_gizmo_group(&self) -> PyResult<GizmoGroup<'py>> {
+    pub fn get_gizmo_group(&self) -> PyResult<GizmoGroup<'py>> {
         let x = self.bound().getattr("gizmo_group")?;
         x.extract()
     }
-    fn get_asset(&self) -> PyResult<AssetRepresentation<'py>> {
+    pub fn get_asset(&self) -> PyResult<AssetRepresentation<'py>> {
         let x = self.bound().getattr("asset")?;
         x.extract()
     }
-    fn get_blend_data(&self) -> PyResult<BlendData<'py>> {
+    pub fn get_blend_data(&self) -> PyResult<BlendData<'py>> {
         let x = self.bound().getattr("blend_data")?;
         x.extract()
     }
-    fn get_scene(&self) -> PyResult<Scene<'py>> {
+    pub fn get_scene(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene")?;
         x.extract()
     }
-    fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
+    pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer")?;
         x.extract()
     }
-    fn get_engine(&self) -> PyResult<String> {
+    pub fn get_engine(&self) -> PyResult<String> {
         let x = self.bound().getattr("engine")?;
         x.extract()
     }
-    fn get_collection(&self) -> PyResult<Collection<'py>> {
+    pub fn get_collection(&self) -> PyResult<Collection<'py>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
-    fn get_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
+    pub fn get_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
         let x = self.bound().getattr("layer_collection")?;
         x.extract()
     }
-    fn get_tool_settings(&self) -> PyResult<ToolSettings<'py>> {
+    pub fn get_tool_settings(&self) -> PyResult<ToolSettings<'py>> {
         let x = self.bound().getattr("tool_settings")?;
         x.extract()
     }
-    fn get_preferences(&self) -> PyResult<Preferences<'py>> {
+    pub fn get_preferences(&self) -> PyResult<Preferences<'py>> {
         let x = self.bound().getattr("preferences")?;
         x.extract()
     }
-    fn get_mode(&self) -> PyResult<ContextModeItems> {
+    pub fn get_mode(&self) -> PyResult<ContextModeItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn evaluated_depsgraph_get(
+    pub fn evaluated_depsgraph_get(
         &self,
     ) -> PyResult<(Depsgraph<'py>)>
     {
@@ -139,7 +136,7 @@ pub trait IsContext<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("evaluated_depsgraph_get", args, None)?;
         Ok(result.extract()?)
     }
-    fn copy(
+    pub fn copy(
         &self,
     ) -> PyResult<()>
     {

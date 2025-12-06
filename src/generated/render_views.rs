@@ -45,25 +45,22 @@ impl<'py> IntoPyObject<'py> for RenderViews<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRenderViews<'py> for RenderViews<'py> {}
 impl<'py> RenderViews<'py> {
-}
-pub trait IsRenderViews<'py>: BpyStruct<'py> {
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active(&self) -> PyResult<SceneRenderView<'py>> {
+    pub fn get_active(&self) -> PyResult<SceneRenderView<'py>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: &SceneRenderView<'py>) -> PyResult<()> {
+    pub fn set_active(&self, v: &SceneRenderView<'py>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(SceneRenderView<'py>)>
@@ -75,7 +72,7 @@ pub trait IsRenderViews<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         view: &SceneRenderView<'py>,
     ) -> PyResult<()>

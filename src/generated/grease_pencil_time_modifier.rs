@@ -46,124 +46,121 @@ impl<'py> IntoPyObject<'py> for GreasePencilTimeModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for GreasePencilTimeModifier<'py> {}
-impl<'py> IsGreasePencilTimeModifier<'py> for GreasePencilTimeModifier<'py> {}
 impl<'py> GreasePencilTimeModifier<'py> {
-}
-pub trait IsGreasePencilTimeModifier<'py>: IsModifier<'py> {
-    fn get_tree_node_filter(&self) -> PyResult<String> {
+    pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;
         x.extract()
     }
-    fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
+    pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("tree_node_filter", v)
     }
-    fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_pass_filter")?;
         x.extract()
     }
-    fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
-    fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
-    fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
-    fn get_invert_layer_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_filter")?;
         x.extract()
     }
-    fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_filter", v)
     }
-    fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_pass_filter")?;
         x.extract()
     }
-    fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_pass_filter", v)
     }
-    fn get_use_layer_group_filter(&self) -> PyResult<bool> {
+    pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_group_filter")?;
         x.extract()
     }
-    fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_group_filter", v)
     }
-    fn get_open_influence_panel(&self) -> PyResult<bool> {
+    pub fn get_open_influence_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_influence_panel")?;
         x.extract()
     }
-    fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_influence_panel", v)
     }
-    fn get_open_custom_range_panel(&self) -> PyResult<bool> {
+    pub fn get_open_custom_range_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_custom_range_panel")?;
         x.extract()
     }
-    fn set_open_custom_range_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_custom_range_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_custom_range_panel", v)
     }
-    fn get_segments(&self) -> PyResult<BpyPropCollection<'py, GreasePencilTimeModifierSegment<'py>>> {
+    pub fn get_segments(&self) -> PyResult<BpyPropCollection<'py, GreasePencilTimeModifierSegment<'py>>> {
         let x = self.bound().getattr("segments")?;
         x.extract()
     }
-    fn get_segment_active_index(&self) -> PyResult<i64> {
+    pub fn get_segment_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("segment_active_index")?;
         x.extract()
     }
-    fn set_segment_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_segment_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("segment_active_index", v)
     }
-    fn get_mode(&self) -> PyResult<GreasePencilTimeModifierMode> {
+    pub fn get_mode(&self) -> PyResult<GreasePencilTimeModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GreasePencilTimeModifierMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GreasePencilTimeModifierMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_offset(&self) -> PyResult<i64> {
+    pub fn get_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_frame_scale(&self) -> PyResult<f32> {
+    pub fn get_frame_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_scale")?;
         x.extract()
     }
-    fn set_frame_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_scale", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
-    fn get_use_keep_loop(&self) -> PyResult<bool> {
+    pub fn get_use_keep_loop(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_keep_loop")?;
         x.extract()
     }
-    fn set_use_keep_loop(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_keep_loop(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_keep_loop", v)
     }
-    fn get_use_custom_frame_range(&self) -> PyResult<bool> {
+    pub fn get_use_custom_frame_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_frame_range")?;
         x.extract()
     }
-    fn set_use_custom_frame_range(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_frame_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_frame_range", v)
     }
 }

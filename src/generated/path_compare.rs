@@ -96,22 +96,19 @@ impl<'py> IntoPyObject<'py> for PathCompare<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPathCompare<'py> for PathCompare<'py> {}
 impl<'py> PathCompare<'py> {
-}
-pub trait IsPathCompare<'py>: BpyStruct<'py> {
-    fn get_path(&self) -> PyResult<String> {
+    pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
-    fn set_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("path", v)
     }
-    fn get_use_glob(&self) -> PyResult<bool> {
+    pub fn get_use_glob(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_glob")?;
         x.extract()
     }
-    fn set_use_glob(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_glob(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_glob", v)
     }
 }

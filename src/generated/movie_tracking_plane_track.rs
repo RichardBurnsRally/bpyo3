@@ -124,47 +124,44 @@ impl<'py> IntoPyObject<'py> for MovieTrackingPlaneTrack<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingPlaneTrack<'py> for MovieTrackingPlaneTrack<'py> {}
 impl<'py> MovieTrackingPlaneTrack<'py> {
-}
-pub trait IsMovieTrackingPlaneTrack<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_markers(&self) -> PyResult<MovieTrackingPlaneMarkers<'py>> {
+    pub fn get_markers(&self) -> PyResult<MovieTrackingPlaneMarkers<'py>> {
         let x = self.bound().getattr("markers")?;
         x.extract()
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_use_auto_keying(&self) -> PyResult<bool> {
+    pub fn get_use_auto_keying(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_keying")?;
         x.extract()
     }
-    fn set_use_auto_keying(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_keying(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_keying", v)
     }
-    fn get_image(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()
     }
-    fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
-    fn get_image_opacity(&self) -> PyResult<f32> {
+    pub fn get_image_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("image_opacity")?;
         x.extract()
     }
-    fn set_image_opacity(&self, v: f32) -> PyResult<()> {
+    pub fn set_image_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("image_opacity", v)
     }
 }

@@ -48,44 +48,41 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexWave<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexWave<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexWave<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexWave<'py> {}
-impl<'py> IsShaderNodeTexWave<'py> for ShaderNodeTexWave<'py> {}
 impl<'py> ShaderNodeTexWave<'py> {
-}
-pub trait IsShaderNodeTexWave<'py>: IsShaderNode<'py> {
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }
-    fn get_wave_type(&self) -> PyResult<ShaderNodeTexWaveWaveType> {
+    pub fn get_wave_type(&self) -> PyResult<ShaderNodeTexWaveWaveType> {
         let x = self.bound().getattr("wave_type")?;
         x.extract()
     }
-    fn set_wave_type(&self, v: ShaderNodeTexWaveWaveType) -> PyResult<()> {
+    pub fn set_wave_type(&self, v: ShaderNodeTexWaveWaveType) -> PyResult<()> {
         self.bound().setattr("wave_type", v)
     }
-    fn get_bands_direction(&self) -> PyResult<ShaderNodeTexWaveBandsDirection> {
+    pub fn get_bands_direction(&self) -> PyResult<ShaderNodeTexWaveBandsDirection> {
         let x = self.bound().getattr("bands_direction")?;
         x.extract()
     }
-    fn set_bands_direction(&self, v: ShaderNodeTexWaveBandsDirection) -> PyResult<()> {
+    pub fn set_bands_direction(&self, v: ShaderNodeTexWaveBandsDirection) -> PyResult<()> {
         self.bound().setattr("bands_direction", v)
     }
-    fn get_rings_direction(&self) -> PyResult<ShaderNodeTexWaveRingsDirection> {
+    pub fn get_rings_direction(&self) -> PyResult<ShaderNodeTexWaveRingsDirection> {
         let x = self.bound().getattr("rings_direction")?;
         x.extract()
     }
-    fn set_rings_direction(&self, v: ShaderNodeTexWaveRingsDirection) -> PyResult<()> {
+    pub fn set_rings_direction(&self, v: ShaderNodeTexWaveRingsDirection) -> PyResult<()> {
         self.bound().setattr("rings_direction", v)
     }
-    fn get_wave_profile(&self) -> PyResult<ShaderNodeTexWaveWaveProfile> {
+    pub fn get_wave_profile(&self) -> PyResult<ShaderNodeTexWaveWaveProfile> {
         let x = self.bound().getattr("wave_profile")?;
         x.extract()
     }
-    fn set_wave_profile(&self, v: ShaderNodeTexWaveWaveProfile) -> PyResult<()> {
+    pub fn set_wave_profile(&self, v: ShaderNodeTexWaveWaveProfile) -> PyResult<()> {
         self.bound().setattr("wave_profile", v)
     }
 }

@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeRandomValue<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeRandomValue<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeRandomValue<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeRandomValue<'py> {}
-impl<'py> IsFunctionNodeRandomValue<'py> for FunctionNodeRandomValue<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeRandomValue<'py> {}
 impl<'py> FunctionNodeRandomValue<'py> {
-}
-pub trait IsFunctionNodeRandomValue<'py>: IsFunctionNode<'py> {
-    fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

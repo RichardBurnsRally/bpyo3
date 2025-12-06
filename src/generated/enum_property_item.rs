@@ -86,27 +86,24 @@ impl<'py> IntoPyObject<'py> for EnumPropertyItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsEnumPropertyItem<'py> for EnumPropertyItem<'py> {}
 impl<'py> EnumPropertyItem<'py> {
-}
-pub trait IsEnumPropertyItem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_description(&self) -> PyResult<String> {
+    pub fn get_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("description")?;
         x.extract()
     }
-    fn get_identifier(&self) -> PyResult<String> {
+    pub fn get_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("identifier")?;
         x.extract()
     }
-    fn get_value(&self) -> PyResult<i64> {
+    pub fn get_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn get_icon(&self) -> PyResult<IconItems> {
+    pub fn get_icon(&self) -> PyResult<IconItems> {
         let x = self.bound().getattr("icon")?;
         x.extract()
     }

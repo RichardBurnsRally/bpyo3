@@ -280,118 +280,115 @@ impl<'py> IntoPyObject<'py> for Particle<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsParticle<'py> for Particle<'py> {}
 impl<'py> Particle<'py> {
-}
-pub trait IsParticle<'py>: BpyStruct<'py> {
-    fn get_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_velocity(&self) -> PyResult<[f32; 3]> {
+    pub fn get_velocity(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("velocity")?;
         x.extract()
     }
-    fn set_velocity(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_velocity(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("velocity", v)
     }
-    fn get_angular_velocity(&self) -> PyResult<[f32; 3]> {
+    pub fn get_angular_velocity(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("angular_velocity")?;
         x.extract()
     }
-    fn set_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("angular_velocity", v)
     }
-    fn get_rotation(&self) -> PyResult<[f32; 4]> {
+    pub fn get_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_prev_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_prev_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("prev_location")?;
         x.extract()
     }
-    fn set_prev_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_prev_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("prev_location", v)
     }
-    fn get_prev_velocity(&self) -> PyResult<[f32; 3]> {
+    pub fn get_prev_velocity(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("prev_velocity")?;
         x.extract()
     }
-    fn set_prev_velocity(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_prev_velocity(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("prev_velocity", v)
     }
-    fn get_prev_angular_velocity(&self) -> PyResult<[f32; 3]> {
+    pub fn get_prev_angular_velocity(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("prev_angular_velocity")?;
         x.extract()
     }
-    fn set_prev_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_prev_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("prev_angular_velocity", v)
     }
-    fn get_prev_rotation(&self) -> PyResult<[f32; 4]> {
+    pub fn get_prev_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("prev_rotation")?;
         x.extract()
     }
-    fn set_prev_rotation(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_prev_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("prev_rotation", v)
     }
-    fn get_hair_keys(&self) -> PyResult<BpyPropCollection<'py, ParticleHairKey<'py>>> {
+    pub fn get_hair_keys(&self) -> PyResult<BpyPropCollection<'py, ParticleHairKey<'py>>> {
         let x = self.bound().getattr("hair_keys")?;
         x.extract()
     }
-    fn get_particle_keys(&self) -> PyResult<BpyPropCollection<'py, ParticleKey<'py>>> {
+    pub fn get_particle_keys(&self) -> PyResult<BpyPropCollection<'py, ParticleKey<'py>>> {
         let x = self.bound().getattr("particle_keys")?;
         x.extract()
     }
-    fn get_birth_time(&self) -> PyResult<f32> {
+    pub fn get_birth_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("birth_time")?;
         x.extract()
     }
-    fn set_birth_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_birth_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("birth_time", v)
     }
-    fn get_lifetime(&self) -> PyResult<f32> {
+    pub fn get_lifetime(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lifetime")?;
         x.extract()
     }
-    fn set_lifetime(&self, v: f32) -> PyResult<()> {
+    pub fn set_lifetime(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lifetime", v)
     }
-    fn get_die_time(&self) -> PyResult<f32> {
+    pub fn get_die_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("die_time")?;
         x.extract()
     }
-    fn set_die_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_die_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("die_time", v)
     }
-    fn get_size(&self) -> PyResult<f32> {
+    pub fn get_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_is_exist(&self) -> PyResult<bool> {
+    pub fn get_is_exist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_exist")?;
         x.extract()
     }
-    fn get_is_visible(&self) -> PyResult<bool> {
+    pub fn get_is_visible(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_visible")?;
         x.extract()
     }
-    fn get_alive_state(&self) -> PyResult<ParticleAliveState> {
+    pub fn get_alive_state(&self) -> PyResult<ParticleAliveState> {
         let x = self.bound().getattr("alive_state")?;
         x.extract()
     }
-    fn set_alive_state(&self, v: ParticleAliveState) -> PyResult<()> {
+    pub fn set_alive_state(&self, v: ParticleAliveState) -> PyResult<()> {
         self.bound().setattr("alive_state", v)
     }
-    fn uv_on_emitter(
+    pub fn uv_on_emitter(
         &self,
         modifier: &ParticleSystemModifier<'py>,
     ) -> PyResult<([f32; 2])>

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataMeshes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataMeshes<'py> for BlendDataMeshes<'py> {}
 impl<'py> BlendDataMeshes<'py> {
-}
-pub trait IsBlendDataMeshes<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(Mesh<'py>)>
@@ -61,7 +58,7 @@ pub trait IsBlendDataMeshes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn new_from_object(
+    pub fn new_from_object(
         &self,
         object: &Object<'py>,
         preserve_all_data_layers: Option<bool>,
@@ -82,7 +79,7 @@ pub trait IsBlendDataMeshes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_from_object", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         mesh: &Mesh<'py>,
         do_unlink: Option<bool>,
@@ -107,7 +104,7 @@ pub trait IsBlendDataMeshes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

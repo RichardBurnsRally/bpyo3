@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeDuplicateElements<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeDuplicateElements<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDuplicateElements<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDuplicateElements<'py> {}
-impl<'py> IsGeometryNodeDuplicateElements<'py> for GeometryNodeDuplicateElements<'py> {}
 impl<'py> GeometryNodeDuplicateElements<'py> {
-}
-pub trait IsGeometryNodeDuplicateElements<'py>: IsGeometryNode<'py> {
-    fn get_domain(&self) -> PyResult<GeometryNodeDuplicateElementsDomain> {
+    pub fn get_domain(&self) -> PyResult<GeometryNodeDuplicateElementsDomain> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: GeometryNodeDuplicateElementsDomain) -> PyResult<()> {
+    pub fn set_domain(&self, v: GeometryNodeDuplicateElementsDomain) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

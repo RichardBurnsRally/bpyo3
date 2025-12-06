@@ -47,8 +47,5 @@ impl<'py> IntoPyObject<'py> for NodeSocketGeometry<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketGeometry<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketGeometry<'py> {}
-impl<'py> IsNodeSocketGeometry<'py> for NodeSocketGeometry<'py> {}
 impl<'py> NodeSocketGeometry<'py> {
-}
-pub trait IsNodeSocketGeometry<'py>: IsNodeSocketStandard<'py> {
 }

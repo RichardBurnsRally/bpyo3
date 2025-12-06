@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataMaterials<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataMaterials<'py> for BlendDataMaterials<'py> {}
 impl<'py> BlendDataMaterials<'py> {
-}
-pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(Material<'py>)>
@@ -61,7 +58,7 @@ pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn create_gpencil_data(
+    pub fn create_gpencil_data(
         &self,
         material: &Material<'py>,
     ) -> PyResult<()>
@@ -73,7 +70,7 @@ pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("create_gpencil_data", args, None)?;
         Ok(())
     }
-    fn remove_gpencil_data(
+    pub fn remove_gpencil_data(
         &self,
         material: &Material<'py>,
     ) -> PyResult<()>
@@ -85,7 +82,7 @@ pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove_gpencil_data", args, None)?;
         Ok(())
     }
-    fn remove(
+    pub fn remove(
         &self,
         material: &Material<'py>,
         do_unlink: Option<bool>,
@@ -110,7 +107,7 @@ pub trait IsBlendDataMaterials<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

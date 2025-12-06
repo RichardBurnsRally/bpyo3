@@ -45,50 +45,47 @@ impl<'py> IntoPyObject<'py> for View3DCursor<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsView3DCursor<'py> for View3DCursor<'py> {}
 impl<'py> View3DCursor<'py> {
-}
-pub trait IsView3DCursor<'py>: BpyStruct<'py> {
-    fn get_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
+    pub fn get_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation_quaternion")?;
         x.extract()
     }
-    fn set_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation_quaternion", v)
     }
-    fn get_rotation_axis_angle(&self) -> PyResult<[f32; 4]> {
+    pub fn get_rotation_axis_angle(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation_axis_angle")?;
         x.extract()
     }
-    fn set_rotation_axis_angle(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_rotation_axis_angle(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation_axis_angle", v)
     }
-    fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
+    pub fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation_euler")?;
         x.extract()
     }
-    fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation_euler", v)
     }
-    fn get_rotation_mode(&self) -> PyResult<ObjectRotationModeItems> {
+    pub fn get_rotation_mode(&self) -> PyResult<ObjectRotationModeItems> {
         let x = self.bound().getattr("rotation_mode")?;
         x.extract()
     }
-    fn set_rotation_mode(&self, v: ObjectRotationModeItems) -> PyResult<()> {
+    pub fn set_rotation_mode(&self, v: ObjectRotationModeItems) -> PyResult<()> {
         self.bound().setattr("rotation_mode", v)
     }
-    fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix")?;
         x.extract()
     }
-    fn set_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("matrix", v)
     }
 }

@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for AnyType<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnyType<'py> for AnyType<'py> {}
 impl<'py> AnyType<'py> {
-}
-pub trait IsAnyType<'py>: BpyStruct<'py> {
 }

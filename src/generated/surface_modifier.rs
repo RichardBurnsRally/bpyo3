@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for SurfaceModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for SurfaceModifier<'py> {}
-impl<'py> IsSurfaceModifier<'py> for SurfaceModifier<'py> {}
 impl<'py> SurfaceModifier<'py> {
-}
-pub trait IsSurfaceModifier<'py>: IsModifier<'py> {
 }

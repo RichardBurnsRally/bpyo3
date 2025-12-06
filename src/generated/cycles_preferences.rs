@@ -46,57 +46,54 @@ impl<'py> IntoPyObject<'py> for CyclesPreferences<'py> {
     }
 }
 impl<'py> IsAddonPreferences<'py> for CyclesPreferences<'py> {}
-impl<'py> IsCyclesPreferences<'py> for CyclesPreferences<'py> {}
 impl<'py> CyclesPreferences<'py> {
-}
-pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
-    fn get_compute_device_type(&self) -> PyResult<DummyNullItems> {
+    pub fn get_compute_device_type(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("compute_device_type")?;
         x.extract()
     }
-    fn set_compute_device_type(&self, v: DummyNullItems) -> PyResult<()> {
+    pub fn set_compute_device_type(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("compute_device_type", v)
     }
-    fn get_devices(&self) -> PyResult<BpyPropCollection<'py, CyclesDeviceSettings<'py>>> {
+    pub fn get_devices(&self) -> PyResult<BpyPropCollection<'py, CyclesDeviceSettings<'py>>> {
         let x = self.bound().getattr("devices")?;
         x.extract()
     }
-    fn get_peer_memory(&self) -> PyResult<bool> {
+    pub fn get_peer_memory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("peer_memory")?;
         x.extract()
     }
-    fn set_peer_memory(&self, v: bool) -> PyResult<()> {
+    pub fn set_peer_memory(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("peer_memory", v)
     }
-    fn get_metalrt(&self) -> PyResult<CyclesPreferencesMetalrt> {
+    pub fn get_metalrt(&self) -> PyResult<CyclesPreferencesMetalrt> {
         let x = self.bound().getattr("metalrt")?;
         x.extract()
     }
-    fn set_metalrt(&self, v: CyclesPreferencesMetalrt) -> PyResult<()> {
+    pub fn set_metalrt(&self, v: CyclesPreferencesMetalrt) -> PyResult<()> {
         self.bound().setattr("metalrt", v)
     }
-    fn get_use_hiprt(&self) -> PyResult<bool> {
+    pub fn get_use_hiprt(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_hiprt")?;
         x.extract()
     }
-    fn set_use_hiprt(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_hiprt(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_hiprt", v)
     }
-    fn get_use_oneapirt(&self) -> PyResult<bool> {
+    pub fn get_use_oneapirt(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_oneapirt")?;
         x.extract()
     }
-    fn set_use_oneapirt(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_oneapirt(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_oneapirt", v)
     }
-    fn get_kernel_optimization_level(&self) -> PyResult<CyclesPreferencesKernelOptimizationLevel> {
+    pub fn get_kernel_optimization_level(&self) -> PyResult<CyclesPreferencesKernelOptimizationLevel> {
         let x = self.bound().getattr("kernel_optimization_level")?;
         x.extract()
     }
-    fn set_kernel_optimization_level(&self, v: CyclesPreferencesKernelOptimizationLevel) -> PyResult<()> {
+    pub fn set_kernel_optimization_level(&self, v: CyclesPreferencesKernelOptimizationLevel) -> PyResult<()> {
         self.bound().setattr("kernel_optimization_level", v)
     }
-    fn get_num_gpu_devices(
+    pub fn get_num_gpu_devices(
         &self,
     ) -> PyResult<()>
     {
@@ -106,7 +103,7 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
         let result = self.bound().call_method("get_num_gpu_devices", args, None)?;
         Ok(())
     }
-    fn has_active_device(
+    pub fn has_active_device(
         &self,
     ) -> PyResult<()>
     {
@@ -116,7 +113,7 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
         let result = self.bound().call_method("has_active_device", args, None)?;
         Ok(())
     }
-    fn has_multi_device(
+    pub fn has_multi_device(
         &self,
     ) -> PyResult<()>
     {
@@ -126,7 +123,7 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
         let result = self.bound().call_method("has_multi_device", args, None)?;
         Ok(())
     }
-    fn has_oidn_gpu_devices(
+    pub fn has_oidn_gpu_devices(
         &self,
     ) -> PyResult<()>
     {
@@ -136,7 +133,7 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
         let result = self.bound().call_method("has_oidn_gpu_devices", args, None)?;
         Ok(())
     }
-    fn has_optixdenoiser_gpu_devices(
+    pub fn has_optixdenoiser_gpu_devices(
         &self,
     ) -> PyResult<()>
     {
@@ -146,7 +143,7 @@ pub trait IsCyclesPreferences<'py>: IsAddonPreferences<'py> {
         let result = self.bound().call_method("has_optixdenoiser_gpu_devices", args, None)?;
         Ok(())
     }
-    fn refresh_devices(
+    pub fn refresh_devices(
         &self,
     ) -> PyResult<()>
     {

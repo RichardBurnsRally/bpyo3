@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for UserExtensionRepoCollection<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUserExtensionRepoCollection<'py> for UserExtensionRepoCollection<'py> {}
 impl<'py> UserExtensionRepoCollection<'py> {
-}
-pub trait IsUserExtensionRepoCollection<'py>: BpyStruct<'py> {
 }

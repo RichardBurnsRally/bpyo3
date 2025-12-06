@@ -46,33 +46,30 @@ impl<'py> IntoPyObject<'py> for FModifierEnvelope<'py> {
     }
 }
 impl<'py> IsFModifier<'py> for FModifierEnvelope<'py> {}
-impl<'py> IsFModifierEnvelope<'py> for FModifierEnvelope<'py> {}
 impl<'py> FModifierEnvelope<'py> {
-}
-pub trait IsFModifierEnvelope<'py>: IsFModifier<'py> {
-    fn get_control_points(&self) -> PyResult<FModifierEnvelopeControlPoints<'py>> {
+    pub fn get_control_points(&self) -> PyResult<FModifierEnvelopeControlPoints<'py>> {
         let x = self.bound().getattr("control_points")?;
         x.extract()
     }
-    fn get_reference_value(&self) -> PyResult<f32> {
+    pub fn get_reference_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("reference_value")?;
         x.extract()
     }
-    fn set_reference_value(&self, v: f32) -> PyResult<()> {
+    pub fn set_reference_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("reference_value", v)
     }
-    fn get_default_min(&self) -> PyResult<f32> {
+    pub fn get_default_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_min")?;
         x.extract()
     }
-    fn set_default_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_default_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_min", v)
     }
-    fn get_default_max(&self) -> PyResult<f32> {
+    pub fn get_default_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_max")?;
         x.extract()
     }
-    fn set_default_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_default_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_max", v)
     }
 }

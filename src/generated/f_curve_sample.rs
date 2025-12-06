@@ -112,22 +112,19 @@ impl<'py> IntoPyObject<'py> for FCurveSample<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFCurveSample<'py> for FCurveSample<'py> {}
 impl<'py> FCurveSample<'py> {
-}
-pub trait IsFCurveSample<'py>: BpyStruct<'py> {
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_co(&self) -> PyResult<[f32; 2]> {
+    pub fn get_co(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
 }

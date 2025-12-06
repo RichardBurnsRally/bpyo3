@@ -76,15 +76,12 @@ impl<'py> IntoPyObject<'py> for NodesModifierWarning<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodesModifierWarning<'py> for NodesModifierWarning<'py> {}
 impl<'py> NodesModifierWarning<'py> {
-}
-pub trait IsNodesModifierWarning<'py>: BpyStruct<'py> {
-    fn get_message(&self) -> PyResult<String> {
+    pub fn get_message(&self) -> PyResult<String> {
         let x = self.bound().getattr("message")?;
         x.extract()
     }
-    fn get_type(&self) -> PyResult<NodeWarningTypeItems> {
+    pub fn get_type(&self) -> PyResult<NodeWarningTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }

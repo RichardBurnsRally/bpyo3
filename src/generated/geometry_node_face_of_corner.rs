@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeFaceOfCorner<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeFaceOfCorner<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFaceOfCorner<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFaceOfCorner<'py> {}
-impl<'py> IsGeometryNodeFaceOfCorner<'py> for GeometryNodeFaceOfCorner<'py> {}
 impl<'py> GeometryNodeFaceOfCorner<'py> {
-}
-pub trait IsGeometryNodeFaceOfCorner<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeFaceOfCornerInputNodeSocketInt {

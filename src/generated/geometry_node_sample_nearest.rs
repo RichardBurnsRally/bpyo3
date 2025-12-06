@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSampleNearest<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleNearest<'py> {}
-impl<'py> IsGeometryNodeSampleNearest<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> GeometryNodeSampleNearest<'py> {
-}
-pub trait IsGeometryNodeSampleNearest<'py>: IsGeometryNode<'py> {
-    fn get_domain(&self) -> PyResult<AttributeDomainOnlyMeshItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainOnlyMeshItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainOnlyMeshItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainOnlyMeshItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

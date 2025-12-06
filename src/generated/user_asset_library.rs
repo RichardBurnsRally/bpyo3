@@ -96,36 +96,33 @@ impl<'py> IntoPyObject<'py> for UserAssetLibrary<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUserAssetLibrary<'py> for UserAssetLibrary<'py> {}
 impl<'py> UserAssetLibrary<'py> {
-}
-pub trait IsUserAssetLibrary<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_path(&self) -> PyResult<String> {
+    pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
-    fn set_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("path", v)
     }
-    fn get_import_method(&self) -> PyResult<UserAssetLibraryImportMethod> {
+    pub fn get_import_method(&self) -> PyResult<UserAssetLibraryImportMethod> {
         let x = self.bound().getattr("import_method")?;
         x.extract()
     }
-    fn set_import_method(&self, v: UserAssetLibraryImportMethod) -> PyResult<()> {
+    pub fn set_import_method(&self, v: UserAssetLibraryImportMethod) -> PyResult<()> {
         self.bound().setattr("import_method", v)
     }
-    fn get_use_relative_path(&self) -> PyResult<bool> {
+    pub fn get_use_relative_path(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_relative_path")?;
         x.extract()
     }
-    fn set_use_relative_path(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_relative_path(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_relative_path", v)
     }
 }

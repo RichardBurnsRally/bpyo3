@@ -100,23 +100,20 @@ impl<'py> IntoPyObject<'py> for DepsgraphUpdate<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDepsgraphUpdate<'py> for DepsgraphUpdate<'py> {}
 impl<'py> DepsgraphUpdate<'py> {
-}
-pub trait IsDepsgraphUpdate<'py>: BpyStruct<'py> {
-    fn get_id(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    fn get_is_updated_transform(&self) -> PyResult<bool> {
+    pub fn get_is_updated_transform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_updated_transform")?;
         x.extract()
     }
-    fn get_is_updated_geometry(&self) -> PyResult<bool> {
+    pub fn get_is_updated_geometry(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_updated_geometry")?;
         x.extract()
     }
-    fn get_is_updated_shading(&self) -> PyResult<bool> {
+    pub fn get_is_updated_shading(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_updated_shading")?;
         x.extract()
     }

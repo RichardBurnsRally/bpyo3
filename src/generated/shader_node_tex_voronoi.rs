@@ -48,44 +48,41 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexVoronoi<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexVoronoi<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexVoronoi<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexVoronoi<'py> {}
-impl<'py> IsShaderNodeTexVoronoi<'py> for ShaderNodeTexVoronoi<'py> {}
 impl<'py> ShaderNodeTexVoronoi<'py> {
-}
-pub trait IsShaderNodeTexVoronoi<'py>: IsShaderNode<'py> {
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }
-    fn get_voronoi_dimensions(&self) -> PyResult<ShaderNodeTexVoronoiVoronoiDimensions> {
+    pub fn get_voronoi_dimensions(&self) -> PyResult<ShaderNodeTexVoronoiVoronoiDimensions> {
         let x = self.bound().getattr("voronoi_dimensions")?;
         x.extract()
     }
-    fn set_voronoi_dimensions(&self, v: ShaderNodeTexVoronoiVoronoiDimensions) -> PyResult<()> {
+    pub fn set_voronoi_dimensions(&self, v: ShaderNodeTexVoronoiVoronoiDimensions) -> PyResult<()> {
         self.bound().setattr("voronoi_dimensions", v)
     }
-    fn get_distance(&self) -> PyResult<ShaderNodeTexVoronoiDistance> {
+    pub fn get_distance(&self) -> PyResult<ShaderNodeTexVoronoiDistance> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
-    fn set_distance(&self, v: ShaderNodeTexVoronoiDistance) -> PyResult<()> {
+    pub fn set_distance(&self, v: ShaderNodeTexVoronoiDistance) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
-    fn get_feature(&self) -> PyResult<ShaderNodeTexVoronoiFeature> {
+    pub fn get_feature(&self) -> PyResult<ShaderNodeTexVoronoiFeature> {
         let x = self.bound().getattr("feature")?;
         x.extract()
     }
-    fn set_feature(&self, v: ShaderNodeTexVoronoiFeature) -> PyResult<()> {
+    pub fn set_feature(&self, v: ShaderNodeTexVoronoiFeature) -> PyResult<()> {
         self.bound().setattr("feature", v)
     }
-    fn get_normalize(&self) -> PyResult<bool> {
+    pub fn get_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("normalize")?;
         x.extract()
     }
-    fn set_normalize(&self, v: bool) -> PyResult<()> {
+    pub fn set_normalize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("normalize", v)
     }
 }

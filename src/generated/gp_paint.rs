@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for GpPaint<'py> {
     }
 }
 impl<'py> IsPaint<'py> for GpPaint<'py> {}
-impl<'py> IsGpPaint<'py> for GpPaint<'py> {}
 impl<'py> GpPaint<'py> {
-}
-pub trait IsGpPaint<'py>: IsPaint<'py> {
-    fn get_color_mode(&self) -> PyResult<GpPaintColorMode> {
+    pub fn get_color_mode(&self) -> PyResult<GpPaintColorMode> {
         let x = self.bound().getattr("color_mode")?;
         x.extract()
     }
-    fn set_color_mode(&self, v: GpPaintColorMode) -> PyResult<()> {
+    pub fn set_color_mode(&self, v: GpPaintColorMode) -> PyResult<()> {
         self.bound().setattr("color_mode", v)
     }
 }

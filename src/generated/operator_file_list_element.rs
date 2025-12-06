@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for OperatorFileListElement<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for OperatorFileListElement<'py> {}
-impl<'py> IsOperatorFileListElement<'py> for OperatorFileListElement<'py> {}
 impl<'py> OperatorFileListElement<'py> {
-}
-pub trait IsOperatorFileListElement<'py>: IsPropertyGroup<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
 }

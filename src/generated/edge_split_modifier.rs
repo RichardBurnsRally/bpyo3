@@ -46,29 +46,26 @@ impl<'py> IntoPyObject<'py> for EdgeSplitModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for EdgeSplitModifier<'py> {}
-impl<'py> IsEdgeSplitModifier<'py> for EdgeSplitModifier<'py> {}
 impl<'py> EdgeSplitModifier<'py> {
-}
-pub trait IsEdgeSplitModifier<'py>: IsModifier<'py> {
-    fn get_split_angle(&self) -> PyResult<f32> {
+    pub fn get_split_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("split_angle")?;
         x.extract()
     }
-    fn set_split_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_split_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("split_angle", v)
     }
-    fn get_use_edge_angle(&self) -> PyResult<bool> {
+    pub fn get_use_edge_angle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_angle")?;
         x.extract()
     }
-    fn set_use_edge_angle(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_edge_angle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_angle", v)
     }
-    fn get_use_edge_sharp(&self) -> PyResult<bool> {
+    pub fn get_use_edge_sharp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_sharp")?;
         x.extract()
     }
-    fn set_use_edge_sharp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_edge_sharp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_sharp", v)
     }
 }

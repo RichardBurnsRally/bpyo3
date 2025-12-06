@@ -45,107 +45,103 @@ impl<'py> IntoPyObject<'py> for Itasc<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsIKParam<'py> for Itasc<'py> {}
-impl<'py> IsItasc<'py> for Itasc<'py> {}
 impl<'py> Itasc<'py> {
-}
-pub trait IsItasc<'py>: IsIKParam<'py> {
-    fn get_precision(&self) -> PyResult<f32> {
+    pub fn get_precision(&self) -> PyResult<f32> {
         let x = self.bound().getattr("precision")?;
         x.extract()
     }
-    fn set_precision(&self, v: f32) -> PyResult<()> {
+    pub fn set_precision(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("precision", v)
     }
-    fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
-    fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
-    fn get_step_count(&self) -> PyResult<i64> {
+    pub fn get_step_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("step_count")?;
         x.extract()
     }
-    fn set_step_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_step_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("step_count", v)
     }
-    fn get_translate_root_bones(&self) -> PyResult<bool> {
+    pub fn get_translate_root_bones(&self) -> PyResult<bool> {
         let x = self.bound().getattr("translate_root_bones")?;
         x.extract()
     }
-    fn set_translate_root_bones(&self, v: bool) -> PyResult<()> {
+    pub fn set_translate_root_bones(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("translate_root_bones", v)
     }
-    fn get_mode(&self) -> PyResult<ItascMode> {
+    pub fn get_mode(&self) -> PyResult<ItascMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: ItascMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: ItascMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_reiteration_method(&self) -> PyResult<ItascReiterationMethod> {
+    pub fn get_reiteration_method(&self) -> PyResult<ItascReiterationMethod> {
         let x = self.bound().getattr("reiteration_method")?;
         x.extract()
     }
-    fn set_reiteration_method(&self, v: ItascReiterationMethod) -> PyResult<()> {
+    pub fn set_reiteration_method(&self, v: ItascReiterationMethod) -> PyResult<()> {
         self.bound().setattr("reiteration_method", v)
     }
-    fn get_use_auto_step(&self) -> PyResult<bool> {
+    pub fn get_use_auto_step(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_step")?;
         x.extract()
     }
-    fn set_use_auto_step(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_step(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_step", v)
     }
-    fn get_step_min(&self) -> PyResult<f32> {
+    pub fn get_step_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("step_min")?;
         x.extract()
     }
-    fn set_step_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_step_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("step_min", v)
     }
-    fn get_step_max(&self) -> PyResult<f32> {
+    pub fn get_step_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("step_max")?;
         x.extract()
     }
-    fn set_step_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_step_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("step_max", v)
     }
-    fn get_feedback(&self) -> PyResult<f32> {
+    pub fn get_feedback(&self) -> PyResult<f32> {
         let x = self.bound().getattr("feedback")?;
         x.extract()
     }
-    fn set_feedback(&self, v: f32) -> PyResult<()> {
+    pub fn set_feedback(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("feedback", v)
     }
-    fn get_velocity_max(&self) -> PyResult<f32> {
+    pub fn get_velocity_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_max")?;
         x.extract()
     }
-    fn set_velocity_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_velocity_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_max", v)
     }
-    fn get_solver(&self) -> PyResult<ItascSolver> {
+    pub fn get_solver(&self) -> PyResult<ItascSolver> {
         let x = self.bound().getattr("solver")?;
         x.extract()
     }
-    fn set_solver(&self, v: ItascSolver) -> PyResult<()> {
+    pub fn set_solver(&self, v: ItascSolver) -> PyResult<()> {
         self.bound().setattr("solver", v)
     }
-    fn get_damping_max(&self) -> PyResult<f32> {
+    pub fn get_damping_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_max")?;
         x.extract()
     }
-    fn set_damping_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_damping_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_max", v)
     }
-    fn get_damping_epsilon(&self) -> PyResult<f32> {
+    pub fn get_damping_epsilon(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_epsilon")?;
         x.extract()
     }
-    fn set_damping_epsilon(&self, v: f32) -> PyResult<()> {
+    pub fn set_damping_epsilon(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_epsilon", v)
     }
 }

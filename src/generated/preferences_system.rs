@@ -45,252 +45,249 @@ impl<'py> IntoPyObject<'py> for PreferencesSystem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPreferencesSystem<'py> for PreferencesSystem<'py> {}
 impl<'py> PreferencesSystem<'py> {
-}
-pub trait IsPreferencesSystem<'py>: BpyStruct<'py> {
-    fn get_ui_scale(&self) -> PyResult<f32> {
+    pub fn get_ui_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ui_scale")?;
         x.extract()
     }
-    fn get_ui_line_width(&self) -> PyResult<f32> {
+    pub fn get_ui_line_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ui_line_width")?;
         x.extract()
     }
-    fn get_dpi(&self) -> PyResult<i64> {
+    pub fn get_dpi(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dpi")?;
         x.extract()
     }
-    fn get_pixel_size(&self) -> PyResult<f32> {
+    pub fn get_pixel_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pixel_size")?;
         x.extract()
     }
-    fn get_memory_cache_limit(&self) -> PyResult<i64> {
+    pub fn get_memory_cache_limit(&self) -> PyResult<i64> {
         let x = self.bound().getattr("memory_cache_limit")?;
         x.extract()
     }
-    fn set_memory_cache_limit(&self, v: i64) -> PyResult<()> {
+    pub fn set_memory_cache_limit(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("memory_cache_limit", v)
     }
-    fn get_sequencer_proxy_setup(&self) -> PyResult<PreferencesSystemSequencerProxySetup> {
+    pub fn get_sequencer_proxy_setup(&self) -> PyResult<PreferencesSystemSequencerProxySetup> {
         let x = self.bound().getattr("sequencer_proxy_setup")?;
         x.extract()
     }
-    fn set_sequencer_proxy_setup(&self, v: PreferencesSystemSequencerProxySetup) -> PyResult<()> {
+    pub fn set_sequencer_proxy_setup(&self, v: PreferencesSystemSequencerProxySetup) -> PyResult<()> {
         self.bound().setattr("sequencer_proxy_setup", v)
     }
-    fn get_scrollback(&self) -> PyResult<i64> {
+    pub fn get_scrollback(&self) -> PyResult<i64> {
         let x = self.bound().getattr("scrollback")?;
         x.extract()
     }
-    fn set_scrollback(&self, v: i64) -> PyResult<()> {
+    pub fn set_scrollback(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("scrollback", v)
     }
-    fn get_use_overlay_smooth_wire(&self) -> PyResult<bool> {
+    pub fn get_use_overlay_smooth_wire(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_overlay_smooth_wire")?;
         x.extract()
     }
-    fn set_use_overlay_smooth_wire(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_overlay_smooth_wire(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_overlay_smooth_wire", v)
     }
-    fn get_use_edit_mode_smooth_wire(&self) -> PyResult<bool> {
+    pub fn get_use_edit_mode_smooth_wire(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edit_mode_smooth_wire")?;
         x.extract()
     }
-    fn set_use_edit_mode_smooth_wire(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_edit_mode_smooth_wire(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edit_mode_smooth_wire", v)
     }
-    fn get_use_region_overlap(&self) -> PyResult<bool> {
+    pub fn get_use_region_overlap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_region_overlap")?;
         x.extract()
     }
-    fn set_use_region_overlap(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_region_overlap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_region_overlap", v)
     }
-    fn get_viewport_aa(&self) -> PyResult<PreferencesSystemViewportAa> {
+    pub fn get_viewport_aa(&self) -> PyResult<PreferencesSystemViewportAa> {
         let x = self.bound().getattr("viewport_aa")?;
         x.extract()
     }
-    fn set_viewport_aa(&self, v: PreferencesSystemViewportAa) -> PyResult<()> {
+    pub fn set_viewport_aa(&self, v: PreferencesSystemViewportAa) -> PyResult<()> {
         self.bound().setattr("viewport_aa", v)
     }
-    fn get_solid_lights(&self) -> PyResult<BpyPropCollection<'py, UserSolidLight<'py>>> {
+    pub fn get_solid_lights(&self) -> PyResult<BpyPropCollection<'py, UserSolidLight<'py>>> {
         let x = self.bound().getattr("solid_lights")?;
         x.extract()
     }
-    fn get_light_ambient(&self) -> PyResult<[f32; 3]> {
+    pub fn get_light_ambient(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("light_ambient")?;
         x.extract()
     }
-    fn set_light_ambient(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_light_ambient(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("light_ambient", v)
     }
-    fn get_use_studio_light_edit(&self) -> PyResult<bool> {
+    pub fn get_use_studio_light_edit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_studio_light_edit")?;
         x.extract()
     }
-    fn set_use_studio_light_edit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_studio_light_edit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_studio_light_edit", v)
     }
-    fn get_gl_clip_alpha(&self) -> PyResult<f32> {
+    pub fn get_gl_clip_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gl_clip_alpha")?;
         x.extract()
     }
-    fn set_gl_clip_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_gl_clip_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gl_clip_alpha", v)
     }
-    fn get_image_draw_method(&self) -> PyResult<PreferencesSystemImageDrawMethod> {
+    pub fn get_image_draw_method(&self) -> PyResult<PreferencesSystemImageDrawMethod> {
         let x = self.bound().getattr("image_draw_method")?;
         x.extract()
     }
-    fn set_image_draw_method(&self, v: PreferencesSystemImageDrawMethod) -> PyResult<()> {
+    pub fn set_image_draw_method(&self, v: PreferencesSystemImageDrawMethod) -> PyResult<()> {
         self.bound().setattr("image_draw_method", v)
     }
-    fn get_anisotropic_filter(&self) -> PyResult<PreferencesSystemAnisotropicFilter> {
+    pub fn get_anisotropic_filter(&self) -> PyResult<PreferencesSystemAnisotropicFilter> {
         let x = self.bound().getattr("anisotropic_filter")?;
         x.extract()
     }
-    fn set_anisotropic_filter(&self, v: PreferencesSystemAnisotropicFilter) -> PyResult<()> {
+    pub fn set_anisotropic_filter(&self, v: PreferencesSystemAnisotropicFilter) -> PyResult<()> {
         self.bound().setattr("anisotropic_filter", v)
     }
-    fn get_gl_texture_limit(&self) -> PyResult<PreferencesSystemGlTextureLimit> {
+    pub fn get_gl_texture_limit(&self) -> PyResult<PreferencesSystemGlTextureLimit> {
         let x = self.bound().getattr("gl_texture_limit")?;
         x.extract()
     }
-    fn set_gl_texture_limit(&self, v: PreferencesSystemGlTextureLimit) -> PyResult<()> {
+    pub fn set_gl_texture_limit(&self, v: PreferencesSystemGlTextureLimit) -> PyResult<()> {
         self.bound().setattr("gl_texture_limit", v)
     }
-    fn get_texture_time_out(&self) -> PyResult<i64> {
+    pub fn get_texture_time_out(&self) -> PyResult<i64> {
         let x = self.bound().getattr("texture_time_out")?;
         x.extract()
     }
-    fn set_texture_time_out(&self, v: i64) -> PyResult<()> {
+    pub fn set_texture_time_out(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("texture_time_out", v)
     }
-    fn get_texture_collection_rate(&self) -> PyResult<i64> {
+    pub fn get_texture_collection_rate(&self) -> PyResult<i64> {
         let x = self.bound().getattr("texture_collection_rate")?;
         x.extract()
     }
-    fn set_texture_collection_rate(&self, v: i64) -> PyResult<()> {
+    pub fn set_texture_collection_rate(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("texture_collection_rate", v)
     }
-    fn get_vbo_time_out(&self) -> PyResult<i64> {
+    pub fn get_vbo_time_out(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vbo_time_out")?;
         x.extract()
     }
-    fn set_vbo_time_out(&self, v: i64) -> PyResult<()> {
+    pub fn set_vbo_time_out(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vbo_time_out", v)
     }
-    fn get_vbo_collection_rate(&self) -> PyResult<i64> {
+    pub fn get_vbo_collection_rate(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vbo_collection_rate")?;
         x.extract()
     }
-    fn set_vbo_collection_rate(&self, v: i64) -> PyResult<()> {
+    pub fn set_vbo_collection_rate(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vbo_collection_rate", v)
     }
-    fn get_use_gpu_subdivision(&self) -> PyResult<bool> {
+    pub fn get_use_gpu_subdivision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpu_subdivision")?;
         x.extract()
     }
-    fn set_use_gpu_subdivision(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpu_subdivision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpu_subdivision", v)
     }
-    fn get_gpu_backend(&self) -> PyResult<PreferencesSystemGpuBackend> {
+    pub fn get_gpu_backend(&self) -> PyResult<PreferencesSystemGpuBackend> {
         let x = self.bound().getattr("gpu_backend")?;
         x.extract()
     }
-    fn set_gpu_backend(&self, v: PreferencesSystemGpuBackend) -> PyResult<()> {
+    pub fn set_gpu_backend(&self, v: PreferencesSystemGpuBackend) -> PyResult<()> {
         self.bound().setattr("gpu_backend", v)
     }
-    fn get_gpu_preferred_device(&self) -> PyResult<PreferencesSystemGpuPreferredDevice> {
+    pub fn get_gpu_preferred_device(&self) -> PyResult<PreferencesSystemGpuPreferredDevice> {
         let x = self.bound().getattr("gpu_preferred_device")?;
         x.extract()
     }
-    fn set_gpu_preferred_device(&self, v: PreferencesSystemGpuPreferredDevice) -> PyResult<()> {
+    pub fn set_gpu_preferred_device(&self, v: PreferencesSystemGpuPreferredDevice) -> PyResult<()> {
         self.bound().setattr("gpu_preferred_device", v)
     }
-    fn get_gpu_shader_workers(&self) -> PyResult<i64> {
+    pub fn get_gpu_shader_workers(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gpu_shader_workers")?;
         x.extract()
     }
-    fn set_gpu_shader_workers(&self, v: i64) -> PyResult<()> {
+    pub fn set_gpu_shader_workers(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gpu_shader_workers", v)
     }
-    fn get_shader_compilation_method(&self) -> PyResult<PreferencesSystemShaderCompilationMethod> {
+    pub fn get_shader_compilation_method(&self) -> PyResult<PreferencesSystemShaderCompilationMethod> {
         let x = self.bound().getattr("shader_compilation_method")?;
         x.extract()
     }
-    fn set_shader_compilation_method(&self, v: PreferencesSystemShaderCompilationMethod) -> PyResult<()> {
+    pub fn set_shader_compilation_method(&self, v: PreferencesSystemShaderCompilationMethod) -> PyResult<()> {
         self.bound().setattr("shader_compilation_method", v)
     }
-    fn get_use_online_access(&self) -> PyResult<bool> {
+    pub fn get_use_online_access(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_online_access")?;
         x.extract()
     }
-    fn set_use_online_access(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_online_access(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_online_access", v)
     }
-    fn get_network_timeout(&self) -> PyResult<i64> {
+    pub fn get_network_timeout(&self) -> PyResult<i64> {
         let x = self.bound().getattr("network_timeout")?;
         x.extract()
     }
-    fn set_network_timeout(&self, v: i64) -> PyResult<()> {
+    pub fn set_network_timeout(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("network_timeout", v)
     }
-    fn get_network_connection_limit(&self) -> PyResult<i64> {
+    pub fn get_network_connection_limit(&self) -> PyResult<i64> {
         let x = self.bound().getattr("network_connection_limit")?;
         x.extract()
     }
-    fn set_network_connection_limit(&self, v: i64) -> PyResult<()> {
+    pub fn set_network_connection_limit(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("network_connection_limit", v)
     }
-    fn get_audio_mixing_buffer(&self) -> PyResult<PreferencesSystemAudioMixingBuffer> {
+    pub fn get_audio_mixing_buffer(&self) -> PyResult<PreferencesSystemAudioMixingBuffer> {
         let x = self.bound().getattr("audio_mixing_buffer")?;
         x.extract()
     }
-    fn set_audio_mixing_buffer(&self, v: PreferencesSystemAudioMixingBuffer) -> PyResult<()> {
+    pub fn set_audio_mixing_buffer(&self, v: PreferencesSystemAudioMixingBuffer) -> PyResult<()> {
         self.bound().setattr("audio_mixing_buffer", v)
     }
-    fn get_audio_device(&self) -> PyResult<PreferencesSystemAudioDevice> {
+    pub fn get_audio_device(&self) -> PyResult<PreferencesSystemAudioDevice> {
         let x = self.bound().getattr("audio_device")?;
         x.extract()
     }
-    fn set_audio_device(&self, v: PreferencesSystemAudioDevice) -> PyResult<()> {
+    pub fn set_audio_device(&self, v: PreferencesSystemAudioDevice) -> PyResult<()> {
         self.bound().setattr("audio_device", v)
     }
-    fn get_audio_sample_rate(&self) -> PyResult<PreferencesSystemAudioSampleRate> {
+    pub fn get_audio_sample_rate(&self) -> PyResult<PreferencesSystemAudioSampleRate> {
         let x = self.bound().getattr("audio_sample_rate")?;
         x.extract()
     }
-    fn set_audio_sample_rate(&self, v: PreferencesSystemAudioSampleRate) -> PyResult<()> {
+    pub fn set_audio_sample_rate(&self, v: PreferencesSystemAudioSampleRate) -> PyResult<()> {
         self.bound().setattr("audio_sample_rate", v)
     }
-    fn get_audio_sample_format(&self) -> PyResult<PreferencesSystemAudioSampleFormat> {
+    pub fn get_audio_sample_format(&self) -> PyResult<PreferencesSystemAudioSampleFormat> {
         let x = self.bound().getattr("audio_sample_format")?;
         x.extract()
     }
-    fn set_audio_sample_format(&self, v: PreferencesSystemAudioSampleFormat) -> PyResult<()> {
+    pub fn set_audio_sample_format(&self, v: PreferencesSystemAudioSampleFormat) -> PyResult<()> {
         self.bound().setattr("audio_sample_format", v)
     }
-    fn get_audio_channels(&self) -> PyResult<PreferencesSystemAudioChannels> {
+    pub fn get_audio_channels(&self) -> PyResult<PreferencesSystemAudioChannels> {
         let x = self.bound().getattr("audio_channels")?;
         x.extract()
     }
-    fn set_audio_channels(&self, v: PreferencesSystemAudioChannels) -> PyResult<()> {
+    pub fn set_audio_channels(&self, v: PreferencesSystemAudioChannels) -> PyResult<()> {
         self.bound().setattr("audio_channels", v)
     }
-    fn get_legacy_compute_device_type(&self) -> PyResult<i64> {
+    pub fn get_legacy_compute_device_type(&self) -> PyResult<i64> {
         let x = self.bound().getattr("legacy_compute_device_type")?;
         x.extract()
     }
-    fn get_register_all_users(&self) -> PyResult<bool> {
+    pub fn get_register_all_users(&self) -> PyResult<bool> {
         let x = self.bound().getattr("register_all_users")?;
         x.extract()
     }
-    fn set_register_all_users(&self, v: bool) -> PyResult<()> {
+    pub fn set_register_all_users(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("register_all_users", v)
     }
-    fn get_is_microsoft_store_install(&self) -> PyResult<bool> {
+    pub fn get_is_microsoft_store_install(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_microsoft_store_install")?;
         x.extract()
     }

@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for MovieTrackingTracks<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingTracks<'py> for MovieTrackingTracks<'py> {}
 impl<'py> MovieTrackingTracks<'py> {
-}
-pub trait IsMovieTrackingTracks<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<MovieTrackingTrack<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<MovieTrackingTrack<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&MovieTrackingTrack<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&MovieTrackingTrack<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: Option<&str>,
         frame: Option<i64>,

@@ -97,22 +97,19 @@ impl<'py> IntoPyObject<'py> for GreasePencilLayerGroup<'py> {
     }
 }
 impl<'py> IsGreasePencilTreeNode<'py> for GreasePencilLayerGroup<'py> {}
-impl<'py> IsGreasePencilLayerGroup<'py> for GreasePencilLayerGroup<'py> {}
 impl<'py> GreasePencilLayerGroup<'py> {
-}
-pub trait IsGreasePencilLayerGroup<'py>: IsGreasePencilTreeNode<'py> {
-    fn get_is_expanded(&self) -> PyResult<bool> {
+    pub fn get_is_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_expanded")?;
         x.extract()
     }
-    fn set_is_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_expanded", v)
     }
-    fn get_color_tag(&self) -> PyResult<GreasePencilLayerGroupColorTag> {
+    pub fn get_color_tag(&self) -> PyResult<GreasePencilLayerGroupColorTag> {
         let x = self.bound().getattr("color_tag")?;
         x.extract()
     }
-    fn set_color_tag(&self, v: GreasePencilLayerGroupColorTag) -> PyResult<()> {
+    pub fn set_color_tag(&self, v: GreasePencilLayerGroupColorTag) -> PyResult<()> {
         self.bound().setattr("color_tag", v)
     }
 }

@@ -100,23 +100,20 @@ impl<'py> IntoPyObject<'py> for CurveSlice<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurveSlice<'py> for CurveSlice<'py> {}
 impl<'py> CurveSlice<'py> {
-}
-pub trait IsCurveSlice<'py>: BpyStruct<'py> {
-    fn get_points(&self) -> PyResult<BpyPropCollection<'py, CurvePoint<'py>>> {
+    pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, CurvePoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
-    fn get_first_point_index(&self) -> PyResult<i64> {
+    pub fn get_first_point_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("first_point_index")?;
         x.extract()
     }
-    fn get_points_length(&self) -> PyResult<i64> {
+    pub fn get_points_length(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_length")?;
         x.extract()
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }

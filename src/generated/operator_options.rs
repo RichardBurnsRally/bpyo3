@@ -45,31 +45,28 @@ impl<'py> IntoPyObject<'py> for OperatorOptions<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsOperatorOptions<'py> for OperatorOptions<'py> {}
 impl<'py> OperatorOptions<'py> {
-}
-pub trait IsOperatorOptions<'py>: BpyStruct<'py> {
-    fn get_is_grab_cursor(&self) -> PyResult<bool> {
+    pub fn get_is_grab_cursor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_grab_cursor")?;
         x.extract()
     }
-    fn get_is_invoke(&self) -> PyResult<bool> {
+    pub fn get_is_invoke(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_invoke")?;
         x.extract()
     }
-    fn get_is_repeat(&self) -> PyResult<bool> {
+    pub fn get_is_repeat(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_repeat")?;
         x.extract()
     }
-    fn get_is_repeat_last(&self) -> PyResult<bool> {
+    pub fn get_is_repeat_last(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_repeat_last")?;
         x.extract()
     }
-    fn get_use_cursor_region(&self) -> PyResult<bool> {
+    pub fn get_use_cursor_region(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cursor_region")?;
         x.extract()
     }
-    fn set_use_cursor_region(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cursor_region(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cursor_region", v)
     }
 }

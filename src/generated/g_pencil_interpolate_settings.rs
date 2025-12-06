@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for GPencilInterpolateSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGPencilInterpolateSettings<'py> for GPencilInterpolateSettings<'py> {}
 impl<'py> GPencilInterpolateSettings<'py> {
-}
-pub trait IsGPencilInterpolateSettings<'py>: BpyStruct<'py> {
-    fn get_interpolation_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_interpolation_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("interpolation_curve")?;
         x.extract()
     }

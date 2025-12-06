@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for GLTF_AddonPreferences<'py> {
     }
 }
 impl<'py> IsAddonPreferences<'py> for GLTF_AddonPreferences<'py> {}
-impl<'py> IsGLTF_AddonPreferences<'py> for GLTF_AddonPreferences<'py> {}
 impl<'py> GLTF_AddonPreferences<'py> {
-}
-pub trait IsGLTF_AddonPreferences<'py>: IsAddonPreferences<'py> {
-    fn get_settings_node_ui(&self) -> PyResult<bool> {
+    pub fn get_settings_node_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("settings_node_ui")?;
         x.extract()
     }
-    fn set_settings_node_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_settings_node_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("settings_node_ui", v)
     }
-    fn get_KHR_materials_variants_ui(&self) -> PyResult<bool> {
+    pub fn get_KHR_materials_variants_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("KHR_materials_variants_ui")?;
         x.extract()
     }
-    fn set_KHR_materials_variants_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_KHR_materials_variants_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("KHR_materials_variants_ui", v)
     }
-    fn get_animation_ui(&self) -> PyResult<bool> {
+    pub fn get_animation_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("animation_ui")?;
         x.extract()
     }
-    fn set_animation_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_animation_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("animation_ui", v)
     }
-    fn get_gltfpack_path_ui(&self) -> PyResult<String> {
+    pub fn get_gltfpack_path_ui(&self) -> PyResult<String> {
         let x = self.bound().getattr("gltfpack_path_ui")?;
         x.extract()
     }
-    fn set_gltfpack_path_ui(&self, v: &str) -> PyResult<()> {
+    pub fn set_gltfpack_path_ui(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("gltfpack_path_ui", v)
     }
-    fn get_allow_embedded_format(&self) -> PyResult<bool> {
+    pub fn get_allow_embedded_format(&self) -> PyResult<bool> {
         let x = self.bound().getattr("allow_embedded_format")?;
         x.extract()
     }
-    fn set_allow_embedded_format(&self, v: bool) -> PyResult<()> {
+    pub fn set_allow_embedded_format(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("allow_embedded_format", v)
     }
 }

@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBsdfMetallic<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfMetallic<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfMetallic<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfMetallic<'py> {}
-impl<'py> IsShaderNodeBsdfMetallic<'py> for ShaderNodeBsdfMetallic<'py> {}
 impl<'py> ShaderNodeBsdfMetallic<'py> {
-}
-pub trait IsShaderNodeBsdfMetallic<'py>: IsShaderNode<'py> {
-    fn get_distribution(&self) -> PyResult<ShaderNodeBsdfMetallicDistribution> {
+    pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfMetallicDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()
     }
-    fn set_distribution(&self, v: ShaderNodeBsdfMetallicDistribution) -> PyResult<()> {
+    pub fn set_distribution(&self, v: ShaderNodeBsdfMetallicDistribution) -> PyResult<()> {
         self.bound().setattr("distribution", v)
     }
-    fn get_fresnel_type(&self) -> PyResult<ShaderNodeBsdfMetallicFresnelType> {
+    pub fn get_fresnel_type(&self) -> PyResult<ShaderNodeBsdfMetallicFresnelType> {
         let x = self.bound().getattr("fresnel_type")?;
         x.extract()
     }
-    fn set_fresnel_type(&self, v: ShaderNodeBsdfMetallicFresnelType) -> PyResult<()> {
+    pub fn set_fresnel_type(&self, v: ShaderNodeBsdfMetallicFresnelType) -> PyResult<()> {
         self.bound().setattr("fresnel_type", v)
     }
 }

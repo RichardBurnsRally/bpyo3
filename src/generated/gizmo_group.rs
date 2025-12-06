@@ -45,61 +45,58 @@ impl<'py> IntoPyObject<'py> for GizmoGroup<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGizmoGroup<'py> for GizmoGroup<'py> {}
 impl<'py> GizmoGroup<'py> {
-}
-pub trait IsGizmoGroup<'py>: BpyStruct<'py> {
-    fn get_bl_idname(&self) -> PyResult<String> {
+    pub fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;
         x.extract()
     }
-    fn set_bl_idname(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_idname", v)
     }
-    fn get_bl_label(&self) -> PyResult<String> {
+    pub fn get_bl_label(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_label")?;
         x.extract()
     }
-    fn set_bl_label(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_label(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_label", v)
     }
-    fn get_bl_space_type(&self) -> PyResult<SpaceTypeItems> {
+    pub fn get_bl_space_type(&self) -> PyResult<SpaceTypeItems> {
         let x = self.bound().getattr("bl_space_type")?;
         x.extract()
     }
-    fn set_bl_space_type(&self, v: SpaceTypeItems) -> PyResult<()> {
+    pub fn set_bl_space_type(&self, v: SpaceTypeItems) -> PyResult<()> {
         self.bound().setattr("bl_space_type", v)
     }
-    fn get_bl_region_type(&self) -> PyResult<RegionTypeItems> {
+    pub fn get_bl_region_type(&self) -> PyResult<RegionTypeItems> {
         let x = self.bound().getattr("bl_region_type")?;
         x.extract()
     }
-    fn set_bl_region_type(&self, v: RegionTypeItems) -> PyResult<()> {
+    pub fn set_bl_region_type(&self, v: RegionTypeItems) -> PyResult<()> {
         self.bound().setattr("bl_region_type", v)
     }
-    fn get_bl_owner_id(&self) -> PyResult<String> {
+    pub fn get_bl_owner_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_owner_id")?;
         x.extract()
     }
-    fn set_bl_owner_id(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_owner_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_owner_id", v)
     }
-    fn get_bl_options(&self) -> PyResult<HashSet<GizmoGroupBlOptions>> {
+    pub fn get_bl_options(&self) -> PyResult<HashSet<GizmoGroupBlOptions>> {
         let x = self.bound().getattr("bl_options")?;
         x.extract()
     }
-    fn set_bl_options(&self, v: HashSet<GizmoGroupBlOptions>) -> PyResult<()> {
+    pub fn set_bl_options(&self, v: HashSet<GizmoGroupBlOptions>) -> PyResult<()> {
         self.bound().setattr("bl_options", v)
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_gizmos(&self) -> PyResult<Gizmos<'py>> {
+    pub fn get_gizmos(&self) -> PyResult<Gizmos<'py>> {
         let x = self.bound().getattr("gizmos")?;
         x.extract()
     }
-    fn setup(
+    pub fn setup(
         &self,
         context: &Context<'py>,
     ) -> PyResult<()>
@@ -111,7 +108,7 @@ pub trait IsGizmoGroup<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("setup", args, None)?;
         Ok(())
     }
-    fn refresh(
+    pub fn refresh(
         &self,
         context: &Context<'py>,
     ) -> PyResult<()>
@@ -123,7 +120,7 @@ pub trait IsGizmoGroup<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("refresh", args, None)?;
         Ok(())
     }
-    fn draw_prepare(
+    pub fn draw_prepare(
         &self,
         context: &Context<'py>,
     ) -> PyResult<()>
@@ -135,7 +132,7 @@ pub trait IsGizmoGroup<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("draw_prepare", args, None)?;
         Ok(())
     }
-    fn invoke_prepare(
+    pub fn invoke_prepare(
         &self,
         context: &Context<'py>,
         gizmo: &Gizmo<'py>,

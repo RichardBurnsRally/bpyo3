@@ -139,55 +139,52 @@ impl<'py> IntoPyObject<'py> for DepsgraphObjectInstance<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDepsgraphObjectInstance<'py> for DepsgraphObjectInstance<'py> {}
 impl<'py> DepsgraphObjectInstance<'py> {
-}
-pub trait IsDepsgraphObjectInstance<'py>: BpyStruct<'py> {
-    fn get_object(&self) -> PyResult<Object<'py>> {
+    pub fn get_object(&self) -> PyResult<Object<'py>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn get_show_self(&self) -> PyResult<bool> {
+    pub fn get_show_self(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_self")?;
         x.extract()
     }
-    fn get_show_particles(&self) -> PyResult<bool> {
+    pub fn get_show_particles(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_particles")?;
         x.extract()
     }
-    fn get_is_instance(&self) -> PyResult<bool> {
+    pub fn get_is_instance(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_instance")?;
         x.extract()
     }
-    fn get_instance_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_instance_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("instance_object")?;
         x.extract()
     }
-    fn get_parent(&self) -> PyResult<Object<'py>> {
+    pub fn get_parent(&self) -> PyResult<Object<'py>> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn get_particle_system(&self) -> PyResult<ParticleSystem<'py>> {
+    pub fn get_particle_system(&self) -> PyResult<ParticleSystem<'py>> {
         let x = self.bound().getattr("particle_system")?;
         x.extract()
     }
-    fn get_persistent_id(&self) -> PyResult<[i64; 8]> {
+    pub fn get_persistent_id(&self) -> PyResult<[i64; 8]> {
         let x = self.bound().getattr("persistent_id")?;
         x.extract()
     }
-    fn get_random_id(&self) -> PyResult<i64> {
+    pub fn get_random_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("random_id")?;
         x.extract()
     }
-    fn get_matrix_world(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_world(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_world")?;
         x.extract()
     }
-    fn get_orco(&self) -> PyResult<[f32; 3]> {
+    pub fn get_orco(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("orco")?;
         x.extract()
     }
-    fn get_uv(&self) -> PyResult<[f32; 2]> {
+    pub fn get_uv(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("uv")?;
         x.extract()
     }

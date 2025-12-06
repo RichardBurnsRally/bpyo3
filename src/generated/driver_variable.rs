@@ -86,29 +86,26 @@ impl<'py> IntoPyObject<'py> for DriverVariable<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDriverVariable<'py> for DriverVariable<'py> {}
 impl<'py> DriverVariable<'py> {
-}
-pub trait IsDriverVariable<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_type(&self) -> PyResult<DriverVariableType> {
+    pub fn get_type(&self) -> PyResult<DriverVariableType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: DriverVariableType) -> PyResult<()> {
+    pub fn set_type(&self, v: DriverVariableType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_targets(&self) -> PyResult<BpyPropCollection<'py, DriverTarget<'py>>> {
+    pub fn get_targets(&self) -> PyResult<BpyPropCollection<'py, DriverTarget<'py>>> {
         let x = self.bound().getattr("targets")?;
         x.extract()
     }
-    fn get_is_name_valid(&self) -> PyResult<bool> {
+    pub fn get_is_name_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_name_valid")?;
         x.extract()
     }

@@ -45,64 +45,61 @@ impl<'py> IntoPyObject<'py> for SpaceNodeOverlay<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpaceNodeOverlay<'py> for SpaceNodeOverlay<'py> {}
 impl<'py> SpaceNodeOverlay<'py> {
-}
-pub trait IsSpaceNodeOverlay<'py>: BpyStruct<'py> {
-    fn get_show_overlays(&self) -> PyResult<bool> {
+    pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()
     }
-    fn set_show_overlays(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_overlays", v)
     }
-    fn get_show_wire_color(&self) -> PyResult<bool> {
+    pub fn get_show_wire_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_wire_color")?;
         x.extract()
     }
-    fn set_show_wire_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_wire_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_wire_color", v)
     }
-    fn get_show_reroute_auto_labels(&self) -> PyResult<bool> {
+    pub fn get_show_reroute_auto_labels(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_reroute_auto_labels")?;
         x.extract()
     }
-    fn set_show_reroute_auto_labels(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_reroute_auto_labels(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_reroute_auto_labels", v)
     }
-    fn get_show_timing(&self) -> PyResult<bool> {
+    pub fn get_show_timing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_timing")?;
         x.extract()
     }
-    fn set_show_timing(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_timing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_timing", v)
     }
-    fn get_show_context_path(&self) -> PyResult<bool> {
+    pub fn get_show_context_path(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_context_path")?;
         x.extract()
     }
-    fn set_show_context_path(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_context_path(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_context_path", v)
     }
-    fn get_show_named_attributes(&self) -> PyResult<bool> {
+    pub fn get_show_named_attributes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_named_attributes")?;
         x.extract()
     }
-    fn set_show_named_attributes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_named_attributes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_named_attributes", v)
     }
-    fn get_show_previews(&self) -> PyResult<bool> {
+    pub fn get_show_previews(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_previews")?;
         x.extract()
     }
-    fn set_show_previews(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_previews(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_previews", v)
     }
-    fn get_preview_shape(&self) -> PyResult<SpaceNodeOverlayPreviewShape> {
+    pub fn get_preview_shape(&self) -> PyResult<SpaceNodeOverlayPreviewShape> {
         let x = self.bound().getattr("preview_shape")?;
         x.extract()
     }
-    fn set_preview_shape(&self, v: SpaceNodeOverlayPreviewShape) -> PyResult<()> {
+    pub fn set_preview_shape(&self, v: SpaceNodeOverlayPreviewShape) -> PyResult<()> {
         self.bound().setattr("preview_shape", v)
     }
 }

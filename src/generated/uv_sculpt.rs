@@ -45,33 +45,30 @@ impl<'py> IntoPyObject<'py> for UvSculpt<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUvSculpt<'py> for UvSculpt<'py> {}
 impl<'py> UvSculpt<'py> {
-}
-pub trait IsUvSculpt<'py>: BpyStruct<'py> {
-    fn get_size(&self) -> PyResult<i64> {
+    pub fn get_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
-    fn get_curve_distance_falloff(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve_distance_falloff(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_distance_falloff")?;
         x.extract()
     }
-    fn get_curve_distance_falloff_preset(&self) -> PyResult<BrushCurvePresetItems> {
+    pub fn get_curve_distance_falloff_preset(&self) -> PyResult<BrushCurvePresetItems> {
         let x = self.bound().getattr("curve_distance_falloff_preset")?;
         x.extract()
     }
-    fn set_curve_distance_falloff_preset(&self, v: BrushCurvePresetItems) -> PyResult<()> {
+    pub fn set_curve_distance_falloff_preset(&self, v: BrushCurvePresetItems) -> PyResult<()> {
         self.bound().setattr("curve_distance_falloff_preset", v)
     }
 }

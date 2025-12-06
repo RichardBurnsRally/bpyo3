@@ -48,33 +48,30 @@ impl<'py> IntoPyObject<'py> for GeometryNodeFieldToGrid<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldToGrid<'py> {}
-impl<'py> IsGeometryNodeFieldToGrid<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> GeometryNodeFieldToGrid<'py> {
-}
-pub trait IsGeometryNodeFieldToGrid<'py>: IsGeometryNode<'py> {
-    fn get_grid_items(&self) -> PyResult<GeometryNodeFieldToGridItems<'py>> {
+    pub fn get_grid_items(&self) -> PyResult<GeometryNodeFieldToGridItems<'py>> {
         let x = self.bound().getattr("grid_items")?;
         x.extract()
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
+    pub fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
         let x = self.bound().getattr("active_item")?;
         x.extract()
     }
-    fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
+    pub fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
         self.bound().setattr("active_item", v)
     }
-    fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

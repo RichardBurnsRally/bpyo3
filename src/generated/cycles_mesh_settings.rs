@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for CyclesMeshSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesMeshSettings<'py> {}
-impl<'py> IsCyclesMeshSettings<'py> for CyclesMeshSettings<'py> {}
 impl<'py> CyclesMeshSettings<'py> {
-}
-pub trait IsCyclesMeshSettings<'py>: IsPropertyGroup<'py> {
 }

@@ -47,37 +47,34 @@ impl<'py> IntoPyObject<'py> for GaussianBlurStrip<'py> {
 }
 impl<'py> IsEffectStrip<'py> for GaussianBlurStrip<'py> {}
 impl<'py> IsStrip<'py> for GaussianBlurStrip<'py> {}
-impl<'py> IsGaussianBlurStrip<'py> for GaussianBlurStrip<'py> {}
 impl<'py> GaussianBlurStrip<'py> {
-}
-pub trait IsGaussianBlurStrip<'py>: IsEffectStrip<'py> {
-    fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
-    fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
+    pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    fn set_input_1<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_1", v)
     }
-    fn get_size_x(&self) -> PyResult<f32> {
+    pub fn get_size_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_x")?;
         x.extract()
     }
-    fn set_size_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_size_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_x", v)
     }
-    fn get_size_y(&self) -> PyResult<f32> {
+    pub fn get_size_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_y")?;
         x.extract()
     }
-    fn set_size_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_size_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_y", v)
     }
 }

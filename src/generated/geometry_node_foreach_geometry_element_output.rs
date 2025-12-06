@@ -48,55 +48,52 @@ impl<'py> IntoPyObject<'py> for GeometryNodeForeachGeometryElementOutput<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
-impl<'py> IsGeometryNodeForeachGeometryElementOutput<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
 impl<'py> GeometryNodeForeachGeometryElementOutput<'py> {
-}
-pub trait IsGeometryNodeForeachGeometryElementOutput<'py>: IsGeometryNode<'py> {
-    fn get_input_items(&self) -> PyResult<NodeGeometryForeachGeometryElementInputItems<'py>> {
+    pub fn get_input_items(&self) -> PyResult<NodeGeometryForeachGeometryElementInputItems<'py>> {
         let x = self.bound().getattr("input_items")?;
         x.extract()
     }
-    fn get_main_items(&self) -> PyResult<NodeGeometryForeachGeometryElementMainItems<'py>> {
+    pub fn get_main_items(&self) -> PyResult<NodeGeometryForeachGeometryElementMainItems<'py>> {
         let x = self.bound().getattr("main_items")?;
         x.extract()
     }
-    fn get_generation_items(&self) -> PyResult<NodeGeometryForeachGeometryElementGenerationItems<'py>> {
+    pub fn get_generation_items(&self) -> PyResult<NodeGeometryForeachGeometryElementGenerationItems<'py>> {
         let x = self.bound().getattr("generation_items")?;
         x.extract()
     }
-    fn get_active_input_index(&self) -> PyResult<i64> {
+    pub fn get_active_input_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_input_index")?;
         x.extract()
     }
-    fn set_active_input_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_input_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_input_index", v)
     }
-    fn get_active_generation_index(&self) -> PyResult<i64> {
+    pub fn get_active_generation_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_generation_index")?;
         x.extract()
     }
-    fn set_active_generation_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_generation_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_generation_index", v)
     }
-    fn get_active_main_index(&self) -> PyResult<i64> {
+    pub fn get_active_main_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_main_index")?;
         x.extract()
     }
-    fn set_active_main_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_main_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_main_index", v)
     }
-    fn get_domain(&self) -> PyResult<AttributeDomainItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
-    fn get_inspection_index(&self) -> PyResult<i64> {
+    pub fn get_inspection_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("inspection_index")?;
         x.extract()
     }
-    fn set_inspection_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_inspection_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("inspection_index", v)
     }
 }

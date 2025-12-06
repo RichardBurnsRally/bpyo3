@@ -98,15 +98,12 @@ impl<'py> IntoPyObject<'py> for Float4x4AttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFloat4x4AttributeValue<'py> for Float4x4AttributeValue<'py> {}
 impl<'py> Float4x4AttributeValue<'py> {
-}
-pub trait IsFloat4x4AttributeValue<'py>: BpyStruct<'py> {
-    fn get_value(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_value(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_value(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

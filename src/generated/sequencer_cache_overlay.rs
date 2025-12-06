@@ -45,29 +45,26 @@ impl<'py> IntoPyObject<'py> for SequencerCacheOverlay<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSequencerCacheOverlay<'py> for SequencerCacheOverlay<'py> {}
 impl<'py> SequencerCacheOverlay<'py> {
-}
-pub trait IsSequencerCacheOverlay<'py>: BpyStruct<'py> {
-    fn get_show_cache(&self) -> PyResult<bool> {
+    pub fn get_show_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache")?;
         x.extract()
     }
-    fn set_show_cache(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cache", v)
     }
-    fn get_show_cache_final_out(&self) -> PyResult<bool> {
+    pub fn get_show_cache_final_out(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache_final_out")?;
         x.extract()
     }
-    fn set_show_cache_final_out(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_cache_final_out(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cache_final_out", v)
     }
-    fn get_show_cache_raw(&self) -> PyResult<bool> {
+    pub fn get_show_cache_raw(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache_raw")?;
         x.extract()
     }
-    fn set_show_cache_raw(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_cache_raw(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cache_raw", v)
     }
 }

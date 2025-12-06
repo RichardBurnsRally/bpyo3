@@ -45,57 +45,54 @@ impl<'py> IntoPyObject<'py> for StripTransform<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStripTransform<'py> for StripTransform<'py> {}
 impl<'py> StripTransform<'py> {
-}
-pub trait IsStripTransform<'py>: BpyStruct<'py> {
-    fn get_scale_x(&self) -> PyResult<f32> {
+    pub fn get_scale_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_x")?;
         x.extract()
     }
-    fn set_scale_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_x", v)
     }
-    fn get_scale_y(&self) -> PyResult<f32> {
+    pub fn get_scale_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_y")?;
         x.extract()
     }
-    fn set_scale_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_y", v)
     }
-    fn get_offset_x(&self) -> PyResult<f32> {
+    pub fn get_offset_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_x")?;
         x.extract()
     }
-    fn set_offset_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_x", v)
     }
-    fn get_offset_y(&self) -> PyResult<f32> {
+    pub fn get_offset_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_y")?;
         x.extract()
     }
-    fn set_offset_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_y", v)
     }
-    fn get_rotation(&self) -> PyResult<f32> {
+    pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: f32) -> PyResult<()> {
+    pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_origin(&self) -> PyResult<[f32; 2]> {
+    pub fn get_origin(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("origin")?;
         x.extract()
     }
-    fn set_origin(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_origin(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("origin", v)
     }
-    fn get_filter(&self) -> PyResult<StripTransformFilter> {
+    pub fn get_filter(&self) -> PyResult<StripTransformFilter> {
         let x = self.bound().getattr("filter")?;
         x.extract()
     }
-    fn set_filter(&self, v: StripTransformFilter) -> PyResult<()> {
+    pub fn set_filter(&self, v: StripTransformFilter) -> PyResult<()> {
         self.bound().setattr("filter", v)
     }
 }

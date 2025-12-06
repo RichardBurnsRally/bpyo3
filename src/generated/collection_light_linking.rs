@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for CollectionLightLinking<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCollectionLightLinking<'py> for CollectionLightLinking<'py> {}
 impl<'py> CollectionLightLinking<'py> {
-}
-pub trait IsCollectionLightLinking<'py>: BpyStruct<'py> {
-    fn get_link_state(&self) -> PyResult<CollectionLightLinkingLinkState> {
+    pub fn get_link_state(&self) -> PyResult<CollectionLightLinkingLinkState> {
         let x = self.bound().getattr("link_state")?;
         x.extract()
     }
-    fn set_link_state(&self, v: CollectionLightLinkingLinkState) -> PyResult<()> {
+    pub fn set_link_state(&self, v: CollectionLightLinkingLinkState) -> PyResult<()> {
         self.bound().setattr("link_state", v)
     }
 }

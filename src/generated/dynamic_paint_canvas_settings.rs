@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for DynamicPaintCanvasSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDynamicPaintCanvasSettings<'py> for DynamicPaintCanvasSettings<'py> {}
 impl<'py> DynamicPaintCanvasSettings<'py> {
-}
-pub trait IsDynamicPaintCanvasSettings<'py>: BpyStruct<'py> {
-    fn get_canvas_surfaces(&self) -> PyResult<DynamicPaintSurfaces<'py>> {
+    pub fn get_canvas_surfaces(&self) -> PyResult<DynamicPaintSurfaces<'py>> {
         let x = self.bound().getattr("canvas_surfaces")?;
         x.extract()
     }

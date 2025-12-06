@@ -194,122 +194,119 @@ impl<'py> IntoPyObject<'py> for XrActionMapItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrActionMapItem<'py> for XrActionMapItem<'py> {}
 impl<'py> XrActionMapItem<'py> {
-}
-pub trait IsXrActionMapItem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_type(&self) -> PyResult<XrActionMapItemType> {
+    pub fn get_type(&self) -> PyResult<XrActionMapItemType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: XrActionMapItemType) -> PyResult<()> {
+    pub fn set_type(&self, v: XrActionMapItemType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_user_paths(&self) -> PyResult<XrUserPaths<'py>> {
+    pub fn get_user_paths(&self) -> PyResult<XrUserPaths<'py>> {
         let x = self.bound().getattr("user_paths")?;
         x.extract()
     }
-    fn get_op(&self) -> PyResult<String> {
+    pub fn get_op(&self) -> PyResult<String> {
         let x = self.bound().getattr("op")?;
         x.extract()
     }
-    fn set_op(&self, v: &str) -> PyResult<()> {
+    pub fn set_op(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("op", v)
     }
-    fn get_op_name(&self) -> PyResult<String> {
+    pub fn get_op_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("op_name")?;
         x.extract()
     }
-    fn get_op_properties(&self) -> PyResult<OperatorProperties<'py>> {
+    pub fn get_op_properties(&self) -> PyResult<OperatorProperties<'py>> {
         let x = self.bound().getattr("op_properties")?;
         x.extract()
     }
-    fn get_op_mode(&self) -> PyResult<XrActionMapItemOpMode> {
+    pub fn get_op_mode(&self) -> PyResult<XrActionMapItemOpMode> {
         let x = self.bound().getattr("op_mode")?;
         x.extract()
     }
-    fn set_op_mode(&self, v: XrActionMapItemOpMode) -> PyResult<()> {
+    pub fn set_op_mode(&self, v: XrActionMapItemOpMode) -> PyResult<()> {
         self.bound().setattr("op_mode", v)
     }
-    fn get_bimanual(&self) -> PyResult<bool> {
+    pub fn get_bimanual(&self) -> PyResult<bool> {
         let x = self.bound().getattr("bimanual")?;
         x.extract()
     }
-    fn set_bimanual(&self, v: bool) -> PyResult<()> {
+    pub fn set_bimanual(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("bimanual", v)
     }
-    fn get_pose_is_controller_grip(&self) -> PyResult<bool> {
+    pub fn get_pose_is_controller_grip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pose_is_controller_grip")?;
         x.extract()
     }
-    fn set_pose_is_controller_grip(&self, v: bool) -> PyResult<()> {
+    pub fn set_pose_is_controller_grip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pose_is_controller_grip", v)
     }
-    fn get_pose_is_controller_aim(&self) -> PyResult<bool> {
+    pub fn get_pose_is_controller_aim(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pose_is_controller_aim")?;
         x.extract()
     }
-    fn set_pose_is_controller_aim(&self, v: bool) -> PyResult<()> {
+    pub fn set_pose_is_controller_aim(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pose_is_controller_aim", v)
     }
-    fn get_haptic_name(&self) -> PyResult<String> {
+    pub fn get_haptic_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("haptic_name")?;
         x.extract()
     }
-    fn set_haptic_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_haptic_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("haptic_name", v)
     }
-    fn get_haptic_match_user_paths(&self) -> PyResult<bool> {
+    pub fn get_haptic_match_user_paths(&self) -> PyResult<bool> {
         let x = self.bound().getattr("haptic_match_user_paths")?;
         x.extract()
     }
-    fn set_haptic_match_user_paths(&self, v: bool) -> PyResult<()> {
+    pub fn set_haptic_match_user_paths(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("haptic_match_user_paths", v)
     }
-    fn get_haptic_duration(&self) -> PyResult<f32> {
+    pub fn get_haptic_duration(&self) -> PyResult<f32> {
         let x = self.bound().getattr("haptic_duration")?;
         x.extract()
     }
-    fn set_haptic_duration(&self, v: f32) -> PyResult<()> {
+    pub fn set_haptic_duration(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("haptic_duration", v)
     }
-    fn get_haptic_frequency(&self) -> PyResult<f32> {
+    pub fn get_haptic_frequency(&self) -> PyResult<f32> {
         let x = self.bound().getattr("haptic_frequency")?;
         x.extract()
     }
-    fn set_haptic_frequency(&self, v: f32) -> PyResult<()> {
+    pub fn set_haptic_frequency(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("haptic_frequency", v)
     }
-    fn get_haptic_amplitude(&self) -> PyResult<f32> {
+    pub fn get_haptic_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("haptic_amplitude")?;
         x.extract()
     }
-    fn set_haptic_amplitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_haptic_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("haptic_amplitude", v)
     }
-    fn get_haptic_mode(&self) -> PyResult<XrActionMapItemHapticMode> {
+    pub fn get_haptic_mode(&self) -> PyResult<XrActionMapItemHapticMode> {
         let x = self.bound().getattr("haptic_mode")?;
         x.extract()
     }
-    fn set_haptic_mode(&self, v: XrActionMapItemHapticMode) -> PyResult<()> {
+    pub fn set_haptic_mode(&self, v: XrActionMapItemHapticMode) -> PyResult<()> {
         self.bound().setattr("haptic_mode", v)
     }
-    fn get_bindings(&self) -> PyResult<XrActionMapBindings<'py>> {
+    pub fn get_bindings(&self) -> PyResult<XrActionMapBindings<'py>> {
         let x = self.bound().getattr("bindings")?;
         x.extract()
     }
-    fn get_selected_binding(&self) -> PyResult<i64> {
+    pub fn get_selected_binding(&self) -> PyResult<i64> {
         let x = self.bound().getattr("selected_binding")?;
         x.extract()
     }
-    fn set_selected_binding(&self, v: i64) -> PyResult<()> {
+    pub fn set_selected_binding(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("selected_binding", v)
     }
 }

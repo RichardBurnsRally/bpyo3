@@ -45,35 +45,32 @@ impl<'py> IntoPyObject<'py> for ClothSolverResult<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsClothSolverResult<'py> for ClothSolverResult<'py> {}
 impl<'py> ClothSolverResult<'py> {
-}
-pub trait IsClothSolverResult<'py>: BpyStruct<'py> {
-    fn get_status(&self) -> PyResult<HashSet<ClothSolverResultStatus>> {
+    pub fn get_status(&self) -> PyResult<HashSet<ClothSolverResultStatus>> {
         let x = self.bound().getattr("status")?;
         x.extract()
     }
-    fn get_max_error(&self) -> PyResult<f32> {
+    pub fn get_max_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_error")?;
         x.extract()
     }
-    fn get_min_error(&self) -> PyResult<f32> {
+    pub fn get_min_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_error")?;
         x.extract()
     }
-    fn get_avg_error(&self) -> PyResult<f32> {
+    pub fn get_avg_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("avg_error")?;
         x.extract()
     }
-    fn get_max_iterations(&self) -> PyResult<i64> {
+    pub fn get_max_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_iterations")?;
         x.extract()
     }
-    fn get_min_iterations(&self) -> PyResult<i64> {
+    pub fn get_min_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("min_iterations")?;
         x.extract()
     }
-    fn get_avg_iterations(&self) -> PyResult<f32> {
+    pub fn get_avg_iterations(&self) -> PyResult<f32> {
         let x = self.bound().getattr("avg_iterations")?;
         x.extract()
     }

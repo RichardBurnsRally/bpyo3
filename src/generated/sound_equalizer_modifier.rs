@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for SoundEqualizerModifier<'py> {
     }
 }
 impl<'py> IsStripModifier<'py> for SoundEqualizerModifier<'py> {}
-impl<'py> IsSoundEqualizerModifier<'py> for SoundEqualizerModifier<'py> {}
 impl<'py> SoundEqualizerModifier<'py> {
-}
-pub trait IsSoundEqualizerModifier<'py>: IsStripModifier<'py> {
-    fn get_graphics(&self) -> PyResult<BpyPropCollection<'py, EQCurveMappingData<'py>>> {
+    pub fn get_graphics(&self) -> PyResult<BpyPropCollection<'py, EQCurveMappingData<'py>>> {
         let x = self.bound().getattr("graphics")?;
         x.extract()
     }
-    fn new_graphic(
+    pub fn new_graphic(
         &self,
         min_freq: f32,
         max_freq: f32,
@@ -68,7 +65,7 @@ pub trait IsSoundEqualizerModifier<'py>: IsStripModifier<'py> {
         let result = self.bound().call_method("new_graphic", args, None)?;
         Ok(result.extract()?)
     }
-    fn clear_soundeqs(
+    pub fn clear_soundeqs(
         &self,
     ) -> PyResult<()>
     {

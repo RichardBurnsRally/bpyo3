@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for CurvesSculpt<'py> {
     }
 }
 impl<'py> IsPaint<'py> for CurvesSculpt<'py> {}
-impl<'py> IsCurvesSculpt<'py> for CurvesSculpt<'py> {}
 impl<'py> CurvesSculpt<'py> {
-}
-pub trait IsCurvesSculpt<'py>: IsPaint<'py> {
 }

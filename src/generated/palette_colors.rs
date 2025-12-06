@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for PaletteColors<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPaletteColors<'py> for PaletteColors<'py> {}
 impl<'py> PaletteColors<'py> {
-}
-pub trait IsPaletteColors<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<PaletteColor<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<PaletteColor<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&PaletteColor<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&PaletteColor<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
     ) -> PyResult<(PaletteColor<'py>)>
     {
@@ -66,7 +63,7 @@ pub trait IsPaletteColors<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         color: &PaletteColor<'py>,
     ) -> PyResult<()>
@@ -78,7 +75,7 @@ pub trait IsPaletteColors<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

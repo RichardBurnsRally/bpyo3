@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeConvexHull<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeConvexHull<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeConvexHull<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeConvexHull<'py> {}
-impl<'py> IsGeometryNodeConvexHull<'py> for GeometryNodeConvexHull<'py> {}
 impl<'py> GeometryNodeConvexHull<'py> {
-}
-pub trait IsGeometryNodeConvexHull<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeConvexHullInputNodeSocketGeometry {

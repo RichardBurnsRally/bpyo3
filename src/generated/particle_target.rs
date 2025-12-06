@@ -138,54 +138,51 @@ impl<'py> IntoPyObject<'py> for ParticleTarget<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsParticleTarget<'py> for ParticleTarget<'py> {}
 impl<'py> ParticleTarget<'py> {
-}
-pub trait IsParticleTarget<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_system(&self) -> PyResult<i64> {
+    pub fn get_system(&self) -> PyResult<i64> {
         let x = self.bound().getattr("system")?;
         x.extract()
     }
-    fn set_system(&self, v: i64) -> PyResult<()> {
+    pub fn set_system(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("system", v)
     }
-    fn get_time(&self) -> PyResult<f32> {
+    pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;
         x.extract()
     }
-    fn set_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time", v)
     }
-    fn get_duration(&self) -> PyResult<f32> {
+    pub fn get_duration(&self) -> PyResult<f32> {
         let x = self.bound().getattr("duration")?;
         x.extract()
     }
-    fn set_duration(&self, v: f32) -> PyResult<()> {
+    pub fn set_duration(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("duration", v)
     }
-    fn get_is_valid(&self) -> PyResult<bool> {
+    pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
-    fn set_is_valid(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_valid", v)
     }
-    fn get_alliance(&self) -> PyResult<ParticleTargetAlliance> {
+    pub fn get_alliance(&self) -> PyResult<ParticleTargetAlliance> {
         let x = self.bound().getattr("alliance")?;
         x.extract()
     }
-    fn set_alliance(&self, v: ParticleTargetAlliance) -> PyResult<()> {
+    pub fn set_alliance(&self, v: ParticleTargetAlliance) -> PyResult<()> {
         self.bound().setattr("alliance", v)
     }
 }

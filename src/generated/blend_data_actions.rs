@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataActions<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataActions<'py> for BlendDataActions<'py> {}
 impl<'py> BlendDataActions<'py> {
-}
-pub trait IsBlendDataActions<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(Action<'py>)>
@@ -61,7 +58,7 @@ pub trait IsBlendDataActions<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         action: &Action<'py>,
         do_unlink: Option<bool>,
@@ -86,7 +83,7 @@ pub trait IsBlendDataActions<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for Nodes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodes<'py> for Nodes<'py> {}
 impl<'py> Nodes<'py> {
-}
-pub trait IsNodes<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<SomeNode<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<SomeNode<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNode<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active", v)
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         node: &T0,
     ) -> PyResult<()>
@@ -75,7 +72,7 @@ pub trait IsNodes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

@@ -131,63 +131,60 @@ impl<'py> IntoPyObject<'py> for KeyMap<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyMap<'py> for KeyMap<'py> {}
 impl<'py> KeyMap<'py> {
-}
-pub trait IsKeyMap<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_bl_owner_id(&self) -> PyResult<String> {
+    pub fn get_bl_owner_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_owner_id")?;
         x.extract()
     }
-    fn set_bl_owner_id(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_owner_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_owner_id", v)
     }
-    fn get_space_type(&self) -> PyResult<SpaceTypeItems> {
+    pub fn get_space_type(&self) -> PyResult<SpaceTypeItems> {
         let x = self.bound().getattr("space_type")?;
         x.extract()
     }
-    fn get_region_type(&self) -> PyResult<RegionTypeItems> {
+    pub fn get_region_type(&self) -> PyResult<RegionTypeItems> {
         let x = self.bound().getattr("region_type")?;
         x.extract()
     }
-    fn get_keymap_items(&self) -> PyResult<KeyMapItems<'py>> {
+    pub fn get_keymap_items(&self) -> PyResult<KeyMapItems<'py>> {
         let x = self.bound().getattr("keymap_items")?;
         x.extract()
     }
-    fn get_is_user_modified(&self) -> PyResult<bool> {
+    pub fn get_is_user_modified(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_user_modified")?;
         x.extract()
     }
-    fn set_is_user_modified(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_user_modified(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_user_modified", v)
     }
-    fn get_is_modal(&self) -> PyResult<bool> {
+    pub fn get_is_modal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_modal")?;
         x.extract()
     }
-    fn get_show_expanded_items(&self) -> PyResult<bool> {
+    pub fn get_show_expanded_items(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded_items")?;
         x.extract()
     }
-    fn set_show_expanded_items(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_expanded_items(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded_items", v)
     }
-    fn get_show_expanded_children(&self) -> PyResult<bool> {
+    pub fn get_show_expanded_children(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded_children")?;
         x.extract()
     }
-    fn set_show_expanded_children(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_expanded_children(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded_children", v)
     }
-    fn get_modal_event_values(&self) -> PyResult<BpyPropCollection<'py, EnumPropertyItem<'py>>> {
+    pub fn get_modal_event_values(&self) -> PyResult<BpyPropCollection<'py, EnumPropertyItem<'py>>> {
         let x = self.bound().getattr("modal_event_values")?;
         x.extract()
     }
-    fn active(
+    pub fn active(
         &self,
     ) -> PyResult<(KeyMap<'py>)>
     {
@@ -197,7 +194,7 @@ pub trait IsKeyMap<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("active", args, None)?;
         Ok(result.extract()?)
     }
-    fn restore_to_default(
+    pub fn restore_to_default(
         &self,
     ) -> PyResult<()>
     {
@@ -207,7 +204,7 @@ pub trait IsKeyMap<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("restore_to_default", args, None)?;
         Ok(())
     }
-    fn restore_item_to_default(
+    pub fn restore_item_to_default(
         &self,
         item: &KeyMapItem<'py>,
     ) -> PyResult<()>

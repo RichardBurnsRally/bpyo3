@@ -125,36 +125,33 @@ impl<'py> IntoPyObject<'py> for RBRContainerObject<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRContainerObject<'py> {}
-impl<'py> IsRBRContainerObject<'py> for RBRContainerObject<'py> {}
 impl<'py> RBRContainerObject<'py> {
-}
-pub trait IsRBRContainerObject<'py>: IsPropertyGroup<'py> {
-    fn get_container_name(&self) -> PyResult<String> {
+    pub fn get_container_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("container_name")?;
         x.extract()
     }
-    fn set_container_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_container_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("container_name", v)
     }
-    fn get_container_id(&self) -> PyResult<i64> {
+    pub fn get_container_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("container_id")?;
         x.extract()
     }
-    fn set_container_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_container_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("container_id", v)
     }
-    fn get_flag(&self) -> PyResult<i64> {
+    pub fn get_flag(&self) -> PyResult<i64> {
         let x = self.bound().getattr("flag")?;
         x.extract()
     }
-    fn set_flag(&self, v: i64) -> PyResult<()> {
+    pub fn set_flag(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("flag", v)
     }
-    fn get_random_upper_bound(&self) -> PyResult<i64> {
+    pub fn get_random_upper_bound(&self) -> PyResult<i64> {
         let x = self.bound().getattr("random_upper_bound")?;
         x.extract()
     }
-    fn set_random_upper_bound(&self, v: i64) -> PyResult<()> {
+    pub fn set_random_upper_bound(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("random_upper_bound", v)
     }
 }

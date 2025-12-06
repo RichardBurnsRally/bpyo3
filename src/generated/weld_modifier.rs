@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for WeldModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for WeldModifier<'py> {}
-impl<'py> IsWeldModifier<'py> for WeldModifier<'py> {}
 impl<'py> WeldModifier<'py> {
-}
-pub trait IsWeldModifier<'py>: IsModifier<'py> {
-    fn get_mode(&self) -> PyResult<WeldModifierMode> {
+    pub fn get_mode(&self) -> PyResult<WeldModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: WeldModifierMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: WeldModifierMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_merge_threshold(&self) -> PyResult<f32> {
+    pub fn get_merge_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("merge_threshold")?;
         x.extract()
     }
-    fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("merge_threshold", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_loose_edges(&self) -> PyResult<bool> {
+    pub fn get_loose_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("loose_edges")?;
         x.extract()
     }
-    fn set_loose_edges(&self, v: bool) -> PyResult<()> {
+    pub fn set_loose_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("loose_edges", v)
     }
 }

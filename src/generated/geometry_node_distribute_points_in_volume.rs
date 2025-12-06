@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeDistributePointsInVolume<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeDistributePointsInVolume<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDistributePointsInVolume<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDistributePointsInVolume<'py> {}
-impl<'py> IsGeometryNodeDistributePointsInVolume<'py> for GeometryNodeDistributePointsInVolume<'py> {}
 impl<'py> GeometryNodeDistributePointsInVolume<'py> {
-}
-pub trait IsGeometryNodeDistributePointsInVolume<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeDistributePointsInVolumeInputNodeSocketGeometry {

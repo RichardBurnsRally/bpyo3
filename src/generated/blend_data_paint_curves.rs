@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataPaintCurves<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataPaintCurves<'py> for BlendDataPaintCurves<'py> {}
 impl<'py> BlendDataPaintCurves<'py> {
-}
-pub trait IsBlendDataPaintCurves<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

@@ -45,190 +45,187 @@ impl<'py> IntoPyObject<'py> for MovieTrackingSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingSettings<'py> for MovieTrackingSettings<'py> {}
 impl<'py> MovieTrackingSettings<'py> {
-}
-pub trait IsMovieTrackingSettings<'py>: BpyStruct<'py> {
-    fn get_speed(&self) -> PyResult<MovieTrackingSettingsSpeed> {
+    pub fn get_speed(&self) -> PyResult<MovieTrackingSettingsSpeed> {
         let x = self.bound().getattr("speed")?;
         x.extract()
     }
-    fn set_speed(&self, v: MovieTrackingSettingsSpeed) -> PyResult<()> {
+    pub fn set_speed(&self, v: MovieTrackingSettingsSpeed) -> PyResult<()> {
         self.bound().setattr("speed", v)
     }
-    fn get_use_keyframe_selection(&self) -> PyResult<bool> {
+    pub fn get_use_keyframe_selection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_keyframe_selection")?;
         x.extract()
     }
-    fn set_use_keyframe_selection(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_keyframe_selection(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_keyframe_selection", v)
     }
-    fn get_refine_intrinsics_focal_length(&self) -> PyResult<bool> {
+    pub fn get_refine_intrinsics_focal_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("refine_intrinsics_focal_length")?;
         x.extract()
     }
-    fn set_refine_intrinsics_focal_length(&self, v: bool) -> PyResult<()> {
+    pub fn set_refine_intrinsics_focal_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("refine_intrinsics_focal_length", v)
     }
-    fn get_refine_intrinsics_principal_point(&self) -> PyResult<bool> {
+    pub fn get_refine_intrinsics_principal_point(&self) -> PyResult<bool> {
         let x = self.bound().getattr("refine_intrinsics_principal_point")?;
         x.extract()
     }
-    fn set_refine_intrinsics_principal_point(&self, v: bool) -> PyResult<()> {
+    pub fn set_refine_intrinsics_principal_point(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("refine_intrinsics_principal_point", v)
     }
-    fn get_refine_intrinsics_radial_distortion(&self) -> PyResult<bool> {
+    pub fn get_refine_intrinsics_radial_distortion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("refine_intrinsics_radial_distortion")?;
         x.extract()
     }
-    fn set_refine_intrinsics_radial_distortion(&self, v: bool) -> PyResult<()> {
+    pub fn set_refine_intrinsics_radial_distortion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("refine_intrinsics_radial_distortion", v)
     }
-    fn get_refine_intrinsics_tangential_distortion(&self) -> PyResult<bool> {
+    pub fn get_refine_intrinsics_tangential_distortion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("refine_intrinsics_tangential_distortion")?;
         x.extract()
     }
-    fn set_refine_intrinsics_tangential_distortion(&self, v: bool) -> PyResult<()> {
+    pub fn set_refine_intrinsics_tangential_distortion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("refine_intrinsics_tangential_distortion", v)
     }
-    fn get_distance(&self) -> PyResult<f32> {
+    pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
-    fn set_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
-    fn get_clean_frames(&self) -> PyResult<i64> {
+    pub fn get_clean_frames(&self) -> PyResult<i64> {
         let x = self.bound().getattr("clean_frames")?;
         x.extract()
     }
-    fn set_clean_frames(&self, v: i64) -> PyResult<()> {
+    pub fn set_clean_frames(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("clean_frames", v)
     }
-    fn get_clean_error(&self) -> PyResult<f32> {
+    pub fn get_clean_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clean_error")?;
         x.extract()
     }
-    fn set_clean_error(&self, v: f32) -> PyResult<()> {
+    pub fn set_clean_error(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clean_error", v)
     }
-    fn get_clean_action(&self) -> PyResult<MovieTrackingSettingsCleanAction> {
+    pub fn get_clean_action(&self) -> PyResult<MovieTrackingSettingsCleanAction> {
         let x = self.bound().getattr("clean_action")?;
         x.extract()
     }
-    fn set_clean_action(&self, v: MovieTrackingSettingsCleanAction) -> PyResult<()> {
+    pub fn set_clean_action(&self, v: MovieTrackingSettingsCleanAction) -> PyResult<()> {
         self.bound().setattr("clean_action", v)
     }
-    fn get_use_tripod_solver(&self) -> PyResult<bool> {
+    pub fn get_use_tripod_solver(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tripod_solver")?;
         x.extract()
     }
-    fn set_use_tripod_solver(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_tripod_solver(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_tripod_solver", v)
     }
-    fn get_default_frames_limit(&self) -> PyResult<i64> {
+    pub fn get_default_frames_limit(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_frames_limit")?;
         x.extract()
     }
-    fn set_default_frames_limit(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_frames_limit(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_frames_limit", v)
     }
-    fn get_default_pattern_match(&self) -> PyResult<MovieTrackingSettingsDefaultPatternMatch> {
+    pub fn get_default_pattern_match(&self) -> PyResult<MovieTrackingSettingsDefaultPatternMatch> {
         let x = self.bound().getattr("default_pattern_match")?;
         x.extract()
     }
-    fn set_default_pattern_match(&self, v: MovieTrackingSettingsDefaultPatternMatch) -> PyResult<()> {
+    pub fn set_default_pattern_match(&self, v: MovieTrackingSettingsDefaultPatternMatch) -> PyResult<()> {
         self.bound().setattr("default_pattern_match", v)
     }
-    fn get_default_margin(&self) -> PyResult<i64> {
+    pub fn get_default_margin(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_margin")?;
         x.extract()
     }
-    fn set_default_margin(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_margin(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_margin", v)
     }
-    fn get_default_motion_model(&self) -> PyResult<MovieTrackingSettingsDefaultMotionModel> {
+    pub fn get_default_motion_model(&self) -> PyResult<MovieTrackingSettingsDefaultMotionModel> {
         let x = self.bound().getattr("default_motion_model")?;
         x.extract()
     }
-    fn set_default_motion_model(&self, v: MovieTrackingSettingsDefaultMotionModel) -> PyResult<()> {
+    pub fn set_default_motion_model(&self, v: MovieTrackingSettingsDefaultMotionModel) -> PyResult<()> {
         self.bound().setattr("default_motion_model", v)
     }
-    fn get_use_default_brute(&self) -> PyResult<bool> {
+    pub fn get_use_default_brute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_brute")?;
         x.extract()
     }
-    fn set_use_default_brute(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_default_brute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_brute", v)
     }
-    fn get_use_default_mask(&self) -> PyResult<bool> {
+    pub fn get_use_default_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_mask")?;
         x.extract()
     }
-    fn set_use_default_mask(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_default_mask(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_mask", v)
     }
-    fn get_use_default_normalization(&self) -> PyResult<bool> {
+    pub fn get_use_default_normalization(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_normalization")?;
         x.extract()
     }
-    fn set_use_default_normalization(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_default_normalization(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_normalization", v)
     }
-    fn get_default_correlation_min(&self) -> PyResult<f32> {
+    pub fn get_default_correlation_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_correlation_min")?;
         x.extract()
     }
-    fn set_default_correlation_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_default_correlation_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_correlation_min", v)
     }
-    fn get_default_pattern_size(&self) -> PyResult<i64> {
+    pub fn get_default_pattern_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_pattern_size")?;
         x.extract()
     }
-    fn set_default_pattern_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_pattern_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_pattern_size", v)
     }
-    fn get_default_search_size(&self) -> PyResult<i64> {
+    pub fn get_default_search_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_search_size")?;
         x.extract()
     }
-    fn set_default_search_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_search_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_search_size", v)
     }
-    fn get_use_default_red_channel(&self) -> PyResult<bool> {
+    pub fn get_use_default_red_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_red_channel")?;
         x.extract()
     }
-    fn set_use_default_red_channel(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_default_red_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_red_channel", v)
     }
-    fn get_use_default_green_channel(&self) -> PyResult<bool> {
+    pub fn get_use_default_green_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_green_channel")?;
         x.extract()
     }
-    fn set_use_default_green_channel(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_default_green_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_green_channel", v)
     }
-    fn get_use_default_blue_channel(&self) -> PyResult<bool> {
+    pub fn get_use_default_blue_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_blue_channel")?;
         x.extract()
     }
-    fn set_use_default_blue_channel(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_default_blue_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_blue_channel", v)
     }
-    fn get_default_weight(&self) -> PyResult<f32> {
+    pub fn get_default_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_weight")?;
         x.extract()
     }
-    fn set_default_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_default_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_weight", v)
     }
-    fn get_object_distance(&self) -> PyResult<f32> {
+    pub fn get_object_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("object_distance")?;
         x.extract()
     }
-    fn set_object_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_object_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("object_distance", v)
     }
 }

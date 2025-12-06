@@ -45,12 +45,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodes<'py> for CompositorNodes<'py> {}
-impl<'py> IsCompositorNodes<'py> for CompositorNodes<'py> {}
 impl<'py> CompositorNodes<'py> {
-}
-pub trait IsCompositorNodes<'py>: IsNodes<'py> {
-    fn new<A>(
+    pub fn new<A>(
         &self,
     ) -> PyResult<(A)>
     where

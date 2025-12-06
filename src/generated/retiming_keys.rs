@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for RetimingKeys<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRetimingKeys<'py> for RetimingKeys<'py> {}
 impl<'py> RetimingKeys<'py> {
-}
-pub trait IsRetimingKeys<'py>: BpyStruct<'py> {
-    fn add(
+    pub fn add(
         &self,
         timeline_frame: Option<i64>,
     ) -> PyResult<(RetimingKey<'py>)>
@@ -64,7 +61,7 @@ pub trait IsRetimingKeys<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn reset(
+    pub fn reset(
         &self,
     ) -> PyResult<()>
     {

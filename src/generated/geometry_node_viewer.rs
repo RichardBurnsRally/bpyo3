@@ -48,40 +48,37 @@ impl<'py> IntoPyObject<'py> for GeometryNodeViewer<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeViewer<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeViewer<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeViewer<'py> {}
-impl<'py> IsGeometryNodeViewer<'py> for GeometryNodeViewer<'py> {}
 impl<'py> GeometryNodeViewer<'py> {
-}
-pub trait IsGeometryNodeViewer<'py>: IsGeometryNode<'py> {
-    fn get_ui_shortcut(&self) -> PyResult<i64> {
+    pub fn get_ui_shortcut(&self) -> PyResult<i64> {
         let x = self.bound().getattr("ui_shortcut")?;
         x.extract()
     }
-    fn set_ui_shortcut(&self, v: i64) -> PyResult<()> {
+    pub fn set_ui_shortcut(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("ui_shortcut", v)
     }
-    fn get_viewer_items(&self) -> PyResult<NodeGeometryViewerItems<'py>> {
+    pub fn get_viewer_items(&self) -> PyResult<NodeGeometryViewerItems<'py>> {
         let x = self.bound().getattr("viewer_items")?;
         x.extract()
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active_item(&self) -> PyResult<Option<NodeGeometryViewerItem<'py>>> {
+    pub fn get_active_item(&self) -> PyResult<Option<NodeGeometryViewerItem<'py>>> {
         let x = self.bound().getattr("active_item")?;
         x.extract()
     }
-    fn set_active_item(&self, v: Option<&NodeGeometryViewerItem<'py>>) -> PyResult<()> {
+    pub fn set_active_item(&self, v: Option<&NodeGeometryViewerItem<'py>>) -> PyResult<()> {
         self.bound().setattr("active_item", v)
     }
-    fn get_domain(&self) -> PyResult<AttributeDomainWithAutoItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainWithAutoItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainWithAutoItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainWithAutoItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

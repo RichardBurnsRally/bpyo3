@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for CyclesCurveRenderSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesCurveRenderSettings<'py> {}
-impl<'py> IsCyclesCurveRenderSettings<'py> for CyclesCurveRenderSettings<'py> {}
 impl<'py> CyclesCurveRenderSettings<'py> {
-}
-pub trait IsCyclesCurveRenderSettings<'py>: IsPropertyGroup<'py> {
-    fn get_shape(&self) -> PyResult<CyclesCurveRenderSettingsShape> {
+    pub fn get_shape(&self) -> PyResult<CyclesCurveRenderSettingsShape> {
         let x = self.bound().getattr("shape")?;
         x.extract()
     }
-    fn set_shape(&self, v: CyclesCurveRenderSettingsShape) -> PyResult<()> {
+    pub fn set_shape(&self, v: CyclesCurveRenderSettingsShape) -> PyResult<()> {
         self.bound().setattr("shape", v)
     }
-    fn get_subdivisions(&self) -> PyResult<i64> {
+    pub fn get_subdivisions(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subdivisions")?;
         x.extract()
     }
-    fn set_subdivisions(&self, v: i64) -> PyResult<()> {
+    pub fn set_subdivisions(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("subdivisions", v)
     }
 }

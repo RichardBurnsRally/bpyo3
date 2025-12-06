@@ -117,85 +117,82 @@ impl<'py> IntoPyObject<'py> for DriverTarget<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDriverTarget<'py> for DriverTarget<'py> {}
 impl<'py> DriverTarget<'py> {
-}
-pub trait IsDriverTarget<'py>: BpyStruct<'py> {
-    fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
+    pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("id", v)
     }
-    fn get_id_type(&self) -> PyResult<IdTypeItems> {
+    pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
         let x = self.bound().getattr("id_type")?;
         x.extract()
     }
-    fn set_id_type(&self, v: IdTypeItems) -> PyResult<()> {
+    pub fn set_id_type(&self, v: IdTypeItems) -> PyResult<()> {
         self.bound().setattr("id_type", v)
     }
-    fn get_data_path(&self) -> PyResult<String> {
+    pub fn get_data_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("data_path")?;
         x.extract()
     }
-    fn set_data_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_data_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("data_path", v)
     }
-    fn get_bone_target(&self) -> PyResult<String> {
+    pub fn get_bone_target(&self) -> PyResult<String> {
         let x = self.bound().getattr("bone_target")?;
         x.extract()
     }
-    fn set_bone_target(&self, v: &str) -> PyResult<()> {
+    pub fn set_bone_target(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bone_target", v)
     }
-    fn get_transform_type(&self) -> PyResult<DriverTargetTransformType> {
+    pub fn get_transform_type(&self) -> PyResult<DriverTargetTransformType> {
         let x = self.bound().getattr("transform_type")?;
         x.extract()
     }
-    fn set_transform_type(&self, v: DriverTargetTransformType) -> PyResult<()> {
+    pub fn set_transform_type(&self, v: DriverTargetTransformType) -> PyResult<()> {
         self.bound().setattr("transform_type", v)
     }
-    fn get_rotation_mode(&self) -> PyResult<DriverTargetRotationModeItems> {
+    pub fn get_rotation_mode(&self) -> PyResult<DriverTargetRotationModeItems> {
         let x = self.bound().getattr("rotation_mode")?;
         x.extract()
     }
-    fn set_rotation_mode(&self, v: DriverTargetRotationModeItems) -> PyResult<()> {
+    pub fn set_rotation_mode(&self, v: DriverTargetRotationModeItems) -> PyResult<()> {
         self.bound().setattr("rotation_mode", v)
     }
-    fn get_transform_space(&self) -> PyResult<DriverTargetTransformSpace> {
+    pub fn get_transform_space(&self) -> PyResult<DriverTargetTransformSpace> {
         let x = self.bound().getattr("transform_space")?;
         x.extract()
     }
-    fn set_transform_space(&self, v: DriverTargetTransformSpace) -> PyResult<()> {
+    pub fn set_transform_space(&self, v: DriverTargetTransformSpace) -> PyResult<()> {
         self.bound().setattr("transform_space", v)
     }
-    fn get_context_property(&self) -> PyResult<DriverTargetContextProperty> {
+    pub fn get_context_property(&self) -> PyResult<DriverTargetContextProperty> {
         let x = self.bound().getattr("context_property")?;
         x.extract()
     }
-    fn set_context_property(&self, v: DriverTargetContextProperty) -> PyResult<()> {
+    pub fn set_context_property(&self, v: DriverTargetContextProperty) -> PyResult<()> {
         self.bound().setattr("context_property", v)
     }
-    fn get_use_fallback_value(&self) -> PyResult<bool> {
+    pub fn get_use_fallback_value(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fallback_value")?;
         x.extract()
     }
-    fn set_use_fallback_value(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fallback_value(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fallback_value", v)
     }
-    fn get_fallback_value(&self) -> PyResult<f32> {
+    pub fn get_fallback_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fallback_value")?;
         x.extract()
     }
-    fn set_fallback_value(&self, v: f32) -> PyResult<()> {
+    pub fn set_fallback_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fallback_value", v)
     }
-    fn get_is_fallback_used(&self) -> PyResult<bool> {
+    pub fn get_is_fallback_used(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_fallback_used")?;
         x.extract()
     }

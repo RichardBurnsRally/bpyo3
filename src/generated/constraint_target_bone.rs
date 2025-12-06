@@ -96,29 +96,26 @@ impl<'py> IntoPyObject<'py> for ConstraintTargetBone<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsConstraintTargetBone<'py> for ConstraintTargetBone<'py> {}
 impl<'py> ConstraintTargetBone<'py> {
-}
-pub trait IsConstraintTargetBone<'py>: BpyStruct<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_weight(&self) -> PyResult<f32> {
+    pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
-    fn set_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
 }

@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeCurveArc<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveArc<'py> {}
-impl<'py> IsGeometryNodeCurveArc<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> GeometryNodeCurveArc<'py> {
-}
-pub trait IsGeometryNodeCurveArc<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeCurveArcMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeCurveArcMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeCurveArcMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeCurveArcMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

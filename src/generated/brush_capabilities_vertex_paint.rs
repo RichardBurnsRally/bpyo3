@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BrushCapabilitiesVertexPaint<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBrushCapabilitiesVertexPaint<'py> for BrushCapabilitiesVertexPaint<'py> {}
 impl<'py> BrushCapabilitiesVertexPaint<'py> {
-}
-pub trait IsBrushCapabilitiesVertexPaint<'py>: BpyStruct<'py> {
-    fn get_has_color(&self) -> PyResult<bool> {
+    pub fn get_has_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_color")?;
         x.extract()
     }

@@ -45,46 +45,43 @@ impl<'py> IntoPyObject<'py> for MovieTracking<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTracking<'py> for MovieTracking<'py> {}
 impl<'py> MovieTracking<'py> {
-}
-pub trait IsMovieTracking<'py>: BpyStruct<'py> {
-    fn get_settings(&self) -> PyResult<MovieTrackingSettings<'py>> {
+    pub fn get_settings(&self) -> PyResult<MovieTrackingSettings<'py>> {
         let x = self.bound().getattr("settings")?;
         x.extract()
     }
-    fn get_camera(&self) -> PyResult<MovieTrackingCamera<'py>> {
+    pub fn get_camera(&self) -> PyResult<MovieTrackingCamera<'py>> {
         let x = self.bound().getattr("camera")?;
         x.extract()
     }
-    fn get_tracks(&self) -> PyResult<MovieTrackingTracks<'py>> {
+    pub fn get_tracks(&self) -> PyResult<MovieTrackingTracks<'py>> {
         let x = self.bound().getattr("tracks")?;
         x.extract()
     }
-    fn get_plane_tracks(&self) -> PyResult<MovieTrackingPlaneTracks<'py>> {
+    pub fn get_plane_tracks(&self) -> PyResult<MovieTrackingPlaneTracks<'py>> {
         let x = self.bound().getattr("plane_tracks")?;
         x.extract()
     }
-    fn get_stabilization(&self) -> PyResult<MovieTrackingStabilization<'py>> {
+    pub fn get_stabilization(&self) -> PyResult<MovieTrackingStabilization<'py>> {
         let x = self.bound().getattr("stabilization")?;
         x.extract()
     }
-    fn get_reconstruction(&self) -> PyResult<MovieTrackingReconstruction<'py>> {
+    pub fn get_reconstruction(&self) -> PyResult<MovieTrackingReconstruction<'py>> {
         let x = self.bound().getattr("reconstruction")?;
         x.extract()
     }
-    fn get_objects(&self) -> PyResult<MovieTrackingObjects<'py>> {
+    pub fn get_objects(&self) -> PyResult<MovieTrackingObjects<'py>> {
         let x = self.bound().getattr("objects")?;
         x.extract()
     }
-    fn get_active_object_index(&self) -> PyResult<i64> {
+    pub fn get_active_object_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_object_index")?;
         x.extract()
     }
-    fn set_active_object_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_object_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_object_index", v)
     }
-    fn get_dopesheet(&self) -> PyResult<MovieTrackingDopesheet<'py>> {
+    pub fn get_dopesheet(&self) -> PyResult<MovieTrackingDopesheet<'py>> {
         let x = self.bound().getattr("dopesheet")?;
         x.extract()
     }

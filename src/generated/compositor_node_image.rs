@@ -48,75 +48,72 @@ impl<'py> IntoPyObject<'py> for CompositorNodeImage<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeImage<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeImage<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeImage<'py> {}
-impl<'py> IsCompositorNodeImage<'py> for CompositorNodeImage<'py> {}
 impl<'py> CompositorNodeImage<'py> {
-}
-pub trait IsCompositorNodeImage<'py>: IsCompositorNode<'py> {
-    fn get_image(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()
     }
-    fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
-    fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
-    fn set_frame_duration(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_duration(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_offset(&self) -> PyResult<i64> {
+    pub fn get_frame_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
-    fn set_frame_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
-    fn get_use_cyclic(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
-    fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
-    fn get_use_auto_refresh(&self) -> PyResult<bool> {
+    pub fn get_use_auto_refresh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_refresh")?;
         x.extract()
     }
-    fn set_use_auto_refresh(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_refresh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_refresh", v)
     }
-    fn get_layer(&self) -> PyResult<CompositorNodeImageLayer> {
+    pub fn get_layer(&self) -> PyResult<CompositorNodeImageLayer> {
         let x = self.bound().getattr("layer")?;
         x.extract()
     }
-    fn set_layer(&self, v: CompositorNodeImageLayer) -> PyResult<()> {
+    pub fn set_layer(&self, v: CompositorNodeImageLayer) -> PyResult<()> {
         self.bound().setattr("layer", v)
     }
-    fn get_has_layers(&self) -> PyResult<bool> {
+    pub fn get_has_layers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_layers")?;
         x.extract()
     }
-    fn get_view(&self) -> PyResult<CompositorNodeImageView> {
+    pub fn get_view(&self) -> PyResult<CompositorNodeImageView> {
         let x = self.bound().getattr("view")?;
         x.extract()
     }
-    fn set_view(&self, v: CompositorNodeImageView) -> PyResult<()> {
+    pub fn set_view(&self, v: CompositorNodeImageView) -> PyResult<()> {
         self.bound().setattr("view", v)
     }
-    fn get_has_views(&self) -> PyResult<bool> {
+    pub fn get_has_views(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_views")?;
         x.extract()
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

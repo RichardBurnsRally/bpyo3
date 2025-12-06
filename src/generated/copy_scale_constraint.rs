@@ -46,71 +46,68 @@ impl<'py> IntoPyObject<'py> for CopyScaleConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for CopyScaleConstraint<'py> {}
-impl<'py> IsCopyScaleConstraint<'py> for CopyScaleConstraint<'py> {}
 impl<'py> CopyScaleConstraint<'py> {
-}
-pub trait IsCopyScaleConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_use_x(&self) -> PyResult<bool> {
+    pub fn get_use_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x")?;
         x.extract()
     }
-    fn set_use_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_x", v)
     }
-    fn get_use_y(&self) -> PyResult<bool> {
+    pub fn get_use_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_y")?;
         x.extract()
     }
-    fn set_use_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_y", v)
     }
-    fn get_use_z(&self) -> PyResult<bool> {
+    pub fn get_use_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_z")?;
         x.extract()
     }
-    fn set_use_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_z", v)
     }
-    fn get_power(&self) -> PyResult<f32> {
+    pub fn get_power(&self) -> PyResult<f32> {
         let x = self.bound().getattr("power")?;
         x.extract()
     }
-    fn set_power(&self, v: f32) -> PyResult<()> {
+    pub fn set_power(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("power", v)
     }
-    fn get_use_make_uniform(&self) -> PyResult<bool> {
+    pub fn get_use_make_uniform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_make_uniform")?;
         x.extract()
     }
-    fn set_use_make_uniform(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_make_uniform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_make_uniform", v)
     }
-    fn get_use_offset(&self) -> PyResult<bool> {
+    pub fn get_use_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_offset")?;
         x.extract()
     }
-    fn set_use_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_offset", v)
     }
-    fn get_use_add(&self) -> PyResult<bool> {
+    pub fn get_use_add(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_add")?;
         x.extract()
     }
-    fn set_use_add(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_add(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_add", v)
     }
 }

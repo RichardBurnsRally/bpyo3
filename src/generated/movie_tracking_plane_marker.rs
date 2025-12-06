@@ -126,29 +126,26 @@ impl<'py> IntoPyObject<'py> for MovieTrackingPlaneMarker<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingPlaneMarker<'py> for MovieTrackingPlaneMarker<'py> {}
 impl<'py> MovieTrackingPlaneMarker<'py> {
-}
-pub trait IsMovieTrackingPlaneMarker<'py>: BpyStruct<'py> {
-    fn get_frame(&self) -> PyResult<i64> {
+    pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
-    fn set_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
-    fn get_corners(&self) -> PyResult<[[f32; 2]; 4]> {
+    pub fn get_corners(&self) -> PyResult<[[f32; 2]; 4]> {
         let x = self.bound().getattr("corners")?;
         x.extract()
     }
-    fn set_corners(&self, v: [[f32; 2]; 4]) -> PyResult<()> {
+    pub fn set_corners(&self, v: [[f32; 2]; 4]) -> PyResult<()> {
         self.bound().setattr("corners", v)
     }
-    fn get_mute(&self) -> PyResult<bool> {
+    pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
-    fn set_mute(&self, v: bool) -> PyResult<()> {
+    pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
 }

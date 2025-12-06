@@ -47,95 +47,92 @@ impl<'py> IntoPyObject<'py> for SunLight<'py> {
 }
 impl<'py> IsLight<'py> for SunLight<'py> {}
 impl<'py> IsID<'py> for SunLight<'py> {}
-impl<'py> IsSunLight<'py> for SunLight<'py> {}
 impl<'py> SunLight<'py> {
-}
-pub trait IsSunLight<'py>: IsLight<'py> {
-    fn get_angle(&self) -> PyResult<f32> {
+    pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
-    fn set_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
-    fn get_energy(&self) -> PyResult<f32> {
+    pub fn get_energy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("energy")?;
         x.extract()
     }
-    fn set_energy(&self, v: f32) -> PyResult<()> {
+    pub fn set_energy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("energy", v)
     }
-    fn get_shadow_buffer_clip_start(&self) -> PyResult<f32> {
+    pub fn get_shadow_buffer_clip_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_buffer_clip_start")?;
         x.extract()
     }
-    fn set_shadow_buffer_clip_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_buffer_clip_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_buffer_clip_start", v)
     }
-    fn get_shadow_soft_size(&self) -> PyResult<f32> {
+    pub fn get_shadow_soft_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_soft_size")?;
         x.extract()
     }
-    fn set_shadow_soft_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_soft_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_soft_size", v)
     }
-    fn get_shadow_filter_radius(&self) -> PyResult<f32> {
+    pub fn get_shadow_filter_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_filter_radius")?;
         x.extract()
     }
-    fn set_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_filter_radius", v)
     }
-    fn get_shadow_maximum_resolution(&self) -> PyResult<f32> {
+    pub fn get_shadow_maximum_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_maximum_resolution")?;
         x.extract()
     }
-    fn set_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_maximum_resolution", v)
     }
-    fn get_use_shadow_jitter(&self) -> PyResult<bool> {
+    pub fn get_use_shadow_jitter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shadow_jitter")?;
         x.extract()
     }
-    fn set_use_shadow_jitter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_shadow_jitter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadow_jitter", v)
     }
-    fn get_shadow_jitter_overblur(&self) -> PyResult<f32> {
+    pub fn get_shadow_jitter_overblur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_jitter_overblur")?;
         x.extract()
     }
-    fn set_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_jitter_overblur", v)
     }
-    fn get_shadow_cascade_max_distance(&self) -> PyResult<f32> {
+    pub fn get_shadow_cascade_max_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_cascade_max_distance")?;
         x.extract()
     }
-    fn set_shadow_cascade_max_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_cascade_max_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_cascade_max_distance", v)
     }
-    fn get_shadow_cascade_count(&self) -> PyResult<i64> {
+    pub fn get_shadow_cascade_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_cascade_count")?;
         x.extract()
     }
-    fn set_shadow_cascade_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_cascade_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_cascade_count", v)
     }
-    fn get_shadow_cascade_exponent(&self) -> PyResult<f32> {
+    pub fn get_shadow_cascade_exponent(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_cascade_exponent")?;
         x.extract()
     }
-    fn set_shadow_cascade_exponent(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_cascade_exponent(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_cascade_exponent", v)
     }
-    fn get_shadow_cascade_fade(&self) -> PyResult<f32> {
+    pub fn get_shadow_cascade_fade(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_cascade_fade")?;
         x.extract()
     }
-    fn set_shadow_cascade_fade(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_cascade_fade(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_cascade_fade", v)
     }
-    fn inline_shader_nodes(
+    pub fn inline_shader_nodes(
         &self,
     ) -> PyResult<()>
     {

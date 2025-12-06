@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexChecker<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexChecker<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexChecker<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexChecker<'py> {}
-impl<'py> IsShaderNodeTexChecker<'py> for ShaderNodeTexChecker<'py> {}
 impl<'py> ShaderNodeTexChecker<'py> {
-}
-pub trait IsShaderNodeTexChecker<'py>: IsShaderNode<'py> {
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }

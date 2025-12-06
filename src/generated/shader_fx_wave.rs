@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for ShaderFxWave<'py> {
     }
 }
 impl<'py> IsShaderFx<'py> for ShaderFxWave<'py> {}
-impl<'py> IsShaderFxWave<'py> for ShaderFxWave<'py> {}
 impl<'py> ShaderFxWave<'py> {
-}
-pub trait IsShaderFxWave<'py>: IsShaderFx<'py> {
-    fn get_orientation(&self) -> PyResult<ShaderFxWaveOrientation> {
+    pub fn get_orientation(&self) -> PyResult<ShaderFxWaveOrientation> {
         let x = self.bound().getattr("orientation")?;
         x.extract()
     }
-    fn set_orientation(&self, v: ShaderFxWaveOrientation) -> PyResult<()> {
+    pub fn set_orientation(&self, v: ShaderFxWaveOrientation) -> PyResult<()> {
         self.bound().setattr("orientation", v)
     }
-    fn get_amplitude(&self) -> PyResult<f32> {
+    pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
-    fn set_amplitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
-    fn get_period(&self) -> PyResult<f32> {
+    pub fn get_period(&self) -> PyResult<f32> {
         let x = self.bound().getattr("period")?;
         x.extract()
     }
-    fn set_period(&self, v: f32) -> PyResult<()> {
+    pub fn set_period(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("period", v)
     }
-    fn get_phase(&self) -> PyResult<f32> {
+    pub fn get_phase(&self) -> PyResult<f32> {
         let x = self.bound().getattr("phase")?;
         x.extract()
     }
-    fn set_phase(&self, v: f32) -> PyResult<()> {
+    pub fn set_phase(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("phase", v)
     }
 }

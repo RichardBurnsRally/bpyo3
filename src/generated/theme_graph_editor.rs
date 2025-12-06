@@ -45,47 +45,44 @@ impl<'py> IntoPyObject<'py> for ThemeGraphEditor<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeGraphEditor<'py> for ThemeGraphEditor<'py> {}
 impl<'py> ThemeGraphEditor<'py> {
-}
-pub trait IsThemeGraphEditor<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_grid(&self) -> PyResult<[f32; 3]> {
+    pub fn get_grid(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("grid")?;
         x.extract()
     }
-    fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("grid", v)
     }
-    fn get_vertex(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vertex(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vertex")?;
         x.extract()
     }
-    fn set_vertex(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vertex(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex", v)
     }
-    fn get_vertex_select(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vertex_select(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vertex_select")?;
         x.extract()
     }
-    fn set_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex_select", v)
     }
-    fn get_vertex_active(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vertex_active(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vertex_active")?;
         x.extract()
     }
-    fn set_vertex_active(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vertex_active(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex_active", v)
     }
-    fn get_vertex_size(&self) -> PyResult<i64> {
+    pub fn get_vertex_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vertex_size")?;
         x.extract()
     }
-    fn set_vertex_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_vertex_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vertex_size", v)
     }
 }

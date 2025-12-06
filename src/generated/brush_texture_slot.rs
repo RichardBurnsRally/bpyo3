@@ -46,61 +46,58 @@ impl<'py> IntoPyObject<'py> for BrushTextureSlot<'py> {
     }
 }
 impl<'py> IsTextureSlot<'py> for BrushTextureSlot<'py> {}
-impl<'py> IsBrushTextureSlot<'py> for BrushTextureSlot<'py> {}
 impl<'py> BrushTextureSlot<'py> {
-}
-pub trait IsBrushTextureSlot<'py>: IsTextureSlot<'py> {
-    fn get_angle(&self) -> PyResult<f32> {
+    pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
-    fn set_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
-    fn get_map_mode(&self) -> PyResult<BrushTextureSlotMapMode> {
+    pub fn get_map_mode(&self) -> PyResult<BrushTextureSlotMapMode> {
         let x = self.bound().getattr("map_mode")?;
         x.extract()
     }
-    fn set_map_mode(&self, v: BrushTextureSlotMapMode) -> PyResult<()> {
+    pub fn set_map_mode(&self, v: BrushTextureSlotMapMode) -> PyResult<()> {
         self.bound().setattr("map_mode", v)
     }
-    fn get_mask_map_mode(&self) -> PyResult<BrushTextureSlotMaskMapMode> {
+    pub fn get_mask_map_mode(&self) -> PyResult<BrushTextureSlotMaskMapMode> {
         let x = self.bound().getattr("mask_map_mode")?;
         x.extract()
     }
-    fn set_mask_map_mode(&self, v: BrushTextureSlotMaskMapMode) -> PyResult<()> {
+    pub fn set_mask_map_mode(&self, v: BrushTextureSlotMaskMapMode) -> PyResult<()> {
         self.bound().setattr("mask_map_mode", v)
     }
-    fn get_use_rake(&self) -> PyResult<bool> {
+    pub fn get_use_rake(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rake")?;
         x.extract()
     }
-    fn set_use_rake(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rake(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rake", v)
     }
-    fn get_use_random(&self) -> PyResult<bool> {
+    pub fn get_use_random(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random")?;
         x.extract()
     }
-    fn set_use_random(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_random(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random", v)
     }
-    fn get_random_angle(&self) -> PyResult<f32> {
+    pub fn get_random_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("random_angle")?;
         x.extract()
     }
-    fn set_random_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_random_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("random_angle", v)
     }
-    fn get_has_texture_angle_source(&self) -> PyResult<bool> {
+    pub fn get_has_texture_angle_source(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_texture_angle_source")?;
         x.extract()
     }
-    fn get_has_random_texture_angle(&self) -> PyResult<bool> {
+    pub fn get_has_random_texture_angle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_random_texture_angle")?;
         x.extract()
     }
-    fn get_has_texture_angle(&self) -> PyResult<bool> {
+    pub fn get_has_texture_angle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_texture_angle")?;
         x.extract()
     }

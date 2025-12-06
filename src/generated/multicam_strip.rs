@@ -47,33 +47,30 @@ impl<'py> IntoPyObject<'py> for MulticamStrip<'py> {
 }
 impl<'py> IsEffectStrip<'py> for MulticamStrip<'py> {}
 impl<'py> IsStrip<'py> for MulticamStrip<'py> {}
-impl<'py> IsMulticamStrip<'py> for MulticamStrip<'py> {}
 impl<'py> MulticamStrip<'py> {
-}
-pub trait IsMulticamStrip<'py>: IsEffectStrip<'py> {
-    fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
-    fn get_multicam_source(&self) -> PyResult<i64> {
+    pub fn get_multicam_source(&self) -> PyResult<i64> {
         let x = self.bound().getattr("multicam_source")?;
         x.extract()
     }
-    fn set_multicam_source(&self, v: i64) -> PyResult<()> {
+    pub fn set_multicam_source(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("multicam_source", v)
     }
-    fn get_animation_offset_start(&self) -> PyResult<i64> {
+    pub fn get_animation_offset_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_start")?;
         x.extract()
     }
-    fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_start", v)
     }
-    fn get_animation_offset_end(&self) -> PyResult<i64> {
+    pub fn get_animation_offset_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_end")?;
         x.extract()
     }
-    fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_end", v)
     }
 }

@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for Rotation<'py> {
     }
 }
 impl<'py> IsKeyingSetInfo<'py> for Rotation<'py> {}
-impl<'py> IsRotation<'py> for Rotation<'py> {}
 impl<'py> Rotation<'py> {
-}
-pub trait IsRotation<'py>: IsKeyingSetInfo<'py> {
 }

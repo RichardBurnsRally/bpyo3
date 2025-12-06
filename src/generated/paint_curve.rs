@@ -77,8 +77,5 @@ impl<'py> IntoPyObject<'py> for PaintCurve<'py> {
     }
 }
 impl<'py> IsID<'py> for PaintCurve<'py> {}
-impl<'py> IsPaintCurve<'py> for PaintCurve<'py> {}
 impl<'py> PaintCurve<'py> {
-}
-pub trait IsPaintCurve<'py>: IsID<'py> {
 }

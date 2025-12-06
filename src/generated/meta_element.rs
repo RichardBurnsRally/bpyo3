@@ -240,92 +240,89 @@ impl<'py> IntoPyObject<'py> for MetaElement<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMetaElement<'py> for MetaElement<'py> {}
 impl<'py> MetaElement<'py> {
-}
-pub trait IsMetaElement<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<MetaelemTypeItems> {
+    pub fn get_type(&self) -> PyResult<MetaelemTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: MetaelemTypeItems) -> PyResult<()> {
+    pub fn set_type(&self, v: MetaelemTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_co(&self) -> PyResult<[f32; 3]> {
+    pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
-    fn get_rotation(&self) -> PyResult<[f32; 4]> {
+    pub fn get_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_radius(&self) -> PyResult<f32> {
+    pub fn get_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
-    fn set_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
-    fn get_size_x(&self) -> PyResult<f32> {
+    pub fn get_size_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_x")?;
         x.extract()
     }
-    fn set_size_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_size_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_x", v)
     }
-    fn get_size_y(&self) -> PyResult<f32> {
+    pub fn get_size_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_y")?;
         x.extract()
     }
-    fn set_size_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_size_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_y", v)
     }
-    fn get_size_z(&self) -> PyResult<f32> {
+    pub fn get_size_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_z")?;
         x.extract()
     }
-    fn set_size_z(&self, v: f32) -> PyResult<()> {
+    pub fn set_size_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_z", v)
     }
-    fn get_stiffness(&self) -> PyResult<f32> {
+    pub fn get_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("stiffness")?;
         x.extract()
     }
-    fn set_stiffness(&self, v: f32) -> PyResult<()> {
+    pub fn set_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("stiffness", v)
     }
-    fn get_use_negative(&self) -> PyResult<bool> {
+    pub fn get_use_negative(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_negative")?;
         x.extract()
     }
-    fn set_use_negative(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_negative(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_negative", v)
     }
-    fn get_use_scale_stiffness(&self) -> PyResult<bool> {
+    pub fn get_use_scale_stiffness(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scale_stiffness")?;
         x.extract()
     }
-    fn set_use_scale_stiffness(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scale_stiffness(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scale_stiffness", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
 }

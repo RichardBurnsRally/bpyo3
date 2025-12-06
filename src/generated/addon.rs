@@ -76,18 +76,15 @@ impl<'py> IntoPyObject<'py> for Addon<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAddon<'py> for Addon<'py> {}
 impl<'py> Addon<'py> {
-}
-pub trait IsAddon<'py>: BpyStruct<'py> {
-    fn get_module(&self) -> PyResult<String> {
+    pub fn get_module(&self) -> PyResult<String> {
         let x = self.bound().getattr("module")?;
         x.extract()
     }
-    fn set_module(&self, v: &str) -> PyResult<()> {
+    pub fn set_module(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("module", v)
     }
-    fn get_preferences(&self) -> PyResult<SomeAddonPreferences<'py>> {
+    pub fn get_preferences(&self) -> PyResult<SomeAddonPreferences<'py>> {
         let x = self.bound().getattr("preferences")?;
         x.extract()
     }

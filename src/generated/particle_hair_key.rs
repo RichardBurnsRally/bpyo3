@@ -142,39 +142,36 @@ impl<'py> IntoPyObject<'py> for ParticleHairKey<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsParticleHairKey<'py> for ParticleHairKey<'py> {}
 impl<'py> ParticleHairKey<'py> {
-}
-pub trait IsParticleHairKey<'py>: BpyStruct<'py> {
-    fn get_time(&self) -> PyResult<f32> {
+    pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;
         x.extract()
     }
-    fn set_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time", v)
     }
-    fn get_weight(&self) -> PyResult<f32> {
+    pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
-    fn set_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
-    fn get_co(&self) -> PyResult<[f32; 3]> {
+    pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
-    fn get_co_local(&self) -> PyResult<[f32; 3]> {
+    pub fn get_co_local(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co_local")?;
         x.extract()
     }
-    fn set_co_local(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_co_local(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co_local", v)
     }
-    fn co_object(
+    pub fn co_object(
         &self,
         object: &Object<'py>,
         modifier: &ParticleSystemModifier<'py>,
@@ -190,7 +187,7 @@ pub trait IsParticleHairKey<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("co_object", args, None)?;
         Ok(result.extract()?)
     }
-    fn co_object_set(
+    pub fn co_object_set(
         &self,
         object: &Object<'py>,
         modifier: &ParticleSystemModifier<'py>,

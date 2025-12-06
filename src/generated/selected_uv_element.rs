@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for SelectedUvElement<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for SelectedUvElement<'py> {}
-impl<'py> IsSelectedUvElement<'py> for SelectedUvElement<'py> {}
 impl<'py> SelectedUvElement<'py> {
-}
-pub trait IsSelectedUvElement<'py>: IsPropertyGroup<'py> {
-    fn get_element_index(&self) -> PyResult<i64> {
+    pub fn get_element_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("element_index")?;
         x.extract()
     }
-    fn set_element_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_element_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("element_index", v)
     }
-    fn get_face_index(&self) -> PyResult<i64> {
+    pub fn get_face_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("face_index")?;
         x.extract()
     }
-    fn set_face_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_face_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("face_index", v)
     }
 }

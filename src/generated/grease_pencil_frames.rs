@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for GreasePencilFrames<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGreasePencilFrames<'py> for GreasePencilFrames<'py> {}
 impl<'py> GreasePencilFrames<'py> {
-}
-pub trait IsGreasePencilFrames<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         frame_number: i64,
     ) -> PyResult<(GreasePencilFrame<'py>)>
@@ -61,7 +58,7 @@ pub trait IsGreasePencilFrames<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         frame_number: i64,
     ) -> PyResult<()>
@@ -73,7 +70,7 @@ pub trait IsGreasePencilFrames<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn copy(
+    pub fn copy(
         &self,
         from_frame_number: i64,
         to_frame_number: i64,
@@ -92,7 +89,7 @@ pub trait IsGreasePencilFrames<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("copy", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn move_(
+    pub fn move_(
         &self,
         from_frame_number: i64,
         to_frame_number: i64,

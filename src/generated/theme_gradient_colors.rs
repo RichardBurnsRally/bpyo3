@@ -45,29 +45,26 @@ impl<'py> IntoPyObject<'py> for ThemeGradientColors<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeGradientColors<'py> for ThemeGradientColors<'py> {}
 impl<'py> ThemeGradientColors<'py> {
-}
-pub trait IsThemeGradientColors<'py>: BpyStruct<'py> {
-    fn get_background_type(&self) -> PyResult<ThemeGradientColorsBackgroundType> {
+    pub fn get_background_type(&self) -> PyResult<ThemeGradientColorsBackgroundType> {
         let x = self.bound().getattr("background_type")?;
         x.extract()
     }
-    fn set_background_type(&self, v: ThemeGradientColorsBackgroundType) -> PyResult<()> {
+    pub fn set_background_type(&self, v: ThemeGradientColorsBackgroundType) -> PyResult<()> {
         self.bound().setattr("background_type", v)
     }
-    fn get_high_gradient(&self) -> PyResult<[f32; 3]> {
+    pub fn get_high_gradient(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("high_gradient")?;
         x.extract()
     }
-    fn set_high_gradient(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_high_gradient(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("high_gradient", v)
     }
-    fn get_gradient(&self) -> PyResult<[f32; 3]> {
+    pub fn get_gradient(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("gradient")?;
         x.extract()
     }
-    fn set_gradient(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_gradient(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("gradient", v)
     }
 }

@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeDistributePointsInGrid<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeDistributePointsInGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDistributePointsInGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDistributePointsInGrid<'py> {}
-impl<'py> IsGeometryNodeDistributePointsInGrid<'py> for GeometryNodeDistributePointsInGrid<'py> {}
 impl<'py> GeometryNodeDistributePointsInGrid<'py> {
-}
-pub trait IsGeometryNodeDistributePointsInGrid<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeDistributePointsInGridMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeDistributePointsInGridMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeDistributePointsInGridMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeDistributePointsInGridMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

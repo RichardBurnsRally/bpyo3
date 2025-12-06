@@ -148,41 +148,38 @@ impl<'py> IntoPyObject<'py> for MeshLoop<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshLoop<'py> for MeshLoop<'py> {}
 impl<'py> MeshLoop<'py> {
-}
-pub trait IsMeshLoop<'py>: BpyStruct<'py> {
-    fn get_vertex_index(&self) -> PyResult<i64> {
+    pub fn get_vertex_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vertex_index")?;
         x.extract()
     }
-    fn set_vertex_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_vertex_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vertex_index", v)
     }
-    fn get_edge_index(&self) -> PyResult<i64> {
+    pub fn get_edge_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("edge_index")?;
         x.extract()
     }
-    fn set_edge_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_edge_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("edge_index", v)
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-    fn get_normal(&self) -> PyResult<[f32; 3]> {
+    pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
-    fn get_tangent(&self) -> PyResult<[f32; 3]> {
+    pub fn get_tangent(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("tangent")?;
         x.extract()
     }
-    fn get_bitangent_sign(&self) -> PyResult<f32> {
+    pub fn get_bitangent_sign(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bitangent_sign")?;
         x.extract()
     }
-    fn get_bitangent(&self) -> PyResult<[f32; 3]> {
+    pub fn get_bitangent(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bitangent")?;
         x.extract()
     }

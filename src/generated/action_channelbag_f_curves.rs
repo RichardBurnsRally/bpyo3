@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ActionChannelbagFCurves<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionChannelbagFCurves<'py> for ActionChannelbagFCurves<'py> {}
 impl<'py> ActionChannelbagFCurves<'py> {
-}
-pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         data_path: &str,
         index: Option<i64>,
@@ -70,7 +67,7 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn new_from_fcurve(
+    pub fn new_from_fcurve(
         &self,
         source: &FCurve<'py>,
         data_path: Option<&str>,
@@ -87,7 +84,7 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_from_fcurve", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn ensure(
+    pub fn ensure(
         &self,
         data_path: &str,
         index: Option<i64>,
@@ -108,7 +105,7 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("ensure", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn find(
+    pub fn find(
         &self,
         data_path: &str,
         index: Option<i64>,
@@ -125,7 +122,7 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("find", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         fcurve: &FCurve<'py>,
     ) -> PyResult<()>
@@ -137,7 +134,7 @@ pub trait IsActionChannelbagFCurves<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

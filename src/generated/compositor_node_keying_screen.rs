@@ -48,25 +48,22 @@ impl<'py> IntoPyObject<'py> for CompositorNodeKeyingScreen<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeKeyingScreen<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeKeyingScreen<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeKeyingScreen<'py> {}
-impl<'py> IsCompositorNodeKeyingScreen<'py> for CompositorNodeKeyingScreen<'py> {}
 impl<'py> CompositorNodeKeyingScreen<'py> {
-}
-pub trait IsCompositorNodeKeyingScreen<'py>: IsCompositorNode<'py> {
-    fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
+    pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
-    fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
+    pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
-    fn get_tracking_object(&self) -> PyResult<String> {
+    pub fn get_tracking_object(&self) -> PyResult<String> {
         let x = self.bound().getattr("tracking_object")?;
         x.extract()
     }
-    fn set_tracking_object(&self, v: &str) -> PyResult<()> {
+    pub fn set_tracking_object(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("tracking_object", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

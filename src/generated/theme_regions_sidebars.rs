@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for ThemeRegionsSidebars<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeRegionsSidebars<'py> for ThemeRegionsSidebars<'py> {}
 impl<'py> ThemeRegionsSidebars<'py> {
-}
-pub trait IsThemeRegionsSidebars<'py>: BpyStruct<'py> {
-    fn get_back(&self) -> PyResult<[f32; 4]> {
+    pub fn get_back(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("back")?;
         x.extract()
     }
-    fn set_back(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_back(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("back", v)
     }
-    fn get_tab_back(&self) -> PyResult<[f32; 4]> {
+    pub fn get_tab_back(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("tab_back")?;
         x.extract()
     }
-    fn set_tab_back(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_tab_back(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("tab_back", v)
     }
 }

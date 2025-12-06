@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for XrUserPaths<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrUserPaths<'py> for XrUserPaths<'py> {}
 impl<'py> XrUserPaths<'py> {
-}
-pub trait IsXrUserPaths<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         path: &str,
     ) -> PyResult<(XrUserPath<'py>)>
@@ -61,7 +58,7 @@ pub trait IsXrUserPaths<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         user_path: &XrUserPath<'py>,
     ) -> PyResult<()>
@@ -73,7 +70,7 @@ pub trait IsXrUserPaths<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn find(
+    pub fn find(
         &self,
         path: &str,
     ) -> PyResult<(XrUserPath<'py>)>

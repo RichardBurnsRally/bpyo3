@@ -47,75 +47,72 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_2DTransform<'py> {
 }
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_2DTransform<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_2DTransform<'py> {}
-impl<'py> IsLineStyleGeometryModifier_2DTransform<'py> for LineStyleGeometryModifier_2DTransform<'py> {}
 impl<'py> LineStyleGeometryModifier_2DTransform<'py> {
-}
-pub trait IsLineStyleGeometryModifier_2DTransform<'py>: IsLineStyleGeometryModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_pivot(&self) -> PyResult<LineStyleGeometryModifier_2DTransformPivot> {
+    pub fn get_pivot(&self) -> PyResult<LineStyleGeometryModifier_2DTransformPivot> {
         let x = self.bound().getattr("pivot")?;
         x.extract()
     }
-    fn set_pivot(&self, v: LineStyleGeometryModifier_2DTransformPivot) -> PyResult<()> {
+    pub fn set_pivot(&self, v: LineStyleGeometryModifier_2DTransformPivot) -> PyResult<()> {
         self.bound().setattr("pivot", v)
     }
-    fn get_scale_x(&self) -> PyResult<f32> {
+    pub fn get_scale_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_x")?;
         x.extract()
     }
-    fn set_scale_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_x", v)
     }
-    fn get_scale_y(&self) -> PyResult<f32> {
+    pub fn get_scale_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_y")?;
         x.extract()
     }
-    fn set_scale_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_y", v)
     }
-    fn get_angle(&self) -> PyResult<f32> {
+    pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
-    fn set_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
-    fn get_pivot_u(&self) -> PyResult<f32> {
+    pub fn get_pivot_u(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pivot_u")?;
         x.extract()
     }
-    fn set_pivot_u(&self, v: f32) -> PyResult<()> {
+    pub fn set_pivot_u(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pivot_u", v)
     }
-    fn get_pivot_x(&self) -> PyResult<f32> {
+    pub fn get_pivot_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pivot_x")?;
         x.extract()
     }
-    fn set_pivot_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_pivot_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pivot_x", v)
     }
-    fn get_pivot_y(&self) -> PyResult<f32> {
+    pub fn get_pivot_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pivot_y")?;
         x.extract()
     }
-    fn set_pivot_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_pivot_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pivot_y", v)
     }
 }

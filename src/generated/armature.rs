@@ -174,101 +174,98 @@ impl<'py> IntoPyObject<'py> for Armature<'py> {
     }
 }
 impl<'py> IsID<'py> for Armature<'py> {}
-impl<'py> IsArmature<'py> for Armature<'py> {}
 impl<'py> Armature<'py> {
-}
-pub trait IsArmature<'py>: IsID<'py> {
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn get_bones(&self) -> PyResult<ArmatureBones<'py>> {
+    pub fn get_bones(&self) -> PyResult<ArmatureBones<'py>> {
         let x = self.bound().getattr("bones")?;
         x.extract()
     }
-    fn get_edit_bones(&self) -> PyResult<ArmatureEditBones<'py>> {
+    pub fn get_edit_bones(&self) -> PyResult<ArmatureEditBones<'py>> {
         let x = self.bound().getattr("edit_bones")?;
         x.extract()
     }
-    fn get_collections(&self) -> PyResult<Option<BoneCollections<'py>>> {
+    pub fn get_collections(&self) -> PyResult<Option<BoneCollections<'py>>> {
         let x = self.bound().getattr("collections")?;
         x.extract()
     }
-    fn set_collections(&self, v: Option<&BoneCollections<'py>>) -> PyResult<()> {
+    pub fn set_collections(&self, v: Option<&BoneCollections<'py>>) -> PyResult<()> {
         self.bound().setattr("collections", v)
     }
-    fn get_collections_all(&self) -> PyResult<BpyPropCollection<'py, BoneCollection<'py>>> {
+    pub fn get_collections_all(&self) -> PyResult<BpyPropCollection<'py, BoneCollection<'py>>> {
         let x = self.bound().getattr("collections_all")?;
         x.extract()
     }
-    fn get_pose_position(&self) -> PyResult<ArmaturePosePosition> {
+    pub fn get_pose_position(&self) -> PyResult<ArmaturePosePosition> {
         let x = self.bound().getattr("pose_position")?;
         x.extract()
     }
-    fn set_pose_position(&self, v: ArmaturePosePosition) -> PyResult<()> {
+    pub fn set_pose_position(&self, v: ArmaturePosePosition) -> PyResult<()> {
         self.bound().setattr("pose_position", v)
     }
-    fn get_display_type(&self) -> PyResult<ArmatureDisplayType> {
+    pub fn get_display_type(&self) -> PyResult<ArmatureDisplayType> {
         let x = self.bound().getattr("display_type")?;
         x.extract()
     }
-    fn set_display_type(&self, v: ArmatureDisplayType) -> PyResult<()> {
+    pub fn set_display_type(&self, v: ArmatureDisplayType) -> PyResult<()> {
         self.bound().setattr("display_type", v)
     }
-    fn get_show_axes(&self) -> PyResult<bool> {
+    pub fn get_show_axes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_axes")?;
         x.extract()
     }
-    fn set_show_axes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_axes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_axes", v)
     }
-    fn get_axes_position(&self) -> PyResult<f32> {
+    pub fn get_axes_position(&self) -> PyResult<f32> {
         let x = self.bound().getattr("axes_position")?;
         x.extract()
     }
-    fn set_axes_position(&self, v: f32) -> PyResult<()> {
+    pub fn set_axes_position(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("axes_position", v)
     }
-    fn get_relation_line_position(&self) -> PyResult<ArmatureRelationLinePosition> {
+    pub fn get_relation_line_position(&self) -> PyResult<ArmatureRelationLinePosition> {
         let x = self.bound().getattr("relation_line_position")?;
         x.extract()
     }
-    fn set_relation_line_position(&self, v: ArmatureRelationLinePosition) -> PyResult<()> {
+    pub fn set_relation_line_position(&self, v: ArmatureRelationLinePosition) -> PyResult<()> {
         self.bound().setattr("relation_line_position", v)
     }
-    fn get_show_names(&self) -> PyResult<bool> {
+    pub fn get_show_names(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_names")?;
         x.extract()
     }
-    fn set_show_names(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_names(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_names", v)
     }
-    fn get_use_mirror_x(&self) -> PyResult<bool> {
+    pub fn get_use_mirror_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_x")?;
         x.extract()
     }
-    fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_x", v)
     }
-    fn get_show_bone_custom_shapes(&self) -> PyResult<bool> {
+    pub fn get_show_bone_custom_shapes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_bone_custom_shapes")?;
         x.extract()
     }
-    fn set_show_bone_custom_shapes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_bone_custom_shapes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_bone_custom_shapes", v)
     }
-    fn get_show_bone_colors(&self) -> PyResult<bool> {
+    pub fn get_show_bone_colors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_bone_colors")?;
         x.extract()
     }
-    fn set_show_bone_colors(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_bone_colors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_bone_colors", v)
     }
-    fn get_is_editmode(&self) -> PyResult<bool> {
+    pub fn get_is_editmode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editmode")?;
         x.extract()
     }
-    fn transform(
+    pub fn transform(
         &self,
         matrix: [[f32; 4]; 4],
     ) -> PyResult<()>

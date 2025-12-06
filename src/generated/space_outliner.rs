@@ -46,232 +46,229 @@ impl<'py> IntoPyObject<'py> for SpaceOutliner<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpaceOutliner<'py> {}
-impl<'py> IsSpaceOutliner<'py> for SpaceOutliner<'py> {}
 impl<'py> SpaceOutliner<'py> {
-}
-pub trait IsSpaceOutliner<'py>: IsSpace<'py> {
-    fn get_display_mode(&self) -> PyResult<SpaceOutlinerDisplayMode> {
+    pub fn get_display_mode(&self) -> PyResult<SpaceOutlinerDisplayMode> {
         let x = self.bound().getattr("display_mode")?;
         x.extract()
     }
-    fn set_display_mode(&self, v: SpaceOutlinerDisplayMode) -> PyResult<()> {
+    pub fn set_display_mode(&self, v: SpaceOutlinerDisplayMode) -> PyResult<()> {
         self.bound().setattr("display_mode", v)
     }
-    fn get_lib_override_view_mode(&self) -> PyResult<SpaceOutlinerLibOverrideViewMode> {
+    pub fn get_lib_override_view_mode(&self) -> PyResult<SpaceOutlinerLibOverrideViewMode> {
         let x = self.bound().getattr("lib_override_view_mode")?;
         x.extract()
     }
-    fn set_lib_override_view_mode(&self, v: SpaceOutlinerLibOverrideViewMode) -> PyResult<()> {
+    pub fn set_lib_override_view_mode(&self, v: SpaceOutlinerLibOverrideViewMode) -> PyResult<()> {
         self.bound().setattr("lib_override_view_mode", v)
     }
-    fn get_filter_text(&self) -> PyResult<String> {
+    pub fn get_filter_text(&self) -> PyResult<String> {
         let x = self.bound().getattr("filter_text")?;
         x.extract()
     }
-    fn set_filter_text(&self, v: &str) -> PyResult<()> {
+    pub fn set_filter_text(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filter_text", v)
     }
-    fn get_use_filter_case_sensitive(&self) -> PyResult<bool> {
+    pub fn get_use_filter_case_sensitive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_case_sensitive")?;
         x.extract()
     }
-    fn set_use_filter_case_sensitive(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_case_sensitive(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_case_sensitive", v)
     }
-    fn get_use_filter_complete(&self) -> PyResult<bool> {
+    pub fn get_use_filter_complete(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_complete")?;
         x.extract()
     }
-    fn set_use_filter_complete(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_complete(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_complete", v)
     }
-    fn get_use_sort_alpha(&self) -> PyResult<bool> {
+    pub fn get_use_sort_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sort_alpha")?;
         x.extract()
     }
-    fn set_use_sort_alpha(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sort_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sort_alpha", v)
     }
-    fn get_use_sync_select(&self) -> PyResult<bool> {
+    pub fn get_use_sync_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sync_select")?;
         x.extract()
     }
-    fn set_use_sync_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sync_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sync_select", v)
     }
-    fn get_show_mode_column(&self) -> PyResult<bool> {
+    pub fn get_show_mode_column(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_mode_column")?;
         x.extract()
     }
-    fn set_show_mode_column(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_mode_column(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_mode_column", v)
     }
-    fn get_show_restrict_column_enable(&self) -> PyResult<bool> {
+    pub fn get_show_restrict_column_enable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_restrict_column_enable")?;
         x.extract()
     }
-    fn set_show_restrict_column_enable(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_restrict_column_enable(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_restrict_column_enable", v)
     }
-    fn get_show_restrict_column_select(&self) -> PyResult<bool> {
+    pub fn get_show_restrict_column_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_restrict_column_select")?;
         x.extract()
     }
-    fn set_show_restrict_column_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_restrict_column_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_restrict_column_select", v)
     }
-    fn get_show_restrict_column_hide(&self) -> PyResult<bool> {
+    pub fn get_show_restrict_column_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_restrict_column_hide")?;
         x.extract()
     }
-    fn set_show_restrict_column_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_restrict_column_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_restrict_column_hide", v)
     }
-    fn get_show_restrict_column_viewport(&self) -> PyResult<bool> {
+    pub fn get_show_restrict_column_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_restrict_column_viewport")?;
         x.extract()
     }
-    fn set_show_restrict_column_viewport(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_restrict_column_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_restrict_column_viewport", v)
     }
-    fn get_show_restrict_column_render(&self) -> PyResult<bool> {
+    pub fn get_show_restrict_column_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_restrict_column_render")?;
         x.extract()
     }
-    fn set_show_restrict_column_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_restrict_column_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_restrict_column_render", v)
     }
-    fn get_show_restrict_column_holdout(&self) -> PyResult<bool> {
+    pub fn get_show_restrict_column_holdout(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_restrict_column_holdout")?;
         x.extract()
     }
-    fn set_show_restrict_column_holdout(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_restrict_column_holdout(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_restrict_column_holdout", v)
     }
-    fn get_show_restrict_column_indirect_only(&self) -> PyResult<bool> {
+    pub fn get_show_restrict_column_indirect_only(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_restrict_column_indirect_only")?;
         x.extract()
     }
-    fn set_show_restrict_column_indirect_only(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_restrict_column_indirect_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_restrict_column_indirect_only", v)
     }
-    fn get_use_filter_object(&self) -> PyResult<bool> {
+    pub fn get_use_filter_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_object")?;
         x.extract()
     }
-    fn set_use_filter_object(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_object", v)
     }
-    fn get_use_filter_object_content(&self) -> PyResult<bool> {
+    pub fn get_use_filter_object_content(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_object_content")?;
         x.extract()
     }
-    fn set_use_filter_object_content(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_object_content(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_object_content", v)
     }
-    fn get_use_filter_children(&self) -> PyResult<bool> {
+    pub fn get_use_filter_children(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_children")?;
         x.extract()
     }
-    fn set_use_filter_children(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_children(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_children", v)
     }
-    fn get_use_filter_collection(&self) -> PyResult<bool> {
+    pub fn get_use_filter_collection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_collection")?;
         x.extract()
     }
-    fn set_use_filter_collection(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_collection(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_collection", v)
     }
-    fn get_use_filter_view_layers(&self) -> PyResult<bool> {
+    pub fn get_use_filter_view_layers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_view_layers")?;
         x.extract()
     }
-    fn set_use_filter_view_layers(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_view_layers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_view_layers", v)
     }
-    fn get_filter_state(&self) -> PyResult<SpaceOutlinerFilterState> {
+    pub fn get_filter_state(&self) -> PyResult<SpaceOutlinerFilterState> {
         let x = self.bound().getattr("filter_state")?;
         x.extract()
     }
-    fn set_filter_state(&self, v: SpaceOutlinerFilterState) -> PyResult<()> {
+    pub fn set_filter_state(&self, v: SpaceOutlinerFilterState) -> PyResult<()> {
         self.bound().setattr("filter_state", v)
     }
-    fn get_filter_invert(&self) -> PyResult<bool> {
+    pub fn get_filter_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_invert")?;
         x.extract()
     }
-    fn set_filter_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_filter_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_invert", v)
     }
-    fn get_use_filter_object_mesh(&self) -> PyResult<bool> {
+    pub fn get_use_filter_object_mesh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_object_mesh")?;
         x.extract()
     }
-    fn set_use_filter_object_mesh(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_object_mesh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_object_mesh", v)
     }
-    fn get_use_filter_object_armature(&self) -> PyResult<bool> {
+    pub fn get_use_filter_object_armature(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_object_armature")?;
         x.extract()
     }
-    fn set_use_filter_object_armature(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_object_armature(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_object_armature", v)
     }
-    fn get_use_filter_object_empty(&self) -> PyResult<bool> {
+    pub fn get_use_filter_object_empty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_object_empty")?;
         x.extract()
     }
-    fn set_use_filter_object_empty(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_object_empty(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_object_empty", v)
     }
-    fn get_use_filter_object_light(&self) -> PyResult<bool> {
+    pub fn get_use_filter_object_light(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_object_light")?;
         x.extract()
     }
-    fn set_use_filter_object_light(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_object_light(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_object_light", v)
     }
-    fn get_use_filter_object_camera(&self) -> PyResult<bool> {
+    pub fn get_use_filter_object_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_object_camera")?;
         x.extract()
     }
-    fn set_use_filter_object_camera(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_object_camera(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_object_camera", v)
     }
-    fn get_use_filter_object_grease_pencil(&self) -> PyResult<bool> {
+    pub fn get_use_filter_object_grease_pencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_object_grease_pencil")?;
         x.extract()
     }
-    fn set_use_filter_object_grease_pencil(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_object_grease_pencil(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_object_grease_pencil", v)
     }
-    fn get_use_filter_object_others(&self) -> PyResult<bool> {
+    pub fn get_use_filter_object_others(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_object_others")?;
         x.extract()
     }
-    fn set_use_filter_object_others(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_object_others(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_object_others", v)
     }
-    fn get_use_filter_id_type(&self) -> PyResult<bool> {
+    pub fn get_use_filter_id_type(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_id_type")?;
         x.extract()
     }
-    fn set_use_filter_id_type(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_id_type(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_id_type", v)
     }
-    fn get_filter_id_type(&self) -> PyResult<IdTypeItems> {
+    pub fn get_filter_id_type(&self) -> PyResult<IdTypeItems> {
         let x = self.bound().getattr("filter_id_type")?;
         x.extract()
     }
-    fn set_filter_id_type(&self, v: IdTypeItems) -> PyResult<()> {
+    pub fn set_filter_id_type(&self, v: IdTypeItems) -> PyResult<()> {
         self.bound().setattr("filter_id_type", v)
     }
-    fn get_use_filter_lib_override_system(&self) -> PyResult<bool> {
+    pub fn get_use_filter_lib_override_system(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_lib_override_system")?;
         x.extract()
     }
-    fn set_use_filter_lib_override_system(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_lib_override_system(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_lib_override_system", v)
     }
 }

@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for ActionSlots<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionSlots<'py> for ActionSlots<'py> {}
 impl<'py> ActionSlots<'py> {
-}
-pub trait IsActionSlots<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<ActionSlot<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<ActionSlot<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         id_type: IdTypeItems,
         name: &str,
@@ -70,7 +67,7 @@ pub trait IsActionSlots<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         action_slot: &ActionSlot<'py>,
     ) -> PyResult<()>

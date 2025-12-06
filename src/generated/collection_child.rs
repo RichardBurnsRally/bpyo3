@@ -76,11 +76,8 @@ impl<'py> IntoPyObject<'py> for CollectionChild<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCollectionChild<'py> for CollectionChild<'py> {}
 impl<'py> CollectionChild<'py> {
-}
-pub trait IsCollectionChild<'py>: BpyStruct<'py> {
-    fn get_light_linking(&self) -> PyResult<CollectionLightLinking<'py>> {
+    pub fn get_light_linking(&self) -> PyResult<CollectionLightLinking<'py>> {
         let x = self.bound().getattr("light_linking")?;
         x.extract()
     }

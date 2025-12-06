@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for TextureNodeOutput<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeOutput<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeOutput<'py> {}
 impl<'py> IsNode<'py> for TextureNodeOutput<'py> {}
-impl<'py> IsTextureNodeOutput<'py> for TextureNodeOutput<'py> {}
 impl<'py> TextureNodeOutput<'py> {
-}
-pub trait IsTextureNodeOutput<'py>: IsTextureNode<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
 }

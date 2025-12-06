@@ -225,123 +225,120 @@ impl<'py> IntoPyObject<'py> for World<'py> {
     }
 }
 impl<'py> IsID<'py> for World<'py> {}
-impl<'py> IsWorld<'py> for World<'py> {}
 impl<'py> World<'py> {
-}
-pub trait IsWorld<'py>: IsID<'py> {
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn get_use_eevee_finite_volume(&self) -> PyResult<bool> {
+    pub fn get_use_eevee_finite_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_eevee_finite_volume")?;
         x.extract()
     }
-    fn set_use_eevee_finite_volume(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_eevee_finite_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_eevee_finite_volume", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_light_settings(&self) -> PyResult<WorldLighting<'py>> {
+    pub fn get_light_settings(&self) -> PyResult<WorldLighting<'py>> {
         let x = self.bound().getattr("light_settings")?;
         x.extract()
     }
-    fn get_mist_settings(&self) -> PyResult<WorldMistSettings<'py>> {
+    pub fn get_mist_settings(&self) -> PyResult<WorldMistSettings<'py>> {
         let x = self.bound().getattr("mist_settings")?;
         x.extract()
     }
-    fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
+    pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn get_use_nodes(&self) -> PyResult<bool> {
+    pub fn get_use_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nodes")?;
         x.extract()
     }
-    fn set_use_nodes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_nodes", v)
     }
-    fn get_lightgroup(&self) -> PyResult<String> {
+    pub fn get_lightgroup(&self) -> PyResult<String> {
         let x = self.bound().getattr("lightgroup")?;
         x.extract()
     }
-    fn set_lightgroup(&self, v: &str) -> PyResult<()> {
+    pub fn set_lightgroup(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("lightgroup", v)
     }
-    fn get_probe_resolution(&self) -> PyResult<WorldProbeResolution> {
+    pub fn get_probe_resolution(&self) -> PyResult<WorldProbeResolution> {
         let x = self.bound().getattr("probe_resolution")?;
         x.extract()
     }
-    fn set_probe_resolution(&self, v: WorldProbeResolution) -> PyResult<()> {
+    pub fn set_probe_resolution(&self, v: WorldProbeResolution) -> PyResult<()> {
         self.bound().setattr("probe_resolution", v)
     }
-    fn get_sun_threshold(&self) -> PyResult<f32> {
+    pub fn get_sun_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_threshold")?;
         x.extract()
     }
-    fn set_sun_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_threshold", v)
     }
-    fn get_sun_angle(&self) -> PyResult<f32> {
+    pub fn get_sun_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_angle")?;
         x.extract()
     }
-    fn set_sun_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_angle", v)
     }
-    fn get_use_sun_shadow(&self) -> PyResult<bool> {
+    pub fn get_use_sun_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sun_shadow")?;
         x.extract()
     }
-    fn set_use_sun_shadow(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sun_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sun_shadow", v)
     }
-    fn get_sun_shadow_maximum_resolution(&self) -> PyResult<f32> {
+    pub fn get_sun_shadow_maximum_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_shadow_maximum_resolution")?;
         x.extract()
     }
-    fn set_sun_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_shadow_maximum_resolution", v)
     }
-    fn get_sun_shadow_filter_radius(&self) -> PyResult<f32> {
+    pub fn get_sun_shadow_filter_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_shadow_filter_radius")?;
         x.extract()
     }
-    fn set_sun_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_shadow_filter_radius", v)
     }
-    fn get_use_sun_shadow_jitter(&self) -> PyResult<bool> {
+    pub fn get_use_sun_shadow_jitter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sun_shadow_jitter")?;
         x.extract()
     }
-    fn set_use_sun_shadow_jitter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sun_shadow_jitter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sun_shadow_jitter", v)
     }
-    fn get_sun_shadow_jitter_overblur(&self) -> PyResult<f32> {
+    pub fn get_sun_shadow_jitter_overblur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_shadow_jitter_overblur")?;
         x.extract()
     }
-    fn set_sun_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_shadow_jitter_overblur", v)
     }
-    fn get_cycles(&self) -> PyResult<CyclesWorldSettings<'py>> {
+    pub fn get_cycles(&self) -> PyResult<CyclesWorldSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         x.extract()
     }
-    fn get_cycles_visibility(&self) -> PyResult<CyclesVisibilitySettings<'py>> {
+    pub fn get_cycles_visibility(&self) -> PyResult<CyclesVisibilitySettings<'py>> {
         let x = self.bound().getattr("cycles_visibility")?;
         x.extract()
     }
-    fn get_rbr_world_settings(&self) -> PyResult<RBRWorldSettings<'py>> {
+    pub fn get_rbr_world_settings(&self) -> PyResult<RBRWorldSettings<'py>> {
         let x = self.bound().getattr("rbr_world_settings")?;
         x.extract()
     }
-    fn inline_shader_nodes(
+    pub fn inline_shader_nodes(
         &self,
     ) -> PyResult<()>
     {

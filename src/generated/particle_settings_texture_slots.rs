@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for ParticleSettingsTextureSlots<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsParticleSettingsTextureSlots<'py> for ParticleSettingsTextureSlots<'py> {}
 impl<'py> ParticleSettingsTextureSlots<'py> {
-}
-pub trait IsParticleSettingsTextureSlots<'py>: BpyStruct<'py> {
 }

@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeVectorMath<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorMath<'py> {}
-impl<'py> IsShaderNodeVectorMath<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> ShaderNodeVectorMath<'py> {
-}
-pub trait IsShaderNodeVectorMath<'py>: IsShaderNode<'py> {
-    fn get_operation(&self) -> PyResult<NodeVecMathItems> {
+    pub fn get_operation(&self) -> PyResult<NodeVecMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
-    fn set_operation(&self, v: NodeVecMathItems) -> PyResult<()> {
+    pub fn set_operation(&self, v: NodeVecMathItems) -> PyResult<()> {
         self.bound().setattr("operation", v)
     }
 }

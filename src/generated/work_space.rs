@@ -139,69 +139,66 @@ impl<'py> IntoPyObject<'py> for WorkSpace<'py> {
     }
 }
 impl<'py> IsID<'py> for WorkSpace<'py> {}
-impl<'py> IsWorkSpace<'py> for WorkSpace<'py> {}
 impl<'py> WorkSpace<'py> {
-}
-pub trait IsWorkSpace<'py>: IsID<'py> {
-    fn get_screens(&self) -> PyResult<BpyPropCollection<'py, Screen<'py>>> {
+    pub fn get_screens(&self) -> PyResult<BpyPropCollection<'py, Screen<'py>>> {
         let x = self.bound().getattr("screens")?;
         x.extract()
     }
-    fn get_owner_ids(&self) -> PyResult<wmOwnerIDs<'py>> {
+    pub fn get_owner_ids(&self) -> PyResult<wmOwnerIDs<'py>> {
         let x = self.bound().getattr("owner_ids")?;
         x.extract()
     }
-    fn get_tools(&self) -> PyResult<wmTools<'py>> {
+    pub fn get_tools(&self) -> PyResult<wmTools<'py>> {
         let x = self.bound().getattr("tools")?;
         x.extract()
     }
-    fn get_object_mode(&self) -> PyResult<WorkspaceObjectModeItems> {
+    pub fn get_object_mode(&self) -> PyResult<WorkspaceObjectModeItems> {
         let x = self.bound().getattr("object_mode")?;
         x.extract()
     }
-    fn set_object_mode(&self, v: WorkspaceObjectModeItems) -> PyResult<()> {
+    pub fn set_object_mode(&self, v: WorkspaceObjectModeItems) -> PyResult<()> {
         self.bound().setattr("object_mode", v)
     }
-    fn get_use_pin_scene(&self) -> PyResult<bool> {
+    pub fn get_use_pin_scene(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pin_scene")?;
         x.extract()
     }
-    fn set_use_pin_scene(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pin_scene(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pin_scene", v)
     }
-    fn get_use_filter_by_owner(&self) -> PyResult<bool> {
+    pub fn get_use_filter_by_owner(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_by_owner")?;
         x.extract()
     }
-    fn set_use_filter_by_owner(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_by_owner(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_by_owner", v)
     }
-    fn get_asset_library_reference(&self) -> PyResult<WorkSpaceAssetLibraryReference> {
+    pub fn get_asset_library_reference(&self) -> PyResult<WorkSpaceAssetLibraryReference> {
         let x = self.bound().getattr("asset_library_reference")?;
         x.extract()
     }
-    fn set_asset_library_reference(&self, v: WorkSpaceAssetLibraryReference) -> PyResult<()> {
+    pub fn set_asset_library_reference(&self, v: WorkSpaceAssetLibraryReference) -> PyResult<()> {
         self.bound().setattr("asset_library_reference", v)
     }
-    fn get_sequencer_scene(&self) -> PyResult<Option<Scene<'py>>> {
+    pub fn get_sequencer_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("sequencer_scene")?;
         x.extract()
     }
-    fn set_sequencer_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
+    pub fn set_sequencer_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
         self.bound().setattr("sequencer_scene", v)
     }
-    fn get_use_scene_time_sync(&self) -> PyResult<bool> {
+    pub fn get_use_scene_time_sync(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scene_time_sync")?;
         x.extract()
     }
-    fn set_use_scene_time_sync(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scene_time_sync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scene_time_sync", v)
     }
-    fn get_active_addon(&self) -> PyResult<i64> {
+    pub fn get_active_addon(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_addon")?;
         x.extract()
     }
-    fn set_active_addon(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_addon(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_addon", v)
     }
 }

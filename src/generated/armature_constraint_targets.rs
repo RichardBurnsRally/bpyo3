@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ArmatureConstraintTargets<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsArmatureConstraintTargets<'py> for ArmatureConstraintTargets<'py> {}
 impl<'py> ArmatureConstraintTargets<'py> {
-}
-pub trait IsArmatureConstraintTargets<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
     ) -> PyResult<(ConstraintTargetBone<'py>)>
     {
@@ -59,7 +56,7 @@ pub trait IsArmatureConstraintTargets<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         target: &ConstraintTargetBone<'py>,
     ) -> PyResult<()>
@@ -71,7 +68,7 @@ pub trait IsArmatureConstraintTargets<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

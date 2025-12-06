@@ -46,11 +46,8 @@ impl<'py> IntoPyObject<'py> for IDViewerPathElem<'py> {
     }
 }
 impl<'py> IsViewerPathElem<'py> for IDViewerPathElem<'py> {}
-impl<'py> IsIDViewerPathElem<'py> for IDViewerPathElem<'py> {}
 impl<'py> IDViewerPathElem<'py> {
-}
-pub trait IsIDViewerPathElem<'py>: IsViewerPathElem<'py> {
-    fn get_id(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }

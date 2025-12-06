@@ -48,40 +48,37 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexEnvironment<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexEnvironment<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexEnvironment<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexEnvironment<'py> {}
-impl<'py> IsShaderNodeTexEnvironment<'py> for ShaderNodeTexEnvironment<'py> {}
 impl<'py> ShaderNodeTexEnvironment<'py> {
-}
-pub trait IsShaderNodeTexEnvironment<'py>: IsShaderNode<'py> {
-    fn get_image(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()
     }
-    fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }
-    fn get_projection(&self) -> PyResult<ShaderNodeTexEnvironmentProjection> {
+    pub fn get_projection(&self) -> PyResult<ShaderNodeTexEnvironmentProjection> {
         let x = self.bound().getattr("projection")?;
         x.extract()
     }
-    fn set_projection(&self, v: ShaderNodeTexEnvironmentProjection) -> PyResult<()> {
+    pub fn set_projection(&self, v: ShaderNodeTexEnvironmentProjection) -> PyResult<()> {
         self.bound().setattr("projection", v)
     }
-    fn get_interpolation(&self) -> PyResult<ShaderNodeTexEnvironmentInterpolation> {
+    pub fn get_interpolation(&self) -> PyResult<ShaderNodeTexEnvironmentInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
-    fn set_interpolation(&self, v: ShaderNodeTexEnvironmentInterpolation) -> PyResult<()> {
+    pub fn set_interpolation(&self, v: ShaderNodeTexEnvironmentInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
-    fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
+    pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         x.extract()
     }

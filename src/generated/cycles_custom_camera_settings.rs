@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for CyclesCustomCameraSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesCustomCameraSettings<'py> {}
-impl<'py> IsCyclesCustomCameraSettings<'py> for CyclesCustomCameraSettings<'py> {}
 impl<'py> CyclesCustomCameraSettings<'py> {
-}
-pub trait IsCyclesCustomCameraSettings<'py>: IsPropertyGroup<'py> {
 }

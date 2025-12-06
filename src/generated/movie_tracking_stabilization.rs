@@ -45,128 +45,125 @@ impl<'py> IntoPyObject<'py> for MovieTrackingStabilization<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingStabilization<'py> for MovieTrackingStabilization<'py> {}
 impl<'py> MovieTrackingStabilization<'py> {
-}
-pub trait IsMovieTrackingStabilization<'py>: BpyStruct<'py> {
-    fn get_use_2d_stabilization(&self) -> PyResult<bool> {
+    pub fn get_use_2d_stabilization(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_2d_stabilization")?;
         x.extract()
     }
-    fn set_use_2d_stabilization(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_2d_stabilization(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_2d_stabilization", v)
     }
-    fn get_use_stabilize_rotation(&self) -> PyResult<bool> {
+    pub fn get_use_stabilize_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stabilize_rotation")?;
         x.extract()
     }
-    fn set_use_stabilize_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stabilize_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stabilize_rotation", v)
     }
-    fn get_use_stabilize_scale(&self) -> PyResult<bool> {
+    pub fn get_use_stabilize_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stabilize_scale")?;
         x.extract()
     }
-    fn set_use_stabilize_scale(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stabilize_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stabilize_scale", v)
     }
-    fn get_tracks(&self) -> PyResult<BpyPropCollection<'py, MovieTrackingTrack<'py>>> {
+    pub fn get_tracks(&self) -> PyResult<BpyPropCollection<'py, MovieTrackingTrack<'py>>> {
         let x = self.bound().getattr("tracks")?;
         x.extract()
     }
-    fn get_active_track_index(&self) -> PyResult<i64> {
+    pub fn get_active_track_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_track_index")?;
         x.extract()
     }
-    fn set_active_track_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_track_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_track_index", v)
     }
-    fn get_rotation_tracks(&self) -> PyResult<BpyPropCollection<'py, MovieTrackingTrack<'py>>> {
+    pub fn get_rotation_tracks(&self) -> PyResult<BpyPropCollection<'py, MovieTrackingTrack<'py>>> {
         let x = self.bound().getattr("rotation_tracks")?;
         x.extract()
     }
-    fn get_active_rotation_track_index(&self) -> PyResult<i64> {
+    pub fn get_active_rotation_track_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_rotation_track_index")?;
         x.extract()
     }
-    fn set_active_rotation_track_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_rotation_track_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_rotation_track_index", v)
     }
-    fn get_anchor_frame(&self) -> PyResult<i64> {
+    pub fn get_anchor_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("anchor_frame")?;
         x.extract()
     }
-    fn set_anchor_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_anchor_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("anchor_frame", v)
     }
-    fn get_target_position(&self) -> PyResult<[f32; 2]> {
+    pub fn get_target_position(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("target_position")?;
         x.extract()
     }
-    fn set_target_position(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_target_position(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("target_position", v)
     }
-    fn get_target_rotation(&self) -> PyResult<f32> {
+    pub fn get_target_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("target_rotation")?;
         x.extract()
     }
-    fn set_target_rotation(&self, v: f32) -> PyResult<()> {
+    pub fn set_target_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("target_rotation", v)
     }
-    fn get_target_scale(&self) -> PyResult<f32> {
+    pub fn get_target_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("target_scale")?;
         x.extract()
     }
-    fn set_target_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_target_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("target_scale", v)
     }
-    fn get_use_autoscale(&self) -> PyResult<bool> {
+    pub fn get_use_autoscale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_autoscale")?;
         x.extract()
     }
-    fn set_use_autoscale(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_autoscale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_autoscale", v)
     }
-    fn get_scale_max(&self) -> PyResult<f32> {
+    pub fn get_scale_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_max")?;
         x.extract()
     }
-    fn set_scale_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_max", v)
     }
-    fn get_influence_location(&self) -> PyResult<f32> {
+    pub fn get_influence_location(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence_location")?;
         x.extract()
     }
-    fn set_influence_location(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence_location(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence_location", v)
     }
-    fn get_influence_scale(&self) -> PyResult<f32> {
+    pub fn get_influence_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence_scale")?;
         x.extract()
     }
-    fn set_influence_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence_scale", v)
     }
-    fn get_influence_rotation(&self) -> PyResult<f32> {
+    pub fn get_influence_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence_rotation")?;
         x.extract()
     }
-    fn set_influence_rotation(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence_rotation", v)
     }
-    fn get_filter_type(&self) -> PyResult<MovieTrackingStabilizationFilterType> {
+    pub fn get_filter_type(&self) -> PyResult<MovieTrackingStabilizationFilterType> {
         let x = self.bound().getattr("filter_type")?;
         x.extract()
     }
-    fn set_filter_type(&self, v: MovieTrackingStabilizationFilterType) -> PyResult<()> {
+    pub fn set_filter_type(&self, v: MovieTrackingStabilizationFilterType) -> PyResult<()> {
         self.bound().setattr("filter_type", v)
     }
-    fn get_show_tracks_expanded(&self) -> PyResult<bool> {
+    pub fn get_show_tracks_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_tracks_expanded")?;
         x.extract()
     }
-    fn set_show_tracks_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_tracks_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_tracks_expanded", v)
     }
 }

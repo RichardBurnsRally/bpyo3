@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for Addons<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAddons<'py> for Addons<'py> {}
 impl<'py> Addons<'py> {
-}
-pub trait IsAddons<'py>: BpyStruct<'py> {
 }

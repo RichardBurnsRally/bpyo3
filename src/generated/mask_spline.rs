@@ -124,46 +124,43 @@ impl<'py> IntoPyObject<'py> for MaskSpline<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMaskSpline<'py> for MaskSpline<'py> {}
 impl<'py> MaskSpline<'py> {
-}
-pub trait IsMaskSpline<'py>: BpyStruct<'py> {
-    fn get_offset_mode(&self) -> PyResult<MaskSplineOffsetMode> {
+    pub fn get_offset_mode(&self) -> PyResult<MaskSplineOffsetMode> {
         let x = self.bound().getattr("offset_mode")?;
         x.extract()
     }
-    fn set_offset_mode(&self, v: MaskSplineOffsetMode) -> PyResult<()> {
+    pub fn set_offset_mode(&self, v: MaskSplineOffsetMode) -> PyResult<()> {
         self.bound().setattr("offset_mode", v)
     }
-    fn get_weight_interpolation(&self) -> PyResult<MaskSplineWeightInterpolation> {
+    pub fn get_weight_interpolation(&self) -> PyResult<MaskSplineWeightInterpolation> {
         let x = self.bound().getattr("weight_interpolation")?;
         x.extract()
     }
-    fn set_weight_interpolation(&self, v: MaskSplineWeightInterpolation) -> PyResult<()> {
+    pub fn set_weight_interpolation(&self, v: MaskSplineWeightInterpolation) -> PyResult<()> {
         self.bound().setattr("weight_interpolation", v)
     }
-    fn get_use_cyclic(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
-    fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
-    fn get_use_fill(&self) -> PyResult<bool> {
+    pub fn get_use_fill(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fill")?;
         x.extract()
     }
-    fn set_use_fill(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fill(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fill", v)
     }
-    fn get_use_self_intersection_check(&self) -> PyResult<bool> {
+    pub fn get_use_self_intersection_check(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_self_intersection_check")?;
         x.extract()
     }
-    fn set_use_self_intersection_check(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_self_intersection_check(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_self_intersection_check", v)
     }
-    fn get_points(&self) -> PyResult<MaskSplinePoints<'py>> {
+    pub fn get_points(&self) -> PyResult<MaskSplinePoints<'py>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }

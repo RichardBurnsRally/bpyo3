@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ColorRampElements<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsColorRampElements<'py> for ColorRampElements<'py> {}
 impl<'py> ColorRampElements<'py> {
-}
-pub trait IsColorRampElements<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         position: f32,
     ) -> PyResult<(ColorRampElement<'py>)>
@@ -61,7 +58,7 @@ pub trait IsColorRampElements<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         element: &ColorRampElement<'py>,
     ) -> PyResult<()>

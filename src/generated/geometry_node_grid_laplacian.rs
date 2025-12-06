@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeGridLaplacian<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeGridLaplacian<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGridLaplacian<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGridLaplacian<'py> {}
-impl<'py> IsGeometryNodeGridLaplacian<'py> for GeometryNodeGridLaplacian<'py> {}
 impl<'py> GeometryNodeGridLaplacian<'py> {
-}
-pub trait IsGeometryNodeGridLaplacian<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeGridLaplacianInputNodeSocketFloat {

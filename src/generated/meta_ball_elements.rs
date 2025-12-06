@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for MetaBallElements<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMetaBallElements<'py> for MetaBallElements<'py> {}
 impl<'py> MetaBallElements<'py> {
-}
-pub trait IsMetaBallElements<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<MetaElement<'py>> {
+    pub fn get_active(&self) -> PyResult<MetaElement<'py>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn new(
+    pub fn new(
         &self,
         type_: Option<MetaelemTypeItems>,
     ) -> PyResult<(MetaElement<'py>)>
@@ -68,7 +65,7 @@ pub trait IsMetaBallElements<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         element: &MetaElement<'py>,
     ) -> PyResult<()>
@@ -80,7 +77,7 @@ pub trait IsMetaBallElements<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

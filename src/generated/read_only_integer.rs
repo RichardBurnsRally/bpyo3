@@ -86,11 +86,8 @@ impl<'py> IntoPyObject<'py> for ReadOnlyInteger<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsReadOnlyInteger<'py> for ReadOnlyInteger<'py> {}
 impl<'py> ReadOnlyInteger<'py> {
-}
-pub trait IsReadOnlyInteger<'py>: BpyStruct<'py> {
-    fn get_value(&self) -> PyResult<i64> {
+    pub fn get_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }

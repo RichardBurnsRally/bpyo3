@@ -46,71 +46,68 @@ impl<'py> IntoPyObject<'py> for OperatorStrokeElement<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for OperatorStrokeElement<'py> {}
-impl<'py> IsOperatorStrokeElement<'py> for OperatorStrokeElement<'py> {}
 impl<'py> OperatorStrokeElement<'py> {
-}
-pub trait IsOperatorStrokeElement<'py>: IsPropertyGroup<'py> {
-    fn get_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_mouse(&self) -> PyResult<[f32; 2]> {
+    pub fn get_mouse(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("mouse")?;
         x.extract()
     }
-    fn set_mouse(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_mouse(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("mouse", v)
     }
-    fn get_mouse_event(&self) -> PyResult<[f32; 2]> {
+    pub fn get_mouse_event(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("mouse_event")?;
         x.extract()
     }
-    fn set_mouse_event(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_mouse_event(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("mouse_event", v)
     }
-    fn get_pressure(&self) -> PyResult<f32> {
+    pub fn get_pressure(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pressure")?;
         x.extract()
     }
-    fn set_pressure(&self, v: f32) -> PyResult<()> {
+    pub fn set_pressure(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pressure", v)
     }
-    fn get_size(&self) -> PyResult<f32> {
+    pub fn get_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_x_tilt(&self) -> PyResult<f32> {
+    pub fn get_x_tilt(&self) -> PyResult<f32> {
         let x = self.bound().getattr("x_tilt")?;
         x.extract()
     }
-    fn set_x_tilt(&self, v: f32) -> PyResult<()> {
+    pub fn set_x_tilt(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("x_tilt", v)
     }
-    fn get_y_tilt(&self) -> PyResult<f32> {
+    pub fn get_y_tilt(&self) -> PyResult<f32> {
         let x = self.bound().getattr("y_tilt")?;
         x.extract()
     }
-    fn set_y_tilt(&self, v: f32) -> PyResult<()> {
+    pub fn set_y_tilt(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("y_tilt", v)
     }
-    fn get_time(&self) -> PyResult<f32> {
+    pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;
         x.extract()
     }
-    fn set_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time", v)
     }
-    fn get_is_start(&self) -> PyResult<bool> {
+    pub fn get_is_start(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_start")?;
         x.extract()
     }
-    fn set_is_start(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_start(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_start", v)
     }
 }

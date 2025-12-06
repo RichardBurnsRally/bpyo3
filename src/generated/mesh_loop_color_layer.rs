@@ -110,32 +110,29 @@ impl<'py> IntoPyObject<'py> for MeshLoopColorLayer<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshLoopColorLayer<'py> for MeshLoopColorLayer<'py> {}
 impl<'py> MeshLoopColorLayer<'py> {
-}
-pub trait IsMeshLoopColorLayer<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_active(&self) -> PyResult<bool> {
+    pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: bool) -> PyResult<()> {
+    pub fn set_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_active_render(&self) -> PyResult<bool> {
+    pub fn get_active_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active_render")?;
         x.extract()
     }
-    fn set_active_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_active_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active_render", v)
     }
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshLoopColor<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshLoopColor<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }

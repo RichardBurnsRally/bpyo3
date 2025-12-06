@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeLightPath<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeLightPath<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeLightPath<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeLightPath<'py> {}
-impl<'py> IsShaderNodeLightPath<'py> for ShaderNodeLightPath<'py> {}
 impl<'py> ShaderNodeLightPath<'py> {
-}
-pub trait IsShaderNodeLightPath<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeLightPathOutputNodeSocketFloat {

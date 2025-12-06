@@ -46,29 +46,26 @@ impl<'py> IntoPyObject<'py> for RBRFenceSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRFenceSettings<'py> {}
-impl<'py> IsRBRFenceSettings<'py> for RBRFenceSettings<'py> {}
 impl<'py> RBRFenceSettings<'py> {
-}
-pub trait IsRBRFenceSettings<'py>: IsPropertyGroup<'py> {
-    fn get_fence_kind(&self) -> PyResult<RBRFenceSettingsFenceKind> {
+    pub fn get_fence_kind(&self) -> PyResult<RBRFenceSettingsFenceKind> {
         let x = self.bound().getattr("fence_kind")?;
         x.extract()
     }
-    fn set_fence_kind(&self, v: RBRFenceSettingsFenceKind) -> PyResult<()> {
+    pub fn set_fence_kind(&self, v: RBRFenceSettingsFenceKind) -> PyResult<()> {
         self.bound().setattr("fence_kind", v)
     }
-    fn get_fence_tile_texture(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_fence_tile_texture(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("fence_tile_texture")?;
         x.extract()
     }
-    fn set_fence_tile_texture(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_fence_tile_texture(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("fence_tile_texture", v)
     }
-    fn get_fence_pole_texture(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_fence_pole_texture(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("fence_pole_texture")?;
         x.extract()
     }
-    fn set_fence_pole_texture(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_fence_pole_texture(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("fence_pole_texture", v)
     }
 }

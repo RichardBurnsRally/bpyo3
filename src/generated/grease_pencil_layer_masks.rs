@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for GreasePencilLayerMasks<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGreasePencilLayerMasks<'py> for GreasePencilLayerMasks<'py> {}
 impl<'py> GreasePencilLayerMasks<'py> {
-}
-pub trait IsGreasePencilLayerMasks<'py>: BpyStruct<'py> {
-    fn get_active_mask_index(&self) -> PyResult<i64> {
+    pub fn get_active_mask_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_mask_index")?;
         x.extract()
     }
-    fn set_active_mask_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_mask_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_mask_index", v)
     }
 }

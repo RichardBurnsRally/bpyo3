@@ -46,127 +46,124 @@ impl<'py> IntoPyObject<'py> for MeshCacheModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for MeshCacheModifier<'py> {}
-impl<'py> IsMeshCacheModifier<'py> for MeshCacheModifier<'py> {}
 impl<'py> MeshCacheModifier<'py> {
-}
-pub trait IsMeshCacheModifier<'py>: IsModifier<'py> {
-    fn get_cache_format(&self) -> PyResult<MeshCacheModifierCacheFormat> {
+    pub fn get_cache_format(&self) -> PyResult<MeshCacheModifierCacheFormat> {
         let x = self.bound().getattr("cache_format")?;
         x.extract()
     }
-    fn set_cache_format(&self, v: MeshCacheModifierCacheFormat) -> PyResult<()> {
+    pub fn set_cache_format(&self, v: MeshCacheModifierCacheFormat) -> PyResult<()> {
         self.bound().setattr("cache_format", v)
     }
-    fn get_interpolation(&self) -> PyResult<MeshCacheModifierInterpolation> {
+    pub fn get_interpolation(&self) -> PyResult<MeshCacheModifierInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
-    fn set_interpolation(&self, v: MeshCacheModifierInterpolation) -> PyResult<()> {
+    pub fn set_interpolation(&self, v: MeshCacheModifierInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
-    fn get_time_mode(&self) -> PyResult<MeshCacheModifierTimeMode> {
+    pub fn get_time_mode(&self) -> PyResult<MeshCacheModifierTimeMode> {
         let x = self.bound().getattr("time_mode")?;
         x.extract()
     }
-    fn set_time_mode(&self, v: MeshCacheModifierTimeMode) -> PyResult<()> {
+    pub fn set_time_mode(&self, v: MeshCacheModifierTimeMode) -> PyResult<()> {
         self.bound().setattr("time_mode", v)
     }
-    fn get_play_mode(&self) -> PyResult<MeshCacheModifierPlayMode> {
+    pub fn get_play_mode(&self) -> PyResult<MeshCacheModifierPlayMode> {
         let x = self.bound().getattr("play_mode")?;
         x.extract()
     }
-    fn set_play_mode(&self, v: MeshCacheModifierPlayMode) -> PyResult<()> {
+    pub fn set_play_mode(&self, v: MeshCacheModifierPlayMode) -> PyResult<()> {
         self.bound().setattr("play_mode", v)
     }
-    fn get_deform_mode(&self) -> PyResult<MeshCacheModifierDeformMode> {
+    pub fn get_deform_mode(&self) -> PyResult<MeshCacheModifierDeformMode> {
         let x = self.bound().getattr("deform_mode")?;
         x.extract()
     }
-    fn set_deform_mode(&self, v: MeshCacheModifierDeformMode) -> PyResult<()> {
+    pub fn set_deform_mode(&self, v: MeshCacheModifierDeformMode) -> PyResult<()> {
         self.bound().setattr("deform_mode", v)
     }
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_factor(&self) -> PyResult<f32> {
+    pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;
         x.extract()
     }
-    fn set_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_forward_axis(&self) -> PyResult<ObjectAxisItems> {
+    pub fn get_forward_axis(&self) -> PyResult<ObjectAxisItems> {
         let x = self.bound().getattr("forward_axis")?;
         x.extract()
     }
-    fn set_forward_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
+    pub fn set_forward_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
         self.bound().setattr("forward_axis", v)
     }
-    fn get_up_axis(&self) -> PyResult<ObjectAxisItems> {
+    pub fn get_up_axis(&self) -> PyResult<ObjectAxisItems> {
         let x = self.bound().getattr("up_axis")?;
         x.extract()
     }
-    fn set_up_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
+    pub fn set_up_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
         self.bound().setattr("up_axis", v)
     }
-    fn get_flip_axis(&self) -> PyResult<[bool; 3]> {
+    pub fn get_flip_axis(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("flip_axis")?;
         x.extract()
     }
-    fn set_flip_axis(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_flip_axis(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("flip_axis", v)
     }
-    fn get_frame_start(&self) -> PyResult<f32> {
+    pub fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_scale(&self) -> PyResult<f32> {
+    pub fn get_frame_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_scale")?;
         x.extract()
     }
-    fn set_frame_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_scale", v)
     }
-    fn get_eval_frame(&self) -> PyResult<f32> {
+    pub fn get_eval_frame(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_frame")?;
         x.extract()
     }
-    fn set_eval_frame(&self, v: f32) -> PyResult<()> {
+    pub fn set_eval_frame(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_frame", v)
     }
-    fn get_eval_time(&self) -> PyResult<f32> {
+    pub fn get_eval_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_time")?;
         x.extract()
     }
-    fn set_eval_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_eval_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_time", v)
     }
-    fn get_eval_factor(&self) -> PyResult<f32> {
+    pub fn get_eval_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_factor")?;
         x.extract()
     }
-    fn set_eval_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_eval_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_factor", v)
     }
 }

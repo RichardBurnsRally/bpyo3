@@ -45,345 +45,342 @@ impl<'py> IntoPyObject<'py> for PreferencesInput<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPreferencesInput<'py> for PreferencesInput<'py> {}
 impl<'py> PreferencesInput<'py> {
-}
-pub trait IsPreferencesInput<'py>: BpyStruct<'py> {
-    fn get_view_zoom_method(&self) -> PyResult<PreferencesInputViewZoomMethod> {
+    pub fn get_view_zoom_method(&self) -> PyResult<PreferencesInputViewZoomMethod> {
         let x = self.bound().getattr("view_zoom_method")?;
         x.extract()
     }
-    fn set_view_zoom_method(&self, v: PreferencesInputViewZoomMethod) -> PyResult<()> {
+    pub fn set_view_zoom_method(&self, v: PreferencesInputViewZoomMethod) -> PyResult<()> {
         self.bound().setattr("view_zoom_method", v)
     }
-    fn get_view_zoom_axis(&self) -> PyResult<PreferencesInputViewZoomAxis> {
+    pub fn get_view_zoom_axis(&self) -> PyResult<PreferencesInputViewZoomAxis> {
         let x = self.bound().getattr("view_zoom_axis")?;
         x.extract()
     }
-    fn set_view_zoom_axis(&self, v: PreferencesInputViewZoomAxis) -> PyResult<()> {
+    pub fn set_view_zoom_axis(&self, v: PreferencesInputViewZoomAxis) -> PyResult<()> {
         self.bound().setattr("view_zoom_axis", v)
     }
-    fn get_use_multitouch_gestures(&self) -> PyResult<bool> {
+    pub fn get_use_multitouch_gestures(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multitouch_gestures")?;
         x.extract()
     }
-    fn set_use_multitouch_gestures(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_multitouch_gestures(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multitouch_gestures", v)
     }
-    fn get_invert_mouse_zoom(&self) -> PyResult<bool> {
+    pub fn get_invert_mouse_zoom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_mouse_zoom")?;
         x.extract()
     }
-    fn set_invert_mouse_zoom(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_mouse_zoom(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_mouse_zoom", v)
     }
-    fn get_use_mouse_depth_navigate(&self) -> PyResult<bool> {
+    pub fn get_use_mouse_depth_navigate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mouse_depth_navigate")?;
         x.extract()
     }
-    fn set_use_mouse_depth_navigate(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mouse_depth_navigate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mouse_depth_navigate", v)
     }
-    fn get_use_zoom_to_mouse(&self) -> PyResult<bool> {
+    pub fn get_use_zoom_to_mouse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_zoom_to_mouse")?;
         x.extract()
     }
-    fn set_use_zoom_to_mouse(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_zoom_to_mouse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_zoom_to_mouse", v)
     }
-    fn get_use_auto_perspective(&self) -> PyResult<bool> {
+    pub fn get_use_auto_perspective(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_perspective")?;
         x.extract()
     }
-    fn set_use_auto_perspective(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_perspective(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_perspective", v)
     }
-    fn get_use_rotate_around_active(&self) -> PyResult<bool> {
+    pub fn get_use_rotate_around_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotate_around_active")?;
         x.extract()
     }
-    fn set_use_rotate_around_active(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rotate_around_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotate_around_active", v)
     }
-    fn get_view_rotate_method(&self) -> PyResult<PreferencesInputViewRotateMethod> {
+    pub fn get_view_rotate_method(&self) -> PyResult<PreferencesInputViewRotateMethod> {
         let x = self.bound().getattr("view_rotate_method")?;
         x.extract()
     }
-    fn set_view_rotate_method(&self, v: PreferencesInputViewRotateMethod) -> PyResult<()> {
+    pub fn set_view_rotate_method(&self, v: PreferencesInputViewRotateMethod) -> PyResult<()> {
         self.bound().setattr("view_rotate_method", v)
     }
-    fn get_use_mouse_continuous(&self) -> PyResult<bool> {
+    pub fn get_use_mouse_continuous(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mouse_continuous")?;
         x.extract()
     }
-    fn set_use_mouse_continuous(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mouse_continuous(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mouse_continuous", v)
     }
-    fn get_use_drag_immediately(&self) -> PyResult<bool> {
+    pub fn get_use_drag_immediately(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_drag_immediately")?;
         x.extract()
     }
-    fn set_use_drag_immediately(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_drag_immediately(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_drag_immediately", v)
     }
-    fn get_use_numeric_input_advanced(&self) -> PyResult<bool> {
+    pub fn get_use_numeric_input_advanced(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_numeric_input_advanced")?;
         x.extract()
     }
-    fn set_use_numeric_input_advanced(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_numeric_input_advanced(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_numeric_input_advanced", v)
     }
-    fn get_navigation_mode(&self) -> PyResult<NavigationModeItems> {
+    pub fn get_navigation_mode(&self) -> PyResult<NavigationModeItems> {
         let x = self.bound().getattr("navigation_mode")?;
         x.extract()
     }
-    fn set_navigation_mode(&self, v: NavigationModeItems) -> PyResult<()> {
+    pub fn set_navigation_mode(&self, v: NavigationModeItems) -> PyResult<()> {
         self.bound().setattr("navigation_mode", v)
     }
-    fn get_walk_navigation(&self) -> PyResult<WalkNavigation<'py>> {
+    pub fn get_walk_navigation(&self) -> PyResult<WalkNavigation<'py>> {
         let x = self.bound().getattr("walk_navigation")?;
         x.extract()
     }
-    fn get_view_rotate_sensitivity_turntable(&self) -> PyResult<f32> {
+    pub fn get_view_rotate_sensitivity_turntable(&self) -> PyResult<f32> {
         let x = self.bound().getattr("view_rotate_sensitivity_turntable")?;
         x.extract()
     }
-    fn set_view_rotate_sensitivity_turntable(&self, v: f32) -> PyResult<()> {
+    pub fn set_view_rotate_sensitivity_turntable(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("view_rotate_sensitivity_turntable", v)
     }
-    fn get_view_rotate_sensitivity_trackball(&self) -> PyResult<f32> {
+    pub fn get_view_rotate_sensitivity_trackball(&self) -> PyResult<f32> {
         let x = self.bound().getattr("view_rotate_sensitivity_trackball")?;
         x.extract()
     }
-    fn set_view_rotate_sensitivity_trackball(&self, v: f32) -> PyResult<()> {
+    pub fn set_view_rotate_sensitivity_trackball(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("view_rotate_sensitivity_trackball", v)
     }
-    fn get_drag_threshold_mouse(&self) -> PyResult<i64> {
+    pub fn get_drag_threshold_mouse(&self) -> PyResult<i64> {
         let x = self.bound().getattr("drag_threshold_mouse")?;
         x.extract()
     }
-    fn set_drag_threshold_mouse(&self, v: i64) -> PyResult<()> {
+    pub fn set_drag_threshold_mouse(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("drag_threshold_mouse", v)
     }
-    fn get_drag_threshold_tablet(&self) -> PyResult<i64> {
+    pub fn get_drag_threshold_tablet(&self) -> PyResult<i64> {
         let x = self.bound().getattr("drag_threshold_tablet")?;
         x.extract()
     }
-    fn set_drag_threshold_tablet(&self, v: i64) -> PyResult<()> {
+    pub fn set_drag_threshold_tablet(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("drag_threshold_tablet", v)
     }
-    fn get_drag_threshold(&self) -> PyResult<i64> {
+    pub fn get_drag_threshold(&self) -> PyResult<i64> {
         let x = self.bound().getattr("drag_threshold")?;
         x.extract()
     }
-    fn set_drag_threshold(&self, v: i64) -> PyResult<()> {
+    pub fn set_drag_threshold(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("drag_threshold", v)
     }
-    fn get_move_threshold(&self) -> PyResult<i64> {
+    pub fn get_move_threshold(&self) -> PyResult<i64> {
         let x = self.bound().getattr("move_threshold")?;
         x.extract()
     }
-    fn set_move_threshold(&self, v: i64) -> PyResult<()> {
+    pub fn set_move_threshold(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("move_threshold", v)
     }
-    fn get_pressure_threshold_max(&self) -> PyResult<f32> {
+    pub fn get_pressure_threshold_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pressure_threshold_max")?;
         x.extract()
     }
-    fn set_pressure_threshold_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_pressure_threshold_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pressure_threshold_max", v)
     }
-    fn get_pressure_softness(&self) -> PyResult<f32> {
+    pub fn get_pressure_softness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pressure_softness")?;
         x.extract()
     }
-    fn set_pressure_softness(&self, v: f32) -> PyResult<()> {
+    pub fn set_pressure_softness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pressure_softness", v)
     }
-    fn get_tablet_api(&self) -> PyResult<PreferencesInputTabletApi> {
+    pub fn get_tablet_api(&self) -> PyResult<PreferencesInputTabletApi> {
         let x = self.bound().getattr("tablet_api")?;
         x.extract()
     }
-    fn set_tablet_api(&self, v: PreferencesInputTabletApi) -> PyResult<()> {
+    pub fn set_tablet_api(&self, v: PreferencesInputTabletApi) -> PyResult<()> {
         self.bound().setattr("tablet_api", v)
     }
-    fn get_xr_navigation(&self) -> PyResult<XrNavigation<'py>> {
+    pub fn get_xr_navigation(&self) -> PyResult<XrNavigation<'py>> {
         let x = self.bound().getattr("xr_navigation")?;
         x.extract()
     }
-    fn get_ndof_translation_sensitivity(&self) -> PyResult<f32> {
+    pub fn get_ndof_translation_sensitivity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ndof_translation_sensitivity")?;
         x.extract()
     }
-    fn set_ndof_translation_sensitivity(&self, v: f32) -> PyResult<()> {
+    pub fn set_ndof_translation_sensitivity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ndof_translation_sensitivity", v)
     }
-    fn get_ndof_rotation_sensitivity(&self) -> PyResult<f32> {
+    pub fn get_ndof_rotation_sensitivity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ndof_rotation_sensitivity")?;
         x.extract()
     }
-    fn set_ndof_rotation_sensitivity(&self, v: f32) -> PyResult<()> {
+    pub fn set_ndof_rotation_sensitivity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ndof_rotation_sensitivity", v)
     }
-    fn get_ndof_deadzone(&self) -> PyResult<f32> {
+    pub fn get_ndof_deadzone(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ndof_deadzone")?;
         x.extract()
     }
-    fn set_ndof_deadzone(&self, v: f32) -> PyResult<()> {
+    pub fn set_ndof_deadzone(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ndof_deadzone", v)
     }
-    fn get_ndof_zoom_direction(&self) -> PyResult<PreferencesInputNdofZoomDirection> {
+    pub fn get_ndof_zoom_direction(&self) -> PyResult<PreferencesInputNdofZoomDirection> {
         let x = self.bound().getattr("ndof_zoom_direction")?;
         x.extract()
     }
-    fn set_ndof_zoom_direction(&self, v: PreferencesInputNdofZoomDirection) -> PyResult<()> {
+    pub fn set_ndof_zoom_direction(&self, v: PreferencesInputNdofZoomDirection) -> PyResult<()> {
         self.bound().setattr("ndof_zoom_direction", v)
     }
-    fn get_ndof_show_guide_orbit_axis(&self) -> PyResult<bool> {
+    pub fn get_ndof_show_guide_orbit_axis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_show_guide_orbit_axis")?;
         x.extract()
     }
-    fn set_ndof_show_guide_orbit_axis(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_show_guide_orbit_axis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_show_guide_orbit_axis", v)
     }
-    fn get_ndof_show_guide_orbit_center(&self) -> PyResult<bool> {
+    pub fn get_ndof_show_guide_orbit_center(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_show_guide_orbit_center")?;
         x.extract()
     }
-    fn set_ndof_show_guide_orbit_center(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_show_guide_orbit_center(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_show_guide_orbit_center", v)
     }
-    fn get_ndof_navigation_mode(&self) -> PyResult<PreferencesInputNdofNavigationMode> {
+    pub fn get_ndof_navigation_mode(&self) -> PyResult<PreferencesInputNdofNavigationMode> {
         let x = self.bound().getattr("ndof_navigation_mode")?;
         x.extract()
     }
-    fn set_ndof_navigation_mode(&self, v: PreferencesInputNdofNavigationMode) -> PyResult<()> {
+    pub fn set_ndof_navigation_mode(&self, v: PreferencesInputNdofNavigationMode) -> PyResult<()> {
         self.bound().setattr("ndof_navigation_mode", v)
     }
-    fn get_ndof_lock_horizon(&self) -> PyResult<bool> {
+    pub fn get_ndof_lock_horizon(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_lock_horizon")?;
         x.extract()
     }
-    fn set_ndof_lock_horizon(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_lock_horizon(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_lock_horizon", v)
     }
-    fn get_ndof_fly_speed_auto(&self) -> PyResult<bool> {
+    pub fn get_ndof_fly_speed_auto(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_fly_speed_auto")?;
         x.extract()
     }
-    fn set_ndof_fly_speed_auto(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_fly_speed_auto(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_fly_speed_auto", v)
     }
-    fn get_ndof_orbit_center_auto(&self) -> PyResult<bool> {
+    pub fn get_ndof_orbit_center_auto(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_orbit_center_auto")?;
         x.extract()
     }
-    fn set_ndof_orbit_center_auto(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_orbit_center_auto(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_orbit_center_auto", v)
     }
-    fn get_ndof_orbit_center_selected(&self) -> PyResult<bool> {
+    pub fn get_ndof_orbit_center_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_orbit_center_selected")?;
         x.extract()
     }
-    fn set_ndof_orbit_center_selected(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_orbit_center_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_orbit_center_selected", v)
     }
-    fn get_ndof_rotx_invert_axis(&self) -> PyResult<bool> {
+    pub fn get_ndof_rotx_invert_axis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_rotx_invert_axis")?;
         x.extract()
     }
-    fn set_ndof_rotx_invert_axis(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_rotx_invert_axis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_rotx_invert_axis", v)
     }
-    fn get_ndof_roty_invert_axis(&self) -> PyResult<bool> {
+    pub fn get_ndof_roty_invert_axis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_roty_invert_axis")?;
         x.extract()
     }
-    fn set_ndof_roty_invert_axis(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_roty_invert_axis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_roty_invert_axis", v)
     }
-    fn get_ndof_rotz_invert_axis(&self) -> PyResult<bool> {
+    pub fn get_ndof_rotz_invert_axis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_rotz_invert_axis")?;
         x.extract()
     }
-    fn set_ndof_rotz_invert_axis(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_rotz_invert_axis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_rotz_invert_axis", v)
     }
-    fn get_ndof_panx_invert_axis(&self) -> PyResult<bool> {
+    pub fn get_ndof_panx_invert_axis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_panx_invert_axis")?;
         x.extract()
     }
-    fn set_ndof_panx_invert_axis(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_panx_invert_axis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_panx_invert_axis", v)
     }
-    fn get_ndof_pany_invert_axis(&self) -> PyResult<bool> {
+    pub fn get_ndof_pany_invert_axis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_pany_invert_axis")?;
         x.extract()
     }
-    fn set_ndof_pany_invert_axis(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_pany_invert_axis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_pany_invert_axis", v)
     }
-    fn get_ndof_panz_invert_axis(&self) -> PyResult<bool> {
+    pub fn get_ndof_panz_invert_axis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_panz_invert_axis")?;
         x.extract()
     }
-    fn set_ndof_panz_invert_axis(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_panz_invert_axis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_panz_invert_axis", v)
     }
-    fn get_ndof_fly_helicopter(&self) -> PyResult<bool> {
+    pub fn get_ndof_fly_helicopter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_fly_helicopter")?;
         x.extract()
     }
-    fn set_ndof_fly_helicopter(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_fly_helicopter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_fly_helicopter", v)
     }
-    fn get_ndof_lock_camera_pan_zoom(&self) -> PyResult<bool> {
+    pub fn get_ndof_lock_camera_pan_zoom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ndof_lock_camera_pan_zoom")?;
         x.extract()
     }
-    fn set_ndof_lock_camera_pan_zoom(&self, v: bool) -> PyResult<()> {
+    pub fn set_ndof_lock_camera_pan_zoom(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ndof_lock_camera_pan_zoom", v)
     }
-    fn get_mouse_double_click_time(&self) -> PyResult<i64> {
+    pub fn get_mouse_double_click_time(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_double_click_time")?;
         x.extract()
     }
-    fn set_mouse_double_click_time(&self, v: i64) -> PyResult<()> {
+    pub fn set_mouse_double_click_time(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("mouse_double_click_time", v)
     }
-    fn get_use_mouse_emulate_3_button(&self) -> PyResult<bool> {
+    pub fn get_use_mouse_emulate_3_button(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mouse_emulate_3_button")?;
         x.extract()
     }
-    fn set_use_mouse_emulate_3_button(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mouse_emulate_3_button(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mouse_emulate_3_button", v)
     }
-    fn get_mouse_emulate_3_button_modifier(&self) -> PyResult<PreferencesInputMouseEmulate3ButtonModifier> {
+    pub fn get_mouse_emulate_3_button_modifier(&self) -> PyResult<PreferencesInputMouseEmulate3ButtonModifier> {
         let x = self.bound().getattr("mouse_emulate_3_button_modifier")?;
         x.extract()
     }
-    fn set_mouse_emulate_3_button_modifier(&self, v: PreferencesInputMouseEmulate3ButtonModifier) -> PyResult<()> {
+    pub fn set_mouse_emulate_3_button_modifier(&self, v: PreferencesInputMouseEmulate3ButtonModifier) -> PyResult<()> {
         self.bound().setattr("mouse_emulate_3_button_modifier", v)
     }
-    fn get_use_emulate_numpad(&self) -> PyResult<bool> {
+    pub fn get_use_emulate_numpad(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_emulate_numpad")?;
         x.extract()
     }
-    fn set_use_emulate_numpad(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_emulate_numpad(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_emulate_numpad", v)
     }
-    fn get_invert_zoom_wheel(&self) -> PyResult<bool> {
+    pub fn get_invert_zoom_wheel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_zoom_wheel")?;
         x.extract()
     }
-    fn set_invert_zoom_wheel(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_zoom_wheel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_zoom_wheel", v)
     }
-    fn get_touchpad_scroll_direction(&self) -> PyResult<PreferencesInputTouchpadScrollDirection> {
+    pub fn get_touchpad_scroll_direction(&self) -> PyResult<PreferencesInputTouchpadScrollDirection> {
         let x = self.bound().getattr("touchpad_scroll_direction")?;
         x.extract()
     }
-    fn set_touchpad_scroll_direction(&self, v: PreferencesInputTouchpadScrollDirection) -> PyResult<()> {
+    pub fn set_touchpad_scroll_direction(&self, v: PreferencesInputTouchpadScrollDirection) -> PyResult<()> {
         self.bound().setattr("touchpad_scroll_direction", v)
     }
 }

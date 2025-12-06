@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for LocRotScale<'py> {
     }
 }
 impl<'py> IsKeyingSetInfo<'py> for LocRotScale<'py> {}
-impl<'py> IsLocRotScale<'py> for LocRotScale<'py> {}
 impl<'py> LocRotScale<'py> {
-}
-pub trait IsLocRotScale<'py>: IsKeyingSetInfo<'py> {
 }

@@ -45,29 +45,26 @@ impl<'py> IntoPyObject<'py> for PreferencesApps<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPreferencesApps<'py> for PreferencesApps<'py> {}
 impl<'py> PreferencesApps<'py> {
-}
-pub trait IsPreferencesApps<'py>: BpyStruct<'py> {
-    fn get_show_corner_split(&self) -> PyResult<bool> {
+    pub fn get_show_corner_split(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_corner_split")?;
         x.extract()
     }
-    fn set_show_corner_split(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_corner_split(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_corner_split", v)
     }
-    fn get_show_edge_resize(&self) -> PyResult<bool> {
+    pub fn get_show_edge_resize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_edge_resize")?;
         x.extract()
     }
-    fn set_show_edge_resize(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_edge_resize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_edge_resize", v)
     }
-    fn get_show_regions_visibility_toggle(&self) -> PyResult<bool> {
+    pub fn get_show_regions_visibility_toggle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_regions_visibility_toggle")?;
         x.extract()
     }
-    fn set_show_regions_visibility_toggle(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_regions_visibility_toggle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_regions_visibility_toggle", v)
     }
 }

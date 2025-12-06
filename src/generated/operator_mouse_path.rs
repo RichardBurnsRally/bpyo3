@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for OperatorMousePath<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for OperatorMousePath<'py> {}
-impl<'py> IsOperatorMousePath<'py> for OperatorMousePath<'py> {}
 impl<'py> OperatorMousePath<'py> {
-}
-pub trait IsOperatorMousePath<'py>: IsPropertyGroup<'py> {
-    fn get_loc(&self) -> PyResult<[f32; 2]> {
+    pub fn get_loc(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("loc")?;
         x.extract()
     }
-    fn set_loc(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_loc(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("loc", v)
     }
-    fn get_time(&self) -> PyResult<f32> {
+    pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;
         x.extract()
     }
-    fn set_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time", v)
     }
 }

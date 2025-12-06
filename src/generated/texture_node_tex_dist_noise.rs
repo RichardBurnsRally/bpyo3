@@ -48,8 +48,5 @@ impl<'py> IntoPyObject<'py> for TextureNodeTexDistNoise<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeTexDistNoise<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeTexDistNoise<'py> {}
 impl<'py> IsNode<'py> for TextureNodeTexDistNoise<'py> {}
-impl<'py> IsTextureNodeTexDistNoise<'py> for TextureNodeTexDistNoise<'py> {}
 impl<'py> TextureNodeTexDistNoise<'py> {
-}
-pub trait IsTextureNodeTexDistNoise<'py>: IsTextureNode<'py> {
 }

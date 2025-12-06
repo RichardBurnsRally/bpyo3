@@ -46,74 +46,71 @@ impl<'py> IntoPyObject<'py> for SpaceNLA<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpaceNLA<'py> {}
-impl<'py> IsSpaceNLA<'py> for SpaceNLA<'py> {}
 impl<'py> SpaceNLA<'py> {
-}
-pub trait IsSpaceNLA<'py>: IsSpace<'py> {
-    fn get_show_region_footer(&self) -> PyResult<bool> {
+    pub fn get_show_region_footer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_footer")?;
         x.extract()
     }
-    fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_footer", v)
     }
-    fn get_show_region_channels(&self) -> PyResult<bool> {
+    pub fn get_show_region_channels(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_channels")?;
         x.extract()
     }
-    fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_channels", v)
     }
-    fn get_show_region_ui(&self) -> PyResult<bool> {
+    pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()
     }
-    fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
-    fn get_show_region_hud(&self) -> PyResult<bool> {
+    pub fn get_show_region_hud(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_hud")?;
         x.extract()
     }
-    fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_hud", v)
     }
-    fn get_show_seconds(&self) -> PyResult<bool> {
+    pub fn get_show_seconds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_seconds")?;
         x.extract()
     }
-    fn set_show_seconds(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_seconds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_seconds", v)
     }
-    fn get_show_strip_curves(&self) -> PyResult<bool> {
+    pub fn get_show_strip_curves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_curves")?;
         x.extract()
     }
-    fn set_show_strip_curves(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_strip_curves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_curves", v)
     }
-    fn get_show_local_markers(&self) -> PyResult<bool> {
+    pub fn get_show_local_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_local_markers")?;
         x.extract()
     }
-    fn set_show_local_markers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_local_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_local_markers", v)
     }
-    fn get_show_markers(&self) -> PyResult<bool> {
+    pub fn get_show_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_markers")?;
         x.extract()
     }
-    fn set_show_markers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_markers", v)
     }
-    fn get_use_realtime_update(&self) -> PyResult<bool> {
+    pub fn get_use_realtime_update(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_realtime_update")?;
         x.extract()
     }
-    fn set_use_realtime_update(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_realtime_update(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_realtime_update", v)
     }
-    fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
+    pub fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
         let x = self.bound().getattr("dopesheet")?;
         x.extract()
     }

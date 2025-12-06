@@ -45,26 +45,23 @@ impl<'py> IntoPyObject<'py> for ThemeFileBrowser<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeFileBrowser<'py> for ThemeFileBrowser<'py> {}
 impl<'py> ThemeFileBrowser<'py> {
-}
-pub trait IsThemeFileBrowser<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_selected_file(&self) -> PyResult<[f32; 3]> {
+    pub fn get_selected_file(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("selected_file")?;
         x.extract()
     }
-    fn set_selected_file(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_selected_file(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("selected_file", v)
     }
-    fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
+    pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("row_alternate")?;
         x.extract()
     }
-    fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("row_alternate", v)
     }
 }

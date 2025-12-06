@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeAttributeDomainSize<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeAttributeDomainSize<'py> {}
-impl<'py> IsGeometryNodeAttributeDomainSize<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> GeometryNodeAttributeDomainSize<'py> {
-}
-pub trait IsGeometryNodeAttributeDomainSize<'py>: IsGeometryNode<'py> {
-    fn get_component(&self) -> PyResult<GeometryComponentTypeItems> {
+    pub fn get_component(&self) -> PyResult<GeometryComponentTypeItems> {
         let x = self.bound().getattr("component")?;
         x.extract()
     }
-    fn set_component(&self, v: GeometryComponentTypeItems) -> PyResult<()> {
+    pub fn set_component(&self, v: GeometryComponentTypeItems) -> PyResult<()> {
         self.bound().setattr("component", v)
     }
 }

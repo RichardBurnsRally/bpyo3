@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ActionChannelbagGroups<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionChannelbagGroups<'py> for ActionChannelbagGroups<'py> {}
 impl<'py> ActionChannelbagGroups<'py> {
-}
-pub trait IsActionChannelbagGroups<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(ActionGroup<'py>)>
@@ -61,7 +58,7 @@ pub trait IsActionChannelbagGroups<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         action_group: &ActionGroup<'py>,
     ) -> PyResult<()>

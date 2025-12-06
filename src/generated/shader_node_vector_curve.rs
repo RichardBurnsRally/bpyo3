@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for ShaderNodeVectorCurve<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeVectorCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVectorCurve<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorCurve<'py> {}
-impl<'py> IsShaderNodeVectorCurve<'py> for ShaderNodeVectorCurve<'py> {}
 impl<'py> ShaderNodeVectorCurve<'py> {
-}
-pub trait IsShaderNodeVectorCurve<'py>: IsShaderNode<'py> {
-    fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }

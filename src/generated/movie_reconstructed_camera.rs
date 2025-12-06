@@ -101,19 +101,16 @@ impl<'py> IntoPyObject<'py> for MovieReconstructedCamera<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieReconstructedCamera<'py> for MovieReconstructedCamera<'py> {}
 impl<'py> MovieReconstructedCamera<'py> {
-}
-pub trait IsMovieReconstructedCamera<'py>: BpyStruct<'py> {
-    fn get_frame(&self) -> PyResult<i64> {
+    pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
-    fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix")?;
         x.extract()
     }
-    fn get_average_error(&self) -> PyResult<f32> {
+    pub fn get_average_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("average_error")?;
         x.extract()
     }

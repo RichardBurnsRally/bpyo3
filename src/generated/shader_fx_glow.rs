@@ -46,78 +46,75 @@ impl<'py> IntoPyObject<'py> for ShaderFxGlow<'py> {
     }
 }
 impl<'py> IsShaderFx<'py> for ShaderFxGlow<'py> {}
-impl<'py> IsShaderFxGlow<'py> for ShaderFxGlow<'py> {}
 impl<'py> ShaderFxGlow<'py> {
-}
-pub trait IsShaderFxGlow<'py>: IsShaderFx<'py> {
-    fn get_glow_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_glow_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("glow_color")?;
         x.extract()
     }
-    fn set_glow_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_glow_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("glow_color", v)
     }
-    fn get_opacity(&self) -> PyResult<f32> {
+    pub fn get_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("opacity")?;
         x.extract()
     }
-    fn set_opacity(&self, v: f32) -> PyResult<()> {
+    pub fn set_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("opacity", v)
     }
-    fn get_select_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_select_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("select_color")?;
         x.extract()
     }
-    fn set_select_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_select_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("select_color", v)
     }
-    fn get_mode(&self) -> PyResult<ShaderFxGlowMode> {
+    pub fn get_mode(&self) -> PyResult<ShaderFxGlowMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: ShaderFxGlowMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: ShaderFxGlowMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_threshold(&self) -> PyResult<f32> {
+    pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
-    fn set_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
-    fn get_size(&self) -> PyResult<[f32; 2]> {
+    pub fn get_size(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_size(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
-    fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
-    fn get_use_glow_under(&self) -> PyResult<bool> {
+    pub fn get_use_glow_under(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_glow_under")?;
         x.extract()
     }
-    fn set_use_glow_under(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_glow_under(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_glow_under", v)
     }
-    fn get_rotation(&self) -> PyResult<f32> {
+    pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: f32) -> PyResult<()> {
+    pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_blend_mode(&self) -> PyResult<ShaderFxGlowBlendMode> {
+    pub fn get_blend_mode(&self) -> PyResult<ShaderFxGlowBlendMode> {
         let x = self.bound().getattr("blend_mode")?;
         x.extract()
     }
-    fn set_blend_mode(&self, v: ShaderFxGlowBlendMode) -> PyResult<()> {
+    pub fn set_blend_mode(&self, v: ShaderFxGlowBlendMode) -> PyResult<()> {
         self.bound().setattr("blend_mode", v)
     }
 }

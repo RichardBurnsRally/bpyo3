@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for ObjectLightLinking<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsObjectLightLinking<'py> for ObjectLightLinking<'py> {}
 impl<'py> ObjectLightLinking<'py> {
-}
-pub trait IsObjectLightLinking<'py>: BpyStruct<'py> {
-    fn get_receiver_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_receiver_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("receiver_collection")?;
         x.extract()
     }
-    fn set_receiver_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_receiver_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("receiver_collection", v)
     }
-    fn get_blocker_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_blocker_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("blocker_collection")?;
         x.extract()
     }
-    fn set_blocker_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_blocker_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("blocker_collection", v)
     }
 }

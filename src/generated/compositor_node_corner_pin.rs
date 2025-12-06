@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeCornerPin<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeCornerPin<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeCornerPin<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeCornerPin<'py> {}
-impl<'py> IsCompositorNodeCornerPin<'py> for CompositorNodeCornerPin<'py> {}
 impl<'py> CompositorNodeCornerPin<'py> {
-}
-pub trait IsCompositorNodeCornerPin<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

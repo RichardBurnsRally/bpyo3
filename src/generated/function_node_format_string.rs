@@ -48,20 +48,17 @@ impl<'py> IntoPyObject<'py> for FunctionNodeFormatString<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeFormatString<'py> {}
-impl<'py> IsFunctionNodeFormatString<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> FunctionNodeFormatString<'py> {
-}
-pub trait IsFunctionNodeFormatString<'py>: IsFunctionNode<'py> {
-    fn get_format_items(&self) -> PyResult<NodeFunctionFormatStringItems<'py>> {
+    pub fn get_format_items(&self) -> PyResult<NodeFunctionFormatStringItems<'py>> {
         let x = self.bound().getattr("format_items")?;
         x.extract()
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
 }

@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeCurveQuadraticBezier<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveQuadraticBezier<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveQuadraticBezier<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveQuadraticBezier<'py> {}
-impl<'py> IsGeometryNodeCurveQuadraticBezier<'py> for GeometryNodeCurveQuadraticBezier<'py> {}
 impl<'py> GeometryNodeCurveQuadraticBezier<'py> {
-}
-pub trait IsGeometryNodeCurveQuadraticBezier<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCurveQuadraticBezierInputNodeSocketIntUnsigned {

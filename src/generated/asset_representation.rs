@@ -45,31 +45,28 @@ impl<'py> IntoPyObject<'py> for AssetRepresentation<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAssetRepresentation<'py> for AssetRepresentation<'py> {}
 impl<'py> AssetRepresentation<'py> {
-}
-pub trait IsAssetRepresentation<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_metadata(&self) -> PyResult<AssetMetaData<'py>> {
+    pub fn get_metadata(&self) -> PyResult<AssetMetaData<'py>> {
         let x = self.bound().getattr("metadata")?;
         x.extract()
     }
-    fn get_id_type(&self) -> PyResult<IdTypeItems> {
+    pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
         let x = self.bound().getattr("id_type")?;
         x.extract()
     }
-    fn get_local_id(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_local_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("local_id")?;
         x.extract()
     }
-    fn get_full_library_path(&self) -> PyResult<String> {
+    pub fn get_full_library_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("full_library_path")?;
         x.extract()
     }
-    fn get_full_path(&self) -> PyResult<String> {
+    pub fn get_full_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("full_path")?;
         x.extract()
     }

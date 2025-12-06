@@ -46,64 +46,61 @@ impl<'py> IntoPyObject<'py> for VolumeToMeshModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for VolumeToMeshModifier<'py> {}
-impl<'py> IsVolumeToMeshModifier<'py> for VolumeToMeshModifier<'py> {}
 impl<'py> VolumeToMeshModifier<'py> {
-}
-pub trait IsVolumeToMeshModifier<'py>: IsModifier<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_threshold(&self) -> PyResult<f32> {
+    pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
-    fn set_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
-    fn get_adaptivity(&self) -> PyResult<f32> {
+    pub fn get_adaptivity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("adaptivity")?;
         x.extract()
     }
-    fn set_adaptivity(&self, v: f32) -> PyResult<()> {
+    pub fn set_adaptivity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("adaptivity", v)
     }
-    fn get_use_smooth_shade(&self) -> PyResult<bool> {
+    pub fn get_use_smooth_shade(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth_shade")?;
         x.extract()
     }
-    fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth_shade", v)
     }
-    fn get_grid_name(&self) -> PyResult<String> {
+    pub fn get_grid_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("grid_name")?;
         x.extract()
     }
-    fn set_grid_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_grid_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("grid_name", v)
     }
-    fn get_resolution_mode(&self) -> PyResult<VolumeToMeshModifierResolutionMode> {
+    pub fn get_resolution_mode(&self) -> PyResult<VolumeToMeshModifierResolutionMode> {
         let x = self.bound().getattr("resolution_mode")?;
         x.extract()
     }
-    fn set_resolution_mode(&self, v: VolumeToMeshModifierResolutionMode) -> PyResult<()> {
+    pub fn set_resolution_mode(&self, v: VolumeToMeshModifierResolutionMode) -> PyResult<()> {
         self.bound().setattr("resolution_mode", v)
     }
-    fn get_voxel_size(&self) -> PyResult<f32> {
+    pub fn get_voxel_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("voxel_size")?;
         x.extract()
     }
-    fn set_voxel_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_voxel_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("voxel_size", v)
     }
-    fn get_voxel_amount(&self) -> PyResult<i64> {
+    pub fn get_voxel_amount(&self) -> PyResult<i64> {
         let x = self.bound().getattr("voxel_amount")?;
         x.extract()
     }
-    fn set_voxel_amount(&self, v: i64) -> PyResult<()> {
+    pub fn set_voxel_amount(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("voxel_amount", v)
     }
 }

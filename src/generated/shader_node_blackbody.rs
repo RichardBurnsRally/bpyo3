@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBlackbody<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBlackbody<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBlackbody<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBlackbody<'py> {}
-impl<'py> IsShaderNodeBlackbody<'py> for ShaderNodeBlackbody<'py> {}
 impl<'py> ShaderNodeBlackbody<'py> {
-}
-pub trait IsShaderNodeBlackbody<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeBlackbodyInputNodeSocketFloatColorTemperature {

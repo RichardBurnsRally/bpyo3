@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeInputBool<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeInputBool<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeInputBool<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputBool<'py> {}
-impl<'py> IsFunctionNodeInputBool<'py> for FunctionNodeInputBool<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputBool<'py> {}
 impl<'py> FunctionNodeInputBool<'py> {
-}
-pub trait IsFunctionNodeInputBool<'py>: IsFunctionNode<'py> {
-    fn get_boolean(&self) -> PyResult<bool> {
+    pub fn get_boolean(&self) -> PyResult<bool> {
         let x = self.bound().getattr("boolean")?;
         x.extract()
     }
-    fn set_boolean(&self, v: bool) -> PyResult<()> {
+    pub fn set_boolean(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("boolean", v)
     }
 }

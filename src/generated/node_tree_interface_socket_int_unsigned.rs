@@ -47,39 +47,36 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketIntUnsigned<'py> {
 }
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketIntUnsigned<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketIntUnsigned<'py> {}
-impl<'py> IsNodeTreeInterfaceSocketIntUnsigned<'py> for NodeTreeInterfaceSocketIntUnsigned<'py> {}
 impl<'py> NodeTreeInterfaceSocketIntUnsigned<'py> {
-}
-pub trait IsNodeTreeInterfaceSocketIntUnsigned<'py>: IsNodeTreeInterfaceSocket<'py> {
-    fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;
         x.extract()
     }
-    fn set_subtype(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
+    pub fn set_subtype(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("subtype", v)
     }
-    fn get_default_value(&self) -> PyResult<i64> {
+    pub fn get_default_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_value(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
-    fn get_min_value(&self) -> PyResult<i64> {
+    pub fn get_min_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("min_value")?;
         x.extract()
     }
-    fn set_min_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_value(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("min_value", v)
     }
-    fn get_max_value(&self) -> PyResult<i64> {
+    pub fn get_max_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_value")?;
         x.extract()
     }
-    fn set_max_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_value(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("max_value", v)
     }
-    fn draw(
+    pub fn draw(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
@@ -93,7 +90,7 @@ pub trait IsNodeTreeInterfaceSocketIntUnsigned<'py>: IsNodeTreeInterfaceSocket<'
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn init_socket<T0, T1>(
+    pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,
@@ -114,7 +111,7 @@ pub trait IsNodeTreeInterfaceSocketIntUnsigned<'py>: IsNodeTreeInterfaceSocket<'
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
-    fn from_socket<T0, T1>(
+    pub fn from_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,

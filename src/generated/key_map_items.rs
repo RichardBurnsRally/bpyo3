@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for KeyMapItems<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyMapItems<'py> for KeyMapItems<'py> {}
 impl<'py> KeyMapItems<'py> {
-}
-pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         idname: &str,
         type_: EventTypeItems,
@@ -106,7 +103,7 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn new_modal(
+    pub fn new_modal(
         &self,
         propvalue: &str,
         type_: EventTypeItems,
@@ -159,7 +156,7 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_modal", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn new_from_item(
+    pub fn new_from_item(
         &self,
         item: &KeyMapItem<'py>,
         head: Option<bool>,
@@ -176,7 +173,7 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_from_item", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         item: &KeyMapItem<'py>,
     ) -> PyResult<()>
@@ -188,7 +185,7 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn from_id(
+    pub fn from_id(
         &self,
         id: i64,
     ) -> PyResult<(KeyMapItem<'py>)>
@@ -200,7 +197,7 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("from_id", args, None)?;
         Ok(result.extract()?)
     }
-    fn find_from_operator(
+    pub fn find_from_operator(
         &self,
         idname: &str,
         properties: Option<&OperatorProperties<'py>>,
@@ -225,7 +222,7 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("find_from_operator", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn find_match(
+    pub fn find_match(
         &self,
         keymap: &KeyMap<'py>,
         item: &KeyMapItem<'py>,
@@ -239,7 +236,7 @@ pub trait IsKeyMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("find_match", args, None)?;
         Ok(result.extract()?)
     }
-    fn match_event(
+    pub fn match_event(
         &self,
         event: &Event<'py>,
     ) -> PyResult<(KeyMapItem<'py>)>

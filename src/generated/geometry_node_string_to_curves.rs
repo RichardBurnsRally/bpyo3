@@ -48,43 +48,40 @@ impl<'py> IntoPyObject<'py> for GeometryNodeStringToCurves<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeStringToCurves<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeStringToCurves<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeStringToCurves<'py> {}
-impl<'py> IsGeometryNodeStringToCurves<'py> for GeometryNodeStringToCurves<'py> {}
 impl<'py> GeometryNodeStringToCurves<'py> {
-}
-pub trait IsGeometryNodeStringToCurves<'py>: IsGeometryNode<'py> {
-    fn get_font(&self) -> PyResult<Option<VectorFont<'py>>> {
+    pub fn get_font(&self) -> PyResult<Option<VectorFont<'py>>> {
         let x = self.bound().getattr("font")?;
         x.extract()
     }
-    fn set_font(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
+    pub fn set_font(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
         self.bound().setattr("font", v)
     }
-    fn get_overflow(&self) -> PyResult<GeometryNodeStringToCurvesOverflow> {
+    pub fn get_overflow(&self) -> PyResult<GeometryNodeStringToCurvesOverflow> {
         let x = self.bound().getattr("overflow")?;
         x.extract()
     }
-    fn set_overflow(&self, v: GeometryNodeStringToCurvesOverflow) -> PyResult<()> {
+    pub fn set_overflow(&self, v: GeometryNodeStringToCurvesOverflow) -> PyResult<()> {
         self.bound().setattr("overflow", v)
     }
-    fn get_align_x(&self) -> PyResult<GeometryNodeStringToCurvesAlignX> {
+    pub fn get_align_x(&self) -> PyResult<GeometryNodeStringToCurvesAlignX> {
         let x = self.bound().getattr("align_x")?;
         x.extract()
     }
-    fn set_align_x(&self, v: GeometryNodeStringToCurvesAlignX) -> PyResult<()> {
+    pub fn set_align_x(&self, v: GeometryNodeStringToCurvesAlignX) -> PyResult<()> {
         self.bound().setattr("align_x", v)
     }
-    fn get_align_y(&self) -> PyResult<GeometryNodeStringToCurvesAlignY> {
+    pub fn get_align_y(&self) -> PyResult<GeometryNodeStringToCurvesAlignY> {
         let x = self.bound().getattr("align_y")?;
         x.extract()
     }
-    fn set_align_y(&self, v: GeometryNodeStringToCurvesAlignY) -> PyResult<()> {
+    pub fn set_align_y(&self, v: GeometryNodeStringToCurvesAlignY) -> PyResult<()> {
         self.bound().setattr("align_y", v)
     }
-    fn get_pivot_mode(&self) -> PyResult<GeometryNodeStringToCurvesPivotMode> {
+    pub fn get_pivot_mode(&self) -> PyResult<GeometryNodeStringToCurvesPivotMode> {
         let x = self.bound().getattr("pivot_mode")?;
         x.extract()
     }
-    fn set_pivot_mode(&self, v: GeometryNodeStringToCurvesPivotMode) -> PyResult<()> {
+    pub fn set_pivot_mode(&self, v: GeometryNodeStringToCurvesPivotMode) -> PyResult<()> {
         self.bound().setattr("pivot_mode", v)
     }
 }

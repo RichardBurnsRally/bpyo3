@@ -126,29 +126,26 @@ impl<'py> IntoPyObject<'py> for MeshSkinVertex<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshSkinVertex<'py> for MeshSkinVertex<'py> {}
 impl<'py> MeshSkinVertex<'py> {
-}
-pub trait IsMeshSkinVertex<'py>: BpyStruct<'py> {
-    fn get_radius(&self) -> PyResult<[f32; 2]> {
+    pub fn get_radius(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
-    fn set_radius(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_radius(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
-    fn get_use_root(&self) -> PyResult<bool> {
+    pub fn get_use_root(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_root")?;
         x.extract()
     }
-    fn set_use_root(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_root(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_root", v)
     }
-    fn get_use_loose(&self) -> PyResult<bool> {
+    pub fn get_use_loose(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_loose")?;
         x.extract()
     }
-    fn set_use_loose(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_loose(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_loose", v)
     }
 }

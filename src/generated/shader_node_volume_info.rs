@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeVolumeInfo<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeVolumeInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVolumeInfo<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVolumeInfo<'py> {}
-impl<'py> IsShaderNodeVolumeInfo<'py> for ShaderNodeVolumeInfo<'py> {}
 impl<'py> ShaderNodeVolumeInfo<'py> {
-}
-pub trait IsShaderNodeVolumeInfo<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeVolumeInfoOutputNodeSocketColor {

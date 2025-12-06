@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for ObjectDisplay<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsObjectDisplay<'py> for ObjectDisplay<'py> {}
 impl<'py> ObjectDisplay<'py> {
-}
-pub trait IsObjectDisplay<'py>: BpyStruct<'py> {
-    fn get_show_shadows(&self) -> PyResult<bool> {
+    pub fn get_show_shadows(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_shadows")?;
         x.extract()
     }
-    fn set_show_shadows(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_shadows(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_shadows", v)
     }
 }

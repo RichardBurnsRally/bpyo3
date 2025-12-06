@@ -45,89 +45,86 @@ impl<'py> IntoPyObject<'py> for ThemeInfo<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeInfo<'py> for ThemeInfo<'py> {}
 impl<'py> ThemeInfo<'py> {
-}
-pub trait IsThemeInfo<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_info_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_info_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_selected")?;
         x.extract()
     }
-    fn set_info_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_info_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_selected", v)
     }
-    fn get_info_selected_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_info_selected_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_selected_text")?;
         x.extract()
     }
-    fn set_info_selected_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_info_selected_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_selected_text", v)
     }
-    fn get_info_error_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_info_error_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_error_text")?;
         x.extract()
     }
-    fn set_info_error_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_info_error_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_error_text", v)
     }
-    fn get_info_warning_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_info_warning_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_warning_text")?;
         x.extract()
     }
-    fn set_info_warning_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_info_warning_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_warning_text", v)
     }
-    fn get_info_info_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_info_info_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_info_text")?;
         x.extract()
     }
-    fn set_info_info_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_info_info_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_info_text", v)
     }
-    fn get_info_debug(&self) -> PyResult<[f32; 4]> {
+    pub fn get_info_debug(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("info_debug")?;
         x.extract()
     }
-    fn set_info_debug(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_info_debug(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("info_debug", v)
     }
-    fn get_info_debug_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_info_debug_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_debug_text")?;
         x.extract()
     }
-    fn set_info_debug_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_info_debug_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_debug_text", v)
     }
-    fn get_info_property(&self) -> PyResult<[f32; 4]> {
+    pub fn get_info_property(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("info_property")?;
         x.extract()
     }
-    fn set_info_property(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_info_property(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("info_property", v)
     }
-    fn get_info_property_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_info_property_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_property_text")?;
         x.extract()
     }
-    fn set_info_property_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_info_property_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_property_text", v)
     }
-    fn get_info_operator(&self) -> PyResult<[f32; 4]> {
+    pub fn get_info_operator(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("info_operator")?;
         x.extract()
     }
-    fn set_info_operator(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_info_operator(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("info_operator", v)
     }
-    fn get_info_operator_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_info_operator_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_operator_text")?;
         x.extract()
     }
-    fn set_info_operator_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_info_operator_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_operator_text", v)
     }
 }

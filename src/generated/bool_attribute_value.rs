@@ -96,15 +96,12 @@ impl<'py> IntoPyObject<'py> for BoolAttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBoolAttributeValue<'py> for BoolAttributeValue<'py> {}
 impl<'py> BoolAttributeValue<'py> {
-}
-pub trait IsBoolAttributeValue<'py>: BpyStruct<'py> {
-    fn get_value(&self) -> PyResult<bool> {
+    pub fn get_value(&self) -> PyResult<bool> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: bool) -> PyResult<()> {
+    pub fn set_value(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

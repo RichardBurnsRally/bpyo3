@@ -86,26 +86,23 @@ impl<'py> IntoPyObject<'py> for KeyConfig<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyConfig<'py> for KeyConfig<'py> {}
 impl<'py> KeyConfig<'py> {
-}
-pub trait IsKeyConfig<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_keymaps(&self) -> PyResult<KeyMaps<'py>> {
+    pub fn get_keymaps(&self) -> PyResult<KeyMaps<'py>> {
         let x = self.bound().getattr("keymaps")?;
         x.extract()
     }
-    fn get_is_user_defined(&self) -> PyResult<bool> {
+    pub fn get_is_user_defined(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_user_defined")?;
         x.extract()
     }
-    fn get_preferences(&self) -> PyResult<KeyConfigPreferences<'py>> {
+    pub fn get_preferences(&self) -> PyResult<KeyConfigPreferences<'py>> {
         let x = self.bound().getattr("preferences")?;
         x.extract()
     }

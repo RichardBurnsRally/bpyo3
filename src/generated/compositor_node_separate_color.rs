@@ -48,25 +48,22 @@ impl<'py> IntoPyObject<'py> for CompositorNodeSeparateColor<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeSeparateColor<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeSeparateColor<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeSeparateColor<'py> {}
-impl<'py> IsCompositorNodeSeparateColor<'py> for CompositorNodeSeparateColor<'py> {}
 impl<'py> CompositorNodeSeparateColor<'py> {
-}
-pub trait IsCompositorNodeSeparateColor<'py>: IsCompositorNode<'py> {
-    fn get_mode(&self) -> PyResult<CompositorNodeSeparateColorMode> {
+    pub fn get_mode(&self) -> PyResult<CompositorNodeSeparateColorMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: CompositorNodeSeparateColorMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: CompositorNodeSeparateColorMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_ycc_mode(&self) -> PyResult<CompositorNodeSeparateColorYccMode> {
+    pub fn get_ycc_mode(&self) -> PyResult<CompositorNodeSeparateColorYccMode> {
         let x = self.bound().getattr("ycc_mode")?;
         x.extract()
     }
-    fn set_ycc_mode(&self, v: CompositorNodeSeparateColorYccMode) -> PyResult<()> {
+    pub fn set_ycc_mode(&self, v: CompositorNodeSeparateColorYccMode) -> PyResult<()> {
         self.bound().setattr("ycc_mode", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

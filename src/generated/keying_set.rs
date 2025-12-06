@@ -145,72 +145,69 @@ impl<'py> IntoPyObject<'py> for KeyingSet<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyingSet<'py> for KeyingSet<'py> {}
 impl<'py> KeyingSet<'py> {
-}
-pub trait IsKeyingSet<'py>: BpyStruct<'py> {
-    fn get_bl_idname(&self) -> PyResult<String> {
+    pub fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;
         x.extract()
     }
-    fn set_bl_idname(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_idname", v)
     }
-    fn get_bl_label(&self) -> PyResult<String> {
+    pub fn get_bl_label(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_label")?;
         x.extract()
     }
-    fn set_bl_label(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_label(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_label", v)
     }
-    fn get_bl_description(&self) -> PyResult<String> {
+    pub fn get_bl_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_description")?;
         x.extract()
     }
-    fn set_bl_description(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_description(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_description", v)
     }
-    fn get_type_info(&self) -> PyResult<SomeKeyingSetInfo<'py>> {
+    pub fn get_type_info(&self) -> PyResult<SomeKeyingSetInfo<'py>> {
         let x = self.bound().getattr("type_info")?;
         x.extract()
     }
-    fn get_paths(&self) -> PyResult<KeyingSetPaths<'py>> {
+    pub fn get_paths(&self) -> PyResult<KeyingSetPaths<'py>> {
         let x = self.bound().getattr("paths")?;
         x.extract()
     }
-    fn get_is_path_absolute(&self) -> PyResult<bool> {
+    pub fn get_is_path_absolute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_path_absolute")?;
         x.extract()
     }
-    fn get_use_insertkey_override_needed(&self) -> PyResult<bool> {
+    pub fn get_use_insertkey_override_needed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_override_needed")?;
         x.extract()
     }
-    fn set_use_insertkey_override_needed(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_insertkey_override_needed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_override_needed", v)
     }
-    fn get_use_insertkey_override_visual(&self) -> PyResult<bool> {
+    pub fn get_use_insertkey_override_visual(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_override_visual")?;
         x.extract()
     }
-    fn set_use_insertkey_override_visual(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_insertkey_override_visual(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_override_visual", v)
     }
-    fn get_use_insertkey_needed(&self) -> PyResult<bool> {
+    pub fn get_use_insertkey_needed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_needed")?;
         x.extract()
     }
-    fn set_use_insertkey_needed(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_insertkey_needed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_needed", v)
     }
-    fn get_use_insertkey_visual(&self) -> PyResult<bool> {
+    pub fn get_use_insertkey_visual(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_visual")?;
         x.extract()
     }
-    fn set_use_insertkey_visual(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_insertkey_visual(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_visual", v)
     }
-    fn refresh(
+    pub fn refresh(
         &self,
     ) -> PyResult<()>
     {

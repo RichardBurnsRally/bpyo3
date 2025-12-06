@@ -48,107 +48,104 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexSky<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexSky<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexSky<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexSky<'py> {}
-impl<'py> IsShaderNodeTexSky<'py> for ShaderNodeTexSky<'py> {}
 impl<'py> ShaderNodeTexSky<'py> {
-}
-pub trait IsShaderNodeTexSky<'py>: IsShaderNode<'py> {
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }
-    fn get_sky_type(&self) -> PyResult<ShaderNodeTexSkySkyType> {
+    pub fn get_sky_type(&self) -> PyResult<ShaderNodeTexSkySkyType> {
         let x = self.bound().getattr("sky_type")?;
         x.extract()
     }
-    fn set_sky_type(&self, v: ShaderNodeTexSkySkyType) -> PyResult<()> {
+    pub fn set_sky_type(&self, v: ShaderNodeTexSkySkyType) -> PyResult<()> {
         self.bound().setattr("sky_type", v)
     }
-    fn get_sun_disc(&self) -> PyResult<bool> {
+    pub fn get_sun_disc(&self) -> PyResult<bool> {
         let x = self.bound().getattr("sun_disc")?;
         x.extract()
     }
-    fn set_sun_disc(&self, v: bool) -> PyResult<()> {
+    pub fn set_sun_disc(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("sun_disc", v)
     }
-    fn get_sun_size(&self) -> PyResult<f32> {
+    pub fn get_sun_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_size")?;
         x.extract()
     }
-    fn set_sun_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_size", v)
     }
-    fn get_sun_intensity(&self) -> PyResult<f32> {
+    pub fn get_sun_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_intensity")?;
         x.extract()
     }
-    fn set_sun_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_intensity", v)
     }
-    fn get_sun_elevation(&self) -> PyResult<f32> {
+    pub fn get_sun_elevation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_elevation")?;
         x.extract()
     }
-    fn set_sun_elevation(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_elevation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_elevation", v)
     }
-    fn get_sun_rotation(&self) -> PyResult<f32> {
+    pub fn get_sun_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_rotation")?;
         x.extract()
     }
-    fn set_sun_rotation(&self, v: f32) -> PyResult<()> {
+    pub fn set_sun_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_rotation", v)
     }
-    fn get_altitude(&self) -> PyResult<f32> {
+    pub fn get_altitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("altitude")?;
         x.extract()
     }
-    fn set_altitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_altitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("altitude", v)
     }
-    fn get_air_density(&self) -> PyResult<f32> {
+    pub fn get_air_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("air_density")?;
         x.extract()
     }
-    fn set_air_density(&self, v: f32) -> PyResult<()> {
+    pub fn set_air_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("air_density", v)
     }
-    fn get_aerosol_density(&self) -> PyResult<f32> {
+    pub fn get_aerosol_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aerosol_density")?;
         x.extract()
     }
-    fn set_aerosol_density(&self, v: f32) -> PyResult<()> {
+    pub fn set_aerosol_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aerosol_density", v)
     }
-    fn get_ozone_density(&self) -> PyResult<f32> {
+    pub fn get_ozone_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ozone_density")?;
         x.extract()
     }
-    fn set_ozone_density(&self, v: f32) -> PyResult<()> {
+    pub fn set_ozone_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ozone_density", v)
     }
-    fn get_sun_direction(&self) -> PyResult<[f32; 3]> {
+    pub fn get_sun_direction(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("sun_direction")?;
         x.extract()
     }
-    fn set_sun_direction(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_sun_direction(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("sun_direction", v)
     }
-    fn get_turbidity(&self) -> PyResult<f32> {
+    pub fn get_turbidity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbidity")?;
         x.extract()
     }
-    fn set_turbidity(&self, v: f32) -> PyResult<()> {
+    pub fn set_turbidity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbidity", v)
     }
-    fn get_ground_albedo(&self) -> PyResult<f32> {
+    pub fn get_ground_albedo(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ground_albedo")?;
         x.extract()
     }
-    fn set_ground_albedo(&self, v: f32) -> PyResult<()> {
+    pub fn set_ground_albedo(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ground_albedo", v)
     }
 }

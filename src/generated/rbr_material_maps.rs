@@ -46,40 +46,37 @@ impl<'py> IntoPyObject<'py> for RBRMaterialMaps<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRMaterialMaps<'py> {}
-impl<'py> IsRBRMaterialMaps<'py> for RBRMaterialMaps<'py> {}
 impl<'py> RBRMaterialMaps<'py> {
-}
-pub trait IsRBRMaterialMaps<'py>: IsPropertyGroup<'py> {
-    fn get_position_1(&self) -> PyResult<[f32; 2]> {
+    pub fn get_position_1(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("position_1")?;
         x.extract()
     }
-    fn set_position_1(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_position_1(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("position_1", v)
     }
-    fn get_position_2(&self) -> PyResult<[f32; 2]> {
+    pub fn get_position_2(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("position_2")?;
         x.extract()
     }
-    fn set_position_2(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_position_2(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("position_2", v)
     }
-    fn get_maps(&self) -> PyResult<BpyPropCollection<'py, RBRMaterialMap<'py>>> {
+    pub fn get_maps(&self) -> PyResult<BpyPropCollection<'py, RBRMaterialMap<'py>>> {
         let x = self.bound().getattr("maps")?;
         x.extract()
     }
-    fn get_repeat_x(&self) -> PyResult<bool> {
+    pub fn get_repeat_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("repeat_x")?;
         x.extract()
     }
-    fn set_repeat_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_repeat_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("repeat_x", v)
     }
-    fn get_repeat_y(&self) -> PyResult<bool> {
+    pub fn get_repeat_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("repeat_y")?;
         x.extract()
     }
-    fn set_repeat_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_repeat_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("repeat_y", v)
     }
 }

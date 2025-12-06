@@ -87,33 +87,30 @@ impl<'py> IntoPyObject<'py> for NodeCombineBundleItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeCombineBundleItem<'py> for NodeCombineBundleItem<'py> {}
 impl<'py> NodeCombineBundleItem<'py> {
-}
-pub trait IsNodeCombineBundleItem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("socket_type")?;
         x.extract()
     }
-    fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn get_structure_type(&self) -> PyResult<NodeSocketStructureTypeItems> {
+    pub fn get_structure_type(&self) -> PyResult<NodeSocketStructureTypeItems> {
         let x = self.bound().getattr("structure_type")?;
         x.extract()
     }
-    fn set_structure_type(&self, v: NodeSocketStructureTypeItems) -> PyResult<()> {
+    pub fn set_structure_type(&self, v: NodeSocketStructureTypeItems) -> PyResult<()> {
         self.bound().setattr("structure_type", v)
     }
 }

@@ -48,19 +48,16 @@ impl<'py> IntoPyObject<'py> for GeometryNodeIndexSwitch<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeIndexSwitch<'py> {}
-impl<'py> IsGeometryNodeIndexSwitch<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> GeometryNodeIndexSwitch<'py> {
-}
-pub trait IsGeometryNodeIndexSwitch<'py>: IsGeometryNode<'py> {
-    fn get_index_switch_items(&self) -> PyResult<NodeIndexSwitchItems<'py>> {
+    pub fn get_index_switch_items(&self) -> PyResult<NodeIndexSwitchItems<'py>> {
         let x = self.bound().getattr("index_switch_items")?;
         x.extract()
     }
-    fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

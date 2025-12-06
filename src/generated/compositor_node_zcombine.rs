@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeZcombine<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeZcombine<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeZcombine<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeZcombine<'py> {}
-impl<'py> IsCompositorNodeZcombine<'py> for CompositorNodeZcombine<'py> {}
 impl<'py> CompositorNodeZcombine<'py> {
-}
-pub trait IsCompositorNodeZcombine<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

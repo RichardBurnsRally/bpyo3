@@ -76,15 +76,12 @@ impl<'py> IntoPyObject<'py> for StringAttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStringAttributeValue<'py> for StringAttributeValue<'py> {}
 impl<'py> StringAttributeValue<'py> {
-}
-pub trait IsStringAttributeValue<'py>: BpyStruct<'py> {
-    fn get_value(&self) -> PyResult<String> {
+    pub fn get_value(&self) -> PyResult<String> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: &str) -> PyResult<()> {
+    pub fn set_value(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

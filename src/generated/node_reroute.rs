@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeReroute<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeReroute<'py> {}
 impl<'py> IsNode<'py> for NodeReroute<'py> {}
-impl<'py> IsNodeReroute<'py> for NodeReroute<'py> {}
 impl<'py> NodeReroute<'py> {
-}
-pub trait IsNodeReroute<'py>: IsNodeInternal<'py> {
-    fn get_socket_idname(&self) -> PyResult<String> {
+    pub fn get_socket_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("socket_idname")?;
         x.extract()
     }
-    fn set_socket_idname(&self, v: &str) -> PyResult<()> {
+    pub fn set_socket_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("socket_idname", v)
     }
 }

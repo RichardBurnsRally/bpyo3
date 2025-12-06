@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBsdfPrincipled<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfPrincipled<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfPrincipled<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfPrincipled<'py> {}
-impl<'py> IsShaderNodeBsdfPrincipled<'py> for ShaderNodeBsdfPrincipled<'py> {}
 impl<'py> ShaderNodeBsdfPrincipled<'py> {
-}
-pub trait IsShaderNodeBsdfPrincipled<'py>: IsShaderNode<'py> {
-    fn get_distribution(&self) -> PyResult<ShaderNodeBsdfPrincipledDistribution> {
+    pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfPrincipledDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()
     }
-    fn set_distribution(&self, v: ShaderNodeBsdfPrincipledDistribution) -> PyResult<()> {
+    pub fn set_distribution(&self, v: ShaderNodeBsdfPrincipledDistribution) -> PyResult<()> {
         self.bound().setattr("distribution", v)
     }
-    fn get_subsurface_method(&self) -> PyResult<ShaderNodeBsdfPrincipledSubsurfaceMethod> {
+    pub fn get_subsurface_method(&self) -> PyResult<ShaderNodeBsdfPrincipledSubsurfaceMethod> {
         let x = self.bound().getattr("subsurface_method")?;
         x.extract()
     }
-    fn set_subsurface_method(&self, v: ShaderNodeBsdfPrincipledSubsurfaceMethod) -> PyResult<()> {
+    pub fn set_subsurface_method(&self, v: ShaderNodeBsdfPrincipledSubsurfaceMethod) -> PyResult<()> {
         self.bound().setattr("subsurface_method", v)
     }
 }

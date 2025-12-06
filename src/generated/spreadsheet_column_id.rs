@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for SpreadsheetColumnID<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpreadsheetColumnID<'py> for SpreadsheetColumnID<'py> {}
 impl<'py> SpreadsheetColumnID<'py> {
-}
-pub trait IsSpreadsheetColumnID<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
 }

@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeChromaMatte<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeChromaMatte<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeChromaMatte<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeChromaMatte<'py> {}
-impl<'py> IsCompositorNodeChromaMatte<'py> for CompositorNodeChromaMatte<'py> {}
 impl<'py> CompositorNodeChromaMatte<'py> {
-}
-pub trait IsCompositorNodeChromaMatte<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

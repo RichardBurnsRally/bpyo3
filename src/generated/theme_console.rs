@@ -45,54 +45,51 @@ impl<'py> IntoPyObject<'py> for ThemeConsole<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeConsole<'py> for ThemeConsole<'py> {}
 impl<'py> ThemeConsole<'py> {
-}
-pub trait IsThemeConsole<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_line_output(&self) -> PyResult<[f32; 3]> {
+    pub fn get_line_output(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("line_output")?;
         x.extract()
     }
-    fn set_line_output(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_line_output(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("line_output", v)
     }
-    fn get_line_input(&self) -> PyResult<[f32; 3]> {
+    pub fn get_line_input(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("line_input")?;
         x.extract()
     }
-    fn set_line_input(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_line_input(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("line_input", v)
     }
-    fn get_line_info(&self) -> PyResult<[f32; 3]> {
+    pub fn get_line_info(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("line_info")?;
         x.extract()
     }
-    fn set_line_info(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_line_info(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("line_info", v)
     }
-    fn get_line_error(&self) -> PyResult<[f32; 3]> {
+    pub fn get_line_error(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("line_error")?;
         x.extract()
     }
-    fn set_line_error(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_line_error(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("line_error", v)
     }
-    fn get_cursor(&self) -> PyResult<[f32; 3]> {
+    pub fn get_cursor(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("cursor")?;
         x.extract()
     }
-    fn set_cursor(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_cursor(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("cursor", v)
     }
-    fn get_select(&self) -> PyResult<[f32; 4]> {
+    pub fn get_select(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_select(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
 }

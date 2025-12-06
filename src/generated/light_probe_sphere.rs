@@ -47,57 +47,54 @@ impl<'py> IntoPyObject<'py> for LightProbeSphere<'py> {
 }
 impl<'py> IsLightProbe<'py> for LightProbeSphere<'py> {}
 impl<'py> IsID<'py> for LightProbeSphere<'py> {}
-impl<'py> IsLightProbeSphere<'py> for LightProbeSphere<'py> {}
 impl<'py> LightProbeSphere<'py> {
-}
-pub trait IsLightProbeSphere<'py>: IsLightProbe<'py> {
-    fn get_influence_type(&self) -> PyResult<LightProbeSphereInfluenceType> {
+    pub fn get_influence_type(&self) -> PyResult<LightProbeSphereInfluenceType> {
         let x = self.bound().getattr("influence_type")?;
         x.extract()
     }
-    fn set_influence_type(&self, v: LightProbeSphereInfluenceType) -> PyResult<()> {
+    pub fn set_influence_type(&self, v: LightProbeSphereInfluenceType) -> PyResult<()> {
         self.bound().setattr("influence_type", v)
     }
-    fn get_falloff(&self) -> PyResult<f32> {
+    pub fn get_falloff(&self) -> PyResult<f32> {
         let x = self.bound().getattr("falloff")?;
         x.extract()
     }
-    fn set_falloff(&self, v: f32) -> PyResult<()> {
+    pub fn set_falloff(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("falloff", v)
     }
-    fn get_clip_end(&self) -> PyResult<f32> {
+    pub fn get_clip_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_end")?;
         x.extract()
     }
-    fn set_clip_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_clip_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_end", v)
     }
-    fn get_use_custom_parallax(&self) -> PyResult<bool> {
+    pub fn get_use_custom_parallax(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_parallax")?;
         x.extract()
     }
-    fn set_use_custom_parallax(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_parallax(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_parallax", v)
     }
-    fn get_show_parallax(&self) -> PyResult<bool> {
+    pub fn get_show_parallax(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_parallax")?;
         x.extract()
     }
-    fn set_show_parallax(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_parallax(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_parallax", v)
     }
-    fn get_parallax_type(&self) -> PyResult<LightProbeSphereParallaxType> {
+    pub fn get_parallax_type(&self) -> PyResult<LightProbeSphereParallaxType> {
         let x = self.bound().getattr("parallax_type")?;
         x.extract()
     }
-    fn set_parallax_type(&self, v: LightProbeSphereParallaxType) -> PyResult<()> {
+    pub fn set_parallax_type(&self, v: LightProbeSphereParallaxType) -> PyResult<()> {
         self.bound().setattr("parallax_type", v)
     }
-    fn get_parallax_distance(&self) -> PyResult<f32> {
+    pub fn get_parallax_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("parallax_distance")?;
         x.extract()
     }
-    fn set_parallax_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_parallax_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("parallax_distance", v)
     }
 }

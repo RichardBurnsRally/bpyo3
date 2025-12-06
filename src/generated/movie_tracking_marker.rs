@@ -196,61 +196,58 @@ impl<'py> IntoPyObject<'py> for MovieTrackingMarker<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingMarker<'py> for MovieTrackingMarker<'py> {}
 impl<'py> MovieTrackingMarker<'py> {
-}
-pub trait IsMovieTrackingMarker<'py>: BpyStruct<'py> {
-    fn get_co(&self) -> PyResult<[f32; 2]> {
+    pub fn get_co(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
-    fn get_frame(&self) -> PyResult<i64> {
+    pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
-    fn set_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
-    fn get_mute(&self) -> PyResult<bool> {
+    pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
-    fn set_mute(&self, v: bool) -> PyResult<()> {
+    pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
-    fn get_pattern_corners(&self) -> PyResult<[[f32; 2]; 4]> {
+    pub fn get_pattern_corners(&self) -> PyResult<[[f32; 2]; 4]> {
         let x = self.bound().getattr("pattern_corners")?;
         x.extract()
     }
-    fn set_pattern_corners(&self, v: [[f32; 2]; 4]) -> PyResult<()> {
+    pub fn set_pattern_corners(&self, v: [[f32; 2]; 4]) -> PyResult<()> {
         self.bound().setattr("pattern_corners", v)
     }
-    fn get_pattern_bound_box(&self) -> PyResult<[[f32; 2]; 2]> {
+    pub fn get_pattern_bound_box(&self) -> PyResult<[[f32; 2]; 2]> {
         let x = self.bound().getattr("pattern_bound_box")?;
         x.extract()
     }
-    fn get_search_min(&self) -> PyResult<[f32; 2]> {
+    pub fn get_search_min(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("search_min")?;
         x.extract()
     }
-    fn set_search_min(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_search_min(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("search_min", v)
     }
-    fn get_search_max(&self) -> PyResult<[f32; 2]> {
+    pub fn get_search_max(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("search_max")?;
         x.extract()
     }
-    fn set_search_max(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_search_max(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("search_max", v)
     }
-    fn get_is_keyed(&self) -> PyResult<bool> {
+    pub fn get_is_keyed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_keyed")?;
         x.extract()
     }
-    fn set_is_keyed(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_keyed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_keyed", v)
     }
 }

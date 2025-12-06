@@ -47,8 +47,5 @@ impl<'py> IntoPyObject<'py> for NodeSocketClosure<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketClosure<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketClosure<'py> {}
-impl<'py> IsNodeSocketClosure<'py> for NodeSocketClosure<'py> {}
 impl<'py> NodeSocketClosure<'py> {
-}
-pub trait IsNodeSocketClosure<'py>: IsNodeSocketStandard<'py> {
 }

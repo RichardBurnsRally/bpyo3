@@ -118,44 +118,41 @@ impl<'py> IntoPyObject<'py> for Sound<'py> {
     }
 }
 impl<'py> IsID<'py> for Sound<'py> {}
-impl<'py> IsSound<'py> for Sound<'py> {}
 impl<'py> Sound<'py> {
-}
-pub trait IsSound<'py>: IsID<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
+    pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
         x.extract()
     }
-    fn get_use_memory_cache(&self) -> PyResult<bool> {
+    pub fn get_use_memory_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_memory_cache")?;
         x.extract()
     }
-    fn set_use_memory_cache(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_memory_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_memory_cache", v)
     }
-    fn get_use_mono(&self) -> PyResult<bool> {
+    pub fn get_use_mono(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mono")?;
         x.extract()
     }
-    fn set_use_mono(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mono(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mono", v)
     }
-    fn get_samplerate(&self) -> PyResult<i64> {
+    pub fn get_samplerate(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samplerate")?;
         x.extract()
     }
-    fn get_channels(&self) -> PyResult<SoundChannels> {
+    pub fn get_channels(&self) -> PyResult<SoundChannels> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
-    fn pack(
+    pub fn pack(
         &self,
     ) -> PyResult<()>
     {
@@ -165,7 +162,7 @@ pub trait IsSound<'py>: IsID<'py> {
         let result = self.bound().call_method("pack", args, None)?;
         Ok(())
     }
-    fn unpack(
+    pub fn unpack(
         &self,
         method: Option<UnpackMethodItems>,
     ) -> PyResult<()>

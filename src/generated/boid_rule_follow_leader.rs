@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for BoidRuleFollowLeader<'py> {
     }
 }
 impl<'py> IsBoidRule<'py> for BoidRuleFollowLeader<'py> {}
-impl<'py> IsBoidRuleFollowLeader<'py> for BoidRuleFollowLeader<'py> {}
 impl<'py> BoidRuleFollowLeader<'py> {
-}
-pub trait IsBoidRuleFollowLeader<'py>: IsBoidRule<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_distance(&self) -> PyResult<f32> {
+    pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
-    fn set_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
-    fn get_queue_count(&self) -> PyResult<i64> {
+    pub fn get_queue_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("queue_count")?;
         x.extract()
     }
-    fn set_queue_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_queue_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("queue_count", v)
     }
-    fn get_use_line(&self) -> PyResult<bool> {
+    pub fn get_use_line(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_line")?;
         x.extract()
     }
-    fn set_use_line(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_line(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_line", v)
     }
 }

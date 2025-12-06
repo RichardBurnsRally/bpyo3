@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for GroupNodeViewerPathElem<'py> {
     }
 }
 impl<'py> IsViewerPathElem<'py> for GroupNodeViewerPathElem<'py> {}
-impl<'py> IsGroupNodeViewerPathElem<'py> for GroupNodeViewerPathElem<'py> {}
 impl<'py> GroupNodeViewerPathElem<'py> {
-}
-pub trait IsGroupNodeViewerPathElem<'py>: IsViewerPathElem<'py> {
-    fn get_node_id(&self) -> PyResult<i64> {
+    pub fn get_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("node_id")?;
         x.extract()
     }
-    fn set_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_node_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("node_id", v)
     }
 }

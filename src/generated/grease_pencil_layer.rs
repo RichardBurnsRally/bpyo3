@@ -275,139 +275,136 @@ impl<'py> IntoPyObject<'py> for GreasePencilLayer<'py> {
     }
 }
 impl<'py> IsGreasePencilTreeNode<'py> for GreasePencilLayer<'py> {}
-impl<'py> IsGreasePencilLayer<'py> for GreasePencilLayer<'py> {}
 impl<'py> GreasePencilLayer<'py> {
-}
-pub trait IsGreasePencilLayer<'py>: IsGreasePencilTreeNode<'py> {
-    fn get_frames(&self) -> PyResult<GreasePencilFrames<'py>> {
+    pub fn get_frames(&self) -> PyResult<GreasePencilFrames<'py>> {
         let x = self.bound().getattr("frames")?;
         x.extract()
     }
-    fn get_mask_layers(&self) -> PyResult<GreasePencilLayerMasks<'py>> {
+    pub fn get_mask_layers(&self) -> PyResult<GreasePencilLayerMasks<'py>> {
         let x = self.bound().getattr("mask_layers")?;
         x.extract()
     }
-    fn get_lock_frame(&self) -> PyResult<bool> {
+    pub fn get_lock_frame(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_frame")?;
         x.extract()
     }
-    fn set_lock_frame(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_frame(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_frame", v)
     }
-    fn get_opacity(&self) -> PyResult<f32> {
+    pub fn get_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("opacity")?;
         x.extract()
     }
-    fn set_opacity(&self, v: f32) -> PyResult<()> {
+    pub fn set_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("opacity", v)
     }
-    fn get_tint_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_tint_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("tint_color")?;
         x.extract()
     }
-    fn set_tint_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_tint_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("tint_color", v)
     }
-    fn get_tint_factor(&self) -> PyResult<f32> {
+    pub fn get_tint_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tint_factor")?;
         x.extract()
     }
-    fn set_tint_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_tint_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tint_factor", v)
     }
-    fn get_radius_offset(&self) -> PyResult<f32> {
+    pub fn get_radius_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius_offset")?;
         x.extract()
     }
-    fn set_radius_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_radius_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius_offset", v)
     }
-    fn get_use_lights(&self) -> PyResult<bool> {
+    pub fn get_use_lights(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_lights")?;
         x.extract()
     }
-    fn set_use_lights(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_lights(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_lights", v)
     }
-    fn get_pass_index(&self) -> PyResult<i64> {
+    pub fn get_pass_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pass_index")?;
         x.extract()
     }
-    fn set_pass_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_pass_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pass_index", v)
     }
-    fn get_parent(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_parent(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn set_parent(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_parent(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("parent", v)
     }
-    fn get_parent_bone(&self) -> PyResult<String> {
+    pub fn get_parent_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("parent_bone")?;
         x.extract()
     }
-    fn set_parent_bone(&self, v: &str) -> PyResult<()> {
+    pub fn set_parent_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("parent_bone", v)
     }
-    fn get_translation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_translation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("translation")?;
         x.extract()
     }
-    fn set_translation(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_translation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("translation", v)
     }
-    fn get_rotation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_rotation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_scale(&self) -> PyResult<[f32; 3]> {
+    pub fn get_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_viewlayer_render(&self) -> PyResult<String> {
+    pub fn get_viewlayer_render(&self) -> PyResult<String> {
         let x = self.bound().getattr("viewlayer_render")?;
         x.extract()
     }
-    fn set_viewlayer_render(&self, v: &str) -> PyResult<()> {
+    pub fn set_viewlayer_render(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("viewlayer_render", v)
     }
-    fn get_use_viewlayer_masks(&self) -> PyResult<bool> {
+    pub fn get_use_viewlayer_masks(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_viewlayer_masks")?;
         x.extract()
     }
-    fn set_use_viewlayer_masks(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_viewlayer_masks(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_viewlayer_masks", v)
     }
-    fn get_blend_mode(&self) -> PyResult<GreasePencilLayerBlendMode> {
+    pub fn get_blend_mode(&self) -> PyResult<GreasePencilLayerBlendMode> {
         let x = self.bound().getattr("blend_mode")?;
         x.extract()
     }
-    fn set_blend_mode(&self, v: GreasePencilLayerBlendMode) -> PyResult<()> {
+    pub fn set_blend_mode(&self, v: GreasePencilLayerBlendMode) -> PyResult<()> {
         self.bound().setattr("blend_mode", v)
     }
-    fn get_ignore_locked_materials(&self) -> PyResult<bool> {
+    pub fn get_ignore_locked_materials(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ignore_locked_materials")?;
         x.extract()
     }
-    fn set_ignore_locked_materials(&self, v: bool) -> PyResult<()> {
+    pub fn set_ignore_locked_materials(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ignore_locked_materials", v)
     }
-    fn get_matrix_local(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_local(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_local")?;
         x.extract()
     }
-    fn get_matrix_parent_inverse(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_parent_inverse(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_parent_inverse")?;
         x.extract()
     }
-    fn get_frame_at(
+    pub fn get_frame_at(
         &self,
         frame_number: i64,
     ) -> PyResult<(GreasePencilFrame<'py>)>
@@ -419,7 +416,7 @@ pub trait IsGreasePencilLayer<'py>: IsGreasePencilTreeNode<'py> {
         let result = self.bound().call_method("get_frame_at", args, None)?;
         Ok(result.extract()?)
     }
-    fn current_frame(
+    pub fn current_frame(
         &self,
     ) -> PyResult<(GreasePencilFrame<'py>)>
     {

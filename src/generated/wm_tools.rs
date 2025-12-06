@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for wmTools<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IswmTools<'py> for wmTools<'py> {}
 impl<'py> wmTools<'py> {
-}
-pub trait IswmTools<'py>: BpyStruct<'py> {
-    fn from_space_view3d_mode(
+    pub fn from_space_view3d_mode(
         &self,
         mode: ContextModeItems,
         create: Option<bool>,
@@ -66,7 +63,7 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("from_space_view3d_mode", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn from_space_image_mode(
+    pub fn from_space_image_mode(
         &self,
         mode: SpaceImageModeAllItems,
         create: Option<bool>,
@@ -83,7 +80,7 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("from_space_image_mode", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn from_space_node(
+    pub fn from_space_node(
         &self,
         create: Option<bool>,
     ) -> PyResult<(WorkSpaceTool<'py>)>
@@ -98,7 +95,7 @@ pub trait IswmTools<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("from_space_node", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn from_space_sequencer(
+    pub fn from_space_sequencer(
         &self,
         mode: SpaceSequencerViewTypeItems,
         create: Option<bool>,

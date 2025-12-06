@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for GpWeightPaint<'py> {
     }
 }
 impl<'py> IsPaint<'py> for GpWeightPaint<'py> {}
-impl<'py> IsGpWeightPaint<'py> for GpWeightPaint<'py> {}
 impl<'py> GpWeightPaint<'py> {
-}
-pub trait IsGpWeightPaint<'py>: IsPaint<'py> {
 }

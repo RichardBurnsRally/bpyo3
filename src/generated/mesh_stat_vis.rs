@@ -45,85 +45,82 @@ impl<'py> IntoPyObject<'py> for MeshStatVis<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshStatVis<'py> for MeshStatVis<'py> {}
 impl<'py> MeshStatVis<'py> {
-}
-pub trait IsMeshStatVis<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<MeshStatVisType> {
+    pub fn get_type(&self) -> PyResult<MeshStatVisType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: MeshStatVisType) -> PyResult<()> {
+    pub fn set_type(&self, v: MeshStatVisType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_overhang_min(&self) -> PyResult<f32> {
+    pub fn get_overhang_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("overhang_min")?;
         x.extract()
     }
-    fn set_overhang_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_overhang_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("overhang_min", v)
     }
-    fn get_overhang_max(&self) -> PyResult<f32> {
+    pub fn get_overhang_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("overhang_max")?;
         x.extract()
     }
-    fn set_overhang_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_overhang_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("overhang_max", v)
     }
-    fn get_overhang_axis(&self) -> PyResult<ObjectAxisItems> {
+    pub fn get_overhang_axis(&self) -> PyResult<ObjectAxisItems> {
         let x = self.bound().getattr("overhang_axis")?;
         x.extract()
     }
-    fn set_overhang_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
+    pub fn set_overhang_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
         self.bound().setattr("overhang_axis", v)
     }
-    fn get_thickness_min(&self) -> PyResult<f32> {
+    pub fn get_thickness_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_min")?;
         x.extract()
     }
-    fn set_thickness_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_min", v)
     }
-    fn get_thickness_max(&self) -> PyResult<f32> {
+    pub fn get_thickness_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_max")?;
         x.extract()
     }
-    fn set_thickness_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_max", v)
     }
-    fn get_thickness_samples(&self) -> PyResult<i64> {
+    pub fn get_thickness_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("thickness_samples")?;
         x.extract()
     }
-    fn set_thickness_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_thickness_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("thickness_samples", v)
     }
-    fn get_distort_min(&self) -> PyResult<f32> {
+    pub fn get_distort_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distort_min")?;
         x.extract()
     }
-    fn set_distort_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_distort_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distort_min", v)
     }
-    fn get_distort_max(&self) -> PyResult<f32> {
+    pub fn get_distort_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distort_max")?;
         x.extract()
     }
-    fn set_distort_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_distort_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distort_max", v)
     }
-    fn get_sharp_min(&self) -> PyResult<f32> {
+    pub fn get_sharp_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sharp_min")?;
         x.extract()
     }
-    fn set_sharp_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_sharp_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sharp_min", v)
     }
-    fn get_sharp_max(&self) -> PyResult<f32> {
+    pub fn get_sharp_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sharp_max")?;
         x.extract()
     }
-    fn set_sharp_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_sharp_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sharp_max", v)
     }
 }

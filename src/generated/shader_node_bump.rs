@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBump<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBump<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBump<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBump<'py> {}
-impl<'py> IsShaderNodeBump<'py> for ShaderNodeBump<'py> {}
 impl<'py> ShaderNodeBump<'py> {
-}
-pub trait IsShaderNodeBump<'py>: IsShaderNode<'py> {
-    fn get_invert(&self) -> PyResult<bool> {
+    pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
-    fn set_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
 }

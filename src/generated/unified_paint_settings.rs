@@ -45,169 +45,166 @@ impl<'py> IntoPyObject<'py> for UnifiedPaintSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUnifiedPaintSettings<'py> for UnifiedPaintSettings<'py> {}
 impl<'py> UnifiedPaintSettings<'py> {
-}
-pub trait IsUnifiedPaintSettings<'py>: BpyStruct<'py> {
-    fn get_use_unified_size(&self) -> PyResult<bool> {
+    pub fn get_use_unified_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_unified_size")?;
         x.extract()
     }
-    fn set_use_unified_size(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_unified_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_unified_size", v)
     }
-    fn get_use_unified_strength(&self) -> PyResult<bool> {
+    pub fn get_use_unified_strength(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_unified_strength")?;
         x.extract()
     }
-    fn set_use_unified_strength(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_unified_strength(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_unified_strength", v)
     }
-    fn get_use_unified_weight(&self) -> PyResult<bool> {
+    pub fn get_use_unified_weight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_unified_weight")?;
         x.extract()
     }
-    fn set_use_unified_weight(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_unified_weight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_unified_weight", v)
     }
-    fn get_use_unified_color(&self) -> PyResult<bool> {
+    pub fn get_use_unified_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_unified_color")?;
         x.extract()
     }
-    fn set_use_unified_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_unified_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_unified_color", v)
     }
-    fn get_use_unified_input_samples(&self) -> PyResult<bool> {
+    pub fn get_use_unified_input_samples(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_unified_input_samples")?;
         x.extract()
     }
-    fn set_use_unified_input_samples(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_unified_input_samples(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_unified_input_samples", v)
     }
-    fn get_size(&self) -> PyResult<i64> {
+    pub fn get_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_unprojected_size(&self) -> PyResult<f32> {
+    pub fn get_unprojected_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("unprojected_size")?;
         x.extract()
     }
-    fn set_unprojected_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_unprojected_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("unprojected_size", v)
     }
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
-    fn get_weight(&self) -> PyResult<f32> {
+    pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
-    fn set_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_secondary_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_secondary_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("secondary_color")?;
         x.extract()
     }
-    fn set_secondary_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_secondary_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("secondary_color", v)
     }
-    fn get_use_color_jitter(&self) -> PyResult<bool> {
+    pub fn get_use_color_jitter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_color_jitter")?;
         x.extract()
     }
-    fn set_use_color_jitter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_color_jitter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_color_jitter", v)
     }
-    fn get_hue_jitter(&self) -> PyResult<f32> {
+    pub fn get_hue_jitter(&self) -> PyResult<f32> {
         let x = self.bound().getattr("hue_jitter")?;
         x.extract()
     }
-    fn set_hue_jitter(&self, v: f32) -> PyResult<()> {
+    pub fn set_hue_jitter(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("hue_jitter", v)
     }
-    fn get_saturation_jitter(&self) -> PyResult<f32> {
+    pub fn get_saturation_jitter(&self) -> PyResult<f32> {
         let x = self.bound().getattr("saturation_jitter")?;
         x.extract()
     }
-    fn set_saturation_jitter(&self, v: f32) -> PyResult<()> {
+    pub fn set_saturation_jitter(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("saturation_jitter", v)
     }
-    fn get_value_jitter(&self) -> PyResult<f32> {
+    pub fn get_value_jitter(&self) -> PyResult<f32> {
         let x = self.bound().getattr("value_jitter")?;
         x.extract()
     }
-    fn set_value_jitter(&self, v: f32) -> PyResult<()> {
+    pub fn set_value_jitter(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("value_jitter", v)
     }
-    fn get_use_stroke_random_hue(&self) -> PyResult<bool> {
+    pub fn get_use_stroke_random_hue(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_random_hue")?;
         x.extract()
     }
-    fn set_use_stroke_random_hue(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stroke_random_hue(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_random_hue", v)
     }
-    fn get_use_stroke_random_sat(&self) -> PyResult<bool> {
+    pub fn get_use_stroke_random_sat(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_random_sat")?;
         x.extract()
     }
-    fn set_use_stroke_random_sat(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stroke_random_sat(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_random_sat", v)
     }
-    fn get_use_stroke_random_val(&self) -> PyResult<bool> {
+    pub fn get_use_stroke_random_val(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_random_val")?;
         x.extract()
     }
-    fn set_use_stroke_random_val(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stroke_random_val(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_random_val", v)
     }
-    fn get_use_random_press_hue(&self) -> PyResult<bool> {
+    pub fn get_use_random_press_hue(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_press_hue")?;
         x.extract()
     }
-    fn set_use_random_press_hue(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_random_press_hue(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_press_hue", v)
     }
-    fn get_use_random_press_sat(&self) -> PyResult<bool> {
+    pub fn get_use_random_press_sat(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_press_sat")?;
         x.extract()
     }
-    fn set_use_random_press_sat(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_random_press_sat(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_press_sat", v)
     }
-    fn get_use_random_press_val(&self) -> PyResult<bool> {
+    pub fn get_use_random_press_val(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_press_val")?;
         x.extract()
     }
-    fn set_use_random_press_val(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_random_press_val(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_press_val", v)
     }
-    fn get_input_samples(&self) -> PyResult<i64> {
+    pub fn get_input_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_samples")?;
         x.extract()
     }
-    fn set_input_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_input_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("input_samples", v)
     }
-    fn get_use_locked_size(&self) -> PyResult<UnifiedPaintSettingsUseLockedSize> {
+    pub fn get_use_locked_size(&self) -> PyResult<UnifiedPaintSettingsUseLockedSize> {
         let x = self.bound().getattr("use_locked_size")?;
         x.extract()
     }
-    fn set_use_locked_size(&self, v: UnifiedPaintSettingsUseLockedSize) -> PyResult<()> {
+    pub fn set_use_locked_size(&self, v: UnifiedPaintSettingsUseLockedSize) -> PyResult<()> {
         self.bound().setattr("use_locked_size", v)
     }
 }

@@ -446,253 +446,250 @@ impl<'py> IntoPyObject<'py> for FreestyleLineSet<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFreestyleLineSet<'py> for FreestyleLineSet<'py> {}
 impl<'py> FreestyleLineSet<'py> {
-}
-pub trait IsFreestyleLineSet<'py>: BpyStruct<'py> {
-    fn get_linestyle(&self) -> PyResult<FreestyleLineStyle<'py>> {
+    pub fn get_linestyle(&self) -> PyResult<FreestyleLineStyle<'py>> {
         let x = self.bound().getattr("linestyle")?;
         x.extract()
     }
-    fn set_linestyle(&self, v: &FreestyleLineStyle<'py>) -> PyResult<()> {
+    pub fn set_linestyle(&self, v: &FreestyleLineStyle<'py>) -> PyResult<()> {
         self.bound().setattr("linestyle", v)
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_show_render(&self) -> PyResult<bool> {
+    pub fn get_show_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_render")?;
         x.extract()
     }
-    fn set_show_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_render", v)
     }
-    fn get_select_by_visibility(&self) -> PyResult<bool> {
+    pub fn get_select_by_visibility(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_by_visibility")?;
         x.extract()
     }
-    fn set_select_by_visibility(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_by_visibility(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_by_visibility", v)
     }
-    fn get_select_by_edge_types(&self) -> PyResult<bool> {
+    pub fn get_select_by_edge_types(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_by_edge_types")?;
         x.extract()
     }
-    fn set_select_by_edge_types(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_by_edge_types(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_by_edge_types", v)
     }
-    fn get_select_by_collection(&self) -> PyResult<bool> {
+    pub fn get_select_by_collection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_by_collection")?;
         x.extract()
     }
-    fn set_select_by_collection(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_by_collection(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_by_collection", v)
     }
-    fn get_select_by_image_border(&self) -> PyResult<bool> {
+    pub fn get_select_by_image_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_by_image_border")?;
         x.extract()
     }
-    fn set_select_by_image_border(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_by_image_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_by_image_border", v)
     }
-    fn get_select_by_face_marks(&self) -> PyResult<bool> {
+    pub fn get_select_by_face_marks(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_by_face_marks")?;
         x.extract()
     }
-    fn set_select_by_face_marks(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_by_face_marks(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_by_face_marks", v)
     }
-    fn get_edge_type_negation(&self) -> PyResult<FreestyleLineSetEdgeTypeNegation> {
+    pub fn get_edge_type_negation(&self) -> PyResult<FreestyleLineSetEdgeTypeNegation> {
         let x = self.bound().getattr("edge_type_negation")?;
         x.extract()
     }
-    fn set_edge_type_negation(&self, v: FreestyleLineSetEdgeTypeNegation) -> PyResult<()> {
+    pub fn set_edge_type_negation(&self, v: FreestyleLineSetEdgeTypeNegation) -> PyResult<()> {
         self.bound().setattr("edge_type_negation", v)
     }
-    fn get_edge_type_combination(&self) -> PyResult<FreestyleLineSetEdgeTypeCombination> {
+    pub fn get_edge_type_combination(&self) -> PyResult<FreestyleLineSetEdgeTypeCombination> {
         let x = self.bound().getattr("edge_type_combination")?;
         x.extract()
     }
-    fn set_edge_type_combination(&self, v: FreestyleLineSetEdgeTypeCombination) -> PyResult<()> {
+    pub fn set_edge_type_combination(&self, v: FreestyleLineSetEdgeTypeCombination) -> PyResult<()> {
         self.bound().setattr("edge_type_combination", v)
     }
-    fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
-    fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("collection", v)
     }
-    fn get_collection_negation(&self) -> PyResult<FreestyleLineSetCollectionNegation> {
+    pub fn get_collection_negation(&self) -> PyResult<FreestyleLineSetCollectionNegation> {
         let x = self.bound().getattr("collection_negation")?;
         x.extract()
     }
-    fn set_collection_negation(&self, v: FreestyleLineSetCollectionNegation) -> PyResult<()> {
+    pub fn set_collection_negation(&self, v: FreestyleLineSetCollectionNegation) -> PyResult<()> {
         self.bound().setattr("collection_negation", v)
     }
-    fn get_face_mark_negation(&self) -> PyResult<FreestyleLineSetFaceMarkNegation> {
+    pub fn get_face_mark_negation(&self) -> PyResult<FreestyleLineSetFaceMarkNegation> {
         let x = self.bound().getattr("face_mark_negation")?;
         x.extract()
     }
-    fn set_face_mark_negation(&self, v: FreestyleLineSetFaceMarkNegation) -> PyResult<()> {
+    pub fn set_face_mark_negation(&self, v: FreestyleLineSetFaceMarkNegation) -> PyResult<()> {
         self.bound().setattr("face_mark_negation", v)
     }
-    fn get_face_mark_condition(&self) -> PyResult<FreestyleLineSetFaceMarkCondition> {
+    pub fn get_face_mark_condition(&self) -> PyResult<FreestyleLineSetFaceMarkCondition> {
         let x = self.bound().getattr("face_mark_condition")?;
         x.extract()
     }
-    fn set_face_mark_condition(&self, v: FreestyleLineSetFaceMarkCondition) -> PyResult<()> {
+    pub fn set_face_mark_condition(&self, v: FreestyleLineSetFaceMarkCondition) -> PyResult<()> {
         self.bound().setattr("face_mark_condition", v)
     }
-    fn get_select_silhouette(&self) -> PyResult<bool> {
+    pub fn get_select_silhouette(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_silhouette")?;
         x.extract()
     }
-    fn set_select_silhouette(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_silhouette(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_silhouette", v)
     }
-    fn get_select_border(&self) -> PyResult<bool> {
+    pub fn get_select_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_border")?;
         x.extract()
     }
-    fn set_select_border(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_border", v)
     }
-    fn get_select_crease(&self) -> PyResult<bool> {
+    pub fn get_select_crease(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_crease")?;
         x.extract()
     }
-    fn set_select_crease(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_crease(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_crease", v)
     }
-    fn get_select_ridge_valley(&self) -> PyResult<bool> {
+    pub fn get_select_ridge_valley(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_ridge_valley")?;
         x.extract()
     }
-    fn set_select_ridge_valley(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_ridge_valley(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_ridge_valley", v)
     }
-    fn get_select_suggestive_contour(&self) -> PyResult<bool> {
+    pub fn get_select_suggestive_contour(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_suggestive_contour")?;
         x.extract()
     }
-    fn set_select_suggestive_contour(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_suggestive_contour(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_suggestive_contour", v)
     }
-    fn get_select_material_boundary(&self) -> PyResult<bool> {
+    pub fn get_select_material_boundary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_material_boundary")?;
         x.extract()
     }
-    fn set_select_material_boundary(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_material_boundary(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_material_boundary", v)
     }
-    fn get_select_contour(&self) -> PyResult<bool> {
+    pub fn get_select_contour(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_contour")?;
         x.extract()
     }
-    fn set_select_contour(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_contour(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_contour", v)
     }
-    fn get_select_external_contour(&self) -> PyResult<bool> {
+    pub fn get_select_external_contour(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_external_contour")?;
         x.extract()
     }
-    fn set_select_external_contour(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_external_contour(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_external_contour", v)
     }
-    fn get_select_edge_mark(&self) -> PyResult<bool> {
+    pub fn get_select_edge_mark(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_edge_mark")?;
         x.extract()
     }
-    fn set_select_edge_mark(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_edge_mark(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_edge_mark", v)
     }
-    fn get_exclude_silhouette(&self) -> PyResult<bool> {
+    pub fn get_exclude_silhouette(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude_silhouette")?;
         x.extract()
     }
-    fn set_exclude_silhouette(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude_silhouette(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude_silhouette", v)
     }
-    fn get_exclude_border(&self) -> PyResult<bool> {
+    pub fn get_exclude_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude_border")?;
         x.extract()
     }
-    fn set_exclude_border(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude_border", v)
     }
-    fn get_exclude_crease(&self) -> PyResult<bool> {
+    pub fn get_exclude_crease(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude_crease")?;
         x.extract()
     }
-    fn set_exclude_crease(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude_crease(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude_crease", v)
     }
-    fn get_exclude_ridge_valley(&self) -> PyResult<bool> {
+    pub fn get_exclude_ridge_valley(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude_ridge_valley")?;
         x.extract()
     }
-    fn set_exclude_ridge_valley(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude_ridge_valley(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude_ridge_valley", v)
     }
-    fn get_exclude_suggestive_contour(&self) -> PyResult<bool> {
+    pub fn get_exclude_suggestive_contour(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude_suggestive_contour")?;
         x.extract()
     }
-    fn set_exclude_suggestive_contour(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude_suggestive_contour(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude_suggestive_contour", v)
     }
-    fn get_exclude_material_boundary(&self) -> PyResult<bool> {
+    pub fn get_exclude_material_boundary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude_material_boundary")?;
         x.extract()
     }
-    fn set_exclude_material_boundary(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude_material_boundary(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude_material_boundary", v)
     }
-    fn get_exclude_contour(&self) -> PyResult<bool> {
+    pub fn get_exclude_contour(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude_contour")?;
         x.extract()
     }
-    fn set_exclude_contour(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude_contour(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude_contour", v)
     }
-    fn get_exclude_external_contour(&self) -> PyResult<bool> {
+    pub fn get_exclude_external_contour(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude_external_contour")?;
         x.extract()
     }
-    fn set_exclude_external_contour(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude_external_contour(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude_external_contour", v)
     }
-    fn get_exclude_edge_mark(&self) -> PyResult<bool> {
+    pub fn get_exclude_edge_mark(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude_edge_mark")?;
         x.extract()
     }
-    fn set_exclude_edge_mark(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude_edge_mark(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude_edge_mark", v)
     }
-    fn get_visibility(&self) -> PyResult<FreestyleLineSetVisibility> {
+    pub fn get_visibility(&self) -> PyResult<FreestyleLineSetVisibility> {
         let x = self.bound().getattr("visibility")?;
         x.extract()
     }
-    fn set_visibility(&self, v: FreestyleLineSetVisibility) -> PyResult<()> {
+    pub fn set_visibility(&self, v: FreestyleLineSetVisibility) -> PyResult<()> {
         self.bound().setattr("visibility", v)
     }
-    fn get_qi_start(&self) -> PyResult<i64> {
+    pub fn get_qi_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("qi_start")?;
         x.extract()
     }
-    fn set_qi_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_qi_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("qi_start", v)
     }
-    fn get_qi_end(&self) -> PyResult<i64> {
+    pub fn get_qi_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("qi_end")?;
         x.extract()
     }
-    fn set_qi_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_qi_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("qi_end", v)
     }
 }

@@ -45,129 +45,126 @@ impl<'py> IntoPyObject<'py> for ParticleEdit<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsParticleEdit<'py> for ParticleEdit<'py> {}
 impl<'py> ParticleEdit<'py> {
-}
-pub trait IsParticleEdit<'py>: BpyStruct<'py> {
-    fn get_tool(&self) -> PyResult<ParticleEditTool> {
+    pub fn get_tool(&self) -> PyResult<ParticleEditTool> {
         let x = self.bound().getattr("tool")?;
         x.extract()
     }
-    fn set_tool(&self, v: ParticleEditTool) -> PyResult<()> {
+    pub fn set_tool(&self, v: ParticleEditTool) -> PyResult<()> {
         self.bound().setattr("tool", v)
     }
-    fn get_select_mode(&self) -> PyResult<ParticleEditSelectMode> {
+    pub fn get_select_mode(&self) -> PyResult<ParticleEditSelectMode> {
         let x = self.bound().getattr("select_mode")?;
         x.extract()
     }
-    fn set_select_mode(&self, v: ParticleEditSelectMode) -> PyResult<()> {
+    pub fn set_select_mode(&self, v: ParticleEditSelectMode) -> PyResult<()> {
         self.bound().setattr("select_mode", v)
     }
-    fn get_use_preserve_length(&self) -> PyResult<bool> {
+    pub fn get_use_preserve_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_preserve_length")?;
         x.extract()
     }
-    fn set_use_preserve_length(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_preserve_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_preserve_length", v)
     }
-    fn get_use_preserve_root(&self) -> PyResult<bool> {
+    pub fn get_use_preserve_root(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_preserve_root")?;
         x.extract()
     }
-    fn set_use_preserve_root(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_preserve_root(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_preserve_root", v)
     }
-    fn get_use_emitter_deflect(&self) -> PyResult<bool> {
+    pub fn get_use_emitter_deflect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_emitter_deflect")?;
         x.extract()
     }
-    fn set_use_emitter_deflect(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_emitter_deflect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_emitter_deflect", v)
     }
-    fn get_emitter_distance(&self) -> PyResult<f32> {
+    pub fn get_emitter_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("emitter_distance")?;
         x.extract()
     }
-    fn set_emitter_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_emitter_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("emitter_distance", v)
     }
-    fn get_use_fade_time(&self) -> PyResult<bool> {
+    pub fn get_use_fade_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fade_time")?;
         x.extract()
     }
-    fn set_use_fade_time(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fade_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fade_time", v)
     }
-    fn get_use_auto_velocity(&self) -> PyResult<bool> {
+    pub fn get_use_auto_velocity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_velocity")?;
         x.extract()
     }
-    fn set_use_auto_velocity(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_velocity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_velocity", v)
     }
-    fn get_show_particles(&self) -> PyResult<bool> {
+    pub fn get_show_particles(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_particles")?;
         x.extract()
     }
-    fn set_show_particles(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_particles(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_particles", v)
     }
-    fn get_use_default_interpolate(&self) -> PyResult<bool> {
+    pub fn get_use_default_interpolate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_interpolate")?;
         x.extract()
     }
-    fn set_use_default_interpolate(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_default_interpolate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_interpolate", v)
     }
-    fn get_default_key_count(&self) -> PyResult<i64> {
+    pub fn get_default_key_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_key_count")?;
         x.extract()
     }
-    fn set_default_key_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_key_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_key_count", v)
     }
-    fn get_brush(&self) -> PyResult<ParticleBrush<'py>> {
+    pub fn get_brush(&self) -> PyResult<ParticleBrush<'py>> {
         let x = self.bound().getattr("brush")?;
         x.extract()
     }
-    fn get_display_step(&self) -> PyResult<i64> {
+    pub fn get_display_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("display_step")?;
         x.extract()
     }
-    fn set_display_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_display_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("display_step", v)
     }
-    fn get_fade_frames(&self) -> PyResult<i64> {
+    pub fn get_fade_frames(&self) -> PyResult<i64> {
         let x = self.bound().getattr("fade_frames")?;
         x.extract()
     }
-    fn set_fade_frames(&self, v: i64) -> PyResult<()> {
+    pub fn set_fade_frames(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("fade_frames", v)
     }
-    fn get_type(&self) -> PyResult<ParticleEditType> {
+    pub fn get_type(&self) -> PyResult<ParticleEditType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: ParticleEditType) -> PyResult<()> {
+    pub fn set_type(&self, v: ParticleEditType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_is_editable(&self) -> PyResult<bool> {
+    pub fn get_is_editable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editable")?;
         x.extract()
     }
-    fn get_is_hair(&self) -> PyResult<bool> {
+    pub fn get_is_hair(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_hair")?;
         x.extract()
     }
-    fn get_object(&self) -> PyResult<Object<'py>> {
+    pub fn get_object(&self) -> PyResult<Object<'py>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn get_shape_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_shape_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("shape_object")?;
         x.extract()
     }
-    fn set_shape_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_shape_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("shape_object", v)
     }
 }

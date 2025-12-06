@@ -48,23 +48,20 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexGabor<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexGabor<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexGabor<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexGabor<'py> {}
-impl<'py> IsShaderNodeTexGabor<'py> for ShaderNodeTexGabor<'py> {}
 impl<'py> ShaderNodeTexGabor<'py> {
-}
-pub trait IsShaderNodeTexGabor<'py>: IsShaderNode<'py> {
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }
-    fn get_gabor_type(&self) -> PyResult<ShaderNodeTexGaborGaborType> {
+    pub fn get_gabor_type(&self) -> PyResult<ShaderNodeTexGaborGaborType> {
         let x = self.bound().getattr("gabor_type")?;
         x.extract()
     }
-    fn set_gabor_type(&self, v: ShaderNodeTexGaborGaborType) -> PyResult<()> {
+    pub fn set_gabor_type(&self, v: ShaderNodeTexGaborGaborType) -> PyResult<()> {
         self.bound().setattr("gabor_type", v)
     }
 }

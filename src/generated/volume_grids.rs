@@ -45,34 +45,31 @@ impl<'py> IntoPyObject<'py> for VolumeGrids<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsVolumeGrids<'py> for VolumeGrids<'py> {}
 impl<'py> VolumeGrids<'py> {
-}
-pub trait IsVolumeGrids<'py>: BpyStruct<'py> {
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_error_message(&self) -> PyResult<String> {
+    pub fn get_error_message(&self) -> PyResult<String> {
         let x = self.bound().getattr("error_message")?;
         x.extract()
     }
-    fn get_is_loaded(&self) -> PyResult<bool> {
+    pub fn get_is_loaded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_loaded")?;
         x.extract()
     }
-    fn get_frame(&self) -> PyResult<i64> {
+    pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
-    fn get_frame_filepath(&self) -> PyResult<String> {
+    pub fn get_frame_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("frame_filepath")?;
         x.extract()
     }
-    fn load(
+    pub fn load(
         &self,
     ) -> PyResult<(bool)>
     {
@@ -82,7 +79,7 @@ pub trait IsVolumeGrids<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("load", args, None)?;
         Ok(result.extract()?)
     }
-    fn unload(
+    pub fn unload(
         &self,
     ) -> PyResult<()>
     {
@@ -92,7 +89,7 @@ pub trait IsVolumeGrids<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("unload", args, None)?;
         Ok(())
     }
-    fn save(
+    pub fn save(
         &self,
         filepath: &str,
     ) -> PyResult<(bool)>

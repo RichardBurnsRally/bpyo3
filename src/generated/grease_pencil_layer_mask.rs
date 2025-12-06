@@ -110,29 +110,26 @@ impl<'py> IntoPyObject<'py> for GreasePencilLayerMask<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGreasePencilLayerMask<'py> for GreasePencilLayerMask<'py> {}
 impl<'py> GreasePencilLayerMask<'py> {
-}
-pub trait IsGreasePencilLayerMask<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
-    fn get_invert(&self) -> PyResult<bool> {
+    pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
-    fn set_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
 }

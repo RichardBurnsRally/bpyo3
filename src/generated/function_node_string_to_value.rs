@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeStringToValue<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeStringToValue<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeStringToValue<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeStringToValue<'py> {}
-impl<'py> IsFunctionNodeStringToValue<'py> for FunctionNodeStringToValue<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeStringToValue<'py> {}
 impl<'py> FunctionNodeStringToValue<'py> {
-}
-pub trait IsFunctionNodeStringToValue<'py>: IsFunctionNode<'py> {
-    fn get_data_type(&self) -> PyResult<FunctionNodeStringToValueDataType> {
+    pub fn get_data_type(&self) -> PyResult<FunctionNodeStringToValueDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: FunctionNodeStringToValueDataType) -> PyResult<()> {
+    pub fn set_data_type(&self, v: FunctionNodeStringToValueDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

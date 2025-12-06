@@ -45,103 +45,100 @@ impl<'py> IntoPyObject<'py> for AnimVizMotionPaths<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnimVizMotionPaths<'py> for AnimVizMotionPaths<'py> {}
 impl<'py> AnimVizMotionPaths<'py> {
-}
-pub trait IsAnimVizMotionPaths<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<MotionpathDisplayTypeItems> {
+    pub fn get_type(&self) -> PyResult<MotionpathDisplayTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: MotionpathDisplayTypeItems) -> PyResult<()> {
+    pub fn set_type(&self, v: MotionpathDisplayTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_range(&self) -> PyResult<MotionpathRangeItems> {
+    pub fn get_range(&self) -> PyResult<MotionpathRangeItems> {
         let x = self.bound().getattr("range")?;
         x.extract()
     }
-    fn set_range(&self, v: MotionpathRangeItems) -> PyResult<()> {
+    pub fn set_range(&self, v: MotionpathRangeItems) -> PyResult<()> {
         self.bound().setattr("range", v)
     }
-    fn get_bake_location(&self) -> PyResult<MotionpathBakeLocationItems> {
+    pub fn get_bake_location(&self) -> PyResult<MotionpathBakeLocationItems> {
         let x = self.bound().getattr("bake_location")?;
         x.extract()
     }
-    fn set_bake_location(&self, v: MotionpathBakeLocationItems) -> PyResult<()> {
+    pub fn set_bake_location(&self, v: MotionpathBakeLocationItems) -> PyResult<()> {
         self.bound().setattr("bake_location", v)
     }
-    fn get_show_frame_numbers(&self) -> PyResult<bool> {
+    pub fn get_show_frame_numbers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_frame_numbers")?;
         x.extract()
     }
-    fn set_show_frame_numbers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_frame_numbers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_frame_numbers", v)
     }
-    fn get_show_keyframe_highlight(&self) -> PyResult<bool> {
+    pub fn get_show_keyframe_highlight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_keyframe_highlight")?;
         x.extract()
     }
-    fn set_show_keyframe_highlight(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_keyframe_highlight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_keyframe_highlight", v)
     }
-    fn get_show_keyframe_numbers(&self) -> PyResult<bool> {
+    pub fn get_show_keyframe_numbers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_keyframe_numbers")?;
         x.extract()
     }
-    fn set_show_keyframe_numbers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_keyframe_numbers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_keyframe_numbers", v)
     }
-    fn get_show_keyframe_action_all(&self) -> PyResult<bool> {
+    pub fn get_show_keyframe_action_all(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_keyframe_action_all")?;
         x.extract()
     }
-    fn set_show_keyframe_action_all(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_keyframe_action_all(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_keyframe_action_all", v)
     }
-    fn get_frame_step(&self) -> PyResult<i64> {
+    pub fn get_frame_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_step")?;
         x.extract()
     }
-    fn set_frame_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_step", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
-    fn get_frame_before(&self) -> PyResult<i64> {
+    pub fn get_frame_before(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_before")?;
         x.extract()
     }
-    fn set_frame_before(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_before(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_before", v)
     }
-    fn get_frame_after(&self) -> PyResult<i64> {
+    pub fn get_frame_after(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_after")?;
         x.extract()
     }
-    fn set_frame_after(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_after(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_after", v)
     }
-    fn get_has_motion_paths(&self) -> PyResult<bool> {
+    pub fn get_has_motion_paths(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_motion_paths")?;
         x.extract()
     }
-    fn get_use_camera_space_bake(&self) -> PyResult<bool> {
+    pub fn get_use_camera_space_bake(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_camera_space_bake")?;
         x.extract()
     }
-    fn set_use_camera_space_bake(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_camera_space_bake(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_camera_space_bake", v)
     }
 }

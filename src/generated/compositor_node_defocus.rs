@@ -48,60 +48,57 @@ impl<'py> IntoPyObject<'py> for CompositorNodeDefocus<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeDefocus<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeDefocus<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeDefocus<'py> {}
-impl<'py> IsCompositorNodeDefocus<'py> for CompositorNodeDefocus<'py> {}
 impl<'py> CompositorNodeDefocus<'py> {
-}
-pub trait IsCompositorNodeDefocus<'py>: IsCompositorNode<'py> {
-    fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
+    pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;
         x.extract()
     }
-    fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
+    pub fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
         self.bound().setattr("scene", v)
     }
-    fn get_bokeh(&self) -> PyResult<CompositorNodeDefocusBokeh> {
+    pub fn get_bokeh(&self) -> PyResult<CompositorNodeDefocusBokeh> {
         let x = self.bound().getattr("bokeh")?;
         x.extract()
     }
-    fn set_bokeh(&self, v: CompositorNodeDefocusBokeh) -> PyResult<()> {
+    pub fn set_bokeh(&self, v: CompositorNodeDefocusBokeh) -> PyResult<()> {
         self.bound().setattr("bokeh", v)
     }
-    fn get_angle(&self) -> PyResult<f32> {
+    pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
-    fn set_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
-    fn get_f_stop(&self) -> PyResult<f32> {
+    pub fn get_f_stop(&self) -> PyResult<f32> {
         let x = self.bound().getattr("f_stop")?;
         x.extract()
     }
-    fn set_f_stop(&self, v: f32) -> PyResult<()> {
+    pub fn set_f_stop(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("f_stop", v)
     }
-    fn get_blur_max(&self) -> PyResult<f32> {
+    pub fn get_blur_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blur_max")?;
         x.extract()
     }
-    fn set_blur_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_blur_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blur_max", v)
     }
-    fn get_use_zbuffer(&self) -> PyResult<bool> {
+    pub fn get_use_zbuffer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_zbuffer")?;
         x.extract()
     }
-    fn set_use_zbuffer(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_zbuffer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_zbuffer", v)
     }
-    fn get_z_scale(&self) -> PyResult<f32> {
+    pub fn get_z_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("z_scale")?;
         x.extract()
     }
-    fn set_z_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_z_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("z_scale", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

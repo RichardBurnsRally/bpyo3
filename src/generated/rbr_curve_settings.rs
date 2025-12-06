@@ -46,71 +46,68 @@ impl<'py> IntoPyObject<'py> for RBRCurveSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRCurveSettings<'py> {}
-impl<'py> IsRBRCurveSettings<'py> for RBRCurveSettings<'py> {}
 impl<'py> RBRCurveSettings<'py> {
-}
-pub trait IsRBRCurveSettings<'py>: IsPropertyGroup<'py> {
-    fn get_curve_type(&self) -> PyResult<RBRCurveSettingsCurveType> {
+    pub fn get_curve_type(&self) -> PyResult<RBRCurveSettingsCurveType> {
         let x = self.bound().getattr("curve_type")?;
         x.extract()
     }
-    fn set_curve_type(&self, v: RBRCurveSettingsCurveType) -> PyResult<()> {
+    pub fn set_curve_type(&self, v: RBRCurveSettingsCurveType) -> PyResult<()> {
         self.bound().setattr("curve_type", v)
     }
-    fn get_fence(&self) -> PyResult<RBRFenceSettings<'py>> {
+    pub fn get_fence(&self) -> PyResult<RBRFenceSettings<'py>> {
         let x = self.bound().getattr("fence")?;
         x.extract()
     }
-    fn get_render_distance_scale(&self) -> PyResult<f32> {
+    pub fn get_render_distance_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("render_distance_scale")?;
         x.extract()
     }
-    fn set_render_distance_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_render_distance_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("render_distance_scale", v)
     }
-    fn get_alpha_far(&self) -> PyResult<f32> {
+    pub fn get_alpha_far(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha_far")?;
         x.extract()
     }
-    fn set_alpha_far(&self, v: f32) -> PyResult<()> {
+    pub fn set_alpha_far(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha_far", v)
     }
-    fn get_event_start(&self) -> PyResult<f32> {
+    pub fn get_event_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("event_start")?;
         x.extract()
     }
-    fn set_event_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_event_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("event_start", v)
     }
-    fn get_event_split_1(&self) -> PyResult<f32> {
+    pub fn get_event_split_1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("event_split_1")?;
         x.extract()
     }
-    fn set_event_split_1(&self, v: f32) -> PyResult<()> {
+    pub fn set_event_split_1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("event_split_1", v)
     }
-    fn get_event_split_2(&self) -> PyResult<f32> {
+    pub fn get_event_split_2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("event_split_2")?;
         x.extract()
     }
-    fn set_event_split_2(&self, v: f32) -> PyResult<()> {
+    pub fn set_event_split_2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("event_split_2", v)
     }
-    fn get_event_finish(&self) -> PyResult<f32> {
+    pub fn get_event_finish(&self) -> PyResult<f32> {
         let x = self.bound().getattr("event_finish")?;
         x.extract()
     }
-    fn set_event_finish(&self, v: f32) -> PyResult<()> {
+    pub fn set_event_finish(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("event_finish", v)
     }
-    fn get_event_end_of_stage(&self) -> PyResult<f32> {
+    pub fn get_event_end_of_stage(&self) -> PyResult<f32> {
         let x = self.bound().getattr("event_end_of_stage")?;
         x.extract()
     }
-    fn set_event_end_of_stage(&self, v: f32) -> PyResult<()> {
+    pub fn set_event_end_of_stage(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("event_end_of_stage", v)
     }
-    fn get_pacenotes(&self) -> PyResult<BpyPropCollection<'py, RBRPacenoteDefinition<'py>>> {
+    pub fn get_pacenotes(&self) -> PyResult<BpyPropCollection<'py, RBRPacenoteDefinition<'py>>> {
         let x = self.bound().getattr("pacenotes")?;
         x.extract()
     }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ActionChannelbags<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionChannelbags<'py> for ActionChannelbags<'py> {}
 impl<'py> ActionChannelbags<'py> {
-}
-pub trait IsActionChannelbags<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         slot: &ActionSlot<'py>,
     ) -> PyResult<(ActionChannelbag<'py>)>
@@ -61,7 +58,7 @@ pub trait IsActionChannelbags<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         channelbag: &ActionChannelbag<'py>,
     ) -> PyResult<()>

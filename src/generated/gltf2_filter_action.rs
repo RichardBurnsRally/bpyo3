@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for GLTF2_filter_action<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for GLTF2_filter_action<'py> {}
-impl<'py> IsGLTF2_filter_action<'py> for GLTF2_filter_action<'py> {}
 impl<'py> GLTF2_filter_action<'py> {
-}
-pub trait IsGLTF2_filter_action<'py>: IsPropertyGroup<'py> {
-    fn get_keep(&self) -> PyResult<bool> {
+    pub fn get_keep(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep")?;
         x.extract()
     }
-    fn set_keep(&self, v: bool) -> PyResult<()> {
+    pub fn set_keep(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("keep", v)
     }
-    fn get_action(&self) -> PyResult<Option<Action<'py>>> {
+    pub fn get_action(&self) -> PyResult<Option<Action<'py>>> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
-    fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
+    pub fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
         self.bound().setattr("action", v)
     }
 }

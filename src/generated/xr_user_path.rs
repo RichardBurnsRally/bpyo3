@@ -76,15 +76,12 @@ impl<'py> IntoPyObject<'py> for XrUserPath<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrUserPath<'py> for XrUserPath<'py> {}
 impl<'py> XrUserPath<'py> {
-}
-pub trait IsXrUserPath<'py>: BpyStruct<'py> {
-    fn get_path(&self) -> PyResult<String> {
+    pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
-    fn set_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("path", v)
     }
 }

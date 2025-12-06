@@ -45,55 +45,52 @@ impl<'py> IntoPyObject<'py> for XrSessionState<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrSessionState<'py> for XrSessionState<'py> {}
 impl<'py> XrSessionState<'py> {
-}
-pub trait IsXrSessionState<'py>: BpyStruct<'py> {
-    fn get_viewer_pose_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_viewer_pose_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("viewer_pose_location")?;
         x.extract()
     }
-    fn get_viewer_pose_rotation(&self) -> PyResult<[f32; 4]> {
+    pub fn get_viewer_pose_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("viewer_pose_rotation")?;
         x.extract()
     }
-    fn get_navigation_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_navigation_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("navigation_location")?;
         x.extract()
     }
-    fn set_navigation_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_navigation_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("navigation_location", v)
     }
-    fn get_navigation_rotation(&self) -> PyResult<[f32; 4]> {
+    pub fn get_navigation_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("navigation_rotation")?;
         x.extract()
     }
-    fn set_navigation_rotation(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_navigation_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("navigation_rotation", v)
     }
-    fn get_navigation_scale(&self) -> PyResult<f32> {
+    pub fn get_navigation_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("navigation_scale")?;
         x.extract()
     }
-    fn set_navigation_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_navigation_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("navigation_scale", v)
     }
-    fn get_actionmaps(&self) -> PyResult<XrActionMaps<'py>> {
+    pub fn get_actionmaps(&self) -> PyResult<XrActionMaps<'py>> {
         let x = self.bound().getattr("actionmaps")?;
         x.extract()
     }
-    fn get_active_actionmap(&self) -> PyResult<i64> {
+    pub fn get_active_actionmap(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_actionmap")?;
         x.extract()
     }
-    fn set_active_actionmap(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_actionmap(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_actionmap", v)
     }
-    fn get_selected_actionmap(&self) -> PyResult<i64> {
+    pub fn get_selected_actionmap(&self) -> PyResult<i64> {
         let x = self.bound().getattr("selected_actionmap")?;
         x.extract()
     }
-    fn set_selected_actionmap(&self, v: i64) -> PyResult<()> {
+    pub fn set_selected_actionmap(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("selected_actionmap", v)
     }
 }

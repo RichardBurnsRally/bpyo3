@@ -76,19 +76,16 @@ impl<'py> IntoPyObject<'py> for ThemeStyle<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeStyle<'py> for ThemeStyle<'py> {}
 impl<'py> ThemeStyle<'py> {
-}
-pub trait IsThemeStyle<'py>: BpyStruct<'py> {
-    fn get_panel_title(&self) -> PyResult<ThemeFontStyle<'py>> {
+    pub fn get_panel_title(&self) -> PyResult<ThemeFontStyle<'py>> {
         let x = self.bound().getattr("panel_title")?;
         x.extract()
     }
-    fn get_widget(&self) -> PyResult<ThemeFontStyle<'py>> {
+    pub fn get_widget(&self) -> PyResult<ThemeFontStyle<'py>> {
         let x = self.bound().getattr("widget")?;
         x.extract()
     }
-    fn get_tooltip(&self) -> PyResult<ThemeFontStyle<'py>> {
+    pub fn get_tooltip(&self) -> PyResult<ThemeFontStyle<'py>> {
         let x = self.bound().getattr("tooltip")?;
         x.extract()
     }

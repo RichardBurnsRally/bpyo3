@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for VertexPaint<'py> {
     }
 }
 impl<'py> IsPaint<'py> for VertexPaint<'py> {}
-impl<'py> IsVertexPaint<'py> for VertexPaint<'py> {}
 impl<'py> VertexPaint<'py> {
-}
-pub trait IsVertexPaint<'py>: IsPaint<'py> {
-    fn get_use_group_restrict(&self) -> PyResult<bool> {
+    pub fn get_use_group_restrict(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_group_restrict")?;
         x.extract()
     }
-    fn set_use_group_restrict(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_group_restrict(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_group_restrict", v)
     }
 }

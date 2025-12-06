@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for TextureNodeCurveTime<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeCurveTime<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeCurveTime<'py> {}
 impl<'py> IsNode<'py> for TextureNodeCurveTime<'py> {}
-impl<'py> IsTextureNodeCurveTime<'py> for TextureNodeCurveTime<'py> {}
 impl<'py> TextureNodeCurveTime<'py> {
-}
-pub trait IsTextureNodeCurveTime<'py>: IsTextureNode<'py> {
-    fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         x.extract()
     }

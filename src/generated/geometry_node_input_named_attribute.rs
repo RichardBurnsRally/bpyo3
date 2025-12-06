@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputNamedAttribute<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputNamedAttribute<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputNamedAttribute<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputNamedAttribute<'py> {}
-impl<'py> IsGeometryNodeInputNamedAttribute<'py> for GeometryNodeInputNamedAttribute<'py> {}
 impl<'py> GeometryNodeInputNamedAttribute<'py> {
-}
-pub trait IsGeometryNodeInputNamedAttribute<'py>: IsGeometryNode<'py> {
-    fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

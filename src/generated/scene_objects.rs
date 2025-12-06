@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for SceneObjects<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSceneObjects<'py> for SceneObjects<'py> {}
 impl<'py> SceneObjects<'py> {
-}
-pub trait IsSceneObjects<'py>: BpyStruct<'py> {
 }

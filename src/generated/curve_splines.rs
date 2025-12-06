@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for CurveSplines<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurveSplines<'py> for CurveSplines<'py> {}
 impl<'py> CurveSplines<'py> {
-}
-pub trait IsCurveSplines<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<Spline<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<Spline<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&Spline<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&Spline<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         type_: CurveSplinesNewType,
     ) -> PyResult<(Spline<'py>)>
@@ -68,7 +65,7 @@ pub trait IsCurveSplines<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         spline: &Spline<'py>,
     ) -> PyResult<()>
@@ -80,7 +77,7 @@ pub trait IsCurveSplines<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

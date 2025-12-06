@@ -45,60 +45,57 @@ impl<'py> IntoPyObject<'py> for ParticleBrush<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsParticleBrush<'py> for ParticleBrush<'py> {}
 impl<'py> ParticleBrush<'py> {
-}
-pub trait IsParticleBrush<'py>: BpyStruct<'py> {
-    fn get_size(&self) -> PyResult<i64> {
+    pub fn get_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
-    fn get_count(&self) -> PyResult<i64> {
+    pub fn get_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
-    fn set_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
-    fn get_steps(&self) -> PyResult<i64> {
+    pub fn get_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("steps")?;
         x.extract()
     }
-    fn set_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("steps", v)
     }
-    fn get_puff_mode(&self) -> PyResult<ParticleBrushPuffMode> {
+    pub fn get_puff_mode(&self) -> PyResult<ParticleBrushPuffMode> {
         let x = self.bound().getattr("puff_mode")?;
         x.extract()
     }
-    fn set_puff_mode(&self, v: ParticleBrushPuffMode) -> PyResult<()> {
+    pub fn set_puff_mode(&self, v: ParticleBrushPuffMode) -> PyResult<()> {
         self.bound().setattr("puff_mode", v)
     }
-    fn get_use_puff_volume(&self) -> PyResult<bool> {
+    pub fn get_use_puff_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_puff_volume")?;
         x.extract()
     }
-    fn set_use_puff_volume(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_puff_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_puff_volume", v)
     }
-    fn get_length_mode(&self) -> PyResult<ParticleBrushLengthMode> {
+    pub fn get_length_mode(&self) -> PyResult<ParticleBrushLengthMode> {
         let x = self.bound().getattr("length_mode")?;
         x.extract()
     }
-    fn set_length_mode(&self, v: ParticleBrushLengthMode) -> PyResult<()> {
+    pub fn set_length_mode(&self, v: ParticleBrushLengthMode) -> PyResult<()> {
         self.bound().setattr("length_mode", v)
     }
-    fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         x.extract()
     }

@@ -97,36 +97,33 @@ impl<'py> IntoPyObject<'py> for CyclesDeviceSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesDeviceSettings<'py> {}
-impl<'py> IsCyclesDeviceSettings<'py> for CyclesDeviceSettings<'py> {}
 impl<'py> CyclesDeviceSettings<'py> {
-}
-pub trait IsCyclesDeviceSettings<'py>: IsPropertyGroup<'py> {
-    fn get_id(&self) -> PyResult<String> {
+    pub fn get_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    fn set_id(&self, v: &str) -> PyResult<()> {
+    pub fn set_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("id", v)
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_type(&self) -> PyResult<CyclesDeviceSettingsType> {
+    pub fn get_type(&self) -> PyResult<CyclesDeviceSettingsType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: CyclesDeviceSettingsType) -> PyResult<()> {
+    pub fn set_type(&self, v: CyclesDeviceSettingsType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
 }

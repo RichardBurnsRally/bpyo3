@@ -45,285 +45,282 @@ impl<'py> IntoPyObject<'py> for View3DShading<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsView3DShading<'py> for View3DShading<'py> {}
 impl<'py> View3DShading<'py> {
-}
-pub trait IsView3DShading<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<ShadingTypeItems> {
+    pub fn get_type(&self) -> PyResult<ShadingTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: ShadingTypeItems) -> PyResult<()> {
+    pub fn set_type(&self, v: ShadingTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_light(&self) -> PyResult<View3DShadingLight> {
+    pub fn get_light(&self) -> PyResult<View3DShadingLight> {
         let x = self.bound().getattr("light")?;
         x.extract()
     }
-    fn set_light(&self, v: View3DShadingLight) -> PyResult<()> {
+    pub fn set_light(&self, v: View3DShadingLight) -> PyResult<()> {
         self.bound().setattr("light", v)
     }
-    fn get_show_object_outline(&self) -> PyResult<bool> {
+    pub fn get_show_object_outline(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_outline")?;
         x.extract()
     }
-    fn set_show_object_outline(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_object_outline(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_outline", v)
     }
-    fn get_studio_light(&self) -> PyResult<View3DShadingStudioLight> {
+    pub fn get_studio_light(&self) -> PyResult<View3DShadingStudioLight> {
         let x = self.bound().getattr("studio_light")?;
         x.extract()
     }
-    fn set_studio_light(&self, v: View3DShadingStudioLight) -> PyResult<()> {
+    pub fn set_studio_light(&self, v: View3DShadingStudioLight) -> PyResult<()> {
         self.bound().setattr("studio_light", v)
     }
-    fn get_use_world_space_lighting(&self) -> PyResult<bool> {
+    pub fn get_use_world_space_lighting(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_world_space_lighting")?;
         x.extract()
     }
-    fn set_use_world_space_lighting(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_world_space_lighting(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_world_space_lighting", v)
     }
-    fn get_show_backface_culling(&self) -> PyResult<bool> {
+    pub fn get_show_backface_culling(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_backface_culling")?;
         x.extract()
     }
-    fn set_show_backface_culling(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_backface_culling(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_backface_culling", v)
     }
-    fn get_show_cavity(&self) -> PyResult<bool> {
+    pub fn get_show_cavity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cavity")?;
         x.extract()
     }
-    fn set_show_cavity(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_cavity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cavity", v)
     }
-    fn get_cavity_type(&self) -> PyResult<View3DShadingCavityType> {
+    pub fn get_cavity_type(&self) -> PyResult<View3DShadingCavityType> {
         let x = self.bound().getattr("cavity_type")?;
         x.extract()
     }
-    fn set_cavity_type(&self, v: View3DShadingCavityType) -> PyResult<()> {
+    pub fn set_cavity_type(&self, v: View3DShadingCavityType) -> PyResult<()> {
         self.bound().setattr("cavity_type", v)
     }
-    fn get_curvature_ridge_factor(&self) -> PyResult<f32> {
+    pub fn get_curvature_ridge_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("curvature_ridge_factor")?;
         x.extract()
     }
-    fn set_curvature_ridge_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_curvature_ridge_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("curvature_ridge_factor", v)
     }
-    fn get_curvature_valley_factor(&self) -> PyResult<f32> {
+    pub fn get_curvature_valley_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("curvature_valley_factor")?;
         x.extract()
     }
-    fn set_curvature_valley_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_curvature_valley_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("curvature_valley_factor", v)
     }
-    fn get_cavity_ridge_factor(&self) -> PyResult<f32> {
+    pub fn get_cavity_ridge_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("cavity_ridge_factor")?;
         x.extract()
     }
-    fn set_cavity_ridge_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_cavity_ridge_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("cavity_ridge_factor", v)
     }
-    fn get_cavity_valley_factor(&self) -> PyResult<f32> {
+    pub fn get_cavity_valley_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("cavity_valley_factor")?;
         x.extract()
     }
-    fn set_cavity_valley_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_cavity_valley_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("cavity_valley_factor", v)
     }
-    fn get_selected_studio_light(&self) -> PyResult<StudioLight<'py>> {
+    pub fn get_selected_studio_light(&self) -> PyResult<StudioLight<'py>> {
         let x = self.bound().getattr("selected_studio_light")?;
         x.extract()
     }
-    fn get_studiolight_rotate_z(&self) -> PyResult<f32> {
+    pub fn get_studiolight_rotate_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("studiolight_rotate_z")?;
         x.extract()
     }
-    fn set_studiolight_rotate_z(&self, v: f32) -> PyResult<()> {
+    pub fn set_studiolight_rotate_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("studiolight_rotate_z", v)
     }
-    fn get_studiolight_intensity(&self) -> PyResult<f32> {
+    pub fn get_studiolight_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("studiolight_intensity")?;
         x.extract()
     }
-    fn set_studiolight_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_studiolight_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("studiolight_intensity", v)
     }
-    fn get_studiolight_background_alpha(&self) -> PyResult<f32> {
+    pub fn get_studiolight_background_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("studiolight_background_alpha")?;
         x.extract()
     }
-    fn set_studiolight_background_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_studiolight_background_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("studiolight_background_alpha", v)
     }
-    fn get_studiolight_background_blur(&self) -> PyResult<f32> {
+    pub fn get_studiolight_background_blur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("studiolight_background_blur")?;
         x.extract()
     }
-    fn set_studiolight_background_blur(&self, v: f32) -> PyResult<()> {
+    pub fn set_studiolight_background_blur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("studiolight_background_blur", v)
     }
-    fn get_use_studiolight_view_rotation(&self) -> PyResult<bool> {
+    pub fn get_use_studiolight_view_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_studiolight_view_rotation")?;
         x.extract()
     }
-    fn set_use_studiolight_view_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_studiolight_view_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_studiolight_view_rotation", v)
     }
-    fn get_color_type(&self) -> PyResult<View3DShadingColorType> {
+    pub fn get_color_type(&self) -> PyResult<View3DShadingColorType> {
         let x = self.bound().getattr("color_type")?;
         x.extract()
     }
-    fn set_color_type(&self, v: View3DShadingColorType) -> PyResult<()> {
+    pub fn set_color_type(&self, v: View3DShadingColorType) -> PyResult<()> {
         self.bound().setattr("color_type", v)
     }
-    fn get_wireframe_color_type(&self) -> PyResult<View3DShadingWireframeColorType> {
+    pub fn get_wireframe_color_type(&self) -> PyResult<View3DShadingWireframeColorType> {
         let x = self.bound().getattr("wireframe_color_type")?;
         x.extract()
     }
-    fn set_wireframe_color_type(&self, v: View3DShadingWireframeColorType) -> PyResult<()> {
+    pub fn set_wireframe_color_type(&self, v: View3DShadingWireframeColorType) -> PyResult<()> {
         self.bound().setattr("wireframe_color_type", v)
     }
-    fn get_single_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_single_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("single_color")?;
         x.extract()
     }
-    fn set_single_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_single_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("single_color", v)
     }
-    fn get_background_type(&self) -> PyResult<View3DShadingBackgroundType> {
+    pub fn get_background_type(&self) -> PyResult<View3DShadingBackgroundType> {
         let x = self.bound().getattr("background_type")?;
         x.extract()
     }
-    fn set_background_type(&self, v: View3DShadingBackgroundType) -> PyResult<()> {
+    pub fn set_background_type(&self, v: View3DShadingBackgroundType) -> PyResult<()> {
         self.bound().setattr("background_type", v)
     }
-    fn get_background_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_background_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("background_color")?;
         x.extract()
     }
-    fn set_background_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_background_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("background_color", v)
     }
-    fn get_show_shadows(&self) -> PyResult<bool> {
+    pub fn get_show_shadows(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_shadows")?;
         x.extract()
     }
-    fn set_show_shadows(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_shadows(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_shadows", v)
     }
-    fn get_show_xray(&self) -> PyResult<bool> {
+    pub fn get_show_xray(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_xray")?;
         x.extract()
     }
-    fn set_show_xray(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_xray(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_xray", v)
     }
-    fn get_show_xray_wireframe(&self) -> PyResult<bool> {
+    pub fn get_show_xray_wireframe(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_xray_wireframe")?;
         x.extract()
     }
-    fn set_show_xray_wireframe(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_xray_wireframe(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_xray_wireframe", v)
     }
-    fn get_xray_alpha(&self) -> PyResult<f32> {
+    pub fn get_xray_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("xray_alpha")?;
         x.extract()
     }
-    fn set_xray_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_xray_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("xray_alpha", v)
     }
-    fn get_xray_alpha_wireframe(&self) -> PyResult<f32> {
+    pub fn get_xray_alpha_wireframe(&self) -> PyResult<f32> {
         let x = self.bound().getattr("xray_alpha_wireframe")?;
         x.extract()
     }
-    fn set_xray_alpha_wireframe(&self, v: f32) -> PyResult<()> {
+    pub fn set_xray_alpha_wireframe(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("xray_alpha_wireframe", v)
     }
-    fn get_use_dof(&self) -> PyResult<bool> {
+    pub fn get_use_dof(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dof")?;
         x.extract()
     }
-    fn set_use_dof(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_dof(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dof", v)
     }
-    fn get_use_scene_lights(&self) -> PyResult<bool> {
+    pub fn get_use_scene_lights(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scene_lights")?;
         x.extract()
     }
-    fn set_use_scene_lights(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scene_lights(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scene_lights", v)
     }
-    fn get_use_scene_world(&self) -> PyResult<bool> {
+    pub fn get_use_scene_world(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scene_world")?;
         x.extract()
     }
-    fn set_use_scene_world(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scene_world(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scene_world", v)
     }
-    fn get_use_scene_lights_render(&self) -> PyResult<bool> {
+    pub fn get_use_scene_lights_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scene_lights_render")?;
         x.extract()
     }
-    fn set_use_scene_lights_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scene_lights_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scene_lights_render", v)
     }
-    fn get_use_scene_world_render(&self) -> PyResult<bool> {
+    pub fn get_use_scene_world_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scene_world_render")?;
         x.extract()
     }
-    fn set_use_scene_world_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scene_world_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scene_world_render", v)
     }
-    fn get_show_specular_highlight(&self) -> PyResult<bool> {
+    pub fn get_show_specular_highlight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_specular_highlight")?;
         x.extract()
     }
-    fn set_show_specular_highlight(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_specular_highlight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_specular_highlight", v)
     }
-    fn get_object_outline_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_object_outline_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("object_outline_color")?;
         x.extract()
     }
-    fn set_object_outline_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_object_outline_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("object_outline_color", v)
     }
-    fn get_shadow_intensity(&self) -> PyResult<f32> {
+    pub fn get_shadow_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_intensity")?;
         x.extract()
     }
-    fn set_shadow_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_intensity", v)
     }
-    fn get_render_pass(&self) -> PyResult<View3DShadingRenderPass> {
+    pub fn get_render_pass(&self) -> PyResult<View3DShadingRenderPass> {
         let x = self.bound().getattr("render_pass")?;
         x.extract()
     }
-    fn set_render_pass(&self, v: View3DShadingRenderPass) -> PyResult<()> {
+    pub fn set_render_pass(&self, v: View3DShadingRenderPass) -> PyResult<()> {
         self.bound().setattr("render_pass", v)
     }
-    fn get_aov_name(&self) -> PyResult<String> {
+    pub fn get_aov_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("aov_name")?;
         x.extract()
     }
-    fn set_aov_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_aov_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("aov_name", v)
     }
-    fn get_use_compositor(&self) -> PyResult<View3DShadingUseCompositor> {
+    pub fn get_use_compositor(&self) -> PyResult<View3DShadingUseCompositor> {
         let x = self.bound().getattr("use_compositor")?;
         x.extract()
     }
-    fn set_use_compositor(&self, v: View3DShadingUseCompositor) -> PyResult<()> {
+    pub fn set_use_compositor(&self, v: View3DShadingUseCompositor) -> PyResult<()> {
         self.bound().setattr("use_compositor", v)
     }
-    fn get_cycles(&self) -> PyResult<CyclesView3DShadingSettings<'py>> {
+    pub fn get_cycles(&self) -> PyResult<CyclesView3DShadingSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         x.extract()
     }
-    fn bl_system_properties_get(
+    pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
     ) -> PyResult<(Option<SomePropertyGroup<'py>>)>

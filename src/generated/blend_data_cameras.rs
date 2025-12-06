@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataCameras<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataCameras<'py> for BlendDataCameras<'py> {}
 impl<'py> BlendDataCameras<'py> {
-}
-pub trait IsBlendDataCameras<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(Camera<'py>)>
@@ -61,7 +58,7 @@ pub trait IsBlendDataCameras<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         camera: &Camera<'py>,
         do_unlink: Option<bool>,
@@ -86,7 +83,7 @@ pub trait IsBlendDataCameras<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

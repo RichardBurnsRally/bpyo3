@@ -103,29 +103,26 @@ impl<'py> IntoPyObject<'py> for VertexGroup<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsVertexGroup<'py> for VertexGroup<'py> {}
 impl<'py> VertexGroup<'py> {
-}
-pub trait IsVertexGroup<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_lock_weight(&self) -> PyResult<bool> {
+    pub fn get_lock_weight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_weight")?;
         x.extract()
     }
-    fn set_lock_weight(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_weight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_weight", v)
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-    fn add(
+    pub fn add(
         &self,
         index: [i64; 1],
         weight: f32,
@@ -141,7 +138,7 @@ pub trait IsVertexGroup<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(())
     }
-    fn remove(
+    pub fn remove(
         &self,
         index: [i64; 1],
     ) -> PyResult<()>
@@ -153,7 +150,7 @@ pub trait IsVertexGroup<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn weight(
+    pub fn weight(
         &self,
         index: i64,
     ) -> PyResult<(f32)>

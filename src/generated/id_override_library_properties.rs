@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for IDOverrideLibraryProperties<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsIDOverrideLibraryProperties<'py> for IDOverrideLibraryProperties<'py> {}
 impl<'py> IDOverrideLibraryProperties<'py> {
-}
-pub trait IsIDOverrideLibraryProperties<'py>: BpyStruct<'py> {
-    fn add(
+    pub fn add(
         &self,
         rna_path: &str,
     ) -> PyResult<(IDOverrideLibraryProperty<'py>)>
@@ -61,7 +58,7 @@ pub trait IsIDOverrideLibraryProperties<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         property: &IDOverrideLibraryProperty<'py>,
     ) -> PyResult<()>

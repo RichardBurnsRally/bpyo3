@@ -132,50 +132,47 @@ impl<'py> IntoPyObject<'py> for NodeCompositorFileOutputItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeCompositorFileOutputItem<'py> for NodeCompositorFileOutputItem<'py> {}
 impl<'py> NodeCompositorFileOutputItem<'py> {
-}
-pub trait IsNodeCompositorFileOutputItem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("socket_type")?;
         x.extract()
     }
-    fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
-    fn get_vector_socket_dimensions(&self) -> PyResult<i64> {
+    pub fn get_vector_socket_dimensions(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vector_socket_dimensions")?;
         x.extract()
     }
-    fn set_vector_socket_dimensions(&self, v: i64) -> PyResult<()> {
+    pub fn set_vector_socket_dimensions(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vector_socket_dimensions", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn get_override_node_format(&self) -> PyResult<bool> {
+    pub fn get_override_node_format(&self) -> PyResult<bool> {
         let x = self.bound().getattr("override_node_format")?;
         x.extract()
     }
-    fn set_override_node_format(&self, v: bool) -> PyResult<()> {
+    pub fn set_override_node_format(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("override_node_format", v)
     }
-    fn get_save_as_render(&self) -> PyResult<bool> {
+    pub fn get_save_as_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("save_as_render")?;
         x.extract()
     }
-    fn set_save_as_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_save_as_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("save_as_render", v)
     }
-    fn get_format(&self) -> PyResult<ImageFormatSettings<'py>> {
+    pub fn get_format(&self) -> PyResult<ImageFormatSettings<'py>> {
         let x = self.bound().getattr("format")?;
         x.extract()
     }

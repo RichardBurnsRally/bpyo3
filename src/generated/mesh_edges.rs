@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for MeshEdges<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshEdges<'py> for MeshEdges<'py> {}
 impl<'py> MeshEdges<'py> {
-}
-pub trait IsMeshEdges<'py>: BpyStruct<'py> {
-    fn add(
+    pub fn add(
         &self,
         count: i64,
     ) -> PyResult<()>

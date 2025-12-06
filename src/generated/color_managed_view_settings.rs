@@ -45,82 +45,79 @@ impl<'py> IntoPyObject<'py> for ColorManagedViewSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsColorManagedViewSettings<'py> for ColorManagedViewSettings<'py> {}
 impl<'py> ColorManagedViewSettings<'py> {
-}
-pub trait IsColorManagedViewSettings<'py>: BpyStruct<'py> {
-    fn get_look(&self) -> PyResult<ColorManagedViewSettingsLook> {
+    pub fn get_look(&self) -> PyResult<ColorManagedViewSettingsLook> {
         let x = self.bound().getattr("look")?;
         x.extract()
     }
-    fn set_look(&self, v: ColorManagedViewSettingsLook) -> PyResult<()> {
+    pub fn set_look(&self, v: ColorManagedViewSettingsLook) -> PyResult<()> {
         self.bound().setattr("look", v)
     }
-    fn get_view_transform(&self) -> PyResult<ColorManagedViewSettingsViewTransform> {
+    pub fn get_view_transform(&self) -> PyResult<ColorManagedViewSettingsViewTransform> {
         let x = self.bound().getattr("view_transform")?;
         x.extract()
     }
-    fn set_view_transform(&self, v: ColorManagedViewSettingsViewTransform) -> PyResult<()> {
+    pub fn set_view_transform(&self, v: ColorManagedViewSettingsViewTransform) -> PyResult<()> {
         self.bound().setattr("view_transform", v)
     }
-    fn get_exposure(&self) -> PyResult<f32> {
+    pub fn get_exposure(&self) -> PyResult<f32> {
         let x = self.bound().getattr("exposure")?;
         x.extract()
     }
-    fn set_exposure(&self, v: f32) -> PyResult<()> {
+    pub fn set_exposure(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("exposure", v)
     }
-    fn get_gamma(&self) -> PyResult<f32> {
+    pub fn get_gamma(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gamma")?;
         x.extract()
     }
-    fn set_gamma(&self, v: f32) -> PyResult<()> {
+    pub fn set_gamma(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gamma", v)
     }
-    fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_mapping")?;
         x.extract()
     }
-    fn get_use_curve_mapping(&self) -> PyResult<bool> {
+    pub fn get_use_curve_mapping(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_curve_mapping")?;
         x.extract()
     }
-    fn set_use_curve_mapping(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_curve_mapping(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_curve_mapping", v)
     }
-    fn get_use_white_balance(&self) -> PyResult<bool> {
+    pub fn get_use_white_balance(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_white_balance")?;
         x.extract()
     }
-    fn set_use_white_balance(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_white_balance(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_white_balance", v)
     }
-    fn get_white_balance_temperature(&self) -> PyResult<f32> {
+    pub fn get_white_balance_temperature(&self) -> PyResult<f32> {
         let x = self.bound().getattr("white_balance_temperature")?;
         x.extract()
     }
-    fn set_white_balance_temperature(&self, v: f32) -> PyResult<()> {
+    pub fn set_white_balance_temperature(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("white_balance_temperature", v)
     }
-    fn get_white_balance_tint(&self) -> PyResult<f32> {
+    pub fn get_white_balance_tint(&self) -> PyResult<f32> {
         let x = self.bound().getattr("white_balance_tint")?;
         x.extract()
     }
-    fn set_white_balance_tint(&self, v: f32) -> PyResult<()> {
+    pub fn set_white_balance_tint(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("white_balance_tint", v)
     }
-    fn get_white_balance_whitepoint(&self) -> PyResult<[f32; 3]> {
+    pub fn get_white_balance_whitepoint(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("white_balance_whitepoint")?;
         x.extract()
     }
-    fn set_white_balance_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_white_balance_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("white_balance_whitepoint", v)
     }
-    fn get_is_hdr(&self) -> PyResult<bool> {
+    pub fn get_is_hdr(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_hdr")?;
         x.extract()
     }
-    fn get_support_emulation(&self) -> PyResult<bool> {
+    pub fn get_support_emulation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("support_emulation")?;
         x.extract()
     }

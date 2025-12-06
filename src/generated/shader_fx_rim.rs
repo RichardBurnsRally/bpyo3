@@ -46,50 +46,47 @@ impl<'py> IntoPyObject<'py> for ShaderFxRim<'py> {
     }
 }
 impl<'py> IsShaderFx<'py> for ShaderFxRim<'py> {}
-impl<'py> IsShaderFxRim<'py> for ShaderFxRim<'py> {}
 impl<'py> ShaderFxRim<'py> {
-}
-pub trait IsShaderFxRim<'py>: IsShaderFx<'py> {
-    fn get_offset(&self) -> PyResult<[i64; 2]> {
+    pub fn get_offset(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_offset(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_rim_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_rim_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rim_color")?;
         x.extract()
     }
-    fn set_rim_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_rim_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rim_color", v)
     }
-    fn get_mask_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_mask_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("mask_color")?;
         x.extract()
     }
-    fn set_mask_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_mask_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("mask_color", v)
     }
-    fn get_mode(&self) -> PyResult<ShaderFxRimMode> {
+    pub fn get_mode(&self) -> PyResult<ShaderFxRimMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: ShaderFxRimMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: ShaderFxRimMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_blur(&self) -> PyResult<[i64; 2]> {
+    pub fn get_blur(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("blur")?;
         x.extract()
     }
-    fn set_blur(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_blur(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("blur", v)
     }
-    fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
-    fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
 }

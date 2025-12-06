@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeCollectionInfo<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCollectionInfo<'py> {}
-impl<'py> IsGeometryNodeCollectionInfo<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> GeometryNodeCollectionInfo<'py> {
-}
-pub trait IsGeometryNodeCollectionInfo<'py>: IsGeometryNode<'py> {
-    fn get_transform_space(&self) -> PyResult<GeometryNodeCollectionInfoTransformSpace> {
+    pub fn get_transform_space(&self) -> PyResult<GeometryNodeCollectionInfoTransformSpace> {
         let x = self.bound().getattr("transform_space")?;
         x.extract()
     }
-    fn set_transform_space(&self, v: GeometryNodeCollectionInfoTransformSpace) -> PyResult<()> {
+    pub fn set_transform_space(&self, v: GeometryNodeCollectionInfoTransformSpace) -> PyResult<()> {
         self.bound().setattr("transform_space", v)
     }
 }

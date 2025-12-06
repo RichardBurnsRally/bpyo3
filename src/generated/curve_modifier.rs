@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for CurveModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for CurveModifier<'py> {}
-impl<'py> IsCurveModifier<'py> for CurveModifier<'py> {}
 impl<'py> CurveModifier<'py> {
-}
-pub trait IsCurveModifier<'py>: IsModifier<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_deform_axis(&self) -> PyResult<CurveModifierDeformAxis> {
+    pub fn get_deform_axis(&self) -> PyResult<CurveModifierDeformAxis> {
         let x = self.bound().getattr("deform_axis")?;
         x.extract()
     }
-    fn set_deform_axis(&self, v: CurveModifierDeformAxis) -> PyResult<()> {
+    pub fn set_deform_axis(&self, v: CurveModifierDeformAxis) -> PyResult<()> {
         self.bound().setattr("deform_axis", v)
     }
 }

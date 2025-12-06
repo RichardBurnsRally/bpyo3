@@ -47,33 +47,30 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_Simplification<'py> {
 }
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_Simplification<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_Simplification<'py> {}
-impl<'py> IsLineStyleGeometryModifier_Simplification<'py> for LineStyleGeometryModifier_Simplification<'py> {}
 impl<'py> LineStyleGeometryModifier_Simplification<'py> {
-}
-pub trait IsLineStyleGeometryModifier_Simplification<'py>: IsLineStyleGeometryModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_tolerance(&self) -> PyResult<f32> {
+    pub fn get_tolerance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tolerance")?;
         x.extract()
     }
-    fn set_tolerance(&self, v: f32) -> PyResult<()> {
+    pub fn set_tolerance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tolerance", v)
     }
 }

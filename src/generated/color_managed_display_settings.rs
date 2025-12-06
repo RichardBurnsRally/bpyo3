@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for ColorManagedDisplaySettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsColorManagedDisplaySettings<'py> for ColorManagedDisplaySettings<'py> {}
 impl<'py> ColorManagedDisplaySettings<'py> {
-}
-pub trait IsColorManagedDisplaySettings<'py>: BpyStruct<'py> {
-    fn get_display_device(&self) -> PyResult<ColorManagedDisplaySettingsDisplayDevice> {
+    pub fn get_display_device(&self) -> PyResult<ColorManagedDisplaySettingsDisplayDevice> {
         let x = self.bound().getattr("display_device")?;
         x.extract()
     }
-    fn set_display_device(&self, v: ColorManagedDisplaySettingsDisplayDevice) -> PyResult<()> {
+    pub fn set_display_device(&self, v: ColorManagedDisplaySettingsDisplayDevice) -> PyResult<()> {
         self.bound().setattr("display_device", v)
     }
-    fn get_emulation(&self) -> PyResult<ColorManagedDisplaySettingsEmulation> {
+    pub fn get_emulation(&self) -> PyResult<ColorManagedDisplaySettingsEmulation> {
         let x = self.bound().getattr("emulation")?;
         x.extract()
     }
-    fn set_emulation(&self, v: ColorManagedDisplaySettingsEmulation) -> PyResult<()> {
+    pub fn set_emulation(&self, v: ColorManagedDisplaySettingsEmulation) -> PyResult<()> {
         self.bound().setattr("emulation", v)
     }
 }

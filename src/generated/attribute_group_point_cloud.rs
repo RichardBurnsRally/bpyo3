@@ -45,29 +45,26 @@ impl<'py> IntoPyObject<'py> for AttributeGroupPointCloud<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAttributeGroupPointCloud<'py> for AttributeGroupPointCloud<'py> {}
 impl<'py> AttributeGroupPointCloud<'py> {
-}
-pub trait IsAttributeGroupPointCloud<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsAttribute<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active", v)
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn new<A>(
+    pub fn new<A>(
         &self,
         name: &str,
         domain: AttributeDomainItems,
@@ -84,7 +81,7 @@ pub trait IsAttributeGroupPointCloud<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         attribute: &T0,
     ) -> PyResult<()>
@@ -99,7 +96,7 @@ pub trait IsAttributeGroupPointCloud<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn domain_size(
+    pub fn domain_size(
         &self,
         domain: AttributeDomainItems,
     ) -> PyResult<(i64)>

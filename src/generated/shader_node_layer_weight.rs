@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeLayerWeight<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeLayerWeight<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeLayerWeight<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeLayerWeight<'py> {}
-impl<'py> IsShaderNodeLayerWeight<'py> for ShaderNodeLayerWeight<'py> {}
 impl<'py> ShaderNodeLayerWeight<'py> {
-}
-pub trait IsShaderNodeLayerWeight<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeLayerWeightInputNodeSocketFloat {

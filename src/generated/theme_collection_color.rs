@@ -98,15 +98,12 @@ impl<'py> IntoPyObject<'py> for ThemeCollectionColor<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeCollectionColor<'py> for ThemeCollectionColor<'py> {}
 impl<'py> ThemeCollectionColor<'py> {
-}
-pub trait IsThemeCollectionColor<'py>: BpyStruct<'py> {
-    fn get_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
 }

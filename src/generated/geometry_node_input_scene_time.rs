@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputSceneTime<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputSceneTime<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputSceneTime<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputSceneTime<'py> {}
-impl<'py> IsGeometryNodeInputSceneTime<'py> for GeometryNodeInputSceneTime<'py> {}
 impl<'py> GeometryNodeInputSceneTime<'py> {
-}
-pub trait IsGeometryNodeInputSceneTime<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputSceneTimeOutputNodeSocketFloat {

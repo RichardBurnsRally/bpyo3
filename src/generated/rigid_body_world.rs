@@ -45,68 +45,65 @@ impl<'py> IntoPyObject<'py> for RigidBodyWorld<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRigidBodyWorld<'py> for RigidBodyWorld<'py> {}
 impl<'py> RigidBodyWorld<'py> {
-}
-pub trait IsRigidBodyWorld<'py>: BpyStruct<'py> {
-    fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
-    fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("collection", v)
     }
-    fn get_constraints(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_constraints(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("constraints")?;
         x.extract()
     }
-    fn set_constraints(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_constraints(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("constraints", v)
     }
-    fn get_enabled(&self) -> PyResult<bool> {
+    pub fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("enabled")?;
         x.extract()
     }
-    fn set_enabled(&self, v: bool) -> PyResult<()> {
+    pub fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("enabled", v)
     }
-    fn get_time_scale(&self) -> PyResult<f32> {
+    pub fn get_time_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_scale")?;
         x.extract()
     }
-    fn set_time_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_time_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time_scale", v)
     }
-    fn get_substeps_per_frame(&self) -> PyResult<i64> {
+    pub fn get_substeps_per_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("substeps_per_frame")?;
         x.extract()
     }
-    fn set_substeps_per_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_substeps_per_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("substeps_per_frame", v)
     }
-    fn get_solver_iterations(&self) -> PyResult<i64> {
+    pub fn get_solver_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("solver_iterations")?;
         x.extract()
     }
-    fn set_solver_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_solver_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("solver_iterations", v)
     }
-    fn get_use_split_impulse(&self) -> PyResult<bool> {
+    pub fn get_use_split_impulse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_split_impulse")?;
         x.extract()
     }
-    fn set_use_split_impulse(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_split_impulse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_split_impulse", v)
     }
-    fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
+    pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
         x.extract()
     }
-    fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
+    pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
         let x = self.bound().getattr("effector_weights")?;
         x.extract()
     }
-    fn convex_sweep_test(
+    pub fn convex_sweep_test(
         &self,
         object: &Object<'py>,
         start: [f32; 3],

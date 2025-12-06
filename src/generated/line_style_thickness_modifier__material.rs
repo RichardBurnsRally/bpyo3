@@ -47,79 +47,76 @@ impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier_Material<'py> {
 }
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier_Material<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_Material<'py> {}
-impl<'py> IsLineStyleThicknessModifier_Material<'py> for LineStyleThicknessModifier_Material<'py> {}
 impl<'py> LineStyleThicknessModifier_Material<'py> {
-}
-pub trait IsLineStyleThicknessModifier_Material<'py>: IsLineStyleThicknessModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_blend(&self) -> PyResult<LineStyleThicknessModifier_MaterialBlend> {
+    pub fn get_blend(&self) -> PyResult<LineStyleThicknessModifier_MaterialBlend> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
-    fn set_blend(&self, v: LineStyleThicknessModifier_MaterialBlend) -> PyResult<()> {
+    pub fn set_blend(&self, v: LineStyleThicknessModifier_MaterialBlend) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
-    fn get_influence(&self) -> PyResult<f32> {
+    pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
-    fn set_influence(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_material_attribute(&self) -> PyResult<LineStyleThicknessModifier_MaterialMaterialAttribute> {
+    pub fn get_material_attribute(&self) -> PyResult<LineStyleThicknessModifier_MaterialMaterialAttribute> {
         let x = self.bound().getattr("material_attribute")?;
         x.extract()
     }
-    fn set_material_attribute(&self, v: LineStyleThicknessModifier_MaterialMaterialAttribute) -> PyResult<()> {
+    pub fn set_material_attribute(&self, v: LineStyleThicknessModifier_MaterialMaterialAttribute) -> PyResult<()> {
         self.bound().setattr("material_attribute", v)
     }
-    fn get_mapping(&self) -> PyResult<LineStyleThicknessModifier_MaterialMapping> {
+    pub fn get_mapping(&self) -> PyResult<LineStyleThicknessModifier_MaterialMapping> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
-    fn set_mapping(&self, v: LineStyleThicknessModifier_MaterialMapping) -> PyResult<()> {
+    pub fn set_mapping(&self, v: LineStyleThicknessModifier_MaterialMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
-    fn get_invert(&self) -> PyResult<bool> {
+    pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
-    fn set_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
-    fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         x.extract()
     }
-    fn get_value_min(&self) -> PyResult<f32> {
+    pub fn get_value_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("value_min")?;
         x.extract()
     }
-    fn set_value_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_value_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("value_min", v)
     }
-    fn get_value_max(&self) -> PyResult<f32> {
+    pub fn get_value_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("value_max")?;
         x.extract()
     }
-    fn set_value_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_value_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("value_max", v)
     }
 }

@@ -46,57 +46,54 @@ impl<'py> IntoPyObject<'py> for LimitDistanceConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for LimitDistanceConstraint<'py> {}
-impl<'py> IsLimitDistanceConstraint<'py> for LimitDistanceConstraint<'py> {}
 impl<'py> LimitDistanceConstraint<'py> {
-}
-pub trait IsLimitDistanceConstraint<'py>: IsConstraint<'py> {
-    fn get_head_tail(&self) -> PyResult<f32> {
+    pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()
     }
-    fn set_head_tail(&self, v: f32) -> PyResult<()> {
+    pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("head_tail", v)
     }
-    fn get_use_bbone_shape(&self) -> PyResult<bool> {
+    pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bbone_shape")?;
         x.extract()
     }
-    fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bbone_shape", v)
     }
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_distance(&self) -> PyResult<f32> {
+    pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
-    fn set_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
-    fn get_limit_mode(&self) -> PyResult<LimitDistanceConstraintLimitMode> {
+    pub fn get_limit_mode(&self) -> PyResult<LimitDistanceConstraintLimitMode> {
         let x = self.bound().getattr("limit_mode")?;
         x.extract()
     }
-    fn set_limit_mode(&self, v: LimitDistanceConstraintLimitMode) -> PyResult<()> {
+    pub fn set_limit_mode(&self, v: LimitDistanceConstraintLimitMode) -> PyResult<()> {
         self.bound().setattr("limit_mode", v)
     }
-    fn get_use_transform_limit(&self) -> PyResult<bool> {
+    pub fn get_use_transform_limit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform_limit")?;
         x.extract()
     }
-    fn set_use_transform_limit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transform_limit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform_limit", v)
     }
 }

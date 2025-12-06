@@ -45,28 +45,24 @@ impl<'py> IntoPyObject<'py> for SpreadsheetTableIDGeometry<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpreadsheetTableID<'py> for SpreadsheetTableIDGeometry<'py> {}
-impl<'py> IsSpreadsheetTableIDGeometry<'py> for SpreadsheetTableIDGeometry<'py> {}
 impl<'py> SpreadsheetTableIDGeometry<'py> {
-}
-pub trait IsSpreadsheetTableIDGeometry<'py>: IsSpreadsheetTableID<'py> {
-    fn get_object_eval_state(&self) -> PyResult<SpreadsheetTableIDGeometryObjectEvalState> {
+    pub fn get_object_eval_state(&self) -> PyResult<SpreadsheetTableIDGeometryObjectEvalState> {
         let x = self.bound().getattr("object_eval_state")?;
         x.extract()
     }
-    fn get_geometry_component_type(&self) -> PyResult<GeometryComponentTypeItems> {
+    pub fn get_geometry_component_type(&self) -> PyResult<GeometryComponentTypeItems> {
         let x = self.bound().getattr("geometry_component_type")?;
         x.extract()
     }
-    fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
+    pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("attribute_domain")?;
         x.extract()
     }
-    fn get_viewer_path(&self) -> PyResult<ViewerPath<'py>> {
+    pub fn get_viewer_path(&self) -> PyResult<ViewerPath<'py>> {
         let x = self.bound().getattr("viewer_path")?;
         x.extract()
     }
-    fn get_layer_index(&self) -> PyResult<i64> {
+    pub fn get_layer_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_index")?;
         x.extract()
     }

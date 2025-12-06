@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeBoxMask<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeBoxMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeBoxMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeBoxMask<'py> {}
-impl<'py> IsCompositorNodeBoxMask<'py> for CompositorNodeBoxMask<'py> {}
 impl<'py> CompositorNodeBoxMask<'py> {
-}
-pub trait IsCompositorNodeBoxMask<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

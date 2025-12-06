@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for Linesets<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLinesets<'py> for Linesets<'py> {}
 impl<'py> Linesets<'py> {
-}
-pub trait IsLinesets<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<FreestyleLineSet<'py>> {
+    pub fn get_active(&self) -> PyResult<FreestyleLineSet<'py>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(FreestyleLineSet<'py>)>
@@ -72,7 +69,7 @@ pub trait IsLinesets<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         lineset: &FreestyleLineSet<'py>,
     ) -> PyResult<()>

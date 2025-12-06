@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeLensdist<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeLensdist<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeLensdist<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeLensdist<'py> {}
-impl<'py> IsCompositorNodeLensdist<'py> for CompositorNodeLensdist<'py> {}
 impl<'py> CompositorNodeLensdist<'py> {
-}
-pub trait IsCompositorNodeLensdist<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

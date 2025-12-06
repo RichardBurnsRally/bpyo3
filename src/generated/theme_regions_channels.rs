@@ -45,29 +45,26 @@ impl<'py> IntoPyObject<'py> for ThemeRegionsChannels<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeRegionsChannels<'py> for ThemeRegionsChannels<'py> {}
 impl<'py> ThemeRegionsChannels<'py> {
-}
-pub trait IsThemeRegionsChannels<'py>: BpyStruct<'py> {
-    fn get_back(&self) -> PyResult<[f32; 3]> {
+    pub fn get_back(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("back")?;
         x.extract()
     }
-    fn set_back(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_back(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("back", v)
     }
-    fn get_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("text")?;
         x.extract()
     }
-    fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("text", v)
     }
-    fn get_text_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_text_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("text_selected")?;
         x.extract()
     }
-    fn set_text_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_text_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("text_selected", v)
     }
 }

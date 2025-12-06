@@ -45,16 +45,12 @@ impl<'py> IntoPyObject<'py> for ActionKeyframeStrip<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionStrip<'py> for ActionKeyframeStrip<'py> {}
-impl<'py> IsActionKeyframeStrip<'py> for ActionKeyframeStrip<'py> {}
 impl<'py> ActionKeyframeStrip<'py> {
-}
-pub trait IsActionKeyframeStrip<'py>: IsActionStrip<'py> {
-    fn get_channelbags(&self) -> PyResult<ActionChannelbags<'py>> {
+    pub fn get_channelbags(&self) -> PyResult<ActionChannelbags<'py>> {
         let x = self.bound().getattr("channelbags")?;
         x.extract()
     }
-    fn channelbag(
+    pub fn channelbag(
         &self,
         slot: &ActionSlot<'py>,
         ensure: Option<bool>,
@@ -71,7 +67,7 @@ pub trait IsActionKeyframeStrip<'py>: IsActionStrip<'py> {
         let result = self.bound().call_method("channelbag", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn key_insert(
+    pub fn key_insert(
         &self,
         slot: &ActionSlot<'py>,
         data_path: &str,

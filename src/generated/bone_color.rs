@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for BoneColor<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBoneColor<'py> for BoneColor<'py> {}
 impl<'py> BoneColor<'py> {
-}
-pub trait IsBoneColor<'py>: BpyStruct<'py> {
-    fn get_palette(&self) -> PyResult<BoneColorPalette> {
+    pub fn get_palette(&self) -> PyResult<BoneColorPalette> {
         let x = self.bound().getattr("palette")?;
         x.extract()
     }
-    fn set_palette(&self, v: BoneColorPalette) -> PyResult<()> {
+    pub fn set_palette(&self, v: BoneColorPalette) -> PyResult<()> {
         self.bound().setattr("palette", v)
     }
-    fn get_is_custom(&self) -> PyResult<bool> {
+    pub fn get_is_custom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_custom")?;
         x.extract()
     }
-    fn get_custom(&self) -> PyResult<ThemeBoneColorSet<'py>> {
+    pub fn get_custom(&self) -> PyResult<ThemeBoneColorSet<'py>> {
         let x = self.bound().getattr("custom")?;
         x.extract()
     }

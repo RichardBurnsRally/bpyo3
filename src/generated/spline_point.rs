@@ -182,57 +182,54 @@ impl<'py> IntoPyObject<'py> for SplinePoint<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSplinePoint<'py> for SplinePoint<'py> {}
 impl<'py> SplinePoint<'py> {
-}
-pub trait IsSplinePoint<'py>: BpyStruct<'py> {
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
-    fn get_co(&self) -> PyResult<[f32; 4]> {
+    pub fn get_co(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn set_co(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_co(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
-    fn get_weight(&self) -> PyResult<f32> {
+    pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
-    fn set_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
-    fn get_tilt(&self) -> PyResult<f32> {
+    pub fn get_tilt(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tilt")?;
         x.extract()
     }
-    fn set_tilt(&self, v: f32) -> PyResult<()> {
+    pub fn set_tilt(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tilt", v)
     }
-    fn get_weight_softbody(&self) -> PyResult<f32> {
+    pub fn get_weight_softbody(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_softbody")?;
         x.extract()
     }
-    fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_softbody", v)
     }
-    fn get_radius(&self) -> PyResult<f32> {
+    pub fn get_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
-    fn set_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
 }

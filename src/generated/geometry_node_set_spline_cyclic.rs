@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSetSplineCyclic<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetSplineCyclic<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetSplineCyclic<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetSplineCyclic<'py> {}
-impl<'py> IsGeometryNodeSetSplineCyclic<'py> for GeometryNodeSetSplineCyclic<'py> {}
 impl<'py> GeometryNodeSetSplineCyclic<'py> {
-}
-pub trait IsGeometryNodeSetSplineCyclic<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetSplineCyclicInputNodeSocketGeometry {

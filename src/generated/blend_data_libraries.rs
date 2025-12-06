@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataLibraries<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataLibraries<'py> for BlendDataLibraries<'py> {}
 impl<'py> BlendDataLibraries<'py> {
-}
-pub trait IsBlendDataLibraries<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>
@@ -61,7 +58,7 @@ pub trait IsBlendDataLibraries<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
-    fn remove(
+    pub fn remove(
         &self,
         library: &Library<'py>,
         do_unlink: Option<bool>,

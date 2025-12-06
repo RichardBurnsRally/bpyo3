@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for ShaderNodeRGBCurve<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeRGBCurve<'py> {}
-impl<'py> IsShaderNodeRGBCurve<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> ShaderNodeRGBCurve<'py> {
-}
-pub trait IsShaderNodeRGBCurve<'py>: IsShaderNode<'py> {
-    fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }

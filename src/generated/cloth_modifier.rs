@@ -46,35 +46,32 @@ impl<'py> IntoPyObject<'py> for ClothModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for ClothModifier<'py> {}
-impl<'py> IsClothModifier<'py> for ClothModifier<'py> {}
 impl<'py> ClothModifier<'py> {
-}
-pub trait IsClothModifier<'py>: IsModifier<'py> {
-    fn get_settings(&self) -> PyResult<ClothSettings<'py>> {
+    pub fn get_settings(&self) -> PyResult<ClothSettings<'py>> {
         let x = self.bound().getattr("settings")?;
         x.extract()
     }
-    fn get_collision_settings(&self) -> PyResult<ClothCollisionSettings<'py>> {
+    pub fn get_collision_settings(&self) -> PyResult<ClothCollisionSettings<'py>> {
         let x = self.bound().getattr("collision_settings")?;
         x.extract()
     }
-    fn get_solver_result(&self) -> PyResult<ClothSolverResult<'py>> {
+    pub fn get_solver_result(&self) -> PyResult<ClothSolverResult<'py>> {
         let x = self.bound().getattr("solver_result")?;
         x.extract()
     }
-    fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
+    pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
         x.extract()
     }
-    fn get_hair_grid_min(&self) -> PyResult<[f32; 3]> {
+    pub fn get_hair_grid_min(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("hair_grid_min")?;
         x.extract()
     }
-    fn get_hair_grid_max(&self) -> PyResult<[f32; 3]> {
+    pub fn get_hair_grid_max(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("hair_grid_max")?;
         x.extract()
     }
-    fn get_hair_grid_resolution(&self) -> PyResult<[i64; 3]> {
+    pub fn get_hair_grid_resolution(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("hair_grid_resolution")?;
         x.extract()
     }

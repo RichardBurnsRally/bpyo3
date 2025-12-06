@@ -595,377 +595,374 @@ impl<'py> IntoPyObject<'py> for DynamicPaintSurface<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDynamicPaintSurface<'py> for DynamicPaintSurface<'py> {}
 impl<'py> DynamicPaintSurface<'py> {
-}
-pub trait IsDynamicPaintSurface<'py>: BpyStruct<'py> {
-    fn get_surface_format(&self) -> PyResult<DynamicPaintSurfaceSurfaceFormat> {
+    pub fn get_surface_format(&self) -> PyResult<DynamicPaintSurfaceSurfaceFormat> {
         let x = self.bound().getattr("surface_format")?;
         x.extract()
     }
-    fn set_surface_format(&self, v: DynamicPaintSurfaceSurfaceFormat) -> PyResult<()> {
+    pub fn set_surface_format(&self, v: DynamicPaintSurfaceSurfaceFormat) -> PyResult<()> {
         self.bound().setattr("surface_format", v)
     }
-    fn get_surface_type(&self) -> PyResult<DynamicPaintSurfaceSurfaceType> {
+    pub fn get_surface_type(&self) -> PyResult<DynamicPaintSurfaceSurfaceType> {
         let x = self.bound().getattr("surface_type")?;
         x.extract()
     }
-    fn set_surface_type(&self, v: DynamicPaintSurfaceSurfaceType) -> PyResult<()> {
+    pub fn set_surface_type(&self, v: DynamicPaintSurfaceSurfaceType) -> PyResult<()> {
         self.bound().setattr("surface_type", v)
     }
-    fn get_is_active(&self) -> PyResult<bool> {
+    pub fn get_is_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active")?;
         x.extract()
     }
-    fn set_is_active(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active", v)
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_brush_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_brush_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("brush_collection")?;
         x.extract()
     }
-    fn set_brush_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_brush_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("brush_collection", v)
     }
-    fn get_use_dissolve(&self) -> PyResult<bool> {
+    pub fn get_use_dissolve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dissolve")?;
         x.extract()
     }
-    fn set_use_dissolve(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_dissolve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dissolve", v)
     }
-    fn get_dissolve_speed(&self) -> PyResult<i64> {
+    pub fn get_dissolve_speed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dissolve_speed")?;
         x.extract()
     }
-    fn set_dissolve_speed(&self, v: i64) -> PyResult<()> {
+    pub fn set_dissolve_speed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dissolve_speed", v)
     }
-    fn get_use_drying(&self) -> PyResult<bool> {
+    pub fn get_use_drying(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_drying")?;
         x.extract()
     }
-    fn set_use_drying(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_drying(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_drying", v)
     }
-    fn get_dry_speed(&self) -> PyResult<i64> {
+    pub fn get_dry_speed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dry_speed")?;
         x.extract()
     }
-    fn set_dry_speed(&self, v: i64) -> PyResult<()> {
+    pub fn set_dry_speed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dry_speed", v)
     }
-    fn get_image_resolution(&self) -> PyResult<i64> {
+    pub fn get_image_resolution(&self) -> PyResult<i64> {
         let x = self.bound().getattr("image_resolution")?;
         x.extract()
     }
-    fn set_image_resolution(&self, v: i64) -> PyResult<()> {
+    pub fn set_image_resolution(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("image_resolution", v)
     }
-    fn get_uv_layer(&self) -> PyResult<String> {
+    pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
-    fn set_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
-    fn get_frame_substeps(&self) -> PyResult<i64> {
+    pub fn get_frame_substeps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_substeps")?;
         x.extract()
     }
-    fn set_frame_substeps(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_substeps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_substeps", v)
     }
-    fn get_use_antialiasing(&self) -> PyResult<bool> {
+    pub fn get_use_antialiasing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_antialiasing")?;
         x.extract()
     }
-    fn set_use_antialiasing(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_antialiasing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_antialiasing", v)
     }
-    fn get_brush_influence_scale(&self) -> PyResult<f32> {
+    pub fn get_brush_influence_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brush_influence_scale")?;
         x.extract()
     }
-    fn set_brush_influence_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_brush_influence_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brush_influence_scale", v)
     }
-    fn get_brush_radius_scale(&self) -> PyResult<f32> {
+    pub fn get_brush_radius_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brush_radius_scale")?;
         x.extract()
     }
-    fn set_brush_radius_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_brush_radius_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brush_radius_scale", v)
     }
-    fn get_init_color_type(&self) -> PyResult<DynamicPaintSurfaceInitColorType> {
+    pub fn get_init_color_type(&self) -> PyResult<DynamicPaintSurfaceInitColorType> {
         let x = self.bound().getattr("init_color_type")?;
         x.extract()
     }
-    fn set_init_color_type(&self, v: DynamicPaintSurfaceInitColorType) -> PyResult<()> {
+    pub fn set_init_color_type(&self, v: DynamicPaintSurfaceInitColorType) -> PyResult<()> {
         self.bound().setattr("init_color_type", v)
     }
-    fn get_init_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_init_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("init_color")?;
         x.extract()
     }
-    fn set_init_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_init_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("init_color", v)
     }
-    fn get_init_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_init_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("init_texture")?;
         x.extract()
     }
-    fn set_init_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_init_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("init_texture", v)
     }
-    fn get_init_layername(&self) -> PyResult<String> {
+    pub fn get_init_layername(&self) -> PyResult<String> {
         let x = self.bound().getattr("init_layername")?;
         x.extract()
     }
-    fn set_init_layername(&self, v: &str) -> PyResult<()> {
+    pub fn set_init_layername(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("init_layername", v)
     }
-    fn get_effect_ui(&self) -> PyResult<DynamicPaintSurfaceEffectUi> {
+    pub fn get_effect_ui(&self) -> PyResult<DynamicPaintSurfaceEffectUi> {
         let x = self.bound().getattr("effect_ui")?;
         x.extract()
     }
-    fn set_effect_ui(&self, v: DynamicPaintSurfaceEffectUi) -> PyResult<()> {
+    pub fn set_effect_ui(&self, v: DynamicPaintSurfaceEffectUi) -> PyResult<()> {
         self.bound().setattr("effect_ui", v)
     }
-    fn get_use_dry_log(&self) -> PyResult<bool> {
+    pub fn get_use_dry_log(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dry_log")?;
         x.extract()
     }
-    fn set_use_dry_log(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_dry_log(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dry_log", v)
     }
-    fn get_use_dissolve_log(&self) -> PyResult<bool> {
+    pub fn get_use_dissolve_log(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dissolve_log")?;
         x.extract()
     }
-    fn set_use_dissolve_log(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_dissolve_log(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dissolve_log", v)
     }
-    fn get_use_spread(&self) -> PyResult<bool> {
+    pub fn get_use_spread(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_spread")?;
         x.extract()
     }
-    fn set_use_spread(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_spread(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_spread", v)
     }
-    fn get_spread_speed(&self) -> PyResult<f32> {
+    pub fn get_spread_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("spread_speed")?;
         x.extract()
     }
-    fn set_spread_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_spread_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("spread_speed", v)
     }
-    fn get_color_dry_threshold(&self) -> PyResult<f32> {
+    pub fn get_color_dry_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_dry_threshold")?;
         x.extract()
     }
-    fn set_color_dry_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_color_dry_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_dry_threshold", v)
     }
-    fn get_color_spread_speed(&self) -> PyResult<f32> {
+    pub fn get_color_spread_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_spread_speed")?;
         x.extract()
     }
-    fn set_color_spread_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_color_spread_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_spread_speed", v)
     }
-    fn get_use_drip(&self) -> PyResult<bool> {
+    pub fn get_use_drip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_drip")?;
         x.extract()
     }
-    fn set_use_drip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_drip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_drip", v)
     }
-    fn get_use_shrink(&self) -> PyResult<bool> {
+    pub fn get_use_shrink(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shrink")?;
         x.extract()
     }
-    fn set_use_shrink(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_shrink(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shrink", v)
     }
-    fn get_shrink_speed(&self) -> PyResult<f32> {
+    pub fn get_shrink_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shrink_speed")?;
         x.extract()
     }
-    fn set_shrink_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_shrink_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shrink_speed", v)
     }
-    fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
+    pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
         let x = self.bound().getattr("effector_weights")?;
         x.extract()
     }
-    fn get_drip_velocity(&self) -> PyResult<f32> {
+    pub fn get_drip_velocity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("drip_velocity")?;
         x.extract()
     }
-    fn set_drip_velocity(&self, v: f32) -> PyResult<()> {
+    pub fn set_drip_velocity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("drip_velocity", v)
     }
-    fn get_drip_acceleration(&self) -> PyResult<f32> {
+    pub fn get_drip_acceleration(&self) -> PyResult<f32> {
         let x = self.bound().getattr("drip_acceleration")?;
         x.extract()
     }
-    fn set_drip_acceleration(&self, v: f32) -> PyResult<()> {
+    pub fn set_drip_acceleration(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("drip_acceleration", v)
     }
-    fn get_use_premultiply(&self) -> PyResult<bool> {
+    pub fn get_use_premultiply(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_premultiply")?;
         x.extract()
     }
-    fn set_use_premultiply(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_premultiply(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_premultiply", v)
     }
-    fn get_image_output_path(&self) -> PyResult<String> {
+    pub fn get_image_output_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("image_output_path")?;
         x.extract()
     }
-    fn set_image_output_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_image_output_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("image_output_path", v)
     }
-    fn get_output_name_a(&self) -> PyResult<String> {
+    pub fn get_output_name_a(&self) -> PyResult<String> {
         let x = self.bound().getattr("output_name_a")?;
         x.extract()
     }
-    fn set_output_name_a(&self, v: &str) -> PyResult<()> {
+    pub fn set_output_name_a(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("output_name_a", v)
     }
-    fn get_use_output_a(&self) -> PyResult<bool> {
+    pub fn get_use_output_a(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_output_a")?;
         x.extract()
     }
-    fn set_use_output_a(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_output_a(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_output_a", v)
     }
-    fn get_output_name_b(&self) -> PyResult<String> {
+    pub fn get_output_name_b(&self) -> PyResult<String> {
         let x = self.bound().getattr("output_name_b")?;
         x.extract()
     }
-    fn set_output_name_b(&self, v: &str) -> PyResult<()> {
+    pub fn set_output_name_b(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("output_name_b", v)
     }
-    fn get_use_output_b(&self) -> PyResult<bool> {
+    pub fn get_use_output_b(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_output_b")?;
         x.extract()
     }
-    fn set_use_output_b(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_output_b(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_output_b", v)
     }
-    fn get_depth_clamp(&self) -> PyResult<f32> {
+    pub fn get_depth_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("depth_clamp")?;
         x.extract()
     }
-    fn set_depth_clamp(&self, v: f32) -> PyResult<()> {
+    pub fn set_depth_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("depth_clamp", v)
     }
-    fn get_displace_factor(&self) -> PyResult<f32> {
+    pub fn get_displace_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("displace_factor")?;
         x.extract()
     }
-    fn set_displace_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_displace_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("displace_factor", v)
     }
-    fn get_image_fileformat(&self) -> PyResult<DynamicPaintSurfaceImageFileformat> {
+    pub fn get_image_fileformat(&self) -> PyResult<DynamicPaintSurfaceImageFileformat> {
         let x = self.bound().getattr("image_fileformat")?;
         x.extract()
     }
-    fn set_image_fileformat(&self, v: DynamicPaintSurfaceImageFileformat) -> PyResult<()> {
+    pub fn set_image_fileformat(&self, v: DynamicPaintSurfaceImageFileformat) -> PyResult<()> {
         self.bound().setattr("image_fileformat", v)
     }
-    fn get_displace_type(&self) -> PyResult<DynamicPaintSurfaceDisplaceType> {
+    pub fn get_displace_type(&self) -> PyResult<DynamicPaintSurfaceDisplaceType> {
         let x = self.bound().getattr("displace_type")?;
         x.extract()
     }
-    fn set_displace_type(&self, v: DynamicPaintSurfaceDisplaceType) -> PyResult<()> {
+    pub fn set_displace_type(&self, v: DynamicPaintSurfaceDisplaceType) -> PyResult<()> {
         self.bound().setattr("displace_type", v)
     }
-    fn get_use_incremental_displace(&self) -> PyResult<bool> {
+    pub fn get_use_incremental_displace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_incremental_displace")?;
         x.extract()
     }
-    fn set_use_incremental_displace(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_incremental_displace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_incremental_displace", v)
     }
-    fn get_wave_damping(&self) -> PyResult<f32> {
+    pub fn get_wave_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_damping")?;
         x.extract()
     }
-    fn set_wave_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_wave_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_damping", v)
     }
-    fn get_wave_speed(&self) -> PyResult<f32> {
+    pub fn get_wave_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_speed")?;
         x.extract()
     }
-    fn set_wave_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_wave_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_speed", v)
     }
-    fn get_wave_timescale(&self) -> PyResult<f32> {
+    pub fn get_wave_timescale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_timescale")?;
         x.extract()
     }
-    fn set_wave_timescale(&self, v: f32) -> PyResult<()> {
+    pub fn set_wave_timescale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_timescale", v)
     }
-    fn get_wave_spring(&self) -> PyResult<f32> {
+    pub fn get_wave_spring(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_spring")?;
         x.extract()
     }
-    fn set_wave_spring(&self, v: f32) -> PyResult<()> {
+    pub fn set_wave_spring(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_spring", v)
     }
-    fn get_wave_smoothness(&self) -> PyResult<f32> {
+    pub fn get_wave_smoothness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_smoothness")?;
         x.extract()
     }
-    fn set_wave_smoothness(&self, v: f32) -> PyResult<()> {
+    pub fn set_wave_smoothness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_smoothness", v)
     }
-    fn get_use_wave_open_border(&self) -> PyResult<bool> {
+    pub fn get_use_wave_open_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_wave_open_border")?;
         x.extract()
     }
-    fn set_use_wave_open_border(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_wave_open_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_wave_open_border", v)
     }
-    fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
+    pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
         x.extract()
     }
-    fn get_is_cache_user(&self) -> PyResult<bool> {
+    pub fn get_is_cache_user(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_cache_user")?;
         x.extract()
     }
-    fn output_exists(
+    pub fn output_exists(
         &self,
         object: &Object<'py>,
         index: i64,

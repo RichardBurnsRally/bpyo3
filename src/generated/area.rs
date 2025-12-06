@@ -124,56 +124,53 @@ impl<'py> IntoPyObject<'py> for Area<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsArea<'py> for Area<'py> {}
 impl<'py> Area<'py> {
-}
-pub trait IsArea<'py>: BpyStruct<'py> {
-    fn get_spaces(&self) -> PyResult<AreaSpaces<'py>> {
+    pub fn get_spaces(&self) -> PyResult<AreaSpaces<'py>> {
         let x = self.bound().getattr("spaces")?;
         x.extract()
     }
-    fn get_regions(&self) -> PyResult<BpyPropCollection<'py, Region<'py>>> {
+    pub fn get_regions(&self) -> PyResult<BpyPropCollection<'py, Region<'py>>> {
         let x = self.bound().getattr("regions")?;
         x.extract()
     }
-    fn get_show_menus(&self) -> PyResult<bool> {
+    pub fn get_show_menus(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_menus")?;
         x.extract()
     }
-    fn set_show_menus(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_menus(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_menus", v)
     }
-    fn get_type(&self) -> PyResult<SpaceTypeItems> {
+    pub fn get_type(&self) -> PyResult<SpaceTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: SpaceTypeItems) -> PyResult<()> {
+    pub fn set_type(&self, v: SpaceTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_ui_type(&self) -> PyResult<DummyNullItems> {
+    pub fn get_ui_type(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("ui_type")?;
         x.extract()
     }
-    fn set_ui_type(&self, v: DummyNullItems) -> PyResult<()> {
+    pub fn set_ui_type(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("ui_type", v)
     }
-    fn get_x(&self) -> PyResult<i64> {
+    pub fn get_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
-    fn get_y(&self) -> PyResult<i64> {
+    pub fn get_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
-    fn get_width(&self) -> PyResult<i64> {
+    pub fn get_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
-    fn get_height(&self) -> PyResult<i64> {
+    pub fn get_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
-    fn tag_redraw(
+    pub fn tag_redraw(
         &self,
     ) -> PyResult<()>
     {
@@ -183,7 +180,7 @@ pub trait IsArea<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("tag_redraw", args, None)?;
         Ok(())
     }
-    fn header_text_set(
+    pub fn header_text_set(
         &self,
         text: &str,
     ) -> PyResult<()>

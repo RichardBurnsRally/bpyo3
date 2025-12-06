@@ -46,101 +46,98 @@ impl<'py> IntoPyObject<'py> for SpaceFileBrowser<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpaceFileBrowser<'py> {}
-impl<'py> IsSpaceFileBrowser<'py> for SpaceFileBrowser<'py> {}
 impl<'py> SpaceFileBrowser<'py> {
-}
-pub trait IsSpaceFileBrowser<'py>: IsSpace<'py> {
-    fn get_show_region_toolbar(&self) -> PyResult<bool> {
+    pub fn get_show_region_toolbar(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_toolbar")?;
         x.extract()
     }
-    fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_toolbar", v)
     }
-    fn get_show_region_tool_props(&self) -> PyResult<bool> {
+    pub fn get_show_region_tool_props(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_tool_props")?;
         x.extract()
     }
-    fn set_show_region_tool_props(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_tool_props(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_tool_props", v)
     }
-    fn get_show_region_ui(&self) -> PyResult<bool> {
+    pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()
     }
-    fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
-    fn get_browse_mode(&self) -> PyResult<SpaceFileBrowseModeItems> {
+    pub fn get_browse_mode(&self) -> PyResult<SpaceFileBrowseModeItems> {
         let x = self.bound().getattr("browse_mode")?;
         x.extract()
     }
-    fn set_browse_mode(&self, v: SpaceFileBrowseModeItems) -> PyResult<()> {
+    pub fn set_browse_mode(&self, v: SpaceFileBrowseModeItems) -> PyResult<()> {
         self.bound().setattr("browse_mode", v)
     }
-    fn get_params(&self) -> PyResult<SomeFileSelectParams<'py>> {
+    pub fn get_params(&self) -> PyResult<FileSelectParams<'py>> {
         let x = self.bound().getattr("params")?;
         x.extract()
     }
-    fn get_active_operator(&self) -> PyResult<Operator<'py>> {
+    pub fn get_active_operator(&self) -> PyResult<Operator<'py>> {
         let x = self.bound().getattr("active_operator")?;
         x.extract()
     }
-    fn get_operator(&self) -> PyResult<Operator<'py>> {
+    pub fn get_operator(&self) -> PyResult<Operator<'py>> {
         let x = self.bound().getattr("operator")?;
         x.extract()
     }
-    fn get_system_folders(&self) -> PyResult<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>> {
+    pub fn get_system_folders(&self) -> PyResult<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>> {
         let x = self.bound().getattr("system_folders")?;
         x.extract()
     }
-    fn get_system_folders_active(&self) -> PyResult<i64> {
+    pub fn get_system_folders_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("system_folders_active")?;
         x.extract()
     }
-    fn set_system_folders_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_system_folders_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("system_folders_active", v)
     }
-    fn get_system_bookmarks(&self) -> PyResult<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>> {
+    pub fn get_system_bookmarks(&self) -> PyResult<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>> {
         let x = self.bound().getattr("system_bookmarks")?;
         x.extract()
     }
-    fn get_system_bookmarks_active(&self) -> PyResult<i64> {
+    pub fn get_system_bookmarks_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("system_bookmarks_active")?;
         x.extract()
     }
-    fn set_system_bookmarks_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_system_bookmarks_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("system_bookmarks_active", v)
     }
-    fn get_bookmarks(&self) -> PyResult<Option<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>> {
+    pub fn get_bookmarks(&self) -> PyResult<Option<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>> {
         let x = self.bound().getattr("bookmarks")?;
         x.extract()
     }
-    fn set_bookmarks(&self, v: Option<&BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>) -> PyResult<()> {
+    pub fn set_bookmarks(&self, v: Option<&BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>) -> PyResult<()> {
         self.bound().setattr("bookmarks", v)
     }
-    fn get_bookmarks_active(&self) -> PyResult<i64> {
+    pub fn get_bookmarks_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("bookmarks_active")?;
         x.extract()
     }
-    fn set_bookmarks_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_bookmarks_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("bookmarks_active", v)
     }
-    fn get_recent_folders(&self) -> PyResult<Option<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>> {
+    pub fn get_recent_folders(&self) -> PyResult<Option<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>> {
         let x = self.bound().getattr("recent_folders")?;
         x.extract()
     }
-    fn set_recent_folders(&self, v: Option<&BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>) -> PyResult<()> {
+    pub fn set_recent_folders(&self, v: Option<&BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>) -> PyResult<()> {
         self.bound().setattr("recent_folders", v)
     }
-    fn get_recent_folders_active(&self) -> PyResult<i64> {
+    pub fn get_recent_folders_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("recent_folders_active")?;
         x.extract()
     }
-    fn set_recent_folders_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_recent_folders_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("recent_folders_active", v)
     }
-    fn activate_asset_by_id<T0>(
+    pub fn activate_asset_by_id<T0>(
         &self,
         id_to_activate: &T0,
         deferred: Option<bool>,
@@ -160,7 +157,7 @@ pub trait IsSpaceFileBrowser<'py>: IsSpace<'py> {
         let result = self.bound().call_method("activate_asset_by_id", args, Some(&kwargs))?;
         Ok(())
     }
-    fn activate_file_by_relative_path(
+    pub fn activate_file_by_relative_path(
         &self,
         relative_path: Option<&str>,
     ) -> PyResult<()>
@@ -175,7 +172,7 @@ pub trait IsSpaceFileBrowser<'py>: IsSpace<'py> {
         let result = self.bound().call_method("activate_file_by_relative_path", args, Some(&kwargs))?;
         Ok(())
     }
-    fn deselect_all(
+    pub fn deselect_all(
         &self,
     ) -> PyResult<()>
     {

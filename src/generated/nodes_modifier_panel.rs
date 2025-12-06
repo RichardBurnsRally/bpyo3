@@ -96,15 +96,12 @@ impl<'py> IntoPyObject<'py> for NodesModifierPanel<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodesModifierPanel<'py> for NodesModifierPanel<'py> {}
 impl<'py> NodesModifierPanel<'py> {
-}
-pub trait IsNodesModifierPanel<'py>: BpyStruct<'py> {
-    fn get_is_open(&self) -> PyResult<bool> {
+    pub fn get_is_open(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_open")?;
         x.extract()
     }
-    fn set_is_open(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_open(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_open", v)
     }
 }

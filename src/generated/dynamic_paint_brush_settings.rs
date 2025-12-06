@@ -45,197 +45,194 @@ impl<'py> IntoPyObject<'py> for DynamicPaintBrushSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDynamicPaintBrushSettings<'py> for DynamicPaintBrushSettings<'py> {}
 impl<'py> DynamicPaintBrushSettings<'py> {
-}
-pub trait IsDynamicPaintBrushSettings<'py>: BpyStruct<'py> {
-    fn get_paint_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_paint_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("paint_color")?;
         x.extract()
     }
-    fn set_paint_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_paint_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("paint_color", v)
     }
-    fn get_paint_alpha(&self) -> PyResult<f32> {
+    pub fn get_paint_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("paint_alpha")?;
         x.extract()
     }
-    fn set_paint_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_paint_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("paint_alpha", v)
     }
-    fn get_use_absolute_alpha(&self) -> PyResult<bool> {
+    pub fn get_use_absolute_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_absolute_alpha")?;
         x.extract()
     }
-    fn set_use_absolute_alpha(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_absolute_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_absolute_alpha", v)
     }
-    fn get_paint_wetness(&self) -> PyResult<f32> {
+    pub fn get_paint_wetness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("paint_wetness")?;
         x.extract()
     }
-    fn set_paint_wetness(&self, v: f32) -> PyResult<()> {
+    pub fn set_paint_wetness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("paint_wetness", v)
     }
-    fn get_use_paint_erase(&self) -> PyResult<bool> {
+    pub fn get_use_paint_erase(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_paint_erase")?;
         x.extract()
     }
-    fn set_use_paint_erase(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_paint_erase(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_paint_erase", v)
     }
-    fn get_wave_type(&self) -> PyResult<DynamicPaintBrushSettingsWaveType> {
+    pub fn get_wave_type(&self) -> PyResult<DynamicPaintBrushSettingsWaveType> {
         let x = self.bound().getattr("wave_type")?;
         x.extract()
     }
-    fn set_wave_type(&self, v: DynamicPaintBrushSettingsWaveType) -> PyResult<()> {
+    pub fn set_wave_type(&self, v: DynamicPaintBrushSettingsWaveType) -> PyResult<()> {
         self.bound().setattr("wave_type", v)
     }
-    fn get_wave_factor(&self) -> PyResult<f32> {
+    pub fn get_wave_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_factor")?;
         x.extract()
     }
-    fn set_wave_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_wave_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_factor", v)
     }
-    fn get_wave_clamp(&self) -> PyResult<f32> {
+    pub fn get_wave_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_clamp")?;
         x.extract()
     }
-    fn set_wave_clamp(&self, v: f32) -> PyResult<()> {
+    pub fn set_wave_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_clamp", v)
     }
-    fn get_use_smudge(&self) -> PyResult<bool> {
+    pub fn get_use_smudge(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smudge")?;
         x.extract()
     }
-    fn set_use_smudge(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smudge(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smudge", v)
     }
-    fn get_smudge_strength(&self) -> PyResult<f32> {
+    pub fn get_smudge_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("smudge_strength")?;
         x.extract()
     }
-    fn set_smudge_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_smudge_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("smudge_strength", v)
     }
-    fn get_velocity_max(&self) -> PyResult<f32> {
+    pub fn get_velocity_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_max")?;
         x.extract()
     }
-    fn set_velocity_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_velocity_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_max", v)
     }
-    fn get_use_velocity_alpha(&self) -> PyResult<bool> {
+    pub fn get_use_velocity_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_velocity_alpha")?;
         x.extract()
     }
-    fn set_use_velocity_alpha(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_velocity_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_velocity_alpha", v)
     }
-    fn get_use_velocity_depth(&self) -> PyResult<bool> {
+    pub fn get_use_velocity_depth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_velocity_depth")?;
         x.extract()
     }
-    fn set_use_velocity_depth(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_velocity_depth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_velocity_depth", v)
     }
-    fn get_use_velocity_color(&self) -> PyResult<bool> {
+    pub fn get_use_velocity_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_velocity_color")?;
         x.extract()
     }
-    fn set_use_velocity_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_velocity_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_velocity_color", v)
     }
-    fn get_paint_source(&self) -> PyResult<DynamicPaintBrushSettingsPaintSource> {
+    pub fn get_paint_source(&self) -> PyResult<DynamicPaintBrushSettingsPaintSource> {
         let x = self.bound().getattr("paint_source")?;
         x.extract()
     }
-    fn set_paint_source(&self, v: DynamicPaintBrushSettingsPaintSource) -> PyResult<()> {
+    pub fn set_paint_source(&self, v: DynamicPaintBrushSettingsPaintSource) -> PyResult<()> {
         self.bound().setattr("paint_source", v)
     }
-    fn get_paint_distance(&self) -> PyResult<f32> {
+    pub fn get_paint_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("paint_distance")?;
         x.extract()
     }
-    fn set_paint_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_paint_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("paint_distance", v)
     }
-    fn get_use_proximity_ramp_alpha(&self) -> PyResult<bool> {
+    pub fn get_use_proximity_ramp_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proximity_ramp_alpha")?;
         x.extract()
     }
-    fn set_use_proximity_ramp_alpha(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proximity_ramp_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proximity_ramp_alpha", v)
     }
-    fn get_proximity_falloff(&self) -> PyResult<DynamicPaintBrushSettingsProximityFalloff> {
+    pub fn get_proximity_falloff(&self) -> PyResult<DynamicPaintBrushSettingsProximityFalloff> {
         let x = self.bound().getattr("proximity_falloff")?;
         x.extract()
     }
-    fn set_proximity_falloff(&self, v: DynamicPaintBrushSettingsProximityFalloff) -> PyResult<()> {
+    pub fn set_proximity_falloff(&self, v: DynamicPaintBrushSettingsProximityFalloff) -> PyResult<()> {
         self.bound().setattr("proximity_falloff", v)
     }
-    fn get_use_proximity_project(&self) -> PyResult<bool> {
+    pub fn get_use_proximity_project(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proximity_project")?;
         x.extract()
     }
-    fn set_use_proximity_project(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proximity_project(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proximity_project", v)
     }
-    fn get_ray_direction(&self) -> PyResult<DynamicPaintBrushSettingsRayDirection> {
+    pub fn get_ray_direction(&self) -> PyResult<DynamicPaintBrushSettingsRayDirection> {
         let x = self.bound().getattr("ray_direction")?;
         x.extract()
     }
-    fn set_ray_direction(&self, v: DynamicPaintBrushSettingsRayDirection) -> PyResult<()> {
+    pub fn set_ray_direction(&self, v: DynamicPaintBrushSettingsRayDirection) -> PyResult<()> {
         self.bound().setattr("ray_direction", v)
     }
-    fn get_invert_proximity(&self) -> PyResult<bool> {
+    pub fn get_invert_proximity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_proximity")?;
         x.extract()
     }
-    fn set_invert_proximity(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_proximity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_proximity", v)
     }
-    fn get_use_negative_volume(&self) -> PyResult<bool> {
+    pub fn get_use_negative_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_negative_volume")?;
         x.extract()
     }
-    fn set_use_negative_volume(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_negative_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_negative_volume", v)
     }
-    fn get_particle_system(&self) -> PyResult<Option<ParticleSystem<'py>>> {
+    pub fn get_particle_system(&self) -> PyResult<Option<ParticleSystem<'py>>> {
         let x = self.bound().getattr("particle_system")?;
         x.extract()
     }
-    fn set_particle_system(&self, v: Option<&ParticleSystem<'py>>) -> PyResult<()> {
+    pub fn set_particle_system(&self, v: Option<&ParticleSystem<'py>>) -> PyResult<()> {
         self.bound().setattr("particle_system", v)
     }
-    fn get_use_particle_radius(&self) -> PyResult<bool> {
+    pub fn get_use_particle_radius(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_particle_radius")?;
         x.extract()
     }
-    fn set_use_particle_radius(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_particle_radius(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_particle_radius", v)
     }
-    fn get_solid_radius(&self) -> PyResult<f32> {
+    pub fn get_solid_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("solid_radius")?;
         x.extract()
     }
-    fn set_solid_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_solid_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("solid_radius", v)
     }
-    fn get_smooth_radius(&self) -> PyResult<f32> {
+    pub fn get_smooth_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("smooth_radius")?;
         x.extract()
     }
-    fn set_smooth_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_smooth_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("smooth_radius", v)
     }
-    fn get_paint_ramp(&self) -> PyResult<ColorRamp<'py>> {
+    pub fn get_paint_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("paint_ramp")?;
         x.extract()
     }
-    fn get_velocity_ramp(&self) -> PyResult<ColorRamp<'py>> {
+    pub fn get_velocity_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("velocity_ramp")?;
         x.extract()
     }

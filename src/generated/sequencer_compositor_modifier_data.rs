@@ -46,26 +46,23 @@ impl<'py> IntoPyObject<'py> for SequencerCompositorModifierData<'py> {
     }
 }
 impl<'py> IsStripModifier<'py> for SequencerCompositorModifierData<'py> {}
-impl<'py> IsSequencerCompositorModifierData<'py> for SequencerCompositorModifierData<'py> {}
 impl<'py> SequencerCompositorModifierData<'py> {
-}
-pub trait IsSequencerCompositorModifierData<'py>: IsStripModifier<'py> {
-    fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
+    pub fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_group")?;
         x.extract()
     }
-    fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("node_group", v)
     }
-    fn get_open_mask_input_panel(&self) -> PyResult<bool> {
+    pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_mask_input_panel")?;
         x.extract()
     }
-    fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_mask_input_panel", v)
     }
 }

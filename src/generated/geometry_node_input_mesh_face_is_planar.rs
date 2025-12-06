@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputMeshFaceIsPlanar<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputMeshFaceIsPlanar<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputMeshFaceIsPlanar<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputMeshFaceIsPlanar<'py> {}
-impl<'py> IsGeometryNodeInputMeshFaceIsPlanar<'py> for GeometryNodeInputMeshFaceIsPlanar<'py> {}
 impl<'py> GeometryNodeInputMeshFaceIsPlanar<'py> {
-}
-pub trait IsGeometryNodeInputMeshFaceIsPlanar<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputMeshFaceIsPlanarInputNodeSocketFloatDistance {

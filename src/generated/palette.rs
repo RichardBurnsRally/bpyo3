@@ -77,11 +77,8 @@ impl<'py> IntoPyObject<'py> for Palette<'py> {
     }
 }
 impl<'py> IsID<'py> for Palette<'py> {}
-impl<'py> IsPalette<'py> for Palette<'py> {}
 impl<'py> Palette<'py> {
-}
-pub trait IsPalette<'py>: IsID<'py> {
-    fn get_colors(&self) -> PyResult<PaletteColors<'py>> {
+    pub fn get_colors(&self) -> PyResult<PaletteColors<'py>> {
         let x = self.bound().getattr("colors")?;
         x.extract()
     }

@@ -48,30 +48,27 @@ impl<'py> IntoPyObject<'py> for FunctionNodeCompare<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeCompare<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeCompare<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeCompare<'py> {}
-impl<'py> IsFunctionNodeCompare<'py> for FunctionNodeCompare<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeCompare<'py> {}
 impl<'py> FunctionNodeCompare<'py> {
-}
-pub trait IsFunctionNodeCompare<'py>: IsFunctionNode<'py> {
-    fn get_operation(&self) -> PyResult<NodeCompareOperationItems> {
+    pub fn get_operation(&self) -> PyResult<NodeCompareOperationItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
-    fn set_operation(&self, v: NodeCompareOperationItems) -> PyResult<()> {
+    pub fn set_operation(&self, v: NodeCompareOperationItems) -> PyResult<()> {
         self.bound().setattr("operation", v)
     }
-    fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
-    fn get_mode(&self) -> PyResult<FunctionNodeCompareMode> {
+    pub fn get_mode(&self) -> PyResult<FunctionNodeCompareMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: FunctionNodeCompareMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: FunctionNodeCompareMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

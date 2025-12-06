@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for NodeSetting<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for NodeSetting<'py> {}
-impl<'py> IsNodeSetting<'py> for NodeSetting<'py> {}
 impl<'py> NodeSetting<'py> {
-}
-pub trait IsNodeSetting<'py>: IsPropertyGroup<'py> {
-    fn get_value(&self) -> PyResult<String> {
+    pub fn get_value(&self) -> PyResult<String> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: &str) -> PyResult<()> {
+    pub fn set_value(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

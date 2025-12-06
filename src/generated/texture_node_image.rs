@@ -48,18 +48,15 @@ impl<'py> IntoPyObject<'py> for TextureNodeImage<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeImage<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeImage<'py> {}
 impl<'py> IsNode<'py> for TextureNodeImage<'py> {}
-impl<'py> IsTextureNodeImage<'py> for TextureNodeImage<'py> {}
 impl<'py> TextureNodeImage<'py> {
-}
-pub trait IsTextureNodeImage<'py>: IsTextureNode<'py> {
-    fn get_image(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()
     }
-    fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
-    fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
+    pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         x.extract()
     }

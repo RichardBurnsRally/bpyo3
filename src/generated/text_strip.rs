@@ -47,173 +47,170 @@ impl<'py> IntoPyObject<'py> for TextStrip<'py> {
 }
 impl<'py> IsEffectStrip<'py> for TextStrip<'py> {}
 impl<'py> IsStrip<'py> for TextStrip<'py> {}
-impl<'py> IsTextStrip<'py> for TextStrip<'py> {}
 impl<'py> TextStrip<'py> {
-}
-pub trait IsTextStrip<'py>: IsEffectStrip<'py> {
-    fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
-    fn get_font(&self) -> PyResult<Option<VectorFont<'py>>> {
+    pub fn get_font(&self) -> PyResult<Option<VectorFont<'py>>> {
         let x = self.bound().getattr("font")?;
         x.extract()
     }
-    fn set_font(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
+    pub fn set_font(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
         self.bound().setattr("font", v)
     }
-    fn get_font_size(&self) -> PyResult<f32> {
+    pub fn get_font_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("font_size")?;
         x.extract()
     }
-    fn set_font_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_font_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("font_size", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_shadow_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_shadow_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("shadow_color")?;
         x.extract()
     }
-    fn set_shadow_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_shadow_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("shadow_color", v)
     }
-    fn get_shadow_angle(&self) -> PyResult<f32> {
+    pub fn get_shadow_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_angle")?;
         x.extract()
     }
-    fn set_shadow_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_angle", v)
     }
-    fn get_shadow_offset(&self) -> PyResult<f32> {
+    pub fn get_shadow_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_offset")?;
         x.extract()
     }
-    fn set_shadow_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_offset", v)
     }
-    fn get_shadow_blur(&self) -> PyResult<f32> {
+    pub fn get_shadow_blur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_blur")?;
         x.extract()
     }
-    fn set_shadow_blur(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_blur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_blur", v)
     }
-    fn get_outline_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_outline_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("outline_color")?;
         x.extract()
     }
-    fn set_outline_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_outline_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("outline_color", v)
     }
-    fn get_outline_width(&self) -> PyResult<f32> {
+    pub fn get_outline_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("outline_width")?;
         x.extract()
     }
-    fn set_outline_width(&self, v: f32) -> PyResult<()> {
+    pub fn set_outline_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("outline_width", v)
     }
-    fn get_box_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_box_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("box_color")?;
         x.extract()
     }
-    fn set_box_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_box_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("box_color", v)
     }
-    fn get_location(&self) -> PyResult<[f32; 2]> {
+    pub fn get_location(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_wrap_width(&self) -> PyResult<f32> {
+    pub fn get_wrap_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wrap_width")?;
         x.extract()
     }
-    fn set_wrap_width(&self, v: f32) -> PyResult<()> {
+    pub fn set_wrap_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wrap_width", v)
     }
-    fn get_box_margin(&self) -> PyResult<f32> {
+    pub fn get_box_margin(&self) -> PyResult<f32> {
         let x = self.bound().getattr("box_margin")?;
         x.extract()
     }
-    fn set_box_margin(&self, v: f32) -> PyResult<()> {
+    pub fn set_box_margin(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("box_margin", v)
     }
-    fn get_box_roundness(&self) -> PyResult<f32> {
+    pub fn get_box_roundness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("box_roundness")?;
         x.extract()
     }
-    fn set_box_roundness(&self, v: f32) -> PyResult<()> {
+    pub fn set_box_roundness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("box_roundness", v)
     }
-    fn get_alignment_x(&self) -> PyResult<TextStripAlignmentX> {
+    pub fn get_alignment_x(&self) -> PyResult<TextStripAlignmentX> {
         let x = self.bound().getattr("alignment_x")?;
         x.extract()
     }
-    fn set_alignment_x(&self, v: TextStripAlignmentX) -> PyResult<()> {
+    pub fn set_alignment_x(&self, v: TextStripAlignmentX) -> PyResult<()> {
         self.bound().setattr("alignment_x", v)
     }
-    fn get_anchor_x(&self) -> PyResult<TextStripAnchorX> {
+    pub fn get_anchor_x(&self) -> PyResult<TextStripAnchorX> {
         let x = self.bound().getattr("anchor_x")?;
         x.extract()
     }
-    fn set_anchor_x(&self, v: TextStripAnchorX) -> PyResult<()> {
+    pub fn set_anchor_x(&self, v: TextStripAnchorX) -> PyResult<()> {
         self.bound().setattr("anchor_x", v)
     }
-    fn get_anchor_y(&self) -> PyResult<TextStripAnchorY> {
+    pub fn get_anchor_y(&self) -> PyResult<TextStripAnchorY> {
         let x = self.bound().getattr("anchor_y")?;
         x.extract()
     }
-    fn set_anchor_y(&self, v: TextStripAnchorY) -> PyResult<()> {
+    pub fn set_anchor_y(&self, v: TextStripAnchorY) -> PyResult<()> {
         self.bound().setattr("anchor_y", v)
     }
-    fn get_text(&self) -> PyResult<String> {
+    pub fn get_text(&self) -> PyResult<String> {
         let x = self.bound().getattr("text")?;
         x.extract()
     }
-    fn set_text(&self, v: &str) -> PyResult<()> {
+    pub fn set_text(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("text", v)
     }
-    fn get_use_shadow(&self) -> PyResult<bool> {
+    pub fn get_use_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shadow")?;
         x.extract()
     }
-    fn set_use_shadow(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadow", v)
     }
-    fn get_use_outline(&self) -> PyResult<bool> {
+    pub fn get_use_outline(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_outline")?;
         x.extract()
     }
-    fn set_use_outline(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_outline(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_outline", v)
     }
-    fn get_use_box(&self) -> PyResult<bool> {
+    pub fn get_use_box(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_box")?;
         x.extract()
     }
-    fn set_use_box(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_box(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_box", v)
     }
-    fn get_use_bold(&self) -> PyResult<bool> {
+    pub fn get_use_bold(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bold")?;
         x.extract()
     }
-    fn set_use_bold(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bold(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bold", v)
     }
-    fn get_use_italic(&self) -> PyResult<bool> {
+    pub fn get_use_italic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_italic")?;
         x.extract()
     }
-    fn set_use_italic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_italic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_italic", v)
     }
 }

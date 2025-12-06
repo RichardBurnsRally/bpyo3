@@ -46,127 +46,124 @@ impl<'py> IntoPyObject<'py> for ArrayModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for ArrayModifier<'py> {}
-impl<'py> IsArrayModifier<'py> for ArrayModifier<'py> {}
 impl<'py> ArrayModifier<'py> {
-}
-pub trait IsArrayModifier<'py>: IsModifier<'py> {
-    fn get_fit_type(&self) -> PyResult<ArrayModifierFitType> {
+    pub fn get_fit_type(&self) -> PyResult<ArrayModifierFitType> {
         let x = self.bound().getattr("fit_type")?;
         x.extract()
     }
-    fn set_fit_type(&self, v: ArrayModifierFitType) -> PyResult<()> {
+    pub fn set_fit_type(&self, v: ArrayModifierFitType) -> PyResult<()> {
         self.bound().setattr("fit_type", v)
     }
-    fn get_count(&self) -> PyResult<i64> {
+    pub fn get_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
-    fn set_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
-    fn get_fit_length(&self) -> PyResult<f32> {
+    pub fn get_fit_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fit_length")?;
         x.extract()
     }
-    fn set_fit_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_fit_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fit_length", v)
     }
-    fn get_curve(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_curve(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("curve")?;
         x.extract()
     }
-    fn set_curve(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_curve(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("curve", v)
     }
-    fn get_use_constant_offset(&self) -> PyResult<bool> {
+    pub fn get_use_constant_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_constant_offset")?;
         x.extract()
     }
-    fn set_use_constant_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_constant_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_constant_offset", v)
     }
-    fn get_constant_offset_displace(&self) -> PyResult<[f32; 3]> {
+    pub fn get_constant_offset_displace(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("constant_offset_displace")?;
         x.extract()
     }
-    fn set_constant_offset_displace(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_constant_offset_displace(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("constant_offset_displace", v)
     }
-    fn get_use_relative_offset(&self) -> PyResult<bool> {
+    pub fn get_use_relative_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_relative_offset")?;
         x.extract()
     }
-    fn set_use_relative_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_relative_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_relative_offset", v)
     }
-    fn get_relative_offset_displace(&self) -> PyResult<[f32; 3]> {
+    pub fn get_relative_offset_displace(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("relative_offset_displace")?;
         x.extract()
     }
-    fn set_relative_offset_displace(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_relative_offset_displace(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("relative_offset_displace", v)
     }
-    fn get_use_merge_vertices(&self) -> PyResult<bool> {
+    pub fn get_use_merge_vertices(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_merge_vertices")?;
         x.extract()
     }
-    fn set_use_merge_vertices(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_merge_vertices(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_merge_vertices", v)
     }
-    fn get_use_merge_vertices_cap(&self) -> PyResult<bool> {
+    pub fn get_use_merge_vertices_cap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_merge_vertices_cap")?;
         x.extract()
     }
-    fn set_use_merge_vertices_cap(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_merge_vertices_cap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_merge_vertices_cap", v)
     }
-    fn get_merge_threshold(&self) -> PyResult<f32> {
+    pub fn get_merge_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("merge_threshold")?;
         x.extract()
     }
-    fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("merge_threshold", v)
     }
-    fn get_use_object_offset(&self) -> PyResult<bool> {
+    pub fn get_use_object_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_object_offset")?;
         x.extract()
     }
-    fn set_use_object_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_object_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_object_offset", v)
     }
-    fn get_offset_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_offset_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("offset_object")?;
         x.extract()
     }
-    fn set_offset_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_offset_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("offset_object", v)
     }
-    fn get_start_cap(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_start_cap(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("start_cap")?;
         x.extract()
     }
-    fn set_start_cap(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_start_cap(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("start_cap", v)
     }
-    fn get_end_cap(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_end_cap(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("end_cap")?;
         x.extract()
     }
-    fn set_end_cap(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_end_cap(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("end_cap", v)
     }
-    fn get_offset_u(&self) -> PyResult<f32> {
+    pub fn get_offset_u(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_u")?;
         x.extract()
     }
-    fn set_offset_u(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset_u(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_u", v)
     }
-    fn get_offset_v(&self) -> PyResult<f32> {
+    pub fn get_offset_v(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_v")?;
         x.extract()
     }
-    fn set_offset_v(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset_v(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_v", v)
     }
 }

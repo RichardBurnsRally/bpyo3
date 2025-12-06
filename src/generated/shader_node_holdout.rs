@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeHoldout<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeHoldout<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeHoldout<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeHoldout<'py> {}
-impl<'py> IsShaderNodeHoldout<'py> for ShaderNodeHoldout<'py> {}
 impl<'py> ShaderNodeHoldout<'py> {
-}
-pub trait IsShaderNodeHoldout<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeHoldoutInputNodeSocketFloat {

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for IDPropertyWrapPtr<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsIDPropertyWrapPtr<'py> for IDPropertyWrapPtr<'py> {}
 impl<'py> IDPropertyWrapPtr<'py> {
-}
-pub trait IsIDPropertyWrapPtr<'py>: BpyStruct<'py> {
-    fn bl_system_properties_get(
+    pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
     ) -> PyResult<(Option<SomePropertyGroup<'py>>)>

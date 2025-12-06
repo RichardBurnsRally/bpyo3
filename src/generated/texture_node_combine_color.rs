@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for TextureNodeCombineColor<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeCombineColor<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeCombineColor<'py> {}
 impl<'py> IsNode<'py> for TextureNodeCombineColor<'py> {}
-impl<'py> IsTextureNodeCombineColor<'py> for TextureNodeCombineColor<'py> {}
 impl<'py> TextureNodeCombineColor<'py> {
-}
-pub trait IsTextureNodeCombineColor<'py>: IsTextureNode<'py> {
-    fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
+    pub fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: NodeCombsepColorItems) -> PyResult<()> {
+    pub fn set_mode(&self, v: NodeCombsepColorItems) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

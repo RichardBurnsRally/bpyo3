@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for SoftBodyModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for SoftBodyModifier<'py> {}
-impl<'py> IsSoftBodyModifier<'py> for SoftBodyModifier<'py> {}
 impl<'py> SoftBodyModifier<'py> {
-}
-pub trait IsSoftBodyModifier<'py>: IsModifier<'py> {
-    fn get_settings(&self) -> PyResult<SoftBodySettings<'py>> {
+    pub fn get_settings(&self) -> PyResult<SoftBodySettings<'py>> {
         let x = self.bound().getattr("settings")?;
         x.extract()
     }
-    fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
+    pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
         x.extract()
     }

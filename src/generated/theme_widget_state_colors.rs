@@ -45,113 +45,110 @@ impl<'py> IntoPyObject<'py> for ThemeWidgetStateColors<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeWidgetStateColors<'py> for ThemeWidgetStateColors<'py> {}
 impl<'py> ThemeWidgetStateColors<'py> {
-}
-pub trait IsThemeWidgetStateColors<'py>: BpyStruct<'py> {
-    fn get_error(&self) -> PyResult<[f32; 4]> {
+    pub fn get_error(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("error")?;
         x.extract()
     }
-    fn set_error(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_error(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("error", v)
     }
-    fn get_warning(&self) -> PyResult<[f32; 4]> {
+    pub fn get_warning(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("warning")?;
         x.extract()
     }
-    fn set_warning(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_warning(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("warning", v)
     }
-    fn get_info(&self) -> PyResult<[f32; 4]> {
+    pub fn get_info(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("info")?;
         x.extract()
     }
-    fn set_info(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_info(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("info", v)
     }
-    fn get_success(&self) -> PyResult<[f32; 4]> {
+    pub fn get_success(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("success")?;
         x.extract()
     }
-    fn set_success(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_success(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("success", v)
     }
-    fn get_inner_anim(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_anim(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_anim")?;
         x.extract()
     }
-    fn set_inner_anim(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_anim(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_anim", v)
     }
-    fn get_inner_anim_sel(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_anim_sel(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_anim_sel")?;
         x.extract()
     }
-    fn set_inner_anim_sel(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_anim_sel(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_anim_sel", v)
     }
-    fn get_inner_key(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_key(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_key")?;
         x.extract()
     }
-    fn set_inner_key(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_key(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_key", v)
     }
-    fn get_inner_key_sel(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_key_sel(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_key_sel")?;
         x.extract()
     }
-    fn set_inner_key_sel(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_key_sel(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_key_sel", v)
     }
-    fn get_inner_driven(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_driven(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_driven")?;
         x.extract()
     }
-    fn set_inner_driven(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_driven(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_driven", v)
     }
-    fn get_inner_driven_sel(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_driven_sel(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_driven_sel")?;
         x.extract()
     }
-    fn set_inner_driven_sel(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_driven_sel(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_driven_sel", v)
     }
-    fn get_inner_overridden(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_overridden(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_overridden")?;
         x.extract()
     }
-    fn set_inner_overridden(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_overridden(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_overridden", v)
     }
-    fn get_inner_overridden_sel(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_overridden_sel(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_overridden_sel")?;
         x.extract()
     }
-    fn set_inner_overridden_sel(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_overridden_sel(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_overridden_sel", v)
     }
-    fn get_inner_changed(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_changed(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_changed")?;
         x.extract()
     }
-    fn set_inner_changed(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_changed(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_changed", v)
     }
-    fn get_inner_changed_sel(&self) -> PyResult<[f32; 3]> {
+    pub fn get_inner_changed_sel(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("inner_changed_sel")?;
         x.extract()
     }
-    fn set_inner_changed_sel(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_inner_changed_sel(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("inner_changed_sel", v)
     }
-    fn get_blend(&self) -> PyResult<f32> {
+    pub fn get_blend(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
-    fn set_blend(&self, v: f32) -> PyResult<()> {
+    pub fn set_blend(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
 }

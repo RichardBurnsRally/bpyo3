@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeInputInt<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputInt<'py> {}
-impl<'py> IsFunctionNodeInputInt<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> FunctionNodeInputInt<'py> {
-}
-pub trait IsFunctionNodeInputInt<'py>: IsFunctionNode<'py> {
-    fn get_integer(&self) -> PyResult<i64> {
+    pub fn get_integer(&self) -> PyResult<i64> {
         let x = self.bound().getattr("integer")?;
         x.extract()
     }
-    fn set_integer(&self, v: i64) -> PyResult<()> {
+    pub fn set_integer(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("integer", v)
     }
 }

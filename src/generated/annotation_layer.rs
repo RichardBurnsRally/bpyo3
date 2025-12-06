@@ -291,125 +291,122 @@ impl<'py> IntoPyObject<'py> for AnnotationLayer<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnnotationLayer<'py> for AnnotationLayer<'py> {}
 impl<'py> AnnotationLayer<'py> {
-}
-pub trait IsAnnotationLayer<'py>: BpyStruct<'py> {
-    fn get_info(&self) -> PyResult<String> {
+    pub fn get_info(&self) -> PyResult<String> {
         let x = self.bound().getattr("info")?;
         x.extract()
     }
-    fn set_info(&self, v: &str) -> PyResult<()> {
+    pub fn set_info(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("info", v)
     }
-    fn get_frames(&self) -> PyResult<AnnotationFrames<'py>> {
+    pub fn get_frames(&self) -> PyResult<AnnotationFrames<'py>> {
         let x = self.bound().getattr("frames")?;
         x.extract()
     }
-    fn get_active_frame(&self) -> PyResult<AnnotationFrame<'py>> {
+    pub fn get_active_frame(&self) -> PyResult<AnnotationFrame<'py>> {
         let x = self.bound().getattr("active_frame")?;
         x.extract()
     }
-    fn get_annotation_opacity(&self) -> PyResult<f32> {
+    pub fn get_annotation_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("annotation_opacity")?;
         x.extract()
     }
-    fn set_annotation_opacity(&self, v: f32) -> PyResult<()> {
+    pub fn set_annotation_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("annotation_opacity", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_thickness(&self) -> PyResult<i64> {
+    pub fn get_thickness(&self) -> PyResult<i64> {
         let x = self.bound().getattr("thickness")?;
         x.extract()
     }
-    fn set_thickness(&self, v: i64) -> PyResult<()> {
+    pub fn set_thickness(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("thickness", v)
     }
-    fn get_use_annotation_onion_skinning(&self) -> PyResult<bool> {
+    pub fn get_use_annotation_onion_skinning(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_annotation_onion_skinning")?;
         x.extract()
     }
-    fn set_use_annotation_onion_skinning(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_annotation_onion_skinning(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_annotation_onion_skinning", v)
     }
-    fn get_annotation_onion_before_range(&self) -> PyResult<i64> {
+    pub fn get_annotation_onion_before_range(&self) -> PyResult<i64> {
         let x = self.bound().getattr("annotation_onion_before_range")?;
         x.extract()
     }
-    fn set_annotation_onion_before_range(&self, v: i64) -> PyResult<()> {
+    pub fn set_annotation_onion_before_range(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("annotation_onion_before_range", v)
     }
-    fn get_annotation_onion_after_range(&self) -> PyResult<i64> {
+    pub fn get_annotation_onion_after_range(&self) -> PyResult<i64> {
         let x = self.bound().getattr("annotation_onion_after_range")?;
         x.extract()
     }
-    fn set_annotation_onion_after_range(&self, v: i64) -> PyResult<()> {
+    pub fn set_annotation_onion_after_range(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("annotation_onion_after_range", v)
     }
-    fn get_annotation_onion_before_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_annotation_onion_before_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("annotation_onion_before_color")?;
         x.extract()
     }
-    fn set_annotation_onion_before_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_annotation_onion_before_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("annotation_onion_before_color", v)
     }
-    fn get_annotation_onion_after_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_annotation_onion_after_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("annotation_onion_after_color")?;
         x.extract()
     }
-    fn set_annotation_onion_after_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_annotation_onion_after_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("annotation_onion_after_color", v)
     }
-    fn get_annotation_onion_use_custom_color(&self) -> PyResult<bool> {
+    pub fn get_annotation_onion_use_custom_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("annotation_onion_use_custom_color")?;
         x.extract()
     }
-    fn set_annotation_onion_use_custom_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_annotation_onion_use_custom_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("annotation_onion_use_custom_color", v)
     }
-    fn get_annotation_hide(&self) -> PyResult<bool> {
+    pub fn get_annotation_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("annotation_hide")?;
         x.extract()
     }
-    fn set_annotation_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_annotation_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("annotation_hide", v)
     }
-    fn get_lock(&self) -> PyResult<bool> {
+    pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
-    fn set_lock(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
-    fn get_lock_frame(&self) -> PyResult<bool> {
+    pub fn get_lock_frame(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_frame")?;
         x.extract()
     }
-    fn set_lock_frame(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_frame(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_frame", v)
     }
-    fn get_is_ruler(&self) -> PyResult<bool> {
+    pub fn get_is_ruler(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_ruler")?;
         x.extract()
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_show_in_front(&self) -> PyResult<bool> {
+    pub fn get_show_in_front(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_in_front")?;
         x.extract()
     }
-    fn set_show_in_front(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_in_front(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_in_front", v)
     }
 }

@@ -112,29 +112,26 @@ impl<'py> IntoPyObject<'py> for CurveMapPoint<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurveMapPoint<'py> for CurveMapPoint<'py> {}
 impl<'py> CurveMapPoint<'py> {
-}
-pub trait IsCurveMapPoint<'py>: BpyStruct<'py> {
-    fn get_location(&self) -> PyResult<[f32; 2]> {
+    pub fn get_location(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_handle_type(&self) -> PyResult<CurveMapPointHandleType> {
+    pub fn get_handle_type(&self) -> PyResult<CurveMapPointHandleType> {
         let x = self.bound().getattr("handle_type")?;
         x.extract()
     }
-    fn set_handle_type(&self, v: CurveMapPointHandleType) -> PyResult<()> {
+    pub fn set_handle_type(&self, v: CurveMapPointHandleType) -> PyResult<()> {
         self.bound().setattr("handle_type", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
 }

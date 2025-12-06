@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeReplaceMaterial<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeReplaceMaterial<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeReplaceMaterial<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeReplaceMaterial<'py> {}
-impl<'py> IsGeometryNodeReplaceMaterial<'py> for GeometryNodeReplaceMaterial<'py> {}
 impl<'py> GeometryNodeReplaceMaterial<'py> {
-}
-pub trait IsGeometryNodeReplaceMaterial<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeReplaceMaterialInputNodeSocketGeometry {

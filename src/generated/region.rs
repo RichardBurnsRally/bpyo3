@@ -107,50 +107,47 @@ impl<'py> IntoPyObject<'py> for Region<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRegion<'py> for Region<'py> {}
 impl<'py> Region<'py> {
-}
-pub trait IsRegion<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<RegionTypeItems> {
+    pub fn get_type(&self) -> PyResult<RegionTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_x(&self) -> PyResult<i64> {
+    pub fn get_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
-    fn get_y(&self) -> PyResult<i64> {
+    pub fn get_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
-    fn get_width(&self) -> PyResult<i64> {
+    pub fn get_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
-    fn get_height(&self) -> PyResult<i64> {
+    pub fn get_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
-    fn get_view2d(&self) -> PyResult<View2D<'py>> {
+    pub fn get_view2d(&self) -> PyResult<View2D<'py>> {
         let x = self.bound().getattr("view2d")?;
         x.extract()
     }
-    fn get_alignment(&self) -> PyResult<RegionAlignment> {
+    pub fn get_alignment(&self) -> PyResult<RegionAlignment> {
         let x = self.bound().getattr("alignment")?;
         x.extract()
     }
-    fn get_data(&self) -> PyResult<AnyType<'py>> {
+    pub fn get_data(&self) -> PyResult<AnyType<'py>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
-    fn get_active_panel_category(&self) -> PyResult<RegionActivePanelCategory> {
+    pub fn get_active_panel_category(&self) -> PyResult<RegionActivePanelCategory> {
         let x = self.bound().getattr("active_panel_category")?;
         x.extract()
     }
-    fn set_active_panel_category(&self, v: RegionActivePanelCategory) -> PyResult<()> {
+    pub fn set_active_panel_category(&self, v: RegionActivePanelCategory) -> PyResult<()> {
         self.bound().setattr("active_panel_category", v)
     }
-    fn tag_redraw(
+    pub fn tag_redraw(
         &self,
     ) -> PyResult<()>
     {
@@ -160,7 +157,7 @@ pub trait IsRegion<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("tag_redraw", args, None)?;
         Ok(())
     }
-    fn tag_refresh_ui(
+    pub fn tag_refresh_ui(
         &self,
     ) -> PyResult<()>
     {

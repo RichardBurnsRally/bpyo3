@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for ArmatureBones<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsArmatureBones<'py> for ArmatureBones<'py> {}
 impl<'py> ArmatureBones<'py> {
-}
-pub trait IsArmatureBones<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<Bone<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<Bone<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&Bone<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&Bone<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
 }

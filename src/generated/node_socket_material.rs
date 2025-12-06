@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeSocketMaterial<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketMaterial<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketMaterial<'py> {}
-impl<'py> IsNodeSocketMaterial<'py> for NodeSocketMaterial<'py> {}
 impl<'py> NodeSocketMaterial<'py> {
-}
-pub trait IsNodeSocketMaterial<'py>: IsNodeSocketStandard<'py> {
-    fn get_default_value(&self) -> PyResult<Option<Material<'py>>> {
+    pub fn get_default_value(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: Option<&Material<'py>>) -> PyResult<()> {
+    pub fn set_default_value(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
 }

@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputNormal<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputNormal<'py> {}
-impl<'py> IsGeometryNodeInputNormal<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> GeometryNodeInputNormal<'py> {
-}
-pub trait IsGeometryNodeInputNormal<'py>: IsGeometryNode<'py> {
-    fn get_legacy_corner_normals(&self) -> PyResult<bool> {
+    pub fn get_legacy_corner_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("legacy_corner_normals")?;
         x.extract()
     }
-    fn set_legacy_corner_normals(&self, v: bool) -> PyResult<()> {
+    pub fn set_legacy_corner_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("legacy_corner_normals", v)
     }
 }

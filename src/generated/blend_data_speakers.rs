@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataSpeakers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataSpeakers<'py> for BlendDataSpeakers<'py> {}
 impl<'py> BlendDataSpeakers<'py> {
-}
-pub trait IsBlendDataSpeakers<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(Speaker<'py>)>
@@ -61,7 +58,7 @@ pub trait IsBlendDataSpeakers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         speaker: &Speaker<'py>,
         do_unlink: Option<bool>,
@@ -86,7 +83,7 @@ pub trait IsBlendDataSpeakers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

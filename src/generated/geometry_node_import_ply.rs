@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeImportPLY<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeImportPLY<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeImportPLY<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeImportPLY<'py> {}
-impl<'py> IsGeometryNodeImportPLY<'py> for GeometryNodeImportPLY<'py> {}
 impl<'py> GeometryNodeImportPLY<'py> {
-}
-pub trait IsGeometryNodeImportPLY<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeImportPLYInputNodeSocketStringFilePath {

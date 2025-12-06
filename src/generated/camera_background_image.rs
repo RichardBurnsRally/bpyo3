@@ -231,125 +231,122 @@ impl<'py> IntoPyObject<'py> for CameraBackgroundImage<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCameraBackgroundImage<'py> for CameraBackgroundImage<'py> {}
 impl<'py> CameraBackgroundImage<'py> {
-}
-pub trait IsCameraBackgroundImage<'py>: BpyStruct<'py> {
-    fn get_is_override_data(&self) -> PyResult<bool> {
+    pub fn get_is_override_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_override_data")?;
         x.extract()
     }
-    fn get_source(&self) -> PyResult<CameraBackgroundImageSource> {
+    pub fn get_source(&self) -> PyResult<CameraBackgroundImageSource> {
         let x = self.bound().getattr("source")?;
         x.extract()
     }
-    fn set_source(&self, v: CameraBackgroundImageSource) -> PyResult<()> {
+    pub fn set_source(&self, v: CameraBackgroundImageSource) -> PyResult<()> {
         self.bound().setattr("source", v)
     }
-    fn get_image(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()
     }
-    fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
-    fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
+    pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
-    fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
+    pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
-    fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
+    pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         x.extract()
     }
-    fn get_clip_user(&self) -> PyResult<MovieClipUser<'py>> {
+    pub fn get_clip_user(&self) -> PyResult<MovieClipUser<'py>> {
         let x = self.bound().getattr("clip_user")?;
         x.extract()
     }
-    fn get_offset(&self) -> PyResult<[f32; 2]> {
+    pub fn get_offset(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_scale(&self) -> PyResult<f32> {
+    pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_rotation(&self) -> PyResult<f32> {
+    pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: f32) -> PyResult<()> {
+    pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_use_flip_x(&self) -> PyResult<bool> {
+    pub fn get_use_flip_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_x")?;
         x.extract()
     }
-    fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_x", v)
     }
-    fn get_use_flip_y(&self) -> PyResult<bool> {
+    pub fn get_use_flip_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_y")?;
         x.extract()
     }
-    fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_y", v)
     }
-    fn get_alpha(&self) -> PyResult<f32> {
+    pub fn get_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
-    fn set_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
-    fn get_show_expanded(&self) -> PyResult<bool> {
+    pub fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
-    fn set_show_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
-    fn get_use_camera_clip(&self) -> PyResult<bool> {
+    pub fn get_use_camera_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_camera_clip")?;
         x.extract()
     }
-    fn set_use_camera_clip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_camera_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_camera_clip", v)
     }
-    fn get_show_background_image(&self) -> PyResult<bool> {
+    pub fn get_show_background_image(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_background_image")?;
         x.extract()
     }
-    fn set_show_background_image(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_background_image(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_background_image", v)
     }
-    fn get_show_on_foreground(&self) -> PyResult<bool> {
+    pub fn get_show_on_foreground(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_on_foreground")?;
         x.extract()
     }
-    fn set_show_on_foreground(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_on_foreground(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_on_foreground", v)
     }
-    fn get_display_depth(&self) -> PyResult<CameraBackgroundImageDisplayDepth> {
+    pub fn get_display_depth(&self) -> PyResult<CameraBackgroundImageDisplayDepth> {
         let x = self.bound().getattr("display_depth")?;
         x.extract()
     }
-    fn set_display_depth(&self, v: CameraBackgroundImageDisplayDepth) -> PyResult<()> {
+    pub fn set_display_depth(&self, v: CameraBackgroundImageDisplayDepth) -> PyResult<()> {
         self.bound().setattr("display_depth", v)
     }
-    fn get_frame_method(&self) -> PyResult<CameraBackgroundImageFrameMethod> {
+    pub fn get_frame_method(&self) -> PyResult<CameraBackgroundImageFrameMethod> {
         let x = self.bound().getattr("frame_method")?;
         x.extract()
     }
-    fn set_frame_method(&self, v: CameraBackgroundImageFrameMethod) -> PyResult<()> {
+    pub fn set_frame_method(&self, v: CameraBackgroundImageFrameMethod) -> PyResult<()> {
         self.bound().setattr("frame_method", v)
     }
 }

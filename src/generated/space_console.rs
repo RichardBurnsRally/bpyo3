@@ -46,50 +46,47 @@ impl<'py> IntoPyObject<'py> for SpaceConsole<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpaceConsole<'py> {}
-impl<'py> IsSpaceConsole<'py> for SpaceConsole<'py> {}
 impl<'py> SpaceConsole<'py> {
-}
-pub trait IsSpaceConsole<'py>: IsSpace<'py> {
-    fn get_font_size(&self) -> PyResult<i64> {
+    pub fn get_font_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("font_size")?;
         x.extract()
     }
-    fn set_font_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_font_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("font_size", v)
     }
-    fn get_select_start(&self) -> PyResult<i64> {
+    pub fn get_select_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("select_start")?;
         x.extract()
     }
-    fn set_select_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_select_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("select_start", v)
     }
-    fn get_select_end(&self) -> PyResult<i64> {
+    pub fn get_select_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("select_end")?;
         x.extract()
     }
-    fn set_select_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_select_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("select_end", v)
     }
-    fn get_prompt(&self) -> PyResult<String> {
+    pub fn get_prompt(&self) -> PyResult<String> {
         let x = self.bound().getattr("prompt")?;
         x.extract()
     }
-    fn set_prompt(&self, v: &str) -> PyResult<()> {
+    pub fn set_prompt(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("prompt", v)
     }
-    fn get_language(&self) -> PyResult<String> {
+    pub fn get_language(&self) -> PyResult<String> {
         let x = self.bound().getattr("language")?;
         x.extract()
     }
-    fn set_language(&self, v: &str) -> PyResult<()> {
+    pub fn set_language(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("language", v)
     }
-    fn get_history(&self) -> PyResult<BpyPropCollection<'py, ConsoleLine<'py>>> {
+    pub fn get_history(&self) -> PyResult<BpyPropCollection<'py, ConsoleLine<'py>>> {
         let x = self.bound().getattr("history")?;
         x.extract()
     }
-    fn get_scrollback(&self) -> PyResult<BpyPropCollection<'py, ConsoleLine<'py>>> {
+    pub fn get_scrollback(&self) -> PyResult<BpyPropCollection<'py, ConsoleLine<'py>>> {
         let x = self.bound().getattr("scrollback")?;
         x.extract()
     }

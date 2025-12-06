@@ -46,78 +46,75 @@ impl<'py> IntoPyObject<'py> for CyclesRenderLayerSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesRenderLayerSettings<'py> {}
-impl<'py> IsCyclesRenderLayerSettings<'py> for CyclesRenderLayerSettings<'py> {}
 impl<'py> CyclesRenderLayerSettings<'py> {
-}
-pub trait IsCyclesRenderLayerSettings<'py>: IsPropertyGroup<'py> {
-    fn get_pass_debug_sample_count(&self) -> PyResult<bool> {
+    pub fn get_pass_debug_sample_count(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pass_debug_sample_count")?;
         x.extract()
     }
-    fn set_pass_debug_sample_count(&self, v: bool) -> PyResult<()> {
+    pub fn set_pass_debug_sample_count(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pass_debug_sample_count", v)
     }
-    fn get_pass_render_time(&self) -> PyResult<bool> {
+    pub fn get_pass_render_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pass_render_time")?;
         x.extract()
     }
-    fn set_pass_render_time(&self, v: bool) -> PyResult<()> {
+    pub fn set_pass_render_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pass_render_time", v)
     }
-    fn get_use_pass_volume_direct(&self) -> PyResult<bool> {
+    pub fn get_use_pass_volume_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_volume_direct")?;
         x.extract()
     }
-    fn set_use_pass_volume_direct(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_volume_direct(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_volume_direct", v)
     }
-    fn get_use_pass_volume_indirect(&self) -> PyResult<bool> {
+    pub fn get_use_pass_volume_indirect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_volume_indirect")?;
         x.extract()
     }
-    fn set_use_pass_volume_indirect(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_volume_indirect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_volume_indirect", v)
     }
-    fn get_use_pass_volume_scatter(&self) -> PyResult<bool> {
+    pub fn get_use_pass_volume_scatter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_volume_scatter")?;
         x.extract()
     }
-    fn set_use_pass_volume_scatter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_volume_scatter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_volume_scatter", v)
     }
-    fn get_use_pass_volume_transmit(&self) -> PyResult<bool> {
+    pub fn get_use_pass_volume_transmit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_volume_transmit")?;
         x.extract()
     }
-    fn set_use_pass_volume_transmit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_volume_transmit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_volume_transmit", v)
     }
-    fn get_use_pass_volume_majorant(&self) -> PyResult<bool> {
+    pub fn get_use_pass_volume_majorant(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_volume_majorant")?;
         x.extract()
     }
-    fn set_use_pass_volume_majorant(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_volume_majorant(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_volume_majorant", v)
     }
-    fn get_use_pass_shadow_catcher(&self) -> PyResult<bool> {
+    pub fn get_use_pass_shadow_catcher(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_shadow_catcher")?;
         x.extract()
     }
-    fn set_use_pass_shadow_catcher(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_shadow_catcher(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_shadow_catcher", v)
     }
-    fn get_use_denoising(&self) -> PyResult<bool> {
+    pub fn get_use_denoising(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_denoising")?;
         x.extract()
     }
-    fn set_use_denoising(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_denoising(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_denoising", v)
     }
-    fn get_denoising_store_passes(&self) -> PyResult<bool> {
+    pub fn get_denoising_store_passes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("denoising_store_passes")?;
         x.extract()
     }
-    fn set_denoising_store_passes(&self, v: bool) -> PyResult<()> {
+    pub fn set_denoising_store_passes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("denoising_store_passes", v)
     }
 }

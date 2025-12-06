@@ -45,92 +45,89 @@ impl<'py> IntoPyObject<'py> for StripProxy<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStripProxy<'py> for StripProxy<'py> {}
 impl<'py> StripProxy<'py> {
-}
-pub trait IsStripProxy<'py>: BpyStruct<'py> {
-    fn get_directory(&self) -> PyResult<String> {
+    pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()
     }
-    fn set_directory(&self, v: &str) -> PyResult<()> {
+    pub fn set_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("directory", v)
     }
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_use_overwrite(&self) -> PyResult<bool> {
+    pub fn get_use_overwrite(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_overwrite")?;
         x.extract()
     }
-    fn set_use_overwrite(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_overwrite(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_overwrite", v)
     }
-    fn get_build_25(&self) -> PyResult<bool> {
+    pub fn get_build_25(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_25")?;
         x.extract()
     }
-    fn set_build_25(&self, v: bool) -> PyResult<()> {
+    pub fn set_build_25(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_25", v)
     }
-    fn get_build_50(&self) -> PyResult<bool> {
+    pub fn get_build_50(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_50")?;
         x.extract()
     }
-    fn set_build_50(&self, v: bool) -> PyResult<()> {
+    pub fn set_build_50(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_50", v)
     }
-    fn get_build_75(&self) -> PyResult<bool> {
+    pub fn get_build_75(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_75")?;
         x.extract()
     }
-    fn set_build_75(&self, v: bool) -> PyResult<()> {
+    pub fn set_build_75(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_75", v)
     }
-    fn get_build_100(&self) -> PyResult<bool> {
+    pub fn get_build_100(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_100")?;
         x.extract()
     }
-    fn set_build_100(&self, v: bool) -> PyResult<()> {
+    pub fn set_build_100(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_100", v)
     }
-    fn get_build_record_run(&self) -> PyResult<bool> {
+    pub fn get_build_record_run(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_record_run")?;
         x.extract()
     }
-    fn set_build_record_run(&self, v: bool) -> PyResult<()> {
+    pub fn set_build_record_run(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_record_run", v)
     }
-    fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
-    fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
-    fn get_timecode(&self) -> PyResult<StripProxyTimecode> {
+    pub fn get_timecode(&self) -> PyResult<StripProxyTimecode> {
         let x = self.bound().getattr("timecode")?;
         x.extract()
     }
-    fn set_timecode(&self, v: StripProxyTimecode) -> PyResult<()> {
+    pub fn set_timecode(&self, v: StripProxyTimecode) -> PyResult<()> {
         self.bound().setattr("timecode", v)
     }
-    fn get_use_proxy_custom_directory(&self) -> PyResult<bool> {
+    pub fn get_use_proxy_custom_directory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy_custom_directory")?;
         x.extract()
     }
-    fn set_use_proxy_custom_directory(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proxy_custom_directory(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy_custom_directory", v)
     }
-    fn get_use_proxy_custom_file(&self) -> PyResult<bool> {
+    pub fn get_use_proxy_custom_file(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy_custom_file")?;
         x.extract()
     }
-    fn set_use_proxy_custom_file(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proxy_custom_file(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy_custom_file", v)
     }
 }

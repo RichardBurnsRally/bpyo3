@@ -87,26 +87,23 @@ impl<'py> IntoPyObject<'py> for NodeGeometryCaptureAttributeItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeGeometryCaptureAttributeItem<'py> for NodeGeometryCaptureAttributeItem<'py> {}
 impl<'py> NodeGeometryCaptureAttributeItem<'py> {
-}
-pub trait IsNodeGeometryCaptureAttributeItem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

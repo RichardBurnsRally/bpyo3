@@ -46,92 +46,89 @@ impl<'py> IntoPyObject<'py> for NWPrincipledPreferences<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for NWPrincipledPreferences<'py> {}
-impl<'py> IsNWPrincipledPreferences<'py> for NWPrincipledPreferences<'py> {}
 impl<'py> NWPrincipledPreferences<'py> {
-}
-pub trait IsNWPrincipledPreferences<'py>: IsPropertyGroup<'py> {
-    fn get_base_color(&self) -> PyResult<String> {
+    pub fn get_base_color(&self) -> PyResult<String> {
         let x = self.bound().getattr("base_color")?;
         x.extract()
     }
-    fn set_base_color(&self, v: &str) -> PyResult<()> {
+    pub fn set_base_color(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("base_color", v)
     }
-    fn get_metallic(&self) -> PyResult<String> {
+    pub fn get_metallic(&self) -> PyResult<String> {
         let x = self.bound().getattr("metallic")?;
         x.extract()
     }
-    fn set_metallic(&self, v: &str) -> PyResult<()> {
+    pub fn set_metallic(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("metallic", v)
     }
-    fn get_specular(&self) -> PyResult<String> {
+    pub fn get_specular(&self) -> PyResult<String> {
         let x = self.bound().getattr("specular")?;
         x.extract()
     }
-    fn set_specular(&self, v: &str) -> PyResult<()> {
+    pub fn set_specular(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("specular", v)
     }
-    fn get_normal(&self) -> PyResult<String> {
+    pub fn get_normal(&self) -> PyResult<String> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
-    fn set_normal(&self, v: &str) -> PyResult<()> {
+    pub fn set_normal(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("normal", v)
     }
-    fn get_bump(&self) -> PyResult<String> {
+    pub fn get_bump(&self) -> PyResult<String> {
         let x = self.bound().getattr("bump")?;
         x.extract()
     }
-    fn set_bump(&self, v: &str) -> PyResult<()> {
+    pub fn set_bump(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bump", v)
     }
-    fn get_rough(&self) -> PyResult<String> {
+    pub fn get_rough(&self) -> PyResult<String> {
         let x = self.bound().getattr("rough")?;
         x.extract()
     }
-    fn set_rough(&self, v: &str) -> PyResult<()> {
+    pub fn set_rough(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("rough", v)
     }
-    fn get_gloss(&self) -> PyResult<String> {
+    pub fn get_gloss(&self) -> PyResult<String> {
         let x = self.bound().getattr("gloss")?;
         x.extract()
     }
-    fn set_gloss(&self, v: &str) -> PyResult<()> {
+    pub fn set_gloss(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("gloss", v)
     }
-    fn get_displacement(&self) -> PyResult<String> {
+    pub fn get_displacement(&self) -> PyResult<String> {
         let x = self.bound().getattr("displacement")?;
         x.extract()
     }
-    fn set_displacement(&self, v: &str) -> PyResult<()> {
+    pub fn set_displacement(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("displacement", v)
     }
-    fn get_transmission(&self) -> PyResult<String> {
+    pub fn get_transmission(&self) -> PyResult<String> {
         let x = self.bound().getattr("transmission")?;
         x.extract()
     }
-    fn set_transmission(&self, v: &str) -> PyResult<()> {
+    pub fn set_transmission(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("transmission", v)
     }
-    fn get_emission(&self) -> PyResult<String> {
+    pub fn get_emission(&self) -> PyResult<String> {
         let x = self.bound().getattr("emission")?;
         x.extract()
     }
-    fn set_emission(&self, v: &str) -> PyResult<()> {
+    pub fn set_emission(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("emission", v)
     }
-    fn get_alpha(&self) -> PyResult<String> {
+    pub fn get_alpha(&self) -> PyResult<String> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
-    fn set_alpha(&self, v: &str) -> PyResult<()> {
+    pub fn set_alpha(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
-    fn get_ambient_occlusion(&self) -> PyResult<String> {
+    pub fn get_ambient_occlusion(&self) -> PyResult<String> {
         let x = self.bound().getattr("ambient_occlusion")?;
         x.extract()
     }
-    fn set_ambient_occlusion(&self, v: &str) -> PyResult<()> {
+    pub fn set_ambient_occlusion(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("ambient_occlusion", v)
     }
 }

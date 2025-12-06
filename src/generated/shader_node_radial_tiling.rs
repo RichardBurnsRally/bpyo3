@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeRadialTiling<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeRadialTiling<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeRadialTiling<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeRadialTiling<'py> {}
-impl<'py> IsShaderNodeRadialTiling<'py> for ShaderNodeRadialTiling<'py> {}
 impl<'py> ShaderNodeRadialTiling<'py> {
-}
-pub trait IsShaderNodeRadialTiling<'py>: IsShaderNode<'py> {
-    fn get_normalize(&self) -> PyResult<bool> {
+    pub fn get_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("normalize")?;
         x.extract()
     }
-    fn set_normalize(&self, v: bool) -> PyResult<()> {
+    pub fn set_normalize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("normalize", v)
     }
 }

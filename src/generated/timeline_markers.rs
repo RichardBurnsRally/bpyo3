@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for TimelineMarkers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTimelineMarkers<'py> for TimelineMarkers<'py> {}
 impl<'py> TimelineMarkers<'py> {
-}
-pub trait IsTimelineMarkers<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         frame: Option<i64>,
@@ -66,7 +63,7 @@ pub trait IsTimelineMarkers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         marker: &TimelineMarker<'py>,
     ) -> PyResult<()>
@@ -78,7 +75,7 @@ pub trait IsTimelineMarkers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

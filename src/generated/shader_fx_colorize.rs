@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for ShaderFxColorize<'py> {
     }
 }
 impl<'py> IsShaderFx<'py> for ShaderFxColorize<'py> {}
-impl<'py> IsShaderFxColorize<'py> for ShaderFxColorize<'py> {}
 impl<'py> ShaderFxColorize<'py> {
-}
-pub trait IsShaderFxColorize<'py>: IsShaderFx<'py> {
-    fn get_factor(&self) -> PyResult<f32> {
+    pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;
         x.extract()
     }
-    fn set_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor", v)
     }
-    fn get_low_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_low_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("low_color")?;
         x.extract()
     }
-    fn set_low_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_low_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("low_color", v)
     }
-    fn get_high_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_high_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("high_color")?;
         x.extract()
     }
-    fn set_high_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_high_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("high_color", v)
     }
-    fn get_mode(&self) -> PyResult<ShaderFxColorizeMode> {
+    pub fn get_mode(&self) -> PyResult<ShaderFxColorizeMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: ShaderFxColorizeMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: ShaderFxColorizeMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

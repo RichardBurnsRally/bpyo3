@@ -48,19 +48,16 @@ impl<'py> IntoPyObject<'py> for CompositorNodeConvertToDisplay<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeConvertToDisplay<'py> {}
-impl<'py> IsCompositorNodeConvertToDisplay<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> CompositorNodeConvertToDisplay<'py> {
-}
-pub trait IsCompositorNodeConvertToDisplay<'py>: IsCompositorNode<'py> {
-    fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
+    pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
         let x = self.bound().getattr("view_settings")?;
         x.extract()
     }
-    fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
+    pub fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
         let x = self.bound().getattr("display_settings")?;
         x.extract()
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

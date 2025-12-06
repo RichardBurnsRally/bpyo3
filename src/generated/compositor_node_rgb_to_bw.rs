@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeRGBToBW<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeRGBToBW<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeRGBToBW<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeRGBToBW<'py> {}
-impl<'py> IsCompositorNodeRGBToBW<'py> for CompositorNodeRGBToBW<'py> {}
 impl<'py> CompositorNodeRGBToBW<'py> {
-}
-pub trait IsCompositorNodeRGBToBW<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

@@ -46,11 +46,8 @@ impl<'py> IntoPyObject<'py> for BoolAttribute<'py> {
     }
 }
 impl<'py> IsAttribute<'py> for BoolAttribute<'py> {}
-impl<'py> IsBoolAttribute<'py> for BoolAttribute<'py> {}
 impl<'py> BoolAttribute<'py> {
-}
-pub trait IsBoolAttribute<'py>: IsAttribute<'py> {
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, BoolAttributeValue<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, BoolAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }

@@ -47,8 +47,5 @@ impl<'py> IntoPyObject<'py> for NoiseTexture<'py> {
 }
 impl<'py> IsTexture<'py> for NoiseTexture<'py> {}
 impl<'py> IsID<'py> for NoiseTexture<'py> {}
-impl<'py> IsNoiseTexture<'py> for NoiseTexture<'py> {}
 impl<'py> NoiseTexture<'py> {
-}
-pub trait IsNoiseTexture<'py>: IsTexture<'py> {
 }

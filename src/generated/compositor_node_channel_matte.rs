@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeChannelMatte<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeChannelMatte<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeChannelMatte<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeChannelMatte<'py> {}
-impl<'py> IsCompositorNodeChannelMatte<'py> for CompositorNodeChannelMatte<'py> {}
 impl<'py> CompositorNodeChannelMatte<'py> {
-}
-pub trait IsCompositorNodeChannelMatte<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

@@ -46,78 +46,75 @@ impl<'py> IntoPyObject<'py> for BooleanModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for BooleanModifier<'py> {}
-impl<'py> IsBooleanModifier<'py> for BooleanModifier<'py> {}
 impl<'py> BooleanModifier<'py> {
-}
-pub trait IsBooleanModifier<'py>: IsModifier<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
-    fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("collection", v)
     }
-    fn get_operation(&self) -> PyResult<BooleanModifierOperation> {
+    pub fn get_operation(&self) -> PyResult<BooleanModifierOperation> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
-    fn set_operation(&self, v: BooleanModifierOperation) -> PyResult<()> {
+    pub fn set_operation(&self, v: BooleanModifierOperation) -> PyResult<()> {
         self.bound().setattr("operation", v)
     }
-    fn get_operand_type(&self) -> PyResult<BooleanModifierOperandType> {
+    pub fn get_operand_type(&self) -> PyResult<BooleanModifierOperandType> {
         let x = self.bound().getattr("operand_type")?;
         x.extract()
     }
-    fn set_operand_type(&self, v: BooleanModifierOperandType) -> PyResult<()> {
+    pub fn set_operand_type(&self, v: BooleanModifierOperandType) -> PyResult<()> {
         self.bound().setattr("operand_type", v)
     }
-    fn get_double_threshold(&self) -> PyResult<f32> {
+    pub fn get_double_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("double_threshold")?;
         x.extract()
     }
-    fn set_double_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_double_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("double_threshold", v)
     }
-    fn get_solver(&self) -> PyResult<BooleanModifierSolver> {
+    pub fn get_solver(&self) -> PyResult<BooleanModifierSolver> {
         let x = self.bound().getattr("solver")?;
         x.extract()
     }
-    fn set_solver(&self, v: BooleanModifierSolver) -> PyResult<()> {
+    pub fn set_solver(&self, v: BooleanModifierSolver) -> PyResult<()> {
         self.bound().setattr("solver", v)
     }
-    fn get_use_self(&self) -> PyResult<bool> {
+    pub fn get_use_self(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_self")?;
         x.extract()
     }
-    fn set_use_self(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_self(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_self", v)
     }
-    fn get_use_hole_tolerant(&self) -> PyResult<bool> {
+    pub fn get_use_hole_tolerant(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_hole_tolerant")?;
         x.extract()
     }
-    fn set_use_hole_tolerant(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_hole_tolerant(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_hole_tolerant", v)
     }
-    fn get_material_mode(&self) -> PyResult<BooleanModifierMaterialMode> {
+    pub fn get_material_mode(&self) -> PyResult<BooleanModifierMaterialMode> {
         let x = self.bound().getattr("material_mode")?;
         x.extract()
     }
-    fn set_material_mode(&self, v: BooleanModifierMaterialMode) -> PyResult<()> {
+    pub fn set_material_mode(&self, v: BooleanModifierMaterialMode) -> PyResult<()> {
         self.bound().setattr("material_mode", v)
     }
-    fn get_debug_options(&self) -> PyResult<HashSet<BooleanModifierDebugOptions>> {
+    pub fn get_debug_options(&self) -> PyResult<HashSet<BooleanModifierDebugOptions>> {
         let x = self.bound().getattr("debug_options")?;
         x.extract()
     }
-    fn set_debug_options(&self, v: HashSet<BooleanModifierDebugOptions>) -> PyResult<()> {
+    pub fn set_debug_options(&self, v: HashSet<BooleanModifierDebugOptions>) -> PyResult<()> {
         self.bound().setattr("debug_options", v)
     }
 }

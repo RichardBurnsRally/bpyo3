@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeInputVector<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputVector<'py> {}
-impl<'py> IsFunctionNodeInputVector<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> FunctionNodeInputVector<'py> {
-}
-pub trait IsFunctionNodeInputVector<'py>: IsFunctionNode<'py> {
-    fn get_vector(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()
     }
-    fn set_vector(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vector(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vector", v)
     }
 }

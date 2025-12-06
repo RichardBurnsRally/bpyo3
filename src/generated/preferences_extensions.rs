@@ -45,26 +45,23 @@ impl<'py> IntoPyObject<'py> for PreferencesExtensions<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPreferencesExtensions<'py> for PreferencesExtensions<'py> {}
 impl<'py> PreferencesExtensions<'py> {
-}
-pub trait IsPreferencesExtensions<'py>: BpyStruct<'py> {
-    fn get_use_online_access_handled(&self) -> PyResult<bool> {
+    pub fn get_use_online_access_handled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_online_access_handled")?;
         x.extract()
     }
-    fn set_use_online_access_handled(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_online_access_handled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_online_access_handled", v)
     }
-    fn get_repos(&self) -> PyResult<UserExtensionRepoCollection<'py>> {
+    pub fn get_repos(&self) -> PyResult<UserExtensionRepoCollection<'py>> {
         let x = self.bound().getattr("repos")?;
         x.extract()
     }
-    fn get_active_repo(&self) -> PyResult<i64> {
+    pub fn get_active_repo(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_repo")?;
         x.extract()
     }
-    fn set_active_repo(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_repo(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_repo", v)
     }
 }

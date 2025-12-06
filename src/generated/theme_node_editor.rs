@@ -45,229 +45,226 @@ impl<'py> IntoPyObject<'py> for ThemeNodeEditor<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeNodeEditor<'py> for ThemeNodeEditor<'py> {}
 impl<'py> ThemeNodeEditor<'py> {
-}
-pub trait IsThemeNodeEditor<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_grid(&self) -> PyResult<[f32; 3]> {
+    pub fn get_grid(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("grid")?;
         x.extract()
     }
-    fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("grid", v)
     }
-    fn get_node_outline(&self) -> PyResult<[f32; 4]> {
+    pub fn get_node_outline(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("node_outline")?;
         x.extract()
     }
-    fn set_node_outline(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_node_outline(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("node_outline", v)
     }
-    fn get_node_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_node_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("node_selected")?;
         x.extract()
     }
-    fn set_node_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_node_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("node_selected", v)
     }
-    fn get_node_active(&self) -> PyResult<[f32; 3]> {
+    pub fn get_node_active(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("node_active")?;
         x.extract()
     }
-    fn set_node_active(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_node_active(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("node_active", v)
     }
-    fn get_wire(&self) -> PyResult<[f32; 4]> {
+    pub fn get_wire(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("wire")?;
         x.extract()
     }
-    fn set_wire(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_wire(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("wire", v)
     }
-    fn get_wire_inner(&self) -> PyResult<[f32; 3]> {
+    pub fn get_wire_inner(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("wire_inner")?;
         x.extract()
     }
-    fn set_wire_inner(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_wire_inner(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("wire_inner", v)
     }
-    fn get_wire_select(&self) -> PyResult<[f32; 4]> {
+    pub fn get_wire_select(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("wire_select")?;
         x.extract()
     }
-    fn set_wire_select(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_wire_select(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("wire_select", v)
     }
-    fn get_node_backdrop(&self) -> PyResult<[f32; 4]> {
+    pub fn get_node_backdrop(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("node_backdrop")?;
         x.extract()
     }
-    fn set_node_backdrop(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_node_backdrop(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("node_backdrop", v)
     }
-    fn get_converter_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_converter_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("converter_node")?;
         x.extract()
     }
-    fn set_converter_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_converter_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("converter_node", v)
     }
-    fn get_color_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color_node")?;
         x.extract()
     }
-    fn set_color_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color_node", v)
     }
-    fn get_group_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_group_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("group_node")?;
         x.extract()
     }
-    fn set_group_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_group_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("group_node", v)
     }
-    fn get_group_socket_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_group_socket_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("group_socket_node")?;
         x.extract()
     }
-    fn set_group_socket_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_group_socket_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("group_socket_node", v)
     }
-    fn get_frame_node(&self) -> PyResult<[f32; 4]> {
+    pub fn get_frame_node(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("frame_node")?;
         x.extract()
     }
-    fn set_frame_node(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_frame_node(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("frame_node", v)
     }
-    fn get_matte_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_matte_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("matte_node")?;
         x.extract()
     }
-    fn set_matte_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_matte_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("matte_node", v)
     }
-    fn get_distor_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_distor_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("distor_node")?;
         x.extract()
     }
-    fn set_distor_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_distor_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("distor_node", v)
     }
-    fn get_noodle_curving(&self) -> PyResult<i64> {
+    pub fn get_noodle_curving(&self) -> PyResult<i64> {
         let x = self.bound().getattr("noodle_curving")?;
         x.extract()
     }
-    fn set_noodle_curving(&self, v: i64) -> PyResult<()> {
+    pub fn set_noodle_curving(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("noodle_curving", v)
     }
-    fn get_grid_levels(&self) -> PyResult<i64> {
+    pub fn get_grid_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("grid_levels")?;
         x.extract()
     }
-    fn set_grid_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_grid_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("grid_levels", v)
     }
-    fn get_dash_alpha(&self) -> PyResult<f32> {
+    pub fn get_dash_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("dash_alpha")?;
         x.extract()
     }
-    fn set_dash_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_dash_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("dash_alpha", v)
     }
-    fn get_input_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_input_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("input_node")?;
         x.extract()
     }
-    fn set_input_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_input_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("input_node", v)
     }
-    fn get_output_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_output_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("output_node")?;
         x.extract()
     }
-    fn set_output_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_output_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("output_node", v)
     }
-    fn get_filter_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_filter_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("filter_node")?;
         x.extract()
     }
-    fn set_filter_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_filter_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("filter_node", v)
     }
-    fn get_vector_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vector_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector_node")?;
         x.extract()
     }
-    fn set_vector_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vector_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vector_node", v)
     }
-    fn get_texture_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_texture_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("texture_node")?;
         x.extract()
     }
-    fn set_texture_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_texture_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("texture_node", v)
     }
-    fn get_shader_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_shader_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("shader_node")?;
         x.extract()
     }
-    fn set_shader_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_shader_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("shader_node", v)
     }
-    fn get_script_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_script_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("script_node")?;
         x.extract()
     }
-    fn set_script_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_script_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("script_node", v)
     }
-    fn get_geometry_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_geometry_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("geometry_node")?;
         x.extract()
     }
-    fn set_geometry_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_geometry_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("geometry_node", v)
     }
-    fn get_attribute_node(&self) -> PyResult<[f32; 3]> {
+    pub fn get_attribute_node(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("attribute_node")?;
         x.extract()
     }
-    fn set_attribute_node(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_attribute_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("attribute_node", v)
     }
-    fn get_simulation_zone(&self) -> PyResult<[f32; 4]> {
+    pub fn get_simulation_zone(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("simulation_zone")?;
         x.extract()
     }
-    fn set_simulation_zone(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_simulation_zone(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("simulation_zone", v)
     }
-    fn get_repeat_zone(&self) -> PyResult<[f32; 4]> {
+    pub fn get_repeat_zone(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("repeat_zone")?;
         x.extract()
     }
-    fn set_repeat_zone(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_repeat_zone(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("repeat_zone", v)
     }
-    fn get_foreach_geometry_element_zone(&self) -> PyResult<[f32; 4]> {
+    pub fn get_foreach_geometry_element_zone(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("foreach_geometry_element_zone")?;
         x.extract()
     }
-    fn set_foreach_geometry_element_zone(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_foreach_geometry_element_zone(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("foreach_geometry_element_zone", v)
     }
-    fn get_closure_zone(&self) -> PyResult<[f32; 4]> {
+    pub fn get_closure_zone(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("closure_zone")?;
         x.extract()
     }
-    fn set_closure_zone(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_closure_zone(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("closure_zone", v)
     }
 }

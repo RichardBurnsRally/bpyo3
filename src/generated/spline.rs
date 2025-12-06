@@ -285,143 +285,140 @@ impl<'py> IntoPyObject<'py> for Spline<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpline<'py> for Spline<'py> {}
 impl<'py> Spline<'py> {
-}
-pub trait IsSpline<'py>: BpyStruct<'py> {
-    fn get_points(&self) -> PyResult<SplinePoints<'py>> {
+    pub fn get_points(&self) -> PyResult<SplinePoints<'py>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
-    fn get_bezier_points(&self) -> PyResult<SplineBezierPoints<'py>> {
+    pub fn get_bezier_points(&self) -> PyResult<SplineBezierPoints<'py>> {
         let x = self.bound().getattr("bezier_points")?;
         x.extract()
     }
-    fn get_tilt_interpolation(&self) -> PyResult<SplineTiltInterpolation> {
+    pub fn get_tilt_interpolation(&self) -> PyResult<SplineTiltInterpolation> {
         let x = self.bound().getattr("tilt_interpolation")?;
         x.extract()
     }
-    fn set_tilt_interpolation(&self, v: SplineTiltInterpolation) -> PyResult<()> {
+    pub fn set_tilt_interpolation(&self, v: SplineTiltInterpolation) -> PyResult<()> {
         self.bound().setattr("tilt_interpolation", v)
     }
-    fn get_radius_interpolation(&self) -> PyResult<SplineRadiusInterpolation> {
+    pub fn get_radius_interpolation(&self) -> PyResult<SplineRadiusInterpolation> {
         let x = self.bound().getattr("radius_interpolation")?;
         x.extract()
     }
-    fn set_radius_interpolation(&self, v: SplineRadiusInterpolation) -> PyResult<()> {
+    pub fn set_radius_interpolation(&self, v: SplineRadiusInterpolation) -> PyResult<()> {
         self.bound().setattr("radius_interpolation", v)
     }
-    fn get_type(&self) -> PyResult<SplineType> {
+    pub fn get_type(&self) -> PyResult<SplineType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: SplineType) -> PyResult<()> {
+    pub fn set_type(&self, v: SplineType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_point_count_u(&self) -> PyResult<i64> {
+    pub fn get_point_count_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("point_count_u")?;
         x.extract()
     }
-    fn get_point_count_v(&self) -> PyResult<i64> {
+    pub fn get_point_count_v(&self) -> PyResult<i64> {
         let x = self.bound().getattr("point_count_v")?;
         x.extract()
     }
-    fn get_order_u(&self) -> PyResult<i64> {
+    pub fn get_order_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("order_u")?;
         x.extract()
     }
-    fn set_order_u(&self, v: i64) -> PyResult<()> {
+    pub fn set_order_u(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("order_u", v)
     }
-    fn get_order_v(&self) -> PyResult<i64> {
+    pub fn get_order_v(&self) -> PyResult<i64> {
         let x = self.bound().getattr("order_v")?;
         x.extract()
     }
-    fn set_order_v(&self, v: i64) -> PyResult<()> {
+    pub fn set_order_v(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("order_v", v)
     }
-    fn get_resolution_u(&self) -> PyResult<i64> {
+    pub fn get_resolution_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_u")?;
         x.extract()
     }
-    fn set_resolution_u(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_u(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_u", v)
     }
-    fn get_resolution_v(&self) -> PyResult<i64> {
+    pub fn get_resolution_v(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_v")?;
         x.extract()
     }
-    fn set_resolution_v(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_v(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_v", v)
     }
-    fn get_use_cyclic_u(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic_u(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic_u")?;
         x.extract()
     }
-    fn set_use_cyclic_u(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic_u(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic_u", v)
     }
-    fn get_use_cyclic_v(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic_v(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic_v")?;
         x.extract()
     }
-    fn set_use_cyclic_v(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic_v(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic_v", v)
     }
-    fn get_use_endpoint_u(&self) -> PyResult<bool> {
+    pub fn get_use_endpoint_u(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_endpoint_u")?;
         x.extract()
     }
-    fn set_use_endpoint_u(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_endpoint_u(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_endpoint_u", v)
     }
-    fn get_use_endpoint_v(&self) -> PyResult<bool> {
+    pub fn get_use_endpoint_v(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_endpoint_v")?;
         x.extract()
     }
-    fn set_use_endpoint_v(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_endpoint_v(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_endpoint_v", v)
     }
-    fn get_use_bezier_u(&self) -> PyResult<bool> {
+    pub fn get_use_bezier_u(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bezier_u")?;
         x.extract()
     }
-    fn set_use_bezier_u(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bezier_u(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bezier_u", v)
     }
-    fn get_use_bezier_v(&self) -> PyResult<bool> {
+    pub fn get_use_bezier_v(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bezier_v")?;
         x.extract()
     }
-    fn set_use_bezier_v(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bezier_v(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bezier_v", v)
     }
-    fn get_use_smooth(&self) -> PyResult<bool> {
+    pub fn get_use_smooth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth")?;
         x.extract()
     }
-    fn set_use_smooth(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smooth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth", v)
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
-    fn get_material_index(&self) -> PyResult<i64> {
+    pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
-    fn set_material_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
-    fn get_character_index(&self) -> PyResult<i64> {
+    pub fn get_character_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("character_index")?;
         x.extract()
     }
-    fn calc_length(
+    pub fn calc_length(
         &self,
         resolution: Option<i64>,
     ) -> PyResult<(f32)>
@@ -436,7 +433,7 @@ pub trait IsSpline<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("calc_length", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn valid_message(
+    pub fn valid_message(
         &self,
         direction: i64,
     ) -> PyResult<(String)>

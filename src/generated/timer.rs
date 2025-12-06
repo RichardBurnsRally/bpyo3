@@ -45,19 +45,16 @@ impl<'py> IntoPyObject<'py> for Timer<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTimer<'py> for Timer<'py> {}
 impl<'py> Timer<'py> {
-}
-pub trait IsTimer<'py>: BpyStruct<'py> {
-    fn get_time_step(&self) -> PyResult<f32> {
+    pub fn get_time_step(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_step")?;
         x.extract()
     }
-    fn get_time_delta(&self) -> PyResult<f32> {
+    pub fn get_time_delta(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_delta")?;
         x.extract()
     }
-    fn get_time_duration(&self) -> PyResult<f32> {
+    pub fn get_time_duration(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_duration")?;
         x.extract()
     }

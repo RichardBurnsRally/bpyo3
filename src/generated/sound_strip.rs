@@ -46,68 +46,65 @@ impl<'py> IntoPyObject<'py> for SoundStrip<'py> {
     }
 }
 impl<'py> IsStrip<'py> for SoundStrip<'py> {}
-impl<'py> IsSoundStrip<'py> for SoundStrip<'py> {}
 impl<'py> SoundStrip<'py> {
-}
-pub trait IsSoundStrip<'py>: IsStrip<'py> {
-    fn get_sound(&self) -> PyResult<Option<Sound<'py>>> {
+    pub fn get_sound(&self) -> PyResult<Option<Sound<'py>>> {
         let x = self.bound().getattr("sound")?;
         x.extract()
     }
-    fn set_sound(&self, v: Option<&Sound<'py>>) -> PyResult<()> {
+    pub fn set_sound(&self, v: Option<&Sound<'py>>) -> PyResult<()> {
         self.bound().setattr("sound", v)
     }
-    fn get_volume(&self) -> PyResult<f32> {
+    pub fn get_volume(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volume")?;
         x.extract()
     }
-    fn set_volume(&self, v: f32) -> PyResult<()> {
+    pub fn set_volume(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volume", v)
     }
-    fn get_pan(&self) -> PyResult<f32> {
+    pub fn get_pan(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pan")?;
         x.extract()
     }
-    fn set_pan(&self, v: f32) -> PyResult<()> {
+    pub fn set_pan(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pan", v)
     }
-    fn get_sound_offset(&self) -> PyResult<f32> {
+    pub fn get_sound_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sound_offset")?;
         x.extract()
     }
-    fn set_sound_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_sound_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sound_offset", v)
     }
-    fn get_show_waveform(&self) -> PyResult<bool> {
+    pub fn get_show_waveform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_waveform")?;
         x.extract()
     }
-    fn set_show_waveform(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_waveform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_waveform", v)
     }
-    fn get_pitch_correction(&self) -> PyResult<bool> {
+    pub fn get_pitch_correction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pitch_correction")?;
         x.extract()
     }
-    fn set_pitch_correction(&self, v: bool) -> PyResult<()> {
+    pub fn set_pitch_correction(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pitch_correction", v)
     }
-    fn get_retiming_keys(&self) -> PyResult<RetimingKeys<'py>> {
+    pub fn get_retiming_keys(&self) -> PyResult<RetimingKeys<'py>> {
         let x = self.bound().getattr("retiming_keys")?;
         x.extract()
     }
-    fn get_animation_offset_start(&self) -> PyResult<i64> {
+    pub fn get_animation_offset_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_start")?;
         x.extract()
     }
-    fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_start", v)
     }
-    fn get_animation_offset_end(&self) -> PyResult<i64> {
+    pub fn get_animation_offset_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_end")?;
         x.extract()
     }
-    fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_end", v)
     }
 }

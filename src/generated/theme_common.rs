@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for ThemeCommon<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeCommon<'py> for ThemeCommon<'py> {}
 impl<'py> ThemeCommon<'py> {
-}
-pub trait IsThemeCommon<'py>: BpyStruct<'py> {
-    fn get_anim(&self) -> PyResult<ThemeCommonAnim<'py>> {
+    pub fn get_anim(&self) -> PyResult<ThemeCommonAnim<'py>> {
         let x = self.bound().getattr("anim")?;
         x.extract()
     }
-    fn get_curves(&self) -> PyResult<ThemeCommonCurves<'py>> {
+    pub fn get_curves(&self) -> PyResult<ThemeCommonCurves<'py>> {
         let x = self.bound().getattr("curves")?;
         x.extract()
     }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for NodeGeometryViewerItems<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeGeometryViewerItems<'py> for NodeGeometryViewerItems<'py> {}
 impl<'py> NodeGeometryViewerItems<'py> {
-}
-pub trait IsNodeGeometryViewerItems<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
@@ -63,7 +60,7 @@ pub trait IsNodeGeometryViewerItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         item: &NodeGeometryViewerItem<'py>,
     ) -> PyResult<()>
@@ -75,7 +72,7 @@ pub trait IsNodeGeometryViewerItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {
@@ -85,7 +82,7 @@ pub trait IsNodeGeometryViewerItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn move_(
+    pub fn move_(
         &self,
         from_index: i64,
         to_index: i64,

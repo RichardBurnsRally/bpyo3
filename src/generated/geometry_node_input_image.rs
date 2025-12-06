@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputImage<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputImage<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputImage<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputImage<'py> {}
-impl<'py> IsGeometryNodeInputImage<'py> for GeometryNodeInputImage<'py> {}
 impl<'py> GeometryNodeInputImage<'py> {
-}
-pub trait IsGeometryNodeInputImage<'py>: IsGeometryNode<'py> {
-    fn get_image(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()
     }
-    fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
 }

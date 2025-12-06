@@ -76,15 +76,12 @@ impl<'py> IntoPyObject<'py> for IDOverrideLibraryProperty<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsIDOverrideLibraryProperty<'py> for IDOverrideLibraryProperty<'py> {}
 impl<'py> IDOverrideLibraryProperty<'py> {
-}
-pub trait IsIDOverrideLibraryProperty<'py>: BpyStruct<'py> {
-    fn get_rna_path(&self) -> PyResult<String> {
+    pub fn get_rna_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("rna_path")?;
         x.extract()
     }
-    fn get_operations(&self) -> PyResult<IDOverrideLibraryPropertyOperations<'py>> {
+    pub fn get_operations(&self) -> PyResult<IDOverrideLibraryPropertyOperations<'py>> {
         let x = self.bound().getattr("operations")?;
         x.extract()
     }

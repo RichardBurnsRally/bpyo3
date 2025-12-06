@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataTextures<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataTextures<'py> for BlendDataTextures<'py> {}
 impl<'py> BlendDataTextures<'py> {
-}
-pub trait IsBlendDataTextures<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         type_: TextureTypeItems,
@@ -63,7 +60,7 @@ pub trait IsBlendDataTextures<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         texture: &T0,
         do_unlink: Option<bool>,
@@ -91,7 +88,7 @@ pub trait IsBlendDataTextures<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

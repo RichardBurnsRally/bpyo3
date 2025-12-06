@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataSounds<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataSounds<'py> for BlendDataSounds<'py> {}
 impl<'py> BlendDataSounds<'py> {
-}
-pub trait IsBlendDataSounds<'py>: BpyStruct<'py> {
-    fn load(
+    pub fn load(
         &self,
         filepath: &str,
         check_existing: Option<bool>,
@@ -66,7 +63,7 @@ pub trait IsBlendDataSounds<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("load", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         sound: &Sound<'py>,
         do_unlink: Option<bool>,
@@ -91,7 +88,7 @@ pub trait IsBlendDataSounds<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

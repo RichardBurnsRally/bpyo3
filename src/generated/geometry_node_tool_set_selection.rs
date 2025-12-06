@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeToolSetSelection<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeToolSetSelection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeToolSetSelection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeToolSetSelection<'py> {}
-impl<'py> IsGeometryNodeToolSetSelection<'py> for GeometryNodeToolSetSelection<'py> {}
 impl<'py> GeometryNodeToolSetSelection<'py> {
-}
-pub trait IsGeometryNodeToolSetSelection<'py>: IsGeometryNode<'py> {
-    fn get_domain(&self) -> PyResult<AttributeDomainPointEdgeFaceCurveItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainPointEdgeFaceCurveItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainPointEdgeFaceCurveItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainPointEdgeFaceCurveItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
-    fn get_selection_type(&self) -> PyResult<GeometryNodeToolSetSelectionSelectionType> {
+    pub fn get_selection_type(&self) -> PyResult<GeometryNodeToolSetSelectionSelectionType> {
         let x = self.bound().getattr("selection_type")?;
         x.extract()
     }
-    fn set_selection_type(&self, v: GeometryNodeToolSetSelectionSelectionType) -> PyResult<()> {
+    pub fn set_selection_type(&self, v: GeometryNodeToolSetSelectionSelectionType) -> PyResult<()> {
         self.bound().setattr("selection_type", v)
     }
 }

@@ -166,50 +166,47 @@ impl<'py> IntoPyObject<'py> for TextCharacterFormat<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTextCharacterFormat<'py> for TextCharacterFormat<'py> {}
 impl<'py> TextCharacterFormat<'py> {
-}
-pub trait IsTextCharacterFormat<'py>: BpyStruct<'py> {
-    fn get_use_bold(&self) -> PyResult<bool> {
+    pub fn get_use_bold(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bold")?;
         x.extract()
     }
-    fn set_use_bold(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bold(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bold", v)
     }
-    fn get_use_italic(&self) -> PyResult<bool> {
+    pub fn get_use_italic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_italic")?;
         x.extract()
     }
-    fn set_use_italic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_italic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_italic", v)
     }
-    fn get_use_underline(&self) -> PyResult<bool> {
+    pub fn get_use_underline(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_underline")?;
         x.extract()
     }
-    fn set_use_underline(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_underline(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_underline", v)
     }
-    fn get_use_small_caps(&self) -> PyResult<bool> {
+    pub fn get_use_small_caps(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_small_caps")?;
         x.extract()
     }
-    fn set_use_small_caps(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_small_caps(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_small_caps", v)
     }
-    fn get_material_index(&self) -> PyResult<i64> {
+    pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
-    fn set_material_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
-    fn get_kerning(&self) -> PyResult<f32> {
+    pub fn get_kerning(&self) -> PyResult<f32> {
         let x = self.bound().getattr("kerning")?;
         x.extract()
     }
-    fn set_kerning(&self, v: f32) -> PyResult<()> {
+    pub fn set_kerning(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("kerning", v)
     }
 }

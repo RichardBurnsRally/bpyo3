@@ -46,29 +46,26 @@ impl<'py> IntoPyObject<'py> for BoidRuleAverageSpeed<'py> {
     }
 }
 impl<'py> IsBoidRule<'py> for BoidRuleAverageSpeed<'py> {}
-impl<'py> IsBoidRuleAverageSpeed<'py> for BoidRuleAverageSpeed<'py> {}
 impl<'py> BoidRuleAverageSpeed<'py> {
-}
-pub trait IsBoidRuleAverageSpeed<'py>: IsBoidRule<'py> {
-    fn get_wander(&self) -> PyResult<f32> {
+    pub fn get_wander(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wander")?;
         x.extract()
     }
-    fn set_wander(&self, v: f32) -> PyResult<()> {
+    pub fn set_wander(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wander", v)
     }
-    fn get_level(&self) -> PyResult<f32> {
+    pub fn get_level(&self) -> PyResult<f32> {
         let x = self.bound().getattr("level")?;
         x.extract()
     }
-    fn set_level(&self, v: f32) -> PyResult<()> {
+    pub fn set_level(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("level", v)
     }
-    fn get_speed(&self) -> PyResult<f32> {
+    pub fn get_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed")?;
         x.extract()
     }
-    fn set_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed", v)
     }
 }

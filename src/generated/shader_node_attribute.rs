@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeAttribute<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeAttribute<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeAttribute<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeAttribute<'py> {}
-impl<'py> IsShaderNodeAttribute<'py> for ShaderNodeAttribute<'py> {}
 impl<'py> ShaderNodeAttribute<'py> {
-}
-pub trait IsShaderNodeAttribute<'py>: IsShaderNode<'py> {
-    fn get_attribute_type(&self) -> PyResult<ShaderNodeAttributeAttributeType> {
+    pub fn get_attribute_type(&self) -> PyResult<ShaderNodeAttributeAttributeType> {
         let x = self.bound().getattr("attribute_type")?;
         x.extract()
     }
-    fn set_attribute_type(&self, v: ShaderNodeAttributeAttributeType) -> PyResult<()> {
+    pub fn set_attribute_type(&self, v: ShaderNodeAttributeAttributeType) -> PyResult<()> {
         self.bound().setattr("attribute_type", v)
     }
-    fn get_attribute_name(&self) -> PyResult<String> {
+    pub fn get_attribute_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("attribute_name")?;
         x.extract()
     }
-    fn set_attribute_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_attribute_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("attribute_name", v)
     }
 }

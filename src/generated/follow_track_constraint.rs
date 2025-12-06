@@ -46,71 +46,68 @@ impl<'py> IntoPyObject<'py> for FollowTrackConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for FollowTrackConstraint<'py> {}
-impl<'py> IsFollowTrackConstraint<'py> for FollowTrackConstraint<'py> {}
 impl<'py> FollowTrackConstraint<'py> {
-}
-pub trait IsFollowTrackConstraint<'py>: IsConstraint<'py> {
-    fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
+    pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
-    fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
+    pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
-    fn get_track(&self) -> PyResult<String> {
+    pub fn get_track(&self) -> PyResult<String> {
         let x = self.bound().getattr("track")?;
         x.extract()
     }
-    fn set_track(&self, v: &str) -> PyResult<()> {
+    pub fn set_track(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("track", v)
     }
-    fn get_use_active_clip(&self) -> PyResult<bool> {
+    pub fn get_use_active_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_active_clip")?;
         x.extract()
     }
-    fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_active_clip", v)
     }
-    fn get_use_3d_position(&self) -> PyResult<bool> {
+    pub fn get_use_3d_position(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_3d_position")?;
         x.extract()
     }
-    fn set_use_3d_position(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_3d_position(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_3d_position", v)
     }
-    fn get_object(&self) -> PyResult<String> {
+    pub fn get_object(&self) -> PyResult<String> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: &str) -> PyResult<()> {
+    pub fn set_object(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("camera")?;
         x.extract()
     }
-    fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("camera", v)
     }
-    fn get_depth_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_depth_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("depth_object")?;
         x.extract()
     }
-    fn set_depth_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_depth_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("depth_object", v)
     }
-    fn get_frame_method(&self) -> PyResult<FollowTrackConstraintFrameMethod> {
+    pub fn get_frame_method(&self) -> PyResult<FollowTrackConstraintFrameMethod> {
         let x = self.bound().getattr("frame_method")?;
         x.extract()
     }
-    fn set_frame_method(&self, v: FollowTrackConstraintFrameMethod) -> PyResult<()> {
+    pub fn set_frame_method(&self, v: FollowTrackConstraintFrameMethod) -> PyResult<()> {
         self.bound().setattr("frame_method", v)
     }
-    fn get_use_undistorted_position(&self) -> PyResult<bool> {
+    pub fn get_use_undistorted_position(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_undistorted_position")?;
         x.extract()
     }
-    fn set_use_undistorted_position(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_undistorted_position(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_undistorted_position", v)
     }
 }

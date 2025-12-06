@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeToolActiveElement<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeToolActiveElement<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeToolActiveElement<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeToolActiveElement<'py> {}
-impl<'py> IsGeometryNodeToolActiveElement<'py> for GeometryNodeToolActiveElement<'py> {}
 impl<'py> GeometryNodeToolActiveElement<'py> {
-}
-pub trait IsGeometryNodeToolActiveElement<'py>: IsGeometryNode<'py> {
-    fn get_domain(&self) -> PyResult<GeometryNodeToolActiveElementDomain> {
+    pub fn get_domain(&self) -> PyResult<GeometryNodeToolActiveElementDomain> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: GeometryNodeToolActiveElementDomain) -> PyResult<()> {
+    pub fn set_domain(&self, v: GeometryNodeToolActiveElementDomain) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

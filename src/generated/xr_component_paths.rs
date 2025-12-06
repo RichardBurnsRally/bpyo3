@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for XrComponentPaths<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrComponentPaths<'py> for XrComponentPaths<'py> {}
 impl<'py> XrComponentPaths<'py> {
-}
-pub trait IsXrComponentPaths<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         path: &str,
     ) -> PyResult<(XrComponentPath<'py>)>
@@ -61,7 +58,7 @@ pub trait IsXrComponentPaths<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         component_path: &XrComponentPath<'py>,
     ) -> PyResult<()>
@@ -73,7 +70,7 @@ pub trait IsXrComponentPaths<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn find(
+    pub fn find(
         &self,
         path: &str,
     ) -> PyResult<(XrComponentPath<'py>)>

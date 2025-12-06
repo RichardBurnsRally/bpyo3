@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for PackedFile<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPackedFile<'py> for PackedFile<'py> {}
 impl<'py> PackedFile<'py> {
-}
-pub trait IsPackedFile<'py>: BpyStruct<'py> {
-    fn get_size(&self) -> PyResult<i64> {
+    pub fn get_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn get_data(&self) -> PyResult<String> {
+    pub fn get_data(&self) -> PyResult<String> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }

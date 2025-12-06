@@ -46,57 +46,54 @@ impl<'py> IntoPyObject<'py> for CyclesWorldSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesWorldSettings<'py> {}
-impl<'py> IsCyclesWorldSettings<'py> for CyclesWorldSettings<'py> {}
 impl<'py> CyclesWorldSettings<'py> {
-}
-pub trait IsCyclesWorldSettings<'py>: IsPropertyGroup<'py> {
-    fn get_is_caustics_light(&self) -> PyResult<bool> {
+    pub fn get_is_caustics_light(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_caustics_light")?;
         x.extract()
     }
-    fn set_is_caustics_light(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_caustics_light(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_caustics_light", v)
     }
-    fn get_sampling_method(&self) -> PyResult<CyclesWorldSettingsSamplingMethod> {
+    pub fn get_sampling_method(&self) -> PyResult<CyclesWorldSettingsSamplingMethod> {
         let x = self.bound().getattr("sampling_method")?;
         x.extract()
     }
-    fn set_sampling_method(&self, v: CyclesWorldSettingsSamplingMethod) -> PyResult<()> {
+    pub fn set_sampling_method(&self, v: CyclesWorldSettingsSamplingMethod) -> PyResult<()> {
         self.bound().setattr("sampling_method", v)
     }
-    fn get_sample_map_resolution(&self) -> PyResult<i64> {
+    pub fn get_sample_map_resolution(&self) -> PyResult<i64> {
         let x = self.bound().getattr("sample_map_resolution")?;
         x.extract()
     }
-    fn set_sample_map_resolution(&self, v: i64) -> PyResult<()> {
+    pub fn set_sample_map_resolution(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("sample_map_resolution", v)
     }
-    fn get_max_bounces(&self) -> PyResult<i64> {
+    pub fn get_max_bounces(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_bounces")?;
         x.extract()
     }
-    fn set_max_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_bounces(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("max_bounces", v)
     }
-    fn get_volume_sampling(&self) -> PyResult<CyclesWorldSettingsVolumeSampling> {
+    pub fn get_volume_sampling(&self) -> PyResult<CyclesWorldSettingsVolumeSampling> {
         let x = self.bound().getattr("volume_sampling")?;
         x.extract()
     }
-    fn set_volume_sampling(&self, v: CyclesWorldSettingsVolumeSampling) -> PyResult<()> {
+    pub fn set_volume_sampling(&self, v: CyclesWorldSettingsVolumeSampling) -> PyResult<()> {
         self.bound().setattr("volume_sampling", v)
     }
-    fn get_volume_interpolation(&self) -> PyResult<CyclesWorldSettingsVolumeInterpolation> {
+    pub fn get_volume_interpolation(&self) -> PyResult<CyclesWorldSettingsVolumeInterpolation> {
         let x = self.bound().getattr("volume_interpolation")?;
         x.extract()
     }
-    fn set_volume_interpolation(&self, v: CyclesWorldSettingsVolumeInterpolation) -> PyResult<()> {
+    pub fn set_volume_interpolation(&self, v: CyclesWorldSettingsVolumeInterpolation) -> PyResult<()> {
         self.bound().setattr("volume_interpolation", v)
     }
-    fn get_volume_step_size(&self) -> PyResult<f32> {
+    pub fn get_volume_step_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volume_step_size")?;
         x.extract()
     }
-    fn set_volume_step_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_volume_step_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volume_step_size", v)
     }
 }

@@ -46,46 +46,43 @@ impl<'py> IntoPyObject<'py> for NWNodeWrangler<'py> {
     }
 }
 impl<'py> IsAddonPreferences<'py> for NWNodeWrangler<'py> {}
-impl<'py> IsNWNodeWrangler<'py> for NWNodeWrangler<'py> {}
 impl<'py> NWNodeWrangler<'py> {
-}
-pub trait IsNWNodeWrangler<'py>: IsAddonPreferences<'py> {
-    fn get_merge_hide(&self) -> PyResult<NWNodeWranglerMergeHide> {
+    pub fn get_merge_hide(&self) -> PyResult<NWNodeWranglerMergeHide> {
         let x = self.bound().getattr("merge_hide")?;
         x.extract()
     }
-    fn set_merge_hide(&self, v: NWNodeWranglerMergeHide) -> PyResult<()> {
+    pub fn set_merge_hide(&self, v: NWNodeWranglerMergeHide) -> PyResult<()> {
         self.bound().setattr("merge_hide", v)
     }
-    fn get_merge_position(&self) -> PyResult<NWNodeWranglerMergePosition> {
+    pub fn get_merge_position(&self) -> PyResult<NWNodeWranglerMergePosition> {
         let x = self.bound().getattr("merge_position")?;
         x.extract()
     }
-    fn set_merge_position(&self, v: NWNodeWranglerMergePosition) -> PyResult<()> {
+    pub fn set_merge_position(&self, v: NWNodeWranglerMergePosition) -> PyResult<()> {
         self.bound().setattr("merge_position", v)
     }
-    fn get_show_hotkey_list(&self) -> PyResult<bool> {
+    pub fn get_show_hotkey_list(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_hotkey_list")?;
         x.extract()
     }
-    fn set_show_hotkey_list(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_hotkey_list(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_hotkey_list", v)
     }
-    fn get_hotkey_list_filter(&self) -> PyResult<String> {
+    pub fn get_hotkey_list_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("hotkey_list_filter")?;
         x.extract()
     }
-    fn set_hotkey_list_filter(&self, v: &str) -> PyResult<()> {
+    pub fn set_hotkey_list_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("hotkey_list_filter", v)
     }
-    fn get_show_principled_lists(&self) -> PyResult<bool> {
+    pub fn get_show_principled_lists(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_principled_lists")?;
         x.extract()
     }
-    fn set_show_principled_lists(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_principled_lists(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_principled_lists", v)
     }
-    fn get_principled_tags(&self) -> PyResult<NWPrincipledPreferences<'py>> {
+    pub fn get_principled_tags(&self) -> PyResult<NWPrincipledPreferences<'py>> {
         let x = self.bound().getattr("principled_tags")?;
         x.extract()
     }

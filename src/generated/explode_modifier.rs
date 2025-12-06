@@ -46,71 +46,68 @@ impl<'py> IntoPyObject<'py> for ExplodeModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for ExplodeModifier<'py> {}
-impl<'py> IsExplodeModifier<'py> for ExplodeModifier<'py> {}
 impl<'py> ExplodeModifier<'py> {
-}
-pub trait IsExplodeModifier<'py>: IsModifier<'py> {
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_protect(&self) -> PyResult<f32> {
+    pub fn get_protect(&self) -> PyResult<f32> {
         let x = self.bound().getattr("protect")?;
         x.extract()
     }
-    fn set_protect(&self, v: f32) -> PyResult<()> {
+    pub fn set_protect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("protect", v)
     }
-    fn get_use_edge_cut(&self) -> PyResult<bool> {
+    pub fn get_use_edge_cut(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_cut")?;
         x.extract()
     }
-    fn set_use_edge_cut(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_edge_cut(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_cut", v)
     }
-    fn get_show_unborn(&self) -> PyResult<bool> {
+    pub fn get_show_unborn(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_unborn")?;
         x.extract()
     }
-    fn set_show_unborn(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_unborn(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_unborn", v)
     }
-    fn get_show_alive(&self) -> PyResult<bool> {
+    pub fn get_show_alive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_alive")?;
         x.extract()
     }
-    fn set_show_alive(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_alive(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_alive", v)
     }
-    fn get_show_dead(&self) -> PyResult<bool> {
+    pub fn get_show_dead(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_dead")?;
         x.extract()
     }
-    fn set_show_dead(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_dead(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_dead", v)
     }
-    fn get_use_size(&self) -> PyResult<bool> {
+    pub fn get_use_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_size")?;
         x.extract()
     }
-    fn set_use_size(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_size", v)
     }
-    fn get_particle_uv(&self) -> PyResult<String> {
+    pub fn get_particle_uv(&self) -> PyResult<String> {
         let x = self.bound().getattr("particle_uv")?;
         x.extract()
     }
-    fn set_particle_uv(&self, v: &str) -> PyResult<()> {
+    pub fn set_particle_uv(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("particle_uv", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }

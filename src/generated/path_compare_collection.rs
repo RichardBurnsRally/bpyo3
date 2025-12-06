@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for PathCompareCollection<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPathCompareCollection<'py> for PathCompareCollection<'py> {}
 impl<'py> PathCompareCollection<'py> {
-}
-pub trait IsPathCompareCollection<'py>: BpyStruct<'py> {
 }

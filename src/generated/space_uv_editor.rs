@@ -45,134 +45,131 @@ impl<'py> IntoPyObject<'py> for SpaceUVEditor<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpaceUVEditor<'py> for SpaceUVEditor<'py> {}
 impl<'py> SpaceUVEditor<'py> {
-}
-pub trait IsSpaceUVEditor<'py>: BpyStruct<'py> {
-    fn get_edge_display_type(&self) -> PyResult<SpaceUVEditorEdgeDisplayType> {
+    pub fn get_edge_display_type(&self) -> PyResult<SpaceUVEditorEdgeDisplayType> {
         let x = self.bound().getattr("edge_display_type")?;
         x.extract()
     }
-    fn set_edge_display_type(&self, v: SpaceUVEditorEdgeDisplayType) -> PyResult<()> {
+    pub fn set_edge_display_type(&self, v: SpaceUVEditorEdgeDisplayType) -> PyResult<()> {
         self.bound().setattr("edge_display_type", v)
     }
-    fn get_show_stretch(&self) -> PyResult<bool> {
+    pub fn get_show_stretch(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_stretch")?;
         x.extract()
     }
-    fn set_show_stretch(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_stretch(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_stretch", v)
     }
-    fn get_display_stretch_type(&self) -> PyResult<SpaceUVEditorDisplayStretchType> {
+    pub fn get_display_stretch_type(&self) -> PyResult<SpaceUVEditorDisplayStretchType> {
         let x = self.bound().getattr("display_stretch_type")?;
         x.extract()
     }
-    fn set_display_stretch_type(&self, v: SpaceUVEditorDisplayStretchType) -> PyResult<()> {
+    pub fn set_display_stretch_type(&self, v: SpaceUVEditorDisplayStretchType) -> PyResult<()> {
         self.bound().setattr("display_stretch_type", v)
     }
-    fn get_show_modified_edges(&self) -> PyResult<bool> {
+    pub fn get_show_modified_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_modified_edges")?;
         x.extract()
     }
-    fn set_show_modified_edges(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_modified_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_modified_edges", v)
     }
-    fn get_show_metadata(&self) -> PyResult<bool> {
+    pub fn get_show_metadata(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_metadata")?;
         x.extract()
     }
-    fn set_show_metadata(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_metadata(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_metadata", v)
     }
-    fn get_show_uv(&self) -> PyResult<bool> {
+    pub fn get_show_uv(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_uv")?;
         x.extract()
     }
-    fn set_show_uv(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_uv(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_uv", v)
     }
-    fn get_show_pixel_coords(&self) -> PyResult<bool> {
+    pub fn get_show_pixel_coords(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_pixel_coords")?;
         x.extract()
     }
-    fn set_show_pixel_coords(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_pixel_coords(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_pixel_coords", v)
     }
-    fn get_show_faces(&self) -> PyResult<bool> {
+    pub fn get_show_faces(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_faces")?;
         x.extract()
     }
-    fn set_show_faces(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_faces(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_faces", v)
     }
-    fn get_tile_grid_shape(&self) -> PyResult<[i64; 2]> {
+    pub fn get_tile_grid_shape(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("tile_grid_shape")?;
         x.extract()
     }
-    fn set_tile_grid_shape(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_tile_grid_shape(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("tile_grid_shape", v)
     }
-    fn get_show_grid_over_image(&self) -> PyResult<bool> {
+    pub fn get_show_grid_over_image(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_grid_over_image")?;
         x.extract()
     }
-    fn set_show_grid_over_image(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_grid_over_image(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_grid_over_image", v)
     }
-    fn get_grid_shape_source(&self) -> PyResult<SpaceUVEditorGridShapeSource> {
+    pub fn get_grid_shape_source(&self) -> PyResult<SpaceUVEditorGridShapeSource> {
         let x = self.bound().getattr("grid_shape_source")?;
         x.extract()
     }
-    fn set_grid_shape_source(&self, v: SpaceUVEditorGridShapeSource) -> PyResult<()> {
+    pub fn set_grid_shape_source(&self, v: SpaceUVEditorGridShapeSource) -> PyResult<()> {
         self.bound().setattr("grid_shape_source", v)
     }
-    fn get_custom_grid_subdivisions(&self) -> PyResult<[i64; 2]> {
+    pub fn get_custom_grid_subdivisions(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("custom_grid_subdivisions")?;
         x.extract()
     }
-    fn set_custom_grid_subdivisions(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_custom_grid_subdivisions(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("custom_grid_subdivisions", v)
     }
-    fn get_uv_opacity(&self) -> PyResult<f32> {
+    pub fn get_uv_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("uv_opacity")?;
         x.extract()
     }
-    fn set_uv_opacity(&self, v: f32) -> PyResult<()> {
+    pub fn set_uv_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("uv_opacity", v)
     }
-    fn get_uv_face_opacity(&self) -> PyResult<f32> {
+    pub fn get_uv_face_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("uv_face_opacity")?;
         x.extract()
     }
-    fn set_uv_face_opacity(&self, v: f32) -> PyResult<()> {
+    pub fn set_uv_face_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("uv_face_opacity", v)
     }
-    fn get_stretch_opacity(&self) -> PyResult<f32> {
+    pub fn get_stretch_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("stretch_opacity")?;
         x.extract()
     }
-    fn set_stretch_opacity(&self, v: f32) -> PyResult<()> {
+    pub fn set_stretch_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("stretch_opacity", v)
     }
-    fn get_pixel_round_mode(&self) -> PyResult<SpaceUVEditorPixelRoundMode> {
+    pub fn get_pixel_round_mode(&self) -> PyResult<SpaceUVEditorPixelRoundMode> {
         let x = self.bound().getattr("pixel_round_mode")?;
         x.extract()
     }
-    fn set_pixel_round_mode(&self, v: SpaceUVEditorPixelRoundMode) -> PyResult<()> {
+    pub fn set_pixel_round_mode(&self, v: SpaceUVEditorPixelRoundMode) -> PyResult<()> {
         self.bound().setattr("pixel_round_mode", v)
     }
-    fn get_lock_bounds(&self) -> PyResult<bool> {
+    pub fn get_lock_bounds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_bounds")?;
         x.extract()
     }
-    fn set_lock_bounds(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_bounds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_bounds", v)
     }
-    fn get_use_live_unwrap(&self) -> PyResult<bool> {
+    pub fn get_use_live_unwrap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_live_unwrap")?;
         x.extract()
     }
-    fn set_use_live_unwrap(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_live_unwrap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_live_unwrap", v)
     }
 }

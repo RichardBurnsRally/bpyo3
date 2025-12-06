@@ -45,51 +45,9 @@ impl<'py> IntoPyObject<'py> for SpreadsheetTableID<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpreadsheetTableID<'py> for SpreadsheetTableID<'py> {}
 impl<'py> SpreadsheetTableID<'py> {
-}
-pub trait IsSpreadsheetTableID<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<SpreadsheetTableIDType> {
+    pub fn get_type(&self) -> PyResult<SpreadsheetTableIDType> {
         let x = self.bound().getattr("type")?;
         x.extract()
-    }
-}
-pub enum SomeSpreadsheetTableID<'py> {
-    SpreadsheetTableIDGeometry(SpreadsheetTableIDGeometry<'py>),
-}
-impl<'py> IsSpreadsheetTableID<'py> for SomeSpreadsheetTableID<'py> {}
-impl<'py> BpyStruct<'py> for SomeSpreadsheetTableID<'py> {
-    const PYTHON_TYPE: &'static str = "SpreadsheetTableID";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == SpreadsheetTableIDGeometry::PYTHON_TYPE {
-            return Self::SpreadsheetTableIDGeometry(SpreadsheetTableIDGeometry::unchecked_from_bound(raw));
-        }
-        panic!();
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        match self {
-            Self::SpreadsheetTableIDGeometry(x) => x.bound(),
-        }
-    }
-}
-impl<'py> IntoPyObject<'py> for SomeSpreadsheetTableID<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        match self {
-            Self::SpreadsheetTableIDGeometry(x) => x.into_pyobject(py),
-        }
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SomeSpreadsheetTableID<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "SpreadsheetTableIDGeometry" => Ok(Self::SpreadsheetTableIDGeometry(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid SpreadsheetTableID")),
-        }
     }
 }

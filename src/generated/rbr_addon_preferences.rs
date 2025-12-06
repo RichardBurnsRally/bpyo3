@@ -46,19 +46,16 @@ impl<'py> IntoPyObject<'py> for RBRAddonPreferences<'py> {
     }
 }
 impl<'py> IsAddonPreferences<'py> for RBRAddonPreferences<'py> {}
-impl<'py> IsRBRAddonPreferences<'py> for RBRAddonPreferences<'py> {}
 impl<'py> RBRAddonPreferences<'py> {
-}
-pub trait IsRBRAddonPreferences<'py>: IsAddonPreferences<'py> {
-    fn get_export_directories(&self) -> PyResult<BpyPropCollection<'py, RBRExportDirectory<'py>>> {
+    pub fn get_export_directories(&self) -> PyResult<BpyPropCollection<'py, RBRExportDirectory<'py>>> {
         let x = self.bound().getattr("export_directories")?;
         x.extract()
     }
-    fn get_language(&self) -> PyResult<RBRAddonPreferencesLanguage> {
+    pub fn get_language(&self) -> PyResult<RBRAddonPreferencesLanguage> {
         let x = self.bound().getattr("language")?;
         x.extract()
     }
-    fn set_language(&self, v: RBRAddonPreferencesLanguage) -> PyResult<()> {
+    pub fn set_language(&self, v: RBRAddonPreferencesLanguage) -> PyResult<()> {
         self.bound().setattr("language", v)
     }
 }

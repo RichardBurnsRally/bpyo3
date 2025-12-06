@@ -45,36 +45,33 @@ impl<'py> IntoPyObject<'py> for MovieTrackingDopesheet<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingDopesheet<'py> for MovieTrackingDopesheet<'py> {}
 impl<'py> MovieTrackingDopesheet<'py> {
-}
-pub trait IsMovieTrackingDopesheet<'py>: BpyStruct<'py> {
-    fn get_sort_method(&self) -> PyResult<MovieTrackingDopesheetSortMethod> {
+    pub fn get_sort_method(&self) -> PyResult<MovieTrackingDopesheetSortMethod> {
         let x = self.bound().getattr("sort_method")?;
         x.extract()
     }
-    fn set_sort_method(&self, v: MovieTrackingDopesheetSortMethod) -> PyResult<()> {
+    pub fn set_sort_method(&self, v: MovieTrackingDopesheetSortMethod) -> PyResult<()> {
         self.bound().setattr("sort_method", v)
     }
-    fn get_use_invert_sort(&self) -> PyResult<bool> {
+    pub fn get_use_invert_sort(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_invert_sort")?;
         x.extract()
     }
-    fn set_use_invert_sort(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_invert_sort(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_invert_sort", v)
     }
-    fn get_show_only_selected(&self) -> PyResult<bool> {
+    pub fn get_show_only_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_selected")?;
         x.extract()
     }
-    fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_selected", v)
     }
-    fn get_show_hidden(&self) -> PyResult<bool> {
+    pub fn get_show_hidden(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_hidden")?;
         x.extract()
     }
-    fn set_show_hidden(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_hidden(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_hidden", v)
     }
 }

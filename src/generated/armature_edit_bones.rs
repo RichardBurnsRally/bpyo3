@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for ArmatureEditBones<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsArmatureEditBones<'py> for ArmatureEditBones<'py> {}
 impl<'py> ArmatureEditBones<'py> {
-}
-pub trait IsArmatureEditBones<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<EditBone<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<EditBone<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&EditBone<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&EditBone<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(EditBone<'py>)>
@@ -68,7 +65,7 @@ pub trait IsArmatureEditBones<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         bone: &EditBone<'py>,
     ) -> PyResult<()>

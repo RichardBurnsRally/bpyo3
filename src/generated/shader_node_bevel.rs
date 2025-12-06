@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBevel<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBevel<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBevel<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBevel<'py> {}
-impl<'py> IsShaderNodeBevel<'py> for ShaderNodeBevel<'py> {}
 impl<'py> ShaderNodeBevel<'py> {
-}
-pub trait IsShaderNodeBevel<'py>: IsShaderNode<'py> {
-    fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
-    fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
 }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for LineStyleColorModifiers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLineStyleColorModifiers<'py> for LineStyleColorModifiers<'py> {}
 impl<'py> LineStyleColorModifiers<'py> {
-}
-pub trait IsLineStyleColorModifiers<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         type_: LinestyleColorModifierTypeItems,
@@ -63,7 +60,7 @@ pub trait IsLineStyleColorModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         modifier: &T0,
     ) -> PyResult<()>

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataWorkSpaces<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataWorkSpaces<'py> for BlendDataWorkSpaces<'py> {}
 impl<'py> BlendDataWorkSpaces<'py> {
-}
-pub trait IsBlendDataWorkSpaces<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

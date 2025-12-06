@@ -45,36 +45,33 @@ impl<'py> IntoPyObject<'py> for ViewLayerEEVEE<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsViewLayerEEVEE<'py> for ViewLayerEEVEE<'py> {}
 impl<'py> ViewLayerEEVEE<'py> {
-}
-pub trait IsViewLayerEEVEE<'py>: BpyStruct<'py> {
-    fn get_use_pass_volume_direct(&self) -> PyResult<bool> {
+    pub fn get_use_pass_volume_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_volume_direct")?;
         x.extract()
     }
-    fn set_use_pass_volume_direct(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_volume_direct(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_volume_direct", v)
     }
-    fn get_use_pass_bloom(&self) -> PyResult<bool> {
+    pub fn get_use_pass_bloom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_bloom")?;
         x.extract()
     }
-    fn set_use_pass_bloom(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_bloom(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_bloom", v)
     }
-    fn get_use_pass_transparent(&self) -> PyResult<bool> {
+    pub fn get_use_pass_transparent(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_transparent")?;
         x.extract()
     }
-    fn set_use_pass_transparent(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_transparent(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_transparent", v)
     }
-    fn get_ambient_occlusion_distance(&self) -> PyResult<f32> {
+    pub fn get_ambient_occlusion_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ambient_occlusion_distance")?;
         x.extract()
     }
-    fn set_ambient_occlusion_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_ambient_occlusion_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ambient_occlusion_distance", v)
     }
 }

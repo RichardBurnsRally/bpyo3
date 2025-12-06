@@ -47,43 +47,40 @@ impl<'py> IntoPyObject<'py> for StucciTexture<'py> {
 }
 impl<'py> IsTexture<'py> for StucciTexture<'py> {}
 impl<'py> IsID<'py> for StucciTexture<'py> {}
-impl<'py> IsStucciTexture<'py> for StucciTexture<'py> {}
 impl<'py> StucciTexture<'py> {
-}
-pub trait IsStucciTexture<'py>: IsTexture<'py> {
-    fn get_turbulence(&self) -> PyResult<f32> {
+    pub fn get_turbulence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbulence")?;
         x.extract()
     }
-    fn set_turbulence(&self, v: f32) -> PyResult<()> {
+    pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbulence", v)
     }
-    fn get_noise_basis(&self) -> PyResult<StucciTextureNoiseBasis> {
+    pub fn get_noise_basis(&self) -> PyResult<StucciTextureNoiseBasis> {
         let x = self.bound().getattr("noise_basis")?;
         x.extract()
     }
-    fn set_noise_basis(&self, v: StucciTextureNoiseBasis) -> PyResult<()> {
+    pub fn set_noise_basis(&self, v: StucciTextureNoiseBasis) -> PyResult<()> {
         self.bound().setattr("noise_basis", v)
     }
-    fn get_noise_scale(&self) -> PyResult<f32> {
+    pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
-    fn set_noise_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
-    fn get_noise_type(&self) -> PyResult<StucciTextureNoiseType> {
+    pub fn get_noise_type(&self) -> PyResult<StucciTextureNoiseType> {
         let x = self.bound().getattr("noise_type")?;
         x.extract()
     }
-    fn set_noise_type(&self, v: StucciTextureNoiseType) -> PyResult<()> {
+    pub fn set_noise_type(&self, v: StucciTextureNoiseType) -> PyResult<()> {
         self.bound().setattr("noise_type", v)
     }
-    fn get_stucci_type(&self) -> PyResult<StucciTextureStucciType> {
+    pub fn get_stucci_type(&self) -> PyResult<StucciTextureStucciType> {
         let x = self.bound().getattr("stucci_type")?;
         x.extract()
     }
-    fn set_stucci_type(&self, v: StucciTextureStucciType) -> PyResult<()> {
+    pub fn set_stucci_type(&self, v: StucciTextureStucciType) -> PyResult<()> {
         self.bound().setattr("stucci_type", v)
     }
 }

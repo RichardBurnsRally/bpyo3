@@ -93,30 +93,27 @@ impl<'py> IntoPyObject<'py> for ImagePackedFile<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsImagePackedFile<'py> for ImagePackedFile<'py> {}
 impl<'py> ImagePackedFile<'py> {
-}
-pub trait IsImagePackedFile<'py>: BpyStruct<'py> {
-    fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
+    pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
         x.extract()
     }
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_view(&self) -> PyResult<i64> {
+    pub fn get_view(&self) -> PyResult<i64> {
         let x = self.bound().getattr("view")?;
         x.extract()
     }
-    fn get_tile_number(&self) -> PyResult<i64> {
+    pub fn get_tile_number(&self) -> PyResult<i64> {
         let x = self.bound().getattr("tile_number")?;
         x.extract()
     }
-    fn save(
+    pub fn save(
         &self,
     ) -> PyResult<()>
     {

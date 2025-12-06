@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexCoord<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexCoord<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexCoord<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexCoord<'py> {}
-impl<'py> IsShaderNodeTexCoord<'py> for ShaderNodeTexCoord<'py> {}
 impl<'py> ShaderNodeTexCoord<'py> {
-}
-pub trait IsShaderNodeTexCoord<'py>: IsShaderNode<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_from_instancer(&self) -> PyResult<bool> {
+    pub fn get_from_instancer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("from_instancer")?;
         x.extract()
     }
-    fn set_from_instancer(&self, v: bool) -> PyResult<()> {
+    pub fn set_from_instancer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("from_instancer", v)
     }
 }

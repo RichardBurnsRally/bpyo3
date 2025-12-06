@@ -76,11 +76,8 @@ impl<'py> IntoPyObject<'py> for AnnotationStroke<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnnotationStroke<'py> for AnnotationStroke<'py> {}
 impl<'py> AnnotationStroke<'py> {
-}
-pub trait IsAnnotationStroke<'py>: BpyStruct<'py> {
-    fn get_points(&self) -> PyResult<BpyPropCollection<'py, AnnotationStrokePoint<'py>>> {
+    pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, AnnotationStrokePoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }

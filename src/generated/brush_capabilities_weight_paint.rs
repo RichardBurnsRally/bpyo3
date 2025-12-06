@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BrushCapabilitiesWeightPaint<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBrushCapabilitiesWeightPaint<'py> for BrushCapabilitiesWeightPaint<'py> {}
 impl<'py> BrushCapabilitiesWeightPaint<'py> {
-}
-pub trait IsBrushCapabilitiesWeightPaint<'py>: BpyStruct<'py> {
-    fn get_has_weight(&self) -> PyResult<bool> {
+    pub fn get_has_weight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_weight")?;
         x.extract()
     }

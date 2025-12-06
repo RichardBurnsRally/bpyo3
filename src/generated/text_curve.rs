@@ -47,193 +47,190 @@ impl<'py> IntoPyObject<'py> for TextCurve<'py> {
 }
 impl<'py> IsCurve<'py> for TextCurve<'py> {}
 impl<'py> IsID<'py> for TextCurve<'py> {}
-impl<'py> IsTextCurve<'py> for TextCurve<'py> {}
 impl<'py> TextCurve<'py> {
-}
-pub trait IsTextCurve<'py>: IsCurve<'py> {
-    fn get_align_x(&self) -> PyResult<TextCurveAlignX> {
+    pub fn get_align_x(&self) -> PyResult<TextCurveAlignX> {
         let x = self.bound().getattr("align_x")?;
         x.extract()
     }
-    fn set_align_x(&self, v: TextCurveAlignX) -> PyResult<()> {
+    pub fn set_align_x(&self, v: TextCurveAlignX) -> PyResult<()> {
         self.bound().setattr("align_x", v)
     }
-    fn get_align_y(&self) -> PyResult<TextCurveAlignY> {
+    pub fn get_align_y(&self) -> PyResult<TextCurveAlignY> {
         let x = self.bound().getattr("align_y")?;
         x.extract()
     }
-    fn set_align_y(&self, v: TextCurveAlignY) -> PyResult<()> {
+    pub fn set_align_y(&self, v: TextCurveAlignY) -> PyResult<()> {
         self.bound().setattr("align_y", v)
     }
-    fn get_overflow(&self) -> PyResult<TextCurveOverflow> {
+    pub fn get_overflow(&self) -> PyResult<TextCurveOverflow> {
         let x = self.bound().getattr("overflow")?;
         x.extract()
     }
-    fn set_overflow(&self, v: TextCurveOverflow) -> PyResult<()> {
+    pub fn set_overflow(&self, v: TextCurveOverflow) -> PyResult<()> {
         self.bound().setattr("overflow", v)
     }
-    fn get_size(&self) -> PyResult<f32> {
+    pub fn get_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_small_caps_scale(&self) -> PyResult<f32> {
+    pub fn get_small_caps_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("small_caps_scale")?;
         x.extract()
     }
-    fn set_small_caps_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_small_caps_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("small_caps_scale", v)
     }
-    fn get_space_line(&self) -> PyResult<f32> {
+    pub fn get_space_line(&self) -> PyResult<f32> {
         let x = self.bound().getattr("space_line")?;
         x.extract()
     }
-    fn set_space_line(&self, v: f32) -> PyResult<()> {
+    pub fn set_space_line(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("space_line", v)
     }
-    fn get_space_word(&self) -> PyResult<f32> {
+    pub fn get_space_word(&self) -> PyResult<f32> {
         let x = self.bound().getattr("space_word")?;
         x.extract()
     }
-    fn set_space_word(&self, v: f32) -> PyResult<()> {
+    pub fn set_space_word(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("space_word", v)
     }
-    fn get_space_character(&self) -> PyResult<f32> {
+    pub fn get_space_character(&self) -> PyResult<f32> {
         let x = self.bound().getattr("space_character")?;
         x.extract()
     }
-    fn set_space_character(&self, v: f32) -> PyResult<()> {
+    pub fn set_space_character(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("space_character", v)
     }
-    fn get_shear(&self) -> PyResult<f32> {
+    pub fn get_shear(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shear")?;
         x.extract()
     }
-    fn set_shear(&self, v: f32) -> PyResult<()> {
+    pub fn set_shear(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shear", v)
     }
-    fn get_offset_x(&self) -> PyResult<f32> {
+    pub fn get_offset_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_x")?;
         x.extract()
     }
-    fn set_offset_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_x", v)
     }
-    fn get_offset_y(&self) -> PyResult<f32> {
+    pub fn get_offset_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_y")?;
         x.extract()
     }
-    fn set_offset_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_y", v)
     }
-    fn get_underline_position(&self) -> PyResult<f32> {
+    pub fn get_underline_position(&self) -> PyResult<f32> {
         let x = self.bound().getattr("underline_position")?;
         x.extract()
     }
-    fn set_underline_position(&self, v: f32) -> PyResult<()> {
+    pub fn set_underline_position(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("underline_position", v)
     }
-    fn get_underline_height(&self) -> PyResult<f32> {
+    pub fn get_underline_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("underline_height")?;
         x.extract()
     }
-    fn set_underline_height(&self, v: f32) -> PyResult<()> {
+    pub fn set_underline_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("underline_height", v)
     }
-    fn get_text_boxes(&self) -> PyResult<BpyPropCollection<'py, TextBox<'py>>> {
+    pub fn get_text_boxes(&self) -> PyResult<BpyPropCollection<'py, TextBox<'py>>> {
         let x = self.bound().getattr("text_boxes")?;
         x.extract()
     }
-    fn get_active_textbox(&self) -> PyResult<i64> {
+    pub fn get_active_textbox(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_textbox")?;
         x.extract()
     }
-    fn set_active_textbox(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_textbox(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_textbox", v)
     }
-    fn get_family(&self) -> PyResult<String> {
+    pub fn get_family(&self) -> PyResult<String> {
         let x = self.bound().getattr("family")?;
         x.extract()
     }
-    fn set_family(&self, v: &str) -> PyResult<()> {
+    pub fn set_family(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("family", v)
     }
-    fn get_body(&self) -> PyResult<String> {
+    pub fn get_body(&self) -> PyResult<String> {
         let x = self.bound().getattr("body")?;
         x.extract()
     }
-    fn set_body(&self, v: &str) -> PyResult<()> {
+    pub fn set_body(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("body", v)
     }
-    fn get_body_format(&self) -> PyResult<BpyPropCollection<'py, TextCharacterFormat<'py>>> {
+    pub fn get_body_format(&self) -> PyResult<BpyPropCollection<'py, TextCharacterFormat<'py>>> {
         let x = self.bound().getattr("body_format")?;
         x.extract()
     }
-    fn get_follow_curve(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_follow_curve(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("follow_curve")?;
         x.extract()
     }
-    fn set_follow_curve(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_follow_curve(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("follow_curve", v)
     }
-    fn get_font(&self) -> PyResult<Option<VectorFont<'py>>> {
+    pub fn get_font(&self) -> PyResult<Option<VectorFont<'py>>> {
         let x = self.bound().getattr("font")?;
         x.extract()
     }
-    fn set_font(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
+    pub fn set_font(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
         self.bound().setattr("font", v)
     }
-    fn get_font_bold(&self) -> PyResult<Option<VectorFont<'py>>> {
+    pub fn get_font_bold(&self) -> PyResult<Option<VectorFont<'py>>> {
         let x = self.bound().getattr("font_bold")?;
         x.extract()
     }
-    fn set_font_bold(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
+    pub fn set_font_bold(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
         self.bound().setattr("font_bold", v)
     }
-    fn get_font_italic(&self) -> PyResult<Option<VectorFont<'py>>> {
+    pub fn get_font_italic(&self) -> PyResult<Option<VectorFont<'py>>> {
         let x = self.bound().getattr("font_italic")?;
         x.extract()
     }
-    fn set_font_italic(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
+    pub fn set_font_italic(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
         self.bound().setattr("font_italic", v)
     }
-    fn get_font_bold_italic(&self) -> PyResult<Option<VectorFont<'py>>> {
+    pub fn get_font_bold_italic(&self) -> PyResult<Option<VectorFont<'py>>> {
         let x = self.bound().getattr("font_bold_italic")?;
         x.extract()
     }
-    fn set_font_bold_italic(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
+    pub fn set_font_bold_italic(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
         self.bound().setattr("font_bold_italic", v)
     }
-    fn get_edit_format(&self) -> PyResult<TextCharacterFormat<'py>> {
+    pub fn get_edit_format(&self) -> PyResult<TextCharacterFormat<'py>> {
         let x = self.bound().getattr("edit_format")?;
         x.extract()
     }
-    fn get_use_fast_edit(&self) -> PyResult<bool> {
+    pub fn get_use_fast_edit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fast_edit")?;
         x.extract()
     }
-    fn set_use_fast_edit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fast_edit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fast_edit", v)
     }
-    fn get_is_select_bold(&self) -> PyResult<bool> {
+    pub fn get_is_select_bold(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_select_bold")?;
         x.extract()
     }
-    fn get_is_select_italic(&self) -> PyResult<bool> {
+    pub fn get_is_select_italic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_select_italic")?;
         x.extract()
     }
-    fn get_is_select_underline(&self) -> PyResult<bool> {
+    pub fn get_is_select_underline(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_select_underline")?;
         x.extract()
     }
-    fn get_is_select_smallcaps(&self) -> PyResult<bool> {
+    pub fn get_is_select_smallcaps(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_select_smallcaps")?;
         x.extract()
     }
-    fn get_has_selection(&self) -> PyResult<bool> {
+    pub fn get_has_selection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_selection")?;
         x.extract()
     }

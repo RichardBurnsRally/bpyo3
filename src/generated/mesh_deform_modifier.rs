@@ -46,47 +46,44 @@ impl<'py> IntoPyObject<'py> for MeshDeformModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for MeshDeformModifier<'py> {}
-impl<'py> IsMeshDeformModifier<'py> for MeshDeformModifier<'py> {}
 impl<'py> MeshDeformModifier<'py> {
-}
-pub trait IsMeshDeformModifier<'py>: IsModifier<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_is_bound(&self) -> PyResult<bool> {
+    pub fn get_is_bound(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_bound")?;
         x.extract()
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_precision(&self) -> PyResult<i64> {
+    pub fn get_precision(&self) -> PyResult<i64> {
         let x = self.bound().getattr("precision")?;
         x.extract()
     }
-    fn set_precision(&self, v: i64) -> PyResult<()> {
+    pub fn set_precision(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("precision", v)
     }
-    fn get_use_dynamic_bind(&self) -> PyResult<bool> {
+    pub fn get_use_dynamic_bind(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dynamic_bind")?;
         x.extract()
     }
-    fn set_use_dynamic_bind(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_dynamic_bind(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dynamic_bind", v)
     }
 }

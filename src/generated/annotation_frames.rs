@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for AnnotationFrames<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnnotationFrames<'py> for AnnotationFrames<'py> {}
 impl<'py> AnnotationFrames<'py> {
-}
-pub trait IsAnnotationFrames<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         frame_number: i64,
         active: Option<bool>,
@@ -66,7 +63,7 @@ pub trait IsAnnotationFrames<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         frame: &AnnotationFrame<'py>,
     ) -> PyResult<()>
@@ -78,7 +75,7 @@ pub trait IsAnnotationFrames<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn copy(
+    pub fn copy(
         &self,
         source: &AnnotationFrame<'py>,
     ) -> PyResult<(AnnotationFrame<'py>)>

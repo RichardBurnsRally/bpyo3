@@ -45,85 +45,82 @@ impl<'py> IntoPyObject<'py> for ThemeWidgetColors<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeWidgetColors<'py> for ThemeWidgetColors<'py> {}
 impl<'py> ThemeWidgetColors<'py> {
-}
-pub trait IsThemeWidgetColors<'py>: BpyStruct<'py> {
-    fn get_outline(&self) -> PyResult<[f32; 4]> {
+    pub fn get_outline(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("outline")?;
         x.extract()
     }
-    fn set_outline(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_outline(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("outline", v)
     }
-    fn get_outline_sel(&self) -> PyResult<[f32; 4]> {
+    pub fn get_outline_sel(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("outline_sel")?;
         x.extract()
     }
-    fn set_outline_sel(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_outline_sel(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("outline_sel", v)
     }
-    fn get_inner(&self) -> PyResult<[f32; 4]> {
+    pub fn get_inner(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("inner")?;
         x.extract()
     }
-    fn set_inner(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_inner(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("inner", v)
     }
-    fn get_inner_sel(&self) -> PyResult<[f32; 4]> {
+    pub fn get_inner_sel(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("inner_sel")?;
         x.extract()
     }
-    fn set_inner_sel(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_inner_sel(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("inner_sel", v)
     }
-    fn get_item(&self) -> PyResult<[f32; 4]> {
+    pub fn get_item(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("item")?;
         x.extract()
     }
-    fn set_item(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_item(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("item", v)
     }
-    fn get_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("text")?;
         x.extract()
     }
-    fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("text", v)
     }
-    fn get_text_sel(&self) -> PyResult<[f32; 3]> {
+    pub fn get_text_sel(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("text_sel")?;
         x.extract()
     }
-    fn set_text_sel(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_text_sel(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("text_sel", v)
     }
-    fn get_show_shaded(&self) -> PyResult<bool> {
+    pub fn get_show_shaded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_shaded")?;
         x.extract()
     }
-    fn set_show_shaded(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_shaded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_shaded", v)
     }
-    fn get_shadetop(&self) -> PyResult<i64> {
+    pub fn get_shadetop(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadetop")?;
         x.extract()
     }
-    fn set_shadetop(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadetop(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadetop", v)
     }
-    fn get_shadedown(&self) -> PyResult<i64> {
+    pub fn get_shadedown(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadedown")?;
         x.extract()
     }
-    fn set_shadedown(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadedown(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadedown", v)
     }
-    fn get_roundness(&self) -> PyResult<f32> {
+    pub fn get_roundness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("roundness")?;
         x.extract()
     }
-    fn set_roundness(&self, v: f32) -> PyResult<()> {
+    pub fn set_roundness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("roundness", v)
     }
 }

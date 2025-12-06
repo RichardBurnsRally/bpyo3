@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for TransformOrientation<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTransformOrientation<'py> for TransformOrientation<'py> {}
 impl<'py> TransformOrientation<'py> {
-}
-pub trait IsTransformOrientation<'py>: BpyStruct<'py> {
-    fn get_matrix(&self) -> PyResult<[[f32; 3]; 3]> {
+    pub fn get_matrix(&self) -> PyResult<[[f32; 3]; 3]> {
         let x = self.bound().getattr("matrix")?;
         x.extract()
     }
-    fn set_matrix(&self, v: [[f32; 3]; 3]) -> PyResult<()> {
+    pub fn set_matrix(&self, v: [[f32; 3]; 3]) -> PyResult<()> {
         self.bound().setattr("matrix", v)
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
 }

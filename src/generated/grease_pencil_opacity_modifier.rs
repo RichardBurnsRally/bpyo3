@@ -46,152 +46,149 @@ impl<'py> IntoPyObject<'py> for GreasePencilOpacityModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for GreasePencilOpacityModifier<'py> {}
-impl<'py> IsGreasePencilOpacityModifier<'py> for GreasePencilOpacityModifier<'py> {}
 impl<'py> GreasePencilOpacityModifier<'py> {
-}
-pub trait IsGreasePencilOpacityModifier<'py>: IsModifier<'py> {
-    fn get_tree_node_filter(&self) -> PyResult<String> {
+    pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;
         x.extract()
     }
-    fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
+    pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("tree_node_filter", v)
     }
-    fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_pass_filter")?;
         x.extract()
     }
-    fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
-    fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
-    fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
-    fn get_invert_layer_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_filter")?;
         x.extract()
     }
-    fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_filter", v)
     }
-    fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_pass_filter")?;
         x.extract()
     }
-    fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_pass_filter", v)
     }
-    fn get_use_layer_group_filter(&self) -> PyResult<bool> {
+    pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_group_filter")?;
         x.extract()
     }
-    fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_group_filter", v)
     }
-    fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
+    pub fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material_filter")?;
         x.extract()
     }
-    fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
+    pub fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material_filter", v)
     }
-    fn get_use_material_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_use_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_pass_filter")?;
         x.extract()
     }
-    fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_pass_filter", v)
     }
-    fn get_material_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_material_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
-    fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
-    fn get_invert_material_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_material_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_filter")?;
         x.extract()
     }
-    fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_filter", v)
     }
-    fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_pass_filter")?;
         x.extract()
     }
-    fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_pass_filter", v)
     }
-    fn get_vertex_group_name(&self) -> PyResult<String> {
+    pub fn get_vertex_group_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_name")?;
         x.extract()
     }
-    fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_name", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_use_custom_curve(&self) -> PyResult<bool> {
+    pub fn get_use_custom_curve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_curve")?;
         x.extract()
     }
-    fn set_use_custom_curve(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_curve", v)
     }
-    fn get_custom_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_custom_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("custom_curve")?;
         x.extract()
     }
-    fn get_open_influence_panel(&self) -> PyResult<bool> {
+    pub fn get_open_influence_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_influence_panel")?;
         x.extract()
     }
-    fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_influence_panel", v)
     }
-    fn get_color_mode(&self) -> PyResult<GreasePencilOpacityModifierColorMode> {
+    pub fn get_color_mode(&self) -> PyResult<GreasePencilOpacityModifierColorMode> {
         let x = self.bound().getattr("color_mode")?;
         x.extract()
     }
-    fn set_color_mode(&self, v: GreasePencilOpacityModifierColorMode) -> PyResult<()> {
+    pub fn set_color_mode(&self, v: GreasePencilOpacityModifierColorMode) -> PyResult<()> {
         self.bound().setattr("color_mode", v)
     }
-    fn get_color_factor(&self) -> PyResult<f32> {
+    pub fn get_color_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_factor")?;
         x.extract()
     }
-    fn set_color_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_color_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_factor", v)
     }
-    fn get_hardness_factor(&self) -> PyResult<f32> {
+    pub fn get_hardness_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("hardness_factor")?;
         x.extract()
     }
-    fn set_hardness_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_hardness_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("hardness_factor", v)
     }
-    fn get_use_weight_as_factor(&self) -> PyResult<bool> {
+    pub fn get_use_weight_as_factor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_weight_as_factor")?;
         x.extract()
     }
-    fn set_use_weight_as_factor(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_weight_as_factor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_weight_as_factor", v)
     }
-    fn get_use_uniform_opacity(&self) -> PyResult<bool> {
+    pub fn get_use_uniform_opacity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_uniform_opacity")?;
         x.extract()
     }
-    fn set_use_uniform_opacity(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_uniform_opacity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_uniform_opacity", v)
     }
 }

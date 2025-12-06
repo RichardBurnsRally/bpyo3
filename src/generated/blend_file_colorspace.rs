@@ -45,19 +45,16 @@ impl<'py> IntoPyObject<'py> for BlendFileColorspace<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendFileColorspace<'py> for BlendFileColorspace<'py> {}
 impl<'py> BlendFileColorspace<'py> {
-}
-pub trait IsBlendFileColorspace<'py>: BpyStruct<'py> {
-    fn get_working_space(&self) -> PyResult<BlendFileColorspaceWorkingSpace> {
+    pub fn get_working_space(&self) -> PyResult<BlendFileColorspaceWorkingSpace> {
         let x = self.bound().getattr("working_space")?;
         x.extract()
     }
-    fn get_working_space_interop_id(&self) -> PyResult<String> {
+    pub fn get_working_space_interop_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("working_space_interop_id")?;
         x.extract()
     }
-    fn get_is_missing_opencolorio_config(&self) -> PyResult<bool> {
+    pub fn get_is_missing_opencolorio_config(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_missing_opencolorio_config")?;
         x.extract()
     }

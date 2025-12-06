@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for DampedTrackConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for DampedTrackConstraint<'py> {}
-impl<'py> IsDampedTrackConstraint<'py> for DampedTrackConstraint<'py> {}
 impl<'py> DampedTrackConstraint<'py> {
-}
-pub trait IsDampedTrackConstraint<'py>: IsConstraint<'py> {
-    fn get_head_tail(&self) -> PyResult<f32> {
+    pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()
     }
-    fn set_head_tail(&self, v: f32) -> PyResult<()> {
+    pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("head_tail", v)
     }
-    fn get_use_bbone_shape(&self) -> PyResult<bool> {
+    pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bbone_shape")?;
         x.extract()
     }
-    fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bbone_shape", v)
     }
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_track_axis(&self) -> PyResult<DampedTrackConstraintTrackAxis> {
+    pub fn get_track_axis(&self) -> PyResult<DampedTrackConstraintTrackAxis> {
         let x = self.bound().getattr("track_axis")?;
         x.extract()
     }
-    fn set_track_axis(&self, v: DampedTrackConstraintTrackAxis) -> PyResult<()> {
+    pub fn set_track_axis(&self, v: DampedTrackConstraintTrackAxis) -> PyResult<()> {
         self.bound().setattr("track_axis", v)
     }
 }

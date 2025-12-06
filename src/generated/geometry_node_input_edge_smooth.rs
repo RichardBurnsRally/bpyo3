@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputEdgeSmooth<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputEdgeSmooth<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputEdgeSmooth<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputEdgeSmooth<'py> {}
-impl<'py> IsGeometryNodeInputEdgeSmooth<'py> for GeometryNodeInputEdgeSmooth<'py> {}
 impl<'py> GeometryNodeInputEdgeSmooth<'py> {
-}
-pub trait IsGeometryNodeInputEdgeSmooth<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputEdgeSmoothOutputNodeSocketBool {

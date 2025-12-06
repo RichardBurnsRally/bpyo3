@@ -47,29 +47,26 @@ impl<'py> IntoPyObject<'py> for NodeFrame<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeFrame<'py> {}
 impl<'py> IsNode<'py> for NodeFrame<'py> {}
-impl<'py> IsNodeFrame<'py> for NodeFrame<'py> {}
 impl<'py> NodeFrame<'py> {
-}
-pub trait IsNodeFrame<'py>: IsNodeInternal<'py> {
-    fn get_text(&self) -> PyResult<Option<Text<'py>>> {
+    pub fn get_text(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("text")?;
         x.extract()
     }
-    fn set_text(&self, v: Option<&Text<'py>>) -> PyResult<()> {
+    pub fn set_text(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("text", v)
     }
-    fn get_shrink(&self) -> PyResult<bool> {
+    pub fn get_shrink(&self) -> PyResult<bool> {
         let x = self.bound().getattr("shrink")?;
         x.extract()
     }
-    fn set_shrink(&self, v: bool) -> PyResult<()> {
+    pub fn set_shrink(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("shrink", v)
     }
-    fn get_label_size(&self) -> PyResult<i64> {
+    pub fn get_label_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("label_size")?;
         x.extract()
     }
-    fn set_label_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_label_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("label_size", v)
     }
 }

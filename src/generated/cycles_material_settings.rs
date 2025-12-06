@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for CyclesMaterialSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesMaterialSettings<'py> {}
-impl<'py> IsCyclesMaterialSettings<'py> for CyclesMaterialSettings<'py> {}
 impl<'py> CyclesMaterialSettings<'py> {
-}
-pub trait IsCyclesMaterialSettings<'py>: IsPropertyGroup<'py> {
-    fn get_emission_sampling(&self) -> PyResult<CyclesMaterialSettingsEmissionSampling> {
+    pub fn get_emission_sampling(&self) -> PyResult<CyclesMaterialSettingsEmissionSampling> {
         let x = self.bound().getattr("emission_sampling")?;
         x.extract()
     }
-    fn set_emission_sampling(&self, v: CyclesMaterialSettingsEmissionSampling) -> PyResult<()> {
+    pub fn set_emission_sampling(&self, v: CyclesMaterialSettingsEmissionSampling) -> PyResult<()> {
         self.bound().setattr("emission_sampling", v)
     }
-    fn get_use_bump_map_correction(&self) -> PyResult<bool> {
+    pub fn get_use_bump_map_correction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bump_map_correction")?;
         x.extract()
     }
-    fn set_use_bump_map_correction(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bump_map_correction(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bump_map_correction", v)
     }
-    fn get_volume_sampling(&self) -> PyResult<CyclesMaterialSettingsVolumeSampling> {
+    pub fn get_volume_sampling(&self) -> PyResult<CyclesMaterialSettingsVolumeSampling> {
         let x = self.bound().getattr("volume_sampling")?;
         x.extract()
     }
-    fn set_volume_sampling(&self, v: CyclesMaterialSettingsVolumeSampling) -> PyResult<()> {
+    pub fn set_volume_sampling(&self, v: CyclesMaterialSettingsVolumeSampling) -> PyResult<()> {
         self.bound().setattr("volume_sampling", v)
     }
-    fn get_volume_interpolation(&self) -> PyResult<CyclesMaterialSettingsVolumeInterpolation> {
+    pub fn get_volume_interpolation(&self) -> PyResult<CyclesMaterialSettingsVolumeInterpolation> {
         let x = self.bound().getattr("volume_interpolation")?;
         x.extract()
     }
-    fn set_volume_interpolation(&self, v: CyclesMaterialSettingsVolumeInterpolation) -> PyResult<()> {
+    pub fn set_volume_interpolation(&self, v: CyclesMaterialSettingsVolumeInterpolation) -> PyResult<()> {
         self.bound().setattr("volume_interpolation", v)
     }
-    fn get_volume_step_rate(&self) -> PyResult<f32> {
+    pub fn get_volume_step_rate(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volume_step_rate")?;
         x.extract()
     }
-    fn set_volume_step_rate(&self, v: f32) -> PyResult<()> {
+    pub fn set_volume_step_rate(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volume_step_rate", v)
     }
 }

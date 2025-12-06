@@ -47,8 +47,5 @@ impl<'py> IntoPyObject<'py> for SurfaceCurve<'py> {
 }
 impl<'py> IsCurve<'py> for SurfaceCurve<'py> {}
 impl<'py> IsID<'py> for SurfaceCurve<'py> {}
-impl<'py> IsSurfaceCurve<'py> for SurfaceCurve<'py> {}
 impl<'py> SurfaceCurve<'py> {
-}
-pub trait IsSurfaceCurve<'py>: IsCurve<'py> {
 }

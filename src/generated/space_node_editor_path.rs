@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for SpaceNodeEditorPath<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpaceNodeEditorPath<'py> for SpaceNodeEditorPath<'py> {}
 impl<'py> SpaceNodeEditorPath<'py> {
-}
-pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
-    fn get_to_string(&self) -> PyResult<String> {
+    pub fn get_to_string(&self) -> PyResult<String> {
         let x = self.bound().getattr("to_string")?;
         x.extract()
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {
@@ -63,7 +60,7 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn start<T0>(
+    pub fn start<T0>(
         &self,
         node_tree: &T0,
     ) -> PyResult<()>
@@ -78,7 +75,7 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("start", args, None)?;
         Ok(())
     }
-    fn append<T0, T1>(
+    pub fn append<T0, T1>(
         &self,
         node_tree: &T0,
         node: Option<&T1>,
@@ -100,7 +97,7 @@ pub trait IsSpaceNodeEditorPath<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("append", args, Some(&kwargs))?;
         Ok(())
     }
-    fn pop(
+    pub fn pop(
         &self,
     ) -> PyResult<()>
     {

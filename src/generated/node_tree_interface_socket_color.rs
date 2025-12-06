@@ -47,18 +47,15 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketColor<'py> {
 }
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketColor<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketColor<'py> {}
-impl<'py> IsNodeTreeInterfaceSocketColor<'py> for NodeTreeInterfaceSocketColor<'py> {}
 impl<'py> NodeTreeInterfaceSocketColor<'py> {
-}
-pub trait IsNodeTreeInterfaceSocketColor<'py>: IsNodeTreeInterfaceSocket<'py> {
-    fn get_default_value(&self) -> PyResult<[f32; 4]> {
+    pub fn get_default_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_default_value(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
-    fn draw(
+    pub fn draw(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
@@ -72,7 +69,7 @@ pub trait IsNodeTreeInterfaceSocketColor<'py>: IsNodeTreeInterfaceSocket<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn init_socket<T0, T1>(
+    pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,
@@ -93,7 +90,7 @@ pub trait IsNodeTreeInterfaceSocketColor<'py>: IsNodeTreeInterfaceSocket<'py> {
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
-    fn from_socket<T0, T1>(
+    pub fn from_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,

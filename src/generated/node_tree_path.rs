@@ -76,11 +76,8 @@ impl<'py> IntoPyObject<'py> for NodeTreePath<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeTreePath<'py> for NodeTreePath<'py> {}
 impl<'py> NodeTreePath<'py> {
-}
-pub trait IsNodeTreePath<'py>: BpyStruct<'py> {
-    fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
+    pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }

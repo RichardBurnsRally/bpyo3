@@ -174,84 +174,81 @@ impl<'py> IntoPyObject<'py> for Text<'py> {
     }
 }
 impl<'py> IsID<'py> for Text<'py> {}
-impl<'py> IsText<'py> for Text<'py> {}
 impl<'py> Text<'py> {
-}
-pub trait IsText<'py>: IsID<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_is_dirty(&self) -> PyResult<bool> {
+    pub fn get_is_dirty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_dirty")?;
         x.extract()
     }
-    fn get_is_modified(&self) -> PyResult<bool> {
+    pub fn get_is_modified(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_modified")?;
         x.extract()
     }
-    fn get_is_in_memory(&self) -> PyResult<bool> {
+    pub fn get_is_in_memory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_in_memory")?;
         x.extract()
     }
-    fn get_use_module(&self) -> PyResult<bool> {
+    pub fn get_use_module(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_module")?;
         x.extract()
     }
-    fn set_use_module(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_module(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_module", v)
     }
-    fn get_indentation(&self) -> PyResult<TextIndentation> {
+    pub fn get_indentation(&self) -> PyResult<TextIndentation> {
         let x = self.bound().getattr("indentation")?;
         x.extract()
     }
-    fn set_indentation(&self, v: TextIndentation) -> PyResult<()> {
+    pub fn set_indentation(&self, v: TextIndentation) -> PyResult<()> {
         self.bound().setattr("indentation", v)
     }
-    fn get_lines(&self) -> PyResult<BpyPropCollection<'py, TextLine<'py>>> {
+    pub fn get_lines(&self) -> PyResult<BpyPropCollection<'py, TextLine<'py>>> {
         let x = self.bound().getattr("lines")?;
         x.extract()
     }
-    fn get_current_line(&self) -> PyResult<TextLine<'py>> {
+    pub fn get_current_line(&self) -> PyResult<TextLine<'py>> {
         let x = self.bound().getattr("current_line")?;
         x.extract()
     }
-    fn get_current_character(&self) -> PyResult<i64> {
+    pub fn get_current_character(&self) -> PyResult<i64> {
         let x = self.bound().getattr("current_character")?;
         x.extract()
     }
-    fn set_current_character(&self, v: i64) -> PyResult<()> {
+    pub fn set_current_character(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("current_character", v)
     }
-    fn get_current_line_index(&self) -> PyResult<i64> {
+    pub fn get_current_line_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("current_line_index")?;
         x.extract()
     }
-    fn set_current_line_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_current_line_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("current_line_index", v)
     }
-    fn get_select_end_line(&self) -> PyResult<TextLine<'py>> {
+    pub fn get_select_end_line(&self) -> PyResult<TextLine<'py>> {
         let x = self.bound().getattr("select_end_line")?;
         x.extract()
     }
-    fn get_select_end_line_index(&self) -> PyResult<i64> {
+    pub fn get_select_end_line_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("select_end_line_index")?;
         x.extract()
     }
-    fn set_select_end_line_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_select_end_line_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("select_end_line_index", v)
     }
-    fn get_select_end_character(&self) -> PyResult<i64> {
+    pub fn get_select_end_character(&self) -> PyResult<i64> {
         let x = self.bound().getattr("select_end_character")?;
         x.extract()
     }
-    fn set_select_end_character(&self, v: i64) -> PyResult<()> {
+    pub fn set_select_end_character(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("select_end_character", v)
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {
@@ -261,7 +258,7 @@ pub trait IsText<'py>: IsID<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn write(
+    pub fn write(
         &self,
         text: &str,
     ) -> PyResult<()>
@@ -273,7 +270,7 @@ pub trait IsText<'py>: IsID<'py> {
         let result = self.bound().call_method("write", args, None)?;
         Ok(())
     }
-    fn from_string(
+    pub fn from_string(
         &self,
         text: &str,
     ) -> PyResult<()>
@@ -285,7 +282,7 @@ pub trait IsText<'py>: IsID<'py> {
         let result = self.bound().call_method("from_string", args, None)?;
         Ok(())
     }
-    fn as_string(
+    pub fn as_string(
         &self,
     ) -> PyResult<(String)>
     {
@@ -295,7 +292,7 @@ pub trait IsText<'py>: IsID<'py> {
         let result = self.bound().call_method("as_string", args, None)?;
         Ok(result.extract()?)
     }
-    fn is_syntax_highlight_supported(
+    pub fn is_syntax_highlight_supported(
         &self,
     ) -> PyResult<(bool)>
     {
@@ -305,7 +302,7 @@ pub trait IsText<'py>: IsID<'py> {
         let result = self.bound().call_method("is_syntax_highlight_supported", args, None)?;
         Ok(result.extract()?)
     }
-    fn select_set(
+    pub fn select_set(
         &self,
         line_start: i64,
         char_start: i64,
@@ -323,7 +320,7 @@ pub trait IsText<'py>: IsID<'py> {
         let result = self.bound().call_method("select_set", args, None)?;
         Ok(())
     }
-    fn cursor_set(
+    pub fn cursor_set(
         &self,
         line: i64,
         character: Option<i64>,
@@ -344,7 +341,7 @@ pub trait IsText<'py>: IsID<'py> {
         let result = self.bound().call_method("cursor_set", args, Some(&kwargs))?;
         Ok(())
     }
-    fn as_module(
+    pub fn as_module(
         &self,
     ) -> PyResult<()>
     {

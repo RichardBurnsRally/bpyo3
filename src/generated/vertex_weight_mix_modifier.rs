@@ -46,138 +46,135 @@ impl<'py> IntoPyObject<'py> for VertexWeightMixModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for VertexWeightMixModifier<'py> {}
-impl<'py> IsVertexWeightMixModifier<'py> for VertexWeightMixModifier<'py> {}
 impl<'py> VertexWeightMixModifier<'py> {
-}
-pub trait IsVertexWeightMixModifier<'py>: IsModifier<'py> {
-    fn get_vertex_group_a(&self) -> PyResult<String> {
+    pub fn get_vertex_group_a(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_a")?;
         x.extract()
     }
-    fn set_vertex_group_a(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_a(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_a", v)
     }
-    fn get_vertex_group_b(&self) -> PyResult<String> {
+    pub fn get_vertex_group_b(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_b")?;
         x.extract()
     }
-    fn set_vertex_group_b(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_b(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_b", v)
     }
-    fn get_invert_vertex_group_a(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_a(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_a")?;
         x.extract()
     }
-    fn set_invert_vertex_group_a(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_a(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_a", v)
     }
-    fn get_invert_vertex_group_b(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_b(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_b")?;
         x.extract()
     }
-    fn set_invert_vertex_group_b(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_b(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_b", v)
     }
-    fn get_default_weight_a(&self) -> PyResult<f32> {
+    pub fn get_default_weight_a(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_weight_a")?;
         x.extract()
     }
-    fn set_default_weight_a(&self, v: f32) -> PyResult<()> {
+    pub fn set_default_weight_a(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_weight_a", v)
     }
-    fn get_default_weight_b(&self) -> PyResult<f32> {
+    pub fn get_default_weight_b(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_weight_b")?;
         x.extract()
     }
-    fn set_default_weight_b(&self, v: f32) -> PyResult<()> {
+    pub fn set_default_weight_b(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_weight_b", v)
     }
-    fn get_mix_mode(&self) -> PyResult<VertexWeightMixModifierMixMode> {
+    pub fn get_mix_mode(&self) -> PyResult<VertexWeightMixModifierMixMode> {
         let x = self.bound().getattr("mix_mode")?;
         x.extract()
     }
-    fn set_mix_mode(&self, v: VertexWeightMixModifierMixMode) -> PyResult<()> {
+    pub fn set_mix_mode(&self, v: VertexWeightMixModifierMixMode) -> PyResult<()> {
         self.bound().setattr("mix_mode", v)
     }
-    fn get_mix_set(&self) -> PyResult<VertexWeightMixModifierMixSet> {
+    pub fn get_mix_set(&self) -> PyResult<VertexWeightMixModifierMixSet> {
         let x = self.bound().getattr("mix_set")?;
         x.extract()
     }
-    fn set_mix_set(&self, v: VertexWeightMixModifierMixSet) -> PyResult<()> {
+    pub fn set_mix_set(&self, v: VertexWeightMixModifierMixSet) -> PyResult<()> {
         self.bound().setattr("mix_set", v)
     }
-    fn get_normalize(&self) -> PyResult<bool> {
+    pub fn get_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("normalize")?;
         x.extract()
     }
-    fn set_normalize(&self, v: bool) -> PyResult<()> {
+    pub fn set_normalize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("normalize", v)
     }
-    fn get_mask_constant(&self) -> PyResult<f32> {
+    pub fn get_mask_constant(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mask_constant")?;
         x.extract()
     }
-    fn set_mask_constant(&self, v: f32) -> PyResult<()> {
+    pub fn set_mask_constant(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mask_constant", v)
     }
-    fn get_mask_vertex_group(&self) -> PyResult<String> {
+    pub fn get_mask_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("mask_vertex_group")?;
         x.extract()
     }
-    fn set_mask_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_mask_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("mask_vertex_group", v)
     }
-    fn get_invert_mask_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_mask_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_mask_vertex_group")?;
         x.extract()
     }
-    fn set_invert_mask_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_mask_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_mask_vertex_group", v)
     }
-    fn get_mask_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_mask_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("mask_texture")?;
         x.extract()
     }
-    fn set_mask_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_mask_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("mask_texture", v)
     }
-    fn get_mask_tex_use_channel(&self) -> PyResult<VertexWeightMixModifierMaskTexUseChannel> {
+    pub fn get_mask_tex_use_channel(&self) -> PyResult<VertexWeightMixModifierMaskTexUseChannel> {
         let x = self.bound().getattr("mask_tex_use_channel")?;
         x.extract()
     }
-    fn set_mask_tex_use_channel(&self, v: VertexWeightMixModifierMaskTexUseChannel) -> PyResult<()> {
+    pub fn set_mask_tex_use_channel(&self, v: VertexWeightMixModifierMaskTexUseChannel) -> PyResult<()> {
         self.bound().setattr("mask_tex_use_channel", v)
     }
-    fn get_mask_tex_mapping(&self) -> PyResult<VertexWeightMixModifierMaskTexMapping> {
+    pub fn get_mask_tex_mapping(&self) -> PyResult<VertexWeightMixModifierMaskTexMapping> {
         let x = self.bound().getattr("mask_tex_mapping")?;
         x.extract()
     }
-    fn set_mask_tex_mapping(&self, v: VertexWeightMixModifierMaskTexMapping) -> PyResult<()> {
+    pub fn set_mask_tex_mapping(&self, v: VertexWeightMixModifierMaskTexMapping) -> PyResult<()> {
         self.bound().setattr("mask_tex_mapping", v)
     }
-    fn get_mask_tex_uv_layer(&self) -> PyResult<String> {
+    pub fn get_mask_tex_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("mask_tex_uv_layer")?;
         x.extract()
     }
-    fn set_mask_tex_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_mask_tex_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("mask_tex_uv_layer", v)
     }
-    fn get_mask_tex_map_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_mask_tex_map_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("mask_tex_map_object")?;
         x.extract()
     }
-    fn set_mask_tex_map_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_mask_tex_map_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("mask_tex_map_object", v)
     }
-    fn get_mask_tex_map_bone(&self) -> PyResult<String> {
+    pub fn get_mask_tex_map_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("mask_tex_map_bone")?;
         x.extract()
     }
-    fn set_mask_tex_map_bone(&self, v: &str) -> PyResult<()> {
+    pub fn set_mask_tex_map_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("mask_tex_map_bone", v)
     }
 }

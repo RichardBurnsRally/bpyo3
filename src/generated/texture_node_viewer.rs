@@ -48,8 +48,5 @@ impl<'py> IntoPyObject<'py> for TextureNodeViewer<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeViewer<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeViewer<'py> {}
 impl<'py> IsNode<'py> for TextureNodeViewer<'py> {}
-impl<'py> IsTextureNodeViewer<'py> for TextureNodeViewer<'py> {}
 impl<'py> TextureNodeViewer<'py> {
-}
-pub trait IsTextureNodeViewer<'py>: IsTextureNode<'py> {
 }

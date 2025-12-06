@@ -46,23 +46,20 @@ impl<'py> IntoPyObject<'py> for DynamicPaintModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for DynamicPaintModifier<'py> {}
-impl<'py> IsDynamicPaintModifier<'py> for DynamicPaintModifier<'py> {}
 impl<'py> DynamicPaintModifier<'py> {
-}
-pub trait IsDynamicPaintModifier<'py>: IsModifier<'py> {
-    fn get_canvas_settings(&self) -> PyResult<DynamicPaintCanvasSettings<'py>> {
+    pub fn get_canvas_settings(&self) -> PyResult<DynamicPaintCanvasSettings<'py>> {
         let x = self.bound().getattr("canvas_settings")?;
         x.extract()
     }
-    fn get_brush_settings(&self) -> PyResult<DynamicPaintBrushSettings<'py>> {
+    pub fn get_brush_settings(&self) -> PyResult<DynamicPaintBrushSettings<'py>> {
         let x = self.bound().getattr("brush_settings")?;
         x.extract()
     }
-    fn get_ui_type(&self) -> PyResult<PropDynamicpaintTypeItems> {
+    pub fn get_ui_type(&self) -> PyResult<PropDynamicpaintTypeItems> {
         let x = self.bound().getattr("ui_type")?;
         x.extract()
     }
-    fn set_ui_type(&self, v: PropDynamicpaintTypeItems) -> PyResult<()> {
+    pub fn set_ui_type(&self, v: PropDynamicpaintTypeItems) -> PyResult<()> {
         self.bound().setattr("ui_type", v)
     }
 }

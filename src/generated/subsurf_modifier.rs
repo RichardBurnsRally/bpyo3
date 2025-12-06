@@ -46,120 +46,117 @@ impl<'py> IntoPyObject<'py> for SubsurfModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for SubsurfModifier<'py> {}
-impl<'py> IsSubsurfModifier<'py> for SubsurfModifier<'py> {}
 impl<'py> SubsurfModifier<'py> {
-}
-pub trait IsSubsurfModifier<'py>: IsModifier<'py> {
-    fn get_uv_smooth(&self) -> PyResult<SubdivisionUvSmoothItems> {
+    pub fn get_uv_smooth(&self) -> PyResult<SubdivisionUvSmoothItems> {
         let x = self.bound().getattr("uv_smooth")?;
         x.extract()
     }
-    fn set_uv_smooth(&self, v: SubdivisionUvSmoothItems) -> PyResult<()> {
+    pub fn set_uv_smooth(&self, v: SubdivisionUvSmoothItems) -> PyResult<()> {
         self.bound().setattr("uv_smooth", v)
     }
-    fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
-    fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
-    fn get_boundary_smooth(&self) -> PyResult<SubdivisionBoundarySmoothItems> {
+    pub fn get_boundary_smooth(&self) -> PyResult<SubdivisionBoundarySmoothItems> {
         let x = self.bound().getattr("boundary_smooth")?;
         x.extract()
     }
-    fn set_boundary_smooth(&self, v: SubdivisionBoundarySmoothItems) -> PyResult<()> {
+    pub fn set_boundary_smooth(&self, v: SubdivisionBoundarySmoothItems) -> PyResult<()> {
         self.bound().setattr("boundary_smooth", v)
     }
-    fn get_subdivision_type(&self) -> PyResult<SubsurfModifierSubdivisionType> {
+    pub fn get_subdivision_type(&self) -> PyResult<SubsurfModifierSubdivisionType> {
         let x = self.bound().getattr("subdivision_type")?;
         x.extract()
     }
-    fn set_subdivision_type(&self, v: SubsurfModifierSubdivisionType) -> PyResult<()> {
+    pub fn set_subdivision_type(&self, v: SubsurfModifierSubdivisionType) -> PyResult<()> {
         self.bound().setattr("subdivision_type", v)
     }
-    fn get_levels(&self) -> PyResult<i64> {
+    pub fn get_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("levels")?;
         x.extract()
     }
-    fn set_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("levels", v)
     }
-    fn get_render_levels(&self) -> PyResult<i64> {
+    pub fn get_render_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("render_levels")?;
         x.extract()
     }
-    fn set_render_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_render_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("render_levels", v)
     }
-    fn get_show_only_control_edges(&self) -> PyResult<bool> {
+    pub fn get_show_only_control_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_control_edges")?;
         x.extract()
     }
-    fn set_show_only_control_edges(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_only_control_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_control_edges", v)
     }
-    fn get_use_creases(&self) -> PyResult<bool> {
+    pub fn get_use_creases(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_creases")?;
         x.extract()
     }
-    fn set_use_creases(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_creases(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_creases", v)
     }
-    fn get_use_custom_normals(&self) -> PyResult<bool> {
+    pub fn get_use_custom_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_normals")?;
         x.extract()
     }
-    fn set_use_custom_normals(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_normals", v)
     }
-    fn get_use_limit_surface(&self) -> PyResult<bool> {
+    pub fn get_use_limit_surface(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_limit_surface")?;
         x.extract()
     }
-    fn set_use_limit_surface(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_limit_surface(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_limit_surface", v)
     }
-    fn get_use_adaptive_subdivision(&self) -> PyResult<bool> {
+    pub fn get_use_adaptive_subdivision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_adaptive_subdivision")?;
         x.extract()
     }
-    fn set_use_adaptive_subdivision(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_adaptive_subdivision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_adaptive_subdivision", v)
     }
-    fn get_adaptive_space(&self) -> PyResult<SubsurfModifierAdaptiveSpace> {
+    pub fn get_adaptive_space(&self) -> PyResult<SubsurfModifierAdaptiveSpace> {
         let x = self.bound().getattr("adaptive_space")?;
         x.extract()
     }
-    fn set_adaptive_space(&self, v: SubsurfModifierAdaptiveSpace) -> PyResult<()> {
+    pub fn set_adaptive_space(&self, v: SubsurfModifierAdaptiveSpace) -> PyResult<()> {
         self.bound().setattr("adaptive_space", v)
     }
-    fn get_adaptive_pixel_size(&self) -> PyResult<f32> {
+    pub fn get_adaptive_pixel_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("adaptive_pixel_size")?;
         x.extract()
     }
-    fn set_adaptive_pixel_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_adaptive_pixel_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("adaptive_pixel_size", v)
     }
-    fn get_adaptive_object_edge_length(&self) -> PyResult<f32> {
+    pub fn get_adaptive_object_edge_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("adaptive_object_edge_length")?;
         x.extract()
     }
-    fn set_adaptive_object_edge_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_adaptive_object_edge_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("adaptive_object_edge_length", v)
     }
-    fn get_open_adaptive_subdivision_panel(&self) -> PyResult<bool> {
+    pub fn get_open_adaptive_subdivision_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_adaptive_subdivision_panel")?;
         x.extract()
     }
-    fn set_open_adaptive_subdivision_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_adaptive_subdivision_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_adaptive_subdivision_panel", v)
     }
-    fn get_open_advanced_panel(&self) -> PyResult<bool> {
+    pub fn get_open_advanced_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_advanced_panel")?;
         x.extract()
     }
-    fn set_open_advanced_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_advanced_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_advanced_panel", v)
     }
 }

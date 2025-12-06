@@ -46,120 +46,117 @@ impl<'py> IntoPyObject<'py> for MirrorModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for MirrorModifier<'py> {}
-impl<'py> IsMirrorModifier<'py> for MirrorModifier<'py> {}
 impl<'py> MirrorModifier<'py> {
-}
-pub trait IsMirrorModifier<'py>: IsModifier<'py> {
-    fn get_use_axis(&self) -> PyResult<[bool; 3]> {
+    pub fn get_use_axis(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("use_axis")?;
         x.extract()
     }
-    fn set_use_axis(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_use_axis(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("use_axis", v)
     }
-    fn get_use_bisect_axis(&self) -> PyResult<[bool; 3]> {
+    pub fn get_use_bisect_axis(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("use_bisect_axis")?;
         x.extract()
     }
-    fn set_use_bisect_axis(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_use_bisect_axis(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("use_bisect_axis", v)
     }
-    fn get_use_bisect_flip_axis(&self) -> PyResult<[bool; 3]> {
+    pub fn get_use_bisect_flip_axis(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("use_bisect_flip_axis")?;
         x.extract()
     }
-    fn set_use_bisect_flip_axis(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_use_bisect_flip_axis(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("use_bisect_flip_axis", v)
     }
-    fn get_use_clip(&self) -> PyResult<bool> {
+    pub fn get_use_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clip")?;
         x.extract()
     }
-    fn set_use_clip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clip", v)
     }
-    fn get_use_mirror_vertex_groups(&self) -> PyResult<bool> {
+    pub fn get_use_mirror_vertex_groups(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_vertex_groups")?;
         x.extract()
     }
-    fn set_use_mirror_vertex_groups(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mirror_vertex_groups(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_vertex_groups", v)
     }
-    fn get_use_mirror_merge(&self) -> PyResult<bool> {
+    pub fn get_use_mirror_merge(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_merge")?;
         x.extract()
     }
-    fn set_use_mirror_merge(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mirror_merge(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_merge", v)
     }
-    fn get_use_mirror_u(&self) -> PyResult<bool> {
+    pub fn get_use_mirror_u(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_u")?;
         x.extract()
     }
-    fn set_use_mirror_u(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mirror_u(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_u", v)
     }
-    fn get_use_mirror_v(&self) -> PyResult<bool> {
+    pub fn get_use_mirror_v(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_v")?;
         x.extract()
     }
-    fn set_use_mirror_v(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mirror_v(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_v", v)
     }
-    fn get_use_mirror_udim(&self) -> PyResult<bool> {
+    pub fn get_use_mirror_udim(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_udim")?;
         x.extract()
     }
-    fn set_use_mirror_udim(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mirror_udim(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_udim", v)
     }
-    fn get_mirror_offset_u(&self) -> PyResult<f32> {
+    pub fn get_mirror_offset_u(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mirror_offset_u")?;
         x.extract()
     }
-    fn set_mirror_offset_u(&self, v: f32) -> PyResult<()> {
+    pub fn set_mirror_offset_u(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mirror_offset_u", v)
     }
-    fn get_mirror_offset_v(&self) -> PyResult<f32> {
+    pub fn get_mirror_offset_v(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mirror_offset_v")?;
         x.extract()
     }
-    fn set_mirror_offset_v(&self, v: f32) -> PyResult<()> {
+    pub fn set_mirror_offset_v(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mirror_offset_v", v)
     }
-    fn get_offset_u(&self) -> PyResult<f32> {
+    pub fn get_offset_u(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_u")?;
         x.extract()
     }
-    fn set_offset_u(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset_u(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_u", v)
     }
-    fn get_offset_v(&self) -> PyResult<f32> {
+    pub fn get_offset_v(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_v")?;
         x.extract()
     }
-    fn set_offset_v(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset_v(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_v", v)
     }
-    fn get_merge_threshold(&self) -> PyResult<f32> {
+    pub fn get_merge_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("merge_threshold")?;
         x.extract()
     }
-    fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("merge_threshold", v)
     }
-    fn get_bisect_threshold(&self) -> PyResult<f32> {
+    pub fn get_bisect_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bisect_threshold")?;
         x.extract()
     }
-    fn set_bisect_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_bisect_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bisect_threshold", v)
     }
-    fn get_mirror_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_mirror_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("mirror_object")?;
         x.extract()
     }
-    fn set_mirror_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_mirror_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("mirror_object", v)
     }
 }

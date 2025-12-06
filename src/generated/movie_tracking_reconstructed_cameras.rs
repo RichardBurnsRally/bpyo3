@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for MovieTrackingReconstructedCameras<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingReconstructedCameras<'py> for MovieTrackingReconstructedCameras<'py> {}
 impl<'py> MovieTrackingReconstructedCameras<'py> {
-}
-pub trait IsMovieTrackingReconstructedCameras<'py>: BpyStruct<'py> {
-    fn find_frame(
+    pub fn find_frame(
         &self,
         frame: Option<i64>,
     ) -> PyResult<(MovieReconstructedCamera<'py>)>
@@ -64,7 +61,7 @@ pub trait IsMovieTrackingReconstructedCameras<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("find_frame", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn matrix_from_frame(
+    pub fn matrix_from_frame(
         &self,
         frame: Option<i64>,
     ) -> PyResult<([[f32; 4]; 4])>

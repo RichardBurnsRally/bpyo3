@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BoneCollectionMemberships<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBoneCollectionMemberships<'py> for BoneCollectionMemberships<'py> {}
 impl<'py> BoneCollectionMemberships<'py> {
-}
-pub trait IsBoneCollectionMemberships<'py>: BpyStruct<'py> {
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

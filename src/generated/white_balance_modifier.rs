@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for WhiteBalanceModifier<'py> {
     }
 }
 impl<'py> IsStripModifier<'py> for WhiteBalanceModifier<'py> {}
-impl<'py> IsWhiteBalanceModifier<'py> for WhiteBalanceModifier<'py> {}
 impl<'py> WhiteBalanceModifier<'py> {
-}
-pub trait IsWhiteBalanceModifier<'py>: IsStripModifier<'py> {
-    fn get_white_value(&self) -> PyResult<[f32; 3]> {
+    pub fn get_white_value(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("white_value")?;
         x.extract()
     }
-    fn set_white_value(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_white_value(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("white_value", v)
     }
-    fn get_open_mask_input_panel(&self) -> PyResult<bool> {
+    pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_mask_input_panel")?;
         x.extract()
     }
-    fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_mask_input_panel", v)
     }
 }

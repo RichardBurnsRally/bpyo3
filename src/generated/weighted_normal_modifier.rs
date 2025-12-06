@@ -46,57 +46,54 @@ impl<'py> IntoPyObject<'py> for WeightedNormalModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for WeightedNormalModifier<'py> {}
-impl<'py> IsWeightedNormalModifier<'py> for WeightedNormalModifier<'py> {}
 impl<'py> WeightedNormalModifier<'py> {
-}
-pub trait IsWeightedNormalModifier<'py>: IsModifier<'py> {
-    fn get_weight(&self) -> PyResult<i64> {
+    pub fn get_weight(&self) -> PyResult<i64> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
-    fn set_weight(&self, v: i64) -> PyResult<()> {
+    pub fn set_weight(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
-    fn get_mode(&self) -> PyResult<WeightedNormalModifierMode> {
+    pub fn get_mode(&self) -> PyResult<WeightedNormalModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: WeightedNormalModifierMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: WeightedNormalModifierMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_thresh(&self) -> PyResult<f32> {
+    pub fn get_thresh(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thresh")?;
         x.extract()
     }
-    fn set_thresh(&self, v: f32) -> PyResult<()> {
+    pub fn set_thresh(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thresh", v)
     }
-    fn get_keep_sharp(&self) -> PyResult<bool> {
+    pub fn get_keep_sharp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep_sharp")?;
         x.extract()
     }
-    fn set_keep_sharp(&self, v: bool) -> PyResult<()> {
+    pub fn set_keep_sharp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("keep_sharp", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_use_face_influence(&self) -> PyResult<bool> {
+    pub fn get_use_face_influence(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_face_influence")?;
         x.extract()
     }
-    fn set_use_face_influence(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_face_influence(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_face_influence", v)
     }
 }

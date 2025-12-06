@@ -45,25 +45,22 @@ impl<'py> IntoPyObject<'py> for KeyingSetPaths<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyingSetPaths<'py> for KeyingSetPaths<'py> {}
 impl<'py> KeyingSetPaths<'py> {
-}
-pub trait IsKeyingSetPaths<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<KeyingSetPath<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<KeyingSetPath<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&KeyingSetPath<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&KeyingSetPath<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn add<T0>(
+    pub fn add<T0>(
         &self,
         target_id: &T0,
         data_path: &str,
@@ -93,7 +90,7 @@ pub trait IsKeyingSetPaths<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         path: &KeyingSetPath<'py>,
     ) -> PyResult<()>
@@ -105,7 +102,7 @@ pub trait IsKeyingSetPaths<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

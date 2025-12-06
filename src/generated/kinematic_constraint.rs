@@ -46,169 +46,166 @@ impl<'py> IntoPyObject<'py> for KinematicConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for KinematicConstraint<'py> {}
-impl<'py> IsKinematicConstraint<'py> for KinematicConstraint<'py> {}
 impl<'py> KinematicConstraint<'py> {
-}
-pub trait IsKinematicConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
-    fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
-    fn get_pole_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_pole_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("pole_target")?;
         x.extract()
     }
-    fn set_pole_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_pole_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("pole_target", v)
     }
-    fn get_pole_subtarget(&self) -> PyResult<String> {
+    pub fn get_pole_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("pole_subtarget")?;
         x.extract()
     }
-    fn set_pole_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_pole_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("pole_subtarget", v)
     }
-    fn get_pole_angle(&self) -> PyResult<f32> {
+    pub fn get_pole_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pole_angle")?;
         x.extract()
     }
-    fn set_pole_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_pole_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pole_angle", v)
     }
-    fn get_weight(&self) -> PyResult<f32> {
+    pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
-    fn set_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
-    fn get_orient_weight(&self) -> PyResult<f32> {
+    pub fn get_orient_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("orient_weight")?;
         x.extract()
     }
-    fn set_orient_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_orient_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("orient_weight", v)
     }
-    fn get_chain_count(&self) -> PyResult<i64> {
+    pub fn get_chain_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("chain_count")?;
         x.extract()
     }
-    fn set_chain_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_chain_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("chain_count", v)
     }
-    fn get_use_tail(&self) -> PyResult<bool> {
+    pub fn get_use_tail(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tail")?;
         x.extract()
     }
-    fn set_use_tail(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_tail(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_tail", v)
     }
-    fn get_reference_axis(&self) -> PyResult<KinematicConstraintReferenceAxis> {
+    pub fn get_reference_axis(&self) -> PyResult<KinematicConstraintReferenceAxis> {
         let x = self.bound().getattr("reference_axis")?;
         x.extract()
     }
-    fn set_reference_axis(&self, v: KinematicConstraintReferenceAxis) -> PyResult<()> {
+    pub fn set_reference_axis(&self, v: KinematicConstraintReferenceAxis) -> PyResult<()> {
         self.bound().setattr("reference_axis", v)
     }
-    fn get_use_location(&self) -> PyResult<bool> {
+    pub fn get_use_location(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_location")?;
         x.extract()
     }
-    fn set_use_location(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_location(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_location", v)
     }
-    fn get_lock_location_x(&self) -> PyResult<bool> {
+    pub fn get_lock_location_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_location_x")?;
         x.extract()
     }
-    fn set_lock_location_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_location_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_location_x", v)
     }
-    fn get_lock_location_y(&self) -> PyResult<bool> {
+    pub fn get_lock_location_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_location_y")?;
         x.extract()
     }
-    fn set_lock_location_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_location_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_location_y", v)
     }
-    fn get_lock_location_z(&self) -> PyResult<bool> {
+    pub fn get_lock_location_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_location_z")?;
         x.extract()
     }
-    fn set_lock_location_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_location_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_location_z", v)
     }
-    fn get_use_rotation(&self) -> PyResult<bool> {
+    pub fn get_use_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotation")?;
         x.extract()
     }
-    fn set_use_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotation", v)
     }
-    fn get_lock_rotation_x(&self) -> PyResult<bool> {
+    pub fn get_lock_rotation_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotation_x")?;
         x.extract()
     }
-    fn set_lock_rotation_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_rotation_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_rotation_x", v)
     }
-    fn get_lock_rotation_y(&self) -> PyResult<bool> {
+    pub fn get_lock_rotation_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotation_y")?;
         x.extract()
     }
-    fn set_lock_rotation_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_rotation_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_rotation_y", v)
     }
-    fn get_lock_rotation_z(&self) -> PyResult<bool> {
+    pub fn get_lock_rotation_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotation_z")?;
         x.extract()
     }
-    fn set_lock_rotation_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_rotation_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_rotation_z", v)
     }
-    fn get_use_stretch(&self) -> PyResult<bool> {
+    pub fn get_use_stretch(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stretch")?;
         x.extract()
     }
-    fn set_use_stretch(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stretch(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stretch", v)
     }
-    fn get_ik_type(&self) -> PyResult<KinematicConstraintIkType> {
+    pub fn get_ik_type(&self) -> PyResult<KinematicConstraintIkType> {
         let x = self.bound().getattr("ik_type")?;
         x.extract()
     }
-    fn set_ik_type(&self, v: KinematicConstraintIkType) -> PyResult<()> {
+    pub fn set_ik_type(&self, v: KinematicConstraintIkType) -> PyResult<()> {
         self.bound().setattr("ik_type", v)
     }
-    fn get_limit_mode(&self) -> PyResult<KinematicConstraintLimitMode> {
+    pub fn get_limit_mode(&self) -> PyResult<KinematicConstraintLimitMode> {
         let x = self.bound().getattr("limit_mode")?;
         x.extract()
     }
-    fn set_limit_mode(&self, v: KinematicConstraintLimitMode) -> PyResult<()> {
+    pub fn set_limit_mode(&self, v: KinematicConstraintLimitMode) -> PyResult<()> {
         self.bound().setattr("limit_mode", v)
     }
-    fn get_distance(&self) -> PyResult<f32> {
+    pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
-    fn set_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
 }

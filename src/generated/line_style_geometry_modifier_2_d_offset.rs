@@ -47,54 +47,51 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_2DOffset<'py> {
 }
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_2DOffset<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_2DOffset<'py> {}
-impl<'py> IsLineStyleGeometryModifier_2DOffset<'py> for LineStyleGeometryModifier_2DOffset<'py> {}
 impl<'py> LineStyleGeometryModifier_2DOffset<'py> {
-}
-pub trait IsLineStyleGeometryModifier_2DOffset<'py>: IsLineStyleGeometryModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_start(&self) -> PyResult<f32> {
+    pub fn get_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("start")?;
         x.extract()
     }
-    fn set_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("start", v)
     }
-    fn get_end(&self) -> PyResult<f32> {
+    pub fn get_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("end")?;
         x.extract()
     }
-    fn set_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("end", v)
     }
-    fn get_x(&self) -> PyResult<f32> {
+    pub fn get_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
-    fn set_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("x", v)
     }
-    fn get_y(&self) -> PyResult<f32> {
+    pub fn get_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
-    fn set_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("y", v)
     }
 }

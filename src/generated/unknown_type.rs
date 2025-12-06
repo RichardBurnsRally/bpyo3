@@ -76,8 +76,5 @@ impl<'py> IntoPyObject<'py> for UnknownType<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUnknownType<'py> for UnknownType<'py> {}
 impl<'py> UnknownType<'py> {
-}
-pub trait IsUnknownType<'py>: BpyStruct<'py> {
 }

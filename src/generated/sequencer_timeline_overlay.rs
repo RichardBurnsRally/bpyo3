@@ -45,85 +45,82 @@ impl<'py> IntoPyObject<'py> for SequencerTimelineOverlay<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSequencerTimelineOverlay<'py> for SequencerTimelineOverlay<'py> {}
 impl<'py> SequencerTimelineOverlay<'py> {
-}
-pub trait IsSequencerTimelineOverlay<'py>: BpyStruct<'py> {
-    fn get_waveform_display_type(&self) -> PyResult<SequencerTimelineOverlayWaveformDisplayType> {
+    pub fn get_waveform_display_type(&self) -> PyResult<SequencerTimelineOverlayWaveformDisplayType> {
         let x = self.bound().getattr("waveform_display_type")?;
         x.extract()
     }
-    fn set_waveform_display_type(&self, v: SequencerTimelineOverlayWaveformDisplayType) -> PyResult<()> {
+    pub fn set_waveform_display_type(&self, v: SequencerTimelineOverlayWaveformDisplayType) -> PyResult<()> {
         self.bound().setattr("waveform_display_type", v)
     }
-    fn get_waveform_display_style(&self) -> PyResult<SequencerTimelineOverlayWaveformDisplayStyle> {
+    pub fn get_waveform_display_style(&self) -> PyResult<SequencerTimelineOverlayWaveformDisplayStyle> {
         let x = self.bound().getattr("waveform_display_style")?;
         x.extract()
     }
-    fn set_waveform_display_style(&self, v: SequencerTimelineOverlayWaveformDisplayStyle) -> PyResult<()> {
+    pub fn set_waveform_display_style(&self, v: SequencerTimelineOverlayWaveformDisplayStyle) -> PyResult<()> {
         self.bound().setattr("waveform_display_style", v)
     }
-    fn get_show_fcurves(&self) -> PyResult<bool> {
+    pub fn get_show_fcurves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_fcurves")?;
         x.extract()
     }
-    fn set_show_fcurves(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_fcurves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_fcurves", v)
     }
-    fn get_show_strip_name(&self) -> PyResult<bool> {
+    pub fn get_show_strip_name(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_name")?;
         x.extract()
     }
-    fn set_show_strip_name(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_strip_name(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_name", v)
     }
-    fn get_show_strip_source(&self) -> PyResult<bool> {
+    pub fn get_show_strip_source(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_source")?;
         x.extract()
     }
-    fn set_show_strip_source(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_strip_source(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_source", v)
     }
-    fn get_show_strip_duration(&self) -> PyResult<bool> {
+    pub fn get_show_strip_duration(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_duration")?;
         x.extract()
     }
-    fn set_show_strip_duration(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_strip_duration(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_duration", v)
     }
-    fn get_show_grid(&self) -> PyResult<bool> {
+    pub fn get_show_grid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_grid")?;
         x.extract()
     }
-    fn set_show_grid(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_grid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_grid", v)
     }
-    fn get_show_strip_offset(&self) -> PyResult<bool> {
+    pub fn get_show_strip_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_offset")?;
         x.extract()
     }
-    fn set_show_strip_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_strip_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_offset", v)
     }
-    fn get_show_thumbnails(&self) -> PyResult<bool> {
+    pub fn get_show_thumbnails(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_thumbnails")?;
         x.extract()
     }
-    fn set_show_thumbnails(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_thumbnails(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_thumbnails", v)
     }
-    fn get_show_strip_tag_color(&self) -> PyResult<bool> {
+    pub fn get_show_strip_tag_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_tag_color")?;
         x.extract()
     }
-    fn set_show_strip_tag_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_strip_tag_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_tag_color", v)
     }
-    fn get_show_strip_retiming(&self) -> PyResult<bool> {
+    pub fn get_show_strip_retiming(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_retiming")?;
         x.extract()
     }
-    fn set_show_strip_retiming(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_strip_retiming(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_retiming", v)
     }
 }

@@ -48,43 +48,40 @@ impl<'py> IntoPyObject<'py> for ShaderNodeOutputLineStyle<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputLineStyle<'py> {}
-impl<'py> IsShaderNodeOutputLineStyle<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> ShaderNodeOutputLineStyle<'py> {
-}
-pub trait IsShaderNodeOutputLineStyle<'py>: IsShaderNode<'py> {
-    fn get_is_active_output(&self) -> PyResult<bool> {
+    pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()
     }
-    fn set_is_active_output(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active_output", v)
     }
-    fn get_target(&self) -> PyResult<ShaderNodeOutputLineStyleTarget> {
+    pub fn get_target(&self) -> PyResult<ShaderNodeOutputLineStyleTarget> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: ShaderNodeOutputLineStyleTarget) -> PyResult<()> {
+    pub fn set_target(&self, v: ShaderNodeOutputLineStyleTarget) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_blend_type(&self) -> PyResult<RampBlendItems> {
+    pub fn get_blend_type(&self) -> PyResult<RampBlendItems> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()
     }
-    fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
+    pub fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
-    fn get_use_alpha(&self) -> PyResult<bool> {
+    pub fn get_use_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_alpha")?;
         x.extract()
     }
-    fn set_use_alpha(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_alpha", v)
     }
-    fn get_use_clamp(&self) -> PyResult<bool> {
+    pub fn get_use_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clamp")?;
         x.extract()
     }
-    fn set_use_clamp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clamp", v)
     }
 }

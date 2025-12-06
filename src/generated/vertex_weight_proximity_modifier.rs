@@ -46,142 +46,139 @@ impl<'py> IntoPyObject<'py> for VertexWeightProximityModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for VertexWeightProximityModifier<'py> {}
-impl<'py> IsVertexWeightProximityModifier<'py> for VertexWeightProximityModifier<'py> {}
 impl<'py> VertexWeightProximityModifier<'py> {
-}
-pub trait IsVertexWeightProximityModifier<'py>: IsModifier<'py> {
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_proximity_mode(&self) -> PyResult<VertexWeightProximityModifierProximityMode> {
+    pub fn get_proximity_mode(&self) -> PyResult<VertexWeightProximityModifierProximityMode> {
         let x = self.bound().getattr("proximity_mode")?;
         x.extract()
     }
-    fn set_proximity_mode(&self, v: VertexWeightProximityModifierProximityMode) -> PyResult<()> {
+    pub fn set_proximity_mode(&self, v: VertexWeightProximityModifierProximityMode) -> PyResult<()> {
         self.bound().setattr("proximity_mode", v)
     }
-    fn get_proximity_geometry(&self) -> PyResult<HashSet<VertexWeightProximityModifierProximityGeometry>> {
+    pub fn get_proximity_geometry(&self) -> PyResult<HashSet<VertexWeightProximityModifierProximityGeometry>> {
         let x = self.bound().getattr("proximity_geometry")?;
         x.extract()
     }
-    fn set_proximity_geometry(&self, v: HashSet<VertexWeightProximityModifierProximityGeometry>) -> PyResult<()> {
+    pub fn set_proximity_geometry(&self, v: HashSet<VertexWeightProximityModifierProximityGeometry>) -> PyResult<()> {
         self.bound().setattr("proximity_geometry", v)
     }
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_min_dist(&self) -> PyResult<f32> {
+    pub fn get_min_dist(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_dist")?;
         x.extract()
     }
-    fn set_min_dist(&self, v: f32) -> PyResult<()> {
+    pub fn set_min_dist(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min_dist", v)
     }
-    fn get_max_dist(&self) -> PyResult<f32> {
+    pub fn get_max_dist(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_dist")?;
         x.extract()
     }
-    fn set_max_dist(&self, v: f32) -> PyResult<()> {
+    pub fn set_max_dist(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_dist", v)
     }
-    fn get_falloff_type(&self) -> PyResult<VertexWeightProximityModifierFalloffType> {
+    pub fn get_falloff_type(&self) -> PyResult<VertexWeightProximityModifierFalloffType> {
         let x = self.bound().getattr("falloff_type")?;
         x.extract()
     }
-    fn set_falloff_type(&self, v: VertexWeightProximityModifierFalloffType) -> PyResult<()> {
+    pub fn set_falloff_type(&self, v: VertexWeightProximityModifierFalloffType) -> PyResult<()> {
         self.bound().setattr("falloff_type", v)
     }
-    fn get_invert_falloff(&self) -> PyResult<bool> {
+    pub fn get_invert_falloff(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_falloff")?;
         x.extract()
     }
-    fn set_invert_falloff(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_falloff(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_falloff", v)
     }
-    fn get_normalize(&self) -> PyResult<bool> {
+    pub fn get_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("normalize")?;
         x.extract()
     }
-    fn set_normalize(&self, v: bool) -> PyResult<()> {
+    pub fn set_normalize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("normalize", v)
     }
-    fn get_map_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_map_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("map_curve")?;
         x.extract()
     }
-    fn get_mask_constant(&self) -> PyResult<f32> {
+    pub fn get_mask_constant(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mask_constant")?;
         x.extract()
     }
-    fn set_mask_constant(&self, v: f32) -> PyResult<()> {
+    pub fn set_mask_constant(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mask_constant", v)
     }
-    fn get_mask_vertex_group(&self) -> PyResult<String> {
+    pub fn get_mask_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("mask_vertex_group")?;
         x.extract()
     }
-    fn set_mask_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_mask_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("mask_vertex_group", v)
     }
-    fn get_invert_mask_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_mask_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_mask_vertex_group")?;
         x.extract()
     }
-    fn set_invert_mask_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_mask_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_mask_vertex_group", v)
     }
-    fn get_mask_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_mask_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("mask_texture")?;
         x.extract()
     }
-    fn set_mask_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_mask_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("mask_texture", v)
     }
-    fn get_mask_tex_use_channel(&self) -> PyResult<VertexWeightProximityModifierMaskTexUseChannel> {
+    pub fn get_mask_tex_use_channel(&self) -> PyResult<VertexWeightProximityModifierMaskTexUseChannel> {
         let x = self.bound().getattr("mask_tex_use_channel")?;
         x.extract()
     }
-    fn set_mask_tex_use_channel(&self, v: VertexWeightProximityModifierMaskTexUseChannel) -> PyResult<()> {
+    pub fn set_mask_tex_use_channel(&self, v: VertexWeightProximityModifierMaskTexUseChannel) -> PyResult<()> {
         self.bound().setattr("mask_tex_use_channel", v)
     }
-    fn get_mask_tex_mapping(&self) -> PyResult<VertexWeightProximityModifierMaskTexMapping> {
+    pub fn get_mask_tex_mapping(&self) -> PyResult<VertexWeightProximityModifierMaskTexMapping> {
         let x = self.bound().getattr("mask_tex_mapping")?;
         x.extract()
     }
-    fn set_mask_tex_mapping(&self, v: VertexWeightProximityModifierMaskTexMapping) -> PyResult<()> {
+    pub fn set_mask_tex_mapping(&self, v: VertexWeightProximityModifierMaskTexMapping) -> PyResult<()> {
         self.bound().setattr("mask_tex_mapping", v)
     }
-    fn get_mask_tex_uv_layer(&self) -> PyResult<String> {
+    pub fn get_mask_tex_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("mask_tex_uv_layer")?;
         x.extract()
     }
-    fn set_mask_tex_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_mask_tex_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("mask_tex_uv_layer", v)
     }
-    fn get_mask_tex_map_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_mask_tex_map_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("mask_tex_map_object")?;
         x.extract()
     }
-    fn set_mask_tex_map_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_mask_tex_map_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("mask_tex_map_object", v)
     }
-    fn get_mask_tex_map_bone(&self) -> PyResult<String> {
+    pub fn get_mask_tex_map_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("mask_tex_map_bone")?;
         x.extract()
     }
-    fn set_mask_tex_map_bone(&self, v: &str) -> PyResult<()> {
+    pub fn set_mask_tex_map_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("mask_tex_map_bone", v)
     }
 }

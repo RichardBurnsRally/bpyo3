@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeImageInfo<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeImageInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeImageInfo<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeImageInfo<'py> {}
-impl<'py> IsGeometryNodeImageInfo<'py> for GeometryNodeImageInfo<'py> {}
 impl<'py> GeometryNodeImageInfo<'py> {
-}
-pub trait IsGeometryNodeImageInfo<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeImageInfoInputNodeSocketImage {

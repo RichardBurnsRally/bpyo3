@@ -76,18 +76,15 @@ impl<'py> IntoPyObject<'py> for RenderSlot<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRenderSlot<'py> for RenderSlot<'py> {}
 impl<'py> RenderSlot<'py> {
-}
-pub trait IsRenderSlot<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn clear(
+    pub fn clear(
         &self,
         iuser: &ImageUser<'py>,
     ) -> PyResult<()>

@@ -45,43 +45,40 @@ impl<'py> IntoPyObject<'py> for XrNavigation<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrNavigation<'py> for XrNavigation<'py> {}
 impl<'py> XrNavigation<'py> {
-}
-pub trait IsXrNavigation<'py>: BpyStruct<'py> {
-    fn get_vignette_intensity(&self) -> PyResult<f32> {
+    pub fn get_vignette_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vignette_intensity")?;
         x.extract()
     }
-    fn set_vignette_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_vignette_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vignette_intensity", v)
     }
-    fn get_turn_speed(&self) -> PyResult<f32> {
+    pub fn get_turn_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turn_speed")?;
         x.extract()
     }
-    fn set_turn_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_turn_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turn_speed", v)
     }
-    fn get_turn_amount(&self) -> PyResult<f32> {
+    pub fn get_turn_amount(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turn_amount")?;
         x.extract()
     }
-    fn set_turn_amount(&self, v: f32) -> PyResult<()> {
+    pub fn set_turn_amount(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turn_amount", v)
     }
-    fn get_snap_turn(&self) -> PyResult<bool> {
+    pub fn get_snap_turn(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_turn")?;
         x.extract()
     }
-    fn set_snap_turn(&self, v: bool) -> PyResult<()> {
+    pub fn set_snap_turn(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_turn", v)
     }
-    fn get_invert_rotation(&self) -> PyResult<bool> {
+    pub fn get_invert_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_rotation")?;
         x.extract()
     }
-    fn set_invert_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_rotation", v)
     }
 }

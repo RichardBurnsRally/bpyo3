@@ -46,29 +46,26 @@ impl<'py> IntoPyObject<'py> for ClampToConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for ClampToConstraint<'py> {}
-impl<'py> IsClampToConstraint<'py> for ClampToConstraint<'py> {}
 impl<'py> ClampToConstraint<'py> {
-}
-pub trait IsClampToConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_main_axis(&self) -> PyResult<ClampToConstraintMainAxis> {
+    pub fn get_main_axis(&self) -> PyResult<ClampToConstraintMainAxis> {
         let x = self.bound().getattr("main_axis")?;
         x.extract()
     }
-    fn set_main_axis(&self, v: ClampToConstraintMainAxis) -> PyResult<()> {
+    pub fn set_main_axis(&self, v: ClampToConstraintMainAxis) -> PyResult<()> {
         self.bound().setattr("main_axis", v)
     }
-    fn get_use_cyclic(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
-    fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
 }

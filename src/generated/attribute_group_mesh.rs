@@ -45,68 +45,65 @@ impl<'py> IntoPyObject<'py> for AttributeGroupMesh<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAttributeGroupMesh<'py> for AttributeGroupMesh<'py> {}
 impl<'py> AttributeGroupMesh<'py> {
-}
-pub trait IsAttributeGroupMesh<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsAttribute<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active", v)
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active_color(&self) -> PyResult<Option<SomeAttribute<'py>>> {
+    pub fn get_active_color(&self) -> PyResult<Option<SomeAttribute<'py>>> {
         let x = self.bound().getattr("active_color")?;
         x.extract()
     }
-    fn set_active_color<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active_color<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsAttribute<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active_color", v)
     }
-    fn get_active_color_index(&self) -> PyResult<i64> {
+    pub fn get_active_color_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_color_index")?;
         x.extract()
     }
-    fn set_active_color_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_color_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_color_index", v)
     }
-    fn get_render_color_index(&self) -> PyResult<i64> {
+    pub fn get_render_color_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("render_color_index")?;
         x.extract()
     }
-    fn set_render_color_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_render_color_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("render_color_index", v)
     }
-    fn get_default_color_name(&self) -> PyResult<String> {
+    pub fn get_default_color_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("default_color_name")?;
         x.extract()
     }
-    fn set_default_color_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_default_color_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("default_color_name", v)
     }
-    fn get_active_color_name(&self) -> PyResult<String> {
+    pub fn get_active_color_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("active_color_name")?;
         x.extract()
     }
-    fn set_active_color_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_active_color_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("active_color_name", v)
     }
-    fn new<A>(
+    pub fn new<A>(
         &self,
         name: &str,
         domain: AttributeDomainItems,
@@ -123,7 +120,7 @@ pub trait IsAttributeGroupMesh<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         attribute: &T0,
     ) -> PyResult<()>
@@ -138,7 +135,7 @@ pub trait IsAttributeGroupMesh<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn domain_size(
+    pub fn domain_size(
         &self,
         domain: AttributeDomainItems,
     ) -> PyResult<(i64)>

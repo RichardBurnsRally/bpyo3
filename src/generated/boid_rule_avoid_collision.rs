@@ -46,29 +46,26 @@ impl<'py> IntoPyObject<'py> for BoidRuleAvoidCollision<'py> {
     }
 }
 impl<'py> IsBoidRule<'py> for BoidRuleAvoidCollision<'py> {}
-impl<'py> IsBoidRuleAvoidCollision<'py> for BoidRuleAvoidCollision<'py> {}
 impl<'py> BoidRuleAvoidCollision<'py> {
-}
-pub trait IsBoidRuleAvoidCollision<'py>: IsBoidRule<'py> {
-    fn get_use_avoid(&self) -> PyResult<bool> {
+    pub fn get_use_avoid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_avoid")?;
         x.extract()
     }
-    fn set_use_avoid(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_avoid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_avoid", v)
     }
-    fn get_use_avoid_collision(&self) -> PyResult<bool> {
+    pub fn get_use_avoid_collision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_avoid_collision")?;
         x.extract()
     }
-    fn set_use_avoid_collision(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_avoid_collision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_avoid_collision", v)
     }
-    fn get_look_ahead(&self) -> PyResult<f32> {
+    pub fn get_look_ahead(&self) -> PyResult<f32> {
         let x = self.bound().getattr("look_ahead")?;
         x.extract()
     }
-    fn set_look_ahead(&self, v: f32) -> PyResult<()> {
+    pub fn set_look_ahead(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("look_ahead", v)
     }
 }

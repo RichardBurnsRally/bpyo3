@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for ShaderFxSwirl<'py> {
     }
 }
 impl<'py> IsShaderFx<'py> for ShaderFxSwirl<'py> {}
-impl<'py> IsShaderFxSwirl<'py> for ShaderFxSwirl<'py> {}
 impl<'py> ShaderFxSwirl<'py> {
-}
-pub trait IsShaderFxSwirl<'py>: IsShaderFx<'py> {
-    fn get_radius(&self) -> PyResult<i64> {
+    pub fn get_radius(&self) -> PyResult<i64> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
-    fn set_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_radius(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
-    fn get_angle(&self) -> PyResult<f32> {
+    pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
-    fn set_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
-    fn get_use_transparent(&self) -> PyResult<bool> {
+    pub fn get_use_transparent(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transparent")?;
         x.extract()
     }
-    fn set_use_transparent(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transparent(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transparent", v)
     }
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
 }

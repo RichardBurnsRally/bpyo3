@@ -45,36 +45,33 @@ impl<'py> IntoPyObject<'py> for DisplaySafeAreas<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDisplaySafeAreas<'py> for DisplaySafeAreas<'py> {}
 impl<'py> DisplaySafeAreas<'py> {
-}
-pub trait IsDisplaySafeAreas<'py>: BpyStruct<'py> {
-    fn get_title(&self) -> PyResult<[f32; 2]> {
+    pub fn get_title(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("title")?;
         x.extract()
     }
-    fn set_title(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_title(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("title", v)
     }
-    fn get_action(&self) -> PyResult<[f32; 2]> {
+    pub fn get_action(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
-    fn set_action(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_action(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("action", v)
     }
-    fn get_title_center(&self) -> PyResult<[f32; 2]> {
+    pub fn get_title_center(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("title_center")?;
         x.extract()
     }
-    fn set_title_center(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_title_center(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("title_center", v)
     }
-    fn get_action_center(&self) -> PyResult<[f32; 2]> {
+    pub fn get_action_center(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("action_center")?;
         x.extract()
     }
-    fn set_action_center(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_action_center(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("action_center", v)
     }
 }

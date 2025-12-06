@@ -46,26 +46,23 @@ impl<'py> IntoPyObject<'py> for ColorBalanceModifier<'py> {
     }
 }
 impl<'py> IsStripModifier<'py> for ColorBalanceModifier<'py> {}
-impl<'py> IsColorBalanceModifier<'py> for ColorBalanceModifier<'py> {}
 impl<'py> ColorBalanceModifier<'py> {
-}
-pub trait IsColorBalanceModifier<'py>: IsStripModifier<'py> {
-    fn get_color_balance(&self) -> PyResult<SomeStripColorBalanceData<'py>> {
+    pub fn get_color_balance(&self) -> PyResult<StripColorBalanceData<'py>> {
         let x = self.bound().getattr("color_balance")?;
         x.extract()
     }
-    fn get_color_multiply(&self) -> PyResult<f32> {
+    pub fn get_color_multiply(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_multiply")?;
         x.extract()
     }
-    fn set_color_multiply(&self, v: f32) -> PyResult<()> {
+    pub fn set_color_multiply(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_multiply", v)
     }
-    fn get_open_mask_input_panel(&self) -> PyResult<bool> {
+    pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_mask_input_panel")?;
         x.extract()
     }
-    fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_mask_input_panel", v)
     }
 }

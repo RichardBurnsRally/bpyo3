@@ -45,369 +45,366 @@ impl<'py> IntoPyObject<'py> for SceneEEVEE<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSceneEEVEE<'py> for SceneEEVEE<'py> {}
 impl<'py> SceneEEVEE<'py> {
-}
-pub trait IsSceneEEVEE<'py>: BpyStruct<'py> {
-    fn get_gi_diffuse_bounces(&self) -> PyResult<i64> {
+    pub fn get_gi_diffuse_bounces(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gi_diffuse_bounces")?;
         x.extract()
     }
-    fn set_gi_diffuse_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_gi_diffuse_bounces(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gi_diffuse_bounces", v)
     }
-    fn get_gi_cubemap_resolution(&self) -> PyResult<SceneEEVEEGiCubemapResolution> {
+    pub fn get_gi_cubemap_resolution(&self) -> PyResult<SceneEEVEEGiCubemapResolution> {
         let x = self.bound().getattr("gi_cubemap_resolution")?;
         x.extract()
     }
-    fn set_gi_cubemap_resolution(&self, v: SceneEEVEEGiCubemapResolution) -> PyResult<()> {
+    pub fn set_gi_cubemap_resolution(&self, v: SceneEEVEEGiCubemapResolution) -> PyResult<()> {
         self.bound().setattr("gi_cubemap_resolution", v)
     }
-    fn get_gi_visibility_resolution(&self) -> PyResult<SceneEEVEEGiVisibilityResolution> {
+    pub fn get_gi_visibility_resolution(&self) -> PyResult<SceneEEVEEGiVisibilityResolution> {
         let x = self.bound().getattr("gi_visibility_resolution")?;
         x.extract()
     }
-    fn set_gi_visibility_resolution(&self, v: SceneEEVEEGiVisibilityResolution) -> PyResult<()> {
+    pub fn set_gi_visibility_resolution(&self, v: SceneEEVEEGiVisibilityResolution) -> PyResult<()> {
         self.bound().setattr("gi_visibility_resolution", v)
     }
-    fn get_gi_glossy_clamp(&self) -> PyResult<f32> {
+    pub fn get_gi_glossy_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gi_glossy_clamp")?;
         x.extract()
     }
-    fn set_gi_glossy_clamp(&self, v: f32) -> PyResult<()> {
+    pub fn set_gi_glossy_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gi_glossy_clamp", v)
     }
-    fn get_gi_irradiance_pool_size(&self) -> PyResult<SceneEEVEEGiIrradiancePoolSize> {
+    pub fn get_gi_irradiance_pool_size(&self) -> PyResult<SceneEEVEEGiIrradiancePoolSize> {
         let x = self.bound().getattr("gi_irradiance_pool_size")?;
         x.extract()
     }
-    fn set_gi_irradiance_pool_size(&self, v: SceneEEVEEGiIrradiancePoolSize) -> PyResult<()> {
+    pub fn set_gi_irradiance_pool_size(&self, v: SceneEEVEEGiIrradiancePoolSize) -> PyResult<()> {
         self.bound().setattr("gi_irradiance_pool_size", v)
     }
-    fn get_taa_samples(&self) -> PyResult<i64> {
+    pub fn get_taa_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("taa_samples")?;
         x.extract()
     }
-    fn set_taa_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_taa_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("taa_samples", v)
     }
-    fn get_taa_render_samples(&self) -> PyResult<i64> {
+    pub fn get_taa_render_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("taa_render_samples")?;
         x.extract()
     }
-    fn set_taa_render_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_taa_render_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("taa_render_samples", v)
     }
-    fn get_use_taa_reprojection(&self) -> PyResult<bool> {
+    pub fn get_use_taa_reprojection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_taa_reprojection")?;
         x.extract()
     }
-    fn set_use_taa_reprojection(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_taa_reprojection(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_taa_reprojection", v)
     }
-    fn get_ray_tracing_method(&self) -> PyResult<SceneEEVEERayTracingMethod> {
+    pub fn get_ray_tracing_method(&self) -> PyResult<SceneEEVEERayTracingMethod> {
         let x = self.bound().getattr("ray_tracing_method")?;
         x.extract()
     }
-    fn set_ray_tracing_method(&self, v: SceneEEVEERayTracingMethod) -> PyResult<()> {
+    pub fn set_ray_tracing_method(&self, v: SceneEEVEERayTracingMethod) -> PyResult<()> {
         self.bound().setattr("ray_tracing_method", v)
     }
-    fn get_use_shadow_jitter_viewport(&self) -> PyResult<bool> {
+    pub fn get_use_shadow_jitter_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shadow_jitter_viewport")?;
         x.extract()
     }
-    fn set_use_shadow_jitter_viewport(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_shadow_jitter_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadow_jitter_viewport", v)
     }
-    fn get_clamp_surface_direct(&self) -> PyResult<f32> {
+    pub fn get_clamp_surface_direct(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_surface_direct")?;
         x.extract()
     }
-    fn set_clamp_surface_direct(&self, v: f32) -> PyResult<()> {
+    pub fn set_clamp_surface_direct(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_surface_direct", v)
     }
-    fn get_clamp_surface_indirect(&self) -> PyResult<f32> {
+    pub fn get_clamp_surface_indirect(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_surface_indirect")?;
         x.extract()
     }
-    fn set_clamp_surface_indirect(&self, v: f32) -> PyResult<()> {
+    pub fn set_clamp_surface_indirect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_surface_indirect", v)
     }
-    fn get_clamp_volume_direct(&self) -> PyResult<f32> {
+    pub fn get_clamp_volume_direct(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_volume_direct")?;
         x.extract()
     }
-    fn set_clamp_volume_direct(&self, v: f32) -> PyResult<()> {
+    pub fn set_clamp_volume_direct(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_volume_direct", v)
     }
-    fn get_clamp_volume_indirect(&self) -> PyResult<f32> {
+    pub fn get_clamp_volume_indirect(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_volume_indirect")?;
         x.extract()
     }
-    fn set_clamp_volume_indirect(&self, v: f32) -> PyResult<()> {
+    pub fn set_clamp_volume_indirect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_volume_indirect", v)
     }
-    fn get_volumetric_start(&self) -> PyResult<f32> {
+    pub fn get_volumetric_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volumetric_start")?;
         x.extract()
     }
-    fn set_volumetric_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_volumetric_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volumetric_start", v)
     }
-    fn get_volumetric_end(&self) -> PyResult<f32> {
+    pub fn get_volumetric_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volumetric_end")?;
         x.extract()
     }
-    fn set_volumetric_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_volumetric_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volumetric_end", v)
     }
-    fn get_volumetric_tile_size(&self) -> PyResult<SceneEEVEEVolumetricTileSize> {
+    pub fn get_volumetric_tile_size(&self) -> PyResult<SceneEEVEEVolumetricTileSize> {
         let x = self.bound().getattr("volumetric_tile_size")?;
         x.extract()
     }
-    fn set_volumetric_tile_size(&self, v: SceneEEVEEVolumetricTileSize) -> PyResult<()> {
+    pub fn set_volumetric_tile_size(&self, v: SceneEEVEEVolumetricTileSize) -> PyResult<()> {
         self.bound().setattr("volumetric_tile_size", v)
     }
-    fn get_volumetric_samples(&self) -> PyResult<i64> {
+    pub fn get_volumetric_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("volumetric_samples")?;
         x.extract()
     }
-    fn set_volumetric_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_volumetric_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("volumetric_samples", v)
     }
-    fn get_volumetric_sample_distribution(&self) -> PyResult<f32> {
+    pub fn get_volumetric_sample_distribution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volumetric_sample_distribution")?;
         x.extract()
     }
-    fn set_volumetric_sample_distribution(&self, v: f32) -> PyResult<()> {
+    pub fn set_volumetric_sample_distribution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volumetric_sample_distribution", v)
     }
-    fn get_volumetric_ray_depth(&self) -> PyResult<i64> {
+    pub fn get_volumetric_ray_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("volumetric_ray_depth")?;
         x.extract()
     }
-    fn set_volumetric_ray_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_volumetric_ray_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("volumetric_ray_depth", v)
     }
-    fn get_volumetric_light_clamp(&self) -> PyResult<f32> {
+    pub fn get_volumetric_light_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volumetric_light_clamp")?;
         x.extract()
     }
-    fn set_volumetric_light_clamp(&self, v: f32) -> PyResult<()> {
+    pub fn set_volumetric_light_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volumetric_light_clamp", v)
     }
-    fn get_use_volumetric_shadows(&self) -> PyResult<bool> {
+    pub fn get_use_volumetric_shadows(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_volumetric_shadows")?;
         x.extract()
     }
-    fn set_use_volumetric_shadows(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_volumetric_shadows(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_volumetric_shadows", v)
     }
-    fn get_volumetric_shadow_samples(&self) -> PyResult<i64> {
+    pub fn get_volumetric_shadow_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("volumetric_shadow_samples")?;
         x.extract()
     }
-    fn set_volumetric_shadow_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_volumetric_shadow_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("volumetric_shadow_samples", v)
     }
-    fn get_use_volume_custom_range(&self) -> PyResult<bool> {
+    pub fn get_use_volume_custom_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_volume_custom_range")?;
         x.extract()
     }
-    fn set_use_volume_custom_range(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_volume_custom_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_volume_custom_range", v)
     }
-    fn get_use_fast_gi(&self) -> PyResult<bool> {
+    pub fn get_use_fast_gi(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fast_gi")?;
         x.extract()
     }
-    fn set_use_fast_gi(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fast_gi(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fast_gi", v)
     }
-    fn get_fast_gi_thickness_near(&self) -> PyResult<f32> {
+    pub fn get_fast_gi_thickness_near(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_thickness_near")?;
         x.extract()
     }
-    fn set_fast_gi_thickness_near(&self, v: f32) -> PyResult<()> {
+    pub fn set_fast_gi_thickness_near(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_thickness_near", v)
     }
-    fn get_fast_gi_thickness_far(&self) -> PyResult<f32> {
+    pub fn get_fast_gi_thickness_far(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_thickness_far")?;
         x.extract()
     }
-    fn set_fast_gi_thickness_far(&self, v: f32) -> PyResult<()> {
+    pub fn set_fast_gi_thickness_far(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_thickness_far", v)
     }
-    fn get_fast_gi_quality(&self) -> PyResult<f32> {
+    pub fn get_fast_gi_quality(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_quality")?;
         x.extract()
     }
-    fn set_fast_gi_quality(&self, v: f32) -> PyResult<()> {
+    pub fn set_fast_gi_quality(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_quality", v)
     }
-    fn get_fast_gi_step_count(&self) -> PyResult<i64> {
+    pub fn get_fast_gi_step_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("fast_gi_step_count")?;
         x.extract()
     }
-    fn set_fast_gi_step_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_fast_gi_step_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("fast_gi_step_count", v)
     }
-    fn get_fast_gi_ray_count(&self) -> PyResult<i64> {
+    pub fn get_fast_gi_ray_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("fast_gi_ray_count")?;
         x.extract()
     }
-    fn set_fast_gi_ray_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_fast_gi_ray_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("fast_gi_ray_count", v)
     }
-    fn get_fast_gi_method(&self) -> PyResult<SceneEEVEEFastGiMethod> {
+    pub fn get_fast_gi_method(&self) -> PyResult<SceneEEVEEFastGiMethod> {
         let x = self.bound().getattr("fast_gi_method")?;
         x.extract()
     }
-    fn set_fast_gi_method(&self, v: SceneEEVEEFastGiMethod) -> PyResult<()> {
+    pub fn set_fast_gi_method(&self, v: SceneEEVEEFastGiMethod) -> PyResult<()> {
         self.bound().setattr("fast_gi_method", v)
     }
-    fn get_fast_gi_distance(&self) -> PyResult<f32> {
+    pub fn get_fast_gi_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_distance")?;
         x.extract()
     }
-    fn set_fast_gi_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_fast_gi_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_distance", v)
     }
-    fn get_fast_gi_bias(&self) -> PyResult<f32> {
+    pub fn get_fast_gi_bias(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_bias")?;
         x.extract()
     }
-    fn set_fast_gi_bias(&self, v: f32) -> PyResult<()> {
+    pub fn set_fast_gi_bias(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_bias", v)
     }
-    fn get_fast_gi_resolution(&self) -> PyResult<SceneEEVEEFastGiResolution> {
+    pub fn get_fast_gi_resolution(&self) -> PyResult<SceneEEVEEFastGiResolution> {
         let x = self.bound().getattr("fast_gi_resolution")?;
         x.extract()
     }
-    fn set_fast_gi_resolution(&self, v: SceneEEVEEFastGiResolution) -> PyResult<()> {
+    pub fn set_fast_gi_resolution(&self, v: SceneEEVEEFastGiResolution) -> PyResult<()> {
         self.bound().setattr("fast_gi_resolution", v)
     }
-    fn get_bokeh_max_size(&self) -> PyResult<f32> {
+    pub fn get_bokeh_max_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bokeh_max_size")?;
         x.extract()
     }
-    fn set_bokeh_max_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_bokeh_max_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bokeh_max_size", v)
     }
-    fn get_bokeh_threshold(&self) -> PyResult<f32> {
+    pub fn get_bokeh_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bokeh_threshold")?;
         x.extract()
     }
-    fn set_bokeh_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_bokeh_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bokeh_threshold", v)
     }
-    fn get_bokeh_neighbor_max(&self) -> PyResult<f32> {
+    pub fn get_bokeh_neighbor_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bokeh_neighbor_max")?;
         x.extract()
     }
-    fn set_bokeh_neighbor_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_bokeh_neighbor_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bokeh_neighbor_max", v)
     }
-    fn get_use_bokeh_jittered(&self) -> PyResult<bool> {
+    pub fn get_use_bokeh_jittered(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bokeh_jittered")?;
         x.extract()
     }
-    fn set_use_bokeh_jittered(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bokeh_jittered(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bokeh_jittered", v)
     }
-    fn get_bokeh_overblur(&self) -> PyResult<f32> {
+    pub fn get_bokeh_overblur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bokeh_overblur")?;
         x.extract()
     }
-    fn set_bokeh_overblur(&self, v: f32) -> PyResult<()> {
+    pub fn set_bokeh_overblur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bokeh_overblur", v)
     }
-    fn get_motion_blur_depth_scale(&self) -> PyResult<f32> {
+    pub fn get_motion_blur_depth_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("motion_blur_depth_scale")?;
         x.extract()
     }
-    fn set_motion_blur_depth_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_motion_blur_depth_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("motion_blur_depth_scale", v)
     }
-    fn get_motion_blur_max(&self) -> PyResult<i64> {
+    pub fn get_motion_blur_max(&self) -> PyResult<i64> {
         let x = self.bound().getattr("motion_blur_max")?;
         x.extract()
     }
-    fn set_motion_blur_max(&self, v: i64) -> PyResult<()> {
+    pub fn set_motion_blur_max(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("motion_blur_max", v)
     }
-    fn get_motion_blur_steps(&self) -> PyResult<i64> {
+    pub fn get_motion_blur_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("motion_blur_steps")?;
         x.extract()
     }
-    fn set_motion_blur_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_motion_blur_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("motion_blur_steps", v)
     }
-    fn get_use_shadows(&self) -> PyResult<bool> {
+    pub fn get_use_shadows(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shadows")?;
         x.extract()
     }
-    fn set_use_shadows(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_shadows(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadows", v)
     }
-    fn get_shadow_pool_size(&self) -> PyResult<SceneEEVEEShadowPoolSize> {
+    pub fn get_shadow_pool_size(&self) -> PyResult<SceneEEVEEShadowPoolSize> {
         let x = self.bound().getattr("shadow_pool_size")?;
         x.extract()
     }
-    fn set_shadow_pool_size(&self, v: SceneEEVEEShadowPoolSize) -> PyResult<()> {
+    pub fn set_shadow_pool_size(&self, v: SceneEEVEEShadowPoolSize) -> PyResult<()> {
         self.bound().setattr("shadow_pool_size", v)
     }
-    fn get_shadow_ray_count(&self) -> PyResult<i64> {
+    pub fn get_shadow_ray_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_ray_count")?;
         x.extract()
     }
-    fn set_shadow_ray_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_ray_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_ray_count", v)
     }
-    fn get_shadow_step_count(&self) -> PyResult<i64> {
+    pub fn get_shadow_step_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_step_count")?;
         x.extract()
     }
-    fn set_shadow_step_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_step_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_step_count", v)
     }
-    fn get_light_threshold(&self) -> PyResult<f32> {
+    pub fn get_light_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("light_threshold")?;
         x.extract()
     }
-    fn set_light_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_light_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("light_threshold", v)
     }
-    fn get_use_overscan(&self) -> PyResult<bool> {
+    pub fn get_use_overscan(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_overscan")?;
         x.extract()
     }
-    fn set_use_overscan(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_overscan(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_overscan", v)
     }
-    fn get_overscan_size(&self) -> PyResult<f32> {
+    pub fn get_overscan_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("overscan_size")?;
         x.extract()
     }
-    fn set_overscan_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_overscan_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("overscan_size", v)
     }
-    fn get_ray_tracing_options(&self) -> PyResult<RaytraceEEVEE<'py>> {
+    pub fn get_ray_tracing_options(&self) -> PyResult<RaytraceEEVEE<'py>> {
         let x = self.bound().getattr("ray_tracing_options")?;
         x.extract()
     }
-    fn get_use_raytracing(&self) -> PyResult<bool> {
+    pub fn get_use_raytracing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_raytracing")?;
         x.extract()
     }
-    fn set_use_raytracing(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_raytracing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_raytracing", v)
     }
-    fn get_shadow_resolution_scale(&self) -> PyResult<f32> {
+    pub fn get_shadow_resolution_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_resolution_scale")?;
         x.extract()
     }
-    fn set_shadow_resolution_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_resolution_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_resolution_scale", v)
     }
 }

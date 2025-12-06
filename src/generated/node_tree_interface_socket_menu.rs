@@ -47,18 +47,15 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketMenu<'py> {
 }
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketMenu<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketMenu<'py> {}
-impl<'py> IsNodeTreeInterfaceSocketMenu<'py> for NodeTreeInterfaceSocketMenu<'py> {}
 impl<'py> NodeTreeInterfaceSocketMenu<'py> {
-}
-pub trait IsNodeTreeInterfaceSocketMenu<'py>: IsNodeTreeInterfaceSocket<'py> {
-    fn get_default_value(&self) -> PyResult<DummyNullItems> {
+    pub fn get_default_value(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: DummyNullItems) -> PyResult<()> {
+    pub fn set_default_value(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
-    fn draw(
+    pub fn draw(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
@@ -72,7 +69,7 @@ pub trait IsNodeTreeInterfaceSocketMenu<'py>: IsNodeTreeInterfaceSocket<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn init_socket<T0, T1>(
+    pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,
@@ -93,7 +90,7 @@ pub trait IsNodeTreeInterfaceSocketMenu<'py>: IsNodeTreeInterfaceSocket<'py> {
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
-    fn from_socket<T0, T1>(
+    pub fn from_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,

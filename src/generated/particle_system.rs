@@ -383,307 +383,304 @@ impl<'py> IntoPyObject<'py> for ParticleSystem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsParticleSystem<'py> for ParticleSystem<'py> {}
 impl<'py> ParticleSystem<'py> {
-}
-pub trait IsParticleSystem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_settings(&self) -> PyResult<ParticleSettings<'py>> {
+    pub fn get_settings(&self) -> PyResult<ParticleSettings<'py>> {
         let x = self.bound().getattr("settings")?;
         x.extract()
     }
-    fn set_settings(&self, v: &ParticleSettings<'py>) -> PyResult<()> {
+    pub fn set_settings(&self, v: &ParticleSettings<'py>) -> PyResult<()> {
         self.bound().setattr("settings", v)
     }
-    fn get_particles(&self) -> PyResult<BpyPropCollection<'py, Particle<'py>>> {
+    pub fn get_particles(&self) -> PyResult<BpyPropCollection<'py, Particle<'py>>> {
         let x = self.bound().getattr("particles")?;
         x.extract()
     }
-    fn get_child_particles(&self) -> PyResult<BpyPropCollection<'py, ChildParticle<'py>>> {
+    pub fn get_child_particles(&self) -> PyResult<BpyPropCollection<'py, ChildParticle<'py>>> {
         let x = self.bound().getattr("child_particles")?;
         x.extract()
     }
-    fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
-    fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
-    fn get_child_seed(&self) -> PyResult<i64> {
+    pub fn get_child_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("child_seed")?;
         x.extract()
     }
-    fn set_child_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_child_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("child_seed", v)
     }
-    fn get_is_global_hair(&self) -> PyResult<bool> {
+    pub fn get_is_global_hair(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_global_hair")?;
         x.extract()
     }
-    fn get_use_hair_dynamics(&self) -> PyResult<bool> {
+    pub fn get_use_hair_dynamics(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_hair_dynamics")?;
         x.extract()
     }
-    fn set_use_hair_dynamics(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_hair_dynamics(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_hair_dynamics", v)
     }
-    fn get_cloth(&self) -> PyResult<ClothModifier<'py>> {
+    pub fn get_cloth(&self) -> PyResult<ClothModifier<'py>> {
         let x = self.bound().getattr("cloth")?;
         x.extract()
     }
-    fn get_reactor_target_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_reactor_target_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("reactor_target_object")?;
         x.extract()
     }
-    fn set_reactor_target_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_reactor_target_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("reactor_target_object", v)
     }
-    fn get_reactor_target_particle_system(&self) -> PyResult<i64> {
+    pub fn get_reactor_target_particle_system(&self) -> PyResult<i64> {
         let x = self.bound().getattr("reactor_target_particle_system")?;
         x.extract()
     }
-    fn set_reactor_target_particle_system(&self, v: i64) -> PyResult<()> {
+    pub fn set_reactor_target_particle_system(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("reactor_target_particle_system", v)
     }
-    fn get_use_keyed_timing(&self) -> PyResult<bool> {
+    pub fn get_use_keyed_timing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_keyed_timing")?;
         x.extract()
     }
-    fn set_use_keyed_timing(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_keyed_timing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_keyed_timing", v)
     }
-    fn get_targets(&self) -> PyResult<BpyPropCollection<'py, ParticleTarget<'py>>> {
+    pub fn get_targets(&self) -> PyResult<BpyPropCollection<'py, ParticleTarget<'py>>> {
         let x = self.bound().getattr("targets")?;
         x.extract()
     }
-    fn get_active_particle_target(&self) -> PyResult<ParticleTarget<'py>> {
+    pub fn get_active_particle_target(&self) -> PyResult<ParticleTarget<'py>> {
         let x = self.bound().getattr("active_particle_target")?;
         x.extract()
     }
-    fn get_active_particle_target_index(&self) -> PyResult<i64> {
+    pub fn get_active_particle_target_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_particle_target_index")?;
         x.extract()
     }
-    fn set_active_particle_target_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_particle_target_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_particle_target_index", v)
     }
-    fn get_vertex_group_density(&self) -> PyResult<String> {
+    pub fn get_vertex_group_density(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_density")?;
         x.extract()
     }
-    fn set_vertex_group_density(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_density(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_density", v)
     }
-    fn get_invert_vertex_group_density(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_density(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_density")?;
         x.extract()
     }
-    fn set_invert_vertex_group_density(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_density(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_density", v)
     }
-    fn get_vertex_group_velocity(&self) -> PyResult<String> {
+    pub fn get_vertex_group_velocity(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_velocity")?;
         x.extract()
     }
-    fn set_vertex_group_velocity(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_velocity(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_velocity", v)
     }
-    fn get_invert_vertex_group_velocity(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_velocity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_velocity")?;
         x.extract()
     }
-    fn set_invert_vertex_group_velocity(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_velocity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_velocity", v)
     }
-    fn get_vertex_group_length(&self) -> PyResult<String> {
+    pub fn get_vertex_group_length(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_length")?;
         x.extract()
     }
-    fn set_vertex_group_length(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_length(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_length", v)
     }
-    fn get_invert_vertex_group_length(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_length")?;
         x.extract()
     }
-    fn set_invert_vertex_group_length(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_length", v)
     }
-    fn get_vertex_group_clump(&self) -> PyResult<String> {
+    pub fn get_vertex_group_clump(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_clump")?;
         x.extract()
     }
-    fn set_vertex_group_clump(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_clump(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_clump", v)
     }
-    fn get_invert_vertex_group_clump(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_clump(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_clump")?;
         x.extract()
     }
-    fn set_invert_vertex_group_clump(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_clump(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_clump", v)
     }
-    fn get_vertex_group_kink(&self) -> PyResult<String> {
+    pub fn get_vertex_group_kink(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_kink")?;
         x.extract()
     }
-    fn set_vertex_group_kink(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_kink(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_kink", v)
     }
-    fn get_invert_vertex_group_kink(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_kink(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_kink")?;
         x.extract()
     }
-    fn set_invert_vertex_group_kink(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_kink(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_kink", v)
     }
-    fn get_vertex_group_roughness_1(&self) -> PyResult<String> {
+    pub fn get_vertex_group_roughness_1(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_roughness_1")?;
         x.extract()
     }
-    fn set_vertex_group_roughness_1(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_roughness_1(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_roughness_1", v)
     }
-    fn get_invert_vertex_group_roughness_1(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_roughness_1(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_roughness_1")?;
         x.extract()
     }
-    fn set_invert_vertex_group_roughness_1(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_roughness_1(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_roughness_1", v)
     }
-    fn get_vertex_group_roughness_2(&self) -> PyResult<String> {
+    pub fn get_vertex_group_roughness_2(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_roughness_2")?;
         x.extract()
     }
-    fn set_vertex_group_roughness_2(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_roughness_2(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_roughness_2", v)
     }
-    fn get_invert_vertex_group_roughness_2(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_roughness_2(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_roughness_2")?;
         x.extract()
     }
-    fn set_invert_vertex_group_roughness_2(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_roughness_2(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_roughness_2", v)
     }
-    fn get_vertex_group_roughness_end(&self) -> PyResult<String> {
+    pub fn get_vertex_group_roughness_end(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_roughness_end")?;
         x.extract()
     }
-    fn set_vertex_group_roughness_end(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_roughness_end(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_roughness_end", v)
     }
-    fn get_invert_vertex_group_roughness_end(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_roughness_end(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_roughness_end")?;
         x.extract()
     }
-    fn set_invert_vertex_group_roughness_end(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_roughness_end(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_roughness_end", v)
     }
-    fn get_vertex_group_size(&self) -> PyResult<String> {
+    pub fn get_vertex_group_size(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_size")?;
         x.extract()
     }
-    fn set_vertex_group_size(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_size(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_size", v)
     }
-    fn get_invert_vertex_group_size(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_size")?;
         x.extract()
     }
-    fn set_invert_vertex_group_size(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_size", v)
     }
-    fn get_vertex_group_tangent(&self) -> PyResult<String> {
+    pub fn get_vertex_group_tangent(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_tangent")?;
         x.extract()
     }
-    fn set_vertex_group_tangent(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_tangent(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_tangent", v)
     }
-    fn get_invert_vertex_group_tangent(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_tangent(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_tangent")?;
         x.extract()
     }
-    fn set_invert_vertex_group_tangent(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_tangent(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_tangent", v)
     }
-    fn get_vertex_group_rotation(&self) -> PyResult<String> {
+    pub fn get_vertex_group_rotation(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_rotation")?;
         x.extract()
     }
-    fn set_vertex_group_rotation(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_rotation(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_rotation", v)
     }
-    fn get_invert_vertex_group_rotation(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_rotation")?;
         x.extract()
     }
-    fn set_invert_vertex_group_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_rotation", v)
     }
-    fn get_vertex_group_field(&self) -> PyResult<String> {
+    pub fn get_vertex_group_field(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_field")?;
         x.extract()
     }
-    fn set_vertex_group_field(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_field(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_field", v)
     }
-    fn get_invert_vertex_group_field(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_field(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_field")?;
         x.extract()
     }
-    fn set_invert_vertex_group_field(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_field(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_field", v)
     }
-    fn get_vertex_group_twist(&self) -> PyResult<String> {
+    pub fn get_vertex_group_twist(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_twist")?;
         x.extract()
     }
-    fn set_vertex_group_twist(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_twist(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_twist", v)
     }
-    fn get_invert_vertex_group_twist(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group_twist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group_twist")?;
         x.extract()
     }
-    fn set_invert_vertex_group_twist(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group_twist(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group_twist", v)
     }
-    fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
+    pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
         x.extract()
     }
-    fn get_has_multiple_caches(&self) -> PyResult<bool> {
+    pub fn get_has_multiple_caches(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_multiple_caches")?;
         x.extract()
     }
-    fn get_parent(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_parent(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn set_parent(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_parent(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("parent", v)
     }
-    fn get_is_editable(&self) -> PyResult<bool> {
+    pub fn get_is_editable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editable")?;
         x.extract()
     }
-    fn get_is_edited(&self) -> PyResult<bool> {
+    pub fn get_is_edited(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_edited")?;
         x.extract()
     }
-    fn get_dt_frac(&self) -> PyResult<f32> {
+    pub fn get_dt_frac(&self) -> PyResult<f32> {
         let x = self.bound().getattr("dt_frac")?;
         x.extract()
     }
-    fn co_hair(
+    pub fn co_hair(
         &self,
         object: &Object<'py>,
         particle_no: Option<i64>,
@@ -704,7 +701,7 @@ pub trait IsParticleSystem<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("co_hair", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn uv_on_emitter(
+    pub fn uv_on_emitter(
         &self,
         modifier: &ParticleSystemModifier<'py>,
         particle: &Particle<'py>,
@@ -727,7 +724,7 @@ pub trait IsParticleSystem<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("uv_on_emitter", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn mcol_on_emitter(
+    pub fn mcol_on_emitter(
         &self,
         modifier: &ParticleSystemModifier<'py>,
         particle: &Particle<'py>,

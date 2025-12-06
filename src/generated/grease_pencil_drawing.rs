@@ -45,31 +45,28 @@ impl<'py> IntoPyObject<'py> for GreasePencilDrawing<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGreasePencilDrawing<'py> for GreasePencilDrawing<'py> {}
 impl<'py> GreasePencilDrawing<'py> {
-}
-pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<GreasePencilDrawingType> {
+    pub fn get_type(&self) -> PyResult<GreasePencilDrawingType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_user_count(&self) -> PyResult<i64> {
+    pub fn get_user_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("user_count")?;
         x.extract()
     }
-    fn get_curve_offsets(&self) -> PyResult<BpyPropCollection<'py, IntAttributeValue<'py>>> {
+    pub fn get_curve_offsets(&self) -> PyResult<BpyPropCollection<'py, IntAttributeValue<'py>>> {
         let x = self.bound().getattr("curve_offsets")?;
         x.extract()
     }
-    fn get_attributes(&self) -> PyResult<AttributeGroupGreasePencilDrawing<'py>> {
+    pub fn get_attributes(&self) -> PyResult<AttributeGroupGreasePencilDrawing<'py>> {
         let x = self.bound().getattr("attributes")?;
         x.extract()
     }
-    fn get_color_attributes(&self) -> PyResult<AttributeGroupGreasePencilDrawing<'py>> {
+    pub fn get_color_attributes(&self) -> PyResult<AttributeGroupGreasePencilDrawing<'py>> {
         let x = self.bound().getattr("color_attributes")?;
         x.extract()
     }
-    fn add_strokes(
+    pub fn add_strokes(
         &self,
         sizes: [i64; 1],
     ) -> PyResult<()>
@@ -81,7 +78,7 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add_strokes", args, None)?;
         Ok(())
     }
-    fn remove_strokes(
+    pub fn remove_strokes(
         &self,
         indices: Option<[i64; 1]>,
     ) -> PyResult<()>
@@ -96,7 +93,7 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove_strokes", args, Some(&kwargs))?;
         Ok(())
     }
-    fn resize_strokes(
+    pub fn resize_strokes(
         &self,
         sizes: [i64; 1],
         indices: Option<[i64; 1]>,
@@ -113,7 +110,7 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("resize_strokes", args, Some(&kwargs))?;
         Ok(())
     }
-    fn reorder_strokes(
+    pub fn reorder_strokes(
         &self,
         new_indices: [i64; 1],
     ) -> PyResult<()>
@@ -125,7 +122,7 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("reorder_strokes", args, None)?;
         Ok(())
     }
-    fn set_types(
+    pub fn set_types(
         &self,
         type_: Option<CurvesTypeItems>,
         indices: Option<[i64; 1]>,
@@ -144,7 +141,7 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("set_types", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag_positions_changed(
+    pub fn tag_positions_changed(
         &self,
     ) -> PyResult<()>
     {
@@ -154,7 +151,7 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("tag_positions_changed", args, None)?;
         Ok(())
     }
-    fn vertex_group_assign(
+    pub fn vertex_group_assign(
         &self,
         vgroup_name: &str,
         indices_ptr: [i64; 1],
@@ -170,7 +167,7 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("vertex_group_assign", args, None)?;
         Ok(())
     }
-    fn vertex_group_remove(
+    pub fn vertex_group_remove(
         &self,
         vgroup_name: &str,
         indices_ptr: [i64; 1],
@@ -184,7 +181,7 @@ pub trait IsGreasePencilDrawing<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("vertex_group_remove", args, None)?;
         Ok(())
     }
-    fn set_vertex_weights(
+    pub fn set_vertex_weights(
         &self,
         vertex_group_name: &str,
         indices: [i64; 1],

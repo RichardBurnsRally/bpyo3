@@ -134,36 +134,33 @@ impl<'py> IntoPyObject<'py> for LatticePoint<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLatticePoint<'py> for LatticePoint<'py> {}
 impl<'py> LatticePoint<'py> {
-}
-pub trait IsLatticePoint<'py>: BpyStruct<'py> {
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_co(&self) -> PyResult<[f32; 3]> {
+    pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn get_co_deform(&self) -> PyResult<[f32; 3]> {
+    pub fn get_co_deform(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co_deform")?;
         x.extract()
     }
-    fn set_co_deform(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_co_deform(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co_deform", v)
     }
-    fn get_weight_softbody(&self) -> PyResult<f32> {
+    pub fn get_weight_softbody(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_softbody")?;
         x.extract()
     }
-    fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_softbody", v)
     }
-    fn get_groups(&self) -> PyResult<BpyPropCollection<'py, VertexGroupElement<'py>>> {
+    pub fn get_groups(&self) -> PyResult<BpyPropCollection<'py, VertexGroupElement<'py>>> {
         let x = self.bound().getattr("groups")?;
         x.extract()
     }

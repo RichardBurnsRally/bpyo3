@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for CacheObjectPaths<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCacheObjectPaths<'py> for CacheObjectPaths<'py> {}
 impl<'py> CacheObjectPaths<'py> {
-}
-pub trait IsCacheObjectPaths<'py>: BpyStruct<'py> {
 }

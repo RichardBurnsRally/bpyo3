@@ -103,33 +103,30 @@ impl<'py> IntoPyObject<'py> for GreasePencilFrame<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGreasePencilFrame<'py> for GreasePencilFrame<'py> {}
 impl<'py> GreasePencilFrame<'py> {
-}
-pub trait IsGreasePencilFrame<'py>: BpyStruct<'py> {
-    fn get_drawing(&self) -> PyResult<Option<GreasePencilDrawing<'py>>> {
+    pub fn get_drawing(&self) -> PyResult<Option<GreasePencilDrawing<'py>>> {
         let x = self.bound().getattr("drawing")?;
         x.extract()
     }
-    fn set_drawing(&self, v: Option<&GreasePencilDrawing<'py>>) -> PyResult<()> {
+    pub fn set_drawing(&self, v: Option<&GreasePencilDrawing<'py>>) -> PyResult<()> {
         self.bound().setattr("drawing", v)
     }
-    fn get_frame_number(&self) -> PyResult<i64> {
+    pub fn get_frame_number(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_number")?;
         x.extract()
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_keyframe_type(&self) -> PyResult<GreasePencilFrameKeyframeType> {
+    pub fn get_keyframe_type(&self) -> PyResult<GreasePencilFrameKeyframeType> {
         let x = self.bound().getattr("keyframe_type")?;
         x.extract()
     }
-    fn set_keyframe_type(&self, v: GreasePencilFrameKeyframeType) -> PyResult<()> {
+    pub fn set_keyframe_type(&self, v: GreasePencilFrameKeyframeType) -> PyResult<()> {
         self.bound().setattr("keyframe_type", v)
     }
 }

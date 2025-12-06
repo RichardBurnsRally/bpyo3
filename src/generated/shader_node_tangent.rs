@@ -48,29 +48,26 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTangent<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTangent<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTangent<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTangent<'py> {}
-impl<'py> IsShaderNodeTangent<'py> for ShaderNodeTangent<'py> {}
 impl<'py> ShaderNodeTangent<'py> {
-}
-pub trait IsShaderNodeTangent<'py>: IsShaderNode<'py> {
-    fn get_direction_type(&self) -> PyResult<ShaderNodeTangentDirectionType> {
+    pub fn get_direction_type(&self) -> PyResult<ShaderNodeTangentDirectionType> {
         let x = self.bound().getattr("direction_type")?;
         x.extract()
     }
-    fn set_direction_type(&self, v: ShaderNodeTangentDirectionType) -> PyResult<()> {
+    pub fn set_direction_type(&self, v: ShaderNodeTangentDirectionType) -> PyResult<()> {
         self.bound().setattr("direction_type", v)
     }
-    fn get_axis(&self) -> PyResult<ShaderNodeTangentAxis> {
+    pub fn get_axis(&self) -> PyResult<ShaderNodeTangentAxis> {
         let x = self.bound().getattr("axis")?;
         x.extract()
     }
-    fn set_axis(&self, v: ShaderNodeTangentAxis) -> PyResult<()> {
+    pub fn set_axis(&self, v: ShaderNodeTangentAxis) -> PyResult<()> {
         self.bound().setattr("axis", v)
     }
-    fn get_uv_map(&self) -> PyResult<String> {
+    pub fn get_uv_map(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_map")?;
         x.extract()
     }
-    fn set_uv_map(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_map", v)
     }
 }

@@ -131,52 +131,49 @@ impl<'py> IntoPyObject<'py> for MovieTrackingObject<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingObject<'py> for MovieTrackingObject<'py> {}
 impl<'py> MovieTrackingObject<'py> {
-}
-pub trait IsMovieTrackingObject<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_is_camera(&self) -> PyResult<bool> {
+    pub fn get_is_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_camera")?;
         x.extract()
     }
-    fn get_tracks(&self) -> PyResult<MovieTrackingObjectTracks<'py>> {
+    pub fn get_tracks(&self) -> PyResult<MovieTrackingObjectTracks<'py>> {
         let x = self.bound().getattr("tracks")?;
         x.extract()
     }
-    fn get_plane_tracks(&self) -> PyResult<MovieTrackingObjectPlaneTracks<'py>> {
+    pub fn get_plane_tracks(&self) -> PyResult<MovieTrackingObjectPlaneTracks<'py>> {
         let x = self.bound().getattr("plane_tracks")?;
         x.extract()
     }
-    fn get_reconstruction(&self) -> PyResult<MovieTrackingReconstruction<'py>> {
+    pub fn get_reconstruction(&self) -> PyResult<MovieTrackingReconstruction<'py>> {
         let x = self.bound().getattr("reconstruction")?;
         x.extract()
     }
-    fn get_scale(&self) -> PyResult<f32> {
+    pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_keyframe_a(&self) -> PyResult<i64> {
+    pub fn get_keyframe_a(&self) -> PyResult<i64> {
         let x = self.bound().getattr("keyframe_a")?;
         x.extract()
     }
-    fn set_keyframe_a(&self, v: i64) -> PyResult<()> {
+    pub fn set_keyframe_a(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("keyframe_a", v)
     }
-    fn get_keyframe_b(&self) -> PyResult<i64> {
+    pub fn get_keyframe_b(&self) -> PyResult<i64> {
         let x = self.bound().getattr("keyframe_b")?;
         x.extract()
     }
-    fn set_keyframe_b(&self, v: i64) -> PyResult<()> {
+    pub fn set_keyframe_b(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("keyframe_b", v)
     }
 }

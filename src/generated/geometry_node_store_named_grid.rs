@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeStoreNamedGrid<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeStoreNamedGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeStoreNamedGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeStoreNamedGrid<'py> {}
-impl<'py> IsGeometryNodeStoreNamedGrid<'py> for GeometryNodeStoreNamedGrid<'py> {}
 impl<'py> GeometryNodeStoreNamedGrid<'py> {
-}
-pub trait IsGeometryNodeStoreNamedGrid<'py>: IsGeometryNode<'py> {
-    fn get_data_type(&self) -> PyResult<VolumeGridDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<VolumeGridDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: VolumeGridDataTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: VolumeGridDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

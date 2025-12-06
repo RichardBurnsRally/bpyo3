@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSwitch<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSwitch<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSwitch<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSwitch<'py> {}
-impl<'py> IsGeometryNodeSwitch<'py> for GeometryNodeSwitch<'py> {}
 impl<'py> GeometryNodeSwitch<'py> {
-}
-pub trait IsGeometryNodeSwitch<'py>: IsGeometryNode<'py> {
-    fn get_input_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_input_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("input_type")?;
         x.extract()
     }
-    fn set_input_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_input_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("input_type", v)
     }
 }

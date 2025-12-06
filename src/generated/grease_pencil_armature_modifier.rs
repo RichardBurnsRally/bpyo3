@@ -46,57 +46,54 @@ impl<'py> IntoPyObject<'py> for GreasePencilArmatureModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for GreasePencilArmatureModifier<'py> {}
-impl<'py> IsGreasePencilArmatureModifier<'py> for GreasePencilArmatureModifier<'py> {}
 impl<'py> GreasePencilArmatureModifier<'py> {
-}
-pub trait IsGreasePencilArmatureModifier<'py>: IsModifier<'py> {
-    fn get_vertex_group_name(&self) -> PyResult<String> {
+    pub fn get_vertex_group_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_name")?;
         x.extract()
     }
-    fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_name", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_open_influence_panel(&self) -> PyResult<bool> {
+    pub fn get_open_influence_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_influence_panel")?;
         x.extract()
     }
-    fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_influence_panel", v)
     }
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_use_bone_envelopes(&self) -> PyResult<bool> {
+    pub fn get_use_bone_envelopes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bone_envelopes")?;
         x.extract()
     }
-    fn set_use_bone_envelopes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bone_envelopes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bone_envelopes", v)
     }
-    fn get_use_vertex_groups(&self) -> PyResult<bool> {
+    pub fn get_use_vertex_groups(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_vertex_groups")?;
         x.extract()
     }
-    fn set_use_vertex_groups(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_vertex_groups(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_vertex_groups", v)
     }
-    fn get_use_deform_preserve_volume(&self) -> PyResult<bool> {
+    pub fn get_use_deform_preserve_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deform_preserve_volume")?;
         x.extract()
     }
-    fn set_use_deform_preserve_volume(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_deform_preserve_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deform_preserve_volume", v)
     }
 }

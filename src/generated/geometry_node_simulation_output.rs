@@ -48,26 +48,23 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSimulationOutput<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSimulationOutput<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSimulationOutput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSimulationOutput<'py> {}
-impl<'py> IsGeometryNodeSimulationOutput<'py> for GeometryNodeSimulationOutput<'py> {}
 impl<'py> GeometryNodeSimulationOutput<'py> {
-}
-pub trait IsGeometryNodeSimulationOutput<'py>: IsGeometryNode<'py> {
-    fn get_state_items(&self) -> PyResult<NodeGeometrySimulationOutputItems<'py>> {
+    pub fn get_state_items(&self) -> PyResult<NodeGeometrySimulationOutputItems<'py>> {
         let x = self.bound().getattr("state_items")?;
         x.extract()
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active_item(&self) -> PyResult<Option<SimulationStateItem<'py>>> {
+    pub fn get_active_item(&self) -> PyResult<Option<SimulationStateItem<'py>>> {
         let x = self.bound().getattr("active_item")?;
         x.extract()
     }
-    fn set_active_item(&self, v: Option<&SimulationStateItem<'py>>) -> PyResult<()> {
+    pub fn set_active_item(&self, v: Option<&SimulationStateItem<'py>>) -> PyResult<()> {
         self.bound().setattr("active_item", v)
     }
 }

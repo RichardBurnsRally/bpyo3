@@ -47,62 +47,59 @@ impl<'py> IntoPyObject<'py> for WipeStrip<'py> {
 }
 impl<'py> IsEffectStrip<'py> for WipeStrip<'py> {}
 impl<'py> IsStrip<'py> for WipeStrip<'py> {}
-impl<'py> IsWipeStrip<'py> for WipeStrip<'py> {}
 impl<'py> WipeStrip<'py> {
-}
-pub trait IsWipeStrip<'py>: IsEffectStrip<'py> {
-    fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
-    fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
+    pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    fn set_input_1<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_1", v)
     }
-    fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
+    pub fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_2")?;
         x.extract()
     }
-    fn set_input_2<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_2<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_2", v)
     }
-    fn get_blur_width(&self) -> PyResult<f32> {
+    pub fn get_blur_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blur_width")?;
         x.extract()
     }
-    fn set_blur_width(&self, v: f32) -> PyResult<()> {
+    pub fn set_blur_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blur_width", v)
     }
-    fn get_angle(&self) -> PyResult<f32> {
+    pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
-    fn set_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
-    fn get_direction(&self) -> PyResult<WipeStripDirection> {
+    pub fn get_direction(&self) -> PyResult<WipeStripDirection> {
         let x = self.bound().getattr("direction")?;
         x.extract()
     }
-    fn set_direction(&self, v: WipeStripDirection) -> PyResult<()> {
+    pub fn set_direction(&self, v: WipeStripDirection) -> PyResult<()> {
         self.bound().setattr("direction", v)
     }
-    fn get_transition_type(&self) -> PyResult<WipeStripTransitionType> {
+    pub fn get_transition_type(&self) -> PyResult<WipeStripTransitionType> {
         let x = self.bound().getattr("transition_type")?;
         x.extract()
     }
-    fn set_transition_type(&self, v: WipeStripTransitionType) -> PyResult<()> {
+    pub fn set_transition_type(&self, v: WipeStripTransitionType) -> PyResult<()> {
         self.bound().setattr("transition_type", v)
     }
 }

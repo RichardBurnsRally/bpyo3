@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeSocketIntUnsigned<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketIntUnsigned<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketIntUnsigned<'py> {}
-impl<'py> IsNodeSocketIntUnsigned<'py> for NodeSocketIntUnsigned<'py> {}
 impl<'py> NodeSocketIntUnsigned<'py> {
-}
-pub trait IsNodeSocketIntUnsigned<'py>: IsNodeSocketStandard<'py> {
-    fn get_default_value(&self) -> PyResult<i64> {
+    pub fn get_default_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_value(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
 }

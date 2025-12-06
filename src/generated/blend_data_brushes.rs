@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataBrushes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataBrushes<'py> for BlendDataBrushes<'py> {}
 impl<'py> BlendDataBrushes<'py> {
-}
-pub trait IsBlendDataBrushes<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         mode: Option<ObjectModeItems>,
@@ -66,7 +63,7 @@ pub trait IsBlendDataBrushes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         brush: &Brush<'py>,
         do_unlink: Option<bool>,
@@ -91,7 +88,7 @@ pub trait IsBlendDataBrushes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>
@@ -103,7 +100,7 @@ pub trait IsBlendDataBrushes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
-    fn create_gpencil_data(
+    pub fn create_gpencil_data(
         &self,
         brush: &Brush<'py>,
     ) -> PyResult<()>

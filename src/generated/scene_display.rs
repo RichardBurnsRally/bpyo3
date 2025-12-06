@@ -45,67 +45,64 @@ impl<'py> IntoPyObject<'py> for SceneDisplay<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSceneDisplay<'py> for SceneDisplay<'py> {}
 impl<'py> SceneDisplay<'py> {
-}
-pub trait IsSceneDisplay<'py>: BpyStruct<'py> {
-    fn get_light_direction(&self) -> PyResult<[f32; 3]> {
+    pub fn get_light_direction(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("light_direction")?;
         x.extract()
     }
-    fn set_light_direction(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_light_direction(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("light_direction", v)
     }
-    fn get_shadow_shift(&self) -> PyResult<f32> {
+    pub fn get_shadow_shift(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_shift")?;
         x.extract()
     }
-    fn set_shadow_shift(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_shift(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_shift", v)
     }
-    fn get_shadow_focus(&self) -> PyResult<f32> {
+    pub fn get_shadow_focus(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_focus")?;
         x.extract()
     }
-    fn set_shadow_focus(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_focus(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_focus", v)
     }
-    fn get_matcap_ssao_distance(&self) -> PyResult<f32> {
+    pub fn get_matcap_ssao_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("matcap_ssao_distance")?;
         x.extract()
     }
-    fn set_matcap_ssao_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_matcap_ssao_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("matcap_ssao_distance", v)
     }
-    fn get_matcap_ssao_attenuation(&self) -> PyResult<f32> {
+    pub fn get_matcap_ssao_attenuation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("matcap_ssao_attenuation")?;
         x.extract()
     }
-    fn set_matcap_ssao_attenuation(&self, v: f32) -> PyResult<()> {
+    pub fn set_matcap_ssao_attenuation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("matcap_ssao_attenuation", v)
     }
-    fn get_matcap_ssao_samples(&self) -> PyResult<i64> {
+    pub fn get_matcap_ssao_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("matcap_ssao_samples")?;
         x.extract()
     }
-    fn set_matcap_ssao_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_matcap_ssao_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("matcap_ssao_samples", v)
     }
-    fn get_render_aa(&self) -> PyResult<SceneDisplayRenderAa> {
+    pub fn get_render_aa(&self) -> PyResult<SceneDisplayRenderAa> {
         let x = self.bound().getattr("render_aa")?;
         x.extract()
     }
-    fn set_render_aa(&self, v: SceneDisplayRenderAa) -> PyResult<()> {
+    pub fn set_render_aa(&self, v: SceneDisplayRenderAa) -> PyResult<()> {
         self.bound().setattr("render_aa", v)
     }
-    fn get_viewport_aa(&self) -> PyResult<SceneDisplayViewportAa> {
+    pub fn get_viewport_aa(&self) -> PyResult<SceneDisplayViewportAa> {
         let x = self.bound().getattr("viewport_aa")?;
         x.extract()
     }
-    fn set_viewport_aa(&self, v: SceneDisplayViewportAa) -> PyResult<()> {
+    pub fn set_viewport_aa(&self, v: SceneDisplayViewportAa) -> PyResult<()> {
         self.bound().setattr("viewport_aa", v)
     }
-    fn get_shading(&self) -> PyResult<View3DShading<'py>> {
+    pub fn get_shading(&self) -> PyResult<View3DShading<'py>> {
         let x = self.bound().getattr("shading")?;
         x.extract()
     }

@@ -173,75 +173,72 @@ impl<'py> IntoPyObject<'py> for ActionGroup<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionGroup<'py> for ActionGroup<'py> {}
 impl<'py> ActionGroup<'py> {
-}
-pub trait IsActionGroup<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_channels(&self) -> PyResult<BpyPropCollection<'py, FCurve<'py>>> {
+    pub fn get_channels(&self) -> PyResult<BpyPropCollection<'py, FCurve<'py>>> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_lock(&self) -> PyResult<bool> {
+    pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
-    fn set_lock(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
-    fn get_mute(&self) -> PyResult<bool> {
+    pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
-    fn set_mute(&self, v: bool) -> PyResult<()> {
+    pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
-    fn get_show_expanded(&self) -> PyResult<bool> {
+    pub fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
-    fn set_show_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
-    fn get_show_expanded_graph(&self) -> PyResult<bool> {
+    pub fn get_show_expanded_graph(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded_graph")?;
         x.extract()
     }
-    fn set_show_expanded_graph(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_expanded_graph(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded_graph", v)
     }
-    fn get_use_pin(&self) -> PyResult<bool> {
+    pub fn get_use_pin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pin")?;
         x.extract()
     }
-    fn set_use_pin(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pin", v)
     }
-    fn get_color_set(&self) -> PyResult<ColorSetsItems> {
+    pub fn get_color_set(&self) -> PyResult<ColorSetsItems> {
         let x = self.bound().getattr("color_set")?;
         x.extract()
     }
-    fn set_color_set(&self, v: ColorSetsItems) -> PyResult<()> {
+    pub fn set_color_set(&self, v: ColorSetsItems) -> PyResult<()> {
         self.bound().setattr("color_set", v)
     }
-    fn get_is_custom_color_set(&self) -> PyResult<bool> {
+    pub fn get_is_custom_color_set(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_custom_color_set")?;
         x.extract()
     }
-    fn get_colors(&self) -> PyResult<ThemeBoneColorSet<'py>> {
+    pub fn get_colors(&self) -> PyResult<ThemeBoneColorSet<'py>> {
         let x = self.bound().getattr("colors")?;
         x.extract()
     }

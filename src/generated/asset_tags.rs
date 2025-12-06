@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for AssetTags<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAssetTags<'py> for AssetTags<'py> {}
 impl<'py> AssetTags<'py> {
-}
-pub trait IsAssetTags<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         skip_if_exists: Option<bool>,
@@ -66,7 +63,7 @@ pub trait IsAssetTags<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         tag: &AssetTag<'py>,
     ) -> PyResult<()>

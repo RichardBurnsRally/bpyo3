@@ -96,15 +96,12 @@ impl<'py> IntoPyObject<'py> for ByteIntAttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsByteIntAttributeValue<'py> for ByteIntAttributeValue<'py> {}
 impl<'py> ByteIntAttributeValue<'py> {
-}
-pub trait IsByteIntAttributeValue<'py>: BpyStruct<'py> {
-    fn get_value(&self) -> PyResult<i64> {
+    pub fn get_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_value(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

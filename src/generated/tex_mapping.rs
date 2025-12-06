@@ -45,92 +45,89 @@ impl<'py> IntoPyObject<'py> for TexMapping<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTexMapping<'py> for TexMapping<'py> {}
 impl<'py> TexMapping<'py> {
-}
-pub trait IsTexMapping<'py>: BpyStruct<'py> {
-    fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
+    pub fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
         let x = self.bound().getattr("vector_type")?;
         x.extract()
     }
-    fn set_vector_type(&self, v: MappingTypeItems) -> PyResult<()> {
+    pub fn set_vector_type(&self, v: MappingTypeItems) -> PyResult<()> {
         self.bound().setattr("vector_type", v)
     }
-    fn get_translation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_translation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("translation")?;
         x.extract()
     }
-    fn set_translation(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_translation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("translation", v)
     }
-    fn get_rotation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_rotation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_scale(&self) -> PyResult<[f32; 3]> {
+    pub fn get_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_min(&self) -> PyResult<[f32; 3]> {
+    pub fn get_min(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("min")?;
         x.extract()
     }
-    fn set_min(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_min(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("min", v)
     }
-    fn get_max(&self) -> PyResult<[f32; 3]> {
+    pub fn get_max(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("max")?;
         x.extract()
     }
-    fn set_max(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_max(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("max", v)
     }
-    fn get_use_min(&self) -> PyResult<bool> {
+    pub fn get_use_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_min")?;
         x.extract()
     }
-    fn set_use_min(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_min", v)
     }
-    fn get_use_max(&self) -> PyResult<bool> {
+    pub fn get_use_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_max")?;
         x.extract()
     }
-    fn set_use_max(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_max", v)
     }
-    fn get_mapping_x(&self) -> PyResult<TexMappingMappingX> {
+    pub fn get_mapping_x(&self) -> PyResult<TexMappingMappingX> {
         let x = self.bound().getattr("mapping_x")?;
         x.extract()
     }
-    fn set_mapping_x(&self, v: TexMappingMappingX) -> PyResult<()> {
+    pub fn set_mapping_x(&self, v: TexMappingMappingX) -> PyResult<()> {
         self.bound().setattr("mapping_x", v)
     }
-    fn get_mapping_y(&self) -> PyResult<TexMappingMappingY> {
+    pub fn get_mapping_y(&self) -> PyResult<TexMappingMappingY> {
         let x = self.bound().getattr("mapping_y")?;
         x.extract()
     }
-    fn set_mapping_y(&self, v: TexMappingMappingY) -> PyResult<()> {
+    pub fn set_mapping_y(&self, v: TexMappingMappingY) -> PyResult<()> {
         self.bound().setattr("mapping_y", v)
     }
-    fn get_mapping_z(&self) -> PyResult<TexMappingMappingZ> {
+    pub fn get_mapping_z(&self) -> PyResult<TexMappingMappingZ> {
         let x = self.bound().getattr("mapping_z")?;
         x.extract()
     }
-    fn set_mapping_z(&self, v: TexMappingMappingZ) -> PyResult<()> {
+    pub fn set_mapping_z(&self, v: TexMappingMappingZ) -> PyResult<()> {
         self.bound().setattr("mapping_z", v)
     }
-    fn get_mapping(&self) -> PyResult<TexMappingMapping> {
+    pub fn get_mapping(&self) -> PyResult<TexMappingMapping> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
-    fn set_mapping(&self, v: TexMappingMapping) -> PyResult<()> {
+    pub fn set_mapping(&self, v: TexMappingMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
 }

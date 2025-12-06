@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeGetNamedGrid<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeGetNamedGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGetNamedGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGetNamedGrid<'py> {}
-impl<'py> IsGeometryNodeGetNamedGrid<'py> for GeometryNodeGetNamedGrid<'py> {}
 impl<'py> GeometryNodeGetNamedGrid<'py> {
-}
-pub trait IsGeometryNodeGetNamedGrid<'py>: IsGeometryNode<'py> {
-    fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

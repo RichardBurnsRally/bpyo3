@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for ThemeProperties<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeProperties<'py> for ThemeProperties<'py> {}
 impl<'py> ThemeProperties<'py> {
-}
-pub trait IsThemeProperties<'py>: BpyStruct<'py> {
-    fn get_match(&self) -> PyResult<[f32; 3]> {
+    pub fn get_match(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("match")?;
         x.extract()
     }
-    fn set_match(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_match(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("match", v)
     }
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }

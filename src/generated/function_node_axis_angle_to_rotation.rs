@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for FunctionNodeAxisAngleToRotation<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAxisAngleToRotation<'py> {}
-impl<'py> IsFunctionNodeAxisAngleToRotation<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> FunctionNodeAxisAngleToRotation<'py> {
-}
-pub trait IsFunctionNodeAxisAngleToRotation<'py>: IsFunctionNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeAxisAngleToRotationInputNodeSocketVector {

@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for MeshSequenceCacheModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for MeshSequenceCacheModifier<'py> {}
-impl<'py> IsMeshSequenceCacheModifier<'py> for MeshSequenceCacheModifier<'py> {}
 impl<'py> MeshSequenceCacheModifier<'py> {
-}
-pub trait IsMeshSequenceCacheModifier<'py>: IsModifier<'py> {
-    fn get_cache_file(&self) -> PyResult<Option<CacheFile<'py>>> {
+    pub fn get_cache_file(&self) -> PyResult<Option<CacheFile<'py>>> {
         let x = self.bound().getattr("cache_file")?;
         x.extract()
     }
-    fn set_cache_file(&self, v: Option<&CacheFile<'py>>) -> PyResult<()> {
+    pub fn set_cache_file(&self, v: Option<&CacheFile<'py>>) -> PyResult<()> {
         self.bound().setattr("cache_file", v)
     }
-    fn get_object_path(&self) -> PyResult<String> {
+    pub fn get_object_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("object_path")?;
         x.extract()
     }
-    fn set_object_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_object_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("object_path", v)
     }
-    fn get_read_data(&self) -> PyResult<HashSet<MeshSequenceCacheModifierReadData>> {
+    pub fn get_read_data(&self) -> PyResult<HashSet<MeshSequenceCacheModifierReadData>> {
         let x = self.bound().getattr("read_data")?;
         x.extract()
     }
-    fn set_read_data(&self, v: HashSet<MeshSequenceCacheModifierReadData>) -> PyResult<()> {
+    pub fn set_read_data(&self, v: HashSet<MeshSequenceCacheModifierReadData>) -> PyResult<()> {
         self.bound().setattr("read_data", v)
     }
-    fn get_use_vertex_interpolation(&self) -> PyResult<bool> {
+    pub fn get_use_vertex_interpolation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_vertex_interpolation")?;
         x.extract()
     }
-    fn set_use_vertex_interpolation(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_vertex_interpolation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_vertex_interpolation", v)
     }
-    fn get_velocity_scale(&self) -> PyResult<f32> {
+    pub fn get_velocity_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_scale")?;
         x.extract()
     }
-    fn set_velocity_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_velocity_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_scale", v)
     }
 }

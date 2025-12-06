@@ -46,50 +46,47 @@ impl<'py> IntoPyObject<'py> for CyclesVisibilitySettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesVisibilitySettings<'py> {}
-impl<'py> IsCyclesVisibilitySettings<'py> for CyclesVisibilitySettings<'py> {}
 impl<'py> CyclesVisibilitySettings<'py> {
-}
-pub trait IsCyclesVisibilitySettings<'py>: IsPropertyGroup<'py> {
-    fn get_camera(&self) -> PyResult<bool> {
+    pub fn get_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("camera")?;
         x.extract()
     }
-    fn set_camera(&self, v: bool) -> PyResult<()> {
+    pub fn set_camera(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("camera", v)
     }
-    fn get_diffuse(&self) -> PyResult<bool> {
+    pub fn get_diffuse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("diffuse")?;
         x.extract()
     }
-    fn set_diffuse(&self, v: bool) -> PyResult<()> {
+    pub fn set_diffuse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("diffuse", v)
     }
-    fn get_glossy(&self) -> PyResult<bool> {
+    pub fn get_glossy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("glossy")?;
         x.extract()
     }
-    fn set_glossy(&self, v: bool) -> PyResult<()> {
+    pub fn set_glossy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("glossy", v)
     }
-    fn get_transmission(&self) -> PyResult<bool> {
+    pub fn get_transmission(&self) -> PyResult<bool> {
         let x = self.bound().getattr("transmission")?;
         x.extract()
     }
-    fn set_transmission(&self, v: bool) -> PyResult<()> {
+    pub fn set_transmission(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("transmission", v)
     }
-    fn get_shadow(&self) -> PyResult<bool> {
+    pub fn get_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("shadow")?;
         x.extract()
     }
-    fn set_shadow(&self, v: bool) -> PyResult<()> {
+    pub fn set_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("shadow", v)
     }
-    fn get_scatter(&self) -> PyResult<bool> {
+    pub fn get_scatter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("scatter")?;
         x.extract()
     }
-    fn set_scatter(&self, v: bool) -> PyResult<()> {
+    pub fn set_scatter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("scatter", v)
     }
 }

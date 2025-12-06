@@ -46,50 +46,47 @@ impl<'py> IntoPyObject<'py> for MaskModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for MaskModifier<'py> {}
-impl<'py> IsMaskModifier<'py> for MaskModifier<'py> {}
 impl<'py> MaskModifier<'py> {
-}
-pub trait IsMaskModifier<'py>: IsModifier<'py> {
-    fn get_mode(&self) -> PyResult<MaskModifierMode> {
+    pub fn get_mode(&self) -> PyResult<MaskModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: MaskModifierMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: MaskModifierMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_armature(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_armature(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("armature")?;
         x.extract()
     }
-    fn set_armature(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_armature(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("armature", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_use_smooth(&self) -> PyResult<bool> {
+    pub fn get_use_smooth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth")?;
         x.extract()
     }
-    fn set_use_smooth(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smooth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth", v)
     }
-    fn get_threshold(&self) -> PyResult<f32> {
+    pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
-    fn set_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
 }

@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeFresnel<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeFresnel<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeFresnel<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeFresnel<'py> {}
-impl<'py> IsShaderNodeFresnel<'py> for ShaderNodeFresnel<'py> {}
 impl<'py> ShaderNodeFresnel<'py> {
-}
-pub trait IsShaderNodeFresnel<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeFresnelInputNodeSocketFloat {

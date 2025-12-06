@@ -46,71 +46,68 @@ impl<'py> IntoPyObject<'py> for RemeshModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for RemeshModifier<'py> {}
-impl<'py> IsRemeshModifier<'py> for RemeshModifier<'py> {}
 impl<'py> RemeshModifier<'py> {
-}
-pub trait IsRemeshModifier<'py>: IsModifier<'py> {
-    fn get_mode(&self) -> PyResult<RemeshModifierMode> {
+    pub fn get_mode(&self) -> PyResult<RemeshModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: RemeshModifierMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: RemeshModifierMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_scale(&self) -> PyResult<f32> {
+    pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_threshold(&self) -> PyResult<f32> {
+    pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
-    fn set_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
-    fn get_octree_depth(&self) -> PyResult<i64> {
+    pub fn get_octree_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("octree_depth")?;
         x.extract()
     }
-    fn set_octree_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_octree_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("octree_depth", v)
     }
-    fn get_sharpness(&self) -> PyResult<f32> {
+    pub fn get_sharpness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sharpness")?;
         x.extract()
     }
-    fn set_sharpness(&self, v: f32) -> PyResult<()> {
+    pub fn set_sharpness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sharpness", v)
     }
-    fn get_voxel_size(&self) -> PyResult<f32> {
+    pub fn get_voxel_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("voxel_size")?;
         x.extract()
     }
-    fn set_voxel_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_voxel_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("voxel_size", v)
     }
-    fn get_adaptivity(&self) -> PyResult<f32> {
+    pub fn get_adaptivity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("adaptivity")?;
         x.extract()
     }
-    fn set_adaptivity(&self, v: f32) -> PyResult<()> {
+    pub fn set_adaptivity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("adaptivity", v)
     }
-    fn get_use_remove_disconnected(&self) -> PyResult<bool> {
+    pub fn get_use_remove_disconnected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_remove_disconnected")?;
         x.extract()
     }
-    fn set_use_remove_disconnected(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_remove_disconnected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_remove_disconnected", v)
     }
-    fn get_use_smooth_shade(&self) -> PyResult<bool> {
+    pub fn get_use_smooth_shade(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth_shade")?;
         x.extract()
     }
-    fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth_shade", v)
     }
 }

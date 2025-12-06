@@ -77,15 +77,12 @@ impl<'py> IntoPyObject<'py> for Annotation<'py> {
     }
 }
 impl<'py> IsID<'py> for Annotation<'py> {}
-impl<'py> IsAnnotation<'py> for Annotation<'py> {}
 impl<'py> Annotation<'py> {
-}
-pub trait IsAnnotation<'py>: IsID<'py> {
-    fn get_layers(&self) -> PyResult<AnnotationLayers<'py>> {
+    pub fn get_layers(&self) -> PyResult<AnnotationLayers<'py>> {
         let x = self.bound().getattr("layers")?;
         x.extract()
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }

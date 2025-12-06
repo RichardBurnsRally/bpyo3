@@ -112,22 +112,19 @@ impl<'py> IntoPyObject<'py> for MotionPathVert<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMotionPathVert<'py> for MotionPathVert<'py> {}
 impl<'py> MotionPathVert<'py> {
-}
-pub trait IsMotionPathVert<'py>: BpyStruct<'py> {
-    fn get_co(&self) -> PyResult<[f32; 3]> {
+    pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
 }

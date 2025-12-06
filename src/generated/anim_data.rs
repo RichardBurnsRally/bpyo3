@@ -45,107 +45,104 @@ impl<'py> IntoPyObject<'py> for AnimData<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnimData<'py> for AnimData<'py> {}
 impl<'py> AnimData<'py> {
-}
-pub trait IsAnimData<'py>: BpyStruct<'py> {
-    fn get_nla_tracks(&self) -> PyResult<NlaTracks<'py>> {
+    pub fn get_nla_tracks(&self) -> PyResult<NlaTracks<'py>> {
         let x = self.bound().getattr("nla_tracks")?;
         x.extract()
     }
-    fn get_action(&self) -> PyResult<Option<Action<'py>>> {
+    pub fn get_action(&self) -> PyResult<Option<Action<'py>>> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
-    fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
+    pub fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
         self.bound().setattr("action", v)
     }
-    fn get_action_extrapolation(&self) -> PyResult<AnimDataActionExtrapolation> {
+    pub fn get_action_extrapolation(&self) -> PyResult<AnimDataActionExtrapolation> {
         let x = self.bound().getattr("action_extrapolation")?;
         x.extract()
     }
-    fn set_action_extrapolation(&self, v: AnimDataActionExtrapolation) -> PyResult<()> {
+    pub fn set_action_extrapolation(&self, v: AnimDataActionExtrapolation) -> PyResult<()> {
         self.bound().setattr("action_extrapolation", v)
     }
-    fn get_action_blend_type(&self) -> PyResult<AnimDataActionBlendType> {
+    pub fn get_action_blend_type(&self) -> PyResult<AnimDataActionBlendType> {
         let x = self.bound().getattr("action_blend_type")?;
         x.extract()
     }
-    fn set_action_blend_type(&self, v: AnimDataActionBlendType) -> PyResult<()> {
+    pub fn set_action_blend_type(&self, v: AnimDataActionBlendType) -> PyResult<()> {
         self.bound().setattr("action_blend_type", v)
     }
-    fn get_action_influence(&self) -> PyResult<f32> {
+    pub fn get_action_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("action_influence")?;
         x.extract()
     }
-    fn set_action_influence(&self, v: f32) -> PyResult<()> {
+    pub fn set_action_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("action_influence", v)
     }
-    fn get_action_tweak_storage(&self) -> PyResult<Option<Action<'py>>> {
+    pub fn get_action_tweak_storage(&self) -> PyResult<Option<Action<'py>>> {
         let x = self.bound().getattr("action_tweak_storage")?;
         x.extract()
     }
-    fn set_action_tweak_storage(&self, v: Option<&Action<'py>>) -> PyResult<()> {
+    pub fn set_action_tweak_storage(&self, v: Option<&Action<'py>>) -> PyResult<()> {
         self.bound().setattr("action_tweak_storage", v)
     }
-    fn get_action_slot_handle_tweak_storage(&self) -> PyResult<i64> {
+    pub fn get_action_slot_handle_tweak_storage(&self) -> PyResult<i64> {
         let x = self.bound().getattr("action_slot_handle_tweak_storage")?;
         x.extract()
     }
-    fn set_action_slot_handle_tweak_storage(&self, v: i64) -> PyResult<()> {
+    pub fn set_action_slot_handle_tweak_storage(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("action_slot_handle_tweak_storage", v)
     }
-    fn get_drivers(&self) -> PyResult<AnimDataDrivers<'py>> {
+    pub fn get_drivers(&self) -> PyResult<AnimDataDrivers<'py>> {
         let x = self.bound().getattr("drivers")?;
         x.extract()
     }
-    fn get_use_nla(&self) -> PyResult<bool> {
+    pub fn get_use_nla(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nla")?;
         x.extract()
     }
-    fn set_use_nla(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_nla(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_nla", v)
     }
-    fn get_use_tweak_mode(&self) -> PyResult<bool> {
+    pub fn get_use_tweak_mode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tweak_mode")?;
         x.extract()
     }
-    fn set_use_tweak_mode(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_tweak_mode(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_tweak_mode", v)
     }
-    fn get_use_pin(&self) -> PyResult<bool> {
+    pub fn get_use_pin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pin")?;
         x.extract()
     }
-    fn set_use_pin(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pin", v)
     }
-    fn get_action_slot_handle(&self) -> PyResult<i64> {
+    pub fn get_action_slot_handle(&self) -> PyResult<i64> {
         let x = self.bound().getattr("action_slot_handle")?;
         x.extract()
     }
-    fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
+    pub fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("action_slot_handle", v)
     }
-    fn get_last_slot_identifier(&self) -> PyResult<String> {
+    pub fn get_last_slot_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("last_slot_identifier")?;
         x.extract()
     }
-    fn set_last_slot_identifier(&self, v: &str) -> PyResult<()> {
+    pub fn set_last_slot_identifier(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("last_slot_identifier", v)
     }
-    fn get_action_slot(&self) -> PyResult<Option<ActionSlot<'py>>> {
+    pub fn get_action_slot(&self) -> PyResult<Option<ActionSlot<'py>>> {
         let x = self.bound().getattr("action_slot")?;
         x.extract()
     }
-    fn set_action_slot(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
+    pub fn set_action_slot(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
         self.bound().setattr("action_slot", v)
     }
-    fn get_action_suitable_slots(&self) -> PyResult<BpyPropCollection<'py, ActionSlot<'py>>> {
+    pub fn get_action_suitable_slots(&self) -> PyResult<BpyPropCollection<'py, ActionSlot<'py>>> {
         let x = self.bound().getattr("action_suitable_slots")?;
         x.extract()
     }
-    fn nla_tweak_strip_time_to_scene(
+    pub fn nla_tweak_strip_time_to_scene(
         &self,
         frame: f32,
         invert: Option<bool>,
@@ -162,7 +159,7 @@ pub trait IsAnimData<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("nla_tweak_strip_time_to_scene", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn fix_paths_rename_all(
+    pub fn fix_paths_rename_all(
         &self,
         prefix: Option<&str>,
         old_name: Option<&str>,

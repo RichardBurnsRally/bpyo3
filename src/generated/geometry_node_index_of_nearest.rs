@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeIndexOfNearest<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeIndexOfNearest<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeIndexOfNearest<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeIndexOfNearest<'py> {}
-impl<'py> IsGeometryNodeIndexOfNearest<'py> for GeometryNodeIndexOfNearest<'py> {}
 impl<'py> GeometryNodeIndexOfNearest<'py> {
-}
-pub trait IsGeometryNodeIndexOfNearest<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeIndexOfNearestInputNodeSocketVector {

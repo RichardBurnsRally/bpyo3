@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for SpaceDopeSheetOverlay<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpaceDopeSheetOverlay<'py> for SpaceDopeSheetOverlay<'py> {}
 impl<'py> SpaceDopeSheetOverlay<'py> {
-}
-pub trait IsSpaceDopeSheetOverlay<'py>: BpyStruct<'py> {
-    fn get_show_overlays(&self) -> PyResult<bool> {
+    pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()
     }
-    fn set_show_overlays(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_overlays", v)
     }
-    fn get_show_scene_strip_range(&self) -> PyResult<bool> {
+    pub fn get_show_scene_strip_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_scene_strip_range")?;
         x.extract()
     }
-    fn set_show_scene_strip_range(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_scene_strip_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_scene_strip_range", v)
     }
 }

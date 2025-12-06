@@ -46,92 +46,89 @@ impl<'py> IntoPyObject<'py> for WireframeModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for WireframeModifier<'py> {}
-impl<'py> IsWireframeModifier<'py> for WireframeModifier<'py> {}
 impl<'py> WireframeModifier<'py> {
-}
-pub trait IsWireframeModifier<'py>: IsModifier<'py> {
-    fn get_thickness(&self) -> PyResult<f32> {
+    pub fn get_thickness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness")?;
         x.extract()
     }
-    fn set_thickness(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness", v)
     }
-    fn get_thickness_vertex_group(&self) -> PyResult<f32> {
+    pub fn get_thickness_vertex_group(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_vertex_group")?;
         x.extract()
     }
-    fn set_thickness_vertex_group(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_vertex_group(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_vertex_group", v)
     }
-    fn get_offset(&self) -> PyResult<f32> {
+    pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_use_replace(&self) -> PyResult<bool> {
+    pub fn get_use_replace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_replace")?;
         x.extract()
     }
-    fn set_use_replace(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_replace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_replace", v)
     }
-    fn get_use_boundary(&self) -> PyResult<bool> {
+    pub fn get_use_boundary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_boundary")?;
         x.extract()
     }
-    fn set_use_boundary(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_boundary(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_boundary", v)
     }
-    fn get_use_even_offset(&self) -> PyResult<bool> {
+    pub fn get_use_even_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_even_offset")?;
         x.extract()
     }
-    fn set_use_even_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_even_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_even_offset", v)
     }
-    fn get_use_relative_offset(&self) -> PyResult<bool> {
+    pub fn get_use_relative_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_relative_offset")?;
         x.extract()
     }
-    fn set_use_relative_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_relative_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_relative_offset", v)
     }
-    fn get_use_crease(&self) -> PyResult<bool> {
+    pub fn get_use_crease(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_crease")?;
         x.extract()
     }
-    fn set_use_crease(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_crease(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_crease", v)
     }
-    fn get_crease_weight(&self) -> PyResult<f32> {
+    pub fn get_crease_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("crease_weight")?;
         x.extract()
     }
-    fn set_crease_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_crease_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("crease_weight", v)
     }
-    fn get_material_offset(&self) -> PyResult<i64> {
+    pub fn get_material_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_offset")?;
         x.extract()
     }
-    fn set_material_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_offset", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }

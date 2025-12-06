@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for CameraSolverConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for CameraSolverConstraint<'py> {}
-impl<'py> IsCameraSolverConstraint<'py> for CameraSolverConstraint<'py> {}
 impl<'py> CameraSolverConstraint<'py> {
-}
-pub trait IsCameraSolverConstraint<'py>: IsConstraint<'py> {
-    fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
+    pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
-    fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
+    pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
-    fn get_use_active_clip(&self) -> PyResult<bool> {
+    pub fn get_use_active_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_active_clip")?;
         x.extract()
     }
-    fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_active_clip", v)
     }
 }

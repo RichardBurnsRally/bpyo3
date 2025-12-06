@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for ShaderFxBlur<'py> {
     }
 }
 impl<'py> IsShaderFx<'py> for ShaderFxBlur<'py> {}
-impl<'py> IsShaderFxBlur<'py> for ShaderFxBlur<'py> {}
 impl<'py> ShaderFxBlur<'py> {
-}
-pub trait IsShaderFxBlur<'py>: IsShaderFx<'py> {
-    fn get_size(&self) -> PyResult<[f32; 2]> {
+    pub fn get_size(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_size(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
-    fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
-    fn get_rotation(&self) -> PyResult<f32> {
+    pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: f32) -> PyResult<()> {
+    pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_use_dof_mode(&self) -> PyResult<bool> {
+    pub fn get_use_dof_mode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dof_mode")?;
         x.extract()
     }
-    fn set_use_dof_mode(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_dof_mode(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dof_mode", v)
     }
 }

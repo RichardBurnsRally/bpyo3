@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for StripsMeta<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStripsMeta<'py> for StripsMeta<'py> {}
 impl<'py> StripsMeta<'py> {
-}
-pub trait IsStripsMeta<'py>: BpyStruct<'py> {
-    fn new_clip(
+    pub fn new_clip(
         &self,
         name: &str,
         clip: &MovieClip<'py>,
@@ -67,7 +64,7 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_clip", args, None)?;
         Ok(result.extract()?)
     }
-    fn new_mask(
+    pub fn new_mask(
         &self,
         name: &str,
         mask: &Mask<'py>,
@@ -85,7 +82,7 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_mask", args, None)?;
         Ok(result.extract()?)
     }
-    fn new_scene(
+    pub fn new_scene(
         &self,
         name: &str,
         scene: &Scene<'py>,
@@ -103,7 +100,7 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_scene", args, None)?;
         Ok(result.extract()?)
     }
-    fn new_image(
+    pub fn new_image(
         &self,
         name: &str,
         filepath: &str,
@@ -126,7 +123,7 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_image", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn new_movie(
+    pub fn new_movie(
         &self,
         name: &str,
         filepath: &str,
@@ -149,7 +146,7 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_movie", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn new_sound(
+    pub fn new_sound(
         &self,
         name: &str,
         filepath: &str,
@@ -167,7 +164,7 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_sound", args, None)?;
         Ok(result.extract()?)
     }
-    fn new_meta(
+    pub fn new_meta(
         &self,
         name: &str,
         channel: i64,
@@ -183,7 +180,7 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_meta", args, None)?;
         Ok(result.extract()?)
     }
-    fn new_effect<T0, T1>(
+    pub fn new_effect<T0, T1>(
         &self,
         name: &str,
         type_: StripsMetaNewEffectType,
@@ -219,7 +216,7 @@ pub trait IsStripsMeta<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_effect", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         sequence: &T0,
     ) -> PyResult<()>

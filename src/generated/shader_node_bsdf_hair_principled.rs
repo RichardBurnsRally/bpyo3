@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBsdfHairPrincipled<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
-impl<'py> IsShaderNodeBsdfHairPrincipled<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> ShaderNodeBsdfHairPrincipled<'py> {
-}
-pub trait IsShaderNodeBsdfHairPrincipled<'py>: IsShaderNode<'py> {
-    fn get_model(&self) -> PyResult<ShaderNodeBsdfHairPrincipledModel> {
+    pub fn get_model(&self) -> PyResult<ShaderNodeBsdfHairPrincipledModel> {
         let x = self.bound().getattr("model")?;
         x.extract()
     }
-    fn set_model(&self, v: ShaderNodeBsdfHairPrincipledModel) -> PyResult<()> {
+    pub fn set_model(&self, v: ShaderNodeBsdfHairPrincipledModel) -> PyResult<()> {
         self.bound().setattr("model", v)
     }
-    fn get_parametrization(&self) -> PyResult<ShaderNodeBsdfHairPrincipledParametrization> {
+    pub fn get_parametrization(&self) -> PyResult<ShaderNodeBsdfHairPrincipledParametrization> {
         let x = self.bound().getattr("parametrization")?;
         x.extract()
     }
-    fn set_parametrization(&self, v: ShaderNodeBsdfHairPrincipledParametrization) -> PyResult<()> {
+    pub fn set_parametrization(&self, v: ShaderNodeBsdfHairPrincipledParametrization) -> PyResult<()> {
         self.bound().setattr("parametrization", v)
     }
 }

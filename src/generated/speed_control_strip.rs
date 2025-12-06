@@ -47,58 +47,55 @@ impl<'py> IntoPyObject<'py> for SpeedControlStrip<'py> {
 }
 impl<'py> IsEffectStrip<'py> for SpeedControlStrip<'py> {}
 impl<'py> IsStrip<'py> for SpeedControlStrip<'py> {}
-impl<'py> IsSpeedControlStrip<'py> for SpeedControlStrip<'py> {}
 impl<'py> SpeedControlStrip<'py> {
-}
-pub trait IsSpeedControlStrip<'py>: IsEffectStrip<'py> {
-    fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
-    fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
+    pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    fn set_input_1<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_1", v)
     }
-    fn get_speed_control(&self) -> PyResult<SpeedControlStripSpeedControl> {
+    pub fn get_speed_control(&self) -> PyResult<SpeedControlStripSpeedControl> {
         let x = self.bound().getattr("speed_control")?;
         x.extract()
     }
-    fn set_speed_control(&self, v: SpeedControlStripSpeedControl) -> PyResult<()> {
+    pub fn set_speed_control(&self, v: SpeedControlStripSpeedControl) -> PyResult<()> {
         self.bound().setattr("speed_control", v)
     }
-    fn get_speed_factor(&self) -> PyResult<f32> {
+    pub fn get_speed_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed_factor")?;
         x.extract()
     }
-    fn set_speed_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_speed_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed_factor", v)
     }
-    fn get_speed_frame_number(&self) -> PyResult<f32> {
+    pub fn get_speed_frame_number(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed_frame_number")?;
         x.extract()
     }
-    fn set_speed_frame_number(&self, v: f32) -> PyResult<()> {
+    pub fn set_speed_frame_number(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed_frame_number", v)
     }
-    fn get_speed_length(&self) -> PyResult<f32> {
+    pub fn get_speed_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed_length")?;
         x.extract()
     }
-    fn set_speed_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_speed_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed_length", v)
     }
-    fn get_use_frame_interpolate(&self) -> PyResult<bool> {
+    pub fn get_use_frame_interpolate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_frame_interpolate")?;
         x.extract()
     }
-    fn set_use_frame_interpolate(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_frame_interpolate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_frame_interpolate", v)
     }
 }

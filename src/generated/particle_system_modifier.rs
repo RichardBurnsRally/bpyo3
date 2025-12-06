@@ -46,11 +46,8 @@ impl<'py> IntoPyObject<'py> for ParticleSystemModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for ParticleSystemModifier<'py> {}
-impl<'py> IsParticleSystemModifier<'py> for ParticleSystemModifier<'py> {}
 impl<'py> ParticleSystemModifier<'py> {
-}
-pub trait IsParticleSystemModifier<'py>: IsModifier<'py> {
-    fn get_particle_system(&self) -> PyResult<ParticleSystem<'py>> {
+    pub fn get_particle_system(&self) -> PyResult<ParticleSystem<'py>> {
         let x = self.bound().getattr("particle_system")?;
         x.extract()
     }

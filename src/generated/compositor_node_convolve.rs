@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeConvolve<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeConvolve<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeConvolve<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeConvolve<'py> {}
-impl<'py> IsCompositorNodeConvolve<'py> for CompositorNodeConvolve<'py> {}
 impl<'py> CompositorNodeConvolve<'py> {
-}
-pub trait IsCompositorNodeConvolve<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

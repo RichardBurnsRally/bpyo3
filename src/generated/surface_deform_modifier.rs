@@ -46,54 +46,51 @@ impl<'py> IntoPyObject<'py> for SurfaceDeformModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for SurfaceDeformModifier<'py> {}
-impl<'py> IsSurfaceDeformModifier<'py> for SurfaceDeformModifier<'py> {}
 impl<'py> SurfaceDeformModifier<'py> {
-}
-pub trait IsSurfaceDeformModifier<'py>: IsModifier<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_falloff(&self) -> PyResult<f32> {
+    pub fn get_falloff(&self) -> PyResult<f32> {
         let x = self.bound().getattr("falloff")?;
         x.extract()
     }
-    fn set_falloff(&self, v: f32) -> PyResult<()> {
+    pub fn set_falloff(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("falloff", v)
     }
-    fn get_is_bound(&self) -> PyResult<bool> {
+    pub fn get_is_bound(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_bound")?;
         x.extract()
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_use_sparse_bind(&self) -> PyResult<bool> {
+    pub fn get_use_sparse_bind(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sparse_bind")?;
         x.extract()
     }
-    fn set_use_sparse_bind(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sparse_bind(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sparse_bind", v)
     }
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
 }

@@ -77,11 +77,8 @@ impl<'py> IntoPyObject<'py> for RBRMaterialMap<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRMaterialMap<'py> {}
-impl<'py> IsRBRMaterialMap<'py> for RBRMaterialMap<'py> {}
 impl<'py> RBRMaterialMap<'py> {
-}
-pub trait IsRBRMaterialMap<'py>: IsPropertyGroup<'py> {
-    fn get_rows(&self) -> PyResult<BpyPropCollection<'py, RBRMaterialMapRow<'py>>> {
+    pub fn get_rows(&self) -> PyResult<BpyPropCollection<'py, RBRMaterialMapRow<'py>>> {
         let x = self.bound().getattr("rows")?;
         x.extract()
     }

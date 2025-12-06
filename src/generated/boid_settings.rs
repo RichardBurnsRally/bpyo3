@@ -45,184 +45,181 @@ impl<'py> IntoPyObject<'py> for BoidSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBoidSettings<'py> for BoidSettings<'py> {}
 impl<'py> BoidSettings<'py> {
-}
-pub trait IsBoidSettings<'py>: BpyStruct<'py> {
-    fn get_land_smooth(&self) -> PyResult<f32> {
+    pub fn get_land_smooth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("land_smooth")?;
         x.extract()
     }
-    fn set_land_smooth(&self, v: f32) -> PyResult<()> {
+    pub fn set_land_smooth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("land_smooth", v)
     }
-    fn get_bank(&self) -> PyResult<f32> {
+    pub fn get_bank(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bank")?;
         x.extract()
     }
-    fn set_bank(&self, v: f32) -> PyResult<()> {
+    pub fn set_bank(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bank", v)
     }
-    fn get_pitch(&self) -> PyResult<f32> {
+    pub fn get_pitch(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pitch")?;
         x.extract()
     }
-    fn set_pitch(&self, v: f32) -> PyResult<()> {
+    pub fn set_pitch(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pitch", v)
     }
-    fn get_height(&self) -> PyResult<f32> {
+    pub fn get_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
-    fn set_height(&self, v: f32) -> PyResult<()> {
+    pub fn set_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("height", v)
     }
-    fn get_states(&self) -> PyResult<BpyPropCollection<'py, BoidState<'py>>> {
+    pub fn get_states(&self) -> PyResult<BpyPropCollection<'py, BoidState<'py>>> {
         let x = self.bound().getattr("states")?;
         x.extract()
     }
-    fn get_active_boid_state(&self) -> PyResult<SomeBoidRule<'py>> {
+    pub fn get_active_boid_state(&self) -> PyResult<SomeBoidRule<'py>> {
         let x = self.bound().getattr("active_boid_state")?;
         x.extract()
     }
-    fn get_active_boid_state_index(&self) -> PyResult<i64> {
+    pub fn get_active_boid_state_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_boid_state_index")?;
         x.extract()
     }
-    fn set_active_boid_state_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_boid_state_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_boid_state_index", v)
     }
-    fn get_health(&self) -> PyResult<f32> {
+    pub fn get_health(&self) -> PyResult<f32> {
         let x = self.bound().getattr("health")?;
         x.extract()
     }
-    fn set_health(&self, v: f32) -> PyResult<()> {
+    pub fn set_health(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("health", v)
     }
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
-    fn get_aggression(&self) -> PyResult<f32> {
+    pub fn get_aggression(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aggression")?;
         x.extract()
     }
-    fn set_aggression(&self, v: f32) -> PyResult<()> {
+    pub fn set_aggression(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aggression", v)
     }
-    fn get_accuracy(&self) -> PyResult<f32> {
+    pub fn get_accuracy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("accuracy")?;
         x.extract()
     }
-    fn set_accuracy(&self, v: f32) -> PyResult<()> {
+    pub fn set_accuracy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("accuracy", v)
     }
-    fn get_range(&self) -> PyResult<f32> {
+    pub fn get_range(&self) -> PyResult<f32> {
         let x = self.bound().getattr("range")?;
         x.extract()
     }
-    fn set_range(&self, v: f32) -> PyResult<()> {
+    pub fn set_range(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("range", v)
     }
-    fn get_air_speed_min(&self) -> PyResult<f32> {
+    pub fn get_air_speed_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("air_speed_min")?;
         x.extract()
     }
-    fn set_air_speed_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_air_speed_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("air_speed_min", v)
     }
-    fn get_air_speed_max(&self) -> PyResult<f32> {
+    pub fn get_air_speed_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("air_speed_max")?;
         x.extract()
     }
-    fn set_air_speed_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_air_speed_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("air_speed_max", v)
     }
-    fn get_air_acc_max(&self) -> PyResult<f32> {
+    pub fn get_air_acc_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("air_acc_max")?;
         x.extract()
     }
-    fn set_air_acc_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_air_acc_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("air_acc_max", v)
     }
-    fn get_air_ave_max(&self) -> PyResult<f32> {
+    pub fn get_air_ave_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("air_ave_max")?;
         x.extract()
     }
-    fn set_air_ave_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_air_ave_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("air_ave_max", v)
     }
-    fn get_air_personal_space(&self) -> PyResult<f32> {
+    pub fn get_air_personal_space(&self) -> PyResult<f32> {
         let x = self.bound().getattr("air_personal_space")?;
         x.extract()
     }
-    fn set_air_personal_space(&self, v: f32) -> PyResult<()> {
+    pub fn set_air_personal_space(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("air_personal_space", v)
     }
-    fn get_land_jump_speed(&self) -> PyResult<f32> {
+    pub fn get_land_jump_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("land_jump_speed")?;
         x.extract()
     }
-    fn set_land_jump_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_land_jump_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("land_jump_speed", v)
     }
-    fn get_land_speed_max(&self) -> PyResult<f32> {
+    pub fn get_land_speed_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("land_speed_max")?;
         x.extract()
     }
-    fn set_land_speed_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_land_speed_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("land_speed_max", v)
     }
-    fn get_land_acc_max(&self) -> PyResult<f32> {
+    pub fn get_land_acc_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("land_acc_max")?;
         x.extract()
     }
-    fn set_land_acc_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_land_acc_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("land_acc_max", v)
     }
-    fn get_land_ave_max(&self) -> PyResult<f32> {
+    pub fn get_land_ave_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("land_ave_max")?;
         x.extract()
     }
-    fn set_land_ave_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_land_ave_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("land_ave_max", v)
     }
-    fn get_land_personal_space(&self) -> PyResult<f32> {
+    pub fn get_land_personal_space(&self) -> PyResult<f32> {
         let x = self.bound().getattr("land_personal_space")?;
         x.extract()
     }
-    fn set_land_personal_space(&self, v: f32) -> PyResult<()> {
+    pub fn set_land_personal_space(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("land_personal_space", v)
     }
-    fn get_land_stick_force(&self) -> PyResult<f32> {
+    pub fn get_land_stick_force(&self) -> PyResult<f32> {
         let x = self.bound().getattr("land_stick_force")?;
         x.extract()
     }
-    fn set_land_stick_force(&self, v: f32) -> PyResult<()> {
+    pub fn set_land_stick_force(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("land_stick_force", v)
     }
-    fn get_use_flight(&self) -> PyResult<bool> {
+    pub fn get_use_flight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flight")?;
         x.extract()
     }
-    fn set_use_flight(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_flight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flight", v)
     }
-    fn get_use_land(&self) -> PyResult<bool> {
+    pub fn get_use_land(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_land")?;
         x.extract()
     }
-    fn set_use_land(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_land(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_land", v)
     }
-    fn get_use_climb(&self) -> PyResult<bool> {
+    pub fn get_use_climb(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_climb")?;
         x.extract()
     }
-    fn set_use_climb(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_climb(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_climb", v)
     }
 }

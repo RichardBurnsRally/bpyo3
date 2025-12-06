@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputMaterial<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputMaterial<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputMaterial<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputMaterial<'py> {}
-impl<'py> IsGeometryNodeInputMaterial<'py> for GeometryNodeInputMaterial<'py> {}
 impl<'py> GeometryNodeInputMaterial<'py> {
-}
-pub trait IsGeometryNodeInputMaterial<'py>: IsGeometryNode<'py> {
-    fn get_material(&self) -> PyResult<Option<Material<'py>>> {
+    pub fn get_material(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material")?;
         x.extract()
     }
-    fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
+    pub fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material", v)
     }
 }

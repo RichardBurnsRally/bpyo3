@@ -45,138 +45,96 @@ impl<'py> IntoPyObject<'py> for StripColorBalanceData<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStripColorBalanceData<'py> for StripColorBalanceData<'py> {}
 impl<'py> StripColorBalanceData<'py> {
-}
-pub trait IsStripColorBalanceData<'py>: BpyStruct<'py> {
-    fn get_correction_method(&self) -> PyResult<StripColorBalanceDataCorrectionMethod> {
+    pub fn get_correction_method(&self) -> PyResult<StripColorBalanceDataCorrectionMethod> {
         let x = self.bound().getattr("correction_method")?;
         x.extract()
     }
-    fn set_correction_method(&self, v: StripColorBalanceDataCorrectionMethod) -> PyResult<()> {
+    pub fn set_correction_method(&self, v: StripColorBalanceDataCorrectionMethod) -> PyResult<()> {
         self.bound().setattr("correction_method", v)
     }
-    fn get_lift(&self) -> PyResult<[f32; 3]> {
+    pub fn get_lift(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("lift")?;
         x.extract()
     }
-    fn set_lift(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_lift(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("lift", v)
     }
-    fn get_gamma(&self) -> PyResult<[f32; 3]> {
+    pub fn get_gamma(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("gamma")?;
         x.extract()
     }
-    fn set_gamma(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_gamma(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("gamma", v)
     }
-    fn get_gain(&self) -> PyResult<[f32; 3]> {
+    pub fn get_gain(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("gain")?;
         x.extract()
     }
-    fn set_gain(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_gain(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("gain", v)
     }
-    fn get_slope(&self) -> PyResult<[f32; 3]> {
+    pub fn get_slope(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("slope")?;
         x.extract()
     }
-    fn set_slope(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_slope(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("slope", v)
     }
-    fn get_offset(&self) -> PyResult<[f32; 3]> {
+    pub fn get_offset(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_offset(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_power(&self) -> PyResult<[f32; 3]> {
+    pub fn get_power(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("power")?;
         x.extract()
     }
-    fn set_power(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_power(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("power", v)
     }
-    fn get_invert_lift(&self) -> PyResult<bool> {
+    pub fn get_invert_lift(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_lift")?;
         x.extract()
     }
-    fn set_invert_lift(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_lift(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_lift", v)
     }
-    fn get_invert_gamma(&self) -> PyResult<bool> {
+    pub fn get_invert_gamma(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_gamma")?;
         x.extract()
     }
-    fn set_invert_gamma(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_gamma(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_gamma", v)
     }
-    fn get_invert_gain(&self) -> PyResult<bool> {
+    pub fn get_invert_gain(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_gain")?;
         x.extract()
     }
-    fn set_invert_gain(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_gain(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_gain", v)
     }
-    fn get_invert_slope(&self) -> PyResult<bool> {
+    pub fn get_invert_slope(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_slope")?;
         x.extract()
     }
-    fn set_invert_slope(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_slope(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_slope", v)
     }
-    fn get_invert_offset(&self) -> PyResult<bool> {
+    pub fn get_invert_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_offset")?;
         x.extract()
     }
-    fn set_invert_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_offset", v)
     }
-    fn get_invert_power(&self) -> PyResult<bool> {
+    pub fn get_invert_power(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_power")?;
         x.extract()
     }
-    fn set_invert_power(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_power(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_power", v)
-    }
-}
-pub enum SomeStripColorBalanceData<'py> {
-    StripColorBalance(StripColorBalance<'py>),
-}
-impl<'py> IsStripColorBalanceData<'py> for SomeStripColorBalanceData<'py> {}
-impl<'py> BpyStruct<'py> for SomeStripColorBalanceData<'py> {
-    const PYTHON_TYPE: &'static str = "StripColorBalanceData";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == StripColorBalance::PYTHON_TYPE {
-            return Self::StripColorBalance(StripColorBalance::unchecked_from_bound(raw));
-        }
-        panic!();
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        match self {
-            Self::StripColorBalance(x) => x.bound(),
-        }
-    }
-}
-impl<'py> IntoPyObject<'py> for SomeStripColorBalanceData<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        match self {
-            Self::StripColorBalance(x) => x.into_pyobject(py),
-        }
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SomeStripColorBalanceData<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "StripColorBalance" => Ok(Self::StripColorBalance(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid StripColorBalanceData")),
-        }
     }
 }

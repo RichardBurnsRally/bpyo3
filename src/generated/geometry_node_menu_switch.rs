@@ -48,37 +48,34 @@ impl<'py> IntoPyObject<'py> for GeometryNodeMenuSwitch<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeMenuSwitch<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMenuSwitch<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMenuSwitch<'py> {}
-impl<'py> IsGeometryNodeMenuSwitch<'py> for GeometryNodeMenuSwitch<'py> {}
 impl<'py> GeometryNodeMenuSwitch<'py> {
-}
-pub trait IsGeometryNodeMenuSwitch<'py>: IsGeometryNode<'py> {
-    fn get_enum_items(&self) -> PyResult<NodeMenuSwitchItems<'py>> {
+    pub fn get_enum_items(&self) -> PyResult<NodeMenuSwitchItems<'py>> {
         let x = self.bound().getattr("enum_items")?;
         x.extract()
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active_item(&self) -> PyResult<Option<NodeEnumItem<'py>>> {
+    pub fn get_active_item(&self) -> PyResult<Option<NodeEnumItem<'py>>> {
         let x = self.bound().getattr("active_item")?;
         x.extract()
     }
-    fn set_active_item(&self, v: Option<&NodeEnumItem<'py>>) -> PyResult<()> {
+    pub fn set_active_item(&self, v: Option<&NodeEnumItem<'py>>) -> PyResult<()> {
         self.bound().setattr("active_item", v)
     }
-    fn get_enum_definition(&self) -> PyResult<SomeNode<'py>> {
+    pub fn get_enum_definition(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("enum_definition")?;
         x.extract()
     }
-    fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

@@ -45,61 +45,58 @@ impl<'py> IntoPyObject<'py> for ThemeDopeSheet<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeDopeSheet<'py> for ThemeDopeSheet<'py> {}
 impl<'py> ThemeDopeSheet<'py> {
-}
-pub trait IsThemeDopeSheet<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_grid(&self) -> PyResult<[f32; 3]> {
+    pub fn get_grid(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("grid")?;
         x.extract()
     }
-    fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("grid", v)
     }
-    fn get_keyframe_border(&self) -> PyResult<[f32; 4]> {
+    pub fn get_keyframe_border(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border")?;
         x.extract()
     }
-    fn set_keyframe_border(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_keyframe_border(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border", v)
     }
-    fn get_keyframe_border_selected(&self) -> PyResult<[f32; 4]> {
+    pub fn get_keyframe_border_selected(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border_selected")?;
         x.extract()
     }
-    fn set_keyframe_border_selected(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_keyframe_border_selected(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border_selected", v)
     }
-    fn get_keyframe_scale_factor(&self) -> PyResult<f32> {
+    pub fn get_keyframe_scale_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("keyframe_scale_factor")?;
         x.extract()
     }
-    fn set_keyframe_scale_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_keyframe_scale_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("keyframe_scale_factor", v)
     }
-    fn get_summary(&self) -> PyResult<[f32; 4]> {
+    pub fn get_summary(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("summary")?;
         x.extract()
     }
-    fn set_summary(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_summary(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("summary", v)
     }
-    fn get_interpolation_line(&self) -> PyResult<[f32; 4]> {
+    pub fn get_interpolation_line(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("interpolation_line")?;
         x.extract()
     }
-    fn set_interpolation_line(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_interpolation_line(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("interpolation_line", v)
     }
-    fn get_simulated_frames(&self) -> PyResult<[f32; 4]> {
+    pub fn get_simulated_frames(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("simulated_frames")?;
         x.extract()
     }
-    fn set_simulated_frames(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_simulated_frames(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("simulated_frames", v)
     }
 }

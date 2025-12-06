@@ -45,29 +45,26 @@ impl<'py> IntoPyObject<'py> for MovieClipUser<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieClipUser<'py> for MovieClipUser<'py> {}
 impl<'py> MovieClipUser<'py> {
-}
-pub trait IsMovieClipUser<'py>: BpyStruct<'py> {
-    fn get_frame_current(&self) -> PyResult<i64> {
+    pub fn get_frame_current(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_current")?;
         x.extract()
     }
-    fn set_frame_current(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_current(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_current", v)
     }
-    fn get_proxy_render_size(&self) -> PyResult<MovieClipUserProxyRenderSize> {
+    pub fn get_proxy_render_size(&self) -> PyResult<MovieClipUserProxyRenderSize> {
         let x = self.bound().getattr("proxy_render_size")?;
         x.extract()
     }
-    fn set_proxy_render_size(&self, v: MovieClipUserProxyRenderSize) -> PyResult<()> {
+    pub fn set_proxy_render_size(&self, v: MovieClipUserProxyRenderSize) -> PyResult<()> {
         self.bound().setattr("proxy_render_size", v)
     }
-    fn get_use_render_undistorted(&self) -> PyResult<bool> {
+    pub fn get_use_render_undistorted(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_render_undistorted")?;
         x.extract()
     }
-    fn set_use_render_undistorted(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_render_undistorted(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_render_undistorted", v)
     }
 }

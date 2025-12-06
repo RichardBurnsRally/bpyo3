@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeCombineColor<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeCombineColor<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeCombineColor<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeCombineColor<'py> {}
-impl<'py> IsShaderNodeCombineColor<'py> for ShaderNodeCombineColor<'py> {}
 impl<'py> ShaderNodeCombineColor<'py> {
-}
-pub trait IsShaderNodeCombineColor<'py>: IsShaderNode<'py> {
-    fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
+    pub fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: NodeCombsepColorItems) -> PyResult<()> {
+    pub fn set_mode(&self, v: NodeCombsepColorItems) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

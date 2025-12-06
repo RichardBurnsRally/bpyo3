@@ -46,113 +46,110 @@ impl<'py> IntoPyObject<'py> for SplineIKConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for SplineIKConstraint<'py> {}
-impl<'py> IsSplineIKConstraint<'py> for SplineIKConstraint<'py> {}
 impl<'py> SplineIKConstraint<'py> {
-}
-pub trait IsSplineIKConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_chain_count(&self) -> PyResult<i64> {
+    pub fn get_chain_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("chain_count")?;
         x.extract()
     }
-    fn set_chain_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_chain_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("chain_count", v)
     }
-    fn get_joint_bindings(&self) -> PyResult<[f32; 32]> {
+    pub fn get_joint_bindings(&self) -> PyResult<[f32; 32]> {
         let x = self.bound().getattr("joint_bindings")?;
         x.extract()
     }
-    fn set_joint_bindings(&self, v: [f32; 32]) -> PyResult<()> {
+    pub fn set_joint_bindings(&self, v: [f32; 32]) -> PyResult<()> {
         self.bound().setattr("joint_bindings", v)
     }
-    fn get_use_chain_offset(&self) -> PyResult<bool> {
+    pub fn get_use_chain_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_chain_offset")?;
         x.extract()
     }
-    fn set_use_chain_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_chain_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_chain_offset", v)
     }
-    fn get_use_even_divisions(&self) -> PyResult<bool> {
+    pub fn get_use_even_divisions(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_even_divisions")?;
         x.extract()
     }
-    fn set_use_even_divisions(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_even_divisions(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_even_divisions", v)
     }
-    fn get_use_curve_radius(&self) -> PyResult<bool> {
+    pub fn get_use_curve_radius(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_curve_radius")?;
         x.extract()
     }
-    fn set_use_curve_radius(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_curve_radius(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_curve_radius", v)
     }
-    fn get_xz_scale_mode(&self) -> PyResult<SplineIKConstraintXzScaleMode> {
+    pub fn get_xz_scale_mode(&self) -> PyResult<SplineIKConstraintXzScaleMode> {
         let x = self.bound().getattr("xz_scale_mode")?;
         x.extract()
     }
-    fn set_xz_scale_mode(&self, v: SplineIKConstraintXzScaleMode) -> PyResult<()> {
+    pub fn set_xz_scale_mode(&self, v: SplineIKConstraintXzScaleMode) -> PyResult<()> {
         self.bound().setattr("xz_scale_mode", v)
     }
-    fn get_y_scale_mode(&self) -> PyResult<SplineIKConstraintYScaleMode> {
+    pub fn get_y_scale_mode(&self) -> PyResult<SplineIKConstraintYScaleMode> {
         let x = self.bound().getattr("y_scale_mode")?;
         x.extract()
     }
-    fn set_y_scale_mode(&self, v: SplineIKConstraintYScaleMode) -> PyResult<()> {
+    pub fn set_y_scale_mode(&self, v: SplineIKConstraintYScaleMode) -> PyResult<()> {
         self.bound().setattr("y_scale_mode", v)
     }
-    fn get_use_original_scale(&self) -> PyResult<bool> {
+    pub fn get_use_original_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_original_scale")?;
         x.extract()
     }
-    fn set_use_original_scale(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_original_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_original_scale", v)
     }
-    fn get_bulge(&self) -> PyResult<f32> {
+    pub fn get_bulge(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge")?;
         x.extract()
     }
-    fn set_bulge(&self, v: f32) -> PyResult<()> {
+    pub fn set_bulge(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge", v)
     }
-    fn get_use_bulge_min(&self) -> PyResult<bool> {
+    pub fn get_use_bulge_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bulge_min")?;
         x.extract()
     }
-    fn set_use_bulge_min(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bulge_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bulge_min", v)
     }
-    fn get_use_bulge_max(&self) -> PyResult<bool> {
+    pub fn get_use_bulge_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bulge_max")?;
         x.extract()
     }
-    fn set_use_bulge_max(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bulge_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bulge_max", v)
     }
-    fn get_bulge_min(&self) -> PyResult<f32> {
+    pub fn get_bulge_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge_min")?;
         x.extract()
     }
-    fn set_bulge_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_bulge_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge_min", v)
     }
-    fn get_bulge_max(&self) -> PyResult<f32> {
+    pub fn get_bulge_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge_max")?;
         x.extract()
     }
-    fn set_bulge_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_bulge_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge_max", v)
     }
-    fn get_bulge_smooth(&self) -> PyResult<f32> {
+    pub fn get_bulge_smooth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge_smooth")?;
         x.extract()
     }
-    fn set_bulge_smooth(&self, v: f32) -> PyResult<()> {
+    pub fn set_bulge_smooth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge_smooth", v)
     }
 }

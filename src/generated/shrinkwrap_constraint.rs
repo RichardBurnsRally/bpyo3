@@ -46,92 +46,89 @@ impl<'py> IntoPyObject<'py> for ShrinkwrapConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for ShrinkwrapConstraint<'py> {}
-impl<'py> IsShrinkwrapConstraint<'py> for ShrinkwrapConstraint<'py> {}
 impl<'py> ShrinkwrapConstraint<'py> {
-}
-pub trait IsShrinkwrapConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_shrinkwrap_type(&self) -> PyResult<ShrinkwrapConstraintShrinkwrapType> {
+    pub fn get_shrinkwrap_type(&self) -> PyResult<ShrinkwrapConstraintShrinkwrapType> {
         let x = self.bound().getattr("shrinkwrap_type")?;
         x.extract()
     }
-    fn set_shrinkwrap_type(&self, v: ShrinkwrapConstraintShrinkwrapType) -> PyResult<()> {
+    pub fn set_shrinkwrap_type(&self, v: ShrinkwrapConstraintShrinkwrapType) -> PyResult<()> {
         self.bound().setattr("shrinkwrap_type", v)
     }
-    fn get_wrap_mode(&self) -> PyResult<ModifierShrinkwrapModeItems> {
+    pub fn get_wrap_mode(&self) -> PyResult<ModifierShrinkwrapModeItems> {
         let x = self.bound().getattr("wrap_mode")?;
         x.extract()
     }
-    fn set_wrap_mode(&self, v: ModifierShrinkwrapModeItems) -> PyResult<()> {
+    pub fn set_wrap_mode(&self, v: ModifierShrinkwrapModeItems) -> PyResult<()> {
         self.bound().setattr("wrap_mode", v)
     }
-    fn get_distance(&self) -> PyResult<f32> {
+    pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
-    fn set_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
-    fn get_project_axis(&self) -> PyResult<ObjectAxisItems> {
+    pub fn get_project_axis(&self) -> PyResult<ObjectAxisItems> {
         let x = self.bound().getattr("project_axis")?;
         x.extract()
     }
-    fn set_project_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
+    pub fn set_project_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
         self.bound().setattr("project_axis", v)
     }
-    fn get_project_axis_space(&self) -> PyResult<ShrinkwrapConstraintProjectAxisSpace> {
+    pub fn get_project_axis_space(&self) -> PyResult<ShrinkwrapConstraintProjectAxisSpace> {
         let x = self.bound().getattr("project_axis_space")?;
         x.extract()
     }
-    fn set_project_axis_space(&self, v: ShrinkwrapConstraintProjectAxisSpace) -> PyResult<()> {
+    pub fn set_project_axis_space(&self, v: ShrinkwrapConstraintProjectAxisSpace) -> PyResult<()> {
         self.bound().setattr("project_axis_space", v)
     }
-    fn get_project_limit(&self) -> PyResult<f32> {
+    pub fn get_project_limit(&self) -> PyResult<f32> {
         let x = self.bound().getattr("project_limit")?;
         x.extract()
     }
-    fn set_project_limit(&self, v: f32) -> PyResult<()> {
+    pub fn set_project_limit(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("project_limit", v)
     }
-    fn get_use_project_opposite(&self) -> PyResult<bool> {
+    pub fn get_use_project_opposite(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_project_opposite")?;
         x.extract()
     }
-    fn set_use_project_opposite(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_project_opposite(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_project_opposite", v)
     }
-    fn get_cull_face(&self) -> PyResult<ShrinkwrapConstraintCullFace> {
+    pub fn get_cull_face(&self) -> PyResult<ShrinkwrapConstraintCullFace> {
         let x = self.bound().getattr("cull_face")?;
         x.extract()
     }
-    fn set_cull_face(&self, v: ShrinkwrapConstraintCullFace) -> PyResult<()> {
+    pub fn set_cull_face(&self, v: ShrinkwrapConstraintCullFace) -> PyResult<()> {
         self.bound().setattr("cull_face", v)
     }
-    fn get_use_invert_cull(&self) -> PyResult<bool> {
+    pub fn get_use_invert_cull(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_invert_cull")?;
         x.extract()
     }
-    fn set_use_invert_cull(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_invert_cull(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_invert_cull", v)
     }
-    fn get_use_track_normal(&self) -> PyResult<bool> {
+    pub fn get_use_track_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_track_normal")?;
         x.extract()
     }
-    fn set_use_track_normal(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_track_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_track_normal", v)
     }
-    fn get_track_axis(&self) -> PyResult<ShrinkwrapConstraintTrackAxis> {
+    pub fn get_track_axis(&self) -> PyResult<ShrinkwrapConstraintTrackAxis> {
         let x = self.bound().getattr("track_axis")?;
         x.extract()
     }
-    fn set_track_axis(&self, v: ShrinkwrapConstraintTrackAxis) -> PyResult<()> {
+    pub fn set_track_axis(&self, v: ShrinkwrapConstraintTrackAxis) -> PyResult<()> {
         self.bound().setattr("track_axis", v)
     }
 }

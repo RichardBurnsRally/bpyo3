@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeNormalMap<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeNormalMap<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeNormalMap<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeNormalMap<'py> {}
-impl<'py> IsShaderNodeNormalMap<'py> for ShaderNodeNormalMap<'py> {}
 impl<'py> ShaderNodeNormalMap<'py> {
-}
-pub trait IsShaderNodeNormalMap<'py>: IsShaderNode<'py> {
-    fn get_space(&self) -> PyResult<ShaderNodeNormalMapSpace> {
+    pub fn get_space(&self) -> PyResult<ShaderNodeNormalMapSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn set_space(&self, v: ShaderNodeNormalMapSpace) -> PyResult<()> {
+    pub fn set_space(&self, v: ShaderNodeNormalMapSpace) -> PyResult<()> {
         self.bound().setattr("space", v)
     }
-    fn get_uv_map(&self) -> PyResult<String> {
+    pub fn get_uv_map(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_map")?;
         x.extract()
     }
-    fn set_uv_map(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_map", v)
     }
 }

@@ -45,64 +45,61 @@ impl<'py> IntoPyObject<'py> for CameraStereoData<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCameraStereoData<'py> for CameraStereoData<'py> {}
 impl<'py> CameraStereoData<'py> {
-}
-pub trait IsCameraStereoData<'py>: BpyStruct<'py> {
-    fn get_convergence_mode(&self) -> PyResult<CameraStereoDataConvergenceMode> {
+    pub fn get_convergence_mode(&self) -> PyResult<CameraStereoDataConvergenceMode> {
         let x = self.bound().getattr("convergence_mode")?;
         x.extract()
     }
-    fn set_convergence_mode(&self, v: CameraStereoDataConvergenceMode) -> PyResult<()> {
+    pub fn set_convergence_mode(&self, v: CameraStereoDataConvergenceMode) -> PyResult<()> {
         self.bound().setattr("convergence_mode", v)
     }
-    fn get_pivot(&self) -> PyResult<CameraStereoDataPivot> {
+    pub fn get_pivot(&self) -> PyResult<CameraStereoDataPivot> {
         let x = self.bound().getattr("pivot")?;
         x.extract()
     }
-    fn set_pivot(&self, v: CameraStereoDataPivot) -> PyResult<()> {
+    pub fn set_pivot(&self, v: CameraStereoDataPivot) -> PyResult<()> {
         self.bound().setattr("pivot", v)
     }
-    fn get_interocular_distance(&self) -> PyResult<f32> {
+    pub fn get_interocular_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("interocular_distance")?;
         x.extract()
     }
-    fn set_interocular_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_interocular_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("interocular_distance", v)
     }
-    fn get_convergence_distance(&self) -> PyResult<f32> {
+    pub fn get_convergence_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("convergence_distance")?;
         x.extract()
     }
-    fn set_convergence_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_convergence_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("convergence_distance", v)
     }
-    fn get_use_spherical_stereo(&self) -> PyResult<bool> {
+    pub fn get_use_spherical_stereo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_spherical_stereo")?;
         x.extract()
     }
-    fn set_use_spherical_stereo(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_spherical_stereo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_spherical_stereo", v)
     }
-    fn get_use_pole_merge(&self) -> PyResult<bool> {
+    pub fn get_use_pole_merge(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pole_merge")?;
         x.extract()
     }
-    fn set_use_pole_merge(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pole_merge(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pole_merge", v)
     }
-    fn get_pole_merge_angle_from(&self) -> PyResult<f32> {
+    pub fn get_pole_merge_angle_from(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pole_merge_angle_from")?;
         x.extract()
     }
-    fn set_pole_merge_angle_from(&self, v: f32) -> PyResult<()> {
+    pub fn set_pole_merge_angle_from(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pole_merge_angle_from", v)
     }
-    fn get_pole_merge_angle_to(&self) -> PyResult<f32> {
+    pub fn get_pole_merge_angle_to(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pole_merge_angle_to")?;
         x.extract()
     }
-    fn set_pole_merge_angle_to(&self, v: f32) -> PyResult<()> {
+    pub fn set_pole_merge_angle_to(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pole_merge_angle_to", v)
     }
 }

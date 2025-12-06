@@ -103,19 +103,16 @@ impl<'py> IntoPyObject<'py> for VertexGroupElement<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsVertexGroupElement<'py> for VertexGroupElement<'py> {}
 impl<'py> VertexGroupElement<'py> {
-}
-pub trait IsVertexGroupElement<'py>: BpyStruct<'py> {
-    fn get_group(&self) -> PyResult<i64> {
+    pub fn get_group(&self) -> PyResult<i64> {
         let x = self.bound().getattr("group")?;
         x.extract()
     }
-    fn get_weight(&self) -> PyResult<f32> {
+    pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
-    fn set_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
 }

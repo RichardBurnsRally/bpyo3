@@ -166,57 +166,54 @@ impl<'py> IntoPyObject<'py> for GreasePencilDashModifierSegment<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGreasePencilDashModifierSegment<'py> for GreasePencilDashModifierSegment<'py> {}
 impl<'py> GreasePencilDashModifierSegment<'py> {
-}
-pub trait IsGreasePencilDashModifierSegment<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_dash(&self) -> PyResult<i64> {
+    pub fn get_dash(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dash")?;
         x.extract()
     }
-    fn set_dash(&self, v: i64) -> PyResult<()> {
+    pub fn set_dash(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dash", v)
     }
-    fn get_gap(&self) -> PyResult<i64> {
+    pub fn get_gap(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gap")?;
         x.extract()
     }
-    fn set_gap(&self, v: i64) -> PyResult<()> {
+    pub fn set_gap(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gap", v)
     }
-    fn get_radius(&self) -> PyResult<f32> {
+    pub fn get_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
-    fn set_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
-    fn get_opacity(&self) -> PyResult<f32> {
+    pub fn get_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("opacity")?;
         x.extract()
     }
-    fn set_opacity(&self, v: f32) -> PyResult<()> {
+    pub fn set_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("opacity", v)
     }
-    fn get_material_index(&self) -> PyResult<i64> {
+    pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
-    fn set_material_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
-    fn get_use_cyclic(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
-    fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
 }

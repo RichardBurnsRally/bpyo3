@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeGridGradient<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeGridGradient<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGridGradient<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGridGradient<'py> {}
-impl<'py> IsGeometryNodeGridGradient<'py> for GeometryNodeGridGradient<'py> {}
 impl<'py> GeometryNodeGridGradient<'py> {
-}
-pub trait IsGeometryNodeGridGradient<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeGridGradientInputNodeSocketFloat {

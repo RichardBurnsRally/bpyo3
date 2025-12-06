@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for XrActionMapItems<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsXrActionMapItems<'py> for XrActionMapItems<'py> {}
 impl<'py> XrActionMapItems<'py> {
-}
-pub trait IsXrActionMapItems<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         replace_existing: bool,
@@ -63,7 +60,7 @@ pub trait IsXrActionMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn new_from_item(
+    pub fn new_from_item(
         &self,
         item: &XrActionMapItem<'py>,
     ) -> PyResult<(XrActionMapItem<'py>)>
@@ -75,7 +72,7 @@ pub trait IsXrActionMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new_from_item", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         item: &XrActionMapItem<'py>,
     ) -> PyResult<()>
@@ -87,7 +84,7 @@ pub trait IsXrActionMapItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn find(
+    pub fn find(
         &self,
         name: &str,
     ) -> PyResult<(XrActionMapItem<'py>)>

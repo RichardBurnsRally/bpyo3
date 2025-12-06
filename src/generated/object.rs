@@ -1185,751 +1185,748 @@ impl<'py> IntoPyObject<'py> for Object<'py> {
     }
 }
 impl<'py> IsID<'py> for Object<'py> {}
-impl<'py> IsObject<'py> for Object<'py> {}
 impl<'py> Object<'py> {
-}
-pub trait IsObject<'py>: IsID<'py> {
-    fn get_data(&self) -> PyResult<Option<SomeID<'py>>> {
+    pub fn get_data(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
-    fn set_data<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_data<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("data", v)
     }
-    fn get_type(&self) -> PyResult<ObjectTypeItems> {
+    pub fn get_type(&self) -> PyResult<ObjectTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_mode(&self) -> PyResult<ObjectModeItems> {
+    pub fn get_mode(&self) -> PyResult<ObjectModeItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn get_bound_box(&self) -> PyResult<[[f32; 3]; 8]> {
+    pub fn get_bound_box(&self) -> PyResult<[[f32; 3]; 8]> {
         let x = self.bound().getattr("bound_box")?;
         x.extract()
     }
-    fn get_parent(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_parent(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn set_parent(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_parent(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("parent", v)
     }
-    fn get_parent_type(&self) -> PyResult<ObjectParentType> {
+    pub fn get_parent_type(&self) -> PyResult<ObjectParentType> {
         let x = self.bound().getattr("parent_type")?;
         x.extract()
     }
-    fn set_parent_type(&self, v: ObjectParentType) -> PyResult<()> {
+    pub fn set_parent_type(&self, v: ObjectParentType) -> PyResult<()> {
         self.bound().setattr("parent_type", v)
     }
-    fn get_parent_vertices(&self) -> PyResult<[i64; 3]> {
+    pub fn get_parent_vertices(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("parent_vertices")?;
         x.extract()
     }
-    fn set_parent_vertices(&self, v: [i64; 3]) -> PyResult<()> {
+    pub fn set_parent_vertices(&self, v: [i64; 3]) -> PyResult<()> {
         self.bound().setattr("parent_vertices", v)
     }
-    fn get_parent_bone(&self) -> PyResult<String> {
+    pub fn get_parent_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("parent_bone")?;
         x.extract()
     }
-    fn set_parent_bone(&self, v: &str) -> PyResult<()> {
+    pub fn set_parent_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("parent_bone", v)
     }
-    fn get_use_parent_final_indices(&self) -> PyResult<bool> {
+    pub fn get_use_parent_final_indices(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_parent_final_indices")?;
         x.extract()
     }
-    fn set_use_parent_final_indices(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_parent_final_indices(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_parent_final_indices", v)
     }
-    fn get_use_camera_lock_parent(&self) -> PyResult<bool> {
+    pub fn get_use_camera_lock_parent(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_camera_lock_parent")?;
         x.extract()
     }
-    fn set_use_camera_lock_parent(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_camera_lock_parent(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_camera_lock_parent", v)
     }
-    fn get_track_axis(&self) -> PyResult<ObjectAxisItems> {
+    pub fn get_track_axis(&self) -> PyResult<ObjectAxisItems> {
         let x = self.bound().getattr("track_axis")?;
         x.extract()
     }
-    fn set_track_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
+    pub fn set_track_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
         self.bound().setattr("track_axis", v)
     }
-    fn get_up_axis(&self) -> PyResult<ObjectUpAxis> {
+    pub fn get_up_axis(&self) -> PyResult<ObjectUpAxis> {
         let x = self.bound().getattr("up_axis")?;
         x.extract()
     }
-    fn set_up_axis(&self, v: ObjectUpAxis) -> PyResult<()> {
+    pub fn set_up_axis(&self, v: ObjectUpAxis) -> PyResult<()> {
         self.bound().setattr("up_axis", v)
     }
-    fn get_material_slots(&self) -> PyResult<BpyPropCollection<'py, MaterialSlot<'py>>> {
+    pub fn get_material_slots(&self) -> PyResult<BpyPropCollection<'py, MaterialSlot<'py>>> {
         let x = self.bound().getattr("material_slots")?;
         x.extract()
     }
-    fn get_active_material(&self) -> PyResult<Option<Material<'py>>> {
+    pub fn get_active_material(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("active_material")?;
         x.extract()
     }
-    fn set_active_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
+    pub fn set_active_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("active_material", v)
     }
-    fn get_active_material_index(&self) -> PyResult<i64> {
+    pub fn get_active_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_material_index")?;
         x.extract()
     }
-    fn set_active_material_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_material_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_material_index", v)
     }
-    fn get_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
+    pub fn get_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation_quaternion")?;
         x.extract()
     }
-    fn set_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation_quaternion", v)
     }
-    fn get_rotation_axis_angle(&self) -> PyResult<[f32; 4]> {
+    pub fn get_rotation_axis_angle(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation_axis_angle")?;
         x.extract()
     }
-    fn set_rotation_axis_angle(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_rotation_axis_angle(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation_axis_angle", v)
     }
-    fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
+    pub fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation_euler")?;
         x.extract()
     }
-    fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation_euler", v)
     }
-    fn get_rotation_mode(&self) -> PyResult<ObjectRotationModeItems> {
+    pub fn get_rotation_mode(&self) -> PyResult<ObjectRotationModeItems> {
         let x = self.bound().getattr("rotation_mode")?;
         x.extract()
     }
-    fn set_rotation_mode(&self, v: ObjectRotationModeItems) -> PyResult<()> {
+    pub fn set_rotation_mode(&self, v: ObjectRotationModeItems) -> PyResult<()> {
         self.bound().setattr("rotation_mode", v)
     }
-    fn get_scale(&self) -> PyResult<[f32; 3]> {
+    pub fn get_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_dimensions(&self) -> PyResult<[f32; 3]> {
+    pub fn get_dimensions(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("dimensions")?;
         x.extract()
     }
-    fn set_dimensions(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_dimensions(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("dimensions", v)
     }
-    fn get_delta_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_delta_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("delta_location")?;
         x.extract()
     }
-    fn set_delta_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_delta_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("delta_location", v)
     }
-    fn get_delta_rotation_euler(&self) -> PyResult<[f32; 3]> {
+    pub fn get_delta_rotation_euler(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("delta_rotation_euler")?;
         x.extract()
     }
-    fn set_delta_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_delta_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("delta_rotation_euler", v)
     }
-    fn get_delta_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
+    pub fn get_delta_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("delta_rotation_quaternion")?;
         x.extract()
     }
-    fn set_delta_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_delta_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("delta_rotation_quaternion", v)
     }
-    fn get_delta_scale(&self) -> PyResult<[f32; 3]> {
+    pub fn get_delta_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("delta_scale")?;
         x.extract()
     }
-    fn set_delta_scale(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_delta_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("delta_scale", v)
     }
-    fn get_lock_location(&self) -> PyResult<[bool; 3]> {
+    pub fn get_lock_location(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("lock_location")?;
         x.extract()
     }
-    fn set_lock_location(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_lock_location(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("lock_location", v)
     }
-    fn get_lock_rotation(&self) -> PyResult<[bool; 3]> {
+    pub fn get_lock_rotation(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("lock_rotation")?;
         x.extract()
     }
-    fn set_lock_rotation(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_lock_rotation(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("lock_rotation", v)
     }
-    fn get_lock_rotation_w(&self) -> PyResult<bool> {
+    pub fn get_lock_rotation_w(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotation_w")?;
         x.extract()
     }
-    fn set_lock_rotation_w(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_rotation_w(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_rotation_w", v)
     }
-    fn get_lock_rotations_4d(&self) -> PyResult<bool> {
+    pub fn get_lock_rotations_4d(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotations_4d")?;
         x.extract()
     }
-    fn set_lock_rotations_4d(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_rotations_4d(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_rotations_4d", v)
     }
-    fn get_lock_scale(&self) -> PyResult<[bool; 3]> {
+    pub fn get_lock_scale(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("lock_scale")?;
         x.extract()
     }
-    fn set_lock_scale(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_lock_scale(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("lock_scale", v)
     }
-    fn get_matrix_world(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_world(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_world")?;
         x.extract()
     }
-    fn set_matrix_world(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_matrix_world(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("matrix_world", v)
     }
-    fn get_matrix_local(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_local(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_local")?;
         x.extract()
     }
-    fn set_matrix_local(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_matrix_local(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("matrix_local", v)
     }
-    fn get_matrix_basis(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_basis(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_basis")?;
         x.extract()
     }
-    fn set_matrix_basis(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_matrix_basis(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("matrix_basis", v)
     }
-    fn get_matrix_parent_inverse(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_parent_inverse(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_parent_inverse")?;
         x.extract()
     }
-    fn set_matrix_parent_inverse(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
+    pub fn set_matrix_parent_inverse(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("matrix_parent_inverse", v)
     }
-    fn get_modifiers(&self) -> PyResult<ObjectModifiers<'py>> {
+    pub fn get_modifiers(&self) -> PyResult<ObjectModifiers<'py>> {
         let x = self.bound().getattr("modifiers")?;
         x.extract()
     }
-    fn get_shader_effects(&self) -> PyResult<ObjectShaderFx<'py>> {
+    pub fn get_shader_effects(&self) -> PyResult<ObjectShaderFx<'py>> {
         let x = self.bound().getattr("shader_effects")?;
         x.extract()
     }
-    fn get_constraints(&self) -> PyResult<ObjectConstraints<'py>> {
+    pub fn get_constraints(&self) -> PyResult<ObjectConstraints<'py>> {
         let x = self.bound().getattr("constraints")?;
         x.extract()
     }
-    fn get_vertex_groups(&self) -> PyResult<VertexGroups<'py>> {
+    pub fn get_vertex_groups(&self) -> PyResult<VertexGroups<'py>> {
         let x = self.bound().getattr("vertex_groups")?;
         x.extract()
     }
-    fn get_empty_display_type(&self) -> PyResult<ObjectEmptyDrawtypeItems> {
+    pub fn get_empty_display_type(&self) -> PyResult<ObjectEmptyDrawtypeItems> {
         let x = self.bound().getattr("empty_display_type")?;
         x.extract()
     }
-    fn set_empty_display_type(&self, v: ObjectEmptyDrawtypeItems) -> PyResult<()> {
+    pub fn set_empty_display_type(&self, v: ObjectEmptyDrawtypeItems) -> PyResult<()> {
         self.bound().setattr("empty_display_type", v)
     }
-    fn get_empty_display_size(&self) -> PyResult<f32> {
+    pub fn get_empty_display_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("empty_display_size")?;
         x.extract()
     }
-    fn set_empty_display_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_empty_display_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("empty_display_size", v)
     }
-    fn get_empty_image_offset(&self) -> PyResult<[f32; 2]> {
+    pub fn get_empty_image_offset(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("empty_image_offset")?;
         x.extract()
     }
-    fn set_empty_image_offset(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_empty_image_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("empty_image_offset", v)
     }
-    fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
+    pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         x.extract()
     }
-    fn get_empty_image_depth(&self) -> PyResult<ObjectEmptyImageDepth> {
+    pub fn get_empty_image_depth(&self) -> PyResult<ObjectEmptyImageDepth> {
         let x = self.bound().getattr("empty_image_depth")?;
         x.extract()
     }
-    fn set_empty_image_depth(&self, v: ObjectEmptyImageDepth) -> PyResult<()> {
+    pub fn set_empty_image_depth(&self, v: ObjectEmptyImageDepth) -> PyResult<()> {
         self.bound().setattr("empty_image_depth", v)
     }
-    fn get_show_empty_image_perspective(&self) -> PyResult<bool> {
+    pub fn get_show_empty_image_perspective(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_empty_image_perspective")?;
         x.extract()
     }
-    fn set_show_empty_image_perspective(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_empty_image_perspective(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_empty_image_perspective", v)
     }
-    fn get_show_empty_image_orthographic(&self) -> PyResult<bool> {
+    pub fn get_show_empty_image_orthographic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_empty_image_orthographic")?;
         x.extract()
     }
-    fn set_show_empty_image_orthographic(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_empty_image_orthographic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_empty_image_orthographic", v)
     }
-    fn get_show_empty_image_only_axis_aligned(&self) -> PyResult<bool> {
+    pub fn get_show_empty_image_only_axis_aligned(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_empty_image_only_axis_aligned")?;
         x.extract()
     }
-    fn set_show_empty_image_only_axis_aligned(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_empty_image_only_axis_aligned(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_empty_image_only_axis_aligned", v)
     }
-    fn get_use_empty_image_alpha(&self) -> PyResult<bool> {
+    pub fn get_use_empty_image_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_empty_image_alpha")?;
         x.extract()
     }
-    fn set_use_empty_image_alpha(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_empty_image_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_empty_image_alpha", v)
     }
-    fn get_empty_image_side(&self) -> PyResult<ObjectEmptyImageSide> {
+    pub fn get_empty_image_side(&self) -> PyResult<ObjectEmptyImageSide> {
         let x = self.bound().getattr("empty_image_side")?;
         x.extract()
     }
-    fn set_empty_image_side(&self, v: ObjectEmptyImageSide) -> PyResult<()> {
+    pub fn set_empty_image_side(&self, v: ObjectEmptyImageSide) -> PyResult<()> {
         self.bound().setattr("empty_image_side", v)
     }
-    fn get_add_rest_position_attribute(&self) -> PyResult<bool> {
+    pub fn get_add_rest_position_attribute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("add_rest_position_attribute")?;
         x.extract()
     }
-    fn set_add_rest_position_attribute(&self, v: bool) -> PyResult<()> {
+    pub fn set_add_rest_position_attribute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("add_rest_position_attribute", v)
     }
-    fn get_pass_index(&self) -> PyResult<i64> {
+    pub fn get_pass_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pass_index")?;
         x.extract()
     }
-    fn set_pass_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_pass_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pass_index", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_field(&self) -> PyResult<FieldSettings<'py>> {
+    pub fn get_field(&self) -> PyResult<FieldSettings<'py>> {
         let x = self.bound().getattr("field")?;
         x.extract()
     }
-    fn get_collision(&self) -> PyResult<CollisionSettings<'py>> {
+    pub fn get_collision(&self) -> PyResult<CollisionSettings<'py>> {
         let x = self.bound().getattr("collision")?;
         x.extract()
     }
-    fn get_soft_body(&self) -> PyResult<SoftBodySettings<'py>> {
+    pub fn get_soft_body(&self) -> PyResult<SoftBodySettings<'py>> {
         let x = self.bound().getattr("soft_body")?;
         x.extract()
     }
-    fn get_particle_systems(&self) -> PyResult<ParticleSystems<'py>> {
+    pub fn get_particle_systems(&self) -> PyResult<ParticleSystems<'py>> {
         let x = self.bound().getattr("particle_systems")?;
         x.extract()
     }
-    fn get_rigid_body(&self) -> PyResult<RigidBodyObject<'py>> {
+    pub fn get_rigid_body(&self) -> PyResult<RigidBodyObject<'py>> {
         let x = self.bound().getattr("rigid_body")?;
         x.extract()
     }
-    fn get_rigid_body_constraint(&self) -> PyResult<RigidBodyConstraint<'py>> {
+    pub fn get_rigid_body_constraint(&self) -> PyResult<RigidBodyConstraint<'py>> {
         let x = self.bound().getattr("rigid_body_constraint")?;
         x.extract()
     }
-    fn get_use_simulation_cache(&self) -> PyResult<bool> {
+    pub fn get_use_simulation_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_simulation_cache")?;
         x.extract()
     }
-    fn set_use_simulation_cache(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_simulation_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_simulation_cache", v)
     }
-    fn get_hide_viewport(&self) -> PyResult<bool> {
+    pub fn get_hide_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_viewport")?;
         x.extract()
     }
-    fn set_hide_viewport(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_viewport", v)
     }
-    fn get_hide_select(&self) -> PyResult<bool> {
+    pub fn get_hide_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_select")?;
         x.extract()
     }
-    fn set_hide_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_select", v)
     }
-    fn get_hide_render(&self) -> PyResult<bool> {
+    pub fn get_hide_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_render")?;
         x.extract()
     }
-    fn set_hide_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_render", v)
     }
-    fn get_hide_probe_volume(&self) -> PyResult<bool> {
+    pub fn get_hide_probe_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_probe_volume")?;
         x.extract()
     }
-    fn set_hide_probe_volume(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_probe_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_probe_volume", v)
     }
-    fn get_hide_probe_sphere(&self) -> PyResult<bool> {
+    pub fn get_hide_probe_sphere(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_probe_sphere")?;
         x.extract()
     }
-    fn set_hide_probe_sphere(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_probe_sphere(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_probe_sphere", v)
     }
-    fn get_hide_probe_plane(&self) -> PyResult<bool> {
+    pub fn get_hide_probe_plane(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_probe_plane")?;
         x.extract()
     }
-    fn set_hide_probe_plane(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_probe_plane(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_probe_plane", v)
     }
-    fn get_hide_surface_pick(&self) -> PyResult<bool> {
+    pub fn get_hide_surface_pick(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_surface_pick")?;
         x.extract()
     }
-    fn set_hide_surface_pick(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_surface_pick(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_surface_pick", v)
     }
-    fn get_show_instancer_for_render(&self) -> PyResult<bool> {
+    pub fn get_show_instancer_for_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_instancer_for_render")?;
         x.extract()
     }
-    fn set_show_instancer_for_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_instancer_for_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_instancer_for_render", v)
     }
-    fn get_show_instancer_for_viewport(&self) -> PyResult<bool> {
+    pub fn get_show_instancer_for_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_instancer_for_viewport")?;
         x.extract()
     }
-    fn set_show_instancer_for_viewport(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_instancer_for_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_instancer_for_viewport", v)
     }
-    fn get_visible_camera(&self) -> PyResult<bool> {
+    pub fn get_visible_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("visible_camera")?;
         x.extract()
     }
-    fn set_visible_camera(&self, v: bool) -> PyResult<()> {
+    pub fn set_visible_camera(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("visible_camera", v)
     }
-    fn get_visible_diffuse(&self) -> PyResult<bool> {
+    pub fn get_visible_diffuse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("visible_diffuse")?;
         x.extract()
     }
-    fn set_visible_diffuse(&self, v: bool) -> PyResult<()> {
+    pub fn set_visible_diffuse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("visible_diffuse", v)
     }
-    fn get_visible_glossy(&self) -> PyResult<bool> {
+    pub fn get_visible_glossy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("visible_glossy")?;
         x.extract()
     }
-    fn set_visible_glossy(&self, v: bool) -> PyResult<()> {
+    pub fn set_visible_glossy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("visible_glossy", v)
     }
-    fn get_visible_transmission(&self) -> PyResult<bool> {
+    pub fn get_visible_transmission(&self) -> PyResult<bool> {
         let x = self.bound().getattr("visible_transmission")?;
         x.extract()
     }
-    fn set_visible_transmission(&self, v: bool) -> PyResult<()> {
+    pub fn set_visible_transmission(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("visible_transmission", v)
     }
-    fn get_visible_volume_scatter(&self) -> PyResult<bool> {
+    pub fn get_visible_volume_scatter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("visible_volume_scatter")?;
         x.extract()
     }
-    fn set_visible_volume_scatter(&self, v: bool) -> PyResult<()> {
+    pub fn set_visible_volume_scatter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("visible_volume_scatter", v)
     }
-    fn get_visible_shadow(&self) -> PyResult<bool> {
+    pub fn get_visible_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("visible_shadow")?;
         x.extract()
     }
-    fn set_visible_shadow(&self, v: bool) -> PyResult<()> {
+    pub fn set_visible_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("visible_shadow", v)
     }
-    fn get_is_holdout(&self) -> PyResult<bool> {
+    pub fn get_is_holdout(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_holdout")?;
         x.extract()
     }
-    fn set_is_holdout(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_holdout(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_holdout", v)
     }
-    fn get_is_shadow_catcher(&self) -> PyResult<bool> {
+    pub fn get_is_shadow_catcher(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_shadow_catcher")?;
         x.extract()
     }
-    fn set_is_shadow_catcher(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_shadow_catcher(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_shadow_catcher", v)
     }
-    fn get_instance_type(&self) -> PyResult<ObjectInstanceType> {
+    pub fn get_instance_type(&self) -> PyResult<ObjectInstanceType> {
         let x = self.bound().getattr("instance_type")?;
         x.extract()
     }
-    fn set_instance_type(&self, v: ObjectInstanceType) -> PyResult<()> {
+    pub fn set_instance_type(&self, v: ObjectInstanceType) -> PyResult<()> {
         self.bound().setattr("instance_type", v)
     }
-    fn get_use_instance_vertices_rotation(&self) -> PyResult<bool> {
+    pub fn get_use_instance_vertices_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_instance_vertices_rotation")?;
         x.extract()
     }
-    fn set_use_instance_vertices_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_instance_vertices_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_instance_vertices_rotation", v)
     }
-    fn get_use_instance_faces_scale(&self) -> PyResult<bool> {
+    pub fn get_use_instance_faces_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_instance_faces_scale")?;
         x.extract()
     }
-    fn set_use_instance_faces_scale(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_instance_faces_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_instance_faces_scale", v)
     }
-    fn get_instance_faces_scale(&self) -> PyResult<f32> {
+    pub fn get_instance_faces_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("instance_faces_scale")?;
         x.extract()
     }
-    fn set_instance_faces_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_instance_faces_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("instance_faces_scale", v)
     }
-    fn get_instance_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_instance_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("instance_collection")?;
         x.extract()
     }
-    fn set_instance_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_instance_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("instance_collection", v)
     }
-    fn get_is_instancer(&self) -> PyResult<bool> {
+    pub fn get_is_instancer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_instancer")?;
         x.extract()
     }
-    fn get_display_type(&self) -> PyResult<ObjectDisplayType> {
+    pub fn get_display_type(&self) -> PyResult<ObjectDisplayType> {
         let x = self.bound().getattr("display_type")?;
         x.extract()
     }
-    fn set_display_type(&self, v: ObjectDisplayType) -> PyResult<()> {
+    pub fn set_display_type(&self, v: ObjectDisplayType) -> PyResult<()> {
         self.bound().setattr("display_type", v)
     }
-    fn get_show_bounds(&self) -> PyResult<bool> {
+    pub fn get_show_bounds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_bounds")?;
         x.extract()
     }
-    fn set_show_bounds(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_bounds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_bounds", v)
     }
-    fn get_display_bounds_type(&self) -> PyResult<ObjectDisplayBoundsType> {
+    pub fn get_display_bounds_type(&self) -> PyResult<ObjectDisplayBoundsType> {
         let x = self.bound().getattr("display_bounds_type")?;
         x.extract()
     }
-    fn set_display_bounds_type(&self, v: ObjectDisplayBoundsType) -> PyResult<()> {
+    pub fn set_display_bounds_type(&self, v: ObjectDisplayBoundsType) -> PyResult<()> {
         self.bound().setattr("display_bounds_type", v)
     }
-    fn get_show_name(&self) -> PyResult<bool> {
+    pub fn get_show_name(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_name")?;
         x.extract()
     }
-    fn set_show_name(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_name(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_name", v)
     }
-    fn get_show_axis(&self) -> PyResult<bool> {
+    pub fn get_show_axis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_axis")?;
         x.extract()
     }
-    fn set_show_axis(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_axis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_axis", v)
     }
-    fn get_show_texture_space(&self) -> PyResult<bool> {
+    pub fn get_show_texture_space(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_texture_space")?;
         x.extract()
     }
-    fn set_show_texture_space(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_texture_space(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_texture_space", v)
     }
-    fn get_show_wire(&self) -> PyResult<bool> {
+    pub fn get_show_wire(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_wire")?;
         x.extract()
     }
-    fn set_show_wire(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_wire(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_wire", v)
     }
-    fn get_show_all_edges(&self) -> PyResult<bool> {
+    pub fn get_show_all_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_all_edges")?;
         x.extract()
     }
-    fn set_show_all_edges(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_all_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_all_edges", v)
     }
-    fn get_use_grease_pencil_lights(&self) -> PyResult<bool> {
+    pub fn get_use_grease_pencil_lights(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_grease_pencil_lights")?;
         x.extract()
     }
-    fn set_use_grease_pencil_lights(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_grease_pencil_lights(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_grease_pencil_lights", v)
     }
-    fn get_show_transparent(&self) -> PyResult<bool> {
+    pub fn get_show_transparent(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_transparent")?;
         x.extract()
     }
-    fn set_show_transparent(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_transparent(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_transparent", v)
     }
-    fn get_show_in_front(&self) -> PyResult<bool> {
+    pub fn get_show_in_front(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_in_front")?;
         x.extract()
     }
-    fn set_show_in_front(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_in_front(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_in_front", v)
     }
-    fn get_pose(&self) -> PyResult<Pose<'py>> {
+    pub fn get_pose(&self) -> PyResult<Pose<'py>> {
         let x = self.bound().getattr("pose")?;
         x.extract()
     }
-    fn get_show_only_shape_key(&self) -> PyResult<bool> {
+    pub fn get_show_only_shape_key(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_shape_key")?;
         x.extract()
     }
-    fn set_show_only_shape_key(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_only_shape_key(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_shape_key", v)
     }
-    fn get_use_shape_key_edit_mode(&self) -> PyResult<bool> {
+    pub fn get_use_shape_key_edit_mode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shape_key_edit_mode")?;
         x.extract()
     }
-    fn set_use_shape_key_edit_mode(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_shape_key_edit_mode(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shape_key_edit_mode", v)
     }
-    fn get_active_shape_key(&self) -> PyResult<ShapeKey<'py>> {
+    pub fn get_active_shape_key(&self) -> PyResult<ShapeKey<'py>> {
         let x = self.bound().getattr("active_shape_key")?;
         x.extract()
     }
-    fn get_active_shape_key_index(&self) -> PyResult<i64> {
+    pub fn get_active_shape_key_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_shape_key_index")?;
         x.extract()
     }
-    fn set_active_shape_key_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_shape_key_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_shape_key_index", v)
     }
-    fn get_use_dynamic_topology_sculpting(&self) -> PyResult<bool> {
+    pub fn get_use_dynamic_topology_sculpting(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dynamic_topology_sculpting")?;
         x.extract()
     }
-    fn get_is_from_instancer(&self) -> PyResult<bool> {
+    pub fn get_is_from_instancer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_from_instancer")?;
         x.extract()
     }
-    fn get_is_from_set(&self) -> PyResult<bool> {
+    pub fn get_is_from_set(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_from_set")?;
         x.extract()
     }
-    fn get_display(&self) -> PyResult<ObjectDisplay<'py>> {
+    pub fn get_display(&self) -> PyResult<ObjectDisplay<'py>> {
         let x = self.bound().getattr("display")?;
         x.extract()
     }
-    fn get_lineart(&self) -> PyResult<ObjectLineArt<'py>> {
+    pub fn get_lineart(&self) -> PyResult<ObjectLineArt<'py>> {
         let x = self.bound().getattr("lineart")?;
         x.extract()
     }
-    fn get_use_mesh_mirror_x(&self) -> PyResult<bool> {
+    pub fn get_use_mesh_mirror_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mesh_mirror_x")?;
         x.extract()
     }
-    fn set_use_mesh_mirror_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mesh_mirror_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mesh_mirror_x", v)
     }
-    fn get_use_mesh_mirror_y(&self) -> PyResult<bool> {
+    pub fn get_use_mesh_mirror_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mesh_mirror_y")?;
         x.extract()
     }
-    fn set_use_mesh_mirror_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mesh_mirror_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mesh_mirror_y", v)
     }
-    fn get_use_mesh_mirror_z(&self) -> PyResult<bool> {
+    pub fn get_use_mesh_mirror_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mesh_mirror_z")?;
         x.extract()
     }
-    fn set_use_mesh_mirror_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mesh_mirror_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mesh_mirror_z", v)
     }
-    fn get_lightgroup(&self) -> PyResult<String> {
+    pub fn get_lightgroup(&self) -> PyResult<String> {
         let x = self.bound().getattr("lightgroup")?;
         x.extract()
     }
-    fn set_lightgroup(&self, v: &str) -> PyResult<()> {
+    pub fn set_lightgroup(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("lightgroup", v)
     }
-    fn get_light_linking(&self) -> PyResult<ObjectLightLinking<'py>> {
+    pub fn get_light_linking(&self) -> PyResult<ObjectLightLinking<'py>> {
         let x = self.bound().getattr("light_linking")?;
         x.extract()
     }
-    fn get_shadow_terminator_normal_offset(&self) -> PyResult<f32> {
+    pub fn get_shadow_terminator_normal_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_terminator_normal_offset")?;
         x.extract()
     }
-    fn set_shadow_terminator_normal_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_terminator_normal_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_terminator_normal_offset", v)
     }
-    fn get_shadow_terminator_geometry_offset(&self) -> PyResult<f32> {
+    pub fn get_shadow_terminator_geometry_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_terminator_geometry_offset")?;
         x.extract()
     }
-    fn set_shadow_terminator_geometry_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_terminator_geometry_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_terminator_geometry_offset", v)
     }
-    fn get_shadow_terminator_shading_offset(&self) -> PyResult<f32> {
+    pub fn get_shadow_terminator_shading_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_terminator_shading_offset")?;
         x.extract()
     }
-    fn set_shadow_terminator_shading_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_terminator_shading_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_terminator_shading_offset", v)
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn get_animation_visualization(&self) -> PyResult<AnimViz<'py>> {
+    pub fn get_animation_visualization(&self) -> PyResult<AnimViz<'py>> {
         let x = self.bound().getattr("animation_visualization")?;
         x.extract()
     }
-    fn get_motion_path(&self) -> PyResult<MotionPath<'py>> {
+    pub fn get_motion_path(&self) -> PyResult<MotionPath<'py>> {
         let x = self.bound().getattr("motion_path")?;
         x.extract()
     }
-    fn get_selection_sets(&self) -> PyResult<BpyPropCollection<'py, SelectionSet<'py>>> {
+    pub fn get_selection_sets(&self) -> PyResult<BpyPropCollection<'py, SelectionSet<'py>>> {
         let x = self.bound().getattr("selection_sets")?;
         x.extract()
     }
-    fn get_active_selection_set(&self) -> PyResult<i64> {
+    pub fn get_active_selection_set(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_selection_set")?;
         x.extract()
     }
-    fn set_active_selection_set(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_selection_set(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_selection_set", v)
     }
-    fn get_cycles(&self) -> PyResult<CyclesObjectSettings<'py>> {
+    pub fn get_cycles(&self) -> PyResult<CyclesObjectSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         x.extract()
     }
-    fn get_rbr_object_settings(&self) -> PyResult<RBRObjectSettings<'py>> {
+    pub fn get_rbr_object_settings(&self) -> PyResult<RBRObjectSettings<'py>> {
         let x = self.bound().getattr("rbr_object_settings")?;
         x.extract()
     }
-    fn select_get(
+    pub fn select_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
     ) -> PyResult<(bool)>
@@ -1944,7 +1941,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("select_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn select_set(
+    pub fn select_set(
         &self,
         state: bool,
         view_layer: Option<&ViewLayer<'py>>,
@@ -1961,7 +1958,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("select_set", args, Some(&kwargs))?;
         Ok(())
     }
-    fn hide_get(
+    pub fn hide_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
     ) -> PyResult<(bool)>
@@ -1976,7 +1973,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("hide_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn hide_set(
+    pub fn hide_set(
         &self,
         state: bool,
         view_layer: Option<&ViewLayer<'py>>,
@@ -1993,7 +1990,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("hide_set", args, Some(&kwargs))?;
         Ok(())
     }
-    fn visible_get(
+    pub fn visible_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
         viewport: Option<&SpaceView3D<'py>>,
@@ -2012,7 +2009,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("visible_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn holdout_get(
+    pub fn holdout_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
     ) -> PyResult<(bool)>
@@ -2027,7 +2024,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("holdout_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn indirect_only_get(
+    pub fn indirect_only_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
     ) -> PyResult<(bool)>
@@ -2042,7 +2039,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("indirect_only_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn local_view_get(
+    pub fn local_view_get(
         &self,
         viewport: &SpaceView3D<'py>,
     ) -> PyResult<(bool)>
@@ -2054,7 +2051,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("local_view_get", args, None)?;
         Ok(result.extract()?)
     }
-    fn local_view_set(
+    pub fn local_view_set(
         &self,
         viewport: &SpaceView3D<'py>,
         state: bool,
@@ -2068,7 +2065,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("local_view_set", args, None)?;
         Ok(())
     }
-    fn visible_in_viewport_get(
+    pub fn visible_in_viewport_get(
         &self,
         viewport: &SpaceView3D<'py>,
     ) -> PyResult<(bool)>
@@ -2080,7 +2077,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("visible_in_viewport_get", args, None)?;
         Ok(result.extract()?)
     }
-    fn convert_space(
+    pub fn convert_space(
         &self,
         pose_bone: Option<&PoseBone<'py>>,
         matrix: Option<[[f32; 4]; 4]>,
@@ -2107,7 +2104,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("convert_space", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn calc_matrix_camera(
+    pub fn calc_matrix_camera(
         &self,
         depsgraph: &Depsgraph<'py>,
         x: Option<i64>,
@@ -2136,7 +2133,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("calc_matrix_camera", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn camera_fit_coords(
+    pub fn camera_fit_coords(
         &self,
         depsgraph: &Depsgraph<'py>,
         coordinates: [f32; 1],
@@ -2150,7 +2147,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("camera_fit_coords", args, None)?;
         Ok(result.extract()?)
     }
-    fn crazyspace_eval(
+    pub fn crazyspace_eval(
         &self,
         depsgraph: &Depsgraph<'py>,
         scene: &Scene<'py>,
@@ -2164,7 +2161,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("crazyspace_eval", args, None)?;
         Ok(())
     }
-    fn crazyspace_displacement_to_deformed(
+    pub fn crazyspace_displacement_to_deformed(
         &self,
         vertex_index: Option<i64>,
         displacement: Option<[f32; 3]>,
@@ -2183,7 +2180,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("crazyspace_displacement_to_deformed", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn crazyspace_displacement_to_original(
+    pub fn crazyspace_displacement_to_original(
         &self,
         vertex_index: Option<i64>,
         displacement: Option<[f32; 3]>,
@@ -2202,7 +2199,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("crazyspace_displacement_to_original", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn crazyspace_eval_clear(
+    pub fn crazyspace_eval_clear(
         &self,
     ) -> PyResult<()>
     {
@@ -2212,7 +2209,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("crazyspace_eval_clear", args, None)?;
         Ok(())
     }
-    fn to_mesh(
+    pub fn to_mesh(
         &self,
         preserve_all_data_layers: Option<bool>,
         depsgraph: Option<&Depsgraph<'py>>,
@@ -2231,7 +2228,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("to_mesh", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn to_mesh_clear(
+    pub fn to_mesh_clear(
         &self,
     ) -> PyResult<()>
     {
@@ -2241,7 +2238,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("to_mesh_clear", args, None)?;
         Ok(())
     }
-    fn to_curve(
+    pub fn to_curve(
         &self,
         depsgraph: &Depsgraph<'py>,
         apply_modifiers: Option<bool>,
@@ -2258,7 +2255,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("to_curve", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn to_curve_clear(
+    pub fn to_curve_clear(
         &self,
     ) -> PyResult<()>
     {
@@ -2268,7 +2265,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("to_curve_clear", args, None)?;
         Ok(())
     }
-    fn find_armature(
+    pub fn find_armature(
         &self,
     ) -> PyResult<(Object<'py>)>
     {
@@ -2278,7 +2275,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("find_armature", args, None)?;
         Ok(result.extract()?)
     }
-    fn shape_key_add(
+    pub fn shape_key_add(
         &self,
         name: Option<&str>,
         from_mix: Option<bool>,
@@ -2297,7 +2294,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("shape_key_add", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn shape_key_remove(
+    pub fn shape_key_remove(
         &self,
         key: &ShapeKey<'py>,
     ) -> PyResult<()>
@@ -2309,7 +2306,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("shape_key_remove", args, None)?;
         Ok(())
     }
-    fn shape_key_clear(
+    pub fn shape_key_clear(
         &self,
     ) -> PyResult<()>
     {
@@ -2319,7 +2316,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("shape_key_clear", args, None)?;
         Ok(())
     }
-    fn ray_cast(
+    pub fn ray_cast(
         &self,
         origin: [f32; 3],
         direction: [f32; 3],
@@ -2342,7 +2339,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("ray_cast", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn closest_point_on_mesh(
+    pub fn closest_point_on_mesh(
         &self,
         origin: [f32; 3],
         distance: Option<f32>,
@@ -2363,7 +2360,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("closest_point_on_mesh", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn is_modified(
+    pub fn is_modified(
         &self,
         scene: &Scene<'py>,
         settings: ObjectIsModifiedSettings,
@@ -2377,7 +2374,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("is_modified", args, None)?;
         Ok(result.extract()?)
     }
-    fn is_deform_modified(
+    pub fn is_deform_modified(
         &self,
         scene: &Scene<'py>,
         settings: ObjectIsDeformModifiedSettings,
@@ -2391,7 +2388,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("is_deform_modified", args, None)?;
         Ok(result.extract()?)
     }
-    fn update_from_editmode(
+    pub fn update_from_editmode(
         &self,
     ) -> PyResult<(bool)>
     {
@@ -2401,7 +2398,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("update_from_editmode", args, None)?;
         Ok(result.extract()?)
     }
-    fn cache_release(
+    pub fn cache_release(
         &self,
     ) -> PyResult<()>
     {
@@ -2411,7 +2408,7 @@ pub trait IsObject<'py>: IsID<'py> {
         let result = self.bound().call_method("cache_release", args, None)?;
         Ok(())
     }
-    fn evaluated_geometry(
+    pub fn evaluated_geometry(
         &self,
     ) -> PyResult<()>
     {

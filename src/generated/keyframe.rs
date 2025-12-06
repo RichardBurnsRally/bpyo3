@@ -230,113 +230,110 @@ impl<'py> IntoPyObject<'py> for Keyframe<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyframe<'py> for Keyframe<'py> {}
 impl<'py> Keyframe<'py> {
-}
-pub trait IsKeyframe<'py>: BpyStruct<'py> {
-    fn get_select_left_handle(&self) -> PyResult<bool> {
+    pub fn get_select_left_handle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_left_handle")?;
         x.extract()
     }
-    fn set_select_left_handle(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_left_handle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_left_handle", v)
     }
-    fn get_select_right_handle(&self) -> PyResult<bool> {
+    pub fn get_select_right_handle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_right_handle")?;
         x.extract()
     }
-    fn set_select_right_handle(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_right_handle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_right_handle", v)
     }
-    fn get_select_control_point(&self) -> PyResult<bool> {
+    pub fn get_select_control_point(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_control_point")?;
         x.extract()
     }
-    fn set_select_control_point(&self, v: bool) -> PyResult<()> {
+    pub fn set_select_control_point(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_control_point", v)
     }
-    fn get_handle_left_type(&self) -> PyResult<KeyframeHandleTypeItems> {
+    pub fn get_handle_left_type(&self) -> PyResult<KeyframeHandleTypeItems> {
         let x = self.bound().getattr("handle_left_type")?;
         x.extract()
     }
-    fn set_handle_left_type(&self, v: KeyframeHandleTypeItems) -> PyResult<()> {
+    pub fn set_handle_left_type(&self, v: KeyframeHandleTypeItems) -> PyResult<()> {
         self.bound().setattr("handle_left_type", v)
     }
-    fn get_handle_right_type(&self) -> PyResult<KeyframeHandleTypeItems> {
+    pub fn get_handle_right_type(&self) -> PyResult<KeyframeHandleTypeItems> {
         let x = self.bound().getattr("handle_right_type")?;
         x.extract()
     }
-    fn set_handle_right_type(&self, v: KeyframeHandleTypeItems) -> PyResult<()> {
+    pub fn set_handle_right_type(&self, v: KeyframeHandleTypeItems) -> PyResult<()> {
         self.bound().setattr("handle_right_type", v)
     }
-    fn get_interpolation(&self) -> PyResult<BeztripleInterpolationModeItems> {
+    pub fn get_interpolation(&self) -> PyResult<BeztripleInterpolationModeItems> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
-    fn set_interpolation(&self, v: BeztripleInterpolationModeItems) -> PyResult<()> {
+    pub fn set_interpolation(&self, v: BeztripleInterpolationModeItems) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
-    fn get_type(&self) -> PyResult<BeztripleKeyframeTypeItems> {
+    pub fn get_type(&self) -> PyResult<BeztripleKeyframeTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: BeztripleKeyframeTypeItems) -> PyResult<()> {
+    pub fn set_type(&self, v: BeztripleKeyframeTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_easing(&self) -> PyResult<BeztripleInterpolationEasingItems> {
+    pub fn get_easing(&self) -> PyResult<BeztripleInterpolationEasingItems> {
         let x = self.bound().getattr("easing")?;
         x.extract()
     }
-    fn set_easing(&self, v: BeztripleInterpolationEasingItems) -> PyResult<()> {
+    pub fn set_easing(&self, v: BeztripleInterpolationEasingItems) -> PyResult<()> {
         self.bound().setattr("easing", v)
     }
-    fn get_back(&self) -> PyResult<f32> {
+    pub fn get_back(&self) -> PyResult<f32> {
         let x = self.bound().getattr("back")?;
         x.extract()
     }
-    fn set_back(&self, v: f32) -> PyResult<()> {
+    pub fn set_back(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("back", v)
     }
-    fn get_amplitude(&self) -> PyResult<f32> {
+    pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
-    fn set_amplitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
-    fn get_period(&self) -> PyResult<f32> {
+    pub fn get_period(&self) -> PyResult<f32> {
         let x = self.bound().getattr("period")?;
         x.extract()
     }
-    fn set_period(&self, v: f32) -> PyResult<()> {
+    pub fn set_period(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("period", v)
     }
-    fn get_handle_left(&self) -> PyResult<[f32; 2]> {
+    pub fn get_handle_left(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("handle_left")?;
         x.extract()
     }
-    fn set_handle_left(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_handle_left(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("handle_left", v)
     }
-    fn get_co(&self) -> PyResult<[f32; 2]> {
+    pub fn get_co(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
-    fn get_co_ui(&self) -> PyResult<[f32; 2]> {
+    pub fn get_co_ui(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("co_ui")?;
         x.extract()
     }
-    fn set_co_ui(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_co_ui(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("co_ui", v)
     }
-    fn get_handle_right(&self) -> PyResult<[f32; 2]> {
+    pub fn get_handle_right(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("handle_right")?;
         x.extract()
     }
-    fn set_handle_right(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_handle_right(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("handle_right", v)
     }
 }

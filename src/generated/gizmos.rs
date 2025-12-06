@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for Gizmos<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGizmos<'py> for Gizmos<'py> {}
 impl<'py> Gizmos<'py> {
-}
-pub trait IsGizmos<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         type_: &str,
     ) -> PyResult<(Gizmo<'py>)>
@@ -61,7 +58,7 @@ pub trait IsGizmos<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         gizmo: &Gizmo<'py>,
     ) -> PyResult<()>
@@ -73,7 +70,7 @@ pub trait IsGizmos<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeGamma<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeGamma<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeGamma<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeGamma<'py> {}
-impl<'py> IsCompositorNodeGamma<'py> for CompositorNodeGamma<'py> {}
 impl<'py> CompositorNodeGamma<'py> {
-}
-pub trait IsCompositorNodeGamma<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

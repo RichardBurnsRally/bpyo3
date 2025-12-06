@@ -46,11 +46,8 @@ impl<'py> IntoPyObject<'py> for Short2Attribute<'py> {
     }
 }
 impl<'py> IsAttribute<'py> for Short2Attribute<'py> {}
-impl<'py> IsShort2Attribute<'py> for Short2Attribute<'py> {}
 impl<'py> Short2Attribute<'py> {
-}
-pub trait IsShort2Attribute<'py>: IsAttribute<'py> {
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, Short2AttributeValue<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, Short2AttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }

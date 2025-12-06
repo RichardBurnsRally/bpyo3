@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for CacheFileLayers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCacheFileLayers<'py> for CacheFileLayers<'py> {}
 impl<'py> CacheFileLayers<'py> {
-}
-pub trait IsCacheFileLayers<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<CacheFileLayer<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<CacheFileLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&CacheFileLayer<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&CacheFileLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         filepath: &str,
     ) -> PyResult<(CacheFileLayer<'py>)>
@@ -68,7 +65,7 @@ pub trait IsCacheFileLayers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         layer: &CacheFileLayer<'py>,
     ) -> PyResult<()>

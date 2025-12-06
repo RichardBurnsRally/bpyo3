@@ -323,208 +323,205 @@ impl<'py> IntoPyObject<'py> for Image<'py> {
     }
 }
 impl<'py> IsID<'py> for Image<'py> {}
-impl<'py> IsImage<'py> for Image<'py> {}
 impl<'py> Image<'py> {
-}
-pub trait IsImage<'py>: IsID<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_filepath_raw(&self) -> PyResult<String> {
+    pub fn get_filepath_raw(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath_raw")?;
         x.extract()
     }
-    fn set_filepath_raw(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath_raw(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath_raw", v)
     }
-    fn get_file_format(&self) -> PyResult<ImageTypeAllItems> {
+    pub fn get_file_format(&self) -> PyResult<ImageTypeAllItems> {
         let x = self.bound().getattr("file_format")?;
         x.extract()
     }
-    fn set_file_format(&self, v: ImageTypeAllItems) -> PyResult<()> {
+    pub fn set_file_format(&self, v: ImageTypeAllItems) -> PyResult<()> {
         self.bound().setattr("file_format", v)
     }
-    fn get_source(&self) -> PyResult<ImageSource> {
+    pub fn get_source(&self) -> PyResult<ImageSource> {
         let x = self.bound().getattr("source")?;
         x.extract()
     }
-    fn set_source(&self, v: ImageSource) -> PyResult<()> {
+    pub fn set_source(&self, v: ImageSource) -> PyResult<()> {
         self.bound().setattr("source", v)
     }
-    fn get_type(&self) -> PyResult<ImageType> {
+    pub fn get_type(&self) -> PyResult<ImageType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
+    pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
         x.extract()
     }
-    fn get_packed_files(&self) -> PyResult<BpyPropCollection<'py, ImagePackedFile<'py>>> {
+    pub fn get_packed_files(&self) -> PyResult<BpyPropCollection<'py, ImagePackedFile<'py>>> {
         let x = self.bound().getattr("packed_files")?;
         x.extract()
     }
-    fn get_use_view_as_render(&self) -> PyResult<bool> {
+    pub fn get_use_view_as_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_view_as_render")?;
         x.extract()
     }
-    fn set_use_view_as_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_view_as_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_view_as_render", v)
     }
-    fn get_use_deinterlace(&self) -> PyResult<bool> {
+    pub fn get_use_deinterlace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deinterlace")?;
         x.extract()
     }
-    fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deinterlace", v)
     }
-    fn get_use_multiview(&self) -> PyResult<bool> {
+    pub fn get_use_multiview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multiview")?;
         x.extract()
     }
-    fn set_use_multiview(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_multiview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multiview", v)
     }
-    fn get_is_stereo_3d(&self) -> PyResult<bool> {
+    pub fn get_is_stereo_3d(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_stereo_3d")?;
         x.extract()
     }
-    fn get_is_multiview(&self) -> PyResult<bool> {
+    pub fn get_is_multiview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_multiview")?;
         x.extract()
     }
-    fn get_is_dirty(&self) -> PyResult<bool> {
+    pub fn get_is_dirty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_dirty")?;
         x.extract()
     }
-    fn get_generated_type(&self) -> PyResult<ImageGeneratedTypeItems> {
+    pub fn get_generated_type(&self) -> PyResult<ImageGeneratedTypeItems> {
         let x = self.bound().getattr("generated_type")?;
         x.extract()
     }
-    fn set_generated_type(&self, v: ImageGeneratedTypeItems) -> PyResult<()> {
+    pub fn set_generated_type(&self, v: ImageGeneratedTypeItems) -> PyResult<()> {
         self.bound().setattr("generated_type", v)
     }
-    fn get_generated_width(&self) -> PyResult<i64> {
+    pub fn get_generated_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("generated_width")?;
         x.extract()
     }
-    fn set_generated_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_generated_width(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("generated_width", v)
     }
-    fn get_generated_height(&self) -> PyResult<i64> {
+    pub fn get_generated_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("generated_height")?;
         x.extract()
     }
-    fn set_generated_height(&self, v: i64) -> PyResult<()> {
+    pub fn set_generated_height(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("generated_height", v)
     }
-    fn get_use_generated_float(&self) -> PyResult<bool> {
+    pub fn get_use_generated_float(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_generated_float")?;
         x.extract()
     }
-    fn set_use_generated_float(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_generated_float(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_generated_float", v)
     }
-    fn get_generated_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_generated_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("generated_color")?;
         x.extract()
     }
-    fn set_generated_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_generated_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("generated_color", v)
     }
-    fn get_display_aspect(&self) -> PyResult<[f32; 2]> {
+    pub fn get_display_aspect(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("display_aspect")?;
         x.extract()
     }
-    fn set_display_aspect(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_display_aspect(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("display_aspect", v)
     }
-    fn get_render_slots(&self) -> PyResult<RenderSlots<'py>> {
+    pub fn get_render_slots(&self) -> PyResult<RenderSlots<'py>> {
         let x = self.bound().getattr("render_slots")?;
         x.extract()
     }
-    fn get_tiles(&self) -> PyResult<UDIMTiles<'py>> {
+    pub fn get_tiles(&self) -> PyResult<UDIMTiles<'py>> {
         let x = self.bound().getattr("tiles")?;
         x.extract()
     }
-    fn get_has_data(&self) -> PyResult<bool> {
+    pub fn get_has_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_data")?;
         x.extract()
     }
-    fn get_depth(&self) -> PyResult<i64> {
+    pub fn get_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("depth")?;
         x.extract()
     }
-    fn get_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_size(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn get_resolution(&self) -> PyResult<[f32; 2]> {
+    pub fn get_resolution(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("resolution")?;
         x.extract()
     }
-    fn set_resolution(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_resolution(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("resolution", v)
     }
-    fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
-    fn get_pixels(&self) -> PyResult<Vec<f32>> {
+    pub fn get_pixels(&self) -> PyResult<Vec<f32>> {
         let x = self.bound().getattr("pixels")?;
         x.extract()
     }
-    fn set_pixels(&self, v: Vec<f32>) -> PyResult<()> {
+    pub fn set_pixels(&self, v: Vec<f32>) -> PyResult<()> {
         self.bound().setattr("pixels", v)
     }
-    fn get_channels(&self) -> PyResult<i64> {
+    pub fn get_channels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
-    fn get_is_float(&self) -> PyResult<bool> {
+    pub fn get_is_float(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_float")?;
         x.extract()
     }
-    fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
+    pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
         let x = self.bound().getattr("colorspace_settings")?;
         x.extract()
     }
-    fn get_alpha_mode(&self) -> PyResult<ImageAlphaMode> {
+    pub fn get_alpha_mode(&self) -> PyResult<ImageAlphaMode> {
         let x = self.bound().getattr("alpha_mode")?;
         x.extract()
     }
-    fn set_alpha_mode(&self, v: ImageAlphaMode) -> PyResult<()> {
+    pub fn set_alpha_mode(&self, v: ImageAlphaMode) -> PyResult<()> {
         self.bound().setattr("alpha_mode", v)
     }
-    fn get_use_half_precision(&self) -> PyResult<bool> {
+    pub fn get_use_half_precision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_half_precision")?;
         x.extract()
     }
-    fn set_use_half_precision(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_half_precision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_half_precision", v)
     }
-    fn get_seam_margin(&self) -> PyResult<i64> {
+    pub fn get_seam_margin(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seam_margin")?;
         x.extract()
     }
-    fn set_seam_margin(&self, v: i64) -> PyResult<()> {
+    pub fn set_seam_margin(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seam_margin", v)
     }
-    fn get_views_format(&self) -> PyResult<ViewsFormatItems> {
+    pub fn get_views_format(&self) -> PyResult<ViewsFormatItems> {
         let x = self.bound().getattr("views_format")?;
         x.extract()
     }
-    fn set_views_format(&self, v: ViewsFormatItems) -> PyResult<()> {
+    pub fn set_views_format(&self, v: ViewsFormatItems) -> PyResult<()> {
         self.bound().setattr("views_format", v)
     }
-    fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
+    pub fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
         let x = self.bound().getattr("stereo_3d_format")?;
         x.extract()
     }
-    fn save_render(
+    pub fn save_render(
         &self,
         filepath: &str,
         scene: Option<&Scene<'py>>,
@@ -545,7 +542,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("save_render", args, Some(&kwargs))?;
         Ok(())
     }
-    fn save(
+    pub fn save(
         &self,
         filepath: Option<&str>,
         quality: Option<i64>,
@@ -568,7 +565,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("save", args, Some(&kwargs))?;
         Ok(())
     }
-    fn pack(
+    pub fn pack(
         &self,
         data: Option<&str>,
         data_len: Option<i64>,
@@ -587,7 +584,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("pack", args, Some(&kwargs))?;
         Ok(())
     }
-    fn unpack(
+    pub fn unpack(
         &self,
         method: Option<UnpackMethodItems>,
     ) -> PyResult<()>
@@ -602,7 +599,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("unpack", args, Some(&kwargs))?;
         Ok(())
     }
-    fn reload(
+    pub fn reload(
         &self,
     ) -> PyResult<()>
     {
@@ -612,7 +609,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("reload", args, None)?;
         Ok(())
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {
@@ -622,7 +619,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
-    fn scale(
+    pub fn scale(
         &self,
         width: i64,
         height: i64,
@@ -645,7 +642,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("scale", args, Some(&kwargs))?;
         Ok(())
     }
-    fn gl_touch(
+    pub fn gl_touch(
         &self,
         frame: Option<i64>,
         layer_index: Option<i64>,
@@ -668,7 +665,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("gl_touch", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn gl_load(
+    pub fn gl_load(
         &self,
         frame: Option<i64>,
         layer_index: Option<i64>,
@@ -691,7 +688,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("gl_load", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn gl_free(
+    pub fn gl_free(
         &self,
     ) -> PyResult<()>
     {
@@ -701,7 +698,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("gl_free", args, None)?;
         Ok(())
     }
-    fn filepath_from_user(
+    pub fn filepath_from_user(
         &self,
         image_user: Option<&ImageUser<'py>>,
     ) -> PyResult<(String)>
@@ -716,7 +713,7 @@ pub trait IsImage<'py>: IsID<'py> {
         let result = self.bound().call_method("filepath_from_user", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn buffers_free(
+    pub fn buffers_free(
         &self,
     ) -> PyResult<()>
     {

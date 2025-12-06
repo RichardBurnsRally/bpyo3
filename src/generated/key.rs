@@ -111,38 +111,35 @@ impl<'py> IntoPyObject<'py> for Key<'py> {
     }
 }
 impl<'py> IsID<'py> for Key<'py> {}
-impl<'py> IsKey<'py> for Key<'py> {}
 impl<'py> Key<'py> {
-}
-pub trait IsKey<'py>: IsID<'py> {
-    fn get_reference_key(&self) -> PyResult<ShapeKey<'py>> {
+    pub fn get_reference_key(&self) -> PyResult<ShapeKey<'py>> {
         let x = self.bound().getattr("reference_key")?;
         x.extract()
     }
-    fn get_key_blocks(&self) -> PyResult<BpyPropCollection<'py, ShapeKey<'py>>> {
+    pub fn get_key_blocks(&self) -> PyResult<BpyPropCollection<'py, ShapeKey<'py>>> {
         let x = self.bound().getattr("key_blocks")?;
         x.extract()
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn get_user(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_user(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("user")?;
         x.extract()
     }
-    fn get_use_relative(&self) -> PyResult<bool> {
+    pub fn get_use_relative(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_relative")?;
         x.extract()
     }
-    fn set_use_relative(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_relative(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_relative", v)
     }
-    fn get_eval_time(&self) -> PyResult<f32> {
+    pub fn get_eval_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_time")?;
         x.extract()
     }
-    fn set_eval_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_eval_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_time", v)
     }
 }

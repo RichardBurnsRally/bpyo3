@@ -705,391 +705,388 @@ impl<'py> IntoPyObject<'py> for ViewLayer<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsViewLayer<'py> for ViewLayer<'py> {}
 impl<'py> ViewLayer<'py> {
-}
-pub trait IsViewLayer<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_material_override(&self) -> PyResult<Option<Material<'py>>> {
+    pub fn get_material_override(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material_override")?;
         x.extract()
     }
-    fn set_material_override(&self, v: Option<&Material<'py>>) -> PyResult<()> {
+    pub fn set_material_override(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material_override", v)
     }
-    fn get_world_override(&self) -> PyResult<Option<World<'py>>> {
+    pub fn get_world_override(&self) -> PyResult<Option<World<'py>>> {
         let x = self.bound().getattr("world_override")?;
         x.extract()
     }
-    fn set_world_override(&self, v: Option<&World<'py>>) -> PyResult<()> {
+    pub fn set_world_override(&self, v: Option<&World<'py>>) -> PyResult<()> {
         self.bound().setattr("world_override", v)
     }
-    fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
-    fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
-    fn get_pass_alpha_threshold(&self) -> PyResult<f32> {
+    pub fn get_pass_alpha_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pass_alpha_threshold")?;
         x.extract()
     }
-    fn set_pass_alpha_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_pass_alpha_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pass_alpha_threshold", v)
     }
-    fn get_eevee(&self) -> PyResult<ViewLayerEEVEE<'py>> {
+    pub fn get_eevee(&self) -> PyResult<ViewLayerEEVEE<'py>> {
         let x = self.bound().getattr("eevee")?;
         x.extract()
     }
-    fn get_aovs(&self) -> PyResult<AOVs<'py>> {
+    pub fn get_aovs(&self) -> PyResult<AOVs<'py>> {
         let x = self.bound().getattr("aovs")?;
         x.extract()
     }
-    fn get_active_aov(&self) -> PyResult<AOV<'py>> {
+    pub fn get_active_aov(&self) -> PyResult<AOV<'py>> {
         let x = self.bound().getattr("active_aov")?;
         x.extract()
     }
-    fn get_active_aov_index(&self) -> PyResult<i64> {
+    pub fn get_active_aov_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_aov_index")?;
         x.extract()
     }
-    fn set_active_aov_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_aov_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_aov_index", v)
     }
-    fn get_lightgroups(&self) -> PyResult<Lightgroups<'py>> {
+    pub fn get_lightgroups(&self) -> PyResult<Lightgroups<'py>> {
         let x = self.bound().getattr("lightgroups")?;
         x.extract()
     }
-    fn get_active_lightgroup(&self) -> PyResult<Lightgroup<'py>> {
+    pub fn get_active_lightgroup(&self) -> PyResult<Lightgroup<'py>> {
         let x = self.bound().getattr("active_lightgroup")?;
         x.extract()
     }
-    fn get_active_lightgroup_index(&self) -> PyResult<i64> {
+    pub fn get_active_lightgroup_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_lightgroup_index")?;
         x.extract()
     }
-    fn set_active_lightgroup_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_lightgroup_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_lightgroup_index", v)
     }
-    fn get_use_pass_cryptomatte_object(&self) -> PyResult<bool> {
+    pub fn get_use_pass_cryptomatte_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_cryptomatte_object")?;
         x.extract()
     }
-    fn set_use_pass_cryptomatte_object(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_cryptomatte_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_cryptomatte_object", v)
     }
-    fn get_use_pass_cryptomatte_material(&self) -> PyResult<bool> {
+    pub fn get_use_pass_cryptomatte_material(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_cryptomatte_material")?;
         x.extract()
     }
-    fn set_use_pass_cryptomatte_material(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_cryptomatte_material(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_cryptomatte_material", v)
     }
-    fn get_use_pass_cryptomatte_asset(&self) -> PyResult<bool> {
+    pub fn get_use_pass_cryptomatte_asset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_cryptomatte_asset")?;
         x.extract()
     }
-    fn set_use_pass_cryptomatte_asset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_cryptomatte_asset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_cryptomatte_asset", v)
     }
-    fn get_pass_cryptomatte_depth(&self) -> PyResult<i64> {
+    pub fn get_pass_cryptomatte_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pass_cryptomatte_depth")?;
         x.extract()
     }
-    fn set_pass_cryptomatte_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_pass_cryptomatte_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pass_cryptomatte_depth", v)
     }
-    fn get_use_pass_cryptomatte_accurate(&self) -> PyResult<bool> {
+    pub fn get_use_pass_cryptomatte_accurate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_cryptomatte_accurate")?;
         x.extract()
     }
-    fn set_use_pass_cryptomatte_accurate(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_cryptomatte_accurate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_cryptomatte_accurate", v)
     }
-    fn get_use_solid(&self) -> PyResult<bool> {
+    pub fn get_use_solid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_solid")?;
         x.extract()
     }
-    fn set_use_solid(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_solid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_solid", v)
     }
-    fn get_use_sky(&self) -> PyResult<bool> {
+    pub fn get_use_sky(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sky")?;
         x.extract()
     }
-    fn set_use_sky(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sky(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sky", v)
     }
-    fn get_use_ao(&self) -> PyResult<bool> {
+    pub fn get_use_ao(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_ao")?;
         x.extract()
     }
-    fn set_use_ao(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_ao(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_ao", v)
     }
-    fn get_use_strand(&self) -> PyResult<bool> {
+    pub fn get_use_strand(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_strand")?;
         x.extract()
     }
-    fn set_use_strand(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_strand(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_strand", v)
     }
-    fn get_use_volumes(&self) -> PyResult<bool> {
+    pub fn get_use_volumes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_volumes")?;
         x.extract()
     }
-    fn set_use_volumes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_volumes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_volumes", v)
     }
-    fn get_use_motion_blur(&self) -> PyResult<bool> {
+    pub fn get_use_motion_blur(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_motion_blur")?;
         x.extract()
     }
-    fn set_use_motion_blur(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_motion_blur(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_motion_blur", v)
     }
-    fn get_use_grease_pencil(&self) -> PyResult<bool> {
+    pub fn get_use_grease_pencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_grease_pencil")?;
         x.extract()
     }
-    fn set_use_grease_pencil(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_grease_pencil(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_grease_pencil", v)
     }
-    fn get_use_pass_combined(&self) -> PyResult<bool> {
+    pub fn get_use_pass_combined(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_combined")?;
         x.extract()
     }
-    fn set_use_pass_combined(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_combined(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_combined", v)
     }
-    fn get_use_pass_z(&self) -> PyResult<bool> {
+    pub fn get_use_pass_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_z")?;
         x.extract()
     }
-    fn set_use_pass_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_z", v)
     }
-    fn get_use_pass_vector(&self) -> PyResult<bool> {
+    pub fn get_use_pass_vector(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_vector")?;
         x.extract()
     }
-    fn set_use_pass_vector(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_vector(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_vector", v)
     }
-    fn get_use_pass_position(&self) -> PyResult<bool> {
+    pub fn get_use_pass_position(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_position")?;
         x.extract()
     }
-    fn set_use_pass_position(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_position(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_position", v)
     }
-    fn get_use_pass_normal(&self) -> PyResult<bool> {
+    pub fn get_use_pass_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_normal")?;
         x.extract()
     }
-    fn set_use_pass_normal(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_normal", v)
     }
-    fn get_use_pass_uv(&self) -> PyResult<bool> {
+    pub fn get_use_pass_uv(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_uv")?;
         x.extract()
     }
-    fn set_use_pass_uv(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_uv(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_uv", v)
     }
-    fn get_use_pass_mist(&self) -> PyResult<bool> {
+    pub fn get_use_pass_mist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_mist")?;
         x.extract()
     }
-    fn set_use_pass_mist(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_mist(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_mist", v)
     }
-    fn get_use_pass_object_index(&self) -> PyResult<bool> {
+    pub fn get_use_pass_object_index(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_object_index")?;
         x.extract()
     }
-    fn set_use_pass_object_index(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_object_index(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_object_index", v)
     }
-    fn get_use_pass_material_index(&self) -> PyResult<bool> {
+    pub fn get_use_pass_material_index(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_material_index")?;
         x.extract()
     }
-    fn set_use_pass_material_index(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_material_index(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_material_index", v)
     }
-    fn get_use_pass_shadow(&self) -> PyResult<bool> {
+    pub fn get_use_pass_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_shadow")?;
         x.extract()
     }
-    fn set_use_pass_shadow(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_shadow", v)
     }
-    fn get_use_pass_ambient_occlusion(&self) -> PyResult<bool> {
+    pub fn get_use_pass_ambient_occlusion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_ambient_occlusion")?;
         x.extract()
     }
-    fn set_use_pass_ambient_occlusion(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_ambient_occlusion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_ambient_occlusion", v)
     }
-    fn get_use_pass_emit(&self) -> PyResult<bool> {
+    pub fn get_use_pass_emit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_emit")?;
         x.extract()
     }
-    fn set_use_pass_emit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_emit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_emit", v)
     }
-    fn get_use_pass_environment(&self) -> PyResult<bool> {
+    pub fn get_use_pass_environment(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_environment")?;
         x.extract()
     }
-    fn set_use_pass_environment(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_environment(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_environment", v)
     }
-    fn get_use_pass_diffuse_direct(&self) -> PyResult<bool> {
+    pub fn get_use_pass_diffuse_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_diffuse_direct")?;
         x.extract()
     }
-    fn set_use_pass_diffuse_direct(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_diffuse_direct(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_diffuse_direct", v)
     }
-    fn get_use_pass_diffuse_indirect(&self) -> PyResult<bool> {
+    pub fn get_use_pass_diffuse_indirect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_diffuse_indirect")?;
         x.extract()
     }
-    fn set_use_pass_diffuse_indirect(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_diffuse_indirect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_diffuse_indirect", v)
     }
-    fn get_use_pass_diffuse_color(&self) -> PyResult<bool> {
+    pub fn get_use_pass_diffuse_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_diffuse_color")?;
         x.extract()
     }
-    fn set_use_pass_diffuse_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_diffuse_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_diffuse_color", v)
     }
-    fn get_use_pass_glossy_direct(&self) -> PyResult<bool> {
+    pub fn get_use_pass_glossy_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_glossy_direct")?;
         x.extract()
     }
-    fn set_use_pass_glossy_direct(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_glossy_direct(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_glossy_direct", v)
     }
-    fn get_use_pass_glossy_indirect(&self) -> PyResult<bool> {
+    pub fn get_use_pass_glossy_indirect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_glossy_indirect")?;
         x.extract()
     }
-    fn set_use_pass_glossy_indirect(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_glossy_indirect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_glossy_indirect", v)
     }
-    fn get_use_pass_glossy_color(&self) -> PyResult<bool> {
+    pub fn get_use_pass_glossy_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_glossy_color")?;
         x.extract()
     }
-    fn set_use_pass_glossy_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_glossy_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_glossy_color", v)
     }
-    fn get_use_pass_transmission_direct(&self) -> PyResult<bool> {
+    pub fn get_use_pass_transmission_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_transmission_direct")?;
         x.extract()
     }
-    fn set_use_pass_transmission_direct(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_transmission_direct(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_transmission_direct", v)
     }
-    fn get_use_pass_transmission_indirect(&self) -> PyResult<bool> {
+    pub fn get_use_pass_transmission_indirect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_transmission_indirect")?;
         x.extract()
     }
-    fn set_use_pass_transmission_indirect(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_transmission_indirect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_transmission_indirect", v)
     }
-    fn get_use_pass_transmission_color(&self) -> PyResult<bool> {
+    pub fn get_use_pass_transmission_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_transmission_color")?;
         x.extract()
     }
-    fn set_use_pass_transmission_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_transmission_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_transmission_color", v)
     }
-    fn get_use_pass_subsurface_direct(&self) -> PyResult<bool> {
+    pub fn get_use_pass_subsurface_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_subsurface_direct")?;
         x.extract()
     }
-    fn set_use_pass_subsurface_direct(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_subsurface_direct(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_subsurface_direct", v)
     }
-    fn get_use_pass_subsurface_indirect(&self) -> PyResult<bool> {
+    pub fn get_use_pass_subsurface_indirect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_subsurface_indirect")?;
         x.extract()
     }
-    fn set_use_pass_subsurface_indirect(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_subsurface_indirect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_subsurface_indirect", v)
     }
-    fn get_use_pass_subsurface_color(&self) -> PyResult<bool> {
+    pub fn get_use_pass_subsurface_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_subsurface_color")?;
         x.extract()
     }
-    fn set_use_pass_subsurface_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_subsurface_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_subsurface_color", v)
     }
-    fn get_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
+    pub fn get_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
         let x = self.bound().getattr("layer_collection")?;
         x.extract()
     }
-    fn get_active_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
+    pub fn get_active_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
         let x = self.bound().getattr("active_layer_collection")?;
         x.extract()
     }
-    fn set_active_layer_collection(&self, v: &LayerCollection<'py>) -> PyResult<()> {
+    pub fn set_active_layer_collection(&self, v: &LayerCollection<'py>) -> PyResult<()> {
         self.bound().setattr("active_layer_collection", v)
     }
-    fn get_objects(&self) -> PyResult<LayerObjects<'py>> {
+    pub fn get_objects(&self) -> PyResult<LayerObjects<'py>> {
         let x = self.bound().getattr("objects")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_has_export_collections(&self) -> PyResult<bool> {
+    pub fn get_has_export_collections(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_export_collections")?;
         x.extract()
     }
-    fn get_use_freestyle(&self) -> PyResult<bool> {
+    pub fn get_use_freestyle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_freestyle")?;
         x.extract()
     }
-    fn set_use_freestyle(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_freestyle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_freestyle", v)
     }
-    fn get_freestyle_settings(&self) -> PyResult<FreestyleSettings<'py>> {
+    pub fn get_freestyle_settings(&self) -> PyResult<FreestyleSettings<'py>> {
         let x = self.bound().getattr("freestyle_settings")?;
         x.extract()
     }
-    fn get_use_pass_grease_pencil(&self) -> PyResult<bool> {
+    pub fn get_use_pass_grease_pencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_grease_pencil")?;
         x.extract()
     }
-    fn set_use_pass_grease_pencil(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pass_grease_pencil(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_grease_pencil", v)
     }
-    fn get_depsgraph(&self) -> PyResult<Depsgraph<'py>> {
+    pub fn get_depsgraph(&self) -> PyResult<Depsgraph<'py>> {
         let x = self.bound().getattr("depsgraph")?;
         x.extract()
     }
-    fn get_cycles(&self) -> PyResult<CyclesRenderLayerSettings<'py>> {
+    pub fn get_cycles(&self) -> PyResult<CyclesRenderLayerSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         x.extract()
     }
-    fn bl_system_properties_get(
+    pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
     ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
@@ -1104,7 +1101,7 @@ pub trait IsViewLayer<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

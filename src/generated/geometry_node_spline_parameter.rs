@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSplineParameter<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSplineParameter<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSplineParameter<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSplineParameter<'py> {}
-impl<'py> IsGeometryNodeSplineParameter<'py> for GeometryNodeSplineParameter<'py> {}
 impl<'py> GeometryNodeSplineParameter<'py> {
-}
-pub trait IsGeometryNodeSplineParameter<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSplineParameterOutputNodeSocketFloat {

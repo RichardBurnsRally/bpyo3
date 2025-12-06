@@ -46,117 +46,114 @@ impl<'py> IntoPyObject<'py> for ActionConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for ActionConstraint<'py> {}
-impl<'py> IsActionConstraint<'py> for ActionConstraint<'py> {}
 impl<'py> ActionConstraint<'py> {
-}
-pub trait IsActionConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_mix_mode(&self) -> PyResult<ActionConstraintMixMode> {
+    pub fn get_mix_mode(&self) -> PyResult<ActionConstraintMixMode> {
         let x = self.bound().getattr("mix_mode")?;
         x.extract()
     }
-    fn set_mix_mode(&self, v: ActionConstraintMixMode) -> PyResult<()> {
+    pub fn set_mix_mode(&self, v: ActionConstraintMixMode) -> PyResult<()> {
         self.bound().setattr("mix_mode", v)
     }
-    fn get_transform_channel(&self) -> PyResult<ActionConstraintTransformChannel> {
+    pub fn get_transform_channel(&self) -> PyResult<ActionConstraintTransformChannel> {
         let x = self.bound().getattr("transform_channel")?;
         x.extract()
     }
-    fn set_transform_channel(&self, v: ActionConstraintTransformChannel) -> PyResult<()> {
+    pub fn set_transform_channel(&self, v: ActionConstraintTransformChannel) -> PyResult<()> {
         self.bound().setattr("transform_channel", v)
     }
-    fn get_action(&self) -> PyResult<Option<Action<'py>>> {
+    pub fn get_action(&self) -> PyResult<Option<Action<'py>>> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
-    fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
+    pub fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
         self.bound().setattr("action", v)
     }
-    fn get_action_slot_handle(&self) -> PyResult<i64> {
+    pub fn get_action_slot_handle(&self) -> PyResult<i64> {
         let x = self.bound().getattr("action_slot_handle")?;
         x.extract()
     }
-    fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
+    pub fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("action_slot_handle", v)
     }
-    fn get_last_slot_identifier(&self) -> PyResult<String> {
+    pub fn get_last_slot_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("last_slot_identifier")?;
         x.extract()
     }
-    fn set_last_slot_identifier(&self, v: &str) -> PyResult<()> {
+    pub fn set_last_slot_identifier(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("last_slot_identifier", v)
     }
-    fn get_action_slot(&self) -> PyResult<Option<ActionSlot<'py>>> {
+    pub fn get_action_slot(&self) -> PyResult<Option<ActionSlot<'py>>> {
         let x = self.bound().getattr("action_slot")?;
         x.extract()
     }
-    fn set_action_slot(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
+    pub fn set_action_slot(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
         self.bound().setattr("action_slot", v)
     }
-    fn get_action_suitable_slots(&self) -> PyResult<BpyPropCollection<'py, ActionSlot<'py>>> {
+    pub fn get_action_suitable_slots(&self) -> PyResult<BpyPropCollection<'py, ActionSlot<'py>>> {
         let x = self.bound().getattr("action_suitable_slots")?;
         x.extract()
     }
-    fn get_use_bone_object_action(&self) -> PyResult<bool> {
+    pub fn get_use_bone_object_action(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bone_object_action")?;
         x.extract()
     }
-    fn set_use_bone_object_action(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bone_object_action(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bone_object_action", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
-    fn get_max(&self) -> PyResult<f32> {
+    pub fn get_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max")?;
         x.extract()
     }
-    fn set_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max", v)
     }
-    fn get_min(&self) -> PyResult<f32> {
+    pub fn get_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min")?;
         x.extract()
     }
-    fn set_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min", v)
     }
-    fn get_eval_time(&self) -> PyResult<f32> {
+    pub fn get_eval_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_time")?;
         x.extract()
     }
-    fn set_eval_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_eval_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_time", v)
     }
-    fn get_use_eval_time(&self) -> PyResult<bool> {
+    pub fn get_use_eval_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_eval_time")?;
         x.extract()
     }
-    fn set_use_eval_time(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_eval_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_eval_time", v)
     }
 }

@@ -213,116 +213,113 @@ impl<'py> IntoPyObject<'py> for GreasePencil<'py> {
     }
 }
 impl<'py> IsID<'py> for GreasePencil<'py> {}
-impl<'py> IsGreasePencil<'py> for GreasePencil<'py> {}
 impl<'py> GreasePencil<'py> {
-}
-pub trait IsGreasePencil<'py>: IsID<'py> {
-    fn get_attributes(&self) -> PyResult<AttributeGroupGreasePencil<'py>> {
+    pub fn get_attributes(&self) -> PyResult<AttributeGroupGreasePencil<'py>> {
         let x = self.bound().getattr("attributes")?;
         x.extract()
     }
-    fn get_color_attributes(&self) -> PyResult<AttributeGroupGreasePencil<'py>> {
+    pub fn get_color_attributes(&self) -> PyResult<AttributeGroupGreasePencil<'py>> {
         let x = self.bound().getattr("color_attributes")?;
         x.extract()
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
+    pub fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
-    fn get_layers(&self) -> PyResult<GreasePencilv3Layers<'py>> {
+    pub fn get_layers(&self) -> PyResult<GreasePencilv3Layers<'py>> {
         let x = self.bound().getattr("layers")?;
         x.extract()
     }
-    fn get_layer_groups(&self) -> PyResult<GreasePencilv3LayerGroup<'py>> {
+    pub fn get_layer_groups(&self) -> PyResult<GreasePencilv3LayerGroup<'py>> {
         let x = self.bound().getattr("layer_groups")?;
         x.extract()
     }
-    fn get_use_autolock_layers(&self) -> PyResult<bool> {
+    pub fn get_use_autolock_layers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_autolock_layers")?;
         x.extract()
     }
-    fn set_use_autolock_layers(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_autolock_layers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_autolock_layers", v)
     }
-    fn get_stroke_depth_order(&self) -> PyResult<StrokeDepthOrderItems> {
+    pub fn get_stroke_depth_order(&self) -> PyResult<StrokeDepthOrderItems> {
         let x = self.bound().getattr("stroke_depth_order")?;
         x.extract()
     }
-    fn set_stroke_depth_order(&self, v: StrokeDepthOrderItems) -> PyResult<()> {
+    pub fn set_stroke_depth_order(&self, v: StrokeDepthOrderItems) -> PyResult<()> {
         self.bound().setattr("stroke_depth_order", v)
     }
-    fn get_ghost_before_range(&self) -> PyResult<i64> {
+    pub fn get_ghost_before_range(&self) -> PyResult<i64> {
         let x = self.bound().getattr("ghost_before_range")?;
         x.extract()
     }
-    fn set_ghost_before_range(&self, v: i64) -> PyResult<()> {
+    pub fn set_ghost_before_range(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("ghost_before_range", v)
     }
-    fn get_ghost_after_range(&self) -> PyResult<i64> {
+    pub fn get_ghost_after_range(&self) -> PyResult<i64> {
         let x = self.bound().getattr("ghost_after_range")?;
         x.extract()
     }
-    fn set_ghost_after_range(&self, v: i64) -> PyResult<()> {
+    pub fn set_ghost_after_range(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("ghost_after_range", v)
     }
-    fn get_use_ghost_custom_colors(&self) -> PyResult<bool> {
+    pub fn get_use_ghost_custom_colors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_ghost_custom_colors")?;
         x.extract()
     }
-    fn set_use_ghost_custom_colors(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_ghost_custom_colors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_ghost_custom_colors", v)
     }
-    fn get_before_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_before_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("before_color")?;
         x.extract()
     }
-    fn set_before_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_before_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("before_color", v)
     }
-    fn get_after_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_after_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("after_color")?;
         x.extract()
     }
-    fn set_after_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_after_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("after_color", v)
     }
-    fn get_onion_mode(&self) -> PyResult<GreasePencilOnionMode> {
+    pub fn get_onion_mode(&self) -> PyResult<GreasePencilOnionMode> {
         let x = self.bound().getattr("onion_mode")?;
         x.extract()
     }
-    fn set_onion_mode(&self, v: GreasePencilOnionMode) -> PyResult<()> {
+    pub fn set_onion_mode(&self, v: GreasePencilOnionMode) -> PyResult<()> {
         self.bound().setattr("onion_mode", v)
     }
-    fn get_onion_keyframe_type(&self) -> PyResult<GreasePencilOnionKeyframeType> {
+    pub fn get_onion_keyframe_type(&self) -> PyResult<GreasePencilOnionKeyframeType> {
         let x = self.bound().getattr("onion_keyframe_type")?;
         x.extract()
     }
-    fn set_onion_keyframe_type(&self, v: GreasePencilOnionKeyframeType) -> PyResult<()> {
+    pub fn set_onion_keyframe_type(&self, v: GreasePencilOnionKeyframeType) -> PyResult<()> {
         self.bound().setattr("onion_keyframe_type", v)
     }
-    fn get_use_onion_fade(&self) -> PyResult<bool> {
+    pub fn get_use_onion_fade(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_onion_fade")?;
         x.extract()
     }
-    fn set_use_onion_fade(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_onion_fade(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_onion_fade", v)
     }
-    fn get_use_onion_loop(&self) -> PyResult<bool> {
+    pub fn get_use_onion_loop(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_onion_loop")?;
         x.extract()
     }
-    fn set_use_onion_loop(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_onion_loop(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_onion_loop", v)
     }
-    fn get_onion_factor(&self) -> PyResult<f32> {
+    pub fn get_onion_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("onion_factor")?;
         x.extract()
     }
-    fn set_onion_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_onion_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("onion_factor", v)
     }
 }

@@ -48,71 +48,68 @@ impl<'py> IntoPyObject<'py> for GeometryNodeGizmoTransform<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeGizmoTransform<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGizmoTransform<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGizmoTransform<'py> {}
-impl<'py> IsGeometryNodeGizmoTransform<'py> for GeometryNodeGizmoTransform<'py> {}
 impl<'py> GeometryNodeGizmoTransform<'py> {
-}
-pub trait IsGeometryNodeGizmoTransform<'py>: IsGeometryNode<'py> {
-    fn get_use_translation_x(&self) -> PyResult<bool> {
+    pub fn get_use_translation_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_translation_x")?;
         x.extract()
     }
-    fn set_use_translation_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_translation_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_translation_x", v)
     }
-    fn get_use_translation_y(&self) -> PyResult<bool> {
+    pub fn get_use_translation_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_translation_y")?;
         x.extract()
     }
-    fn set_use_translation_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_translation_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_translation_y", v)
     }
-    fn get_use_translation_z(&self) -> PyResult<bool> {
+    pub fn get_use_translation_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_translation_z")?;
         x.extract()
     }
-    fn set_use_translation_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_translation_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_translation_z", v)
     }
-    fn get_use_rotation_x(&self) -> PyResult<bool> {
+    pub fn get_use_rotation_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotation_x")?;
         x.extract()
     }
-    fn set_use_rotation_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rotation_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotation_x", v)
     }
-    fn get_use_rotation_y(&self) -> PyResult<bool> {
+    pub fn get_use_rotation_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotation_y")?;
         x.extract()
     }
-    fn set_use_rotation_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rotation_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotation_y", v)
     }
-    fn get_use_rotation_z(&self) -> PyResult<bool> {
+    pub fn get_use_rotation_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotation_z")?;
         x.extract()
     }
-    fn set_use_rotation_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rotation_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotation_z", v)
     }
-    fn get_use_scale_x(&self) -> PyResult<bool> {
+    pub fn get_use_scale_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scale_x")?;
         x.extract()
     }
-    fn set_use_scale_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scale_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scale_x", v)
     }
-    fn get_use_scale_y(&self) -> PyResult<bool> {
+    pub fn get_use_scale_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scale_y")?;
         x.extract()
     }
-    fn set_use_scale_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scale_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scale_y", v)
     }
-    fn get_use_scale_z(&self) -> PyResult<bool> {
+    pub fn get_use_scale_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scale_z")?;
         x.extract()
     }
-    fn set_use_scale_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_scale_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scale_z", v)
     }
 }

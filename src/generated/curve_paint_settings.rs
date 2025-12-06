@@ -45,120 +45,117 @@ impl<'py> IntoPyObject<'py> for CurvePaintSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurvePaintSettings<'py> for CurvePaintSettings<'py> {}
 impl<'py> CurvePaintSettings<'py> {
-}
-pub trait IsCurvePaintSettings<'py>: BpyStruct<'py> {
-    fn get_curve_type(&self) -> PyResult<CurvePaintSettingsCurveType> {
+    pub fn get_curve_type(&self) -> PyResult<CurvePaintSettingsCurveType> {
         let x = self.bound().getattr("curve_type")?;
         x.extract()
     }
-    fn set_curve_type(&self, v: CurvePaintSettingsCurveType) -> PyResult<()> {
+    pub fn set_curve_type(&self, v: CurvePaintSettingsCurveType) -> PyResult<()> {
         self.bound().setattr("curve_type", v)
     }
-    fn get_use_corners_detect(&self) -> PyResult<bool> {
+    pub fn get_use_corners_detect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_corners_detect")?;
         x.extract()
     }
-    fn set_use_corners_detect(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_corners_detect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_corners_detect", v)
     }
-    fn get_use_pressure_radius(&self) -> PyResult<bool> {
+    pub fn get_use_pressure_radius(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pressure_radius")?;
         x.extract()
     }
-    fn set_use_pressure_radius(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pressure_radius(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pressure_radius", v)
     }
-    fn get_use_stroke_endpoints(&self) -> PyResult<bool> {
+    pub fn get_use_stroke_endpoints(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_endpoints")?;
         x.extract()
     }
-    fn set_use_stroke_endpoints(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stroke_endpoints(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_endpoints", v)
     }
-    fn get_use_offset_absolute(&self) -> PyResult<bool> {
+    pub fn get_use_offset_absolute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_offset_absolute")?;
         x.extract()
     }
-    fn set_use_offset_absolute(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_offset_absolute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_offset_absolute", v)
     }
-    fn get_use_project_only_selected(&self) -> PyResult<bool> {
+    pub fn get_use_project_only_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_project_only_selected")?;
         x.extract()
     }
-    fn set_use_project_only_selected(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_project_only_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_project_only_selected", v)
     }
-    fn get_error_threshold(&self) -> PyResult<i64> {
+    pub fn get_error_threshold(&self) -> PyResult<i64> {
         let x = self.bound().getattr("error_threshold")?;
         x.extract()
     }
-    fn set_error_threshold(&self, v: i64) -> PyResult<()> {
+    pub fn set_error_threshold(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("error_threshold", v)
     }
-    fn get_fit_method(&self) -> PyResult<CurveFitMethodItems> {
+    pub fn get_fit_method(&self) -> PyResult<CurveFitMethodItems> {
         let x = self.bound().getattr("fit_method")?;
         x.extract()
     }
-    fn set_fit_method(&self, v: CurveFitMethodItems) -> PyResult<()> {
+    pub fn set_fit_method(&self, v: CurveFitMethodItems) -> PyResult<()> {
         self.bound().setattr("fit_method", v)
     }
-    fn get_corner_angle(&self) -> PyResult<f32> {
+    pub fn get_corner_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("corner_angle")?;
         x.extract()
     }
-    fn set_corner_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_corner_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("corner_angle", v)
     }
-    fn get_radius_min(&self) -> PyResult<f32> {
+    pub fn get_radius_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius_min")?;
         x.extract()
     }
-    fn set_radius_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_radius_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius_min", v)
     }
-    fn get_radius_max(&self) -> PyResult<f32> {
+    pub fn get_radius_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius_max")?;
         x.extract()
     }
-    fn set_radius_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_radius_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius_max", v)
     }
-    fn get_radius_taper_start(&self) -> PyResult<f32> {
+    pub fn get_radius_taper_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius_taper_start")?;
         x.extract()
     }
-    fn set_radius_taper_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_radius_taper_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius_taper_start", v)
     }
-    fn get_radius_taper_end(&self) -> PyResult<f32> {
+    pub fn get_radius_taper_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius_taper_end")?;
         x.extract()
     }
-    fn set_radius_taper_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_radius_taper_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius_taper_end", v)
     }
-    fn get_surface_offset(&self) -> PyResult<f32> {
+    pub fn get_surface_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("surface_offset")?;
         x.extract()
     }
-    fn set_surface_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_surface_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("surface_offset", v)
     }
-    fn get_depth_mode(&self) -> PyResult<CurvePaintSettingsDepthMode> {
+    pub fn get_depth_mode(&self) -> PyResult<CurvePaintSettingsDepthMode> {
         let x = self.bound().getattr("depth_mode")?;
         x.extract()
     }
-    fn set_depth_mode(&self, v: CurvePaintSettingsDepthMode) -> PyResult<()> {
+    pub fn set_depth_mode(&self, v: CurvePaintSettingsDepthMode) -> PyResult<()> {
         self.bound().setattr("depth_mode", v)
     }
-    fn get_surface_plane(&self) -> PyResult<CurvePaintSettingsSurfacePlane> {
+    pub fn get_surface_plane(&self) -> PyResult<CurvePaintSettingsSurfacePlane> {
         let x = self.bound().getattr("surface_plane")?;
         x.extract()
     }
-    fn set_surface_plane(&self, v: CurvePaintSettingsSurfacePlane) -> PyResult<()> {
+    pub fn set_surface_plane(&self, v: CurvePaintSettingsSurfacePlane) -> PyResult<()> {
         self.bound().setattr("surface_plane", v)
     }
 }

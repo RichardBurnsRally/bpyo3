@@ -87,33 +87,30 @@ impl<'py> IntoPyObject<'py> for SimulationStateItem<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSimulationStateItem<'py> for SimulationStateItem<'py> {}
 impl<'py> SimulationStateItem<'py> {
-}
-pub trait IsSimulationStateItem<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+    pub fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("socket_type")?;
         x.extract()
     }
-    fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+    pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
+    pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("attribute_domain")?;
         x.extract()
     }
-    fn set_attribute_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
+    pub fn set_attribute_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("attribute_domain", v)
     }
 }

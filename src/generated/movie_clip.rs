@@ -177,92 +177,89 @@ impl<'py> IntoPyObject<'py> for MovieClip<'py> {
     }
 }
 impl<'py> IsID<'py> for MovieClip<'py> {}
-impl<'py> IsMovieClip<'py> for MovieClip<'py> {}
 impl<'py> MovieClip<'py> {
-}
-pub trait IsMovieClip<'py>: IsID<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_tracking(&self) -> PyResult<MovieTracking<'py>> {
+    pub fn get_tracking(&self) -> PyResult<MovieTracking<'py>> {
         let x = self.bound().getattr("tracking")?;
         x.extract()
     }
-    fn get_proxy(&self) -> PyResult<MovieClipProxy<'py>> {
+    pub fn get_proxy(&self) -> PyResult<MovieClipProxy<'py>> {
         let x = self.bound().getattr("proxy")?;
         x.extract()
     }
-    fn get_use_proxy(&self) -> PyResult<bool> {
+    pub fn get_use_proxy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy")?;
         x.extract()
     }
-    fn set_use_proxy(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proxy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy", v)
     }
-    fn get_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_size(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn get_display_aspect(&self) -> PyResult<[f32; 2]> {
+    pub fn get_display_aspect(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("display_aspect")?;
         x.extract()
     }
-    fn set_display_aspect(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_display_aspect(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("display_aspect", v)
     }
-    fn get_source(&self) -> PyResult<MovieClipSource> {
+    pub fn get_source(&self) -> PyResult<MovieClipSource> {
         let x = self.bound().getattr("source")?;
         x.extract()
     }
-    fn get_use_proxy_custom_directory(&self) -> PyResult<bool> {
+    pub fn get_use_proxy_custom_directory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy_custom_directory")?;
         x.extract()
     }
-    fn set_use_proxy_custom_directory(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proxy_custom_directory(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy_custom_directory", v)
     }
-    fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
+    pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
         let x = self.bound().getattr("annotation")?;
         x.extract()
     }
-    fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
+    pub fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
         self.bound().setattr("annotation", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_offset(&self) -> PyResult<i64> {
+    pub fn get_frame_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
-    fn set_frame_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
-    fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
-    fn get_fps(&self) -> PyResult<f32> {
+    pub fn get_fps(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fps")?;
         x.extract()
     }
-    fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
+    pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
         let x = self.bound().getattr("colorspace_settings")?;
         x.extract()
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn metadata(
+    pub fn metadata(
         &self,
     ) -> PyResult<(IDPropertyWrapPtr<'py>)>
     {

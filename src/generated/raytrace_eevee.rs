@@ -45,64 +45,61 @@ impl<'py> IntoPyObject<'py> for RaytraceEEVEE<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRaytraceEEVEE<'py> for RaytraceEEVEE<'py> {}
 impl<'py> RaytraceEEVEE<'py> {
-}
-pub trait IsRaytraceEEVEE<'py>: BpyStruct<'py> {
-    fn get_resolution_scale(&self) -> PyResult<RaytraceEEVEEResolutionScale> {
+    pub fn get_resolution_scale(&self) -> PyResult<RaytraceEEVEEResolutionScale> {
         let x = self.bound().getattr("resolution_scale")?;
         x.extract()
     }
-    fn set_resolution_scale(&self, v: RaytraceEEVEEResolutionScale) -> PyResult<()> {
+    pub fn set_resolution_scale(&self, v: RaytraceEEVEEResolutionScale) -> PyResult<()> {
         self.bound().setattr("resolution_scale", v)
     }
-    fn get_use_denoise(&self) -> PyResult<bool> {
+    pub fn get_use_denoise(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_denoise")?;
         x.extract()
     }
-    fn set_use_denoise(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_denoise(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_denoise", v)
     }
-    fn get_denoise_spatial(&self) -> PyResult<bool> {
+    pub fn get_denoise_spatial(&self) -> PyResult<bool> {
         let x = self.bound().getattr("denoise_spatial")?;
         x.extract()
     }
-    fn set_denoise_spatial(&self, v: bool) -> PyResult<()> {
+    pub fn set_denoise_spatial(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("denoise_spatial", v)
     }
-    fn get_denoise_temporal(&self) -> PyResult<bool> {
+    pub fn get_denoise_temporal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("denoise_temporal")?;
         x.extract()
     }
-    fn set_denoise_temporal(&self, v: bool) -> PyResult<()> {
+    pub fn set_denoise_temporal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("denoise_temporal", v)
     }
-    fn get_denoise_bilateral(&self) -> PyResult<bool> {
+    pub fn get_denoise_bilateral(&self) -> PyResult<bool> {
         let x = self.bound().getattr("denoise_bilateral")?;
         x.extract()
     }
-    fn set_denoise_bilateral(&self, v: bool) -> PyResult<()> {
+    pub fn set_denoise_bilateral(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("denoise_bilateral", v)
     }
-    fn get_screen_trace_thickness(&self) -> PyResult<f32> {
+    pub fn get_screen_trace_thickness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("screen_trace_thickness")?;
         x.extract()
     }
-    fn set_screen_trace_thickness(&self, v: f32) -> PyResult<()> {
+    pub fn set_screen_trace_thickness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("screen_trace_thickness", v)
     }
-    fn get_trace_max_roughness(&self) -> PyResult<f32> {
+    pub fn get_trace_max_roughness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("trace_max_roughness")?;
         x.extract()
     }
-    fn set_trace_max_roughness(&self, v: f32) -> PyResult<()> {
+    pub fn set_trace_max_roughness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("trace_max_roughness", v)
     }
-    fn get_screen_trace_quality(&self) -> PyResult<f32> {
+    pub fn get_screen_trace_quality(&self) -> PyResult<f32> {
         let x = self.bound().getattr("screen_trace_quality")?;
         x.extract()
     }
-    fn set_screen_trace_quality(&self, v: f32) -> PyResult<()> {
+    pub fn set_screen_trace_quality(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("screen_trace_quality", v)
     }
 }

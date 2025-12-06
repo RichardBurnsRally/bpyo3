@@ -45,25 +45,22 @@ impl<'py> IntoPyObject<'py> for RenderSlots<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRenderSlots<'py> for RenderSlots<'py> {}
 impl<'py> RenderSlots<'py> {
-}
-pub trait IsRenderSlots<'py>: BpyStruct<'py> {
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active(&self) -> PyResult<Option<RenderSlot<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<RenderSlot<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&RenderSlot<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&RenderSlot<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: Option<&str>,
     ) -> PyResult<(RenderSlot<'py>)>

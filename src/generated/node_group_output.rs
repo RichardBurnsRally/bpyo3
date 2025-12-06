@@ -47,18 +47,15 @@ impl<'py> IntoPyObject<'py> for NodeGroupOutput<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsNode<'py> for NodeGroupOutput<'py> {}
-impl<'py> IsNodeGroupOutput<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsCompositorNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsGeometryNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsShaderNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> NodeGroupOutput<'py> {
-}
-pub trait IsNodeGroupOutput<'py>: IsNodeInternal<'py> {
-    fn get_is_active_output(&self) -> PyResult<bool> {
+    pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()
     }
-    fn set_is_active_output(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active_output", v)
     }
 }

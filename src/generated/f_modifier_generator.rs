@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for FModifierGenerator<'py> {
     }
 }
 impl<'py> IsFModifier<'py> for FModifierGenerator<'py> {}
-impl<'py> IsFModifierGenerator<'py> for FModifierGenerator<'py> {}
 impl<'py> FModifierGenerator<'py> {
-}
-pub trait IsFModifierGenerator<'py>: IsFModifier<'py> {
-    fn get_use_additive(&self) -> PyResult<bool> {
+    pub fn get_use_additive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_additive")?;
         x.extract()
     }
-    fn set_use_additive(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_additive(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_additive", v)
     }
-    fn get_mode(&self) -> PyResult<FModifierGeneratorMode> {
+    pub fn get_mode(&self) -> PyResult<FModifierGeneratorMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: FModifierGeneratorMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: FModifierGeneratorMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_poly_order(&self) -> PyResult<i64> {
+    pub fn get_poly_order(&self) -> PyResult<i64> {
         let x = self.bound().getattr("poly_order")?;
         x.extract()
     }
-    fn set_poly_order(&self, v: i64) -> PyResult<()> {
+    pub fn set_poly_order(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("poly_order", v)
     }
-    fn get_coefficients(&self) -> PyResult<[f32; 32]> {
+    pub fn get_coefficients(&self) -> PyResult<[f32; 32]> {
         let x = self.bound().getattr("coefficients")?;
         x.extract()
     }
-    fn set_coefficients(&self, v: [f32; 32]) -> PyResult<()> {
+    pub fn set_coefficients(&self, v: [f32; 32]) -> PyResult<()> {
         self.bound().setattr("coefficients", v)
     }
 }

@@ -46,11 +46,8 @@ impl<'py> IntoPyObject<'py> for ByteIntAttribute<'py> {
     }
 }
 impl<'py> IsAttribute<'py> for ByteIntAttribute<'py> {}
-impl<'py> IsByteIntAttribute<'py> for ByteIntAttribute<'py> {}
 impl<'py> ByteIntAttribute<'py> {
-}
-pub trait IsByteIntAttribute<'py>: IsAttribute<'py> {
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, ByteIntAttributeValue<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, ByteIntAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }

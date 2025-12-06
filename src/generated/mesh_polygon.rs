@@ -205,73 +205,70 @@ impl<'py> IntoPyObject<'py> for MeshPolygon<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshPolygon<'py> for MeshPolygon<'py> {}
 impl<'py> MeshPolygon<'py> {
-}
-pub trait IsMeshPolygon<'py>: BpyStruct<'py> {
-    fn get_vertices(&self) -> PyResult<Vec<i64>> {
+    pub fn get_vertices(&self) -> PyResult<Vec<i64>> {
         let x = self.bound().getattr("vertices")?;
         x.extract()
     }
-    fn set_vertices(&self, v: Vec<i64>) -> PyResult<()> {
+    pub fn set_vertices(&self, v: Vec<i64>) -> PyResult<()> {
         self.bound().setattr("vertices", v)
     }
-    fn get_loop_start(&self) -> PyResult<i64> {
+    pub fn get_loop_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("loop_start")?;
         x.extract()
     }
-    fn set_loop_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_loop_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("loop_start", v)
     }
-    fn get_loop_total(&self) -> PyResult<i64> {
+    pub fn get_loop_total(&self) -> PyResult<i64> {
         let x = self.bound().getattr("loop_total")?;
         x.extract()
     }
-    fn get_material_index(&self) -> PyResult<i64> {
+    pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
-    fn set_material_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
-    fn get_use_smooth(&self) -> PyResult<bool> {
+    pub fn get_use_smooth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth")?;
         x.extract()
     }
-    fn set_use_smooth(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smooth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth", v)
     }
-    fn get_normal(&self) -> PyResult<[f32; 3]> {
+    pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
-    fn get_center(&self) -> PyResult<[f32; 3]> {
+    pub fn get_center(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("center")?;
         x.extract()
     }
-    fn get_area(&self) -> PyResult<f32> {
+    pub fn get_area(&self) -> PyResult<f32> {
         let x = self.bound().getattr("area")?;
         x.extract()
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-    fn flip(
+    pub fn flip(
         &self,
     ) -> PyResult<()>
     {

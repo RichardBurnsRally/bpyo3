@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for FunctionNodeQuaternionToRotation<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeQuaternionToRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeQuaternionToRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeQuaternionToRotation<'py> {}
-impl<'py> IsFunctionNodeQuaternionToRotation<'py> for FunctionNodeQuaternionToRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeQuaternionToRotation<'py> {}
 impl<'py> FunctionNodeQuaternionToRotation<'py> {
-}
-pub trait IsFunctionNodeQuaternionToRotation<'py>: IsFunctionNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeQuaternionToRotationInputNodeSocketFloat {

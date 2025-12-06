@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for PreferencesKeymap<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPreferencesKeymap<'py> for PreferencesKeymap<'py> {}
 impl<'py> PreferencesKeymap<'py> {
-}
-pub trait IsPreferencesKeymap<'py>: BpyStruct<'py> {
-    fn get_show_ui_keyconfig(&self) -> PyResult<bool> {
+    pub fn get_show_ui_keyconfig(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_ui_keyconfig")?;
         x.extract()
     }
-    fn set_show_ui_keyconfig(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_ui_keyconfig(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_ui_keyconfig", v)
     }
-    fn get_active_keyconfig(&self) -> PyResult<String> {
+    pub fn get_active_keyconfig(&self) -> PyResult<String> {
         let x = self.bound().getattr("active_keyconfig")?;
         x.extract()
     }
-    fn set_active_keyconfig(&self, v: &str) -> PyResult<()> {
+    pub fn set_active_keyconfig(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("active_keyconfig", v)
     }
 }

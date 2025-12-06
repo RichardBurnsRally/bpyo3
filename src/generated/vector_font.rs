@@ -77,22 +77,19 @@ impl<'py> IntoPyObject<'py> for VectorFont<'py> {
     }
 }
 impl<'py> IsID<'py> for VectorFont<'py> {}
-impl<'py> IsVectorFont<'py> for VectorFont<'py> {}
 impl<'py> VectorFont<'py> {
-}
-pub trait IsVectorFont<'py>: IsID<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
+    pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
         x.extract()
     }
-    fn pack(
+    pub fn pack(
         &self,
     ) -> PyResult<()>
     {
@@ -102,7 +99,7 @@ pub trait IsVectorFont<'py>: IsID<'py> {
         let result = self.bound().call_method("pack", args, None)?;
         Ok(())
     }
-    fn unpack(
+    pub fn unpack(
         &self,
         method: Option<UnpackMethodItems>,
     ) -> PyResult<()>

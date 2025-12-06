@@ -411,235 +411,232 @@ impl<'py> IntoPyObject<'py> for NlaStrip<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNlaStrip<'py> for NlaStrip<'py> {}
 impl<'py> NlaStrip<'py> {
-}
-pub trait IsNlaStrip<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_type(&self) -> PyResult<NlaStripType> {
+    pub fn get_type(&self) -> PyResult<NlaStripType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_extrapolation(&self) -> PyResult<NlaStripExtrapolation> {
+    pub fn get_extrapolation(&self) -> PyResult<NlaStripExtrapolation> {
         let x = self.bound().getattr("extrapolation")?;
         x.extract()
     }
-    fn set_extrapolation(&self, v: NlaStripExtrapolation) -> PyResult<()> {
+    pub fn set_extrapolation(&self, v: NlaStripExtrapolation) -> PyResult<()> {
         self.bound().setattr("extrapolation", v)
     }
-    fn get_blend_type(&self) -> PyResult<NlaStripBlendType> {
+    pub fn get_blend_type(&self) -> PyResult<NlaStripBlendType> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()
     }
-    fn set_blend_type(&self, v: NlaStripBlendType) -> PyResult<()> {
+    pub fn set_blend_type(&self, v: NlaStripBlendType) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
-    fn get_frame_start(&self) -> PyResult<f32> {
+    pub fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<f32> {
+    pub fn get_frame_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
-    fn get_frame_start_raw(&self) -> PyResult<f32> {
+    pub fn get_frame_start_raw(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start_raw")?;
         x.extract()
     }
-    fn set_frame_start_raw(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_start_raw(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start_raw", v)
     }
-    fn get_frame_end_raw(&self) -> PyResult<f32> {
+    pub fn get_frame_end_raw(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_end_raw")?;
         x.extract()
     }
-    fn set_frame_end_raw(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_end_raw(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_end_raw", v)
     }
-    fn get_frame_start_ui(&self) -> PyResult<f32> {
+    pub fn get_frame_start_ui(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start_ui")?;
         x.extract()
     }
-    fn set_frame_start_ui(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_start_ui(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start_ui", v)
     }
-    fn get_frame_end_ui(&self) -> PyResult<f32> {
+    pub fn get_frame_end_ui(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_end_ui")?;
         x.extract()
     }
-    fn set_frame_end_ui(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_end_ui(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_end_ui", v)
     }
-    fn get_blend_in(&self) -> PyResult<f32> {
+    pub fn get_blend_in(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blend_in")?;
         x.extract()
     }
-    fn set_blend_in(&self, v: f32) -> PyResult<()> {
+    pub fn set_blend_in(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blend_in", v)
     }
-    fn get_blend_out(&self) -> PyResult<f32> {
+    pub fn get_blend_out(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blend_out")?;
         x.extract()
     }
-    fn set_blend_out(&self, v: f32) -> PyResult<()> {
+    pub fn set_blend_out(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blend_out", v)
     }
-    fn get_use_auto_blend(&self) -> PyResult<bool> {
+    pub fn get_use_auto_blend(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_blend")?;
         x.extract()
     }
-    fn set_use_auto_blend(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_blend(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_blend", v)
     }
-    fn get_action(&self) -> PyResult<Option<Action<'py>>> {
+    pub fn get_action(&self) -> PyResult<Option<Action<'py>>> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
-    fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
+    pub fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
         self.bound().setattr("action", v)
     }
-    fn get_action_slot_handle(&self) -> PyResult<i64> {
+    pub fn get_action_slot_handle(&self) -> PyResult<i64> {
         let x = self.bound().getattr("action_slot_handle")?;
         x.extract()
     }
-    fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
+    pub fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("action_slot_handle", v)
     }
-    fn get_last_slot_identifier(&self) -> PyResult<String> {
+    pub fn get_last_slot_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("last_slot_identifier")?;
         x.extract()
     }
-    fn set_last_slot_identifier(&self, v: &str) -> PyResult<()> {
+    pub fn set_last_slot_identifier(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("last_slot_identifier", v)
     }
-    fn get_action_slot(&self) -> PyResult<Option<ActionSlot<'py>>> {
+    pub fn get_action_slot(&self) -> PyResult<Option<ActionSlot<'py>>> {
         let x = self.bound().getattr("action_slot")?;
         x.extract()
     }
-    fn set_action_slot(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
+    pub fn set_action_slot(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
         self.bound().setattr("action_slot", v)
     }
-    fn get_action_suitable_slots(&self) -> PyResult<BpyPropCollection<'py, ActionSlot<'py>>> {
+    pub fn get_action_suitable_slots(&self) -> PyResult<BpyPropCollection<'py, ActionSlot<'py>>> {
         let x = self.bound().getattr("action_suitable_slots")?;
         x.extract()
     }
-    fn get_action_frame_start(&self) -> PyResult<f32> {
+    pub fn get_action_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("action_frame_start")?;
         x.extract()
     }
-    fn set_action_frame_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_action_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("action_frame_start", v)
     }
-    fn get_action_frame_end(&self) -> PyResult<f32> {
+    pub fn get_action_frame_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("action_frame_end")?;
         x.extract()
     }
-    fn set_action_frame_end(&self, v: f32) -> PyResult<()> {
+    pub fn set_action_frame_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("action_frame_end", v)
     }
-    fn get_repeat(&self) -> PyResult<f32> {
+    pub fn get_repeat(&self) -> PyResult<f32> {
         let x = self.bound().getattr("repeat")?;
         x.extract()
     }
-    fn set_repeat(&self, v: f32) -> PyResult<()> {
+    pub fn set_repeat(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("repeat", v)
     }
-    fn get_scale(&self) -> PyResult<f32> {
+    pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_fcurves(&self) -> PyResult<NlaStripFCurves<'py>> {
+    pub fn get_fcurves(&self) -> PyResult<NlaStripFCurves<'py>> {
         let x = self.bound().getattr("fcurves")?;
         x.extract()
     }
-    fn get_modifiers(&self) -> PyResult<BpyPropCollection<'py, SomeFModifier<'py>>> {
+    pub fn get_modifiers(&self) -> PyResult<BpyPropCollection<'py, SomeFModifier<'py>>> {
         let x = self.bound().getattr("modifiers")?;
         x.extract()
     }
-    fn get_strips(&self) -> PyResult<BpyPropCollection<'py, NlaStrip<'py>>> {
+    pub fn get_strips(&self) -> PyResult<BpyPropCollection<'py, NlaStrip<'py>>> {
         let x = self.bound().getattr("strips")?;
         x.extract()
     }
-    fn get_influence(&self) -> PyResult<f32> {
+    pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
-    fn set_influence(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
-    fn get_strip_time(&self) -> PyResult<f32> {
+    pub fn get_strip_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strip_time")?;
         x.extract()
     }
-    fn set_strip_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_strip_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strip_time", v)
     }
-    fn get_use_animated_influence(&self) -> PyResult<bool> {
+    pub fn get_use_animated_influence(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_animated_influence")?;
         x.extract()
     }
-    fn set_use_animated_influence(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_animated_influence(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_animated_influence", v)
     }
-    fn get_use_animated_time(&self) -> PyResult<bool> {
+    pub fn get_use_animated_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_animated_time")?;
         x.extract()
     }
-    fn set_use_animated_time(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_animated_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_animated_time", v)
     }
-    fn get_use_animated_time_cyclic(&self) -> PyResult<bool> {
+    pub fn get_use_animated_time_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_animated_time_cyclic")?;
         x.extract()
     }
-    fn set_use_animated_time_cyclic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_animated_time_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_animated_time_cyclic", v)
     }
-    fn get_active(&self) -> PyResult<bool> {
+    pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_mute(&self) -> PyResult<bool> {
+    pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
-    fn set_mute(&self, v: bool) -> PyResult<()> {
+    pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
-    fn get_use_reverse(&self) -> PyResult<bool> {
+    pub fn get_use_reverse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_reverse")?;
         x.extract()
     }
-    fn set_use_reverse(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_reverse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_reverse", v)
     }
-    fn get_use_sync_length(&self) -> PyResult<bool> {
+    pub fn get_use_sync_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sync_length")?;
         x.extract()
     }
-    fn set_use_sync_length(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sync_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sync_length", v)
     }
 }

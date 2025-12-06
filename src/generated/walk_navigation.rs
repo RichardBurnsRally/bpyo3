@@ -45,64 +45,61 @@ impl<'py> IntoPyObject<'py> for WalkNavigation<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsWalkNavigation<'py> for WalkNavigation<'py> {}
 impl<'py> WalkNavigation<'py> {
-}
-pub trait IsWalkNavigation<'py>: BpyStruct<'py> {
-    fn get_mouse_speed(&self) -> PyResult<f32> {
+    pub fn get_mouse_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mouse_speed")?;
         x.extract()
     }
-    fn set_mouse_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_mouse_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mouse_speed", v)
     }
-    fn get_walk_speed(&self) -> PyResult<f32> {
+    pub fn get_walk_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("walk_speed")?;
         x.extract()
     }
-    fn set_walk_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_walk_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("walk_speed", v)
     }
-    fn get_walk_speed_factor(&self) -> PyResult<f32> {
+    pub fn get_walk_speed_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("walk_speed_factor")?;
         x.extract()
     }
-    fn set_walk_speed_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_walk_speed_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("walk_speed_factor", v)
     }
-    fn get_view_height(&self) -> PyResult<f32> {
+    pub fn get_view_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("view_height")?;
         x.extract()
     }
-    fn set_view_height(&self, v: f32) -> PyResult<()> {
+    pub fn set_view_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("view_height", v)
     }
-    fn get_jump_height(&self) -> PyResult<f32> {
+    pub fn get_jump_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("jump_height")?;
         x.extract()
     }
-    fn set_jump_height(&self, v: f32) -> PyResult<()> {
+    pub fn set_jump_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("jump_height", v)
     }
-    fn get_teleport_time(&self) -> PyResult<f32> {
+    pub fn get_teleport_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("teleport_time")?;
         x.extract()
     }
-    fn set_teleport_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_teleport_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("teleport_time", v)
     }
-    fn get_use_gravity(&self) -> PyResult<bool> {
+    pub fn get_use_gravity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gravity")?;
         x.extract()
     }
-    fn set_use_gravity(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gravity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gravity", v)
     }
-    fn get_use_mouse_reverse(&self) -> PyResult<bool> {
+    pub fn get_use_mouse_reverse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mouse_reverse")?;
         x.extract()
     }
-    fn set_use_mouse_reverse(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mouse_reverse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mouse_reverse", v)
     }
 }

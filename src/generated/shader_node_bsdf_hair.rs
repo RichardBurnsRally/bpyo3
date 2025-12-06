@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBsdfHair<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfHair<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfHair<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfHair<'py> {}
-impl<'py> IsShaderNodeBsdfHair<'py> for ShaderNodeBsdfHair<'py> {}
 impl<'py> ShaderNodeBsdfHair<'py> {
-}
-pub trait IsShaderNodeBsdfHair<'py>: IsShaderNode<'py> {
-    fn get_component(&self) -> PyResult<ShaderNodeBsdfHairComponent> {
+    pub fn get_component(&self) -> PyResult<ShaderNodeBsdfHairComponent> {
         let x = self.bound().getattr("component")?;
         x.extract()
     }
-    fn set_component(&self, v: ShaderNodeBsdfHairComponent) -> PyResult<()> {
+    pub fn set_component(&self, v: ShaderNodeBsdfHairComponent) -> PyResult<()> {
         self.bound().setattr("component", v)
     }
 }

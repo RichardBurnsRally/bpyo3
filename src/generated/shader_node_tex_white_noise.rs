@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexWhiteNoise<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexWhiteNoise<'py> {}
-impl<'py> IsShaderNodeTexWhiteNoise<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> ShaderNodeTexWhiteNoise<'py> {
-}
-pub trait IsShaderNodeTexWhiteNoise<'py>: IsShaderNode<'py> {
-    fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexWhiteNoiseNoiseDimensions> {
+    pub fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexWhiteNoiseNoiseDimensions> {
         let x = self.bound().getattr("noise_dimensions")?;
         x.extract()
     }
-    fn set_noise_dimensions(&self, v: ShaderNodeTexWhiteNoiseNoiseDimensions) -> PyResult<()> {
+    pub fn set_noise_dimensions(&self, v: ShaderNodeTexWhiteNoiseNoiseDimensions) -> PyResult<()> {
         self.bound().setattr("noise_dimensions", v)
     }
 }

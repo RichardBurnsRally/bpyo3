@@ -45,43 +45,40 @@ impl<'py> IntoPyObject<'py> for Driver<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDriver<'py> for Driver<'py> {}
 impl<'py> Driver<'py> {
-}
-pub trait IsDriver<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<DriverType> {
+    pub fn get_type(&self) -> PyResult<DriverType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: DriverType) -> PyResult<()> {
+    pub fn set_type(&self, v: DriverType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_expression(&self) -> PyResult<String> {
+    pub fn get_expression(&self) -> PyResult<String> {
         let x = self.bound().getattr("expression")?;
         x.extract()
     }
-    fn set_expression(&self, v: &str) -> PyResult<()> {
+    pub fn set_expression(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("expression", v)
     }
-    fn get_variables(&self) -> PyResult<ChannelDriverVariables<'py>> {
+    pub fn get_variables(&self) -> PyResult<ChannelDriverVariables<'py>> {
         let x = self.bound().getattr("variables")?;
         x.extract()
     }
-    fn get_use_self(&self) -> PyResult<bool> {
+    pub fn get_use_self(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_self")?;
         x.extract()
     }
-    fn set_use_self(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_self(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_self", v)
     }
-    fn get_is_valid(&self) -> PyResult<bool> {
+    pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
-    fn set_is_valid(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_valid", v)
     }
-    fn get_is_simple_expression(&self) -> PyResult<bool> {
+    pub fn get_is_simple_expression(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_simple_expression")?;
         x.extract()
     }

@@ -48,29 +48,26 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSampleCurve<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSampleCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleCurve<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleCurve<'py> {}
-impl<'py> IsGeometryNodeSampleCurve<'py> for GeometryNodeSampleCurve<'py> {}
 impl<'py> GeometryNodeSampleCurve<'py> {
-}
-pub trait IsGeometryNodeSampleCurve<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeSampleCurveMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeSampleCurveMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeSampleCurveMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeSampleCurveMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_use_all_curves(&self) -> PyResult<bool> {
+    pub fn get_use_all_curves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_all_curves")?;
         x.extract()
     }
-    fn set_use_all_curves(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_all_curves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_all_curves", v)
     }
-    fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

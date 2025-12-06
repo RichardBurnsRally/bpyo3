@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeOutputLight<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeOutputLight<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputLight<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputLight<'py> {}
-impl<'py> IsShaderNodeOutputLight<'py> for ShaderNodeOutputLight<'py> {}
 impl<'py> ShaderNodeOutputLight<'py> {
-}
-pub trait IsShaderNodeOutputLight<'py>: IsShaderNode<'py> {
-    fn get_is_active_output(&self) -> PyResult<bool> {
+    pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()
     }
-    fn set_is_active_output(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active_output", v)
     }
-    fn get_target(&self) -> PyResult<ShaderNodeOutputLightTarget> {
+    pub fn get_target(&self) -> PyResult<ShaderNodeOutputLightTarget> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: ShaderNodeOutputLightTarget) -> PyResult<()> {
+    pub fn set_target(&self, v: ShaderNodeOutputLightTarget) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
 }

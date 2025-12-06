@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeInputRotation<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeInputRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeInputRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputRotation<'py> {}
-impl<'py> IsFunctionNodeInputRotation<'py> for FunctionNodeInputRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputRotation<'py> {}
 impl<'py> FunctionNodeInputRotation<'py> {
-}
-pub trait IsFunctionNodeInputRotation<'py>: IsFunctionNode<'py> {
-    fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
+    pub fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation_euler")?;
         x.extract()
     }
-    fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation_euler", v)
     }
 }

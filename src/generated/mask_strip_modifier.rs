@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for MaskStripModifier<'py> {
     }
 }
 impl<'py> IsStripModifier<'py> for MaskStripModifier<'py> {}
-impl<'py> IsMaskStripModifier<'py> for MaskStripModifier<'py> {}
 impl<'py> MaskStripModifier<'py> {
-}
-pub trait IsMaskStripModifier<'py>: IsStripModifier<'py> {
 }

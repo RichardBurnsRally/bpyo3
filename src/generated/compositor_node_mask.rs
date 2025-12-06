@@ -48,18 +48,15 @@ impl<'py> IntoPyObject<'py> for CompositorNodeMask<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeMask<'py> {}
-impl<'py> IsCompositorNodeMask<'py> for CompositorNodeMask<'py> {}
 impl<'py> CompositorNodeMask<'py> {
-}
-pub trait IsCompositorNodeMask<'py>: IsCompositorNode<'py> {
-    fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {
+    pub fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {
         let x = self.bound().getattr("mask")?;
         x.extract()
     }
-    fn set_mask(&self, v: Option<&Mask<'py>>) -> PyResult<()> {
+    pub fn set_mask(&self, v: Option<&Mask<'py>>) -> PyResult<()> {
         self.bound().setattr("mask", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

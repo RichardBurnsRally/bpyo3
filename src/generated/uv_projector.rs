@@ -76,15 +76,12 @@ impl<'py> IntoPyObject<'py> for UVProjector<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUVProjector<'py> for UVProjector<'py> {}
 impl<'py> UVProjector<'py> {
-}
-pub trait IsUVProjector<'py>: BpyStruct<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
 }

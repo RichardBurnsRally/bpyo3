@@ -47,64 +47,61 @@ impl<'py> IntoPyObject<'py> for LineStyleAlphaModifier_Material<'py> {
 }
 impl<'py> IsLineStyleAlphaModifier<'py> for LineStyleAlphaModifier_Material<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleAlphaModifier_Material<'py> {}
-impl<'py> IsLineStyleAlphaModifier_Material<'py> for LineStyleAlphaModifier_Material<'py> {}
 impl<'py> LineStyleAlphaModifier_Material<'py> {
-}
-pub trait IsLineStyleAlphaModifier_Material<'py>: IsLineStyleAlphaModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_blend(&self) -> PyResult<LineStyleAlphaModifier_MaterialBlend> {
+    pub fn get_blend(&self) -> PyResult<LineStyleAlphaModifier_MaterialBlend> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
-    fn set_blend(&self, v: LineStyleAlphaModifier_MaterialBlend) -> PyResult<()> {
+    pub fn set_blend(&self, v: LineStyleAlphaModifier_MaterialBlend) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
-    fn get_influence(&self) -> PyResult<f32> {
+    pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
-    fn set_influence(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_material_attribute(&self) -> PyResult<LineStyleAlphaModifier_MaterialMaterialAttribute> {
+    pub fn get_material_attribute(&self) -> PyResult<LineStyleAlphaModifier_MaterialMaterialAttribute> {
         let x = self.bound().getattr("material_attribute")?;
         x.extract()
     }
-    fn set_material_attribute(&self, v: LineStyleAlphaModifier_MaterialMaterialAttribute) -> PyResult<()> {
+    pub fn set_material_attribute(&self, v: LineStyleAlphaModifier_MaterialMaterialAttribute) -> PyResult<()> {
         self.bound().setattr("material_attribute", v)
     }
-    fn get_mapping(&self) -> PyResult<LineStyleAlphaModifier_MaterialMapping> {
+    pub fn get_mapping(&self) -> PyResult<LineStyleAlphaModifier_MaterialMapping> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
-    fn set_mapping(&self, v: LineStyleAlphaModifier_MaterialMapping) -> PyResult<()> {
+    pub fn set_mapping(&self, v: LineStyleAlphaModifier_MaterialMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
-    fn get_invert(&self) -> PyResult<bool> {
+    pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
-    fn set_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
-    fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         x.extract()
     }

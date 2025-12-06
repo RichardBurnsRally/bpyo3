@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSampleNearestSurface<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSampleNearestSurface<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleNearestSurface<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleNearestSurface<'py> {}
-impl<'py> IsGeometryNodeSampleNearestSurface<'py> for GeometryNodeSampleNearestSurface<'py> {}
 impl<'py> GeometryNodeSampleNearestSurface<'py> {
-}
-pub trait IsGeometryNodeSampleNearestSurface<'py>: IsGeometryNode<'py> {
-    fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

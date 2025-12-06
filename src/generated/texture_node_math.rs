@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for TextureNodeMath<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeMath<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeMath<'py> {}
 impl<'py> IsNode<'py> for TextureNodeMath<'py> {}
-impl<'py> IsTextureNodeMath<'py> for TextureNodeMath<'py> {}
 impl<'py> TextureNodeMath<'py> {
-}
-pub trait IsTextureNodeMath<'py>: IsTextureNode<'py> {
-    fn get_operation(&self) -> PyResult<NodeMathItems> {
+    pub fn get_operation(&self) -> PyResult<NodeMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
-    fn set_operation(&self, v: NodeMathItems) -> PyResult<()> {
+    pub fn set_operation(&self, v: NodeMathItems) -> PyResult<()> {
         self.bound().setattr("operation", v)
     }
-    fn get_use_clamp(&self) -> PyResult<bool> {
+    pub fn get_use_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clamp")?;
         x.extract()
     }
-    fn set_use_clamp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clamp", v)
     }
 }

@@ -46,71 +46,68 @@ impl<'py> IntoPyObject<'py> for SequencerTonemapModifierData<'py> {
     }
 }
 impl<'py> IsStripModifier<'py> for SequencerTonemapModifierData<'py> {}
-impl<'py> IsSequencerTonemapModifierData<'py> for SequencerTonemapModifierData<'py> {}
 impl<'py> SequencerTonemapModifierData<'py> {
-}
-pub trait IsSequencerTonemapModifierData<'py>: IsStripModifier<'py> {
-    fn get_tonemap_type(&self) -> PyResult<SequencerTonemapModifierDataTonemapType> {
+    pub fn get_tonemap_type(&self) -> PyResult<SequencerTonemapModifierDataTonemapType> {
         let x = self.bound().getattr("tonemap_type")?;
         x.extract()
     }
-    fn set_tonemap_type(&self, v: SequencerTonemapModifierDataTonemapType) -> PyResult<()> {
+    pub fn set_tonemap_type(&self, v: SequencerTonemapModifierDataTonemapType) -> PyResult<()> {
         self.bound().setattr("tonemap_type", v)
     }
-    fn get_key(&self) -> PyResult<f32> {
+    pub fn get_key(&self) -> PyResult<f32> {
         let x = self.bound().getattr("key")?;
         x.extract()
     }
-    fn set_key(&self, v: f32) -> PyResult<()> {
+    pub fn set_key(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("key", v)
     }
-    fn get_offset(&self) -> PyResult<f32> {
+    pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_gamma(&self) -> PyResult<f32> {
+    pub fn get_gamma(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gamma")?;
         x.extract()
     }
-    fn set_gamma(&self, v: f32) -> PyResult<()> {
+    pub fn set_gamma(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gamma", v)
     }
-    fn get_intensity(&self) -> PyResult<f32> {
+    pub fn get_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("intensity")?;
         x.extract()
     }
-    fn set_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("intensity", v)
     }
-    fn get_contrast(&self) -> PyResult<f32> {
+    pub fn get_contrast(&self) -> PyResult<f32> {
         let x = self.bound().getattr("contrast")?;
         x.extract()
     }
-    fn set_contrast(&self, v: f32) -> PyResult<()> {
+    pub fn set_contrast(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("contrast", v)
     }
-    fn get_adaptation(&self) -> PyResult<f32> {
+    pub fn get_adaptation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("adaptation")?;
         x.extract()
     }
-    fn set_adaptation(&self, v: f32) -> PyResult<()> {
+    pub fn set_adaptation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("adaptation", v)
     }
-    fn get_correction(&self) -> PyResult<f32> {
+    pub fn get_correction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("correction")?;
         x.extract()
     }
-    fn set_correction(&self, v: f32) -> PyResult<()> {
+    pub fn set_correction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("correction", v)
     }
-    fn get_open_mask_input_panel(&self) -> PyResult<bool> {
+    pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_mask_input_panel")?;
         x.extract()
     }
-    fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_mask_input_panel", v)
     }
 }

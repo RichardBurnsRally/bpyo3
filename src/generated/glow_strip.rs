@@ -47,65 +47,62 @@ impl<'py> IntoPyObject<'py> for GlowStrip<'py> {
 }
 impl<'py> IsEffectStrip<'py> for GlowStrip<'py> {}
 impl<'py> IsStrip<'py> for GlowStrip<'py> {}
-impl<'py> IsGlowStrip<'py> for GlowStrip<'py> {}
 impl<'py> GlowStrip<'py> {
-}
-pub trait IsGlowStrip<'py>: IsEffectStrip<'py> {
-    fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
-    fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
+    pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    fn set_input_1<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_1", v)
     }
-    fn get_threshold(&self) -> PyResult<f32> {
+    pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
-    fn set_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
-    fn get_clamp(&self) -> PyResult<f32> {
+    pub fn get_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp")?;
         x.extract()
     }
-    fn set_clamp(&self, v: f32) -> PyResult<()> {
+    pub fn set_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp", v)
     }
-    fn get_boost_factor(&self) -> PyResult<f32> {
+    pub fn get_boost_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("boost_factor")?;
         x.extract()
     }
-    fn set_boost_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_boost_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("boost_factor", v)
     }
-    fn get_blur_radius(&self) -> PyResult<f32> {
+    pub fn get_blur_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blur_radius")?;
         x.extract()
     }
-    fn set_blur_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_blur_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blur_radius", v)
     }
-    fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
-    fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
-    fn get_use_only_boost(&self) -> PyResult<bool> {
+    pub fn get_use_only_boost(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_only_boost")?;
         x.extract()
     }
-    fn set_use_only_boost(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_only_boost(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_only_boost", v)
     }
 }

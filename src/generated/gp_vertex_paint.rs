@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for GpVertexPaint<'py> {
     }
 }
 impl<'py> IsPaint<'py> for GpVertexPaint<'py> {}
-impl<'py> IsGpVertexPaint<'py> for GpVertexPaint<'py> {}
 impl<'py> GpVertexPaint<'py> {
-}
-pub trait IsGpVertexPaint<'py>: IsPaint<'py> {
 }

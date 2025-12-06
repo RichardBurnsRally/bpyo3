@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeSqueeze<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeSqueeze<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeSqueeze<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeSqueeze<'py> {}
-impl<'py> IsShaderNodeSqueeze<'py> for ShaderNodeSqueeze<'py> {}
 impl<'py> ShaderNodeSqueeze<'py> {
-}
-pub trait IsShaderNodeSqueeze<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeSqueezeInputNodeSocketFloat {

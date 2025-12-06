@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeDilateErode<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeDilateErode<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeDilateErode<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeDilateErode<'py> {}
-impl<'py> IsCompositorNodeDilateErode<'py> for CompositorNodeDilateErode<'py> {}
 impl<'py> CompositorNodeDilateErode<'py> {
-}
-pub trait IsCompositorNodeDilateErode<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeWarning<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeWarning<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeWarning<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeWarning<'py> {}
-impl<'py> IsGeometryNodeWarning<'py> for GeometryNodeWarning<'py> {}
 impl<'py> GeometryNodeWarning<'py> {
-}
-pub trait IsGeometryNodeWarning<'py>: IsGeometryNode<'py> {
-    fn get_warning_type(&self) -> PyResult<NodeWarningTypeItems> {
+    pub fn get_warning_type(&self) -> PyResult<NodeWarningTypeItems> {
         let x = self.bound().getattr("warning_type")?;
         x.extract()
     }
-    fn set_warning_type(&self, v: NodeWarningTypeItems) -> PyResult<()> {
+    pub fn set_warning_type(&self, v: NodeWarningTypeItems) -> PyResult<()> {
         self.bound().setattr("warning_type", v)
     }
 }

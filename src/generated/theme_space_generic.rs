@@ -45,57 +45,54 @@ impl<'py> IntoPyObject<'py> for ThemeSpaceGeneric<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeSpaceGeneric<'py> for ThemeSpaceGeneric<'py> {}
 impl<'py> ThemeSpaceGeneric<'py> {
-}
-pub trait IsThemeSpaceGeneric<'py>: BpyStruct<'py> {
-    fn get_back(&self) -> PyResult<[f32; 3]> {
+    pub fn get_back(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("back")?;
         x.extract()
     }
-    fn set_back(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_back(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("back", v)
     }
-    fn get_title(&self) -> PyResult<[f32; 3]> {
+    pub fn get_title(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("title")?;
         x.extract()
     }
-    fn set_title(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_title(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("title", v)
     }
-    fn get_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("text")?;
         x.extract()
     }
-    fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("text", v)
     }
-    fn get_text_hi(&self) -> PyResult<[f32; 3]> {
+    pub fn get_text_hi(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("text_hi")?;
         x.extract()
     }
-    fn set_text_hi(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_text_hi(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("text_hi", v)
     }
-    fn get_header(&self) -> PyResult<[f32; 4]> {
+    pub fn get_header(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("header")?;
         x.extract()
     }
-    fn set_header(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_header(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("header", v)
     }
-    fn get_header_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_header_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("header_text")?;
         x.extract()
     }
-    fn set_header_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_header_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("header_text", v)
     }
-    fn get_header_text_hi(&self) -> PyResult<[f32; 3]> {
+    pub fn get_header_text_hi(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("header_text_hi")?;
         x.extract()
     }
-    fn set_header_text_hi(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_header_text_hi(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("header_text_hi", v)
     }
 }

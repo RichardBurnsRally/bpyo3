@@ -45,25 +45,22 @@ impl<'py> IntoPyObject<'py> for AnnotationLayers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnnotationLayers<'py> for AnnotationLayers<'py> {}
 impl<'py> AnnotationLayers<'py> {
-}
-pub trait IsAnnotationLayers<'py>: BpyStruct<'py> {
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_active_note(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_active_note(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("active_note")?;
         x.extract()
     }
-    fn set_active_note(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
+    pub fn set_active_note(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("active_note", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         set_active: Option<bool>,
@@ -80,7 +77,7 @@ pub trait IsAnnotationLayers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         layer: &AnnotationLayer<'py>,
     ) -> PyResult<()>

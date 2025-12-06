@@ -265,108 +265,105 @@ impl<'py> IntoPyObject<'py> for Screen<'py> {
     }
 }
 impl<'py> IsID<'py> for Screen<'py> {}
-impl<'py> IsScreen<'py> for Screen<'py> {}
 impl<'py> Screen<'py> {
-}
-pub trait IsScreen<'py>: IsID<'py> {
-    fn get_areas(&self) -> PyResult<BpyPropCollection<'py, Area<'py>>> {
+    pub fn get_areas(&self) -> PyResult<BpyPropCollection<'py, Area<'py>>> {
         let x = self.bound().getattr("areas")?;
         x.extract()
     }
-    fn get_is_animation_playing(&self) -> PyResult<bool> {
+    pub fn get_is_animation_playing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_animation_playing")?;
         x.extract()
     }
-    fn get_is_scrubbing(&self) -> PyResult<bool> {
+    pub fn get_is_scrubbing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_scrubbing")?;
         x.extract()
     }
-    fn get_is_temporary(&self) -> PyResult<bool> {
+    pub fn get_is_temporary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_temporary")?;
         x.extract()
     }
-    fn get_show_fullscreen(&self) -> PyResult<bool> {
+    pub fn get_show_fullscreen(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_fullscreen")?;
         x.extract()
     }
-    fn get_show_statusbar(&self) -> PyResult<bool> {
+    pub fn get_show_statusbar(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_statusbar")?;
         x.extract()
     }
-    fn set_show_statusbar(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_statusbar(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_statusbar", v)
     }
-    fn get_use_play_top_left_3d_editor(&self) -> PyResult<bool> {
+    pub fn get_use_play_top_left_3d_editor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_play_top_left_3d_editor")?;
         x.extract()
     }
-    fn set_use_play_top_left_3d_editor(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_play_top_left_3d_editor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_top_left_3d_editor", v)
     }
-    fn get_use_play_3d_editors(&self) -> PyResult<bool> {
+    pub fn get_use_play_3d_editors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_play_3d_editors")?;
         x.extract()
     }
-    fn set_use_play_3d_editors(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_play_3d_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_3d_editors", v)
     }
-    fn get_use_follow(&self) -> PyResult<bool> {
+    pub fn get_use_follow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_follow")?;
         x.extract()
     }
-    fn set_use_follow(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_follow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_follow", v)
     }
-    fn get_use_play_animation_editors(&self) -> PyResult<bool> {
+    pub fn get_use_play_animation_editors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_play_animation_editors")?;
         x.extract()
     }
-    fn set_use_play_animation_editors(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_play_animation_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_animation_editors", v)
     }
-    fn get_use_play_properties_editors(&self) -> PyResult<bool> {
+    pub fn get_use_play_properties_editors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_play_properties_editors")?;
         x.extract()
     }
-    fn set_use_play_properties_editors(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_play_properties_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_properties_editors", v)
     }
-    fn get_use_play_image_editors(&self) -> PyResult<bool> {
+    pub fn get_use_play_image_editors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_play_image_editors")?;
         x.extract()
     }
-    fn set_use_play_image_editors(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_play_image_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_image_editors", v)
     }
-    fn get_use_play_sequence_editors(&self) -> PyResult<bool> {
+    pub fn get_use_play_sequence_editors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_play_sequence_editors")?;
         x.extract()
     }
-    fn set_use_play_sequence_editors(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_play_sequence_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_sequence_editors", v)
     }
-    fn get_use_play_node_editors(&self) -> PyResult<bool> {
+    pub fn get_use_play_node_editors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_play_node_editors")?;
         x.extract()
     }
-    fn set_use_play_node_editors(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_play_node_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_node_editors", v)
     }
-    fn get_use_play_clip_editors(&self) -> PyResult<bool> {
+    pub fn get_use_play_clip_editors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_play_clip_editors")?;
         x.extract()
     }
-    fn set_use_play_clip_editors(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_play_clip_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_clip_editors", v)
     }
-    fn get_use_play_spreadsheet_editors(&self) -> PyResult<bool> {
+    pub fn get_use_play_spreadsheet_editors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_play_spreadsheet_editors")?;
         x.extract()
     }
-    fn set_use_play_spreadsheet_editors(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_play_spreadsheet_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_spreadsheet_editors", v)
     }
-    fn statusbar_info(
+    pub fn statusbar_info(
         &self,
     ) -> PyResult<(String)>
     {

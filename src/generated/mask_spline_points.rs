@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for MaskSplinePoints<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMaskSplinePoints<'py> for MaskSplinePoints<'py> {}
 impl<'py> MaskSplinePoints<'py> {
-}
-pub trait IsMaskSplinePoints<'py>: BpyStruct<'py> {
-    fn add(
+    pub fn add(
         &self,
         count: i64,
     ) -> PyResult<()>
@@ -61,7 +58,7 @@ pub trait IsMaskSplinePoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(())
     }
-    fn remove(
+    pub fn remove(
         &self,
         point: &MaskSplinePoint<'py>,
     ) -> PyResult<()>

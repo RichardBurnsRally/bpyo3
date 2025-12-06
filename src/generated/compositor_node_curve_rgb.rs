@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for CompositorNodeCurveRGB<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeCurveRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeCurveRGB<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeCurveRGB<'py> {}
-impl<'py> IsCompositorNodeCurveRGB<'py> for CompositorNodeCurveRGB<'py> {}
 impl<'py> CompositorNodeCurveRGB<'py> {
-}
-pub trait IsCompositorNodeCurveRGB<'py>: IsCompositorNode<'py> {
-    fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

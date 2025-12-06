@@ -146,124 +146,121 @@ impl<'py> IntoPyObject<'py> for WindowManager<'py> {
     }
 }
 impl<'py> IsID<'py> for WindowManager<'py> {}
-impl<'py> IsWindowManager<'py> for WindowManager<'py> {}
 impl<'py> WindowManager<'py> {
-}
-pub trait IsWindowManager<'py>: IsID<'py> {
-    fn get_operators(&self) -> PyResult<BpyPropCollection<'py, Operator<'py>>> {
+    pub fn get_operators(&self) -> PyResult<BpyPropCollection<'py, Operator<'py>>> {
         let x = self.bound().getattr("operators")?;
         x.extract()
     }
-    fn get_windows(&self) -> PyResult<BpyPropCollection<'py, Window<'py>>> {
+    pub fn get_windows(&self) -> PyResult<BpyPropCollection<'py, Window<'py>>> {
         let x = self.bound().getattr("windows")?;
         x.extract()
     }
-    fn get_keyconfigs(&self) -> PyResult<KeyConfigurations<'py>> {
+    pub fn get_keyconfigs(&self) -> PyResult<KeyConfigurations<'py>> {
         let x = self.bound().getattr("keyconfigs")?;
         x.extract()
     }
-    fn get_xr_session_settings(&self) -> PyResult<XrSessionSettings<'py>> {
+    pub fn get_xr_session_settings(&self) -> PyResult<XrSessionSettings<'py>> {
         let x = self.bound().getattr("xr_session_settings")?;
         x.extract()
     }
-    fn get_xr_session_state(&self) -> PyResult<XrSessionState<'py>> {
+    pub fn get_xr_session_state(&self) -> PyResult<XrSessionState<'py>> {
         let x = self.bound().getattr("xr_session_state")?;
         x.extract()
     }
-    fn get_extensions_updates(&self) -> PyResult<i64> {
+    pub fn get_extensions_updates(&self) -> PyResult<i64> {
         let x = self.bound().getattr("extensions_updates")?;
         x.extract()
     }
-    fn set_extensions_updates(&self, v: i64) -> PyResult<()> {
+    pub fn set_extensions_updates(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("extensions_updates", v)
     }
-    fn get_extensions_blocked(&self) -> PyResult<i64> {
+    pub fn get_extensions_blocked(&self) -> PyResult<i64> {
         let x = self.bound().getattr("extensions_blocked")?;
         x.extract()
     }
-    fn set_extensions_blocked(&self, v: i64) -> PyResult<()> {
+    pub fn set_extensions_blocked(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("extensions_blocked", v)
     }
-    fn get_is_interface_locked(&self) -> PyResult<bool> {
+    pub fn get_is_interface_locked(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_interface_locked")?;
         x.extract()
     }
-    fn get_preset_name(&self) -> PyResult<String> {
+    pub fn get_preset_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("preset_name")?;
         x.extract()
     }
-    fn set_preset_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_preset_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("preset_name", v)
     }
-    fn get_asset_path_dummy(&self) -> PyResult<String> {
+    pub fn get_asset_path_dummy(&self) -> PyResult<String> {
         let x = self.bound().getattr("asset_path_dummy")?;
         x.extract()
     }
-    fn get_addon_search(&self) -> PyResult<String> {
+    pub fn get_addon_search(&self) -> PyResult<String> {
         let x = self.bound().getattr("addon_search")?;
         x.extract()
     }
-    fn set_addon_search(&self, v: &str) -> PyResult<()> {
+    pub fn set_addon_search(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("addon_search", v)
     }
-    fn get_addon_filter(&self) -> PyResult<DummyNullItems> {
+    pub fn get_addon_filter(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("addon_filter")?;
         x.extract()
     }
-    fn set_addon_filter(&self, v: DummyNullItems) -> PyResult<()> {
+    pub fn set_addon_filter(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("addon_filter", v)
     }
-    fn get_addon_support(&self) -> PyResult<HashSet<WindowManagerAddonSupport>> {
+    pub fn get_addon_support(&self) -> PyResult<HashSet<WindowManagerAddonSupport>> {
         let x = self.bound().getattr("addon_support")?;
         x.extract()
     }
-    fn set_addon_support(&self, v: HashSet<WindowManagerAddonSupport>) -> PyResult<()> {
+    pub fn set_addon_support(&self, v: HashSet<WindowManagerAddonSupport>) -> PyResult<()> {
         self.bound().setattr("addon_support", v)
     }
-    fn get_poselib_previous_action(&self) -> PyResult<Option<Action<'py>>> {
+    pub fn get_poselib_previous_action(&self) -> PyResult<Option<Action<'py>>> {
         let x = self.bound().getattr("poselib_previous_action")?;
         x.extract()
     }
-    fn set_poselib_previous_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
+    pub fn set_poselib_previous_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
         self.bound().setattr("poselib_previous_action", v)
     }
-    fn get_addon_tags(&self) -> PyResult<BpyPropCollection<'py, BlExtDummyGroup<'py>>> {
+    pub fn get_addon_tags(&self) -> PyResult<BpyPropCollection<'py, BlExtDummyGroup<'py>>> {
         let x = self.bound().getattr("addon_tags")?;
         x.extract()
     }
-    fn get_extension_tags(&self) -> PyResult<BpyPropCollection<'py, BlExtDummyGroup<'py>>> {
+    pub fn get_extension_tags(&self) -> PyResult<BpyPropCollection<'py, BlExtDummyGroup<'py>>> {
         let x = self.bound().getattr("extension_tags")?;
         x.extract()
     }
-    fn get_extension_search(&self) -> PyResult<String> {
+    pub fn get_extension_search(&self) -> PyResult<String> {
         let x = self.bound().getattr("extension_search")?;
         x.extract()
     }
-    fn set_extension_search(&self, v: &str) -> PyResult<()> {
+    pub fn set_extension_search(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("extension_search", v)
     }
-    fn get_extension_type(&self) -> PyResult<WindowManagerExtensionType> {
+    pub fn get_extension_type(&self) -> PyResult<WindowManagerExtensionType> {
         let x = self.bound().getattr("extension_type")?;
         x.extract()
     }
-    fn set_extension_type(&self, v: WindowManagerExtensionType) -> PyResult<()> {
+    pub fn set_extension_type(&self, v: WindowManagerExtensionType) -> PyResult<()> {
         self.bound().setattr("extension_type", v)
     }
-    fn get_extension_show_panel_installed(&self) -> PyResult<bool> {
+    pub fn get_extension_show_panel_installed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("extension_show_panel_installed")?;
         x.extract()
     }
-    fn set_extension_show_panel_installed(&self, v: bool) -> PyResult<()> {
+    pub fn set_extension_show_panel_installed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("extension_show_panel_installed", v)
     }
-    fn get_extension_show_panel_available(&self) -> PyResult<bool> {
+    pub fn get_extension_show_panel_available(&self) -> PyResult<bool> {
         let x = self.bound().getattr("extension_show_panel_available")?;
         x.extract()
     }
-    fn set_extension_show_panel_available(&self, v: bool) -> PyResult<()> {
+    pub fn set_extension_show_panel_available(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("extension_show_panel_available", v)
     }
-    fn event_timer_add(
+    pub fn event_timer_add(
         &self,
         time_step: f32,
         window: Option<&Window<'py>>,
@@ -280,7 +277,7 @@ pub trait IsWindowManager<'py>: IsID<'py> {
         let result = self.bound().call_method("event_timer_add", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn event_timer_remove(
+    pub fn event_timer_remove(
         &self,
         timer: &Timer<'py>,
     ) -> PyResult<()>
@@ -292,7 +289,7 @@ pub trait IsWindowManager<'py>: IsID<'py> {
         let result = self.bound().call_method("event_timer_remove", args, None)?;
         Ok(())
     }
-    fn progress_begin(
+    pub fn progress_begin(
         &self,
         min: f32,
         max: f32,
@@ -306,7 +303,7 @@ pub trait IsWindowManager<'py>: IsID<'py> {
         let result = self.bound().call_method("progress_begin", args, None)?;
         Ok(())
     }
-    fn progress_update(
+    pub fn progress_update(
         &self,
         value: f32,
     ) -> PyResult<()>
@@ -318,7 +315,7 @@ pub trait IsWindowManager<'py>: IsID<'py> {
         let result = self.bound().call_method("progress_update", args, None)?;
         Ok(())
     }
-    fn progress_end(
+    pub fn progress_end(
         &self,
     ) -> PyResult<()>
     {
@@ -328,7 +325,7 @@ pub trait IsWindowManager<'py>: IsID<'py> {
         let result = self.bound().call_method("progress_end", args, None)?;
         Ok(())
     }
-    fn print_undo_steps(
+    pub fn print_undo_steps(
         &self,
     ) -> PyResult<()>
     {

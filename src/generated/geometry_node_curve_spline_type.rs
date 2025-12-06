@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeCurveSplineType<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveSplineType<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveSplineType<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveSplineType<'py> {}
-impl<'py> IsGeometryNodeCurveSplineType<'py> for GeometryNodeCurveSplineType<'py> {}
 impl<'py> GeometryNodeCurveSplineType<'py> {
-}
-pub trait IsGeometryNodeCurveSplineType<'py>: IsGeometryNode<'py> {
-    fn get_spline_type(&self) -> PyResult<CurvesTypeItems> {
+    pub fn get_spline_type(&self) -> PyResult<CurvesTypeItems> {
         let x = self.bound().getattr("spline_type")?;
         x.extract()
     }
-    fn set_spline_type(&self, v: CurvesTypeItems) -> PyResult<()> {
+    pub fn set_spline_type(&self, v: CurvesTypeItems) -> PyResult<()> {
         self.bound().setattr("spline_type", v)
     }
 }

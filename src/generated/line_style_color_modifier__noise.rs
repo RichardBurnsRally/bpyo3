@@ -47,65 +47,62 @@ impl<'py> IntoPyObject<'py> for LineStyleColorModifier_Noise<'py> {
 }
 impl<'py> IsLineStyleColorModifier<'py> for LineStyleColorModifier_Noise<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleColorModifier_Noise<'py> {}
-impl<'py> IsLineStyleColorModifier_Noise<'py> for LineStyleColorModifier_Noise<'py> {}
 impl<'py> LineStyleColorModifier_Noise<'py> {
-}
-pub trait IsLineStyleColorModifier_Noise<'py>: IsLineStyleColorModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_blend(&self) -> PyResult<RampBlendItems> {
+    pub fn get_blend(&self) -> PyResult<RampBlendItems> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
-    fn set_blend(&self, v: RampBlendItems) -> PyResult<()> {
+    pub fn set_blend(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
-    fn get_influence(&self) -> PyResult<f32> {
+    pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
-    fn set_influence(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
+    pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         x.extract()
     }
-    fn get_amplitude(&self) -> PyResult<f32> {
+    pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
-    fn set_amplitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
-    fn get_period(&self) -> PyResult<f32> {
+    pub fn get_period(&self) -> PyResult<f32> {
         let x = self.bound().getattr("period")?;
         x.extract()
     }
-    fn set_period(&self, v: f32) -> PyResult<()> {
+    pub fn set_period(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("period", v)
     }
-    fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
-    fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
 }

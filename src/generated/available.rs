@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for Available<'py> {
     }
 }
 impl<'py> IsKeyingSetInfo<'py> for Available<'py> {}
-impl<'py> IsAvailable<'py> for Available<'py> {}
 impl<'py> Available<'py> {
-}
-pub trait IsAvailable<'py>: IsKeyingSetInfo<'py> {
 }

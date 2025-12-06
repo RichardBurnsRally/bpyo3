@@ -48,29 +48,26 @@ impl<'py> IntoPyObject<'py> for TextureNodeMixRGB<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeMixRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeMixRGB<'py> {}
 impl<'py> IsNode<'py> for TextureNodeMixRGB<'py> {}
-impl<'py> IsTextureNodeMixRGB<'py> for TextureNodeMixRGB<'py> {}
 impl<'py> TextureNodeMixRGB<'py> {
-}
-pub trait IsTextureNodeMixRGB<'py>: IsTextureNode<'py> {
-    fn get_blend_type(&self) -> PyResult<RampBlendItems> {
+    pub fn get_blend_type(&self) -> PyResult<RampBlendItems> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()
     }
-    fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
+    pub fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
-    fn get_use_alpha(&self) -> PyResult<bool> {
+    pub fn get_use_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_alpha")?;
         x.extract()
     }
-    fn set_use_alpha(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_alpha", v)
     }
-    fn get_use_clamp(&self) -> PyResult<bool> {
+    pub fn get_use_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clamp")?;
         x.extract()
     }
-    fn set_use_clamp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clamp", v)
     }
 }

@@ -103,32 +103,29 @@ impl<'py> IntoPyObject<'py> for FileBrowserFSMenuEntry<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFileBrowserFSMenuEntry<'py> for FileBrowserFSMenuEntry<'py> {}
 impl<'py> FileBrowserFSMenuEntry<'py> {
-}
-pub trait IsFileBrowserFSMenuEntry<'py>: BpyStruct<'py> {
-    fn get_path(&self) -> PyResult<String> {
+    pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
-    fn set_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("path", v)
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_icon(&self) -> PyResult<i64> {
+    pub fn get_icon(&self) -> PyResult<i64> {
         let x = self.bound().getattr("icon")?;
         x.extract()
     }
-    fn set_icon(&self, v: i64) -> PyResult<()> {
+    pub fn set_icon(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("icon", v)
     }
-    fn get_use_save(&self) -> PyResult<bool> {
+    pub fn get_use_save(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_save")?;
         x.extract()
     }

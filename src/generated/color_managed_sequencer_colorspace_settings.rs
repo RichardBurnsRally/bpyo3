@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for ColorManagedSequencerColorspaceSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsColorManagedSequencerColorspaceSettings<'py> for ColorManagedSequencerColorspaceSettings<'py> {}
 impl<'py> ColorManagedSequencerColorspaceSettings<'py> {
-}
-pub trait IsColorManagedSequencerColorspaceSettings<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
+    pub fn get_name(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
+    pub fn set_name(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
 }

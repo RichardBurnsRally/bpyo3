@@ -48,23 +48,20 @@ impl<'py> IntoPyObject<'py> for FunctionNodeAxesToRotation<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeAxesToRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeAxesToRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAxesToRotation<'py> {}
-impl<'py> IsFunctionNodeAxesToRotation<'py> for FunctionNodeAxesToRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAxesToRotation<'py> {}
 impl<'py> FunctionNodeAxesToRotation<'py> {
-}
-pub trait IsFunctionNodeAxesToRotation<'py>: IsFunctionNode<'py> {
-    fn get_primary_axis(&self) -> PyResult<FunctionNodeAxesToRotationPrimaryAxis> {
+    pub fn get_primary_axis(&self) -> PyResult<FunctionNodeAxesToRotationPrimaryAxis> {
         let x = self.bound().getattr("primary_axis")?;
         x.extract()
     }
-    fn set_primary_axis(&self, v: FunctionNodeAxesToRotationPrimaryAxis) -> PyResult<()> {
+    pub fn set_primary_axis(&self, v: FunctionNodeAxesToRotationPrimaryAxis) -> PyResult<()> {
         self.bound().setattr("primary_axis", v)
     }
-    fn get_secondary_axis(&self) -> PyResult<FunctionNodeAxesToRotationPrimaryAxis> {
+    pub fn get_secondary_axis(&self) -> PyResult<FunctionNodeAxesToRotationPrimaryAxis> {
         let x = self.bound().getattr("secondary_axis")?;
         x.extract()
     }
-    fn set_secondary_axis(&self, v: FunctionNodeAxesToRotationPrimaryAxis) -> PyResult<()> {
+    pub fn set_secondary_axis(&self, v: FunctionNodeAxesToRotationPrimaryAxis) -> PyResult<()> {
         self.bound().setattr("secondary_axis", v)
     }
 }

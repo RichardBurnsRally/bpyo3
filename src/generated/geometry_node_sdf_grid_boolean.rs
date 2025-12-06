@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSDFGridBoolean<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSDFGridBoolean<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSDFGridBoolean<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSDFGridBoolean<'py> {}
-impl<'py> IsGeometryNodeSDFGridBoolean<'py> for GeometryNodeSDFGridBoolean<'py> {}
 impl<'py> GeometryNodeSDFGridBoolean<'py> {
-}
-pub trait IsGeometryNodeSDFGridBoolean<'py>: IsGeometryNode<'py> {
-    fn get_operation(&self) -> PyResult<GeometryNodeSDFGridBooleanOperation> {
+    pub fn get_operation(&self) -> PyResult<GeometryNodeSDFGridBooleanOperation> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
-    fn set_operation(&self, v: GeometryNodeSDFGridBooleanOperation) -> PyResult<()> {
+    pub fn set_operation(&self, v: GeometryNodeSDFGridBooleanOperation) -> PyResult<()> {
         self.bound().setattr("operation", v)
     }
 }

@@ -96,29 +96,26 @@ impl<'py> IntoPyObject<'py> for AOV<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAOV<'py> for AOV<'py> {}
 impl<'py> AOV<'py> {
-}
-pub trait IsAOV<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_is_valid(&self) -> PyResult<bool> {
+    pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
-    fn set_is_valid(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_valid", v)
     }
-    fn get_type(&self) -> PyResult<AOVType> {
+    pub fn get_type(&self) -> PyResult<AOVType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: AOVType) -> PyResult<()> {
+    pub fn set_type(&self, v: AOVType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
 }

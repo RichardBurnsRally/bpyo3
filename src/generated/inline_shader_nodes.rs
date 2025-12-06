@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for InlineShaderNodes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsInlineShaderNodes<'py> for InlineShaderNodes<'py> {}
 impl<'py> InlineShaderNodes<'py> {
-}
-pub trait IsInlineShaderNodes<'py>: BpyStruct<'py> {
-    fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
+    pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }

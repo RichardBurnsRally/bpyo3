@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataVolumes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataVolumes<'py> for BlendDataVolumes<'py> {}
 impl<'py> BlendDataVolumes<'py> {
-}
-pub trait IsBlendDataVolumes<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(Volume<'py>)>
@@ -61,7 +58,7 @@ pub trait IsBlendDataVolumes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         volume: &Volume<'py>,
         do_unlink: Option<bool>,
@@ -86,7 +83,7 @@ pub trait IsBlendDataVolumes<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

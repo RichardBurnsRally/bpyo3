@@ -112,36 +112,33 @@ impl<'py> IntoPyObject<'py> for CurveProfilePoint<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurveProfilePoint<'py> for CurveProfilePoint<'py> {}
 impl<'py> CurveProfilePoint<'py> {
-}
-pub trait IsCurveProfilePoint<'py>: BpyStruct<'py> {
-    fn get_location(&self) -> PyResult<[f32; 2]> {
+    pub fn get_location(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_handle_type_1(&self) -> PyResult<CurveProfilePointHandleType1> {
+    pub fn get_handle_type_1(&self) -> PyResult<CurveProfilePointHandleType1> {
         let x = self.bound().getattr("handle_type_1")?;
         x.extract()
     }
-    fn set_handle_type_1(&self, v: CurveProfilePointHandleType1) -> PyResult<()> {
+    pub fn set_handle_type_1(&self, v: CurveProfilePointHandleType1) -> PyResult<()> {
         self.bound().setattr("handle_type_1", v)
     }
-    fn get_handle_type_2(&self) -> PyResult<CurveProfilePointHandleType2> {
+    pub fn get_handle_type_2(&self) -> PyResult<CurveProfilePointHandleType2> {
         let x = self.bound().getattr("handle_type_2")?;
         x.extract()
     }
-    fn set_handle_type_2(&self, v: CurveProfilePointHandleType2) -> PyResult<()> {
+    pub fn set_handle_type_2(&self, v: CurveProfilePointHandleType2) -> PyResult<()> {
         self.bound().setattr("handle_type_2", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
 }

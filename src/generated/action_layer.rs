@@ -76,18 +76,15 @@ impl<'py> IntoPyObject<'py> for ActionLayer<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionLayer<'py> for ActionLayer<'py> {}
 impl<'py> ActionLayer<'py> {
-}
-pub trait IsActionLayer<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_strips(&self) -> PyResult<ActionStrips<'py>> {
+    pub fn get_strips(&self) -> PyResult<ActionStrips<'py>> {
         let x = self.bound().getattr("strips")?;
         x.extract()
     }

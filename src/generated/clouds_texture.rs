@@ -47,50 +47,47 @@ impl<'py> IntoPyObject<'py> for CloudsTexture<'py> {
 }
 impl<'py> IsTexture<'py> for CloudsTexture<'py> {}
 impl<'py> IsID<'py> for CloudsTexture<'py> {}
-impl<'py> IsCloudsTexture<'py> for CloudsTexture<'py> {}
 impl<'py> CloudsTexture<'py> {
-}
-pub trait IsCloudsTexture<'py>: IsTexture<'py> {
-    fn get_noise_scale(&self) -> PyResult<f32> {
+    pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
-    fn set_noise_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
-    fn get_noise_depth(&self) -> PyResult<i64> {
+    pub fn get_noise_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("noise_depth")?;
         x.extract()
     }
-    fn set_noise_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_noise_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("noise_depth", v)
     }
-    fn get_noise_basis(&self) -> PyResult<CloudsTextureNoiseBasis> {
+    pub fn get_noise_basis(&self) -> PyResult<CloudsTextureNoiseBasis> {
         let x = self.bound().getattr("noise_basis")?;
         x.extract()
     }
-    fn set_noise_basis(&self, v: CloudsTextureNoiseBasis) -> PyResult<()> {
+    pub fn set_noise_basis(&self, v: CloudsTextureNoiseBasis) -> PyResult<()> {
         self.bound().setattr("noise_basis", v)
     }
-    fn get_noise_type(&self) -> PyResult<CloudsTextureNoiseType> {
+    pub fn get_noise_type(&self) -> PyResult<CloudsTextureNoiseType> {
         let x = self.bound().getattr("noise_type")?;
         x.extract()
     }
-    fn set_noise_type(&self, v: CloudsTextureNoiseType) -> PyResult<()> {
+    pub fn set_noise_type(&self, v: CloudsTextureNoiseType) -> PyResult<()> {
         self.bound().setattr("noise_type", v)
     }
-    fn get_cloud_type(&self) -> PyResult<CloudsTextureCloudType> {
+    pub fn get_cloud_type(&self) -> PyResult<CloudsTextureCloudType> {
         let x = self.bound().getattr("cloud_type")?;
         x.extract()
     }
-    fn set_cloud_type(&self, v: CloudsTextureCloudType) -> PyResult<()> {
+    pub fn set_cloud_type(&self, v: CloudsTextureCloudType) -> PyResult<()> {
         self.bound().setattr("cloud_type", v)
     }
-    fn get_nabla(&self) -> PyResult<f32> {
+    pub fn get_nabla(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nabla")?;
         x.extract()
     }
-    fn set_nabla(&self, v: f32) -> PyResult<()> {
+    pub fn set_nabla(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nabla", v)
     }
 }

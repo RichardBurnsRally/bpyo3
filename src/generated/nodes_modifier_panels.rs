@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for NodesModifierPanels<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodesModifierPanels<'py> for NodesModifierPanels<'py> {}
 impl<'py> NodesModifierPanels<'py> {
-}
-pub trait IsNodesModifierPanels<'py>: BpyStruct<'py> {
 }

@@ -47,61 +47,58 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_SpatialNoise<'py> {
 }
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_SpatialNoise<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_SpatialNoise<'py> {}
-impl<'py> IsLineStyleGeometryModifier_SpatialNoise<'py> for LineStyleGeometryModifier_SpatialNoise<'py> {}
 impl<'py> LineStyleGeometryModifier_SpatialNoise<'py> {
-}
-pub trait IsLineStyleGeometryModifier_SpatialNoise<'py>: IsLineStyleGeometryModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_amplitude(&self) -> PyResult<f32> {
+    pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
-    fn set_amplitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
-    fn get_scale(&self) -> PyResult<f32> {
+    pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_octaves(&self) -> PyResult<i64> {
+    pub fn get_octaves(&self) -> PyResult<i64> {
         let x = self.bound().getattr("octaves")?;
         x.extract()
     }
-    fn set_octaves(&self, v: i64) -> PyResult<()> {
+    pub fn set_octaves(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("octaves", v)
     }
-    fn get_smooth(&self) -> PyResult<bool> {
+    pub fn get_smooth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("smooth")?;
         x.extract()
     }
-    fn set_smooth(&self, v: bool) -> PyResult<()> {
+    pub fn set_smooth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("smooth", v)
     }
-    fn get_use_pure_random(&self) -> PyResult<bool> {
+    pub fn get_use_pure_random(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pure_random")?;
         x.extract()
     }
-    fn set_use_pure_random(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_pure_random(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pure_random", v)
     }
 }

@@ -76,30 +76,27 @@ impl<'py> IntoPyObject<'py> for NodesModifierDataBlock<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodesModifierDataBlock<'py> for NodesModifierDataBlock<'py> {}
 impl<'py> NodesModifierDataBlock<'py> {
-}
-pub trait IsNodesModifierDataBlock<'py>: BpyStruct<'py> {
-    fn get_id_name(&self) -> PyResult<String> {
+    pub fn get_id_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("id_name")?;
         x.extract()
     }
-    fn get_lib_name(&self) -> PyResult<String> {
+    pub fn get_lib_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("lib_name")?;
         x.extract()
     }
-    fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
+    pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("id", v)
     }
-    fn get_id_type(&self) -> PyResult<IdTypeItems> {
+    pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
         let x = self.bound().getattr("id_type")?;
         x.extract()
     }

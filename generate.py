@@ -386,8 +386,8 @@ class Prop:
         writer.write(f"        x.extract()")
         writer.write(f"    }}")
         if not self.read_only:
-            # Check if property type is a Trait with concrete implementations
-            if isinstance(self.prop_type, Trait) and len(self.prop_type.concrete_impl_pyids) > 0:
+            # Check if property type is a Trait with multiple concrete implementations
+            if isinstance(self.prop_type, Trait) and len(self.prop_type.concrete_impl_pyids) > 1:
                 # Use generic parameter for trait types (passed by reference to avoid clone)
                 # IntoPyObject is implemented on the reference, not the type itself
                 generic = "<T>"
@@ -463,7 +463,7 @@ class Function:
         for (i, arg) in enumerate(self.args):
             if tdo is not None and tdo.arg_index == i:
                 continue
-            if isinstance(arg.typ, Trait) and len(arg.typ.concrete_impl_pyids) > 0:
+            if isinstance(arg.typ, Trait) and len(arg.typ.concrete_impl_pyids) > 1:
                 generic_name = f"T{generic_counter}"
                 generic_counter += 1
                 # IntoPyObject is implemented on the reference, not the type itself
@@ -570,7 +570,7 @@ class Trait:
     node_socket_outputs: Dict[str, List[SocketInfo]] = dataclasses.field(default_factory=dict)
 
     def arg_type(self) -> str:
-        if len(self.concrete_impl_pyids) > 0:
+        if len(self.concrete_impl_pyids) > 1:
             # return "Some" + self.pyid
             return f"&impl Is{self.pyid}<'py>"
         else:
@@ -578,7 +578,7 @@ class Trait:
             return f"&{self.pyid}<'py>"
 
     def result_type(self) -> str:
-        if len(self.concrete_impl_pyids) > 0:
+        if len(self.concrete_impl_pyids) > 1:
             return f"Some{self.pyid}<'py>"
         else:
             return f"{self.pyid}<'py>"
@@ -628,8 +628,16 @@ class Trait:
         for trait_pyid in self.trait_pyids:
             other = reachable_types[trait_pyid]
             assert isinstance(other, Trait)
-            writer.write(f"impl<'py> Is{other.pyid}<'py> for {self.pyid}<'py> {{}}")
+            # Only generate IsX impl if the trait has multiple concrete implementations
+            if len(other.concrete_impl_pyids) > 1:
+                writer.write(f"impl<'py> Is{other.pyid}<'py> for {self.pyid}<'py> {{}}")
         writer.write(f"impl<'py> {self.pyid}<'py> {{")
+        # If this type has 0 or 1 concrete implementations, write methods directly here
+        if len(self.concrete_impl_pyids) <= 1:
+            for prop in self.props:
+                prop.write_getter_setter(writer, visibility=True)
+            for func in self.functions:
+                func.write_function(writer, visibility=True)
         writer.write(f"}}")
 
     def write_indexed_node(self, writer: RustWriter) -> None:
@@ -1040,7 +1048,7 @@ def determine_prop_type(prop: _rna_info.InfoPropertyRNA) -> SomeType:
         return String()
     elif prop.type == "pointer":
         trait = class_by_pyid[prop.fixed_type.identifier]
-        if len(trait.concrete_impl_pyids) > 0:
+        if len(trait.concrete_impl_pyids) > 1:
             traits_reached_by_prop.add(trait.pyid)
         return trait
     elif prop.type == "collection":
@@ -1055,7 +1063,7 @@ def determine_prop_type(prop: _rna_info.InfoPropertyRNA) -> SomeType:
             item_type_pyid = prop.fixed_type.identifier
             collection_target_pyids.add(item_type_pyid)
             item_type = class_by_pyid[item_type_pyid]
-            if len(item_type.concrete_impl_pyids):
+            if len(item_type.concrete_impl_pyids) > 1:
                 traits_reached_by_prop.add(item_type.pyid)
         return Collection(
             collection_type=collection_type,
@@ -1555,21 +1563,27 @@ def generate(output_dir: str) -> None:
                 else:
                     supertrait = reachable_types[trait.supertrait_pyid]
                     assert isinstance(supertrait, Trait)
-                    supertrait = f"Is{supertrait.pyid}<'py>"
+                    # Only reference IsX traits for supertraits with multiple implementations
+                    if len(supertrait.concrete_impl_pyids) > 1:
+                        supertrait = f"Is{supertrait.pyid}<'py>"
+                    else:
+                        supertrait = "BpyStruct<'py>"
                 trait.write_struct_definition(writer, reachable_types)
-                writer.write(f"pub trait Is{trait.pyid}<'py>: {supertrait} {{")
-                for prop in trait.props:
-                    prop.write_getter_setter(writer, visibility=False)
-                for func in trait.functions:
-                    func.write_function(writer, visibility=False)
-                writer.write(f"}}")
+                # Only generate IsX trait if there are multiple concrete implementations
+                if len(trait.concrete_impl_pyids) > 1:
+                    writer.write(f"pub trait Is{trait.pyid}<'py>: {supertrait} {{")
+                    for prop in trait.props:
+                        prop.write_getter_setter(writer, visibility=False)
+                    for func in trait.functions:
+                        func.write_function(writer, visibility=False)
+                    writer.write(f"}}")
                 # Sockets
                 trait.write_socket_enums(writer, "Input", trait.node_socket_inputs)
                 trait.write_socket_enums(writer, "Output", trait.node_socket_outputs)
                 if len(trait.node_socket_inputs) > 0 or len(trait.node_socket_outputs) > 0:
                     trait.write_indexed_node(writer)
-                # SomeX types
-                if trait.pyid in traits_reached_by_prop:
+                # SomeX types - only generate when there are multiple concrete implementations
+                if trait.pyid in traits_reached_by_prop and len(trait.concrete_impl_pyids) > 1:
                     writer.write(f"pub enum Some{trait.pyid}<'py> {{")
                     for impl_pyid in sorted(trait.concrete_impl_pyids):
                         writer.write(f"    {impl_pyid}({impl_pyid}<'py>),")
@@ -1577,7 +1591,9 @@ def generate(output_dir: str) -> None:
                     for trait_pyid in trait.trait_pyids:
                         other = reachable_types[trait_pyid]
                         assert isinstance(other, Trait)
-                        writer.write(f"impl<'py> Is{other.pyid}<'py> for Some{trait.pyid}<'py> {{}}")
+                        # Only impl IsX trait if other has multiple concrete implementations
+                        if len(other.concrete_impl_pyids) > 1:
+                            writer.write(f"impl<'py> Is{other.pyid}<'py> for Some{trait.pyid}<'py> {{}}")
                     writer.write(f"impl<'py> BpyStruct<'py> for Some{trait.pyid}<'py> {{")
                     writer.write(f"    const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
                     writer.write(f"    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {{")

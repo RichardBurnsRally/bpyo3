@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeVolumeScatter<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeVolumeScatter<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVolumeScatter<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVolumeScatter<'py> {}
-impl<'py> IsShaderNodeVolumeScatter<'py> for ShaderNodeVolumeScatter<'py> {}
 impl<'py> ShaderNodeVolumeScatter<'py> {
-}
-pub trait IsShaderNodeVolumeScatter<'py>: IsShaderNode<'py> {
-    fn get_phase(&self) -> PyResult<ShaderNodeVolumeScatterPhase> {
+    pub fn get_phase(&self) -> PyResult<ShaderNodeVolumeScatterPhase> {
         let x = self.bound().getattr("phase")?;
         x.extract()
     }
-    fn set_phase(&self, v: ShaderNodeVolumeScatterPhase) -> PyResult<()> {
+    pub fn set_phase(&self, v: ShaderNodeVolumeScatterPhase) -> PyResult<()> {
         self.bound().setattr("phase", v)
     }
 }

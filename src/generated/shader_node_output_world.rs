@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeOutputWorld<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeOutputWorld<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputWorld<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputWorld<'py> {}
-impl<'py> IsShaderNodeOutputWorld<'py> for ShaderNodeOutputWorld<'py> {}
 impl<'py> ShaderNodeOutputWorld<'py> {
-}
-pub trait IsShaderNodeOutputWorld<'py>: IsShaderNode<'py> {
-    fn get_is_active_output(&self) -> PyResult<bool> {
+    pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()
     }
-    fn set_is_active_output(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active_output", v)
     }
-    fn get_target(&self) -> PyResult<ShaderNodeOutputWorldTarget> {
+    pub fn get_target(&self) -> PyResult<ShaderNodeOutputWorldTarget> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: ShaderNodeOutputWorldTarget) -> PyResult<()> {
+    pub fn set_target(&self, v: ShaderNodeOutputWorldTarget) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
 }

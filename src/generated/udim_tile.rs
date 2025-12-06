@@ -176,69 +176,66 @@ impl<'py> IntoPyObject<'py> for UDIMTile<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUDIMTile<'py> for UDIMTile<'py> {}
 impl<'py> UDIMTile<'py> {
-}
-pub trait IsUDIMTile<'py>: BpyStruct<'py> {
-    fn get_label(&self) -> PyResult<String> {
+    pub fn get_label(&self) -> PyResult<String> {
         let x = self.bound().getattr("label")?;
         x.extract()
     }
-    fn set_label(&self, v: &str) -> PyResult<()> {
+    pub fn set_label(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("label", v)
     }
-    fn get_number(&self) -> PyResult<i64> {
+    pub fn get_number(&self) -> PyResult<i64> {
         let x = self.bound().getattr("number")?;
         x.extract()
     }
-    fn set_number(&self, v: i64) -> PyResult<()> {
+    pub fn set_number(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("number", v)
     }
-    fn get_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_size(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn get_channels(&self) -> PyResult<i64> {
+    pub fn get_channels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
-    fn get_generated_type(&self) -> PyResult<ImageGeneratedTypeItems> {
+    pub fn get_generated_type(&self) -> PyResult<ImageGeneratedTypeItems> {
         let x = self.bound().getattr("generated_type")?;
         x.extract()
     }
-    fn set_generated_type(&self, v: ImageGeneratedTypeItems) -> PyResult<()> {
+    pub fn set_generated_type(&self, v: ImageGeneratedTypeItems) -> PyResult<()> {
         self.bound().setattr("generated_type", v)
     }
-    fn get_generated_width(&self) -> PyResult<i64> {
+    pub fn get_generated_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("generated_width")?;
         x.extract()
     }
-    fn set_generated_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_generated_width(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("generated_width", v)
     }
-    fn get_generated_height(&self) -> PyResult<i64> {
+    pub fn get_generated_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("generated_height")?;
         x.extract()
     }
-    fn set_generated_height(&self, v: i64) -> PyResult<()> {
+    pub fn set_generated_height(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("generated_height", v)
     }
-    fn get_use_generated_float(&self) -> PyResult<bool> {
+    pub fn get_use_generated_float(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_generated_float")?;
         x.extract()
     }
-    fn set_use_generated_float(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_generated_float(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_generated_float", v)
     }
-    fn get_is_generated_tile(&self) -> PyResult<bool> {
+    pub fn get_is_generated_tile(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_generated_tile")?;
         x.extract()
     }
-    fn get_generated_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_generated_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("generated_color")?;
         x.extract()
     }
-    fn set_generated_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_generated_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("generated_color", v)
     }
 }

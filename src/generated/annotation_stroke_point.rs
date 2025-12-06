@@ -98,15 +98,12 @@ impl<'py> IntoPyObject<'py> for AnnotationStrokePoint<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnnotationStrokePoint<'py> for AnnotationStrokePoint<'py> {}
 impl<'py> AnnotationStrokePoint<'py> {
-}
-pub trait IsAnnotationStrokePoint<'py>: BpyStruct<'py> {
-    fn get_co(&self) -> PyResult<[f32; 3]> {
+    pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
 }

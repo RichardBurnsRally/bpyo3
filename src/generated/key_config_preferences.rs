@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for KeyConfigPreferences<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyConfigPreferences<'py> for KeyConfigPreferences<'py> {}
 impl<'py> KeyConfigPreferences<'py> {
-}
-pub trait IsKeyConfigPreferences<'py>: BpyStruct<'py> {
-    fn get_bl_idname(&self) -> PyResult<String> {
+    pub fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;
         x.extract()
     }
-    fn set_bl_idname(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_idname", v)
     }
-    fn bl_system_properties_get(
+    pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
     ) -> PyResult<(Option<SomePropertyGroup<'py>>)>

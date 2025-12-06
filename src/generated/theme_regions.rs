@@ -45,23 +45,20 @@ impl<'py> IntoPyObject<'py> for ThemeRegions<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeRegions<'py> for ThemeRegions<'py> {}
 impl<'py> ThemeRegions<'py> {
-}
-pub trait IsThemeRegions<'py>: BpyStruct<'py> {
-    fn get_asset_shelf(&self) -> PyResult<ThemeRegionsAssetShelf<'py>> {
+    pub fn get_asset_shelf(&self) -> PyResult<ThemeRegionsAssetShelf<'py>> {
         let x = self.bound().getattr("asset_shelf")?;
         x.extract()
     }
-    fn get_channels(&self) -> PyResult<ThemeRegionsChannels<'py>> {
+    pub fn get_channels(&self) -> PyResult<ThemeRegionsChannels<'py>> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
-    fn get_scrubbing(&self) -> PyResult<ThemeRegionsScrubbing<'py>> {
+    pub fn get_scrubbing(&self) -> PyResult<ThemeRegionsScrubbing<'py>> {
         let x = self.bound().getattr("scrubbing")?;
         x.extract()
     }
-    fn get_sidebars(&self) -> PyResult<ThemeRegionsSidebars<'py>> {
+    pub fn get_sidebars(&self) -> PyResult<ThemeRegionsSidebars<'py>> {
         let x = self.bound().getattr("sidebars")?;
         x.extract()
     }

@@ -48,29 +48,26 @@ impl<'py> IntoPyObject<'py> for ShaderNodeVectorTransform<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeVectorTransform<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVectorTransform<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorTransform<'py> {}
-impl<'py> IsShaderNodeVectorTransform<'py> for ShaderNodeVectorTransform<'py> {}
 impl<'py> ShaderNodeVectorTransform<'py> {
-}
-pub trait IsShaderNodeVectorTransform<'py>: IsShaderNode<'py> {
-    fn get_vector_type(&self) -> PyResult<ShaderNodeVectorTransformVectorType> {
+    pub fn get_vector_type(&self) -> PyResult<ShaderNodeVectorTransformVectorType> {
         let x = self.bound().getattr("vector_type")?;
         x.extract()
     }
-    fn set_vector_type(&self, v: ShaderNodeVectorTransformVectorType) -> PyResult<()> {
+    pub fn set_vector_type(&self, v: ShaderNodeVectorTransformVectorType) -> PyResult<()> {
         self.bound().setattr("vector_type", v)
     }
-    fn get_convert_from(&self) -> PyResult<ShaderNodeVectorTransformConvertFrom> {
+    pub fn get_convert_from(&self) -> PyResult<ShaderNodeVectorTransformConvertFrom> {
         let x = self.bound().getattr("convert_from")?;
         x.extract()
     }
-    fn set_convert_from(&self, v: ShaderNodeVectorTransformConvertFrom) -> PyResult<()> {
+    pub fn set_convert_from(&self, v: ShaderNodeVectorTransformConvertFrom) -> PyResult<()> {
         self.bound().setattr("convert_from", v)
     }
-    fn get_convert_to(&self) -> PyResult<ShaderNodeVectorTransformConvertTo> {
+    pub fn get_convert_to(&self) -> PyResult<ShaderNodeVectorTransformConvertTo> {
         let x = self.bound().getattr("convert_to")?;
         x.extract()
     }
-    fn set_convert_to(&self, v: ShaderNodeVectorTransformConvertTo) -> PyResult<()> {
+    pub fn set_convert_to(&self, v: ShaderNodeVectorTransformConvertTo) -> PyResult<()> {
         self.bound().setattr("convert_to", v)
     }
 }

@@ -45,12 +45,8 @@ impl<'py> IntoPyObject<'py> for GeometryNodes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodes<'py> for GeometryNodes<'py> {}
-impl<'py> IsGeometryNodes<'py> for GeometryNodes<'py> {}
 impl<'py> GeometryNodes<'py> {
-}
-pub trait IsGeometryNodes<'py>: IsNodes<'py> {
-    fn new<A>(
+    pub fn new<A>(
         &self,
     ) -> PyResult<(A)>
     where

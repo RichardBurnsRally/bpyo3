@@ -119,53 +119,50 @@ impl<'py> IntoPyObject<'py> for Library<'py> {
     }
 }
 impl<'py> IsID<'py> for Library<'py> {}
-impl<'py> IsLibrary<'py> for Library<'py> {}
 impl<'py> Library<'py> {
-}
-pub trait IsLibrary<'py>: IsID<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_parent(&self) -> PyResult<Library<'py>> {
+    pub fn get_parent(&self) -> PyResult<Library<'py>> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
+    pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
         x.extract()
     }
-    fn get_version(&self) -> PyResult<[i64; 3]> {
+    pub fn get_version(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("version")?;
         x.extract()
     }
-    fn get_needs_liboverride_resync(&self) -> PyResult<bool> {
+    pub fn get_needs_liboverride_resync(&self) -> PyResult<bool> {
         let x = self.bound().getattr("needs_liboverride_resync")?;
         x.extract()
     }
-    fn set_needs_liboverride_resync(&self, v: bool) -> PyResult<()> {
+    pub fn set_needs_liboverride_resync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("needs_liboverride_resync", v)
     }
-    fn get_is_editable(&self) -> PyResult<bool> {
+    pub fn get_is_editable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editable")?;
         x.extract()
     }
-    fn get_is_archive(&self) -> PyResult<bool> {
+    pub fn get_is_archive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_archive")?;
         x.extract()
     }
-    fn get_archive_parent_library(&self) -> PyResult<Library<'py>> {
+    pub fn get_archive_parent_library(&self) -> PyResult<Library<'py>> {
         let x = self.bound().getattr("archive_parent_library")?;
         x.extract()
     }
-    fn get_archive_libraries(&self) -> PyResult<BpyPropCollection<'py, Library<'py>>> {
+    pub fn get_archive_libraries(&self) -> PyResult<BpyPropCollection<'py, Library<'py>>> {
         let x = self.bound().getattr("archive_libraries")?;
         x.extract()
     }
-    fn reload(
+    pub fn reload(
         &self,
     ) -> PyResult<()>
     {

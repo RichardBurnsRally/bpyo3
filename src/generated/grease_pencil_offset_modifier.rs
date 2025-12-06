@@ -46,190 +46,187 @@ impl<'py> IntoPyObject<'py> for GreasePencilOffsetModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for GreasePencilOffsetModifier<'py> {}
-impl<'py> IsGreasePencilOffsetModifier<'py> for GreasePencilOffsetModifier<'py> {}
 impl<'py> GreasePencilOffsetModifier<'py> {
-}
-pub trait IsGreasePencilOffsetModifier<'py>: IsModifier<'py> {
-    fn get_tree_node_filter(&self) -> PyResult<String> {
+    pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;
         x.extract()
     }
-    fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
+    pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("tree_node_filter", v)
     }
-    fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_pass_filter")?;
         x.extract()
     }
-    fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
-    fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
-    fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
-    fn get_invert_layer_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_filter")?;
         x.extract()
     }
-    fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_filter", v)
     }
-    fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_pass_filter")?;
         x.extract()
     }
-    fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_pass_filter", v)
     }
-    fn get_use_layer_group_filter(&self) -> PyResult<bool> {
+    pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_group_filter")?;
         x.extract()
     }
-    fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_group_filter", v)
     }
-    fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
+    pub fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material_filter")?;
         x.extract()
     }
-    fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
+    pub fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material_filter", v)
     }
-    fn get_use_material_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_use_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_pass_filter")?;
         x.extract()
     }
-    fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_pass_filter", v)
     }
-    fn get_material_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_material_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
-    fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
-    fn get_invert_material_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_material_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_filter")?;
         x.extract()
     }
-    fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_filter", v)
     }
-    fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
+    pub fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_pass_filter")?;
         x.extract()
     }
-    fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_pass_filter", v)
     }
-    fn get_vertex_group_name(&self) -> PyResult<String> {
+    pub fn get_vertex_group_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_name")?;
         x.extract()
     }
-    fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_name", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_open_general_panel(&self) -> PyResult<bool> {
+    pub fn get_open_general_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_general_panel")?;
         x.extract()
     }
-    fn set_open_general_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_general_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_general_panel", v)
     }
-    fn get_open_influence_panel(&self) -> PyResult<bool> {
+    pub fn get_open_influence_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_influence_panel")?;
         x.extract()
     }
-    fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_influence_panel", v)
     }
-    fn get_offset_mode(&self) -> PyResult<GreasePencilOffsetModifierOffsetMode> {
+    pub fn get_offset_mode(&self) -> PyResult<GreasePencilOffsetModifierOffsetMode> {
         let x = self.bound().getattr("offset_mode")?;
         x.extract()
     }
-    fn set_offset_mode(&self, v: GreasePencilOffsetModifierOffsetMode) -> PyResult<()> {
+    pub fn set_offset_mode(&self, v: GreasePencilOffsetModifierOffsetMode) -> PyResult<()> {
         self.bound().setattr("offset_mode", v)
     }
-    fn get_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
-    fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
-    fn get_rotation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_rotation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_scale(&self) -> PyResult<[f32; 3]> {
+    pub fn get_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_stroke_location(&self) -> PyResult<[f32; 3]> {
+    pub fn get_stroke_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("stroke_location")?;
         x.extract()
     }
-    fn set_stroke_location(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_stroke_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("stroke_location", v)
     }
-    fn get_stroke_rotation(&self) -> PyResult<[f32; 3]> {
+    pub fn get_stroke_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("stroke_rotation")?;
         x.extract()
     }
-    fn set_stroke_rotation(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_stroke_rotation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("stroke_rotation", v)
     }
-    fn get_stroke_scale(&self) -> PyResult<[f32; 3]> {
+    pub fn get_stroke_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("stroke_scale")?;
         x.extract()
     }
-    fn set_stroke_scale(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_stroke_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("stroke_scale", v)
     }
-    fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
-    fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
-    fn get_stroke_step(&self) -> PyResult<i64> {
+    pub fn get_stroke_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("stroke_step")?;
         x.extract()
     }
-    fn set_stroke_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_stroke_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("stroke_step", v)
     }
-    fn get_stroke_start_offset(&self) -> PyResult<i64> {
+    pub fn get_stroke_start_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("stroke_start_offset")?;
         x.extract()
     }
-    fn set_stroke_start_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_stroke_start_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("stroke_start_offset", v)
     }
-    fn get_use_uniform_random_scale(&self) -> PyResult<bool> {
+    pub fn get_use_uniform_random_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_uniform_random_scale")?;
         x.extract()
     }
-    fn set_use_uniform_random_scale(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_uniform_random_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_uniform_random_scale", v)
     }
 }

@@ -48,23 +48,20 @@ impl<'py> IntoPyObject<'py> for FunctionNodeAlignEulerToVector<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeAlignEulerToVector<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeAlignEulerToVector<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAlignEulerToVector<'py> {}
-impl<'py> IsFunctionNodeAlignEulerToVector<'py> for FunctionNodeAlignEulerToVector<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAlignEulerToVector<'py> {}
 impl<'py> FunctionNodeAlignEulerToVector<'py> {
-}
-pub trait IsFunctionNodeAlignEulerToVector<'py>: IsFunctionNode<'py> {
-    fn get_axis(&self) -> PyResult<FunctionNodeAlignEulerToVectorAxis> {
+    pub fn get_axis(&self) -> PyResult<FunctionNodeAlignEulerToVectorAxis> {
         let x = self.bound().getattr("axis")?;
         x.extract()
     }
-    fn set_axis(&self, v: FunctionNodeAlignEulerToVectorAxis) -> PyResult<()> {
+    pub fn set_axis(&self, v: FunctionNodeAlignEulerToVectorAxis) -> PyResult<()> {
         self.bound().setattr("axis", v)
     }
-    fn get_pivot_axis(&self) -> PyResult<FunctionNodeAlignEulerToVectorPivotAxis> {
+    pub fn get_pivot_axis(&self) -> PyResult<FunctionNodeAlignEulerToVectorPivotAxis> {
         let x = self.bound().getattr("pivot_axis")?;
         x.extract()
     }
-    fn set_pivot_axis(&self, v: FunctionNodeAlignEulerToVectorPivotAxis) -> PyResult<()> {
+    pub fn set_pivot_axis(&self, v: FunctionNodeAlignEulerToVectorPivotAxis) -> PyResult<()> {
         self.bound().setattr("pivot_axis", v)
     }
 }

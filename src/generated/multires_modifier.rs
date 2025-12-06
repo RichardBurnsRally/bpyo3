@@ -46,93 +46,90 @@ impl<'py> IntoPyObject<'py> for MultiresModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for MultiresModifier<'py> {}
-impl<'py> IsMultiresModifier<'py> for MultiresModifier<'py> {}
 impl<'py> MultiresModifier<'py> {
-}
-pub trait IsMultiresModifier<'py>: IsModifier<'py> {
-    fn get_uv_smooth(&self) -> PyResult<SubdivisionUvSmoothItems> {
+    pub fn get_uv_smooth(&self) -> PyResult<SubdivisionUvSmoothItems> {
         let x = self.bound().getattr("uv_smooth")?;
         x.extract()
     }
-    fn set_uv_smooth(&self, v: SubdivisionUvSmoothItems) -> PyResult<()> {
+    pub fn set_uv_smooth(&self, v: SubdivisionUvSmoothItems) -> PyResult<()> {
         self.bound().setattr("uv_smooth", v)
     }
-    fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
-    fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
-    fn get_boundary_smooth(&self) -> PyResult<SubdivisionBoundarySmoothItems> {
+    pub fn get_boundary_smooth(&self) -> PyResult<SubdivisionBoundarySmoothItems> {
         let x = self.bound().getattr("boundary_smooth")?;
         x.extract()
     }
-    fn set_boundary_smooth(&self, v: SubdivisionBoundarySmoothItems) -> PyResult<()> {
+    pub fn set_boundary_smooth(&self, v: SubdivisionBoundarySmoothItems) -> PyResult<()> {
         self.bound().setattr("boundary_smooth", v)
     }
-    fn get_levels(&self) -> PyResult<i64> {
+    pub fn get_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("levels")?;
         x.extract()
     }
-    fn set_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("levels", v)
     }
-    fn get_sculpt_levels(&self) -> PyResult<i64> {
+    pub fn get_sculpt_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("sculpt_levels")?;
         x.extract()
     }
-    fn set_sculpt_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_sculpt_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("sculpt_levels", v)
     }
-    fn get_render_levels(&self) -> PyResult<i64> {
+    pub fn get_render_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("render_levels")?;
         x.extract()
     }
-    fn set_render_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_render_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("render_levels", v)
     }
-    fn get_total_levels(&self) -> PyResult<i64> {
+    pub fn get_total_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("total_levels")?;
         x.extract()
     }
-    fn get_is_external(&self) -> PyResult<bool> {
+    pub fn get_is_external(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_external")?;
         x.extract()
     }
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_show_only_control_edges(&self) -> PyResult<bool> {
+    pub fn get_show_only_control_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_control_edges")?;
         x.extract()
     }
-    fn set_show_only_control_edges(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_only_control_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_control_edges", v)
     }
-    fn get_use_creases(&self) -> PyResult<bool> {
+    pub fn get_use_creases(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_creases")?;
         x.extract()
     }
-    fn set_use_creases(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_creases(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_creases", v)
     }
-    fn get_use_custom_normals(&self) -> PyResult<bool> {
+    pub fn get_use_custom_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_normals")?;
         x.extract()
     }
-    fn set_use_custom_normals(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_normals", v)
     }
-    fn get_use_sculpt_base_mesh(&self) -> PyResult<bool> {
+    pub fn get_use_sculpt_base_mesh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sculpt_base_mesh")?;
         x.extract()
     }
-    fn set_use_sculpt_base_mesh(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sculpt_base_mesh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sculpt_base_mesh", v)
     }
 }

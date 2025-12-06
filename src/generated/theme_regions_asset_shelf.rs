@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for ThemeRegionsAssetShelf<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeRegionsAssetShelf<'py> for ThemeRegionsAssetShelf<'py> {}
 impl<'py> ThemeRegionsAssetShelf<'py> {
-}
-pub trait IsThemeRegionsAssetShelf<'py>: BpyStruct<'py> {
-    fn get_back(&self) -> PyResult<[f32; 4]> {
+    pub fn get_back(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("back")?;
         x.extract()
     }
-    fn set_back(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_back(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("back", v)
     }
-    fn get_header_back(&self) -> PyResult<[f32; 4]> {
+    pub fn get_header_back(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("header_back")?;
         x.extract()
     }
-    fn set_header_back(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_header_back(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("header_back", v)
     }
 }

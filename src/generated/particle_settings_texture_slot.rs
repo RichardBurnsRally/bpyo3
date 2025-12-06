@@ -475,253 +475,250 @@ impl<'py> IntoPyObject<'py> for ParticleSettingsTextureSlot<'py> {
     }
 }
 impl<'py> IsTextureSlot<'py> for ParticleSettingsTextureSlot<'py> {}
-impl<'py> IsParticleSettingsTextureSlot<'py> for ParticleSettingsTextureSlot<'py> {}
 impl<'py> ParticleSettingsTextureSlot<'py> {
-}
-pub trait IsParticleSettingsTextureSlot<'py>: IsTextureSlot<'py> {
-    fn get_texture_coords(&self) -> PyResult<ParticleSettingsTextureSlotTextureCoords> {
+    pub fn get_texture_coords(&self) -> PyResult<ParticleSettingsTextureSlotTextureCoords> {
         let x = self.bound().getattr("texture_coords")?;
         x.extract()
     }
-    fn set_texture_coords(&self, v: ParticleSettingsTextureSlotTextureCoords) -> PyResult<()> {
+    pub fn set_texture_coords(&self, v: ParticleSettingsTextureSlotTextureCoords) -> PyResult<()> {
         self.bound().setattr("texture_coords", v)
     }
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_uv_layer(&self) -> PyResult<String> {
+    pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
-    fn set_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
-    fn get_mapping_x(&self) -> PyResult<ParticleSettingsTextureSlotMappingX> {
+    pub fn get_mapping_x(&self) -> PyResult<ParticleSettingsTextureSlotMappingX> {
         let x = self.bound().getattr("mapping_x")?;
         x.extract()
     }
-    fn set_mapping_x(&self, v: ParticleSettingsTextureSlotMappingX) -> PyResult<()> {
+    pub fn set_mapping_x(&self, v: ParticleSettingsTextureSlotMappingX) -> PyResult<()> {
         self.bound().setattr("mapping_x", v)
     }
-    fn get_mapping_y(&self) -> PyResult<ParticleSettingsTextureSlotMappingY> {
+    pub fn get_mapping_y(&self) -> PyResult<ParticleSettingsTextureSlotMappingY> {
         let x = self.bound().getattr("mapping_y")?;
         x.extract()
     }
-    fn set_mapping_y(&self, v: ParticleSettingsTextureSlotMappingY) -> PyResult<()> {
+    pub fn set_mapping_y(&self, v: ParticleSettingsTextureSlotMappingY) -> PyResult<()> {
         self.bound().setattr("mapping_y", v)
     }
-    fn get_mapping_z(&self) -> PyResult<ParticleSettingsTextureSlotMappingZ> {
+    pub fn get_mapping_z(&self) -> PyResult<ParticleSettingsTextureSlotMappingZ> {
         let x = self.bound().getattr("mapping_z")?;
         x.extract()
     }
-    fn set_mapping_z(&self, v: ParticleSettingsTextureSlotMappingZ) -> PyResult<()> {
+    pub fn set_mapping_z(&self, v: ParticleSettingsTextureSlotMappingZ) -> PyResult<()> {
         self.bound().setattr("mapping_z", v)
     }
-    fn get_mapping(&self) -> PyResult<ParticleSettingsTextureSlotMapping> {
+    pub fn get_mapping(&self) -> PyResult<ParticleSettingsTextureSlotMapping> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
-    fn set_mapping(&self, v: ParticleSettingsTextureSlotMapping) -> PyResult<()> {
+    pub fn set_mapping(&self, v: ParticleSettingsTextureSlotMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
-    fn get_use_map_time(&self) -> PyResult<bool> {
+    pub fn get_use_map_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_time")?;
         x.extract()
     }
-    fn set_use_map_time(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_time", v)
     }
-    fn get_use_map_life(&self) -> PyResult<bool> {
+    pub fn get_use_map_life(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_life")?;
         x.extract()
     }
-    fn set_use_map_life(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_life(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_life", v)
     }
-    fn get_use_map_density(&self) -> PyResult<bool> {
+    pub fn get_use_map_density(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_density")?;
         x.extract()
     }
-    fn set_use_map_density(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_density(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_density", v)
     }
-    fn get_use_map_size(&self) -> PyResult<bool> {
+    pub fn get_use_map_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_size")?;
         x.extract()
     }
-    fn set_use_map_size(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_size", v)
     }
-    fn get_use_map_velocity(&self) -> PyResult<bool> {
+    pub fn get_use_map_velocity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_velocity")?;
         x.extract()
     }
-    fn set_use_map_velocity(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_velocity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_velocity", v)
     }
-    fn get_use_map_field(&self) -> PyResult<bool> {
+    pub fn get_use_map_field(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_field")?;
         x.extract()
     }
-    fn set_use_map_field(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_field(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_field", v)
     }
-    fn get_use_map_gravity(&self) -> PyResult<bool> {
+    pub fn get_use_map_gravity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_gravity")?;
         x.extract()
     }
-    fn set_use_map_gravity(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_gravity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_gravity", v)
     }
-    fn get_use_map_damp(&self) -> PyResult<bool> {
+    pub fn get_use_map_damp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_damp")?;
         x.extract()
     }
-    fn set_use_map_damp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_damp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_damp", v)
     }
-    fn get_use_map_clump(&self) -> PyResult<bool> {
+    pub fn get_use_map_clump(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_clump")?;
         x.extract()
     }
-    fn set_use_map_clump(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_clump(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_clump", v)
     }
-    fn get_use_map_kink_amp(&self) -> PyResult<bool> {
+    pub fn get_use_map_kink_amp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_kink_amp")?;
         x.extract()
     }
-    fn set_use_map_kink_amp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_kink_amp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_kink_amp", v)
     }
-    fn get_use_map_kink_freq(&self) -> PyResult<bool> {
+    pub fn get_use_map_kink_freq(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_kink_freq")?;
         x.extract()
     }
-    fn set_use_map_kink_freq(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_kink_freq(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_kink_freq", v)
     }
-    fn get_use_map_rough(&self) -> PyResult<bool> {
+    pub fn get_use_map_rough(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_rough")?;
         x.extract()
     }
-    fn set_use_map_rough(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_rough(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_rough", v)
     }
-    fn get_use_map_length(&self) -> PyResult<bool> {
+    pub fn get_use_map_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_length")?;
         x.extract()
     }
-    fn set_use_map_length(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_length", v)
     }
-    fn get_use_map_twist(&self) -> PyResult<bool> {
+    pub fn get_use_map_twist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_twist")?;
         x.extract()
     }
-    fn set_use_map_twist(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_twist(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_twist", v)
     }
-    fn get_time_factor(&self) -> PyResult<f32> {
+    pub fn get_time_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_factor")?;
         x.extract()
     }
-    fn set_time_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_time_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time_factor", v)
     }
-    fn get_life_factor(&self) -> PyResult<f32> {
+    pub fn get_life_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("life_factor")?;
         x.extract()
     }
-    fn set_life_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_life_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("life_factor", v)
     }
-    fn get_density_factor(&self) -> PyResult<f32> {
+    pub fn get_density_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("density_factor")?;
         x.extract()
     }
-    fn set_density_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_density_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("density_factor", v)
     }
-    fn get_size_factor(&self) -> PyResult<f32> {
+    pub fn get_size_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_factor")?;
         x.extract()
     }
-    fn set_size_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_size_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_factor", v)
     }
-    fn get_velocity_factor(&self) -> PyResult<f32> {
+    pub fn get_velocity_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_factor")?;
         x.extract()
     }
-    fn set_velocity_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_velocity_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_factor", v)
     }
-    fn get_field_factor(&self) -> PyResult<f32> {
+    pub fn get_field_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("field_factor")?;
         x.extract()
     }
-    fn set_field_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_field_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("field_factor", v)
     }
-    fn get_gravity_factor(&self) -> PyResult<f32> {
+    pub fn get_gravity_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gravity_factor")?;
         x.extract()
     }
-    fn set_gravity_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_gravity_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gravity_factor", v)
     }
-    fn get_damp_factor(&self) -> PyResult<f32> {
+    pub fn get_damp_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damp_factor")?;
         x.extract()
     }
-    fn set_damp_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_damp_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damp_factor", v)
     }
-    fn get_length_factor(&self) -> PyResult<f32> {
+    pub fn get_length_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("length_factor")?;
         x.extract()
     }
-    fn set_length_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_length_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("length_factor", v)
     }
-    fn get_clump_factor(&self) -> PyResult<f32> {
+    pub fn get_clump_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clump_factor")?;
         x.extract()
     }
-    fn set_clump_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_clump_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clump_factor", v)
     }
-    fn get_kink_amp_factor(&self) -> PyResult<f32> {
+    pub fn get_kink_amp_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("kink_amp_factor")?;
         x.extract()
     }
-    fn set_kink_amp_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_kink_amp_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("kink_amp_factor", v)
     }
-    fn get_kink_freq_factor(&self) -> PyResult<f32> {
+    pub fn get_kink_freq_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("kink_freq_factor")?;
         x.extract()
     }
-    fn set_kink_freq_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_kink_freq_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("kink_freq_factor", v)
     }
-    fn get_rough_factor(&self) -> PyResult<f32> {
+    pub fn get_rough_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rough_factor")?;
         x.extract()
     }
-    fn set_rough_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_rough_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rough_factor", v)
     }
-    fn get_twist_factor(&self) -> PyResult<f32> {
+    pub fn get_twist_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("twist_factor")?;
         x.extract()
     }
-    fn set_twist_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_twist_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("twist_factor", v)
     }
 }

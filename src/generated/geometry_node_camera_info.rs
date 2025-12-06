@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeCameraInfo<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeCameraInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCameraInfo<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCameraInfo<'py> {}
-impl<'py> IsGeometryNodeCameraInfo<'py> for GeometryNodeCameraInfo<'py> {}
 impl<'py> GeometryNodeCameraInfo<'py> {
-}
-pub trait IsGeometryNodeCameraInfo<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCameraInfoInputNodeSocketObject {

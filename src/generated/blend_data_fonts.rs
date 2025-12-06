@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataFonts<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataFonts<'py> for BlendDataFonts<'py> {}
 impl<'py> BlendDataFonts<'py> {
-}
-pub trait IsBlendDataFonts<'py>: BpyStruct<'py> {
-    fn load(
+    pub fn load(
         &self,
         filepath: &str,
         check_existing: Option<bool>,
@@ -66,7 +63,7 @@ pub trait IsBlendDataFonts<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("load", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         vfont: &VectorFont<'py>,
         do_unlink: Option<bool>,
@@ -91,7 +88,7 @@ pub trait IsBlendDataFonts<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

@@ -47,11 +47,8 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketGeometry<'py> {
 }
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketGeometry<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketGeometry<'py> {}
-impl<'py> IsNodeTreeInterfaceSocketGeometry<'py> for NodeTreeInterfaceSocketGeometry<'py> {}
 impl<'py> NodeTreeInterfaceSocketGeometry<'py> {
-}
-pub trait IsNodeTreeInterfaceSocketGeometry<'py>: IsNodeTreeInterfaceSocket<'py> {
-    fn draw(
+    pub fn draw(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
@@ -65,7 +62,7 @@ pub trait IsNodeTreeInterfaceSocketGeometry<'py>: IsNodeTreeInterfaceSocket<'py>
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn init_socket<T0, T1>(
+    pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,
@@ -86,7 +83,7 @@ pub trait IsNodeTreeInterfaceSocketGeometry<'py>: IsNodeTreeInterfaceSocket<'py>
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
-    fn from_socket<T0, T1>(
+    pub fn from_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,

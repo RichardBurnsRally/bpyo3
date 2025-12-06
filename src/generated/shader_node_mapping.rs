@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeMapping<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeMapping<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMapping<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMapping<'py> {}
-impl<'py> IsShaderNodeMapping<'py> for ShaderNodeMapping<'py> {}
 impl<'py> ShaderNodeMapping<'py> {
-}
-pub trait IsShaderNodeMapping<'py>: IsShaderNode<'py> {
-    fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
+    pub fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
         let x = self.bound().getattr("vector_type")?;
         x.extract()
     }
-    fn set_vector_type(&self, v: MappingTypeItems) -> PyResult<()> {
+    pub fn set_vector_type(&self, v: MappingTypeItems) -> PyResult<()> {
         self.bound().setattr("vector_type", v)
     }
 }

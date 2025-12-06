@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInstanceOnPoints<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInstanceOnPoints<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInstanceOnPoints<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInstanceOnPoints<'py> {}
-impl<'py> IsGeometryNodeInstanceOnPoints<'py> for GeometryNodeInstanceOnPoints<'py> {}
 impl<'py> GeometryNodeInstanceOnPoints<'py> {
-}
-pub trait IsGeometryNodeInstanceOnPoints<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInstanceOnPointsInputNodeSocketGeometry {

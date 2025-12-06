@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for BuildModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for BuildModifier<'py> {}
-impl<'py> IsBuildModifier<'py> for BuildModifier<'py> {}
 impl<'py> BuildModifier<'py> {
-}
-pub trait IsBuildModifier<'py>: IsModifier<'py> {
-    fn get_frame_start(&self) -> PyResult<f32> {
+    pub fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_duration(&self) -> PyResult<f32> {
+    pub fn get_frame_duration(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
-    fn set_frame_duration(&self, v: f32) -> PyResult<()> {
+    pub fn set_frame_duration(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
-    fn get_use_reverse(&self) -> PyResult<bool> {
+    pub fn get_use_reverse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_reverse")?;
         x.extract()
     }
-    fn set_use_reverse(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_reverse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_reverse", v)
     }
-    fn get_use_random_order(&self) -> PyResult<bool> {
+    pub fn get_use_random_order(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_order")?;
         x.extract()
     }
-    fn set_use_random_order(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_random_order(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_order", v)
     }
-    fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
-    fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
 }

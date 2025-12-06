@@ -48,23 +48,20 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexMagic<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexMagic<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexMagic<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexMagic<'py> {}
-impl<'py> IsShaderNodeTexMagic<'py> for ShaderNodeTexMagic<'py> {}
 impl<'py> ShaderNodeTexMagic<'py> {
-}
-pub trait IsShaderNodeTexMagic<'py>: IsShaderNode<'py> {
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }
-    fn get_turbulence_depth(&self) -> PyResult<i64> {
+    pub fn get_turbulence_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("turbulence_depth")?;
         x.extract()
     }
-    fn set_turbulence_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_turbulence_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("turbulence_depth", v)
     }
 }

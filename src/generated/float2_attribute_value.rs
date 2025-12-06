@@ -98,15 +98,12 @@ impl<'py> IntoPyObject<'py> for Float2AttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFloat2AttributeValue<'py> for Float2AttributeValue<'py> {}
 impl<'py> Float2AttributeValue<'py> {
-}
-pub trait IsFloat2AttributeValue<'py>: BpyStruct<'py> {
-    fn get_vector(&self) -> PyResult<[f32; 2]> {
+    pub fn get_vector(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("vector")?;
         x.extract()
     }
-    fn set_vector(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_vector(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("vector", v)
     }
 }

@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeMapUV<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeMapUV<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeMapUV<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeMapUV<'py> {}
-impl<'py> IsCompositorNodeMapUV<'py> for CompositorNodeMapUV<'py> {}
 impl<'py> CompositorNodeMapUV<'py> {
-}
-pub trait IsCompositorNodeMapUV<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

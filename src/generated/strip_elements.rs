@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for StripElements<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStripElements<'py> for StripElements<'py> {}
 impl<'py> StripElements<'py> {
-}
-pub trait IsStripElements<'py>: BpyStruct<'py> {
-    fn append(
+    pub fn append(
         &self,
         filename: &str,
     ) -> PyResult<(StripElement<'py>)>
@@ -61,7 +58,7 @@ pub trait IsStripElements<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("append", args, None)?;
         Ok(result.extract()?)
     }
-    fn pop(
+    pub fn pop(
         &self,
         index: i64,
     ) -> PyResult<()>

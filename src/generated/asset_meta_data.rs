@@ -45,57 +45,54 @@ impl<'py> IntoPyObject<'py> for AssetMetaData<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAssetMetaData<'py> for AssetMetaData<'py> {}
 impl<'py> AssetMetaData<'py> {
-}
-pub trait IsAssetMetaData<'py>: BpyStruct<'py> {
-    fn get_author(&self) -> PyResult<String> {
+    pub fn get_author(&self) -> PyResult<String> {
         let x = self.bound().getattr("author")?;
         x.extract()
     }
-    fn set_author(&self, v: &str) -> PyResult<()> {
+    pub fn set_author(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("author", v)
     }
-    fn get_description(&self) -> PyResult<String> {
+    pub fn get_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("description")?;
         x.extract()
     }
-    fn set_description(&self, v: &str) -> PyResult<()> {
+    pub fn set_description(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("description", v)
     }
-    fn get_copyright(&self) -> PyResult<String> {
+    pub fn get_copyright(&self) -> PyResult<String> {
         let x = self.bound().getattr("copyright")?;
         x.extract()
     }
-    fn set_copyright(&self, v: &str) -> PyResult<()> {
+    pub fn set_copyright(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("copyright", v)
     }
-    fn get_license(&self) -> PyResult<String> {
+    pub fn get_license(&self) -> PyResult<String> {
         let x = self.bound().getattr("license")?;
         x.extract()
     }
-    fn set_license(&self, v: &str) -> PyResult<()> {
+    pub fn set_license(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("license", v)
     }
-    fn get_tags(&self) -> PyResult<AssetTags<'py>> {
+    pub fn get_tags(&self) -> PyResult<AssetTags<'py>> {
         let x = self.bound().getattr("tags")?;
         x.extract()
     }
-    fn get_active_tag(&self) -> PyResult<i64> {
+    pub fn get_active_tag(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_tag")?;
         x.extract()
     }
-    fn set_active_tag(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_tag(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_tag", v)
     }
-    fn get_catalog_id(&self) -> PyResult<String> {
+    pub fn get_catalog_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("catalog_id")?;
         x.extract()
     }
-    fn set_catalog_id(&self, v: &str) -> PyResult<()> {
+    pub fn set_catalog_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("catalog_id", v)
     }
-    fn get_catalog_simple_name(&self) -> PyResult<String> {
+    pub fn get_catalog_simple_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("catalog_simple_name")?;
         x.extract()
     }

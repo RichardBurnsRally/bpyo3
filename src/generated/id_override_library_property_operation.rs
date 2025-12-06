@@ -93,39 +93,36 @@ impl<'py> IntoPyObject<'py> for IDOverrideLibraryPropertyOperation<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsIDOverrideLibraryPropertyOperation<'py> for IDOverrideLibraryPropertyOperation<'py> {}
 impl<'py> IDOverrideLibraryPropertyOperation<'py> {
-}
-pub trait IsIDOverrideLibraryPropertyOperation<'py>: BpyStruct<'py> {
-    fn get_operation(&self) -> PyResult<IDOverrideLibraryPropertyOperationOperation> {
+    pub fn get_operation(&self) -> PyResult<IDOverrideLibraryPropertyOperationOperation> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
-    fn get_flag(&self) -> PyResult<HashSet<IDOverrideLibraryPropertyOperationFlag>> {
+    pub fn get_flag(&self) -> PyResult<HashSet<IDOverrideLibraryPropertyOperationFlag>> {
         let x = self.bound().getattr("flag")?;
         x.extract()
     }
-    fn get_subitem_reference_name(&self) -> PyResult<String> {
+    pub fn get_subitem_reference_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("subitem_reference_name")?;
         x.extract()
     }
-    fn get_subitem_local_name(&self) -> PyResult<String> {
+    pub fn get_subitem_local_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("subitem_local_name")?;
         x.extract()
     }
-    fn get_subitem_reference_id(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_subitem_reference_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("subitem_reference_id")?;
         x.extract()
     }
-    fn get_subitem_local_id(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_subitem_local_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("subitem_local_id")?;
         x.extract()
     }
-    fn get_subitem_reference_index(&self) -> PyResult<i64> {
+    pub fn get_subitem_reference_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subitem_reference_index")?;
         x.extract()
     }
-    fn get_subitem_local_index(&self) -> PyResult<i64> {
+    pub fn get_subitem_local_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subitem_local_index")?;
         x.extract()
     }

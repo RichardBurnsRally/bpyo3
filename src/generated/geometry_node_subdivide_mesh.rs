@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSubdivideMesh<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSubdivideMesh<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSubdivideMesh<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSubdivideMesh<'py> {}
-impl<'py> IsGeometryNodeSubdivideMesh<'py> for GeometryNodeSubdivideMesh<'py> {}
 impl<'py> GeometryNodeSubdivideMesh<'py> {
-}
-pub trait IsGeometryNodeSubdivideMesh<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSubdivideMeshInputNodeSocketGeometry {

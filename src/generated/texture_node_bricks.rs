@@ -48,36 +48,33 @@ impl<'py> IntoPyObject<'py> for TextureNodeBricks<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeBricks<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeBricks<'py> {}
 impl<'py> IsNode<'py> for TextureNodeBricks<'py> {}
-impl<'py> IsTextureNodeBricks<'py> for TextureNodeBricks<'py> {}
 impl<'py> TextureNodeBricks<'py> {
-}
-pub trait IsTextureNodeBricks<'py>: IsTextureNode<'py> {
-    fn get_offset(&self) -> PyResult<f32> {
+    pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_offset_frequency(&self) -> PyResult<i64> {
+    pub fn get_offset_frequency(&self) -> PyResult<i64> {
         let x = self.bound().getattr("offset_frequency")?;
         x.extract()
     }
-    fn set_offset_frequency(&self, v: i64) -> PyResult<()> {
+    pub fn set_offset_frequency(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("offset_frequency", v)
     }
-    fn get_squash(&self) -> PyResult<f32> {
+    pub fn get_squash(&self) -> PyResult<f32> {
         let x = self.bound().getattr("squash")?;
         x.extract()
     }
-    fn set_squash(&self, v: f32) -> PyResult<()> {
+    pub fn set_squash(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("squash", v)
     }
-    fn get_squash_frequency(&self) -> PyResult<i64> {
+    pub fn get_squash_frequency(&self) -> PyResult<i64> {
         let x = self.bound().getattr("squash_frequency")?;
         x.extract()
     }
-    fn set_squash_frequency(&self, v: i64) -> PyResult<()> {
+    pub fn set_squash_frequency(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("squash_frequency", v)
     }
 }

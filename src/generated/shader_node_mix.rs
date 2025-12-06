@@ -48,43 +48,40 @@ impl<'py> IntoPyObject<'py> for ShaderNodeMix<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeMix<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMix<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMix<'py> {}
-impl<'py> IsShaderNodeMix<'py> for ShaderNodeMix<'py> {}
 impl<'py> ShaderNodeMix<'py> {
-}
-pub trait IsShaderNodeMix<'py>: IsShaderNode<'py> {
-    fn get_data_type(&self) -> PyResult<ShaderNodeMixDataType> {
+    pub fn get_data_type(&self) -> PyResult<ShaderNodeMixDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: ShaderNodeMixDataType) -> PyResult<()> {
+    pub fn set_data_type(&self, v: ShaderNodeMixDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
-    fn get_factor_mode(&self) -> PyResult<ShaderNodeMixFactorMode> {
+    pub fn get_factor_mode(&self) -> PyResult<ShaderNodeMixFactorMode> {
         let x = self.bound().getattr("factor_mode")?;
         x.extract()
     }
-    fn set_factor_mode(&self, v: ShaderNodeMixFactorMode) -> PyResult<()> {
+    pub fn set_factor_mode(&self, v: ShaderNodeMixFactorMode) -> PyResult<()> {
         self.bound().setattr("factor_mode", v)
     }
-    fn get_blend_type(&self) -> PyResult<RampBlendItems> {
+    pub fn get_blend_type(&self) -> PyResult<RampBlendItems> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()
     }
-    fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
+    pub fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
-    fn get_clamp_factor(&self) -> PyResult<bool> {
+    pub fn get_clamp_factor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp_factor")?;
         x.extract()
     }
-    fn set_clamp_factor(&self, v: bool) -> PyResult<()> {
+    pub fn set_clamp_factor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("clamp_factor", v)
     }
-    fn get_clamp_result(&self) -> PyResult<bool> {
+    pub fn get_clamp_result(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp_result")?;
         x.extract()
     }
-    fn set_clamp_result(&self, v: bool) -> PyResult<()> {
+    pub fn set_clamp_result(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("clamp_result", v)
     }
 }

@@ -45,64 +45,61 @@ impl<'py> IntoPyObject<'py> for CameraDOFSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCameraDOFSettings<'py> for CameraDOFSettings<'py> {}
 impl<'py> CameraDOFSettings<'py> {
-}
-pub trait IsCameraDOFSettings<'py>: BpyStruct<'py> {
-    fn get_use_dof(&self) -> PyResult<bool> {
+    pub fn get_use_dof(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dof")?;
         x.extract()
     }
-    fn set_use_dof(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_dof(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dof", v)
     }
-    fn get_focus_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_focus_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("focus_object")?;
         x.extract()
     }
-    fn set_focus_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_focus_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("focus_object", v)
     }
-    fn get_focus_subtarget(&self) -> PyResult<String> {
+    pub fn get_focus_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("focus_subtarget")?;
         x.extract()
     }
-    fn set_focus_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_focus_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("focus_subtarget", v)
     }
-    fn get_focus_distance(&self) -> PyResult<f32> {
+    pub fn get_focus_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("focus_distance")?;
         x.extract()
     }
-    fn set_focus_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_focus_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("focus_distance", v)
     }
-    fn get_aperture_fstop(&self) -> PyResult<f32> {
+    pub fn get_aperture_fstop(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aperture_fstop")?;
         x.extract()
     }
-    fn set_aperture_fstop(&self, v: f32) -> PyResult<()> {
+    pub fn set_aperture_fstop(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aperture_fstop", v)
     }
-    fn get_aperture_blades(&self) -> PyResult<i64> {
+    pub fn get_aperture_blades(&self) -> PyResult<i64> {
         let x = self.bound().getattr("aperture_blades")?;
         x.extract()
     }
-    fn set_aperture_blades(&self, v: i64) -> PyResult<()> {
+    pub fn set_aperture_blades(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("aperture_blades", v)
     }
-    fn get_aperture_rotation(&self) -> PyResult<f32> {
+    pub fn get_aperture_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aperture_rotation")?;
         x.extract()
     }
-    fn set_aperture_rotation(&self, v: f32) -> PyResult<()> {
+    pub fn set_aperture_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aperture_rotation", v)
     }
-    fn get_aperture_ratio(&self) -> PyResult<f32> {
+    pub fn get_aperture_ratio(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aperture_ratio")?;
         x.extract()
     }
-    fn set_aperture_ratio(&self, v: f32) -> PyResult<()> {
+    pub fn set_aperture_ratio(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aperture_ratio", v)
     }
 }

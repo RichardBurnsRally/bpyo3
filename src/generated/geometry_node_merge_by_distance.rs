@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeMergeByDistance<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeMergeByDistance<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMergeByDistance<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMergeByDistance<'py> {}
-impl<'py> IsGeometryNodeMergeByDistance<'py> for GeometryNodeMergeByDistance<'py> {}
 impl<'py> GeometryNodeMergeByDistance<'py> {
-}
-pub trait IsGeometryNodeMergeByDistance<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMergeByDistanceInputNodeSocketGeometry {

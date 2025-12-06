@@ -47,26 +47,23 @@ impl<'py> IntoPyObject<'py> for NodeCombineBundle<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeCombineBundle<'py> {}
 impl<'py> IsNode<'py> for NodeCombineBundle<'py> {}
-impl<'py> IsNodeCombineBundle<'py> for NodeCombineBundle<'py> {}
 impl<'py> NodeCombineBundle<'py> {
-}
-pub trait IsNodeCombineBundle<'py>: IsNodeInternal<'py> {
-    fn get_bundle_items(&self) -> PyResult<NodeCombineBundleItems<'py>> {
+    pub fn get_bundle_items(&self) -> PyResult<NodeCombineBundleItems<'py>> {
         let x = self.bound().getattr("bundle_items")?;
         x.extract()
     }
-    fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    fn get_define_signature(&self) -> PyResult<bool> {
+    pub fn get_define_signature(&self) -> PyResult<bool> {
         let x = self.bound().getattr("define_signature")?;
         x.extract()
     }
-    fn set_define_signature(&self, v: bool) -> PyResult<()> {
+    pub fn set_define_signature(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("define_signature", v)
     }
 }

@@ -45,134 +45,131 @@ impl<'py> IntoPyObject<'py> for RigidBodyObject<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsRigidBodyObject<'py> for RigidBodyObject<'py> {}
 impl<'py> RigidBodyObject<'py> {
-}
-pub trait IsRigidBodyObject<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<RigidbodyObjectTypeItems> {
+    pub fn get_type(&self) -> PyResult<RigidbodyObjectTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: RigidbodyObjectTypeItems) -> PyResult<()> {
+    pub fn set_type(&self, v: RigidbodyObjectTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_mesh_source(&self) -> PyResult<RigidBodyObjectMeshSource> {
+    pub fn get_mesh_source(&self) -> PyResult<RigidBodyObjectMeshSource> {
         let x = self.bound().getattr("mesh_source")?;
         x.extract()
     }
-    fn set_mesh_source(&self, v: RigidBodyObjectMeshSource) -> PyResult<()> {
+    pub fn set_mesh_source(&self, v: RigidBodyObjectMeshSource) -> PyResult<()> {
         self.bound().setattr("mesh_source", v)
     }
-    fn get_enabled(&self) -> PyResult<bool> {
+    pub fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("enabled")?;
         x.extract()
     }
-    fn set_enabled(&self, v: bool) -> PyResult<()> {
+    pub fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("enabled", v)
     }
-    fn get_collision_shape(&self) -> PyResult<RigidbodyObjectShapeItems> {
+    pub fn get_collision_shape(&self) -> PyResult<RigidbodyObjectShapeItems> {
         let x = self.bound().getattr("collision_shape")?;
         x.extract()
     }
-    fn set_collision_shape(&self, v: RigidbodyObjectShapeItems) -> PyResult<()> {
+    pub fn set_collision_shape(&self, v: RigidbodyObjectShapeItems) -> PyResult<()> {
         self.bound().setattr("collision_shape", v)
     }
-    fn get_kinematic(&self) -> PyResult<bool> {
+    pub fn get_kinematic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("kinematic")?;
         x.extract()
     }
-    fn set_kinematic(&self, v: bool) -> PyResult<()> {
+    pub fn set_kinematic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("kinematic", v)
     }
-    fn get_use_deform(&self) -> PyResult<bool> {
+    pub fn get_use_deform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deform")?;
         x.extract()
     }
-    fn set_use_deform(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_deform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deform", v)
     }
-    fn get_mass(&self) -> PyResult<f32> {
+    pub fn get_mass(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mass")?;
         x.extract()
     }
-    fn set_mass(&self, v: f32) -> PyResult<()> {
+    pub fn set_mass(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mass", v)
     }
-    fn get_use_deactivation(&self) -> PyResult<bool> {
+    pub fn get_use_deactivation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deactivation")?;
         x.extract()
     }
-    fn set_use_deactivation(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_deactivation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deactivation", v)
     }
-    fn get_use_start_deactivated(&self) -> PyResult<bool> {
+    pub fn get_use_start_deactivated(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_start_deactivated")?;
         x.extract()
     }
-    fn set_use_start_deactivated(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_start_deactivated(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_start_deactivated", v)
     }
-    fn get_deactivate_linear_velocity(&self) -> PyResult<f32> {
+    pub fn get_deactivate_linear_velocity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("deactivate_linear_velocity")?;
         x.extract()
     }
-    fn set_deactivate_linear_velocity(&self, v: f32) -> PyResult<()> {
+    pub fn set_deactivate_linear_velocity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("deactivate_linear_velocity", v)
     }
-    fn get_deactivate_angular_velocity(&self) -> PyResult<f32> {
+    pub fn get_deactivate_angular_velocity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("deactivate_angular_velocity")?;
         x.extract()
     }
-    fn set_deactivate_angular_velocity(&self, v: f32) -> PyResult<()> {
+    pub fn set_deactivate_angular_velocity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("deactivate_angular_velocity", v)
     }
-    fn get_linear_damping(&self) -> PyResult<f32> {
+    pub fn get_linear_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("linear_damping")?;
         x.extract()
     }
-    fn set_linear_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_linear_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("linear_damping", v)
     }
-    fn get_angular_damping(&self) -> PyResult<f32> {
+    pub fn get_angular_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angular_damping")?;
         x.extract()
     }
-    fn set_angular_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_angular_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angular_damping", v)
     }
-    fn get_friction(&self) -> PyResult<f32> {
+    pub fn get_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("friction")?;
         x.extract()
     }
-    fn set_friction(&self, v: f32) -> PyResult<()> {
+    pub fn set_friction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("friction", v)
     }
-    fn get_restitution(&self) -> PyResult<f32> {
+    pub fn get_restitution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("restitution")?;
         x.extract()
     }
-    fn set_restitution(&self, v: f32) -> PyResult<()> {
+    pub fn set_restitution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("restitution", v)
     }
-    fn get_use_margin(&self) -> PyResult<bool> {
+    pub fn get_use_margin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_margin")?;
         x.extract()
     }
-    fn set_use_margin(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_margin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_margin", v)
     }
-    fn get_collision_margin(&self) -> PyResult<f32> {
+    pub fn get_collision_margin(&self) -> PyResult<f32> {
         let x = self.bound().getattr("collision_margin")?;
         x.extract()
     }
-    fn set_collision_margin(&self, v: f32) -> PyResult<()> {
+    pub fn set_collision_margin(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("collision_margin", v)
     }
-    fn get_collision_collections(&self) -> PyResult<[bool; 20]> {
+    pub fn get_collision_collections(&self) -> PyResult<[bool; 20]> {
         let x = self.bound().getattr("collision_collections")?;
         x.extract()
     }
-    fn set_collision_collections(&self, v: [bool; 20]) -> PyResult<()> {
+    pub fn set_collision_collections(&self, v: [bool; 20]) -> PyResult<()> {
         self.bound().setattr("collision_collections", v)
     }
 }

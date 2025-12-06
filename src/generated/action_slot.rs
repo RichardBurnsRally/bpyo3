@@ -131,58 +131,55 @@ impl<'py> IntoPyObject<'py> for ActionSlot<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionSlot<'py> for ActionSlot<'py> {}
 impl<'py> ActionSlot<'py> {
-}
-pub trait IsActionSlot<'py>: BpyStruct<'py> {
-    fn get_identifier(&self) -> PyResult<String> {
+    pub fn get_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("identifier")?;
         x.extract()
     }
-    fn set_identifier(&self, v: &str) -> PyResult<()> {
+    pub fn set_identifier(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("identifier", v)
     }
-    fn get_target_id_type(&self) -> PyResult<ActionSlotTargetIdType> {
+    pub fn get_target_id_type(&self) -> PyResult<ActionSlotTargetIdType> {
         let x = self.bound().getattr("target_id_type")?;
         x.extract()
     }
-    fn set_target_id_type(&self, v: ActionSlotTargetIdType) -> PyResult<()> {
+    pub fn set_target_id_type(&self, v: ActionSlotTargetIdType) -> PyResult<()> {
         self.bound().setattr("target_id_type", v)
     }
-    fn get_target_id_type_icon(&self) -> PyResult<i64> {
+    pub fn get_target_id_type_icon(&self) -> PyResult<i64> {
         let x = self.bound().getattr("target_id_type_icon")?;
         x.extract()
     }
-    fn get_name_display(&self) -> PyResult<String> {
+    pub fn get_name_display(&self) -> PyResult<String> {
         let x = self.bound().getattr("name_display")?;
         x.extract()
     }
-    fn set_name_display(&self, v: &str) -> PyResult<()> {
+    pub fn set_name_display(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name_display", v)
     }
-    fn get_handle(&self) -> PyResult<i64> {
+    pub fn get_handle(&self) -> PyResult<i64> {
         let x = self.bound().getattr("handle")?;
         x.extract()
     }
-    fn get_active(&self) -> PyResult<bool> {
+    pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_show_expanded(&self) -> PyResult<bool> {
+    pub fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
-    fn set_show_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
-    fn users(
+    pub fn users(
         &self,
     ) -> PyResult<(BpyPropCollection<'py, SomeID<'py>>)>
     {
@@ -192,7 +189,7 @@ pub trait IsActionSlot<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("users", args, None)?;
         Ok(result.extract()?)
     }
-    fn duplicate(
+    pub fn duplicate(
         &self,
     ) -> PyResult<(ActionSlot<'py>)>
     {

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ActionLayers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsActionLayers<'py> for ActionLayers<'py> {}
 impl<'py> ActionLayers<'py> {
-}
-pub trait IsActionLayers<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(ActionLayer<'py>)>
@@ -61,7 +58,7 @@ pub trait IsActionLayers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         anim_layer: &ActionLayer<'py>,
     ) -> PyResult<()>

@@ -47,46 +47,43 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketVectorDirection<'py> {
 }
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketVectorDirection<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketVectorDirection<'py> {}
-impl<'py> IsNodeTreeInterfaceSocketVectorDirection<'py> for NodeTreeInterfaceSocketVectorDirection<'py> {}
 impl<'py> NodeTreeInterfaceSocketVectorDirection<'py> {
-}
-pub trait IsNodeTreeInterfaceSocketVectorDirection<'py>: IsNodeTreeInterfaceSocket<'py> {
-    fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;
         x.extract()
     }
-    fn set_subtype(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
+    pub fn set_subtype(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("subtype", v)
     }
-    fn get_dimensions(&self) -> PyResult<i64> {
+    pub fn get_dimensions(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dimensions")?;
         x.extract()
     }
-    fn set_dimensions(&self, v: i64) -> PyResult<()> {
+    pub fn set_dimensions(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dimensions", v)
     }
-    fn get_default_value(&self) -> PyResult<[f32; 3]> {
+    pub fn get_default_value(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_default_value(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
-    fn get_min_value(&self) -> PyResult<f32> {
+    pub fn get_min_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_value")?;
         x.extract()
     }
-    fn set_min_value(&self, v: f32) -> PyResult<()> {
+    pub fn set_min_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min_value", v)
     }
-    fn get_max_value(&self) -> PyResult<f32> {
+    pub fn get_max_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_value")?;
         x.extract()
     }
-    fn set_max_value(&self, v: f32) -> PyResult<()> {
+    pub fn set_max_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_value", v)
     }
-    fn draw(
+    pub fn draw(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
@@ -100,7 +97,7 @@ pub trait IsNodeTreeInterfaceSocketVectorDirection<'py>: IsNodeTreeInterfaceSock
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn init_socket<T0, T1>(
+    pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,
@@ -121,7 +118,7 @@ pub trait IsNodeTreeInterfaceSocketVectorDirection<'py>: IsNodeTreeInterfaceSock
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
-    fn from_socket<T0, T1>(
+    pub fn from_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,

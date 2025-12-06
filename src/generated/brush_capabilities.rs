@@ -45,23 +45,20 @@ impl<'py> IntoPyObject<'py> for BrushCapabilities<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBrushCapabilities<'py> for BrushCapabilities<'py> {}
 impl<'py> BrushCapabilities<'py> {
-}
-pub trait IsBrushCapabilities<'py>: BpyStruct<'py> {
-    fn get_has_overlay(&self) -> PyResult<bool> {
+    pub fn get_has_overlay(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_overlay")?;
         x.extract()
     }
-    fn get_has_random_texture_angle(&self) -> PyResult<bool> {
+    pub fn get_has_random_texture_angle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_random_texture_angle")?;
         x.extract()
     }
-    fn get_has_spacing(&self) -> PyResult<bool> {
+    pub fn get_has_spacing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_spacing")?;
         x.extract()
     }
-    fn get_has_smooth_stroke(&self) -> PyResult<bool> {
+    pub fn get_has_smooth_stroke(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_smooth_stroke")?;
         x.extract()
     }

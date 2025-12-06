@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for ShaderNodeValToRGB<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeValToRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeValToRGB<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeValToRGB<'py> {}
-impl<'py> IsShaderNodeValToRGB<'py> for ShaderNodeValToRGB<'py> {}
 impl<'py> ShaderNodeValToRGB<'py> {
-}
-pub trait IsShaderNodeValToRGB<'py>: IsShaderNode<'py> {
-    fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
+    pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         x.extract()
     }

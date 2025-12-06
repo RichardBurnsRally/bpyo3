@@ -112,22 +112,19 @@ impl<'py> IntoPyObject<'py> for MeshUVLoop<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshUVLoop<'py> for MeshUVLoop<'py> {}
 impl<'py> MeshUVLoop<'py> {
-}
-pub trait IsMeshUVLoop<'py>: BpyStruct<'py> {
-    fn get_uv(&self) -> PyResult<[f32; 2]> {
+    pub fn get_uv(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("uv")?;
         x.extract()
     }
-    fn set_uv(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_uv(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("uv", v)
     }
-    fn get_pin_uv(&self) -> PyResult<bool> {
+    pub fn get_pin_uv(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pin_uv")?;
         x.extract()
     }
-    fn set_pin_uv(&self, v: bool) -> PyResult<()> {
+    pub fn set_pin_uv(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pin_uv", v)
     }
 }

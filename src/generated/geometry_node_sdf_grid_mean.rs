@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSDFGridMean<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSDFGridMean<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSDFGridMean<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSDFGridMean<'py> {}
-impl<'py> IsGeometryNodeSDFGridMean<'py> for GeometryNodeSDFGridMean<'py> {}
 impl<'py> GeometryNodeSDFGridMean<'py> {
-}
-pub trait IsGeometryNodeSDFGridMean<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSDFGridMeanInputNodeSocketFloat {

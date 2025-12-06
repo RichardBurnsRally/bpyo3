@@ -47,86 +47,83 @@ impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier_CreaseAngle<'py> {
 }
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier_CreaseAngle<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_CreaseAngle<'py> {}
-impl<'py> IsLineStyleThicknessModifier_CreaseAngle<'py> for LineStyleThicknessModifier_CreaseAngle<'py> {}
 impl<'py> LineStyleThicknessModifier_CreaseAngle<'py> {
-}
-pub trait IsLineStyleThicknessModifier_CreaseAngle<'py>: IsLineStyleThicknessModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_blend(&self) -> PyResult<LineStyleThicknessModifier_CreaseAngleBlend> {
+    pub fn get_blend(&self) -> PyResult<LineStyleThicknessModifier_CreaseAngleBlend> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
-    fn set_blend(&self, v: LineStyleThicknessModifier_CreaseAngleBlend) -> PyResult<()> {
+    pub fn set_blend(&self, v: LineStyleThicknessModifier_CreaseAngleBlend) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
-    fn get_influence(&self) -> PyResult<f32> {
+    pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
-    fn set_influence(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_mapping(&self) -> PyResult<LineStyleThicknessModifier_CreaseAngleMapping> {
+    pub fn get_mapping(&self) -> PyResult<LineStyleThicknessModifier_CreaseAngleMapping> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
-    fn set_mapping(&self, v: LineStyleThicknessModifier_CreaseAngleMapping) -> PyResult<()> {
+    pub fn set_mapping(&self, v: LineStyleThicknessModifier_CreaseAngleMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
-    fn get_invert(&self) -> PyResult<bool> {
+    pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
-    fn set_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
-    fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         x.extract()
     }
-    fn get_angle_min(&self) -> PyResult<f32> {
+    pub fn get_angle_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_min")?;
         x.extract()
     }
-    fn set_angle_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_min", v)
     }
-    fn get_angle_max(&self) -> PyResult<f32> {
+    pub fn get_angle_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_max")?;
         x.extract()
     }
-    fn set_angle_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_max", v)
     }
-    fn get_thickness_min(&self) -> PyResult<f32> {
+    pub fn get_thickness_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_min")?;
         x.extract()
     }
-    fn set_thickness_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_min", v)
     }
-    fn get_thickness_max(&self) -> PyResult<f32> {
+    pub fn get_thickness_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_max")?;
         x.extract()
     }
-    fn set_thickness_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_max", v)
     }
 }

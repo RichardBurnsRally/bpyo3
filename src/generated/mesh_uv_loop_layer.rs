@@ -124,51 +124,48 @@ impl<'py> IntoPyObject<'py> for MeshUVLoopLayer<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshUVLoopLayer<'py> for MeshUVLoopLayer<'py> {}
 impl<'py> MeshUVLoopLayer<'py> {
-}
-pub trait IsMeshUVLoopLayer<'py>: BpyStruct<'py> {
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshUVLoop<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshUVLoop<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_active(&self) -> PyResult<bool> {
+    pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: bool) -> PyResult<()> {
+    pub fn set_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_active_render(&self) -> PyResult<bool> {
+    pub fn get_active_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active_render")?;
         x.extract()
     }
-    fn set_active_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_active_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active_render", v)
     }
-    fn get_active_clone(&self) -> PyResult<bool> {
+    pub fn get_active_clone(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active_clone")?;
         x.extract()
     }
-    fn set_active_clone(&self, v: bool) -> PyResult<()> {
+    pub fn set_active_clone(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active_clone", v)
     }
-    fn get_uv(&self) -> PyResult<BpyPropCollection<'py, Float2AttributeValue<'py>>> {
+    pub fn get_uv(&self) -> PyResult<BpyPropCollection<'py, Float2AttributeValue<'py>>> {
         let x = self.bound().getattr("uv")?;
         x.extract()
     }
-    fn get_pin(&self) -> PyResult<BpyPropCollection<'py, BoolAttributeValue<'py>>> {
+    pub fn get_pin(&self) -> PyResult<BpyPropCollection<'py, BoolAttributeValue<'py>>> {
         let x = self.bound().getattr("pin")?;
         x.extract()
     }
-    fn pin_ensure(
+    pub fn pin_ensure(
         &self,
     ) -> PyResult<(BoolAttribute<'py>)>
     {

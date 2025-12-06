@@ -119,25 +119,22 @@ impl<'py> IntoPyObject<'py> for Point<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPoint<'py> for Point<'py> {}
 impl<'py> Point<'py> {
-}
-pub trait IsPoint<'py>: BpyStruct<'py> {
-    fn get_co(&self) -> PyResult<[f32; 3]> {
+    pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
-    fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
-    fn get_radius(&self) -> PyResult<f32> {
+    pub fn get_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
-    fn set_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
-    fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }

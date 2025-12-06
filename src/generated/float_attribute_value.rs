@@ -96,15 +96,12 @@ impl<'py> IntoPyObject<'py> for FloatAttributeValue<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFloatAttributeValue<'py> for FloatAttributeValue<'py> {}
 impl<'py> FloatAttributeValue<'py> {
-}
-pub trait IsFloatAttributeValue<'py>: BpyStruct<'py> {
-    fn get_value(&self) -> PyResult<f32> {
+    pub fn get_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-    fn set_value(&self, v: f32) -> PyResult<()> {
+    pub fn set_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

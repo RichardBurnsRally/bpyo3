@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeNewGeometry<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeNewGeometry<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeNewGeometry<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeNewGeometry<'py> {}
-impl<'py> IsShaderNodeNewGeometry<'py> for ShaderNodeNewGeometry<'py> {}
 impl<'py> ShaderNodeNewGeometry<'py> {
-}
-pub trait IsShaderNodeNewGeometry<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeNewGeometryOutputNodeSocketVector {

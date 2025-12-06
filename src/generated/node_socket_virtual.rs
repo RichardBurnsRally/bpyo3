@@ -47,8 +47,5 @@ impl<'py> IntoPyObject<'py> for NodeSocketVirtual<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketVirtual<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketVirtual<'py> {}
-impl<'py> IsNodeSocketVirtual<'py> for NodeSocketVirtual<'py> {}
 impl<'py> NodeSocketVirtual<'py> {
-}
-pub trait IsNodeSocketVirtual<'py>: IsNodeSocketStandard<'py> {
 }

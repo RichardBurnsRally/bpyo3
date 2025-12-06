@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeKeying<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeKeying<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeKeying<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeKeying<'py> {}
-impl<'py> IsCompositorNodeKeying<'py> for CompositorNodeKeying<'py> {}
 impl<'py> CompositorNodeKeying<'py> {
-}
-pub trait IsCompositorNodeKeying<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

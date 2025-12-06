@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for CurveProfilePoints<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurveProfilePoints<'py> for CurveProfilePoints<'py> {}
 impl<'py> CurveProfilePoints<'py> {
-}
-pub trait IsCurveProfilePoints<'py>: BpyStruct<'py> {
-    fn add(
+    pub fn add(
         &self,
         x: f32,
         y: f32,
@@ -63,7 +60,7 @@ pub trait IsCurveProfilePoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         point: &CurveProfilePoint<'py>,
     ) -> PyResult<()>

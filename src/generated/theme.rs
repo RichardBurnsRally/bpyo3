@@ -76,124 +76,121 @@ impl<'py> IntoPyObject<'py> for Theme<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTheme<'py> for Theme<'py> {}
 impl<'py> Theme<'py> {
-}
-pub trait IsTheme<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_theme_area(&self) -> PyResult<ThemeThemeArea> {
+    pub fn get_theme_area(&self) -> PyResult<ThemeThemeArea> {
         let x = self.bound().getattr("theme_area")?;
         x.extract()
     }
-    fn set_theme_area(&self, v: ThemeThemeArea) -> PyResult<()> {
+    pub fn set_theme_area(&self, v: ThemeThemeArea) -> PyResult<()> {
         self.bound().setattr("theme_area", v)
     }
-    fn get_user_interface(&self) -> PyResult<ThemeUserInterface<'py>> {
+    pub fn get_user_interface(&self) -> PyResult<ThemeUserInterface<'py>> {
         let x = self.bound().getattr("user_interface")?;
         x.extract()
     }
-    fn get_regions(&self) -> PyResult<ThemeRegions<'py>> {
+    pub fn get_regions(&self) -> PyResult<ThemeRegions<'py>> {
         let x = self.bound().getattr("regions")?;
         x.extract()
     }
-    fn get_common(&self) -> PyResult<ThemeCommon<'py>> {
+    pub fn get_common(&self) -> PyResult<ThemeCommon<'py>> {
         let x = self.bound().getattr("common")?;
         x.extract()
     }
-    fn get_view_3d(&self) -> PyResult<ThemeView3D<'py>> {
+    pub fn get_view_3d(&self) -> PyResult<ThemeView3D<'py>> {
         let x = self.bound().getattr("view_3d")?;
         x.extract()
     }
-    fn get_graph_editor(&self) -> PyResult<ThemeGraphEditor<'py>> {
+    pub fn get_graph_editor(&self) -> PyResult<ThemeGraphEditor<'py>> {
         let x = self.bound().getattr("graph_editor")?;
         x.extract()
     }
-    fn get_file_browser(&self) -> PyResult<ThemeFileBrowser<'py>> {
+    pub fn get_file_browser(&self) -> PyResult<ThemeFileBrowser<'py>> {
         let x = self.bound().getattr("file_browser")?;
         x.extract()
     }
-    fn get_nla_editor(&self) -> PyResult<ThemeNLAEditor<'py>> {
+    pub fn get_nla_editor(&self) -> PyResult<ThemeNLAEditor<'py>> {
         let x = self.bound().getattr("nla_editor")?;
         x.extract()
     }
-    fn get_dopesheet_editor(&self) -> PyResult<ThemeDopeSheet<'py>> {
+    pub fn get_dopesheet_editor(&self) -> PyResult<ThemeDopeSheet<'py>> {
         let x = self.bound().getattr("dopesheet_editor")?;
         x.extract()
     }
-    fn get_image_editor(&self) -> PyResult<ThemeImageEditor<'py>> {
+    pub fn get_image_editor(&self) -> PyResult<ThemeImageEditor<'py>> {
         let x = self.bound().getattr("image_editor")?;
         x.extract()
     }
-    fn get_sequence_editor(&self) -> PyResult<ThemeSequenceEditor<'py>> {
+    pub fn get_sequence_editor(&self) -> PyResult<ThemeSequenceEditor<'py>> {
         let x = self.bound().getattr("sequence_editor")?;
         x.extract()
     }
-    fn get_properties(&self) -> PyResult<ThemeProperties<'py>> {
+    pub fn get_properties(&self) -> PyResult<ThemeProperties<'py>> {
         let x = self.bound().getattr("properties")?;
         x.extract()
     }
-    fn get_text_editor(&self) -> PyResult<ThemeTextEditor<'py>> {
+    pub fn get_text_editor(&self) -> PyResult<ThemeTextEditor<'py>> {
         let x = self.bound().getattr("text_editor")?;
         x.extract()
     }
-    fn get_node_editor(&self) -> PyResult<ThemeNodeEditor<'py>> {
+    pub fn get_node_editor(&self) -> PyResult<ThemeNodeEditor<'py>> {
         let x = self.bound().getattr("node_editor")?;
         x.extract()
     }
-    fn get_outliner(&self) -> PyResult<ThemeOutliner<'py>> {
+    pub fn get_outliner(&self) -> PyResult<ThemeOutliner<'py>> {
         let x = self.bound().getattr("outliner")?;
         x.extract()
     }
-    fn get_info(&self) -> PyResult<ThemeInfo<'py>> {
+    pub fn get_info(&self) -> PyResult<ThemeInfo<'py>> {
         let x = self.bound().getattr("info")?;
         x.extract()
     }
-    fn get_preferences(&self) -> PyResult<ThemePreferences<'py>> {
+    pub fn get_preferences(&self) -> PyResult<ThemePreferences<'py>> {
         let x = self.bound().getattr("preferences")?;
         x.extract()
     }
-    fn get_console(&self) -> PyResult<ThemeConsole<'py>> {
+    pub fn get_console(&self) -> PyResult<ThemeConsole<'py>> {
         let x = self.bound().getattr("console")?;
         x.extract()
     }
-    fn get_clip_editor(&self) -> PyResult<ThemeClipEditor<'py>> {
+    pub fn get_clip_editor(&self) -> PyResult<ThemeClipEditor<'py>> {
         let x = self.bound().getattr("clip_editor")?;
         x.extract()
     }
-    fn get_topbar(&self) -> PyResult<ThemeTopBar<'py>> {
+    pub fn get_topbar(&self) -> PyResult<ThemeTopBar<'py>> {
         let x = self.bound().getattr("topbar")?;
         x.extract()
     }
-    fn get_statusbar(&self) -> PyResult<ThemeStatusBar<'py>> {
+    pub fn get_statusbar(&self) -> PyResult<ThemeStatusBar<'py>> {
         let x = self.bound().getattr("statusbar")?;
         x.extract()
     }
-    fn get_spreadsheet(&self) -> PyResult<ThemeSpreadsheet<'py>> {
+    pub fn get_spreadsheet(&self) -> PyResult<ThemeSpreadsheet<'py>> {
         let x = self.bound().getattr("spreadsheet")?;
         x.extract()
     }
-    fn get_bone_color_sets(&self) -> PyResult<BpyPropCollection<'py, ThemeBoneColorSet<'py>>> {
+    pub fn get_bone_color_sets(&self) -> PyResult<BpyPropCollection<'py, ThemeBoneColorSet<'py>>> {
         let x = self.bound().getattr("bone_color_sets")?;
         x.extract()
     }
-    fn get_collection_color(&self) -> PyResult<BpyPropCollection<'py, ThemeCollectionColor<'py>>> {
+    pub fn get_collection_color(&self) -> PyResult<BpyPropCollection<'py, ThemeCollectionColor<'py>>> {
         let x = self.bound().getattr("collection_color")?;
         x.extract()
     }
-    fn get_strip_color(&self) -> PyResult<BpyPropCollection<'py, ThemeStripColor<'py>>> {
+    pub fn get_strip_color(&self) -> PyResult<BpyPropCollection<'py, ThemeStripColor<'py>>> {
         let x = self.bound().getattr("strip_color")?;
         x.extract()
     }

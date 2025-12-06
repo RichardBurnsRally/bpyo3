@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for TransformCacheConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for TransformCacheConstraint<'py> {}
-impl<'py> IsTransformCacheConstraint<'py> for TransformCacheConstraint<'py> {}
 impl<'py> TransformCacheConstraint<'py> {
-}
-pub trait IsTransformCacheConstraint<'py>: IsConstraint<'py> {
-    fn get_cache_file(&self) -> PyResult<Option<CacheFile<'py>>> {
+    pub fn get_cache_file(&self) -> PyResult<Option<CacheFile<'py>>> {
         let x = self.bound().getattr("cache_file")?;
         x.extract()
     }
-    fn set_cache_file(&self, v: Option<&CacheFile<'py>>) -> PyResult<()> {
+    pub fn set_cache_file(&self, v: Option<&CacheFile<'py>>) -> PyResult<()> {
         self.bound().setattr("cache_file", v)
     }
-    fn get_object_path(&self) -> PyResult<String> {
+    pub fn get_object_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("object_path")?;
         x.extract()
     }
-    fn set_object_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_object_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("object_path", v)
     }
 }

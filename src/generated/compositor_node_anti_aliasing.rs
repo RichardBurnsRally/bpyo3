@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeAntiAliasing<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeAntiAliasing<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeAntiAliasing<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeAntiAliasing<'py> {}
-impl<'py> IsCompositorNodeAntiAliasing<'py> for CompositorNodeAntiAliasing<'py> {}
 impl<'py> CompositorNodeAntiAliasing<'py> {
-}
-pub trait IsCompositorNodeAntiAliasing<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

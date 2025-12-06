@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for ForeachGeometryElementZoneViewerPathElem<'py> {
     }
 }
 impl<'py> IsViewerPathElem<'py> for ForeachGeometryElementZoneViewerPathElem<'py> {}
-impl<'py> IsForeachGeometryElementZoneViewerPathElem<'py> for ForeachGeometryElementZoneViewerPathElem<'py> {}
 impl<'py> ForeachGeometryElementZoneViewerPathElem<'py> {
-}
-pub trait IsForeachGeometryElementZoneViewerPathElem<'py>: IsViewerPathElem<'py> {
-    fn get_zone_output_node_id(&self) -> PyResult<i64> {
+    pub fn get_zone_output_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("zone_output_node_id")?;
         x.extract()
     }
-    fn set_zone_output_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_zone_output_node_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("zone_output_node_id", v)
     }
 }

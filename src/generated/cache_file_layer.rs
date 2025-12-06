@@ -96,22 +96,19 @@ impl<'py> IntoPyObject<'py> for CacheFileLayer<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCacheFileLayer<'py> for CacheFileLayer<'py> {}
 impl<'py> CacheFileLayer<'py> {
-}
-pub trait IsCacheFileLayer<'py>: BpyStruct<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_hide_layer(&self) -> PyResult<bool> {
+    pub fn get_hide_layer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_layer")?;
         x.extract()
     }
-    fn set_hide_layer(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_layer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_layer", v)
     }
 }

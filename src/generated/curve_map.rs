@@ -76,11 +76,8 @@ impl<'py> IntoPyObject<'py> for CurveMap<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurveMap<'py> for CurveMap<'py> {}
 impl<'py> CurveMap<'py> {
-}
-pub trait IsCurveMap<'py>: BpyStruct<'py> {
-    fn get_points(&self) -> PyResult<CurveMapPoints<'py>> {
+    pub fn get_points(&self) -> PyResult<CurveMapPoints<'py>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }

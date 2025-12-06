@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputSplineResolution<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputSplineResolution<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputSplineResolution<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputSplineResolution<'py> {}
-impl<'py> IsGeometryNodeInputSplineResolution<'py> for GeometryNodeInputSplineResolution<'py> {}
 impl<'py> GeometryNodeInputSplineResolution<'py> {
-}
-pub trait IsGeometryNodeInputSplineResolution<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputSplineResolutionOutputNodeSocketInt {

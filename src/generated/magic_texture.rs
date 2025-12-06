@@ -47,22 +47,19 @@ impl<'py> IntoPyObject<'py> for MagicTexture<'py> {
 }
 impl<'py> IsTexture<'py> for MagicTexture<'py> {}
 impl<'py> IsID<'py> for MagicTexture<'py> {}
-impl<'py> IsMagicTexture<'py> for MagicTexture<'py> {}
 impl<'py> MagicTexture<'py> {
-}
-pub trait IsMagicTexture<'py>: IsTexture<'py> {
-    fn get_turbulence(&self) -> PyResult<f32> {
+    pub fn get_turbulence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbulence")?;
         x.extract()
     }
-    fn set_turbulence(&self, v: f32) -> PyResult<()> {
+    pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbulence", v)
     }
-    fn get_noise_depth(&self) -> PyResult<i64> {
+    pub fn get_noise_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("noise_depth")?;
         x.extract()
     }
-    fn set_noise_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_noise_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("noise_depth", v)
     }
 }

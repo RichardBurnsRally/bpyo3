@@ -86,72 +86,69 @@ impl<'py> IntoPyObject<'py> for Macro<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMacro<'py> for Macro<'py> {}
 impl<'py> Macro<'py> {
-}
-pub trait IsMacro<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_properties(&self) -> PyResult<OperatorProperties<'py>> {
+    pub fn get_properties(&self) -> PyResult<OperatorProperties<'py>> {
         let x = self.bound().getattr("properties")?;
         x.extract()
     }
-    fn get_has_reports(&self) -> PyResult<bool> {
+    pub fn get_has_reports(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_reports")?;
         x.extract()
     }
-    fn get_bl_idname(&self) -> PyResult<String> {
+    pub fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;
         x.extract()
     }
-    fn set_bl_idname(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_idname", v)
     }
-    fn get_bl_label(&self) -> PyResult<String> {
+    pub fn get_bl_label(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_label")?;
         x.extract()
     }
-    fn set_bl_label(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_label(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_label", v)
     }
-    fn get_bl_translation_context(&self) -> PyResult<String> {
+    pub fn get_bl_translation_context(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_translation_context")?;
         x.extract()
     }
-    fn set_bl_translation_context(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_translation_context(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_translation_context", v)
     }
-    fn get_bl_description(&self) -> PyResult<String> {
+    pub fn get_bl_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_description")?;
         x.extract()
     }
-    fn set_bl_description(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_description(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_description", v)
     }
-    fn get_bl_undo_group(&self) -> PyResult<String> {
+    pub fn get_bl_undo_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_undo_group")?;
         x.extract()
     }
-    fn set_bl_undo_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_bl_undo_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_undo_group", v)
     }
-    fn get_bl_options(&self) -> PyResult<HashSet<OperatorTypeFlagItems>> {
+    pub fn get_bl_options(&self) -> PyResult<HashSet<OperatorTypeFlagItems>> {
         let x = self.bound().getattr("bl_options")?;
         x.extract()
     }
-    fn set_bl_options(&self, v: HashSet<OperatorTypeFlagItems>) -> PyResult<()> {
+    pub fn set_bl_options(&self, v: HashSet<OperatorTypeFlagItems>) -> PyResult<()> {
         self.bound().setattr("bl_options", v)
     }
-    fn get_bl_cursor_pending(&self) -> PyResult<WindowCursorItems> {
+    pub fn get_bl_cursor_pending(&self) -> PyResult<WindowCursorItems> {
         let x = self.bound().getattr("bl_cursor_pending")?;
         x.extract()
     }
-    fn set_bl_cursor_pending(&self, v: WindowCursorItems) -> PyResult<()> {
+    pub fn set_bl_cursor_pending(&self, v: WindowCursorItems) -> PyResult<()> {
         self.bound().setattr("bl_cursor_pending", v)
     }
-    fn report(
+    pub fn report(
         &self,
         type_: HashSet<WmReportItems>,
         message: &str,
@@ -165,7 +162,7 @@ pub trait IsMacro<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("report", args, None)?;
         Ok(())
     }
-    fn draw(
+    pub fn draw(
         &self,
         context: &Context<'py>,
     ) -> PyResult<()>

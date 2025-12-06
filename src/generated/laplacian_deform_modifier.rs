@@ -46,33 +46,30 @@ impl<'py> IntoPyObject<'py> for LaplacianDeformModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for LaplacianDeformModifier<'py> {}
-impl<'py> IsLaplacianDeformModifier<'py> for LaplacianDeformModifier<'py> {}
 impl<'py> LaplacianDeformModifier<'py> {
-}
-pub trait IsLaplacianDeformModifier<'py>: IsModifier<'py> {
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
-    fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
-    fn get_is_bind(&self) -> PyResult<bool> {
+    pub fn get_is_bind(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_bind")?;
         x.extract()
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }

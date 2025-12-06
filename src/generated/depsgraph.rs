@@ -45,47 +45,44 @@ impl<'py> IntoPyObject<'py> for Depsgraph<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDepsgraph<'py> for Depsgraph<'py> {}
 impl<'py> Depsgraph<'py> {
-}
-pub trait IsDepsgraph<'py>: BpyStruct<'py> {
-    fn get_mode(&self) -> PyResult<DepsgraphMode> {
+    pub fn get_mode(&self) -> PyResult<DepsgraphMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn get_scene(&self) -> PyResult<Scene<'py>> {
+    pub fn get_scene(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene")?;
         x.extract()
     }
-    fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
+    pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer")?;
         x.extract()
     }
-    fn get_scene_eval(&self) -> PyResult<Scene<'py>> {
+    pub fn get_scene_eval(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene_eval")?;
         x.extract()
     }
-    fn get_view_layer_eval(&self) -> PyResult<ViewLayer<'py>> {
+    pub fn get_view_layer_eval(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer_eval")?;
         x.extract()
     }
-    fn get_ids(&self) -> PyResult<BpyPropCollection<'py, SomeID<'py>>> {
+    pub fn get_ids(&self) -> PyResult<BpyPropCollection<'py, SomeID<'py>>> {
         let x = self.bound().getattr("ids")?;
         x.extract()
     }
-    fn get_objects(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
+    pub fn get_objects(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
         let x = self.bound().getattr("objects")?;
         x.extract()
     }
-    fn get_object_instances(&self) -> PyResult<BpyPropCollection<'py, DepsgraphObjectInstance<'py>>> {
+    pub fn get_object_instances(&self) -> PyResult<BpyPropCollection<'py, DepsgraphObjectInstance<'py>>> {
         let x = self.bound().getattr("object_instances")?;
         x.extract()
     }
-    fn get_updates(&self) -> PyResult<BpyPropCollection<'py, DepsgraphUpdate<'py>>> {
+    pub fn get_updates(&self) -> PyResult<BpyPropCollection<'py, DepsgraphUpdate<'py>>> {
         let x = self.bound().getattr("updates")?;
         x.extract()
     }
-    fn debug_relations_graphviz(
+    pub fn debug_relations_graphviz(
         &self,
         filepath: Option<&str>,
     ) -> PyResult<(String)>
@@ -100,7 +97,7 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("debug_relations_graphviz", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn debug_stats_gnuplot(
+    pub fn debug_stats_gnuplot(
         &self,
         filepath: &str,
         output_filepath: &str,
@@ -114,7 +111,7 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("debug_stats_gnuplot", args, None)?;
         Ok(())
     }
-    fn debug_tag_update(
+    pub fn debug_tag_update(
         &self,
     ) -> PyResult<()>
     {
@@ -124,7 +121,7 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("debug_tag_update", args, None)?;
         Ok(())
     }
-    fn debug_stats(
+    pub fn debug_stats(
         &self,
     ) -> PyResult<(String)>
     {
@@ -134,7 +131,7 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("debug_stats", args, None)?;
         Ok(result.extract()?)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {
@@ -144,7 +141,7 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
-    fn id_eval_get<T0>(
+    pub fn id_eval_get<T0>(
         &self,
         id: &T0,
     ) -> PyResult<(SomeID<'py>)>
@@ -159,7 +156,7 @@ pub trait IsDepsgraph<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("id_eval_get", args, None)?;
         Ok(result.extract()?)
     }
-    fn id_type_updated(
+    pub fn id_type_updated(
         &self,
         id_type: IdTypeItems,
     ) -> PyResult<(bool)>

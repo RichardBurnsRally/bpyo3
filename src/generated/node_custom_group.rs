@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for NodeCustomGroup<'py> {
     }
 }
 impl<'py> IsNode<'py> for NodeCustomGroup<'py> {}
-impl<'py> IsNodeCustomGroup<'py> for NodeCustomGroup<'py> {}
 impl<'py> NodeCustomGroup<'py> {
-}
-pub trait IsNodeCustomGroup<'py>: IsNode<'py> {
-    fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
+    pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
         for<'a> &'a T: IntoPyObject<'py>,

@@ -45,19 +45,16 @@ impl<'py> IntoPyObject<'py> for AssetWeakReference<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAssetWeakReference<'py> for AssetWeakReference<'py> {}
 impl<'py> AssetWeakReference<'py> {
-}
-pub trait IsAssetWeakReference<'py>: BpyStruct<'py> {
-    fn get_asset_library_type(&self) -> PyResult<AssetWeakReferenceAssetLibraryType> {
+    pub fn get_asset_library_type(&self) -> PyResult<AssetWeakReferenceAssetLibraryType> {
         let x = self.bound().getattr("asset_library_type")?;
         x.extract()
     }
-    fn get_asset_library_identifier(&self) -> PyResult<String> {
+    pub fn get_asset_library_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("asset_library_identifier")?;
         x.extract()
     }
-    fn get_relative_asset_identifier(&self) -> PyResult<String> {
+    pub fn get_relative_asset_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("relative_asset_identifier")?;
         x.extract()
     }

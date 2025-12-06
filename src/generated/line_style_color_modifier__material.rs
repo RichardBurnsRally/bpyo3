@@ -47,58 +47,55 @@ impl<'py> IntoPyObject<'py> for LineStyleColorModifier_Material<'py> {
 }
 impl<'py> IsLineStyleColorModifier<'py> for LineStyleColorModifier_Material<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleColorModifier_Material<'py> {}
-impl<'py> IsLineStyleColorModifier_Material<'py> for LineStyleColorModifier_Material<'py> {}
 impl<'py> LineStyleColorModifier_Material<'py> {
-}
-pub trait IsLineStyleColorModifier_Material<'py>: IsLineStyleColorModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_blend(&self) -> PyResult<RampBlendItems> {
+    pub fn get_blend(&self) -> PyResult<RampBlendItems> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
-    fn set_blend(&self, v: RampBlendItems) -> PyResult<()> {
+    pub fn set_blend(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
-    fn get_influence(&self) -> PyResult<f32> {
+    pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
-    fn set_influence(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_material_attribute(&self) -> PyResult<LineStyleColorModifier_MaterialMaterialAttribute> {
+    pub fn get_material_attribute(&self) -> PyResult<LineStyleColorModifier_MaterialMaterialAttribute> {
         let x = self.bound().getattr("material_attribute")?;
         x.extract()
     }
-    fn set_material_attribute(&self, v: LineStyleColorModifier_MaterialMaterialAttribute) -> PyResult<()> {
+    pub fn set_material_attribute(&self, v: LineStyleColorModifier_MaterialMaterialAttribute) -> PyResult<()> {
         self.bound().setattr("material_attribute", v)
     }
-    fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
+    pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         x.extract()
     }
-    fn get_use_ramp(&self) -> PyResult<bool> {
+    pub fn get_use_ramp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_ramp")?;
         x.extract()
     }
-    fn set_use_ramp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_ramp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_ramp", v)
     }
 }

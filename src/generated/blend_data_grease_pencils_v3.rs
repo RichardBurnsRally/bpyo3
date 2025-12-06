@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataGreasePencilsV3<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataGreasePencilsV3<'py> for BlendDataGreasePencilsV3<'py> {}
 impl<'py> BlendDataGreasePencilsV3<'py> {
-}
-pub trait IsBlendDataGreasePencilsV3<'py>: BpyStruct<'py> {
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>
@@ -61,7 +58,7 @@ pub trait IsBlendDataGreasePencilsV3<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(GreasePencil<'py>)>
@@ -73,7 +70,7 @@ pub trait IsBlendDataGreasePencilsV3<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         grease_pencil: &GreasePencil<'py>,
         do_unlink: Option<bool>,

@@ -45,96 +45,93 @@ impl<'py> IntoPyObject<'py> for ThemeTextEditor<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeTextEditor<'py> for ThemeTextEditor<'py> {}
 impl<'py> ThemeTextEditor<'py> {
-}
-pub trait IsThemeTextEditor<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_line_numbers(&self) -> PyResult<[f32; 3]> {
+    pub fn get_line_numbers(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("line_numbers")?;
         x.extract()
     }
-    fn set_line_numbers(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_line_numbers(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("line_numbers", v)
     }
-    fn get_line_numbers_background(&self) -> PyResult<[f32; 3]> {
+    pub fn get_line_numbers_background(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("line_numbers_background")?;
         x.extract()
     }
-    fn set_line_numbers_background(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_line_numbers_background(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("line_numbers_background", v)
     }
-    fn get_selected_text(&self) -> PyResult<[f32; 3]> {
+    pub fn get_selected_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("selected_text")?;
         x.extract()
     }
-    fn set_selected_text(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_selected_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("selected_text", v)
     }
-    fn get_cursor(&self) -> PyResult<[f32; 3]> {
+    pub fn get_cursor(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("cursor")?;
         x.extract()
     }
-    fn set_cursor(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_cursor(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("cursor", v)
     }
-    fn get_syntax_builtin(&self) -> PyResult<[f32; 3]> {
+    pub fn get_syntax_builtin(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("syntax_builtin")?;
         x.extract()
     }
-    fn set_syntax_builtin(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_syntax_builtin(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("syntax_builtin", v)
     }
-    fn get_syntax_symbols(&self) -> PyResult<[f32; 3]> {
+    pub fn get_syntax_symbols(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("syntax_symbols")?;
         x.extract()
     }
-    fn set_syntax_symbols(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_syntax_symbols(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("syntax_symbols", v)
     }
-    fn get_syntax_special(&self) -> PyResult<[f32; 3]> {
+    pub fn get_syntax_special(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("syntax_special")?;
         x.extract()
     }
-    fn set_syntax_special(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_syntax_special(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("syntax_special", v)
     }
-    fn get_syntax_preprocessor(&self) -> PyResult<[f32; 3]> {
+    pub fn get_syntax_preprocessor(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("syntax_preprocessor")?;
         x.extract()
     }
-    fn set_syntax_preprocessor(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_syntax_preprocessor(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("syntax_preprocessor", v)
     }
-    fn get_syntax_reserved(&self) -> PyResult<[f32; 3]> {
+    pub fn get_syntax_reserved(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("syntax_reserved")?;
         x.extract()
     }
-    fn set_syntax_reserved(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_syntax_reserved(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("syntax_reserved", v)
     }
-    fn get_syntax_comment(&self) -> PyResult<[f32; 3]> {
+    pub fn get_syntax_comment(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("syntax_comment")?;
         x.extract()
     }
-    fn set_syntax_comment(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_syntax_comment(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("syntax_comment", v)
     }
-    fn get_syntax_string(&self) -> PyResult<[f32; 3]> {
+    pub fn get_syntax_string(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("syntax_string")?;
         x.extract()
     }
-    fn set_syntax_string(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_syntax_string(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("syntax_string", v)
     }
-    fn get_syntax_numbers(&self) -> PyResult<[f32; 3]> {
+    pub fn get_syntax_numbers(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("syntax_numbers")?;
         x.extract()
     }
-    fn set_syntax_numbers(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_syntax_numbers(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("syntax_numbers", v)
     }
 }

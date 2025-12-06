@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for FunctionNodeCombineMatrix<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeCombineMatrix<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeCombineMatrix<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeCombineMatrix<'py> {}
-impl<'py> IsFunctionNodeCombineMatrix<'py> for FunctionNodeCombineMatrix<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeCombineMatrix<'py> {}
 impl<'py> FunctionNodeCombineMatrix<'py> {
-}
-pub trait IsFunctionNodeCombineMatrix<'py>: IsFunctionNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeCombineMatrixInputNodeSocketFloat {

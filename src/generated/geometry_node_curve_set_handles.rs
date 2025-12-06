@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeCurveSetHandles<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveSetHandles<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveSetHandles<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveSetHandles<'py> {}
-impl<'py> IsGeometryNodeCurveSetHandles<'py> for GeometryNodeCurveSetHandles<'py> {}
 impl<'py> GeometryNodeCurveSetHandles<'py> {
-}
-pub trait IsGeometryNodeCurveSetHandles<'py>: IsGeometryNode<'py> {
-    fn get_handle_type(&self) -> PyResult<GeometryNodeCurveSetHandlesHandleType> {
+    pub fn get_handle_type(&self) -> PyResult<GeometryNodeCurveSetHandlesHandleType> {
         let x = self.bound().getattr("handle_type")?;
         x.extract()
     }
-    fn set_handle_type(&self, v: GeometryNodeCurveSetHandlesHandleType) -> PyResult<()> {
+    pub fn set_handle_type(&self, v: GeometryNodeCurveSetHandlesHandleType) -> PyResult<()> {
         self.bound().setattr("handle_type", v)
     }
-    fn get_mode(&self) -> PyResult<HashSet<NodeGeometryCurveHandleSideItems>> {
+    pub fn get_mode(&self) -> PyResult<HashSet<NodeGeometryCurveHandleSideItems>> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: HashSet<NodeGeometryCurveHandleSideItems>) -> PyResult<()> {
+    pub fn set_mode(&self, v: HashSet<NodeGeometryCurveHandleSideItems>) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for LineStyleAlphaModifiers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLineStyleAlphaModifiers<'py> for LineStyleAlphaModifiers<'py> {}
 impl<'py> LineStyleAlphaModifiers<'py> {
-}
-pub trait IsLineStyleAlphaModifiers<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         type_: LinestyleAlphaModifierTypeItems,
@@ -63,7 +60,7 @@ pub trait IsLineStyleAlphaModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         modifier: &T0,
     ) -> PyResult<()>

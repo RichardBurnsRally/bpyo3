@@ -45,15 +45,12 @@ impl<'py> IntoPyObject<'py> for SceneHydra<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSceneHydra<'py> for SceneHydra<'py> {}
 impl<'py> SceneHydra<'py> {
-}
-pub trait IsSceneHydra<'py>: BpyStruct<'py> {
-    fn get_export_method(&self) -> PyResult<SceneHydraExportMethod> {
+    pub fn get_export_method(&self) -> PyResult<SceneHydraExportMethod> {
         let x = self.bound().getattr("export_method")?;
         x.extract()
     }
-    fn set_export_method(&self, v: SceneHydraExportMethod) -> PyResult<()> {
+    pub fn set_export_method(&self, v: SceneHydraExportMethod) -> PyResult<()> {
         self.bound().setattr("export_method", v)
     }
 }

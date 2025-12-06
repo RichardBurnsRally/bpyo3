@@ -45,19 +45,16 @@ impl<'py> IntoPyObject<'py> for MovieTrackingReconstruction<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingReconstruction<'py> for MovieTrackingReconstruction<'py> {}
 impl<'py> MovieTrackingReconstruction<'py> {
-}
-pub trait IsMovieTrackingReconstruction<'py>: BpyStruct<'py> {
-    fn get_is_valid(&self) -> PyResult<bool> {
+    pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
-    fn get_average_error(&self) -> PyResult<f32> {
+    pub fn get_average_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("average_error")?;
         x.extract()
     }
-    fn get_cameras(&self) -> PyResult<MovieTrackingReconstructedCameras<'py>> {
+    pub fn get_cameras(&self) -> PyResult<MovieTrackingReconstructedCameras<'py>> {
         let x = self.bound().getattr("cameras")?;
         x.extract()
     }

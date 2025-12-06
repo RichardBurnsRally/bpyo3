@@ -76,18 +76,15 @@ impl<'py> IntoPyObject<'py> for MeshSkinVertexLayer<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshSkinVertexLayer<'py> for MeshSkinVertexLayer<'py> {}
 impl<'py> MeshSkinVertexLayer<'py> {
-}
-pub trait IsMeshSkinVertexLayer<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshSkinVertex<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshSkinVertex<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for OperatorProperties<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsOperatorProperties<'py> for OperatorProperties<'py> {}
 impl<'py> OperatorProperties<'py> {
-}
-pub trait IsOperatorProperties<'py>: BpyStruct<'py> {
-    fn bl_system_properties_get(
+    pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
     ) -> PyResult<(Option<SomePropertyGroup<'py>>)>

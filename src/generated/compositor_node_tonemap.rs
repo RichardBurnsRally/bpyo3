@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeTonemap<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeTonemap<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeTonemap<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeTonemap<'py> {}
-impl<'py> IsCompositorNodeTonemap<'py> for CompositorNodeTonemap<'py> {}
 impl<'py> CompositorNodeTonemap<'py> {
-}
-pub trait IsCompositorNodeTonemap<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

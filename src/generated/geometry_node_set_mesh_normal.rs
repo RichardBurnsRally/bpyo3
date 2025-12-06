@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSetMeshNormal<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetMeshNormal<'py> {}
-impl<'py> IsGeometryNodeSetMeshNormal<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> GeometryNodeSetMeshNormal<'py> {
-}
-pub trait IsGeometryNodeSetMeshNormal<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeSetMeshNormalMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeSetMeshNormalMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeSetMeshNormalMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeSetMeshNormalMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_domain(&self) -> PyResult<AttributeDomainOnlyMeshNoEdgeItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainOnlyMeshNoEdgeItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainOnlyMeshNoEdgeItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainOnlyMeshNoEdgeItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

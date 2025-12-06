@@ -46,78 +46,75 @@ impl<'py> IntoPyObject<'py> for GeometryAttributeConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for GeometryAttributeConstraint<'py> {}
-impl<'py> IsGeometryAttributeConstraint<'py> for GeometryAttributeConstraint<'py> {}
 impl<'py> GeometryAttributeConstraint<'py> {
-}
-pub trait IsGeometryAttributeConstraint<'py>: IsConstraint<'py> {
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_attribute_name(&self) -> PyResult<String> {
+    pub fn get_attribute_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("attribute_name")?;
         x.extract()
     }
-    fn set_attribute_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_attribute_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("attribute_name", v)
     }
-    fn get_domain(&self) -> PyResult<GeometryAttributeConstraintDomain> {
+    pub fn get_domain(&self) -> PyResult<GeometryAttributeConstraintDomain> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: GeometryAttributeConstraintDomain) -> PyResult<()> {
+    pub fn set_domain(&self, v: GeometryAttributeConstraintDomain) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
-    fn get_apply_target_transform(&self) -> PyResult<bool> {
+    pub fn get_apply_target_transform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("apply_target_transform")?;
         x.extract()
     }
-    fn set_apply_target_transform(&self, v: bool) -> PyResult<()> {
+    pub fn set_apply_target_transform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("apply_target_transform", v)
     }
-    fn get_data_type(&self) -> PyResult<GeometryAttributeConstraintDataType> {
+    pub fn get_data_type(&self) -> PyResult<GeometryAttributeConstraintDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: GeometryAttributeConstraintDataType) -> PyResult<()> {
+    pub fn set_data_type(&self, v: GeometryAttributeConstraintDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
-    fn get_sample_index(&self) -> PyResult<i64> {
+    pub fn get_sample_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("sample_index")?;
         x.extract()
     }
-    fn set_sample_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_sample_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("sample_index", v)
     }
-    fn get_mix_loc(&self) -> PyResult<bool> {
+    pub fn get_mix_loc(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mix_loc")?;
         x.extract()
     }
-    fn set_mix_loc(&self, v: bool) -> PyResult<()> {
+    pub fn set_mix_loc(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mix_loc", v)
     }
-    fn get_mix_rot(&self) -> PyResult<bool> {
+    pub fn get_mix_rot(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mix_rot")?;
         x.extract()
     }
-    fn set_mix_rot(&self, v: bool) -> PyResult<()> {
+    pub fn set_mix_rot(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mix_rot", v)
     }
-    fn get_mix_scl(&self) -> PyResult<bool> {
+    pub fn get_mix_scl(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mix_scl")?;
         x.extract()
     }
-    fn set_mix_scl(&self, v: bool) -> PyResult<()> {
+    pub fn set_mix_scl(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mix_scl", v)
     }
-    fn get_mix_mode(&self) -> PyResult<GeometryAttributeConstraintMixMode> {
+    pub fn get_mix_mode(&self) -> PyResult<GeometryAttributeConstraintMixMode> {
         let x = self.bound().getattr("mix_mode")?;
         x.extract()
     }
-    fn set_mix_mode(&self, v: GeometryAttributeConstraintMixMode) -> PyResult<()> {
+    pub fn set_mix_mode(&self, v: GeometryAttributeConstraintMixMode) -> PyResult<()> {
         self.bound().setattr("mix_mode", v)
     }
 }

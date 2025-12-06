@@ -46,43 +46,40 @@ impl<'py> IntoPyObject<'py> for RBRFallbackMaterials<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRFallbackMaterials<'py> {}
-impl<'py> IsRBRFallbackMaterials<'py> for RBRFallbackMaterials<'py> {}
 impl<'py> RBRFallbackMaterials<'py> {
-}
-pub trait IsRBRFallbackMaterials<'py>: IsPropertyGroup<'py> {
-    fn get_dry_new(&self) -> PyResult<RBRMaterialId<'py>> {
+    pub fn get_dry_new(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("dry_new")?;
         x.extract()
     }
-    fn get_damp_new(&self) -> PyResult<RBRMaterialId<'py>> {
+    pub fn get_damp_new(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("damp_new")?;
         x.extract()
     }
-    fn get_wet_new(&self) -> PyResult<RBRMaterialId<'py>> {
+    pub fn get_wet_new(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("wet_new")?;
         x.extract()
     }
-    fn get_dry_normal(&self) -> PyResult<RBRMaterialId<'py>> {
+    pub fn get_dry_normal(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("dry_normal")?;
         x.extract()
     }
-    fn get_damp_normal(&self) -> PyResult<RBRMaterialId<'py>> {
+    pub fn get_damp_normal(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("damp_normal")?;
         x.extract()
     }
-    fn get_wet_normal(&self) -> PyResult<RBRMaterialId<'py>> {
+    pub fn get_wet_normal(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("wet_normal")?;
         x.extract()
     }
-    fn get_dry_worn(&self) -> PyResult<RBRMaterialId<'py>> {
+    pub fn get_dry_worn(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("dry_worn")?;
         x.extract()
     }
-    fn get_damp_worn(&self) -> PyResult<RBRMaterialId<'py>> {
+    pub fn get_damp_worn(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("damp_worn")?;
         x.extract()
     }
-    fn get_wet_worn(&self) -> PyResult<RBRMaterialId<'py>> {
+    pub fn get_wet_worn(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("wet_worn")?;
         x.extract()
     }

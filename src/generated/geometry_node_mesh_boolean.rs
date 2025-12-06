@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeMeshBoolean<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeMeshBoolean<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshBoolean<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshBoolean<'py> {}
-impl<'py> IsGeometryNodeMeshBoolean<'py> for GeometryNodeMeshBoolean<'py> {}
 impl<'py> GeometryNodeMeshBoolean<'py> {
-}
-pub trait IsGeometryNodeMeshBoolean<'py>: IsGeometryNode<'py> {
-    fn get_operation(&self) -> PyResult<GeometryNodeMeshBooleanOperation> {
+    pub fn get_operation(&self) -> PyResult<GeometryNodeMeshBooleanOperation> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
-    fn set_operation(&self, v: GeometryNodeMeshBooleanOperation) -> PyResult<()> {
+    pub fn set_operation(&self, v: GeometryNodeMeshBooleanOperation) -> PyResult<()> {
         self.bound().setattr("operation", v)
     }
-    fn get_solver(&self) -> PyResult<GeometryNodeMeshBooleanSolver> {
+    pub fn get_solver(&self) -> PyResult<GeometryNodeMeshBooleanSolver> {
         let x = self.bound().getattr("solver")?;
         x.extract()
     }
-    fn set_solver(&self, v: GeometryNodeMeshBooleanSolver) -> PyResult<()> {
+    pub fn set_solver(&self, v: GeometryNodeMeshBooleanSolver) -> PyResult<()> {
         self.bound().setattr("solver", v)
     }
 }

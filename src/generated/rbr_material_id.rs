@@ -97,15 +97,12 @@ impl<'py> IntoPyObject<'py> for RBRMaterialId<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRMaterialId<'py> {}
-impl<'py> IsRBRMaterialId<'py> for RBRMaterialId<'py> {}
 impl<'py> RBRMaterialId<'py> {
-}
-pub trait IsRBRMaterialId<'py>: IsPropertyGroup<'py> {
-    fn get_material_id(&self) -> PyResult<i64> {
+    pub fn get_material_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_id")?;
         x.extract()
     }
-    fn set_material_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_id", v)
     }
 }

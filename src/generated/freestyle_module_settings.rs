@@ -96,22 +96,19 @@ impl<'py> IntoPyObject<'py> for FreestyleModuleSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFreestyleModuleSettings<'py> for FreestyleModuleSettings<'py> {}
 impl<'py> FreestyleModuleSettings<'py> {
-}
-pub trait IsFreestyleModuleSettings<'py>: BpyStruct<'py> {
-    fn get_script(&self) -> PyResult<Option<Text<'py>>> {
+    pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("script")?;
         x.extract()
     }
-    fn set_script(&self, v: Option<&Text<'py>>) -> PyResult<()> {
+    pub fn set_script(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("script", v)
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
 }

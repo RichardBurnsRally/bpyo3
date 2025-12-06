@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeMeshIcoSphere<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeMeshIcoSphere<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshIcoSphere<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshIcoSphere<'py> {}
-impl<'py> IsGeometryNodeMeshIcoSphere<'py> for GeometryNodeMeshIcoSphere<'py> {}
 impl<'py> GeometryNodeMeshIcoSphere<'py> {
-}
-pub trait IsGeometryNodeMeshIcoSphere<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMeshIcoSphereInputNodeSocketFloatDistance {

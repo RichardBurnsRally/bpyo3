@@ -100,26 +100,23 @@ impl<'py> IntoPyObject<'py> for StripElement<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStripElement<'py> for StripElement<'py> {}
 impl<'py> StripElement<'py> {
-}
-pub trait IsStripElement<'py>: BpyStruct<'py> {
-    fn get_filename(&self) -> PyResult<String> {
+    pub fn get_filename(&self) -> PyResult<String> {
         let x = self.bound().getattr("filename")?;
         x.extract()
     }
-    fn set_filename(&self, v: &str) -> PyResult<()> {
+    pub fn set_filename(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filename", v)
     }
-    fn get_orig_width(&self) -> PyResult<i64> {
+    pub fn get_orig_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("orig_width")?;
         x.extract()
     }
-    fn get_orig_height(&self) -> PyResult<i64> {
+    pub fn get_orig_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("orig_height")?;
         x.extract()
     }
-    fn get_orig_fps(&self) -> PyResult<f32> {
+    pub fn get_orig_fps(&self) -> PyResult<f32> {
         let x = self.bound().getattr("orig_fps")?;
         x.extract()
     }

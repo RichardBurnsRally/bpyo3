@@ -46,11 +46,8 @@ impl<'py> IntoPyObject<'py> for CollisionModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for CollisionModifier<'py> {}
-impl<'py> IsCollisionModifier<'py> for CollisionModifier<'py> {}
 impl<'py> CollisionModifier<'py> {
-}
-pub trait IsCollisionModifier<'py>: IsModifier<'py> {
-    fn get_settings(&self) -> PyResult<CollisionSettings<'py>> {
+    pub fn get_settings(&self) -> PyResult<CollisionSettings<'py>> {
         let x = self.bound().getattr("settings")?;
         x.extract()
     }

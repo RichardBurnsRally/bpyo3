@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for FunctionNodeMatrixDeterminant<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeMatrixDeterminant<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeMatrixDeterminant<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeMatrixDeterminant<'py> {}
-impl<'py> IsFunctionNodeMatrixDeterminant<'py> for FunctionNodeMatrixDeterminant<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeMatrixDeterminant<'py> {}
 impl<'py> FunctionNodeMatrixDeterminant<'py> {
-}
-pub trait IsFunctionNodeMatrixDeterminant<'py>: IsFunctionNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeMatrixDeterminantInputNodeSocketMatrix {

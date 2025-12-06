@@ -45,208 +45,205 @@ impl<'py> IntoPyObject<'py> for FluidFlowSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFluidFlowSettings<'py> for FluidFlowSettings<'py> {}
 impl<'py> FluidFlowSettings<'py> {
-}
-pub trait IsFluidFlowSettings<'py>: BpyStruct<'py> {
-    fn get_density(&self) -> PyResult<f32> {
+    pub fn get_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("density")?;
         x.extract()
     }
-    fn set_density(&self, v: f32) -> PyResult<()> {
+    pub fn set_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("density", v)
     }
-    fn get_smoke_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_smoke_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("smoke_color")?;
         x.extract()
     }
-    fn set_smoke_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_smoke_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("smoke_color", v)
     }
-    fn get_fuel_amount(&self) -> PyResult<f32> {
+    pub fn get_fuel_amount(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fuel_amount")?;
         x.extract()
     }
-    fn set_fuel_amount(&self, v: f32) -> PyResult<()> {
+    pub fn set_fuel_amount(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fuel_amount", v)
     }
-    fn get_temperature(&self) -> PyResult<f32> {
+    pub fn get_temperature(&self) -> PyResult<f32> {
         let x = self.bound().getattr("temperature")?;
         x.extract()
     }
-    fn set_temperature(&self, v: f32) -> PyResult<()> {
+    pub fn set_temperature(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("temperature", v)
     }
-    fn get_particle_system(&self) -> PyResult<Option<ParticleSystem<'py>>> {
+    pub fn get_particle_system(&self) -> PyResult<Option<ParticleSystem<'py>>> {
         let x = self.bound().getattr("particle_system")?;
         x.extract()
     }
-    fn set_particle_system(&self, v: Option<&ParticleSystem<'py>>) -> PyResult<()> {
+    pub fn set_particle_system(&self, v: Option<&ParticleSystem<'py>>) -> PyResult<()> {
         self.bound().setattr("particle_system", v)
     }
-    fn get_flow_type(&self) -> PyResult<FluidFlowSettingsFlowType> {
+    pub fn get_flow_type(&self) -> PyResult<FluidFlowSettingsFlowType> {
         let x = self.bound().getattr("flow_type")?;
         x.extract()
     }
-    fn set_flow_type(&self, v: FluidFlowSettingsFlowType) -> PyResult<()> {
+    pub fn set_flow_type(&self, v: FluidFlowSettingsFlowType) -> PyResult<()> {
         self.bound().setattr("flow_type", v)
     }
-    fn get_flow_behavior(&self) -> PyResult<FluidFlowSettingsFlowBehavior> {
+    pub fn get_flow_behavior(&self) -> PyResult<FluidFlowSettingsFlowBehavior> {
         let x = self.bound().getattr("flow_behavior")?;
         x.extract()
     }
-    fn set_flow_behavior(&self, v: FluidFlowSettingsFlowBehavior) -> PyResult<()> {
+    pub fn set_flow_behavior(&self, v: FluidFlowSettingsFlowBehavior) -> PyResult<()> {
         self.bound().setattr("flow_behavior", v)
     }
-    fn get_flow_source(&self) -> PyResult<FluidFlowSettingsFlowSource> {
+    pub fn get_flow_source(&self) -> PyResult<FluidFlowSettingsFlowSource> {
         let x = self.bound().getattr("flow_source")?;
         x.extract()
     }
-    fn set_flow_source(&self, v: FluidFlowSettingsFlowSource) -> PyResult<()> {
+    pub fn set_flow_source(&self, v: FluidFlowSettingsFlowSource) -> PyResult<()> {
         self.bound().setattr("flow_source", v)
     }
-    fn get_use_absolute(&self) -> PyResult<bool> {
+    pub fn get_use_absolute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_absolute")?;
         x.extract()
     }
-    fn set_use_absolute(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_absolute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_absolute", v)
     }
-    fn get_use_initial_velocity(&self) -> PyResult<bool> {
+    pub fn get_use_initial_velocity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_initial_velocity")?;
         x.extract()
     }
-    fn set_use_initial_velocity(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_initial_velocity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_initial_velocity", v)
     }
-    fn get_velocity_factor(&self) -> PyResult<f32> {
+    pub fn get_velocity_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_factor")?;
         x.extract()
     }
-    fn set_velocity_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_velocity_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_factor", v)
     }
-    fn get_velocity_normal(&self) -> PyResult<f32> {
+    pub fn get_velocity_normal(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_normal")?;
         x.extract()
     }
-    fn set_velocity_normal(&self, v: f32) -> PyResult<()> {
+    pub fn set_velocity_normal(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_normal", v)
     }
-    fn get_velocity_random(&self) -> PyResult<f32> {
+    pub fn get_velocity_random(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_random")?;
         x.extract()
     }
-    fn set_velocity_random(&self, v: f32) -> PyResult<()> {
+    pub fn set_velocity_random(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_random", v)
     }
-    fn get_velocity_coord(&self) -> PyResult<[f32; 3]> {
+    pub fn get_velocity_coord(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("velocity_coord")?;
         x.extract()
     }
-    fn set_velocity_coord(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_velocity_coord(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("velocity_coord", v)
     }
-    fn get_volume_density(&self) -> PyResult<f32> {
+    pub fn get_volume_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volume_density")?;
         x.extract()
     }
-    fn set_volume_density(&self, v: f32) -> PyResult<()> {
+    pub fn set_volume_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volume_density", v)
     }
-    fn get_surface_distance(&self) -> PyResult<f32> {
+    pub fn get_surface_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("surface_distance")?;
         x.extract()
     }
-    fn set_surface_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_surface_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("surface_distance", v)
     }
-    fn get_use_plane_init(&self) -> PyResult<bool> {
+    pub fn get_use_plane_init(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_plane_init")?;
         x.extract()
     }
-    fn set_use_plane_init(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_plane_init(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_plane_init", v)
     }
-    fn get_particle_size(&self) -> PyResult<f32> {
+    pub fn get_particle_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("particle_size")?;
         x.extract()
     }
-    fn set_particle_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_particle_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("particle_size", v)
     }
-    fn get_use_particle_size(&self) -> PyResult<bool> {
+    pub fn get_use_particle_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_particle_size")?;
         x.extract()
     }
-    fn set_use_particle_size(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_particle_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_particle_size", v)
     }
-    fn get_use_inflow(&self) -> PyResult<bool> {
+    pub fn get_use_inflow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_inflow")?;
         x.extract()
     }
-    fn set_use_inflow(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_inflow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_inflow", v)
     }
-    fn get_subframes(&self) -> PyResult<i64> {
+    pub fn get_subframes(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subframes")?;
         x.extract()
     }
-    fn set_subframes(&self, v: i64) -> PyResult<()> {
+    pub fn set_subframes(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("subframes", v)
     }
-    fn get_density_vertex_group(&self) -> PyResult<String> {
+    pub fn get_density_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("density_vertex_group")?;
         x.extract()
     }
-    fn set_density_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_density_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("density_vertex_group", v)
     }
-    fn get_use_texture(&self) -> PyResult<bool> {
+    pub fn get_use_texture(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_texture")?;
         x.extract()
     }
-    fn set_use_texture(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_texture(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_texture", v)
     }
-    fn get_texture_map_type(&self) -> PyResult<FluidFlowSettingsTextureMapType> {
+    pub fn get_texture_map_type(&self) -> PyResult<FluidFlowSettingsTextureMapType> {
         let x = self.bound().getattr("texture_map_type")?;
         x.extract()
     }
-    fn set_texture_map_type(&self, v: FluidFlowSettingsTextureMapType) -> PyResult<()> {
+    pub fn set_texture_map_type(&self, v: FluidFlowSettingsTextureMapType) -> PyResult<()> {
         self.bound().setattr("texture_map_type", v)
     }
-    fn get_uv_layer(&self) -> PyResult<String> {
+    pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
-    fn set_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
-    fn get_noise_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_noise_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("noise_texture")?;
         x.extract()
     }
-    fn set_noise_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_noise_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("noise_texture", v)
     }
-    fn get_texture_size(&self) -> PyResult<f32> {
+    pub fn get_texture_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("texture_size")?;
         x.extract()
     }
-    fn set_texture_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_texture_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("texture_size", v)
     }
-    fn get_texture_offset(&self) -> PyResult<f32> {
+    pub fn get_texture_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("texture_offset")?;
         x.extract()
     }
-    fn set_texture_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_texture_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("texture_offset", v)
     }
 }

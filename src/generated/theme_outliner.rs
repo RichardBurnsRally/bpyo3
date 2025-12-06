@@ -45,61 +45,58 @@ impl<'py> IntoPyObject<'py> for ThemeOutliner<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeOutliner<'py> for ThemeOutliner<'py> {}
 impl<'py> ThemeOutliner<'py> {
-}
-pub trait IsThemeOutliner<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_match(&self) -> PyResult<[f32; 3]> {
+    pub fn get_match(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("match")?;
         x.extract()
     }
-    fn set_match(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_match(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("match", v)
     }
-    fn get_selected_highlight(&self) -> PyResult<[f32; 3]> {
+    pub fn get_selected_highlight(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("selected_highlight")?;
         x.extract()
     }
-    fn set_selected_highlight(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_selected_highlight(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("selected_highlight", v)
     }
-    fn get_active(&self) -> PyResult<[f32; 3]> {
+    pub fn get_active(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_active(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_selected_object(&self) -> PyResult<[f32; 3]> {
+    pub fn get_selected_object(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("selected_object")?;
         x.extract()
     }
-    fn set_selected_object(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_selected_object(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("selected_object", v)
     }
-    fn get_active_object(&self) -> PyResult<[f32; 3]> {
+    pub fn get_active_object(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("active_object")?;
         x.extract()
     }
-    fn set_active_object(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_active_object(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("active_object", v)
     }
-    fn get_edited_object(&self) -> PyResult<[f32; 4]> {
+    pub fn get_edited_object(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("edited_object")?;
         x.extract()
     }
-    fn set_edited_object(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_edited_object(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("edited_object", v)
     }
-    fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
+    pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("row_alternate")?;
         x.extract()
     }
-    fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("row_alternate", v)
     }
 }

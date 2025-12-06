@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for FModifierCycles<'py> {
     }
 }
 impl<'py> IsFModifier<'py> for FModifierCycles<'py> {}
-impl<'py> IsFModifierCycles<'py> for FModifierCycles<'py> {}
 impl<'py> FModifierCycles<'py> {
-}
-pub trait IsFModifierCycles<'py>: IsFModifier<'py> {
-    fn get_mode_before(&self) -> PyResult<FModifierCyclesModeBefore> {
+    pub fn get_mode_before(&self) -> PyResult<FModifierCyclesModeBefore> {
         let x = self.bound().getattr("mode_before")?;
         x.extract()
     }
-    fn set_mode_before(&self, v: FModifierCyclesModeBefore) -> PyResult<()> {
+    pub fn set_mode_before(&self, v: FModifierCyclesModeBefore) -> PyResult<()> {
         self.bound().setattr("mode_before", v)
     }
-    fn get_cycles_before(&self) -> PyResult<i64> {
+    pub fn get_cycles_before(&self) -> PyResult<i64> {
         let x = self.bound().getattr("cycles_before")?;
         x.extract()
     }
-    fn set_cycles_before(&self, v: i64) -> PyResult<()> {
+    pub fn set_cycles_before(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("cycles_before", v)
     }
-    fn get_mode_after(&self) -> PyResult<FModifierCyclesModeAfter> {
+    pub fn get_mode_after(&self) -> PyResult<FModifierCyclesModeAfter> {
         let x = self.bound().getattr("mode_after")?;
         x.extract()
     }
-    fn set_mode_after(&self, v: FModifierCyclesModeAfter) -> PyResult<()> {
+    pub fn set_mode_after(&self, v: FModifierCyclesModeAfter) -> PyResult<()> {
         self.bound().setattr("mode_after", v)
     }
-    fn get_cycles_after(&self) -> PyResult<i64> {
+    pub fn get_cycles_after(&self) -> PyResult<i64> {
         let x = self.bound().getattr("cycles_after")?;
         x.extract()
     }
-    fn set_cycles_after(&self, v: i64) -> PyResult<()> {
+    pub fn set_cycles_after(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("cycles_after", v)
     }
 }

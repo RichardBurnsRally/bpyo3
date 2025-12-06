@@ -124,43 +124,40 @@ impl<'py> IntoPyObject<'py> for GreasePencilTimeModifierSegment<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGreasePencilTimeModifierSegment<'py> for GreasePencilTimeModifierSegment<'py> {}
 impl<'py> GreasePencilTimeModifierSegment<'py> {
-}
-pub trait IsGreasePencilTimeModifierSegment<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_segment_start(&self) -> PyResult<i64> {
+    pub fn get_segment_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("segment_start")?;
         x.extract()
     }
-    fn set_segment_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_segment_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("segment_start", v)
     }
-    fn get_segment_end(&self) -> PyResult<i64> {
+    pub fn get_segment_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("segment_end")?;
         x.extract()
     }
-    fn set_segment_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_segment_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("segment_end", v)
     }
-    fn get_segment_repeat(&self) -> PyResult<i64> {
+    pub fn get_segment_repeat(&self) -> PyResult<i64> {
         let x = self.bound().getattr("segment_repeat")?;
         x.extract()
     }
-    fn set_segment_repeat(&self, v: i64) -> PyResult<()> {
+    pub fn set_segment_repeat(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("segment_repeat", v)
     }
-    fn get_segment_mode(&self) -> PyResult<GreasePencilTimeModifierSegmentSegmentMode> {
+    pub fn get_segment_mode(&self) -> PyResult<GreasePencilTimeModifierSegmentSegmentMode> {
         let x = self.bound().getattr("segment_mode")?;
         x.extract()
     }
-    fn set_segment_mode(&self, v: GreasePencilTimeModifierSegmentSegmentMode) -> PyResult<()> {
+    pub fn set_segment_mode(&self, v: GreasePencilTimeModifierSegmentSegmentMode) -> PyResult<()> {
         self.bound().setattr("segment_mode", v)
     }
 }

@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for MeshLoopTriangles<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshLoopTriangles<'py> for MeshLoopTriangles<'py> {}
 impl<'py> MeshLoopTriangles<'py> {
-}
-pub trait IsMeshLoopTriangles<'py>: BpyStruct<'py> {
 }

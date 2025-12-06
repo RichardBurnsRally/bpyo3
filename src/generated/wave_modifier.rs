@@ -46,187 +46,184 @@ impl<'py> IntoPyObject<'py> for WaveModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for WaveModifier<'py> {}
-impl<'py> IsWaveModifier<'py> for WaveModifier<'py> {}
 impl<'py> WaveModifier<'py> {
-}
-pub trait IsWaveModifier<'py>: IsModifier<'py> {
-    fn get_use_x(&self) -> PyResult<bool> {
+    pub fn get_use_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x")?;
         x.extract()
     }
-    fn set_use_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_x", v)
     }
-    fn get_use_y(&self) -> PyResult<bool> {
+    pub fn get_use_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_y")?;
         x.extract()
     }
-    fn set_use_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_y", v)
     }
-    fn get_use_cyclic(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
-    fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
-    fn get_use_normal(&self) -> PyResult<bool> {
+    pub fn get_use_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal")?;
         x.extract()
     }
-    fn set_use_normal(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal", v)
     }
-    fn get_use_normal_x(&self) -> PyResult<bool> {
+    pub fn get_use_normal_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal_x")?;
         x.extract()
     }
-    fn set_use_normal_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_normal_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal_x", v)
     }
-    fn get_use_normal_y(&self) -> PyResult<bool> {
+    pub fn get_use_normal_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal_y")?;
         x.extract()
     }
-    fn set_use_normal_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_normal_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal_y", v)
     }
-    fn get_use_normal_z(&self) -> PyResult<bool> {
+    pub fn get_use_normal_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal_z")?;
         x.extract()
     }
-    fn set_use_normal_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_normal_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal_z", v)
     }
-    fn get_time_offset(&self) -> PyResult<f32> {
+    pub fn get_time_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_offset")?;
         x.extract()
     }
-    fn set_time_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_time_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time_offset", v)
     }
-    fn get_lifetime(&self) -> PyResult<f32> {
+    pub fn get_lifetime(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lifetime")?;
         x.extract()
     }
-    fn set_lifetime(&self, v: f32) -> PyResult<()> {
+    pub fn set_lifetime(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lifetime", v)
     }
-    fn get_damping_time(&self) -> PyResult<f32> {
+    pub fn get_damping_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_time")?;
         x.extract()
     }
-    fn set_damping_time(&self, v: f32) -> PyResult<()> {
+    pub fn set_damping_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_time", v)
     }
-    fn get_falloff_radius(&self) -> PyResult<f32> {
+    pub fn get_falloff_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("falloff_radius")?;
         x.extract()
     }
-    fn set_falloff_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_falloff_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("falloff_radius", v)
     }
-    fn get_start_position_x(&self) -> PyResult<f32> {
+    pub fn get_start_position_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("start_position_x")?;
         x.extract()
     }
-    fn set_start_position_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_start_position_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("start_position_x", v)
     }
-    fn get_start_position_y(&self) -> PyResult<f32> {
+    pub fn get_start_position_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("start_position_y")?;
         x.extract()
     }
-    fn set_start_position_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_start_position_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("start_position_y", v)
     }
-    fn get_start_position_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_start_position_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("start_position_object")?;
         x.extract()
     }
-    fn set_start_position_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_start_position_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("start_position_object", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_speed(&self) -> PyResult<f32> {
+    pub fn get_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed")?;
         x.extract()
     }
-    fn set_speed(&self, v: f32) -> PyResult<()> {
+    pub fn set_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed", v)
     }
-    fn get_height(&self) -> PyResult<f32> {
+    pub fn get_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
-    fn set_height(&self, v: f32) -> PyResult<()> {
+    pub fn set_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("height", v)
     }
-    fn get_width(&self) -> PyResult<f32> {
+    pub fn get_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
-    fn set_width(&self, v: f32) -> PyResult<()> {
+    pub fn set_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("width", v)
     }
-    fn get_narrowness(&self) -> PyResult<f32> {
+    pub fn get_narrowness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("narrowness")?;
         x.extract()
     }
-    fn set_narrowness(&self, v: f32) -> PyResult<()> {
+    pub fn set_narrowness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("narrowness", v)
     }
-    fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("texture", v)
     }
-    fn get_texture_coords(&self) -> PyResult<WaveModifierTextureCoords> {
+    pub fn get_texture_coords(&self) -> PyResult<WaveModifierTextureCoords> {
         let x = self.bound().getattr("texture_coords")?;
         x.extract()
     }
-    fn set_texture_coords(&self, v: WaveModifierTextureCoords) -> PyResult<()> {
+    pub fn set_texture_coords(&self, v: WaveModifierTextureCoords) -> PyResult<()> {
         self.bound().setattr("texture_coords", v)
     }
-    fn get_uv_layer(&self) -> PyResult<String> {
+    pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
-    fn set_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
-    fn get_texture_coords_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_texture_coords_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("texture_coords_object")?;
         x.extract()
     }
-    fn set_texture_coords_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_texture_coords_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("texture_coords_object", v)
     }
-    fn get_texture_coords_bone(&self) -> PyResult<String> {
+    pub fn get_texture_coords_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("texture_coords_bone")?;
         x.extract()
     }
-    fn set_texture_coords_bone(&self, v: &str) -> PyResult<()> {
+    pub fn set_texture_coords_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("texture_coords_bone", v)
     }
 }

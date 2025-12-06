@@ -46,113 +46,110 @@ impl<'py> IntoPyObject<'py> for ScrewModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for ScrewModifier<'py> {}
-impl<'py> IsScrewModifier<'py> for ScrewModifier<'py> {}
 impl<'py> ScrewModifier<'py> {
-}
-pub trait IsScrewModifier<'py>: IsModifier<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_steps(&self) -> PyResult<i64> {
+    pub fn get_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("steps")?;
         x.extract()
     }
-    fn set_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("steps", v)
     }
-    fn get_render_steps(&self) -> PyResult<i64> {
+    pub fn get_render_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("render_steps")?;
         x.extract()
     }
-    fn set_render_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_render_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("render_steps", v)
     }
-    fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
-    fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
-    fn get_axis(&self) -> PyResult<AxisXyzItems> {
+    pub fn get_axis(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("axis")?;
         x.extract()
     }
-    fn set_axis(&self, v: AxisXyzItems) -> PyResult<()> {
+    pub fn set_axis(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("axis", v)
     }
-    fn get_angle(&self) -> PyResult<f32> {
+    pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
-    fn set_angle(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
-    fn get_screw_offset(&self) -> PyResult<f32> {
+    pub fn get_screw_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("screw_offset")?;
         x.extract()
     }
-    fn set_screw_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_screw_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("screw_offset", v)
     }
-    fn get_merge_threshold(&self) -> PyResult<f32> {
+    pub fn get_merge_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("merge_threshold")?;
         x.extract()
     }
-    fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("merge_threshold", v)
     }
-    fn get_use_normal_flip(&self) -> PyResult<bool> {
+    pub fn get_use_normal_flip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal_flip")?;
         x.extract()
     }
-    fn set_use_normal_flip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_normal_flip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal_flip", v)
     }
-    fn get_use_normal_calculate(&self) -> PyResult<bool> {
+    pub fn get_use_normal_calculate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal_calculate")?;
         x.extract()
     }
-    fn set_use_normal_calculate(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_normal_calculate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal_calculate", v)
     }
-    fn get_use_object_screw_offset(&self) -> PyResult<bool> {
+    pub fn get_use_object_screw_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_object_screw_offset")?;
         x.extract()
     }
-    fn set_use_object_screw_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_object_screw_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_object_screw_offset", v)
     }
-    fn get_use_merge_vertices(&self) -> PyResult<bool> {
+    pub fn get_use_merge_vertices(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_merge_vertices")?;
         x.extract()
     }
-    fn set_use_merge_vertices(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_merge_vertices(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_merge_vertices", v)
     }
-    fn get_use_smooth_shade(&self) -> PyResult<bool> {
+    pub fn get_use_smooth_shade(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth_shade")?;
         x.extract()
     }
-    fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth_shade", v)
     }
-    fn get_use_stretch_u(&self) -> PyResult<bool> {
+    pub fn get_use_stretch_u(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stretch_u")?;
         x.extract()
     }
-    fn set_use_stretch_u(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stretch_u(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stretch_u", v)
     }
-    fn get_use_stretch_v(&self) -> PyResult<bool> {
+    pub fn get_use_stretch_v(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stretch_v")?;
         x.extract()
     }
-    fn set_use_stretch_v(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_stretch_v(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stretch_v", v)
     }
 }

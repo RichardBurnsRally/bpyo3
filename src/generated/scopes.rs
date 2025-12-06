@@ -45,54 +45,51 @@ impl<'py> IntoPyObject<'py> for Scopes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsScopes<'py> for Scopes<'py> {}
 impl<'py> Scopes<'py> {
-}
-pub trait IsScopes<'py>: BpyStruct<'py> {
-    fn get_use_full_resolution(&self) -> PyResult<bool> {
+    pub fn get_use_full_resolution(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_full_resolution")?;
         x.extract()
     }
-    fn set_use_full_resolution(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_full_resolution(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_full_resolution", v)
     }
-    fn get_accuracy(&self) -> PyResult<f32> {
+    pub fn get_accuracy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("accuracy")?;
         x.extract()
     }
-    fn set_accuracy(&self, v: f32) -> PyResult<()> {
+    pub fn set_accuracy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("accuracy", v)
     }
-    fn get_histogram(&self) -> PyResult<Histogram<'py>> {
+    pub fn get_histogram(&self) -> PyResult<Histogram<'py>> {
         let x = self.bound().getattr("histogram")?;
         x.extract()
     }
-    fn get_waveform_mode(&self) -> PyResult<ScopesWaveformMode> {
+    pub fn get_waveform_mode(&self) -> PyResult<ScopesWaveformMode> {
         let x = self.bound().getattr("waveform_mode")?;
         x.extract()
     }
-    fn set_waveform_mode(&self, v: ScopesWaveformMode) -> PyResult<()> {
+    pub fn set_waveform_mode(&self, v: ScopesWaveformMode) -> PyResult<()> {
         self.bound().setattr("waveform_mode", v)
     }
-    fn get_waveform_alpha(&self) -> PyResult<f32> {
+    pub fn get_waveform_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("waveform_alpha")?;
         x.extract()
     }
-    fn set_waveform_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_waveform_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("waveform_alpha", v)
     }
-    fn get_vectorscope_mode(&self) -> PyResult<ScopesVectorscopeMode> {
+    pub fn get_vectorscope_mode(&self) -> PyResult<ScopesVectorscopeMode> {
         let x = self.bound().getattr("vectorscope_mode")?;
         x.extract()
     }
-    fn set_vectorscope_mode(&self, v: ScopesVectorscopeMode) -> PyResult<()> {
+    pub fn set_vectorscope_mode(&self, v: ScopesVectorscopeMode) -> PyResult<()> {
         self.bound().setattr("vectorscope_mode", v)
     }
-    fn get_vectorscope_alpha(&self) -> PyResult<f32> {
+    pub fn get_vectorscope_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vectorscope_alpha")?;
         x.extract()
     }
-    fn set_vectorscope_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_vectorscope_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vectorscope_alpha", v)
     }
 }

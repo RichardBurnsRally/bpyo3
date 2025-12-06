@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for CollectionObjects<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCollectionObjects<'py> for CollectionObjects<'py> {}
 impl<'py> CollectionObjects<'py> {
-}
-pub trait IsCollectionObjects<'py>: BpyStruct<'py> {
-    fn link(
+    pub fn link(
         &self,
         object: &Object<'py>,
     ) -> PyResult<()>
@@ -61,7 +58,7 @@ pub trait IsCollectionObjects<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("link", args, None)?;
         Ok(())
     }
-    fn unlink(
+    pub fn unlink(
         &self,
         object: &Object<'py>,
     ) -> PyResult<()>

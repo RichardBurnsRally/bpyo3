@@ -46,22 +46,19 @@ impl<'py> IntoPyObject<'py> for BoidRuleFight<'py> {
     }
 }
 impl<'py> IsBoidRule<'py> for BoidRuleFight<'py> {}
-impl<'py> IsBoidRuleFight<'py> for BoidRuleFight<'py> {}
 impl<'py> BoidRuleFight<'py> {
-}
-pub trait IsBoidRuleFight<'py>: IsBoidRule<'py> {
-    fn get_distance(&self) -> PyResult<f32> {
+    pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
-    fn set_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
-    fn get_flee_distance(&self) -> PyResult<f32> {
+    pub fn get_flee_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("flee_distance")?;
         x.extract()
     }
-    fn set_flee_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_flee_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("flee_distance", v)
     }
 }

@@ -46,92 +46,89 @@ impl<'py> IntoPyObject<'py> for LimitRotationConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for LimitRotationConstraint<'py> {}
-impl<'py> IsLimitRotationConstraint<'py> for LimitRotationConstraint<'py> {}
 impl<'py> LimitRotationConstraint<'py> {
-}
-pub trait IsLimitRotationConstraint<'py>: IsConstraint<'py> {
-    fn get_use_limit_x(&self) -> PyResult<bool> {
+    pub fn get_use_limit_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_limit_x")?;
         x.extract()
     }
-    fn set_use_limit_x(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_limit_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_limit_x", v)
     }
-    fn get_use_limit_y(&self) -> PyResult<bool> {
+    pub fn get_use_limit_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_limit_y")?;
         x.extract()
     }
-    fn set_use_limit_y(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_limit_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_limit_y", v)
     }
-    fn get_use_limit_z(&self) -> PyResult<bool> {
+    pub fn get_use_limit_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_limit_z")?;
         x.extract()
     }
-    fn set_use_limit_z(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_limit_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_limit_z", v)
     }
-    fn get_min_x(&self) -> PyResult<f32> {
+    pub fn get_min_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_x")?;
         x.extract()
     }
-    fn set_min_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_min_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min_x", v)
     }
-    fn get_min_y(&self) -> PyResult<f32> {
+    pub fn get_min_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_y")?;
         x.extract()
     }
-    fn set_min_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_min_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min_y", v)
     }
-    fn get_min_z(&self) -> PyResult<f32> {
+    pub fn get_min_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_z")?;
         x.extract()
     }
-    fn set_min_z(&self, v: f32) -> PyResult<()> {
+    pub fn set_min_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min_z", v)
     }
-    fn get_max_x(&self) -> PyResult<f32> {
+    pub fn get_max_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_x")?;
         x.extract()
     }
-    fn set_max_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_max_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_x", v)
     }
-    fn get_max_y(&self) -> PyResult<f32> {
+    pub fn get_max_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_y")?;
         x.extract()
     }
-    fn set_max_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_max_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_y", v)
     }
-    fn get_max_z(&self) -> PyResult<f32> {
+    pub fn get_max_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_z")?;
         x.extract()
     }
-    fn set_max_z(&self, v: f32) -> PyResult<()> {
+    pub fn set_max_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_z", v)
     }
-    fn get_euler_order(&self) -> PyResult<LimitRotationConstraintEulerOrder> {
+    pub fn get_euler_order(&self) -> PyResult<LimitRotationConstraintEulerOrder> {
         let x = self.bound().getattr("euler_order")?;
         x.extract()
     }
-    fn set_euler_order(&self, v: LimitRotationConstraintEulerOrder) -> PyResult<()> {
+    pub fn set_euler_order(&self, v: LimitRotationConstraintEulerOrder) -> PyResult<()> {
         self.bound().setattr("euler_order", v)
     }
-    fn get_use_transform_limit(&self) -> PyResult<bool> {
+    pub fn get_use_transform_limit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform_limit")?;
         x.extract()
     }
-    fn set_use_transform_limit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transform_limit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform_limit", v)
     }
-    fn get_use_legacy_behavior(&self) -> PyResult<bool> {
+    pub fn get_use_legacy_behavior(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_legacy_behavior")?;
         x.extract()
     }
-    fn set_use_legacy_behavior(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_legacy_behavior(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_legacy_behavior", v)
     }
 }

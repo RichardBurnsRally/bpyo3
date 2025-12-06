@@ -47,8 +47,5 @@ impl<'py> IntoPyObject<'py> for NodeJoinBundle<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeJoinBundle<'py> {}
 impl<'py> IsNode<'py> for NodeJoinBundle<'py> {}
-impl<'py> IsNodeJoinBundle<'py> for NodeJoinBundle<'py> {}
 impl<'py> NodeJoinBundle<'py> {
-}
-pub trait IsNodeJoinBundle<'py>: IsNodeInternal<'py> {
 }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for NodeClosureInputItems<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNodeClosureInputItems<'py> for NodeClosureInputItems<'py> {}
 impl<'py> NodeClosureInputItems<'py> {
-}
-pub trait IsNodeClosureInputItems<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
@@ -63,7 +60,7 @@ pub trait IsNodeClosureInputItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         item: &NodeClosureInputItem<'py>,
     ) -> PyResult<()>
@@ -75,7 +72,7 @@ pub trait IsNodeClosureInputItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {
@@ -85,7 +82,7 @@ pub trait IsNodeClosureInputItems<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn move_(
+    pub fn move_(
         &self,
         from_index: i64,
         to_index: i64,

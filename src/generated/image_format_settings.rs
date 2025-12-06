@@ -45,167 +45,164 @@ impl<'py> IntoPyObject<'py> for ImageFormatSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsImageFormatSettings<'py> for ImageFormatSettings<'py> {}
 impl<'py> ImageFormatSettings<'py> {
-}
-pub trait IsImageFormatSettings<'py>: BpyStruct<'py> {
-    fn get_media_type(&self) -> PyResult<ImageFormatSettingsMediaType> {
+    pub fn get_media_type(&self) -> PyResult<ImageFormatSettingsMediaType> {
         let x = self.bound().getattr("media_type")?;
         x.extract()
     }
-    fn set_media_type(&self, v: ImageFormatSettingsMediaType) -> PyResult<()> {
+    pub fn set_media_type(&self, v: ImageFormatSettingsMediaType) -> PyResult<()> {
         self.bound().setattr("media_type", v)
     }
-    fn get_file_format(&self) -> PyResult<ImageTypeAllItems> {
+    pub fn get_file_format(&self) -> PyResult<ImageTypeAllItems> {
         let x = self.bound().getattr("file_format")?;
         x.extract()
     }
-    fn set_file_format(&self, v: ImageTypeAllItems) -> PyResult<()> {
+    pub fn set_file_format(&self, v: ImageTypeAllItems) -> PyResult<()> {
         self.bound().setattr("file_format", v)
     }
-    fn get_color_mode(&self) -> PyResult<ImageColorModeItems> {
+    pub fn get_color_mode(&self) -> PyResult<ImageColorModeItems> {
         let x = self.bound().getattr("color_mode")?;
         x.extract()
     }
-    fn set_color_mode(&self, v: ImageColorModeItems) -> PyResult<()> {
+    pub fn set_color_mode(&self, v: ImageColorModeItems) -> PyResult<()> {
         self.bound().setattr("color_mode", v)
     }
-    fn get_color_depth(&self) -> PyResult<ImageColorDepthItems> {
+    pub fn get_color_depth(&self) -> PyResult<ImageColorDepthItems> {
         let x = self.bound().getattr("color_depth")?;
         x.extract()
     }
-    fn set_color_depth(&self, v: ImageColorDepthItems) -> PyResult<()> {
+    pub fn set_color_depth(&self, v: ImageColorDepthItems) -> PyResult<()> {
         self.bound().setattr("color_depth", v)
     }
-    fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
-    fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
-    fn get_compression(&self) -> PyResult<i64> {
+    pub fn get_compression(&self) -> PyResult<i64> {
         let x = self.bound().getattr("compression")?;
         x.extract()
     }
-    fn set_compression(&self, v: i64) -> PyResult<()> {
+    pub fn set_compression(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("compression", v)
     }
-    fn get_use_preview(&self) -> PyResult<bool> {
+    pub fn get_use_preview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_preview")?;
         x.extract()
     }
-    fn set_use_preview(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_preview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_preview", v)
     }
-    fn get_exr_codec(&self) -> PyResult<ExrCodecItems> {
+    pub fn get_exr_codec(&self) -> PyResult<ExrCodecItems> {
         let x = self.bound().getattr("exr_codec")?;
         x.extract()
     }
-    fn set_exr_codec(&self, v: ExrCodecItems) -> PyResult<()> {
+    pub fn set_exr_codec(&self, v: ExrCodecItems) -> PyResult<()> {
         self.bound().setattr("exr_codec", v)
     }
-    fn get_use_exr_interleave(&self) -> PyResult<bool> {
+    pub fn get_use_exr_interleave(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_exr_interleave")?;
         x.extract()
     }
-    fn set_use_exr_interleave(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_exr_interleave(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_exr_interleave", v)
     }
-    fn get_use_jpeg2k_ycc(&self) -> PyResult<bool> {
+    pub fn get_use_jpeg2k_ycc(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_jpeg2k_ycc")?;
         x.extract()
     }
-    fn set_use_jpeg2k_ycc(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_jpeg2k_ycc(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_jpeg2k_ycc", v)
     }
-    fn get_use_jpeg2k_cinema_preset(&self) -> PyResult<bool> {
+    pub fn get_use_jpeg2k_cinema_preset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_jpeg2k_cinema_preset")?;
         x.extract()
     }
-    fn set_use_jpeg2k_cinema_preset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_jpeg2k_cinema_preset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_jpeg2k_cinema_preset", v)
     }
-    fn get_use_jpeg2k_cinema_48(&self) -> PyResult<bool> {
+    pub fn get_use_jpeg2k_cinema_48(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_jpeg2k_cinema_48")?;
         x.extract()
     }
-    fn set_use_jpeg2k_cinema_48(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_jpeg2k_cinema_48(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_jpeg2k_cinema_48", v)
     }
-    fn get_jpeg2k_codec(&self) -> PyResult<ImageFormatSettingsJpeg2KCodec> {
+    pub fn get_jpeg2k_codec(&self) -> PyResult<ImageFormatSettingsJpeg2KCodec> {
         let x = self.bound().getattr("jpeg2k_codec")?;
         x.extract()
     }
-    fn set_jpeg2k_codec(&self, v: ImageFormatSettingsJpeg2KCodec) -> PyResult<()> {
+    pub fn set_jpeg2k_codec(&self, v: ImageFormatSettingsJpeg2KCodec) -> PyResult<()> {
         self.bound().setattr("jpeg2k_codec", v)
     }
-    fn get_tiff_codec(&self) -> PyResult<ImageFormatSettingsTiffCodec> {
+    pub fn get_tiff_codec(&self) -> PyResult<ImageFormatSettingsTiffCodec> {
         let x = self.bound().getattr("tiff_codec")?;
         x.extract()
     }
-    fn set_tiff_codec(&self, v: ImageFormatSettingsTiffCodec) -> PyResult<()> {
+    pub fn set_tiff_codec(&self, v: ImageFormatSettingsTiffCodec) -> PyResult<()> {
         self.bound().setattr("tiff_codec", v)
     }
-    fn get_use_cineon_log(&self) -> PyResult<bool> {
+    pub fn get_use_cineon_log(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cineon_log")?;
         x.extract()
     }
-    fn set_use_cineon_log(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cineon_log(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cineon_log", v)
     }
-    fn get_cineon_black(&self) -> PyResult<i64> {
+    pub fn get_cineon_black(&self) -> PyResult<i64> {
         let x = self.bound().getattr("cineon_black")?;
         x.extract()
     }
-    fn set_cineon_black(&self, v: i64) -> PyResult<()> {
+    pub fn set_cineon_black(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("cineon_black", v)
     }
-    fn get_cineon_white(&self) -> PyResult<i64> {
+    pub fn get_cineon_white(&self) -> PyResult<i64> {
         let x = self.bound().getattr("cineon_white")?;
         x.extract()
     }
-    fn set_cineon_white(&self, v: i64) -> PyResult<()> {
+    pub fn set_cineon_white(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("cineon_white", v)
     }
-    fn get_cineon_gamma(&self) -> PyResult<f32> {
+    pub fn get_cineon_gamma(&self) -> PyResult<f32> {
         let x = self.bound().getattr("cineon_gamma")?;
         x.extract()
     }
-    fn set_cineon_gamma(&self, v: f32) -> PyResult<()> {
+    pub fn set_cineon_gamma(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("cineon_gamma", v)
     }
-    fn get_views_format(&self) -> PyResult<ViewsFormatMultiviewItems> {
+    pub fn get_views_format(&self) -> PyResult<ViewsFormatMultiviewItems> {
         let x = self.bound().getattr("views_format")?;
         x.extract()
     }
-    fn set_views_format(&self, v: ViewsFormatMultiviewItems) -> PyResult<()> {
+    pub fn set_views_format(&self, v: ViewsFormatMultiviewItems) -> PyResult<()> {
         self.bound().setattr("views_format", v)
     }
-    fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
+    pub fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
         let x = self.bound().getattr("stereo_3d_format")?;
         x.extract()
     }
-    fn get_color_management(&self) -> PyResult<ImageFormatSettingsColorManagement> {
+    pub fn get_color_management(&self) -> PyResult<ImageFormatSettingsColorManagement> {
         let x = self.bound().getattr("color_management")?;
         x.extract()
     }
-    fn set_color_management(&self, v: ImageFormatSettingsColorManagement) -> PyResult<()> {
+    pub fn set_color_management(&self, v: ImageFormatSettingsColorManagement) -> PyResult<()> {
         self.bound().setattr("color_management", v)
     }
-    fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
+    pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
         let x = self.bound().getattr("view_settings")?;
         x.extract()
     }
-    fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
+    pub fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
         let x = self.bound().getattr("display_settings")?;
         x.extract()
     }
-    fn get_linear_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
+    pub fn get_linear_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
         let x = self.bound().getattr("linear_colorspace_settings")?;
         x.extract()
     }
-    fn get_has_linear_colorspace(&self) -> PyResult<bool> {
+    pub fn get_has_linear_colorspace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_linear_colorspace")?;
         x.extract()
     }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataTexts<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataTexts<'py> for BlendDataTexts<'py> {}
 impl<'py> BlendDataTexts<'py> {
-}
-pub trait IsBlendDataTexts<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(Text<'py>)>
@@ -61,7 +58,7 @@ pub trait IsBlendDataTexts<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         text: &Text<'py>,
         do_unlink: Option<bool>,
@@ -86,7 +83,7 @@ pub trait IsBlendDataTexts<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn load(
+    pub fn load(
         &self,
         filepath: &str,
         internal: Option<bool>,
@@ -103,7 +100,7 @@ pub trait IsBlendDataTexts<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("load", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

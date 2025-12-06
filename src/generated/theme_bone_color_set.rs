@@ -144,36 +144,33 @@ impl<'py> IntoPyObject<'py> for ThemeBoneColorSet<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeBoneColorSet<'py> for ThemeBoneColorSet<'py> {}
 impl<'py> ThemeBoneColorSet<'py> {
-}
-pub trait IsThemeBoneColorSet<'py>: BpyStruct<'py> {
-    fn get_normal(&self) -> PyResult<[f32; 3]> {
+    pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
-    fn set_normal(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_normal(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("normal", v)
     }
-    fn get_select(&self) -> PyResult<[f32; 3]> {
+    pub fn get_select(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_active(&self) -> PyResult<[f32; 3]> {
+    pub fn get_active(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_active(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_show_colored_constraints(&self) -> PyResult<bool> {
+    pub fn get_show_colored_constraints(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_colored_constraints")?;
         x.extract()
     }
-    fn set_show_colored_constraints(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_colored_constraints(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_colored_constraints", v)
     }
 }

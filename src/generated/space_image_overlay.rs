@@ -45,43 +45,40 @@ impl<'py> IntoPyObject<'py> for SpaceImageOverlay<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpaceImageOverlay<'py> for SpaceImageOverlay<'py> {}
 impl<'py> SpaceImageOverlay<'py> {
-}
-pub trait IsSpaceImageOverlay<'py>: BpyStruct<'py> {
-    fn get_show_overlays(&self) -> PyResult<bool> {
+    pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()
     }
-    fn set_show_overlays(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_overlays", v)
     }
-    fn get_show_grid_background(&self) -> PyResult<bool> {
+    pub fn get_show_grid_background(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_grid_background")?;
         x.extract()
     }
-    fn set_show_grid_background(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_grid_background(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_grid_background", v)
     }
-    fn get_show_render_size(&self) -> PyResult<bool> {
+    pub fn get_show_render_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_render_size")?;
         x.extract()
     }
-    fn set_show_render_size(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_render_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_render_size", v)
     }
-    fn get_show_text_info(&self) -> PyResult<bool> {
+    pub fn get_show_text_info(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_text_info")?;
         x.extract()
     }
-    fn set_show_text_info(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_text_info(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_text_info", v)
     }
-    fn get_passepartout_alpha(&self) -> PyResult<f32> {
+    pub fn get_passepartout_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("passepartout_alpha")?;
         x.extract()
     }
-    fn set_passepartout_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_passepartout_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("passepartout_alpha", v)
     }
 }

@@ -48,29 +48,26 @@ impl<'py> IntoPyObject<'py> for ShaderNodeMapRange<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMapRange<'py> {}
-impl<'py> IsShaderNodeMapRange<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> ShaderNodeMapRange<'py> {
-}
-pub trait IsShaderNodeMapRange<'py>: IsShaderNode<'py> {
-    fn get_clamp(&self) -> PyResult<bool> {
+    pub fn get_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp")?;
         x.extract()
     }
-    fn set_clamp(&self, v: bool) -> PyResult<()> {
+    pub fn set_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("clamp", v)
     }
-    fn get_interpolation_type(&self) -> PyResult<NodeMapRangeItems> {
+    pub fn get_interpolation_type(&self) -> PyResult<NodeMapRangeItems> {
         let x = self.bound().getattr("interpolation_type")?;
         x.extract()
     }
-    fn set_interpolation_type(&self, v: NodeMapRangeItems) -> PyResult<()> {
+    pub fn set_interpolation_type(&self, v: NodeMapRangeItems) -> PyResult<()> {
         self.bound().setattr("interpolation_type", v)
     }
-    fn get_data_type(&self) -> PyResult<ShaderNodeMapRangeDataType> {
+    pub fn get_data_type(&self) -> PyResult<ShaderNodeMapRangeDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: ShaderNodeMapRangeDataType) -> PyResult<()> {
+    pub fn set_data_type(&self, v: ShaderNodeMapRangeDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
 }

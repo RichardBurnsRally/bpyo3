@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeMeshLine<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeMeshLine<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshLine<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshLine<'py> {}
-impl<'py> IsGeometryNodeMeshLine<'py> for GeometryNodeMeshLine<'py> {}
 impl<'py> GeometryNodeMeshLine<'py> {
-}
-pub trait IsGeometryNodeMeshLine<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeMeshLineMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeMeshLineMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeMeshLineMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeMeshLineMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_count_mode(&self) -> PyResult<GeometryNodeMeshLineCountMode> {
+    pub fn get_count_mode(&self) -> PyResult<GeometryNodeMeshLineCountMode> {
         let x = self.bound().getattr("count_mode")?;
         x.extract()
     }
-    fn set_count_mode(&self, v: GeometryNodeMeshLineCountMode) -> PyResult<()> {
+    pub fn set_count_mode(&self, v: GeometryNodeMeshLineCountMode) -> PyResult<()> {
         self.bound().setattr("count_mode", v)
     }
 }

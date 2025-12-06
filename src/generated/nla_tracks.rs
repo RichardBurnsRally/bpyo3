@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for NlaTracks<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNlaTracks<'py> for NlaTracks<'py> {}
 impl<'py> NlaTracks<'py> {
-}
-pub trait IsNlaTracks<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<NlaTrack<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<NlaTrack<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&NlaTrack<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&NlaTrack<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         prev: Option<&NlaTrack<'py>>,
     ) -> PyResult<(NlaTrack<'py>)>
@@ -71,7 +68,7 @@ pub trait IsNlaTracks<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         track: &NlaTrack<'py>,
     ) -> PyResult<()>

@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeVectorRotate<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeVectorRotate<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVectorRotate<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorRotate<'py> {}
-impl<'py> IsShaderNodeVectorRotate<'py> for ShaderNodeVectorRotate<'py> {}
 impl<'py> ShaderNodeVectorRotate<'py> {
-}
-pub trait IsShaderNodeVectorRotate<'py>: IsShaderNode<'py> {
-    fn get_rotation_type(&self) -> PyResult<ShaderNodeVectorRotateRotationType> {
+    pub fn get_rotation_type(&self) -> PyResult<ShaderNodeVectorRotateRotationType> {
         let x = self.bound().getattr("rotation_type")?;
         x.extract()
     }
-    fn set_rotation_type(&self, v: ShaderNodeVectorRotateRotationType) -> PyResult<()> {
+    pub fn set_rotation_type(&self, v: ShaderNodeVectorRotateRotationType) -> PyResult<()> {
         self.bound().setattr("rotation_type", v)
     }
-    fn get_invert(&self) -> PyResult<bool> {
+    pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
-    fn set_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
 }

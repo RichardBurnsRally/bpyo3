@@ -45,117 +45,114 @@ impl<'py> IntoPyObject<'py> for ThemeNLAEditor<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeNLAEditor<'py> for ThemeNLAEditor<'py> {}
 impl<'py> ThemeNLAEditor<'py> {
-}
-pub trait IsThemeNLAEditor<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_grid(&self) -> PyResult<[f32; 3]> {
+    pub fn get_grid(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("grid")?;
         x.extract()
     }
-    fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("grid", v)
     }
-    fn get_active_action(&self) -> PyResult<[f32; 4]> {
+    pub fn get_active_action(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("active_action")?;
         x.extract()
     }
-    fn set_active_action(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_active_action(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("active_action", v)
     }
-    fn get_active_action_unset(&self) -> PyResult<[f32; 4]> {
+    pub fn get_active_action_unset(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("active_action_unset")?;
         x.extract()
     }
-    fn set_active_action_unset(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_active_action_unset(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("active_action_unset", v)
     }
-    fn get_strips(&self) -> PyResult<[f32; 3]> {
+    pub fn get_strips(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("strips")?;
         x.extract()
     }
-    fn set_strips(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_strips(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("strips", v)
     }
-    fn get_strips_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_strips_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("strips_selected")?;
         x.extract()
     }
-    fn set_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("strips_selected", v)
     }
-    fn get_transition_strips(&self) -> PyResult<[f32; 3]> {
+    pub fn get_transition_strips(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("transition_strips")?;
         x.extract()
     }
-    fn set_transition_strips(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_transition_strips(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("transition_strips", v)
     }
-    fn get_transition_strips_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_transition_strips_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("transition_strips_selected")?;
         x.extract()
     }
-    fn set_transition_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_transition_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("transition_strips_selected", v)
     }
-    fn get_meta_strips(&self) -> PyResult<[f32; 3]> {
+    pub fn get_meta_strips(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("meta_strips")?;
         x.extract()
     }
-    fn set_meta_strips(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_meta_strips(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("meta_strips", v)
     }
-    fn get_meta_strips_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_meta_strips_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("meta_strips_selected")?;
         x.extract()
     }
-    fn set_meta_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_meta_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("meta_strips_selected", v)
     }
-    fn get_sound_strips(&self) -> PyResult<[f32; 3]> {
+    pub fn get_sound_strips(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("sound_strips")?;
         x.extract()
     }
-    fn set_sound_strips(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_sound_strips(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("sound_strips", v)
     }
-    fn get_sound_strips_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_sound_strips_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("sound_strips_selected")?;
         x.extract()
     }
-    fn set_sound_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_sound_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("sound_strips_selected", v)
     }
-    fn get_tweak(&self) -> PyResult<[f32; 3]> {
+    pub fn get_tweak(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("tweak")?;
         x.extract()
     }
-    fn set_tweak(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_tweak(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("tweak", v)
     }
-    fn get_tweak_duplicate(&self) -> PyResult<[f32; 3]> {
+    pub fn get_tweak_duplicate(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("tweak_duplicate")?;
         x.extract()
     }
-    fn set_tweak_duplicate(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_tweak_duplicate(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("tweak_duplicate", v)
     }
-    fn get_keyframe_border(&self) -> PyResult<[f32; 4]> {
+    pub fn get_keyframe_border(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border")?;
         x.extract()
     }
-    fn set_keyframe_border(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_keyframe_border(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border", v)
     }
-    fn get_keyframe_border_selected(&self) -> PyResult<[f32; 4]> {
+    pub fn get_keyframe_border_selected(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border_selected")?;
         x.extract()
     }
-    fn set_keyframe_border_selected(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_keyframe_border_selected(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border_selected", v)
     }
 }

@@ -47,22 +47,19 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketTexture<'py> {
 }
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketTexture<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketTexture<'py> {}
-impl<'py> IsNodeTreeInterfaceSocketTexture<'py> for NodeTreeInterfaceSocketTexture<'py> {}
 impl<'py> NodeTreeInterfaceSocketTexture<'py> {
-}
-pub trait IsNodeTreeInterfaceSocketTexture<'py>: IsNodeTreeInterfaceSocket<'py> {
-    fn get_default_value(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_default_value(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("default_value", v)
     }
-    fn draw(
+    pub fn draw(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
@@ -76,7 +73,7 @@ pub trait IsNodeTreeInterfaceSocketTexture<'py>: IsNodeTreeInterfaceSocket<'py> 
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn init_socket<T0, T1>(
+    pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,
@@ -97,7 +94,7 @@ pub trait IsNodeTreeInterfaceSocketTexture<'py>: IsNodeTreeInterfaceSocket<'py> 
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
-    fn from_socket<T0, T1>(
+    pub fn from_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,

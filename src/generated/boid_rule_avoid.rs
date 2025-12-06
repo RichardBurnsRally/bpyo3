@@ -46,29 +46,26 @@ impl<'py> IntoPyObject<'py> for BoidRuleAvoid<'py> {
     }
 }
 impl<'py> IsBoidRule<'py> for BoidRuleAvoid<'py> {}
-impl<'py> IsBoidRuleAvoid<'py> for BoidRuleAvoid<'py> {}
 impl<'py> BoidRuleAvoid<'py> {
-}
-pub trait IsBoidRuleAvoid<'py>: IsBoidRule<'py> {
-    fn get_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
-    fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    fn get_use_predict(&self) -> PyResult<bool> {
+    pub fn get_use_predict(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_predict")?;
         x.extract()
     }
-    fn set_use_predict(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_predict(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_predict", v)
     }
-    fn get_fear_factor(&self) -> PyResult<f32> {
+    pub fn get_fear_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fear_factor")?;
         x.extract()
     }
-    fn set_fear_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_fear_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fear_factor", v)
     }
 }

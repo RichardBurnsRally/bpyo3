@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for GizmoProperties<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsGizmoProperties<'py> for GizmoProperties<'py> {}
 impl<'py> GizmoProperties<'py> {
-}
-pub trait IsGizmoProperties<'py>: BpyStruct<'py> {
-    fn bl_system_properties_get(
+    pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
     ) -> PyResult<(Option<SomePropertyGroup<'py>>)>

@@ -48,50 +48,47 @@ impl<'py> IntoPyObject<'py> for ShaderNodeScript<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeScript<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeScript<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeScript<'py> {}
-impl<'py> IsShaderNodeScript<'py> for ShaderNodeScript<'py> {}
 impl<'py> ShaderNodeScript<'py> {
-}
-pub trait IsShaderNodeScript<'py>: IsShaderNode<'py> {
-    fn get_script(&self) -> PyResult<Option<Text<'py>>> {
+    pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("script")?;
         x.extract()
     }
-    fn set_script(&self, v: Option<&Text<'py>>) -> PyResult<()> {
+    pub fn set_script(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("script", v)
     }
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_mode(&self) -> PyResult<ShaderNodeScriptMode> {
+    pub fn get_mode(&self) -> PyResult<ShaderNodeScriptMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: ShaderNodeScriptMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: ShaderNodeScriptMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_use_auto_update(&self) -> PyResult<bool> {
+    pub fn get_use_auto_update(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_update")?;
         x.extract()
     }
-    fn set_use_auto_update(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_update(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_update", v)
     }
-    fn get_bytecode(&self) -> PyResult<String> {
+    pub fn get_bytecode(&self) -> PyResult<String> {
         let x = self.bound().getattr("bytecode")?;
         x.extract()
     }
-    fn set_bytecode(&self, v: &str) -> PyResult<()> {
+    pub fn set_bytecode(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bytecode", v)
     }
-    fn get_bytecode_hash(&self) -> PyResult<String> {
+    pub fn get_bytecode_hash(&self) -> PyResult<String> {
         let x = self.bound().getattr("bytecode_hash")?;
         x.extract()
     }
-    fn set_bytecode_hash(&self, v: &str) -> PyResult<()> {
+    pub fn set_bytecode_hash(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bytecode_hash", v)
     }
 }

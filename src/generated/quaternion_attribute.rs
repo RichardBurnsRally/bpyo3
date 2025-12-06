@@ -46,11 +46,8 @@ impl<'py> IntoPyObject<'py> for QuaternionAttribute<'py> {
     }
 }
 impl<'py> IsAttribute<'py> for QuaternionAttribute<'py> {}
-impl<'py> IsQuaternionAttribute<'py> for QuaternionAttribute<'py> {}
 impl<'py> QuaternionAttribute<'py> {
-}
-pub trait IsQuaternionAttribute<'py>: IsAttribute<'py> {
-    fn get_data(&self) -> PyResult<BpyPropCollection<'py, QuaternionAttributeValue<'py>>> {
+    pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, QuaternionAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }

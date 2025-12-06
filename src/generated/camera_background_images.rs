@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for CameraBackgroundImages<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCameraBackgroundImages<'py> for CameraBackgroundImages<'py> {}
 impl<'py> CameraBackgroundImages<'py> {
-}
-pub trait IsCameraBackgroundImages<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
     ) -> PyResult<(CameraBackgroundImage<'py>)>
     {
@@ -59,7 +56,7 @@ pub trait IsCameraBackgroundImages<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         image: &CameraBackgroundImage<'py>,
     ) -> PyResult<()>
@@ -71,7 +68,7 @@ pub trait IsCameraBackgroundImages<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {

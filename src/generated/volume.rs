@@ -153,106 +153,103 @@ impl<'py> IntoPyObject<'py> for Volume<'py> {
     }
 }
 impl<'py> IsID<'py> for Volume<'py> {}
-impl<'py> IsVolume<'py> for Volume<'py> {}
 impl<'py> Volume<'py> {
-}
-pub trait IsVolume<'py>: IsID<'py> {
-    fn get_filepath(&self) -> PyResult<String> {
+    pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
-    fn set_filepath(&self, v: &str) -> PyResult<()> {
+    pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
+    pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
         x.extract()
     }
-    fn get_is_sequence(&self) -> PyResult<bool> {
+    pub fn get_is_sequence(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_sequence")?;
         x.extract()
     }
-    fn set_is_sequence(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_sequence(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_sequence", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
-    fn set_frame_duration(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_duration(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
-    fn get_frame_offset(&self) -> PyResult<i64> {
+    pub fn get_frame_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
-    fn set_frame_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
-    fn get_sequence_mode(&self) -> PyResult<VolumeSequenceMode> {
+    pub fn get_sequence_mode(&self) -> PyResult<VolumeSequenceMode> {
         let x = self.bound().getattr("sequence_mode")?;
         x.extract()
     }
-    fn set_sequence_mode(&self, v: VolumeSequenceMode) -> PyResult<()> {
+    pub fn set_sequence_mode(&self, v: VolumeSequenceMode) -> PyResult<()> {
         self.bound().setattr("sequence_mode", v)
     }
-    fn get_grids(&self) -> PyResult<VolumeGrids<'py>> {
+    pub fn get_grids(&self) -> PyResult<VolumeGrids<'py>> {
         let x = self.bound().getattr("grids")?;
         x.extract()
     }
-    fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
+    pub fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
-    fn get_display(&self) -> PyResult<VolumeDisplay<'py>> {
+    pub fn get_display(&self) -> PyResult<VolumeDisplay<'py>> {
         let x = self.bound().getattr("display")?;
         x.extract()
     }
-    fn get_render(&self) -> PyResult<VolumeRender<'py>> {
+    pub fn get_render(&self) -> PyResult<VolumeRender<'py>> {
         let x = self.bound().getattr("render")?;
         x.extract()
     }
-    fn get_velocity_grid(&self) -> PyResult<String> {
+    pub fn get_velocity_grid(&self) -> PyResult<String> {
         let x = self.bound().getattr("velocity_grid")?;
         x.extract()
     }
-    fn set_velocity_grid(&self, v: &str) -> PyResult<()> {
+    pub fn set_velocity_grid(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("velocity_grid", v)
     }
-    fn get_velocity_unit(&self) -> PyResult<VelocityUnitItems> {
+    pub fn get_velocity_unit(&self) -> PyResult<VelocityUnitItems> {
         let x = self.bound().getattr("velocity_unit")?;
         x.extract()
     }
-    fn set_velocity_unit(&self, v: VelocityUnitItems) -> PyResult<()> {
+    pub fn set_velocity_unit(&self, v: VelocityUnitItems) -> PyResult<()> {
         self.bound().setattr("velocity_unit", v)
     }
-    fn get_velocity_scale(&self) -> PyResult<f32> {
+    pub fn get_velocity_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_scale")?;
         x.extract()
     }
-    fn set_velocity_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_velocity_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_scale", v)
     }
-    fn get_velocity_x_grid(&self) -> PyResult<String> {
+    pub fn get_velocity_x_grid(&self) -> PyResult<String> {
         let x = self.bound().getattr("velocity_x_grid")?;
         x.extract()
     }
-    fn get_velocity_y_grid(&self) -> PyResult<String> {
+    pub fn get_velocity_y_grid(&self) -> PyResult<String> {
         let x = self.bound().getattr("velocity_y_grid")?;
         x.extract()
     }
-    fn get_velocity_z_grid(&self) -> PyResult<String> {
+    pub fn get_velocity_z_grid(&self) -> PyResult<String> {
         let x = self.bound().getattr("velocity_z_grid")?;
         x.extract()
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }

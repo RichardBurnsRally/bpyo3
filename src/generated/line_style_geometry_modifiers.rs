@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifiers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLineStyleGeometryModifiers<'py> for LineStyleGeometryModifiers<'py> {}
 impl<'py> LineStyleGeometryModifiers<'py> {
-}
-pub trait IsLineStyleGeometryModifiers<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         type_: LinestyleGeometryModifierTypeItems,
@@ -63,7 +60,7 @@ pub trait IsLineStyleGeometryModifiers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         modifier: &T0,
     ) -> PyResult<()>

@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSortElements<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSortElements<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSortElements<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSortElements<'py> {}
-impl<'py> IsGeometryNodeSortElements<'py> for GeometryNodeSortElements<'py> {}
 impl<'py> GeometryNodeSortElements<'py> {
-}
-pub trait IsGeometryNodeSortElements<'py>: IsGeometryNode<'py> {
-    fn get_domain(&self) -> PyResult<GeometryNodeSortElementsDomain> {
+    pub fn get_domain(&self) -> PyResult<GeometryNodeSortElementsDomain> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: GeometryNodeSortElementsDomain) -> PyResult<()> {
+    pub fn set_domain(&self, v: GeometryNodeSortElementsDomain) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

@@ -46,155 +46,152 @@ impl<'py> IntoPyObject<'py> for RBRMaterialPicker<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRMaterialPicker<'py> {}
-impl<'py> IsRBRMaterialPicker<'py> for RBRMaterialPicker<'py> {}
 impl<'py> RBRMaterialPicker<'py> {
-}
-pub trait IsRBRMaterialPicker<'py>: IsPropertyGroup<'py> {
-    fn get_alpha(&self) -> PyResult<f32> {
+    pub fn get_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
-    fn set_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
-    fn get_material_id(&self) -> PyResult<i64> {
+    pub fn get_material_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_id")?;
         x.extract()
     }
-    fn set_material_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_id", v)
     }
-    fn get_category(&self) -> PyResult<RBRMaterialPickerCategory> {
+    pub fn get_category(&self) -> PyResult<RBRMaterialPickerCategory> {
         let x = self.bound().getattr("category")?;
         x.extract()
     }
-    fn set_category(&self, v: RBRMaterialPickerCategory) -> PyResult<()> {
+    pub fn set_category(&self, v: RBRMaterialPickerCategory) -> PyResult<()> {
         self.bound().setattr("category", v)
     }
-    fn get_road_surface(&self) -> PyResult<RBRMaterialPickerRoadSurface> {
+    pub fn get_road_surface(&self) -> PyResult<RBRMaterialPickerRoadSurface> {
         let x = self.bound().getattr("road_surface")?;
         x.extract()
     }
-    fn set_road_surface(&self, v: RBRMaterialPickerRoadSurface) -> PyResult<()> {
+    pub fn set_road_surface(&self, v: RBRMaterialPickerRoadSurface) -> PyResult<()> {
         self.bound().setattr("road_surface", v)
     }
-    fn get_wetness(&self) -> PyResult<RBRMaterialPickerWetness> {
+    pub fn get_wetness(&self) -> PyResult<RBRMaterialPickerWetness> {
         let x = self.bound().getattr("wetness")?;
         x.extract()
     }
-    fn set_wetness(&self, v: RBRMaterialPickerWetness) -> PyResult<()> {
+    pub fn set_wetness(&self, v: RBRMaterialPickerWetness) -> PyResult<()> {
         self.bound().setattr("wetness", v)
     }
-    fn get_gravel_type(&self) -> PyResult<RBRMaterialPickerGravelType> {
+    pub fn get_gravel_type(&self) -> PyResult<RBRMaterialPickerGravelType> {
         let x = self.bound().getattr("gravel_type")?;
         x.extract()
     }
-    fn set_gravel_type(&self, v: RBRMaterialPickerGravelType) -> PyResult<()> {
+    pub fn set_gravel_type(&self, v: RBRMaterialPickerGravelType) -> PyResult<()> {
         self.bound().setattr("gravel_type", v)
     }
-    fn get_gravel_depth(&self) -> PyResult<RBRMaterialPickerGravelDepth> {
+    pub fn get_gravel_depth(&self) -> PyResult<RBRMaterialPickerGravelDepth> {
         let x = self.bound().getattr("gravel_depth")?;
         x.extract()
     }
-    fn set_gravel_depth(&self, v: RBRMaterialPickerGravelDepth) -> PyResult<()> {
+    pub fn set_gravel_depth(&self, v: RBRMaterialPickerGravelDepth) -> PyResult<()> {
         self.bound().setattr("gravel_depth", v)
     }
-    fn get_tarmac_type(&self) -> PyResult<RBRMaterialPickerTarmacType> {
+    pub fn get_tarmac_type(&self) -> PyResult<RBRMaterialPickerTarmacType> {
         let x = self.bound().getattr("tarmac_type")?;
         x.extract()
     }
-    fn set_tarmac_type(&self, v: RBRMaterialPickerTarmacType) -> PyResult<()> {
+    pub fn set_tarmac_type(&self, v: RBRMaterialPickerTarmacType) -> PyResult<()> {
         self.bound().setattr("tarmac_type", v)
     }
-    fn get_tarmac_cleanliness(&self) -> PyResult<RBRMaterialPickerTarmacCleanliness> {
+    pub fn get_tarmac_cleanliness(&self) -> PyResult<RBRMaterialPickerTarmacCleanliness> {
         let x = self.bound().getattr("tarmac_cleanliness")?;
         x.extract()
     }
-    fn set_tarmac_cleanliness(&self, v: RBRMaterialPickerTarmacCleanliness) -> PyResult<()> {
+    pub fn set_tarmac_cleanliness(&self, v: RBRMaterialPickerTarmacCleanliness) -> PyResult<()> {
         self.bound().setattr("tarmac_cleanliness", v)
     }
-    fn get_cobble_type(&self) -> PyResult<RBRMaterialPickerCobbleType> {
+    pub fn get_cobble_type(&self) -> PyResult<RBRMaterialPickerCobbleType> {
         let x = self.bound().getattr("cobble_type")?;
         x.extract()
     }
-    fn set_cobble_type(&self, v: RBRMaterialPickerCobbleType) -> PyResult<()> {
+    pub fn set_cobble_type(&self, v: RBRMaterialPickerCobbleType) -> PyResult<()> {
         self.bound().setattr("cobble_type", v)
     }
-    fn get_snow_subsurface(&self) -> PyResult<RBRMaterialPickerSnowSubsurface> {
+    pub fn get_snow_subsurface(&self) -> PyResult<RBRMaterialPickerSnowSubsurface> {
         let x = self.bound().getattr("snow_subsurface")?;
         x.extract()
     }
-    fn set_snow_subsurface(&self, v: RBRMaterialPickerSnowSubsurface) -> PyResult<()> {
+    pub fn set_snow_subsurface(&self, v: RBRMaterialPickerSnowSubsurface) -> PyResult<()> {
         self.bound().setattr("snow_subsurface", v)
     }
-    fn get_snow_depth(&self) -> PyResult<RBRMaterialPickerSnowDepth> {
+    pub fn get_snow_depth(&self) -> PyResult<RBRMaterialPickerSnowDepth> {
         let x = self.bound().getattr("snow_depth")?;
         x.extract()
     }
-    fn set_snow_depth(&self, v: RBRMaterialPickerSnowDepth) -> PyResult<()> {
+    pub fn set_snow_depth(&self, v: RBRMaterialPickerSnowDepth) -> PyResult<()> {
         self.bound().setattr("snow_depth", v)
     }
-    fn get_ground_surface(&self) -> PyResult<RBRMaterialPickerGroundSurface> {
+    pub fn get_ground_surface(&self) -> PyResult<RBRMaterialPickerGroundSurface> {
         let x = self.bound().getattr("ground_surface")?;
         x.extract()
     }
-    fn set_ground_surface(&self, v: RBRMaterialPickerGroundSurface) -> PyResult<()> {
+    pub fn set_ground_surface(&self, v: RBRMaterialPickerGroundSurface) -> PyResult<()> {
         self.bound().setattr("ground_surface", v)
     }
-    fn get_hardness(&self) -> PyResult<RBRMaterialPickerHardness> {
+    pub fn get_hardness(&self) -> PyResult<RBRMaterialPickerHardness> {
         let x = self.bound().getattr("hardness")?;
         x.extract()
     }
-    fn set_hardness(&self, v: RBRMaterialPickerHardness) -> PyResult<()> {
+    pub fn set_hardness(&self, v: RBRMaterialPickerHardness) -> PyResult<()> {
         self.bound().setattr("hardness", v)
     }
-    fn get_rough_type(&self) -> PyResult<RBRMaterialPickerRoughType> {
+    pub fn get_rough_type(&self) -> PyResult<RBRMaterialPickerRoughType> {
         let x = self.bound().getattr("rough_type")?;
         x.extract()
     }
-    fn set_rough_type(&self, v: RBRMaterialPickerRoughType) -> PyResult<()> {
+    pub fn set_rough_type(&self, v: RBRMaterialPickerRoughType) -> PyResult<()> {
         self.bound().setattr("rough_type", v)
     }
-    fn get_scenery_type(&self) -> PyResult<RBRMaterialPickerSceneryType> {
+    pub fn get_scenery_type(&self) -> PyResult<RBRMaterialPickerSceneryType> {
         let x = self.bound().getattr("scenery_type")?;
         x.extract()
     }
-    fn set_scenery_type(&self, v: RBRMaterialPickerSceneryType) -> PyResult<()> {
+    pub fn set_scenery_type(&self, v: RBRMaterialPickerSceneryType) -> PyResult<()> {
         self.bound().setattr("scenery_type", v)
     }
-    fn get_tree_type(&self) -> PyResult<RBRMaterialPickerTreeType> {
+    pub fn get_tree_type(&self) -> PyResult<RBRMaterialPickerTreeType> {
         let x = self.bound().getattr("tree_type")?;
         x.extract()
     }
-    fn set_tree_type(&self, v: RBRMaterialPickerTreeType) -> PyResult<()> {
+    pub fn set_tree_type(&self, v: RBRMaterialPickerTreeType) -> PyResult<()> {
         self.bound().setattr("tree_type", v)
     }
-    fn get_tree_size(&self) -> PyResult<RBRMaterialPickerTreeSize> {
+    pub fn get_tree_size(&self) -> PyResult<RBRMaterialPickerTreeSize> {
         let x = self.bound().getattr("tree_size")?;
         x.extract()
     }
-    fn set_tree_size(&self, v: RBRMaterialPickerTreeSize) -> PyResult<()> {
+    pub fn set_tree_size(&self, v: RBRMaterialPickerTreeSize) -> PyResult<()> {
         self.bound().setattr("tree_size", v)
     }
-    fn get_tree_trunk_size(&self) -> PyResult<RBRMaterialPickerTreeTrunkSize> {
+    pub fn get_tree_trunk_size(&self) -> PyResult<RBRMaterialPickerTreeTrunkSize> {
         let x = self.bound().getattr("tree_trunk_size")?;
         x.extract()
     }
-    fn set_tree_trunk_size(&self, v: RBRMaterialPickerTreeTrunkSize) -> PyResult<()> {
+    pub fn set_tree_trunk_size(&self, v: RBRMaterialPickerTreeTrunkSize) -> PyResult<()> {
         self.bound().setattr("tree_trunk_size", v)
     }
-    fn get_rock_size(&self) -> PyResult<RBRMaterialPickerRockSize> {
+    pub fn get_rock_size(&self) -> PyResult<RBRMaterialPickerRockSize> {
         let x = self.bound().getattr("rock_size")?;
         x.extract()
     }
-    fn set_rock_size(&self, v: RBRMaterialPickerRockSize) -> PyResult<()> {
+    pub fn set_rock_size(&self, v: RBRMaterialPickerRockSize) -> PyResult<()> {
         self.bound().setattr("rock_size", v)
     }
-    fn get_metal_type(&self) -> PyResult<RBRMaterialPickerMetalType> {
+    pub fn get_metal_type(&self) -> PyResult<RBRMaterialPickerMetalType> {
         let x = self.bound().getattr("metal_type")?;
         x.extract()
     }
-    fn set_metal_type(&self, v: RBRMaterialPickerMetalType) -> PyResult<()> {
+    pub fn set_metal_type(&self, v: RBRMaterialPickerMetalType) -> PyResult<()> {
         self.bound().setattr("metal_type", v)
     }
 }

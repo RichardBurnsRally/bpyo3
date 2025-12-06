@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeGizmoLinear<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGizmoLinear<'py> {}
-impl<'py> IsGeometryNodeGizmoLinear<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> GeometryNodeGizmoLinear<'py> {
-}
-pub trait IsGeometryNodeGizmoLinear<'py>: IsGeometryNode<'py> {
-    fn get_color_id(&self) -> PyResult<GeometryNodesGizmoColorItems> {
+    pub fn get_color_id(&self) -> PyResult<GeometryNodesGizmoColorItems> {
         let x = self.bound().getattr("color_id")?;
         x.extract()
     }
-    fn set_color_id(&self, v: GeometryNodesGizmoColorItems) -> PyResult<()> {
+    pub fn set_color_id(&self, v: GeometryNodesGizmoColorItems) -> PyResult<()> {
         self.bound().setattr("color_id", v)
     }
-    fn get_draw_style(&self) -> PyResult<GeometryNodesLinearGizmoDrawStyleItems> {
+    pub fn get_draw_style(&self) -> PyResult<GeometryNodesLinearGizmoDrawStyleItems> {
         let x = self.bound().getattr("draw_style")?;
         x.extract()
     }
-    fn set_draw_style(&self, v: GeometryNodesLinearGizmoDrawStyleItems) -> PyResult<()> {
+    pub fn set_draw_style(&self, v: GeometryNodesLinearGizmoDrawStyleItems) -> PyResult<()> {
         self.bound().setattr("draw_style", v)
     }
 }

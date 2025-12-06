@@ -96,26 +96,23 @@ impl<'py> IntoPyObject<'py> for TransformOrientationSlot<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTransformOrientationSlot<'py> for TransformOrientationSlot<'py> {}
 impl<'py> TransformOrientationSlot<'py> {
-}
-pub trait IsTransformOrientationSlot<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<TransformOrientationItems> {
+    pub fn get_type(&self) -> PyResult<TransformOrientationItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: TransformOrientationItems) -> PyResult<()> {
+    pub fn set_type(&self, v: TransformOrientationItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_custom_orientation(&self) -> PyResult<TransformOrientation<'py>> {
+    pub fn get_custom_orientation(&self) -> PyResult<TransformOrientation<'py>> {
         let x = self.bound().getattr("custom_orientation")?;
         x.extract()
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
 }

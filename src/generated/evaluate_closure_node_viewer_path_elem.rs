@@ -46,25 +46,22 @@ impl<'py> IntoPyObject<'py> for EvaluateClosureNodeViewerPathElem<'py> {
     }
 }
 impl<'py> IsViewerPathElem<'py> for EvaluateClosureNodeViewerPathElem<'py> {}
-impl<'py> IsEvaluateClosureNodeViewerPathElem<'py> for EvaluateClosureNodeViewerPathElem<'py> {}
 impl<'py> EvaluateClosureNodeViewerPathElem<'py> {
-}
-pub trait IsEvaluateClosureNodeViewerPathElem<'py>: IsViewerPathElem<'py> {
-    fn get_evaluate_node_id(&self) -> PyResult<i64> {
+    pub fn get_evaluate_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("evaluate_node_id")?;
         x.extract()
     }
-    fn set_evaluate_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_evaluate_node_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("evaluate_node_id", v)
     }
-    fn get_source_output_node_id(&self) -> PyResult<i64> {
+    pub fn get_source_output_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("source_output_node_id")?;
         x.extract()
     }
-    fn set_source_output_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_source_output_node_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("source_output_node_id", v)
     }
-    fn get_source_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
+    pub fn get_source_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("source_node_tree")?;
         x.extract()
     }

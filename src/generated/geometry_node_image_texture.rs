@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for GeometryNodeImageTexture<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeImageTexture<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeImageTexture<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeImageTexture<'py> {}
-impl<'py> IsGeometryNodeImageTexture<'py> for GeometryNodeImageTexture<'py> {}
 impl<'py> GeometryNodeImageTexture<'py> {
-}
-pub trait IsGeometryNodeImageTexture<'py>: IsGeometryNode<'py> {
-    fn get_interpolation(&self) -> PyResult<GeometryNodeImageTextureInterpolation> {
+    pub fn get_interpolation(&self) -> PyResult<GeometryNodeImageTextureInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
-    fn set_interpolation(&self, v: GeometryNodeImageTextureInterpolation) -> PyResult<()> {
+    pub fn set_interpolation(&self, v: GeometryNodeImageTextureInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
-    fn get_extension(&self) -> PyResult<GeometryNodeImageTextureExtension> {
+    pub fn get_extension(&self) -> PyResult<GeometryNodeImageTextureExtension> {
         let x = self.bound().getattr("extension")?;
         x.extract()
     }
-    fn set_extension(&self, v: GeometryNodeImageTextureExtension) -> PyResult<()> {
+    pub fn set_extension(&self, v: GeometryNodeImageTextureExtension) -> PyResult<()> {
         self.bound().setattr("extension", v)
     }
 }

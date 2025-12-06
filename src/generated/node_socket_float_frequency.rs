@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeSocketFloatFrequency<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketFloatFrequency<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketFloatFrequency<'py> {}
-impl<'py> IsNodeSocketFloatFrequency<'py> for NodeSocketFloatFrequency<'py> {}
 impl<'py> NodeSocketFloatFrequency<'py> {
-}
-pub trait IsNodeSocketFloatFrequency<'py>: IsNodeSocketStandard<'py> {
-    fn get_default_value(&self) -> PyResult<f32> {
+    pub fn get_default_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: f32) -> PyResult<()> {
+    pub fn set_default_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
 }

@@ -124,29 +124,26 @@ impl<'py> IntoPyObject<'py> for MaskSplinePointUW<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMaskSplinePointUW<'py> for MaskSplinePointUW<'py> {}
 impl<'py> MaskSplinePointUW<'py> {
-}
-pub trait IsMaskSplinePointUW<'py>: BpyStruct<'py> {
-    fn get_u(&self) -> PyResult<f32> {
+    pub fn get_u(&self) -> PyResult<f32> {
         let x = self.bound().getattr("u")?;
         x.extract()
     }
-    fn set_u(&self, v: f32) -> PyResult<()> {
+    pub fn set_u(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("u", v)
     }
-    fn get_weight(&self) -> PyResult<f32> {
+    pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
-    fn set_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
 }

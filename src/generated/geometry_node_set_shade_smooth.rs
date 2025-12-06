@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSetShadeSmooth<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetShadeSmooth<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetShadeSmooth<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetShadeSmooth<'py> {}
-impl<'py> IsGeometryNodeSetShadeSmooth<'py> for GeometryNodeSetShadeSmooth<'py> {}
 impl<'py> GeometryNodeSetShadeSmooth<'py> {
-}
-pub trait IsGeometryNodeSetShadeSmooth<'py>: IsGeometryNode<'py> {
-    fn get_domain(&self) -> PyResult<AttributeDomainEdgeFaceItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainEdgeFaceItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainEdgeFaceItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainEdgeFaceItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

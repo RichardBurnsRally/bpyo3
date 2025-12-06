@@ -47,72 +47,69 @@ impl<'py> IntoPyObject<'py> for LineStyleAlphaModifier_DistanceFromCamera<'py> {
 }
 impl<'py> IsLineStyleAlphaModifier<'py> for LineStyleAlphaModifier_DistanceFromCamera<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleAlphaModifier_DistanceFromCamera<'py> {}
-impl<'py> IsLineStyleAlphaModifier_DistanceFromCamera<'py> for LineStyleAlphaModifier_DistanceFromCamera<'py> {}
 impl<'py> LineStyleAlphaModifier_DistanceFromCamera<'py> {
-}
-pub trait IsLineStyleAlphaModifier_DistanceFromCamera<'py>: IsLineStyleAlphaModifier<'py> {
-    fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
+    pub fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn get_blend(&self) -> PyResult<LineStyleAlphaModifier_DistanceFromCameraBlend> {
+    pub fn get_blend(&self) -> PyResult<LineStyleAlphaModifier_DistanceFromCameraBlend> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
-    fn set_blend(&self, v: LineStyleAlphaModifier_DistanceFromCameraBlend) -> PyResult<()> {
+    pub fn set_blend(&self, v: LineStyleAlphaModifier_DistanceFromCameraBlend) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
-    fn get_influence(&self) -> PyResult<f32> {
+    pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
-    fn set_influence(&self, v: f32) -> PyResult<()> {
+    pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_expanded(&self) -> PyResult<bool> {
+    pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
-    fn set_expanded(&self, v: bool) -> PyResult<()> {
+    pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
-    fn get_mapping(&self) -> PyResult<LineStyleAlphaModifier_DistanceFromCameraMapping> {
+    pub fn get_mapping(&self) -> PyResult<LineStyleAlphaModifier_DistanceFromCameraMapping> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
-    fn set_mapping(&self, v: LineStyleAlphaModifier_DistanceFromCameraMapping) -> PyResult<()> {
+    pub fn set_mapping(&self, v: LineStyleAlphaModifier_DistanceFromCameraMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
-    fn get_invert(&self) -> PyResult<bool> {
+    pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
-    fn set_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
-    fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         x.extract()
     }
-    fn get_range_min(&self) -> PyResult<f32> {
+    pub fn get_range_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("range_min")?;
         x.extract()
     }
-    fn set_range_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_range_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("range_min", v)
     }
-    fn get_range_max(&self) -> PyResult<f32> {
+    pub fn get_range_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("range_max")?;
         x.extract()
     }
-    fn set_range_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_range_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("range_max", v)
     }
 }

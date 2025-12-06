@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for CompositorNodeTime<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeTime<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeTime<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeTime<'py> {}
-impl<'py> IsCompositorNodeTime<'py> for CompositorNodeTime<'py> {}
 impl<'py> CompositorNodeTime<'py> {
-}
-pub trait IsCompositorNodeTime<'py>: IsCompositorNode<'py> {
-    fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         x.extract()
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

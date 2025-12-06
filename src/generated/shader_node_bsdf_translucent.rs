@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBsdfTranslucent<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfTranslucent<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfTranslucent<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfTranslucent<'py> {}
-impl<'py> IsShaderNodeBsdfTranslucent<'py> for ShaderNodeBsdfTranslucent<'py> {}
 impl<'py> ShaderNodeBsdfTranslucent<'py> {
-}
-pub trait IsShaderNodeBsdfTranslucent<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeBsdfTranslucentInputNodeSocketColor {

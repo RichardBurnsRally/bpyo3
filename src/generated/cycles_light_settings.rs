@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for CyclesLightSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesLightSettings<'py> {}
-impl<'py> IsCyclesLightSettings<'py> for CyclesLightSettings<'py> {}
 impl<'py> CyclesLightSettings<'py> {
-}
-pub trait IsCyclesLightSettings<'py>: IsPropertyGroup<'py> {
-    fn get_max_bounces(&self) -> PyResult<i64> {
+    pub fn get_max_bounces(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_bounces")?;
         x.extract()
     }
-    fn set_max_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_bounces(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("max_bounces", v)
     }
-    fn get_use_multiple_importance_sampling(&self) -> PyResult<bool> {
+    pub fn get_use_multiple_importance_sampling(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multiple_importance_sampling")?;
         x.extract()
     }
-    fn set_use_multiple_importance_sampling(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_multiple_importance_sampling(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multiple_importance_sampling", v)
     }
-    fn get_is_portal(&self) -> PyResult<bool> {
+    pub fn get_is_portal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_portal")?;
         x.extract()
     }
-    fn set_is_portal(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_portal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_portal", v)
     }
-    fn get_is_caustics_light(&self) -> PyResult<bool> {
+    pub fn get_is_caustics_light(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_caustics_light")?;
         x.extract()
     }
-    fn set_is_caustics_light(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_caustics_light(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_caustics_light", v)
     }
 }

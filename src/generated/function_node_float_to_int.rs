@@ -48,16 +48,13 @@ impl<'py> IntoPyObject<'py> for FunctionNodeFloatToInt<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeFloatToInt<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeFloatToInt<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeFloatToInt<'py> {}
-impl<'py> IsFunctionNodeFloatToInt<'py> for FunctionNodeFloatToInt<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeFloatToInt<'py> {}
 impl<'py> FunctionNodeFloatToInt<'py> {
-}
-pub trait IsFunctionNodeFloatToInt<'py>: IsFunctionNode<'py> {
-    fn get_rounding_mode(&self) -> PyResult<NodeFloatToIntItems> {
+    pub fn get_rounding_mode(&self) -> PyResult<NodeFloatToIntItems> {
         let x = self.bound().getattr("rounding_mode")?;
         x.extract()
     }
-    fn set_rounding_mode(&self, v: NodeFloatToIntItems) -> PyResult<()> {
+    pub fn set_rounding_mode(&self, v: NodeFloatToIntItems) -> PyResult<()> {
         self.bound().setattr("rounding_mode", v)
     }
 }

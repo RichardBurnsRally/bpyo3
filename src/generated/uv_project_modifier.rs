@@ -46,54 +46,51 @@ impl<'py> IntoPyObject<'py> for UVProjectModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for UVProjectModifier<'py> {}
-impl<'py> IsUVProjectModifier<'py> for UVProjectModifier<'py> {}
 impl<'py> UVProjectModifier<'py> {
-}
-pub trait IsUVProjectModifier<'py>: IsModifier<'py> {
-    fn get_uv_layer(&self) -> PyResult<String> {
+    pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
-    fn set_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
-    fn get_projector_count(&self) -> PyResult<i64> {
+    pub fn get_projector_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("projector_count")?;
         x.extract()
     }
-    fn set_projector_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_projector_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("projector_count", v)
     }
-    fn get_projectors(&self) -> PyResult<BpyPropCollection<'py, UVProjector<'py>>> {
+    pub fn get_projectors(&self) -> PyResult<BpyPropCollection<'py, UVProjector<'py>>> {
         let x = self.bound().getattr("projectors")?;
         x.extract()
     }
-    fn get_aspect_x(&self) -> PyResult<f32> {
+    pub fn get_aspect_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aspect_x")?;
         x.extract()
     }
-    fn set_aspect_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_aspect_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aspect_x", v)
     }
-    fn get_aspect_y(&self) -> PyResult<f32> {
+    pub fn get_aspect_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aspect_y")?;
         x.extract()
     }
-    fn set_aspect_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_aspect_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aspect_y", v)
     }
-    fn get_scale_x(&self) -> PyResult<f32> {
+    pub fn get_scale_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_x")?;
         x.extract()
     }
-    fn set_scale_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_x", v)
     }
-    fn get_scale_y(&self) -> PyResult<f32> {
+    pub fn get_scale_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_y")?;
         x.extract()
     }
-    fn set_scale_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_y", v)
     }
 }

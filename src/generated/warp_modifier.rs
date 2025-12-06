@@ -46,121 +46,118 @@ impl<'py> IntoPyObject<'py> for WarpModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for WarpModifier<'py> {}
-impl<'py> IsWarpModifier<'py> for WarpModifier<'py> {}
 impl<'py> WarpModifier<'py> {
-}
-pub trait IsWarpModifier<'py>: IsModifier<'py> {
-    fn get_object_from(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object_from(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object_from")?;
         x.extract()
     }
-    fn set_object_from(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object_from(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object_from", v)
     }
-    fn get_bone_from(&self) -> PyResult<String> {
+    pub fn get_bone_from(&self) -> PyResult<String> {
         let x = self.bound().getattr("bone_from")?;
         x.extract()
     }
-    fn set_bone_from(&self, v: &str) -> PyResult<()> {
+    pub fn set_bone_from(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bone_from", v)
     }
-    fn get_object_to(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object_to(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object_to")?;
         x.extract()
     }
-    fn set_object_to(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object_to(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object_to", v)
     }
-    fn get_bone_to(&self) -> PyResult<String> {
+    pub fn get_bone_to(&self) -> PyResult<String> {
         let x = self.bound().getattr("bone_to")?;
         x.extract()
     }
-    fn set_bone_to(&self, v: &str) -> PyResult<()> {
+    pub fn set_bone_to(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bone_to", v)
     }
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
-    fn get_falloff_type(&self) -> PyResult<WarpModifierFalloffType> {
+    pub fn get_falloff_type(&self) -> PyResult<WarpModifierFalloffType> {
         let x = self.bound().getattr("falloff_type")?;
         x.extract()
     }
-    fn set_falloff_type(&self, v: WarpModifierFalloffType) -> PyResult<()> {
+    pub fn set_falloff_type(&self, v: WarpModifierFalloffType) -> PyResult<()> {
         self.bound().setattr("falloff_type", v)
     }
-    fn get_falloff_radius(&self) -> PyResult<f32> {
+    pub fn get_falloff_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("falloff_radius")?;
         x.extract()
     }
-    fn set_falloff_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_falloff_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("falloff_radius", v)
     }
-    fn get_falloff_curve(&self) -> PyResult<CurveMapping<'py>> {
+    pub fn get_falloff_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("falloff_curve")?;
         x.extract()
     }
-    fn get_use_volume_preserve(&self) -> PyResult<bool> {
+    pub fn get_use_volume_preserve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_volume_preserve")?;
         x.extract()
     }
-    fn set_use_volume_preserve(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_volume_preserve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_volume_preserve", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("texture", v)
     }
-    fn get_texture_coords(&self) -> PyResult<WarpModifierTextureCoords> {
+    pub fn get_texture_coords(&self) -> PyResult<WarpModifierTextureCoords> {
         let x = self.bound().getattr("texture_coords")?;
         x.extract()
     }
-    fn set_texture_coords(&self, v: WarpModifierTextureCoords) -> PyResult<()> {
+    pub fn set_texture_coords(&self, v: WarpModifierTextureCoords) -> PyResult<()> {
         self.bound().setattr("texture_coords", v)
     }
-    fn get_uv_layer(&self) -> PyResult<String> {
+    pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
-    fn set_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
-    fn get_texture_coords_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_texture_coords_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("texture_coords_object")?;
         x.extract()
     }
-    fn set_texture_coords_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_texture_coords_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("texture_coords_object", v)
     }
-    fn get_texture_coords_bone(&self) -> PyResult<String> {
+    pub fn get_texture_coords_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("texture_coords_bone")?;
         x.extract()
     }
-    fn set_texture_coords_bone(&self, v: &str) -> PyResult<()> {
+    pub fn set_texture_coords_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("texture_coords_bone", v)
     }
 }

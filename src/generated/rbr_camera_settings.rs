@@ -46,36 +46,33 @@ impl<'py> IntoPyObject<'py> for RBRCameraSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRCameraSettings<'py> {}
-impl<'py> IsRBRCameraSettings<'py> for RBRCameraSettings<'py> {}
 impl<'py> RBRCameraSettings<'py> {
-}
-pub trait IsRBRCameraSettings<'py>: IsPropertyGroup<'py> {
-    fn get_look_at_car(&self) -> PyResult<bool> {
+    pub fn get_look_at_car(&self) -> PyResult<bool> {
         let x = self.bound().getattr("look_at_car")?;
         x.extract()
     }
-    fn set_look_at_car(&self, v: bool) -> PyResult<()> {
+    pub fn set_look_at_car(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("look_at_car", v)
     }
-    fn get_helicam(&self) -> PyResult<bool> {
+    pub fn get_helicam(&self) -> PyResult<bool> {
         let x = self.bound().getattr("helicam")?;
         x.extract()
     }
-    fn set_helicam(&self, v: bool) -> PyResult<()> {
+    pub fn set_helicam(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("helicam", v)
     }
-    fn get_shake(&self) -> PyResult<f32> {
+    pub fn get_shake(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shake")?;
         x.extract()
     }
-    fn set_shake(&self, v: f32) -> PyResult<()> {
+    pub fn set_shake(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shake", v)
     }
-    fn get_follow_path(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_follow_path(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("follow_path")?;
         x.extract()
     }
-    fn set_follow_path(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_follow_path(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("follow_path", v)
     }
 }

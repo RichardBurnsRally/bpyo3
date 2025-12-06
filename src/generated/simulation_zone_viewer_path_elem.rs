@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for SimulationZoneViewerPathElem<'py> {
     }
 }
 impl<'py> IsViewerPathElem<'py> for SimulationZoneViewerPathElem<'py> {}
-impl<'py> IsSimulationZoneViewerPathElem<'py> for SimulationZoneViewerPathElem<'py> {}
 impl<'py> SimulationZoneViewerPathElem<'py> {
-}
-pub trait IsSimulationZoneViewerPathElem<'py>: IsViewerPathElem<'py> {
-    fn get_sim_output_node_id(&self) -> PyResult<i64> {
+    pub fn get_sim_output_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("sim_output_node_id")?;
         x.extract()
     }
-    fn set_sim_output_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_sim_output_node_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("sim_output_node_id", v)
     }
 }

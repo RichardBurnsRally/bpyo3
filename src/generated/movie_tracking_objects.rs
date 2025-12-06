@@ -45,18 +45,15 @@ impl<'py> IntoPyObject<'py> for MovieTrackingObjects<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieTrackingObjects<'py> for MovieTrackingObjects<'py> {}
 impl<'py> MovieTrackingObjects<'py> {
-}
-pub trait IsMovieTrackingObjects<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<MovieTrackingObject<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<MovieTrackingObject<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&MovieTrackingObject<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&MovieTrackingObject<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(MovieTrackingObject<'py>)>
@@ -68,7 +65,7 @@ pub trait IsMovieTrackingObjects<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         object: &MovieTrackingObject<'py>,
     ) -> PyResult<()>

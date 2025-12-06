@@ -166,89 +166,86 @@ impl<'py> IntoPyObject<'py> for KeyingSetPath<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyingSetPath<'py> for KeyingSetPath<'py> {}
 impl<'py> KeyingSetPath<'py> {
-}
-pub trait IsKeyingSetPath<'py>: BpyStruct<'py> {
-    fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
+    pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("id", v)
     }
-    fn get_id_type(&self) -> PyResult<IdTypeItems> {
+    pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
         let x = self.bound().getattr("id_type")?;
         x.extract()
     }
-    fn set_id_type(&self, v: IdTypeItems) -> PyResult<()> {
+    pub fn set_id_type(&self, v: IdTypeItems) -> PyResult<()> {
         self.bound().setattr("id_type", v)
     }
-    fn get_group(&self) -> PyResult<String> {
+    pub fn get_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("group")?;
         x.extract()
     }
-    fn set_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("group", v)
     }
-    fn get_group_method(&self) -> PyResult<KeyingsetPathGroupingItems> {
+    pub fn get_group_method(&self) -> PyResult<KeyingsetPathGroupingItems> {
         let x = self.bound().getattr("group_method")?;
         x.extract()
     }
-    fn set_group_method(&self, v: KeyingsetPathGroupingItems) -> PyResult<()> {
+    pub fn set_group_method(&self, v: KeyingsetPathGroupingItems) -> PyResult<()> {
         self.bound().setattr("group_method", v)
     }
-    fn get_data_path(&self) -> PyResult<String> {
+    pub fn get_data_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("data_path")?;
         x.extract()
     }
-    fn set_data_path(&self, v: &str) -> PyResult<()> {
+    pub fn set_data_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("data_path", v)
     }
-    fn get_array_index(&self) -> PyResult<i64> {
+    pub fn get_array_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("array_index")?;
         x.extract()
     }
-    fn set_array_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_array_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("array_index", v)
     }
-    fn get_use_entire_array(&self) -> PyResult<bool> {
+    pub fn get_use_entire_array(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_entire_array")?;
         x.extract()
     }
-    fn set_use_entire_array(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_entire_array(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_entire_array", v)
     }
-    fn get_use_insertkey_override_needed(&self) -> PyResult<bool> {
+    pub fn get_use_insertkey_override_needed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_override_needed")?;
         x.extract()
     }
-    fn set_use_insertkey_override_needed(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_insertkey_override_needed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_override_needed", v)
     }
-    fn get_use_insertkey_override_visual(&self) -> PyResult<bool> {
+    pub fn get_use_insertkey_override_visual(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_override_visual")?;
         x.extract()
     }
-    fn set_use_insertkey_override_visual(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_insertkey_override_visual(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_override_visual", v)
     }
-    fn get_use_insertkey_needed(&self) -> PyResult<bool> {
+    pub fn get_use_insertkey_needed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_needed")?;
         x.extract()
     }
-    fn set_use_insertkey_needed(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_insertkey_needed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_needed", v)
     }
-    fn get_use_insertkey_visual(&self) -> PyResult<bool> {
+    pub fn get_use_insertkey_visual(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_visual")?;
         x.extract()
     }
-    fn set_use_insertkey_visual(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_insertkey_visual(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_visual", v)
     }
 }

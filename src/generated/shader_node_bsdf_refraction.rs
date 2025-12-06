@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for ShaderNodeBsdfRefraction<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfRefraction<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfRefraction<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfRefraction<'py> {}
-impl<'py> IsShaderNodeBsdfRefraction<'py> for ShaderNodeBsdfRefraction<'py> {}
 impl<'py> ShaderNodeBsdfRefraction<'py> {
-}
-pub trait IsShaderNodeBsdfRefraction<'py>: IsShaderNode<'py> {
-    fn get_distribution(&self) -> PyResult<ShaderNodeBsdfRefractionDistribution> {
+    pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfRefractionDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()
     }
-    fn set_distribution(&self, v: ShaderNodeBsdfRefractionDistribution) -> PyResult<()> {
+    pub fn set_distribution(&self, v: ShaderNodeBsdfRefractionDistribution) -> PyResult<()> {
         self.bound().setattr("distribution", v)
     }
 }

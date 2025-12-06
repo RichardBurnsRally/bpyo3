@@ -98,15 +98,12 @@ impl<'py> IntoPyObject<'py> for MeshLoopColor<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMeshLoopColor<'py> for MeshLoopColor<'py> {}
 impl<'py> MeshLoopColor<'py> {
-}
-pub trait IsMeshLoopColor<'py>: BpyStruct<'py> {
-    fn get_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
 }

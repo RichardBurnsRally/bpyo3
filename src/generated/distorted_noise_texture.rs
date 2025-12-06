@@ -47,43 +47,40 @@ impl<'py> IntoPyObject<'py> for DistortedNoiseTexture<'py> {
 }
 impl<'py> IsTexture<'py> for DistortedNoiseTexture<'py> {}
 impl<'py> IsID<'py> for DistortedNoiseTexture<'py> {}
-impl<'py> IsDistortedNoiseTexture<'py> for DistortedNoiseTexture<'py> {}
 impl<'py> DistortedNoiseTexture<'py> {
-}
-pub trait IsDistortedNoiseTexture<'py>: IsTexture<'py> {
-    fn get_distortion(&self) -> PyResult<f32> {
+    pub fn get_distortion(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distortion")?;
         x.extract()
     }
-    fn set_distortion(&self, v: f32) -> PyResult<()> {
+    pub fn set_distortion(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distortion", v)
     }
-    fn get_noise_scale(&self) -> PyResult<f32> {
+    pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
-    fn set_noise_scale(&self, v: f32) -> PyResult<()> {
+    pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
-    fn get_noise_basis(&self) -> PyResult<DistortedNoiseTextureNoiseBasis> {
+    pub fn get_noise_basis(&self) -> PyResult<DistortedNoiseTextureNoiseBasis> {
         let x = self.bound().getattr("noise_basis")?;
         x.extract()
     }
-    fn set_noise_basis(&self, v: DistortedNoiseTextureNoiseBasis) -> PyResult<()> {
+    pub fn set_noise_basis(&self, v: DistortedNoiseTextureNoiseBasis) -> PyResult<()> {
         self.bound().setattr("noise_basis", v)
     }
-    fn get_noise_distortion(&self) -> PyResult<DistortedNoiseTextureNoiseDistortion> {
+    pub fn get_noise_distortion(&self) -> PyResult<DistortedNoiseTextureNoiseDistortion> {
         let x = self.bound().getattr("noise_distortion")?;
         x.extract()
     }
-    fn set_noise_distortion(&self, v: DistortedNoiseTextureNoiseDistortion) -> PyResult<()> {
+    pub fn set_noise_distortion(&self, v: DistortedNoiseTextureNoiseDistortion) -> PyResult<()> {
         self.bound().setattr("noise_distortion", v)
     }
-    fn get_nabla(&self) -> PyResult<f32> {
+    pub fn get_nabla(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nabla")?;
         x.extract()
     }
-    fn set_nabla(&self, v: f32) -> PyResult<()> {
+    pub fn set_nabla(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nabla", v)
     }
 }

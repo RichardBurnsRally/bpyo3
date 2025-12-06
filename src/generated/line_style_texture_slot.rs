@@ -139,71 +139,68 @@ impl<'py> IntoPyObject<'py> for LineStyleTextureSlot<'py> {
     }
 }
 impl<'py> IsTextureSlot<'py> for LineStyleTextureSlot<'py> {}
-impl<'py> IsLineStyleTextureSlot<'py> for LineStyleTextureSlot<'py> {}
 impl<'py> LineStyleTextureSlot<'py> {
-}
-pub trait IsLineStyleTextureSlot<'py>: IsTextureSlot<'py> {
-    fn get_mapping_x(&self) -> PyResult<LineStyleTextureSlotMappingX> {
+    pub fn get_mapping_x(&self) -> PyResult<LineStyleTextureSlotMappingX> {
         let x = self.bound().getattr("mapping_x")?;
         x.extract()
     }
-    fn set_mapping_x(&self, v: LineStyleTextureSlotMappingX) -> PyResult<()> {
+    pub fn set_mapping_x(&self, v: LineStyleTextureSlotMappingX) -> PyResult<()> {
         self.bound().setattr("mapping_x", v)
     }
-    fn get_mapping_y(&self) -> PyResult<LineStyleTextureSlotMappingY> {
+    pub fn get_mapping_y(&self) -> PyResult<LineStyleTextureSlotMappingY> {
         let x = self.bound().getattr("mapping_y")?;
         x.extract()
     }
-    fn set_mapping_y(&self, v: LineStyleTextureSlotMappingY) -> PyResult<()> {
+    pub fn set_mapping_y(&self, v: LineStyleTextureSlotMappingY) -> PyResult<()> {
         self.bound().setattr("mapping_y", v)
     }
-    fn get_mapping_z(&self) -> PyResult<LineStyleTextureSlotMappingZ> {
+    pub fn get_mapping_z(&self) -> PyResult<LineStyleTextureSlotMappingZ> {
         let x = self.bound().getattr("mapping_z")?;
         x.extract()
     }
-    fn set_mapping_z(&self, v: LineStyleTextureSlotMappingZ) -> PyResult<()> {
+    pub fn set_mapping_z(&self, v: LineStyleTextureSlotMappingZ) -> PyResult<()> {
         self.bound().setattr("mapping_z", v)
     }
-    fn get_mapping(&self) -> PyResult<LineStyleTextureSlotMapping> {
+    pub fn get_mapping(&self) -> PyResult<LineStyleTextureSlotMapping> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
-    fn set_mapping(&self, v: LineStyleTextureSlotMapping) -> PyResult<()> {
+    pub fn set_mapping(&self, v: LineStyleTextureSlotMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
-    fn get_use_map_color_diffuse(&self) -> PyResult<bool> {
+    pub fn get_use_map_color_diffuse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_color_diffuse")?;
         x.extract()
     }
-    fn set_use_map_color_diffuse(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_color_diffuse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_color_diffuse", v)
     }
-    fn get_use_map_alpha(&self) -> PyResult<bool> {
+    pub fn get_use_map_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_alpha")?;
         x.extract()
     }
-    fn set_use_map_alpha(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_map_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_alpha", v)
     }
-    fn get_texture_coords(&self) -> PyResult<LineStyleTextureSlotTextureCoords> {
+    pub fn get_texture_coords(&self) -> PyResult<LineStyleTextureSlotTextureCoords> {
         let x = self.bound().getattr("texture_coords")?;
         x.extract()
     }
-    fn set_texture_coords(&self, v: LineStyleTextureSlotTextureCoords) -> PyResult<()> {
+    pub fn set_texture_coords(&self, v: LineStyleTextureSlotTextureCoords) -> PyResult<()> {
         self.bound().setattr("texture_coords", v)
     }
-    fn get_alpha_factor(&self) -> PyResult<f32> {
+    pub fn get_alpha_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha_factor")?;
         x.extract()
     }
-    fn set_alpha_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_alpha_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha_factor", v)
     }
-    fn get_diffuse_color_factor(&self) -> PyResult<f32> {
+    pub fn get_diffuse_color_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("diffuse_color_factor")?;
         x.extract()
     }
-    fn set_diffuse_color_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_diffuse_color_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("diffuse_color_factor", v)
     }
 }

@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for ShaderNodeUVMap<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeUVMap<'py> {}
-impl<'py> IsShaderNodeUVMap<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> ShaderNodeUVMap<'py> {
-}
-pub trait IsShaderNodeUVMap<'py>: IsShaderNode<'py> {
-    fn get_from_instancer(&self) -> PyResult<bool> {
+    pub fn get_from_instancer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("from_instancer")?;
         x.extract()
     }
-    fn set_from_instancer(&self, v: bool) -> PyResult<()> {
+    pub fn set_from_instancer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("from_instancer", v)
     }
-    fn get_uv_map(&self) -> PyResult<String> {
+    pub fn get_uv_map(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_map")?;
         x.extract()
     }
-    fn set_uv_map(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_map", v)
     }
 }

@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for SpaceClipOverlay<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSpaceClipOverlay<'py> for SpaceClipOverlay<'py> {}
 impl<'py> SpaceClipOverlay<'py> {
-}
-pub trait IsSpaceClipOverlay<'py>: BpyStruct<'py> {
-    fn get_show_overlays(&self) -> PyResult<bool> {
+    pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()
     }
-    fn set_show_overlays(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_overlays", v)
     }
-    fn get_show_cursor(&self) -> PyResult<bool> {
+    pub fn get_show_cursor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cursor")?;
         x.extract()
     }
-    fn set_show_cursor(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_cursor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cursor", v)
     }
 }

@@ -158,43 +158,40 @@ impl<'py> IntoPyObject<'py> for UserSolidLight<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUserSolidLight<'py> for UserSolidLight<'py> {}
 impl<'py> UserSolidLight<'py> {
-}
-pub trait IsUserSolidLight<'py>: BpyStruct<'py> {
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-    fn get_smooth(&self) -> PyResult<f32> {
+    pub fn get_smooth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("smooth")?;
         x.extract()
     }
-    fn set_smooth(&self, v: f32) -> PyResult<()> {
+    pub fn set_smooth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("smooth", v)
     }
-    fn get_direction(&self) -> PyResult<[f32; 3]> {
+    pub fn get_direction(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("direction")?;
         x.extract()
     }
-    fn set_direction(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_direction(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("direction", v)
     }
-    fn get_specular_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_specular_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("specular_color")?;
         x.extract()
     }
-    fn set_specular_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_specular_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("specular_color", v)
     }
-    fn get_diffuse_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_diffuse_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("diffuse_color")?;
         x.extract()
     }
-    fn set_diffuse_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_diffuse_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("diffuse_color", v)
     }
 }

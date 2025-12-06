@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeMergeLayers<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeMergeLayers<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMergeLayers<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMergeLayers<'py> {}
-impl<'py> IsGeometryNodeMergeLayers<'py> for GeometryNodeMergeLayers<'py> {}
 impl<'py> GeometryNodeMergeLayers<'py> {
-}
-pub trait IsGeometryNodeMergeLayers<'py>: IsGeometryNode<'py> {
-    fn get_mode(&self) -> PyResult<GeometryNodeMergeLayersMode> {
+    pub fn get_mode(&self) -> PyResult<GeometryNodeMergeLayersMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: GeometryNodeMergeLayersMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: GeometryNodeMergeLayersMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
 }

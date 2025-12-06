@@ -48,32 +48,29 @@ impl<'py> IntoPyObject<'py> for CompositorNodeCryptomatte<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeCryptomatte<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeCryptomatte<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeCryptomatte<'py> {}
-impl<'py> IsCompositorNodeCryptomatte<'py> for CompositorNodeCryptomatte<'py> {}
 impl<'py> CompositorNodeCryptomatte<'py> {
-}
-pub trait IsCompositorNodeCryptomatte<'py>: IsCompositorNode<'py> {
-    fn get_matte_id(&self) -> PyResult<String> {
+    pub fn get_matte_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("matte_id")?;
         x.extract()
     }
-    fn set_matte_id(&self, v: &str) -> PyResult<()> {
+    pub fn set_matte_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("matte_id", v)
     }
-    fn get_add(&self) -> PyResult<[f32; 3]> {
+    pub fn get_add(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("add")?;
         x.extract()
     }
-    fn set_add(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_add(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("add", v)
     }
-    fn get_remove(&self) -> PyResult<[f32; 3]> {
+    pub fn get_remove(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("remove")?;
         x.extract()
     }
-    fn set_remove(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_remove(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("remove", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

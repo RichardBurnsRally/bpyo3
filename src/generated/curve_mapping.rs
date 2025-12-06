@@ -45,78 +45,75 @@ impl<'py> IntoPyObject<'py> for CurveMapping<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsCurveMapping<'py> for CurveMapping<'py> {}
 impl<'py> CurveMapping<'py> {
-}
-pub trait IsCurveMapping<'py>: BpyStruct<'py> {
-    fn get_tone(&self) -> PyResult<CurveMappingTone> {
+    pub fn get_tone(&self) -> PyResult<CurveMappingTone> {
         let x = self.bound().getattr("tone")?;
         x.extract()
     }
-    fn set_tone(&self, v: CurveMappingTone) -> PyResult<()> {
+    pub fn set_tone(&self, v: CurveMappingTone) -> PyResult<()> {
         self.bound().setattr("tone", v)
     }
-    fn get_use_clip(&self) -> PyResult<bool> {
+    pub fn get_use_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clip")?;
         x.extract()
     }
-    fn set_use_clip(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clip", v)
     }
-    fn get_clip_min_x(&self) -> PyResult<f32> {
+    pub fn get_clip_min_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_min_x")?;
         x.extract()
     }
-    fn set_clip_min_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_clip_min_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_min_x", v)
     }
-    fn get_clip_min_y(&self) -> PyResult<f32> {
+    pub fn get_clip_min_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_min_y")?;
         x.extract()
     }
-    fn set_clip_min_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_clip_min_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_min_y", v)
     }
-    fn get_clip_max_x(&self) -> PyResult<f32> {
+    pub fn get_clip_max_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_max_x")?;
         x.extract()
     }
-    fn set_clip_max_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_clip_max_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_max_x", v)
     }
-    fn get_clip_max_y(&self) -> PyResult<f32> {
+    pub fn get_clip_max_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_max_y")?;
         x.extract()
     }
-    fn set_clip_max_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_clip_max_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_max_y", v)
     }
-    fn get_extend(&self) -> PyResult<CurveMappingExtend> {
+    pub fn get_extend(&self) -> PyResult<CurveMappingExtend> {
         let x = self.bound().getattr("extend")?;
         x.extract()
     }
-    fn set_extend(&self, v: CurveMappingExtend) -> PyResult<()> {
+    pub fn set_extend(&self, v: CurveMappingExtend) -> PyResult<()> {
         self.bound().setattr("extend", v)
     }
-    fn get_curves(&self) -> PyResult<BpyPropCollection<'py, CurveMap<'py>>> {
+    pub fn get_curves(&self) -> PyResult<BpyPropCollection<'py, CurveMap<'py>>> {
         let x = self.bound().getattr("curves")?;
         x.extract()
     }
-    fn get_black_level(&self) -> PyResult<[f32; 3]> {
+    pub fn get_black_level(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("black_level")?;
         x.extract()
     }
-    fn set_black_level(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_black_level(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("black_level", v)
     }
-    fn get_white_level(&self) -> PyResult<[f32; 3]> {
+    pub fn get_white_level(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("white_level")?;
         x.extract()
     }
-    fn set_white_level(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_white_level(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("white_level", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {
@@ -126,7 +123,7 @@ pub trait IsCurveMapping<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
-    fn reset_view(
+    pub fn reset_view(
         &self,
     ) -> PyResult<()>
     {
@@ -136,7 +133,7 @@ pub trait IsCurveMapping<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("reset_view", args, None)?;
         Ok(())
     }
-    fn initialize(
+    pub fn initialize(
         &self,
     ) -> PyResult<()>
     {
@@ -146,7 +143,7 @@ pub trait IsCurveMapping<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("initialize", args, None)?;
         Ok(())
     }
-    fn evaluate(
+    pub fn evaluate(
         &self,
         curve: &CurveMap<'py>,
         position: f32,

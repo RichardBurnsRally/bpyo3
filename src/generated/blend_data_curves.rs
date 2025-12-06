@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for BlendDataCurves<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsBlendDataCurves<'py> for BlendDataCurves<'py> {}
 impl<'py> BlendDataCurves<'py> {
-}
-pub trait IsBlendDataCurves<'py>: BpyStruct<'py> {
-    fn new<A>(
+    pub fn new<A>(
         &self,
         name: &str,
     ) -> PyResult<(A)>
@@ -64,7 +61,7 @@ pub trait IsBlendDataCurves<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    fn remove<T0>(
+    pub fn remove<T0>(
         &self,
         curve: &T0,
         do_unlink: Option<bool>,
@@ -92,7 +89,7 @@ pub trait IsBlendDataCurves<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
-    fn tag(
+    pub fn tag(
         &self,
         value: bool,
     ) -> PyResult<()>

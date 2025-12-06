@@ -45,70 +45,67 @@ impl<'py> IntoPyObject<'py> for MotionPath<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMotionPath<'py> for MotionPath<'py> {}
 impl<'py> MotionPath<'py> {
-}
-pub trait IsMotionPath<'py>: BpyStruct<'py> {
-    fn get_points(&self) -> PyResult<BpyPropCollection<'py, MotionPathVert<'py>>> {
+    pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, MotionPathVert<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn get_length(&self) -> PyResult<i64> {
+    pub fn get_length(&self) -> PyResult<i64> {
         let x = self.bound().getattr("length")?;
         x.extract()
     }
-    fn get_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_color_post(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color_post(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color_post")?;
         x.extract()
     }
-    fn set_color_post(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color_post(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color_post", v)
     }
-    fn get_line_thickness(&self) -> PyResult<i64> {
+    pub fn get_line_thickness(&self) -> PyResult<i64> {
         let x = self.bound().getattr("line_thickness")?;
         x.extract()
     }
-    fn set_line_thickness(&self, v: i64) -> PyResult<()> {
+    pub fn set_line_thickness(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("line_thickness", v)
     }
-    fn get_use_bone_head(&self) -> PyResult<bool> {
+    pub fn get_use_bone_head(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bone_head")?;
         x.extract()
     }
-    fn get_is_modified(&self) -> PyResult<bool> {
+    pub fn get_is_modified(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_modified")?;
         x.extract()
     }
-    fn set_is_modified(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_modified(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_modified", v)
     }
-    fn get_use_custom_color(&self) -> PyResult<bool> {
+    pub fn get_use_custom_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_color")?;
         x.extract()
     }
-    fn set_use_custom_color(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_color", v)
     }
-    fn get_lines(&self) -> PyResult<bool> {
+    pub fn get_lines(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lines")?;
         x.extract()
     }
-    fn set_lines(&self, v: bool) -> PyResult<()> {
+    pub fn set_lines(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lines", v)
     }
 }

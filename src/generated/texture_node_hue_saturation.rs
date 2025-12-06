@@ -48,8 +48,5 @@ impl<'py> IntoPyObject<'py> for TextureNodeHueSaturation<'py> {
 impl<'py> IsTextureNode<'py> for TextureNodeHueSaturation<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeHueSaturation<'py> {}
 impl<'py> IsNode<'py> for TextureNodeHueSaturation<'py> {}
-impl<'py> IsTextureNodeHueSaturation<'py> for TextureNodeHueSaturation<'py> {}
 impl<'py> TextureNodeHueSaturation<'py> {
-}
-pub trait IsTextureNodeHueSaturation<'py>: IsTextureNode<'py> {
 }

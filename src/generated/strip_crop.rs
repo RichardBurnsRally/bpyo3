@@ -45,36 +45,33 @@ impl<'py> IntoPyObject<'py> for StripCrop<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsStripCrop<'py> for StripCrop<'py> {}
 impl<'py> StripCrop<'py> {
-}
-pub trait IsStripCrop<'py>: BpyStruct<'py> {
-    fn get_max_y(&self) -> PyResult<i64> {
+    pub fn get_max_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_y")?;
         x.extract()
     }
-    fn set_max_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_y(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("max_y", v)
     }
-    fn get_min_y(&self) -> PyResult<i64> {
+    pub fn get_min_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("min_y")?;
         x.extract()
     }
-    fn set_min_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_y(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("min_y", v)
     }
-    fn get_min_x(&self) -> PyResult<i64> {
+    pub fn get_min_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("min_x")?;
         x.extract()
     }
-    fn set_min_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_x(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("min_x", v)
     }
-    fn get_max_x(&self) -> PyResult<i64> {
+    pub fn get_max_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_x")?;
         x.extract()
     }
-    fn set_max_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_x(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("max_x", v)
     }
 }

@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ViewLayers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsViewLayers<'py> for ViewLayers<'py> {}
 impl<'py> ViewLayers<'py> {
-}
-pub trait IsViewLayers<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(ViewLayer<'py>)>
@@ -61,7 +58,7 @@ pub trait IsViewLayers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         layer: &ViewLayer<'py>,
     ) -> PyResult<()>
@@ -73,7 +70,7 @@ pub trait IsViewLayers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn move_(
+    pub fn move_(
         &self,
         from_index: i64,
         to_index: i64,

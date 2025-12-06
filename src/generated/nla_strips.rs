@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for NlaStrips<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsNlaStrips<'py> for NlaStrips<'py> {}
 impl<'py> NlaStrips<'py> {
-}
-pub trait IsNlaStrips<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         start: i64,
@@ -65,7 +62,7 @@ pub trait IsNlaStrips<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         strip: &NlaStrip<'py>,
     ) -> PyResult<()>

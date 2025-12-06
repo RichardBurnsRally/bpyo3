@@ -46,15 +46,12 @@ impl<'py> IntoPyObject<'py> for RepeatZoneViewerPathElem<'py> {
     }
 }
 impl<'py> IsViewerPathElem<'py> for RepeatZoneViewerPathElem<'py> {}
-impl<'py> IsRepeatZoneViewerPathElem<'py> for RepeatZoneViewerPathElem<'py> {}
 impl<'py> RepeatZoneViewerPathElem<'py> {
-}
-pub trait IsRepeatZoneViewerPathElem<'py>: IsViewerPathElem<'py> {
-    fn get_repeat_output_node_id(&self) -> PyResult<i64> {
+    pub fn get_repeat_output_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("repeat_output_node_id")?;
         x.extract()
     }
-    fn set_repeat_output_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_repeat_output_node_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("repeat_output_node_id", v)
     }
 }

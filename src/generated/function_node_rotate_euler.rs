@@ -48,23 +48,20 @@ impl<'py> IntoPyObject<'py> for FunctionNodeRotateEuler<'py> {
 impl<'py> IsFunctionNode<'py> for FunctionNodeRotateEuler<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeRotateEuler<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeRotateEuler<'py> {}
-impl<'py> IsFunctionNodeRotateEuler<'py> for FunctionNodeRotateEuler<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeRotateEuler<'py> {}
 impl<'py> FunctionNodeRotateEuler<'py> {
-}
-pub trait IsFunctionNodeRotateEuler<'py>: IsFunctionNode<'py> {
-    fn get_rotation_type(&self) -> PyResult<FunctionNodeRotateEulerRotationType> {
+    pub fn get_rotation_type(&self) -> PyResult<FunctionNodeRotateEulerRotationType> {
         let x = self.bound().getattr("rotation_type")?;
         x.extract()
     }
-    fn set_rotation_type(&self, v: FunctionNodeRotateEulerRotationType) -> PyResult<()> {
+    pub fn set_rotation_type(&self, v: FunctionNodeRotateEulerRotationType) -> PyResult<()> {
         self.bound().setattr("rotation_type", v)
     }
-    fn get_space(&self) -> PyResult<FunctionNodeRotateEulerSpace> {
+    pub fn get_space(&self) -> PyResult<FunctionNodeRotateEulerSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn set_space(&self, v: FunctionNodeRotateEulerSpace) -> PyResult<()> {
+    pub fn set_space(&self, v: FunctionNodeRotateEulerSpace) -> PyResult<()> {
         self.bound().setattr("space", v)
     }
 }

@@ -45,362 +45,359 @@ impl<'py> IntoPyObject<'py> for FieldSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFieldSettings<'py> for FieldSettings<'py> {}
 impl<'py> FieldSettings<'py> {
-}
-pub trait IsFieldSettings<'py>: BpyStruct<'py> {
-    fn get_type(&self) -> PyResult<FieldSettingsType> {
+    pub fn get_type(&self) -> PyResult<FieldSettingsType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
-    fn set_type(&self, v: FieldSettingsType) -> PyResult<()> {
+    pub fn set_type(&self, v: FieldSettingsType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-    fn get_shape(&self) -> PyResult<FieldSettingsShape> {
+    pub fn get_shape(&self) -> PyResult<FieldSettingsShape> {
         let x = self.bound().getattr("shape")?;
         x.extract()
     }
-    fn set_shape(&self, v: FieldSettingsShape) -> PyResult<()> {
+    pub fn set_shape(&self, v: FieldSettingsShape) -> PyResult<()> {
         self.bound().setattr("shape", v)
     }
-    fn get_falloff_type(&self) -> PyResult<FieldSettingsFalloffType> {
+    pub fn get_falloff_type(&self) -> PyResult<FieldSettingsFalloffType> {
         let x = self.bound().getattr("falloff_type")?;
         x.extract()
     }
-    fn set_falloff_type(&self, v: FieldSettingsFalloffType) -> PyResult<()> {
+    pub fn set_falloff_type(&self, v: FieldSettingsFalloffType) -> PyResult<()> {
         self.bound().setattr("falloff_type", v)
     }
-    fn get_texture_mode(&self) -> PyResult<FieldSettingsTextureMode> {
+    pub fn get_texture_mode(&self) -> PyResult<FieldSettingsTextureMode> {
         let x = self.bound().getattr("texture_mode")?;
         x.extract()
     }
-    fn set_texture_mode(&self, v: FieldSettingsTextureMode) -> PyResult<()> {
+    pub fn set_texture_mode(&self, v: FieldSettingsTextureMode) -> PyResult<()> {
         self.bound().setattr("texture_mode", v)
     }
-    fn get_z_direction(&self) -> PyResult<FieldSettingsZDirection> {
+    pub fn get_z_direction(&self) -> PyResult<FieldSettingsZDirection> {
         let x = self.bound().getattr("z_direction")?;
         x.extract()
     }
-    fn set_z_direction(&self, v: FieldSettingsZDirection) -> PyResult<()> {
+    pub fn set_z_direction(&self, v: FieldSettingsZDirection) -> PyResult<()> {
         self.bound().setattr("z_direction", v)
     }
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
-    fn get_linear_drag(&self) -> PyResult<f32> {
+    pub fn get_linear_drag(&self) -> PyResult<f32> {
         let x = self.bound().getattr("linear_drag")?;
         x.extract()
     }
-    fn set_linear_drag(&self, v: f32) -> PyResult<()> {
+    pub fn set_linear_drag(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("linear_drag", v)
     }
-    fn get_harmonic_damping(&self) -> PyResult<f32> {
+    pub fn get_harmonic_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("harmonic_damping")?;
         x.extract()
     }
-    fn set_harmonic_damping(&self, v: f32) -> PyResult<()> {
+    pub fn set_harmonic_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("harmonic_damping", v)
     }
-    fn get_quadratic_drag(&self) -> PyResult<f32> {
+    pub fn get_quadratic_drag(&self) -> PyResult<f32> {
         let x = self.bound().getattr("quadratic_drag")?;
         x.extract()
     }
-    fn set_quadratic_drag(&self, v: f32) -> PyResult<()> {
+    pub fn set_quadratic_drag(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("quadratic_drag", v)
     }
-    fn get_flow(&self) -> PyResult<f32> {
+    pub fn get_flow(&self) -> PyResult<f32> {
         let x = self.bound().getattr("flow")?;
         x.extract()
     }
-    fn set_flow(&self, v: f32) -> PyResult<()> {
+    pub fn set_flow(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("flow", v)
     }
-    fn get_wind_factor(&self) -> PyResult<f32> {
+    pub fn get_wind_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wind_factor")?;
         x.extract()
     }
-    fn set_wind_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_wind_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wind_factor", v)
     }
-    fn get_inflow(&self) -> PyResult<f32> {
+    pub fn get_inflow(&self) -> PyResult<f32> {
         let x = self.bound().getattr("inflow")?;
         x.extract()
     }
-    fn set_inflow(&self, v: f32) -> PyResult<()> {
+    pub fn set_inflow(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("inflow", v)
     }
-    fn get_size(&self) -> PyResult<f32> {
+    pub fn get_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_rest_length(&self) -> PyResult<f32> {
+    pub fn get_rest_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rest_length")?;
         x.extract()
     }
-    fn set_rest_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_rest_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rest_length", v)
     }
-    fn get_falloff_power(&self) -> PyResult<f32> {
+    pub fn get_falloff_power(&self) -> PyResult<f32> {
         let x = self.bound().getattr("falloff_power")?;
         x.extract()
     }
-    fn set_falloff_power(&self, v: f32) -> PyResult<()> {
+    pub fn set_falloff_power(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("falloff_power", v)
     }
-    fn get_distance_min(&self) -> PyResult<f32> {
+    pub fn get_distance_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance_min")?;
         x.extract()
     }
-    fn set_distance_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance_min", v)
     }
-    fn get_distance_max(&self) -> PyResult<f32> {
+    pub fn get_distance_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance_max")?;
         x.extract()
     }
-    fn set_distance_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_distance_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance_max", v)
     }
-    fn get_radial_min(&self) -> PyResult<f32> {
+    pub fn get_radial_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radial_min")?;
         x.extract()
     }
-    fn set_radial_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_radial_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radial_min", v)
     }
-    fn get_radial_max(&self) -> PyResult<f32> {
+    pub fn get_radial_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radial_max")?;
         x.extract()
     }
-    fn set_radial_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_radial_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radial_max", v)
     }
-    fn get_radial_falloff(&self) -> PyResult<f32> {
+    pub fn get_radial_falloff(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radial_falloff")?;
         x.extract()
     }
-    fn set_radial_falloff(&self, v: f32) -> PyResult<()> {
+    pub fn set_radial_falloff(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radial_falloff", v)
     }
-    fn get_texture_nabla(&self) -> PyResult<f32> {
+    pub fn get_texture_nabla(&self) -> PyResult<f32> {
         let x = self.bound().getattr("texture_nabla")?;
         x.extract()
     }
-    fn set_texture_nabla(&self, v: f32) -> PyResult<()> {
+    pub fn set_texture_nabla(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("texture_nabla", v)
     }
-    fn get_noise(&self) -> PyResult<f32> {
+    pub fn get_noise(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise")?;
         x.extract()
     }
-    fn set_noise(&self, v: f32) -> PyResult<()> {
+    pub fn set_noise(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise", v)
     }
-    fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
-    fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
-    fn get_use_min_distance(&self) -> PyResult<bool> {
+    pub fn get_use_min_distance(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_min_distance")?;
         x.extract()
     }
-    fn set_use_min_distance(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_min_distance(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_min_distance", v)
     }
-    fn get_use_max_distance(&self) -> PyResult<bool> {
+    pub fn get_use_max_distance(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_max_distance")?;
         x.extract()
     }
-    fn set_use_max_distance(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_max_distance(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_max_distance", v)
     }
-    fn get_use_radial_min(&self) -> PyResult<bool> {
+    pub fn get_use_radial_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_radial_min")?;
         x.extract()
     }
-    fn set_use_radial_min(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_radial_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_radial_min", v)
     }
-    fn get_use_radial_max(&self) -> PyResult<bool> {
+    pub fn get_use_radial_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_radial_max")?;
         x.extract()
     }
-    fn set_use_radial_max(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_radial_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_radial_max", v)
     }
-    fn get_use_object_coords(&self) -> PyResult<bool> {
+    pub fn get_use_object_coords(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_object_coords")?;
         x.extract()
     }
-    fn set_use_object_coords(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_object_coords(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_object_coords", v)
     }
-    fn get_use_global_coords(&self) -> PyResult<bool> {
+    pub fn get_use_global_coords(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_global_coords")?;
         x.extract()
     }
-    fn set_use_global_coords(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_global_coords(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_global_coords", v)
     }
-    fn get_use_2d_force(&self) -> PyResult<bool> {
+    pub fn get_use_2d_force(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_2d_force")?;
         x.extract()
     }
-    fn set_use_2d_force(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_2d_force(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_2d_force", v)
     }
-    fn get_use_root_coords(&self) -> PyResult<bool> {
+    pub fn get_use_root_coords(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_root_coords")?;
         x.extract()
     }
-    fn set_use_root_coords(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_root_coords(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_root_coords", v)
     }
-    fn get_apply_to_location(&self) -> PyResult<bool> {
+    pub fn get_apply_to_location(&self) -> PyResult<bool> {
         let x = self.bound().getattr("apply_to_location")?;
         x.extract()
     }
-    fn set_apply_to_location(&self, v: bool) -> PyResult<()> {
+    pub fn set_apply_to_location(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("apply_to_location", v)
     }
-    fn get_apply_to_rotation(&self) -> PyResult<bool> {
+    pub fn get_apply_to_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("apply_to_rotation")?;
         x.extract()
     }
-    fn set_apply_to_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_apply_to_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("apply_to_rotation", v)
     }
-    fn get_use_absorption(&self) -> PyResult<bool> {
+    pub fn get_use_absorption(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_absorption")?;
         x.extract()
     }
-    fn set_use_absorption(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_absorption(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_absorption", v)
     }
-    fn get_use_multiple_springs(&self) -> PyResult<bool> {
+    pub fn get_use_multiple_springs(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multiple_springs")?;
         x.extract()
     }
-    fn set_use_multiple_springs(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_multiple_springs(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multiple_springs", v)
     }
-    fn get_use_smoke_density(&self) -> PyResult<bool> {
+    pub fn get_use_smoke_density(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smoke_density")?;
         x.extract()
     }
-    fn set_use_smoke_density(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_smoke_density(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smoke_density", v)
     }
-    fn get_use_gravity_falloff(&self) -> PyResult<bool> {
+    pub fn get_use_gravity_falloff(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gravity_falloff")?;
         x.extract()
     }
-    fn set_use_gravity_falloff(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gravity_falloff(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gravity_falloff", v)
     }
-    fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("texture", v)
     }
-    fn get_source_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_source_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("source_object")?;
         x.extract()
     }
-    fn set_source_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_source_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("source_object", v)
     }
-    fn get_guide_minimum(&self) -> PyResult<f32> {
+    pub fn get_guide_minimum(&self) -> PyResult<f32> {
         let x = self.bound().getattr("guide_minimum")?;
         x.extract()
     }
-    fn set_guide_minimum(&self, v: f32) -> PyResult<()> {
+    pub fn set_guide_minimum(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("guide_minimum", v)
     }
-    fn get_guide_free(&self) -> PyResult<f32> {
+    pub fn get_guide_free(&self) -> PyResult<f32> {
         let x = self.bound().getattr("guide_free")?;
         x.extract()
     }
-    fn set_guide_free(&self, v: f32) -> PyResult<()> {
+    pub fn set_guide_free(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("guide_free", v)
     }
-    fn get_use_guide_path_add(&self) -> PyResult<bool> {
+    pub fn get_use_guide_path_add(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_guide_path_add")?;
         x.extract()
     }
-    fn set_use_guide_path_add(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_guide_path_add(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_guide_path_add", v)
     }
-    fn get_use_guide_path_weight(&self) -> PyResult<bool> {
+    pub fn get_use_guide_path_weight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_guide_path_weight")?;
         x.extract()
     }
-    fn set_use_guide_path_weight(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_guide_path_weight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_guide_path_weight", v)
     }
-    fn get_guide_clump_amount(&self) -> PyResult<f32> {
+    pub fn get_guide_clump_amount(&self) -> PyResult<f32> {
         let x = self.bound().getattr("guide_clump_amount")?;
         x.extract()
     }
-    fn set_guide_clump_amount(&self, v: f32) -> PyResult<()> {
+    pub fn set_guide_clump_amount(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("guide_clump_amount", v)
     }
-    fn get_guide_clump_shape(&self) -> PyResult<f32> {
+    pub fn get_guide_clump_shape(&self) -> PyResult<f32> {
         let x = self.bound().getattr("guide_clump_shape")?;
         x.extract()
     }
-    fn set_guide_clump_shape(&self, v: f32) -> PyResult<()> {
+    pub fn set_guide_clump_shape(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("guide_clump_shape", v)
     }
-    fn get_guide_kink_type(&self) -> PyResult<FieldSettingsGuideKinkType> {
+    pub fn get_guide_kink_type(&self) -> PyResult<FieldSettingsGuideKinkType> {
         let x = self.bound().getattr("guide_kink_type")?;
         x.extract()
     }
-    fn set_guide_kink_type(&self, v: FieldSettingsGuideKinkType) -> PyResult<()> {
+    pub fn set_guide_kink_type(&self, v: FieldSettingsGuideKinkType) -> PyResult<()> {
         self.bound().setattr("guide_kink_type", v)
     }
-    fn get_guide_kink_axis(&self) -> PyResult<AxisXyzItems> {
+    pub fn get_guide_kink_axis(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("guide_kink_axis")?;
         x.extract()
     }
-    fn set_guide_kink_axis(&self, v: AxisXyzItems) -> PyResult<()> {
+    pub fn set_guide_kink_axis(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("guide_kink_axis", v)
     }
-    fn get_guide_kink_frequency(&self) -> PyResult<f32> {
+    pub fn get_guide_kink_frequency(&self) -> PyResult<f32> {
         let x = self.bound().getattr("guide_kink_frequency")?;
         x.extract()
     }
-    fn set_guide_kink_frequency(&self, v: f32) -> PyResult<()> {
+    pub fn set_guide_kink_frequency(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("guide_kink_frequency", v)
     }
-    fn get_guide_kink_shape(&self) -> PyResult<f32> {
+    pub fn get_guide_kink_shape(&self) -> PyResult<f32> {
         let x = self.bound().getattr("guide_kink_shape")?;
         x.extract()
     }
-    fn set_guide_kink_shape(&self, v: f32) -> PyResult<()> {
+    pub fn set_guide_kink_shape(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("guide_kink_shape", v)
     }
-    fn get_guide_kink_amplitude(&self) -> PyResult<f32> {
+    pub fn get_guide_kink_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("guide_kink_amplitude")?;
         x.extract()
     }
-    fn set_guide_kink_amplitude(&self, v: f32) -> PyResult<()> {
+    pub fn set_guide_kink_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("guide_kink_amplitude", v)
     }
 }

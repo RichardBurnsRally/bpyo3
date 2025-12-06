@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeEllipseMask<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeEllipseMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeEllipseMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeEllipseMask<'py> {}
-impl<'py> IsCompositorNodeEllipseMask<'py> for CompositorNodeEllipseMask<'py> {}
 impl<'py> CompositorNodeEllipseMask<'py> {
-}
-pub trait IsCompositorNodeEllipseMask<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

@@ -46,29 +46,26 @@ impl<'py> IntoPyObject<'py> for SpacePreferences<'py> {
     }
 }
 impl<'py> IsSpace<'py> for SpacePreferences<'py> {}
-impl<'py> IsSpacePreferences<'py> for SpacePreferences<'py> {}
 impl<'py> SpacePreferences<'py> {
-}
-pub trait IsSpacePreferences<'py>: IsSpace<'py> {
-    fn get_show_region_ui(&self) -> PyResult<bool> {
+    pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()
     }
-    fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
-    fn get_filter_type(&self) -> PyResult<SpacePreferencesFilterType> {
+    pub fn get_filter_type(&self) -> PyResult<SpacePreferencesFilterType> {
         let x = self.bound().getattr("filter_type")?;
         x.extract()
     }
-    fn set_filter_type(&self, v: SpacePreferencesFilterType) -> PyResult<()> {
+    pub fn set_filter_type(&self, v: SpacePreferencesFilterType) -> PyResult<()> {
         self.bound().setattr("filter_type", v)
     }
-    fn get_filter_text(&self) -> PyResult<String> {
+    pub fn get_filter_text(&self) -> PyResult<String> {
         let x = self.bound().getattr("filter_text")?;
         x.extract()
     }
-    fn set_filter_text(&self, v: &str) -> PyResult<()> {
+    pub fn set_filter_text(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filter_text", v)
     }
 }

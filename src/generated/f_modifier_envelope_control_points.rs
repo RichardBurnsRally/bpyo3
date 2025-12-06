@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for FModifierEnvelopeControlPoints<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFModifierEnvelopeControlPoints<'py> for FModifierEnvelopeControlPoints<'py> {}
 impl<'py> FModifierEnvelopeControlPoints<'py> {
-}
-pub trait IsFModifierEnvelopeControlPoints<'py>: BpyStruct<'py> {
-    fn add(
+    pub fn add(
         &self,
         frame: f32,
     ) -> PyResult<(FModifierEnvelopeControlPoint<'py>)>
@@ -61,7 +58,7 @@ pub trait IsFModifierEnvelopeControlPoints<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         point: &FModifierEnvelopeControlPoint<'py>,
     ) -> PyResult<()>

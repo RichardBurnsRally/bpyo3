@@ -194,89 +194,86 @@ impl<'py> IntoPyObject<'py> for MaskLayer<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMaskLayer<'py> for MaskLayer<'py> {}
 impl<'py> MaskLayer<'py> {
-}
-pub trait IsMaskLayer<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_splines(&self) -> PyResult<MaskSplines<'py>> {
+    pub fn get_splines(&self) -> PyResult<MaskSplines<'py>> {
         let x = self.bound().getattr("splines")?;
         x.extract()
     }
-    fn get_hide(&self) -> PyResult<bool> {
+    pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
-    fn set_hide(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
-    fn get_hide_select(&self) -> PyResult<bool> {
+    pub fn get_hide_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_select")?;
         x.extract()
     }
-    fn set_hide_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_select", v)
     }
-    fn get_hide_render(&self) -> PyResult<bool> {
+    pub fn get_hide_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_render")?;
         x.extract()
     }
-    fn set_hide_render(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_render", v)
     }
-    fn get_select(&self) -> PyResult<bool> {
+    pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
-    fn set_select(&self, v: bool) -> PyResult<()> {
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
-    fn get_alpha(&self) -> PyResult<f32> {
+    pub fn get_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
-    fn set_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
-    fn get_blend(&self) -> PyResult<MaskLayerBlend> {
+    pub fn get_blend(&self) -> PyResult<MaskLayerBlend> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
-    fn set_blend(&self, v: MaskLayerBlend) -> PyResult<()> {
+    pub fn set_blend(&self, v: MaskLayerBlend) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
-    fn get_invert(&self) -> PyResult<bool> {
+    pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
-    fn set_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
-    fn get_falloff(&self) -> PyResult<ProportionalFalloffCurveOnlyItems> {
+    pub fn get_falloff(&self) -> PyResult<ProportionalFalloffCurveOnlyItems> {
         let x = self.bound().getattr("falloff")?;
         x.extract()
     }
-    fn set_falloff(&self, v: ProportionalFalloffCurveOnlyItems) -> PyResult<()> {
+    pub fn set_falloff(&self, v: ProportionalFalloffCurveOnlyItems) -> PyResult<()> {
         self.bound().setattr("falloff", v)
     }
-    fn get_use_fill_holes(&self) -> PyResult<bool> {
+    pub fn get_use_fill_holes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fill_holes")?;
         x.extract()
     }
-    fn set_use_fill_holes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fill_holes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fill_holes", v)
     }
-    fn get_use_fill_overlap(&self) -> PyResult<bool> {
+    pub fn get_use_fill_overlap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fill_overlap")?;
         x.extract()
     }
-    fn set_use_fill_overlap(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_fill_overlap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fill_overlap", v)
     }
 }

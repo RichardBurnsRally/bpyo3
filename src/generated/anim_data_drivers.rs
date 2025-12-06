@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for AnimDataDrivers<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAnimDataDrivers<'py> for AnimDataDrivers<'py> {}
 impl<'py> AnimDataDrivers<'py> {
-}
-pub trait IsAnimDataDrivers<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         data_path: &str,
         index: Option<i64>,
@@ -66,7 +63,7 @@ pub trait IsAnimDataDrivers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         driver: &FCurve<'py>,
     ) -> PyResult<()>
@@ -78,7 +75,7 @@ pub trait IsAnimDataDrivers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn from_existing(
+    pub fn from_existing(
         &self,
         src_driver: Option<&FCurve<'py>>,
     ) -> PyResult<(FCurve<'py>)>
@@ -93,7 +90,7 @@ pub trait IsAnimDataDrivers<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("from_existing", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn find(
+    pub fn find(
         &self,
         data_path: &str,
         index: Option<i64>,

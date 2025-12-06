@@ -45,30 +45,27 @@ impl<'py> IntoPyObject<'py> for KeyConfigurations<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyConfigurations<'py> for KeyConfigurations<'py> {}
 impl<'py> KeyConfigurations<'py> {
-}
-pub trait IsKeyConfigurations<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<Option<KeyConfig<'py>>> {
+    pub fn get_active(&self) -> PyResult<Option<KeyConfig<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    fn set_active(&self, v: Option<&KeyConfig<'py>>) -> PyResult<()> {
+    pub fn set_active(&self, v: Option<&KeyConfig<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
-    fn get_default(&self) -> PyResult<KeyConfig<'py>> {
+    pub fn get_default(&self) -> PyResult<KeyConfig<'py>> {
         let x = self.bound().getattr("default")?;
         x.extract()
     }
-    fn get_addon(&self) -> PyResult<KeyConfig<'py>> {
+    pub fn get_addon(&self) -> PyResult<KeyConfig<'py>> {
         let x = self.bound().getattr("addon")?;
         x.extract()
     }
-    fn get_user(&self) -> PyResult<KeyConfig<'py>> {
+    pub fn get_user(&self) -> PyResult<KeyConfig<'py>> {
         let x = self.bound().getattr("user")?;
         x.extract()
     }
-    fn new(
+    pub fn new(
         &self,
         name: &str,
     ) -> PyResult<(KeyConfig<'py>)>
@@ -80,7 +77,7 @@ pub trait IsKeyConfigurations<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         keyconfig: &KeyConfig<'py>,
     ) -> PyResult<()>
@@ -92,7 +89,7 @@ pub trait IsKeyConfigurations<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn find_item_from_operator(
+    pub fn find_item_from_operator(
         &self,
         idname: &str,
         context: Option<OperatorContextItems>,
@@ -121,7 +118,7 @@ pub trait IsKeyConfigurations<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("find_item_from_operator", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn update(
+    pub fn update(
         &self,
         keep_properties: Option<bool>,
     ) -> PyResult<()>

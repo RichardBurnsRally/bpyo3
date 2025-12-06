@@ -45,57 +45,54 @@ impl<'py> IntoPyObject<'py> for FluidEffectorSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsFluidEffectorSettings<'py> for FluidEffectorSettings<'py> {}
 impl<'py> FluidEffectorSettings<'py> {
-}
-pub trait IsFluidEffectorSettings<'py>: BpyStruct<'py> {
-    fn get_effector_type(&self) -> PyResult<FluidEffectorSettingsEffectorType> {
+    pub fn get_effector_type(&self) -> PyResult<FluidEffectorSettingsEffectorType> {
         let x = self.bound().getattr("effector_type")?;
         x.extract()
     }
-    fn set_effector_type(&self, v: FluidEffectorSettingsEffectorType) -> PyResult<()> {
+    pub fn set_effector_type(&self, v: FluidEffectorSettingsEffectorType) -> PyResult<()> {
         self.bound().setattr("effector_type", v)
     }
-    fn get_surface_distance(&self) -> PyResult<f32> {
+    pub fn get_surface_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("surface_distance")?;
         x.extract()
     }
-    fn set_surface_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_surface_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("surface_distance", v)
     }
-    fn get_use_plane_init(&self) -> PyResult<bool> {
+    pub fn get_use_plane_init(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_plane_init")?;
         x.extract()
     }
-    fn set_use_plane_init(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_plane_init(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_plane_init", v)
     }
-    fn get_velocity_factor(&self) -> PyResult<f32> {
+    pub fn get_velocity_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_factor")?;
         x.extract()
     }
-    fn set_velocity_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_velocity_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_factor", v)
     }
-    fn get_guide_mode(&self) -> PyResult<FluidEffectorSettingsGuideMode> {
+    pub fn get_guide_mode(&self) -> PyResult<FluidEffectorSettingsGuideMode> {
         let x = self.bound().getattr("guide_mode")?;
         x.extract()
     }
-    fn set_guide_mode(&self, v: FluidEffectorSettingsGuideMode) -> PyResult<()> {
+    pub fn set_guide_mode(&self, v: FluidEffectorSettingsGuideMode) -> PyResult<()> {
         self.bound().setattr("guide_mode", v)
     }
-    fn get_use_effector(&self) -> PyResult<bool> {
+    pub fn get_use_effector(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_effector")?;
         x.extract()
     }
-    fn set_use_effector(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_effector(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_effector", v)
     }
-    fn get_subframes(&self) -> PyResult<i64> {
+    pub fn get_subframes(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subframes")?;
         x.extract()
     }
-    fn set_subframes(&self, v: i64) -> PyResult<()> {
+    pub fn set_subframes(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("subframes", v)
     }
 }

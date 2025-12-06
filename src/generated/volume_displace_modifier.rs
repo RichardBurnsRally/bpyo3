@@ -46,54 +46,51 @@ impl<'py> IntoPyObject<'py> for VolumeDisplaceModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for VolumeDisplaceModifier<'py> {}
-impl<'py> IsVolumeDisplaceModifier<'py> for VolumeDisplaceModifier<'py> {}
 impl<'py> VolumeDisplaceModifier<'py> {
-}
-pub trait IsVolumeDisplaceModifier<'py>: IsModifier<'py> {
-    fn get_strength(&self) -> PyResult<f32> {
+    pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
-    fn set_strength(&self, v: f32) -> PyResult<()> {
+    pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
-    fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("texture", v)
     }
-    fn get_texture_map_mode(&self) -> PyResult<VolumeDisplaceModifierTextureMapMode> {
+    pub fn get_texture_map_mode(&self) -> PyResult<VolumeDisplaceModifierTextureMapMode> {
         let x = self.bound().getattr("texture_map_mode")?;
         x.extract()
     }
-    fn set_texture_map_mode(&self, v: VolumeDisplaceModifierTextureMapMode) -> PyResult<()> {
+    pub fn set_texture_map_mode(&self, v: VolumeDisplaceModifierTextureMapMode) -> PyResult<()> {
         self.bound().setattr("texture_map_mode", v)
     }
-    fn get_texture_map_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_texture_map_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("texture_map_object")?;
         x.extract()
     }
-    fn set_texture_map_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_texture_map_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("texture_map_object", v)
     }
-    fn get_texture_mid_level(&self) -> PyResult<[f32; 3]> {
+    pub fn get_texture_mid_level(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("texture_mid_level")?;
         x.extract()
     }
-    fn set_texture_mid_level(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_texture_mid_level(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("texture_mid_level", v)
     }
-    fn get_texture_sample_radius(&self) -> PyResult<f32> {
+    pub fn get_texture_sample_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("texture_sample_radius")?;
         x.extract()
     }
-    fn set_texture_sample_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_texture_sample_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("texture_sample_radius", v)
     }
 }

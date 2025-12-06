@@ -47,19 +47,16 @@ impl<'py> IntoPyObject<'py> for ColorStrip<'py> {
 }
 impl<'py> IsEffectStrip<'py> for ColorStrip<'py> {}
 impl<'py> IsStrip<'py> for ColorStrip<'py> {}
-impl<'py> IsColorStrip<'py> for ColorStrip<'py> {}
 impl<'py> ColorStrip<'py> {
-}
-pub trait IsColorStrip<'py>: IsEffectStrip<'py> {
-    fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
-    fn get_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
 }

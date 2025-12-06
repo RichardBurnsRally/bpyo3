@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for Scaling<'py> {
     }
 }
 impl<'py> IsKeyingSetInfo<'py> for Scaling<'py> {}
-impl<'py> IsScaling<'py> for Scaling<'py> {}
 impl<'py> Scaling<'py> {
-}
-pub trait IsScaling<'py>: IsKeyingSetInfo<'py> {
 }

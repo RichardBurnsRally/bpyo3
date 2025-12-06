@@ -138,36 +138,33 @@ impl<'py> IntoPyObject<'py> for TextBox<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTextBox<'py> for TextBox<'py> {}
 impl<'py> TextBox<'py> {
-}
-pub trait IsTextBox<'py>: BpyStruct<'py> {
-    fn get_x(&self) -> PyResult<f32> {
+    pub fn get_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
-    fn set_x(&self, v: f32) -> PyResult<()> {
+    pub fn set_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("x", v)
     }
-    fn get_y(&self) -> PyResult<f32> {
+    pub fn get_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
-    fn set_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("y", v)
     }
-    fn get_width(&self) -> PyResult<f32> {
+    pub fn get_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
-    fn set_width(&self, v: f32) -> PyResult<()> {
+    pub fn set_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("width", v)
     }
-    fn get_height(&self) -> PyResult<f32> {
+    pub fn get_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
-    fn set_height(&self, v: f32) -> PyResult<()> {
+    pub fn set_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("height", v)
     }
 }

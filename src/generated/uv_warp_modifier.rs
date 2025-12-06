@@ -46,99 +46,96 @@ impl<'py> IntoPyObject<'py> for UVWarpModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for UVWarpModifier<'py> {}
-impl<'py> IsUVWarpModifier<'py> for UVWarpModifier<'py> {}
 impl<'py> UVWarpModifier<'py> {
-}
-pub trait IsUVWarpModifier<'py>: IsModifier<'py> {
-    fn get_axis_u(&self) -> PyResult<AxisXyzItems> {
+    pub fn get_axis_u(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("axis_u")?;
         x.extract()
     }
-    fn set_axis_u(&self, v: AxisXyzItems) -> PyResult<()> {
+    pub fn set_axis_u(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("axis_u", v)
     }
-    fn get_axis_v(&self) -> PyResult<AxisXyzItems> {
+    pub fn get_axis_v(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("axis_v")?;
         x.extract()
     }
-    fn set_axis_v(&self, v: AxisXyzItems) -> PyResult<()> {
+    pub fn set_axis_v(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("axis_v", v)
     }
-    fn get_center(&self) -> PyResult<[f32; 2]> {
+    pub fn get_center(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("center")?;
         x.extract()
     }
-    fn set_center(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_center(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("center", v)
     }
-    fn get_offset(&self) -> PyResult<[f32; 2]> {
+    pub fn get_offset(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_scale(&self) -> PyResult<[f32; 2]> {
+    pub fn get_scale(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
-    fn set_scale(&self, v: [f32; 2]) -> PyResult<()> {
+    pub fn set_scale(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
-    fn get_rotation(&self) -> PyResult<f32> {
+    pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
-    fn set_rotation(&self, v: f32) -> PyResult<()> {
+    pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
-    fn get_object_from(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object_from(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object_from")?;
         x.extract()
     }
-    fn set_object_from(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object_from(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object_from", v)
     }
-    fn get_bone_from(&self) -> PyResult<String> {
+    pub fn get_bone_from(&self) -> PyResult<String> {
         let x = self.bound().getattr("bone_from")?;
         x.extract()
     }
-    fn set_bone_from(&self, v: &str) -> PyResult<()> {
+    pub fn set_bone_from(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bone_from", v)
     }
-    fn get_object_to(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_object_to(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object_to")?;
         x.extract()
     }
-    fn set_object_to(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_object_to(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object_to", v)
     }
-    fn get_bone_to(&self) -> PyResult<String> {
+    pub fn get_bone_to(&self) -> PyResult<String> {
         let x = self.bound().getattr("bone_to")?;
         x.extract()
     }
-    fn set_bone_to(&self, v: &str) -> PyResult<()> {
+    pub fn set_bone_to(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bone_to", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_uv_layer(&self) -> PyResult<String> {
+    pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
-    fn set_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
 }

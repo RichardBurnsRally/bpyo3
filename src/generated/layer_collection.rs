@@ -145,55 +145,52 @@ impl<'py> IntoPyObject<'py> for LayerCollection<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsLayerCollection<'py> for LayerCollection<'py> {}
 impl<'py> LayerCollection<'py> {
-}
-pub trait IsLayerCollection<'py>: BpyStruct<'py> {
-    fn get_collection(&self) -> PyResult<Collection<'py>> {
+    pub fn get_collection(&self) -> PyResult<Collection<'py>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_children(&self) -> PyResult<BpyPropCollection<'py, LayerCollection<'py>>> {
+    pub fn get_children(&self) -> PyResult<BpyPropCollection<'py, LayerCollection<'py>>> {
         let x = self.bound().getattr("children")?;
         x.extract()
     }
-    fn get_exclude(&self) -> PyResult<bool> {
+    pub fn get_exclude(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude")?;
         x.extract()
     }
-    fn set_exclude(&self, v: bool) -> PyResult<()> {
+    pub fn set_exclude(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude", v)
     }
-    fn get_holdout(&self) -> PyResult<bool> {
+    pub fn get_holdout(&self) -> PyResult<bool> {
         let x = self.bound().getattr("holdout")?;
         x.extract()
     }
-    fn set_holdout(&self, v: bool) -> PyResult<()> {
+    pub fn set_holdout(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("holdout", v)
     }
-    fn get_indirect_only(&self) -> PyResult<bool> {
+    pub fn get_indirect_only(&self) -> PyResult<bool> {
         let x = self.bound().getattr("indirect_only")?;
         x.extract()
     }
-    fn set_indirect_only(&self, v: bool) -> PyResult<()> {
+    pub fn set_indirect_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("indirect_only", v)
     }
-    fn get_hide_viewport(&self) -> PyResult<bool> {
+    pub fn get_hide_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_viewport")?;
         x.extract()
     }
-    fn set_hide_viewport(&self, v: bool) -> PyResult<()> {
+    pub fn set_hide_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_viewport", v)
     }
-    fn get_is_visible(&self) -> PyResult<bool> {
+    pub fn get_is_visible(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_visible")?;
         x.extract()
     }
-    fn visible_get(
+    pub fn visible_get(
         &self,
     ) -> PyResult<(bool)>
     {
@@ -203,7 +200,7 @@ pub trait IsLayerCollection<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("visible_get", args, None)?;
         Ok(result.extract()?)
     }
-    fn has_objects(
+    pub fn has_objects(
         &self,
     ) -> PyResult<(bool)>
     {
@@ -213,7 +210,7 @@ pub trait IsLayerCollection<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("has_objects", args, None)?;
         Ok(result.extract()?)
     }
-    fn has_selected_objects(
+    pub fn has_selected_objects(
         &self,
         view_layer: &ViewLayer<'py>,
     ) -> PyResult<(bool)>

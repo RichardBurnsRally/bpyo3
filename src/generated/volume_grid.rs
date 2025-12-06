@@ -101,31 +101,28 @@ impl<'py> IntoPyObject<'py> for VolumeGrid<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsVolumeGrid<'py> for VolumeGrid<'py> {}
 impl<'py> VolumeGrid<'py> {
-}
-pub trait IsVolumeGrid<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_data_type(&self) -> PyResult<VolumeGridDataTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<VolumeGridDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn get_channels(&self) -> PyResult<i64> {
+    pub fn get_channels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
-    fn get_matrix_object(&self) -> PyResult<[[f32; 4]; 4]> {
+    pub fn get_matrix_object(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_object")?;
         x.extract()
     }
-    fn get_is_loaded(&self) -> PyResult<bool> {
+    pub fn get_is_loaded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_loaded")?;
         x.extract()
     }
-    fn load(
+    pub fn load(
         &self,
     ) -> PyResult<(bool)>
     {
@@ -135,7 +132,7 @@ pub trait IsVolumeGrid<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("load", args, None)?;
         Ok(result.extract()?)
     }
-    fn unload(
+    pub fn unload(
         &self,
     ) -> PyResult<()>
     {

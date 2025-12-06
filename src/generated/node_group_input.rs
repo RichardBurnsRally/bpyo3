@@ -47,11 +47,8 @@ impl<'py> IntoPyObject<'py> for NodeGroupInput<'py> {
 }
 impl<'py> IsNodeInternal<'py> for NodeGroupInput<'py> {}
 impl<'py> IsNode<'py> for NodeGroupInput<'py> {}
-impl<'py> IsNodeGroupInput<'py> for NodeGroupInput<'py> {}
 impl<'py> IsCompositorNode<'py> for NodeGroupInput<'py> {}
 impl<'py> IsGeometryNode<'py> for NodeGroupInput<'py> {}
 impl<'py> IsShaderNode<'py> for NodeGroupInput<'py> {}
 impl<'py> NodeGroupInput<'py> {
-}
-pub trait IsNodeGroupInput<'py>: IsNodeInternal<'py> {
 }

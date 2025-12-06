@@ -46,29 +46,26 @@ impl<'py> IntoPyObject<'py> for MaintainVolumeConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for MaintainVolumeConstraint<'py> {}
-impl<'py> IsMaintainVolumeConstraint<'py> for MaintainVolumeConstraint<'py> {}
 impl<'py> MaintainVolumeConstraint<'py> {
-}
-pub trait IsMaintainVolumeConstraint<'py>: IsConstraint<'py> {
-    fn get_free_axis(&self) -> PyResult<MaintainVolumeConstraintFreeAxis> {
+    pub fn get_free_axis(&self) -> PyResult<MaintainVolumeConstraintFreeAxis> {
         let x = self.bound().getattr("free_axis")?;
         x.extract()
     }
-    fn set_free_axis(&self, v: MaintainVolumeConstraintFreeAxis) -> PyResult<()> {
+    pub fn set_free_axis(&self, v: MaintainVolumeConstraintFreeAxis) -> PyResult<()> {
         self.bound().setattr("free_axis", v)
     }
-    fn get_mode(&self) -> PyResult<MaintainVolumeConstraintMode> {
+    pub fn get_mode(&self) -> PyResult<MaintainVolumeConstraintMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
-    fn set_mode(&self, v: MaintainVolumeConstraintMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: MaintainVolumeConstraintMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
-    fn get_volume(&self) -> PyResult<f32> {
+    pub fn get_volume(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volume")?;
         x.extract()
     }
-    fn set_volume(&self, v: f32) -> PyResult<()> {
+    pub fn set_volume(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volume", v)
     }
 }

@@ -125,36 +125,33 @@ impl<'py> IntoPyObject<'py> for Mask<'py> {
     }
 }
 impl<'py> IsID<'py> for Mask<'py> {}
-impl<'py> IsMask<'py> for Mask<'py> {}
 impl<'py> Mask<'py> {
-}
-pub trait IsMask<'py>: IsID<'py> {
-    fn get_layers(&self) -> PyResult<MaskLayers<'py>> {
+    pub fn get_layers(&self) -> PyResult<MaskLayers<'py>> {
         let x = self.bound().getattr("layers")?;
         x.extract()
     }
-    fn get_active_layer_index(&self) -> PyResult<i64> {
+    pub fn get_active_layer_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_layer_index")?;
         x.extract()
     }
-    fn set_active_layer_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_layer_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_layer_index", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
-    fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }

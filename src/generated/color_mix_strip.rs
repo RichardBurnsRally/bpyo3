@@ -47,48 +47,45 @@ impl<'py> IntoPyObject<'py> for ColorMixStrip<'py> {
 }
 impl<'py> IsEffectStrip<'py> for ColorMixStrip<'py> {}
 impl<'py> IsStrip<'py> for ColorMixStrip<'py> {}
-impl<'py> IsColorMixStrip<'py> for ColorMixStrip<'py> {}
 impl<'py> ColorMixStrip<'py> {
-}
-pub trait IsColorMixStrip<'py>: IsEffectStrip<'py> {
-    fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
-    fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
+    pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    fn set_input_1<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_1", v)
     }
-    fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
+    pub fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_2")?;
         x.extract()
     }
-    fn set_input_2<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_2<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_2", v)
     }
-    fn get_blend_effect(&self) -> PyResult<ColorMixStripBlendEffect> {
+    pub fn get_blend_effect(&self) -> PyResult<ColorMixStripBlendEffect> {
         let x = self.bound().getattr("blend_effect")?;
         x.extract()
     }
-    fn set_blend_effect(&self, v: ColorMixStripBlendEffect) -> PyResult<()> {
+    pub fn set_blend_effect(&self, v: ColorMixStripBlendEffect) -> PyResult<()> {
         self.bound().setattr("blend_effect", v)
     }
-    fn get_factor(&self) -> PyResult<f32> {
+    pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;
         x.extract()
     }
-    fn set_factor(&self, v: f32) -> PyResult<()> {
+    pub fn set_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor", v)
     }
 }

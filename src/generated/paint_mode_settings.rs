@@ -45,22 +45,19 @@ impl<'py> IntoPyObject<'py> for PaintModeSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsPaintModeSettings<'py> for PaintModeSettings<'py> {}
 impl<'py> PaintModeSettings<'py> {
-}
-pub trait IsPaintModeSettings<'py>: BpyStruct<'py> {
-    fn get_canvas_source(&self) -> PyResult<PaintModeSettingsCanvasSource> {
+    pub fn get_canvas_source(&self) -> PyResult<PaintModeSettingsCanvasSource> {
         let x = self.bound().getattr("canvas_source")?;
         x.extract()
     }
-    fn set_canvas_source(&self, v: PaintModeSettingsCanvasSource) -> PyResult<()> {
+    pub fn set_canvas_source(&self, v: PaintModeSettingsCanvasSource) -> PyResult<()> {
         self.bound().setattr("canvas_source", v)
     }
-    fn get_canvas_image(&self) -> PyResult<Option<Image<'py>>> {
+    pub fn get_canvas_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("canvas_image")?;
         x.extract()
     }
-    fn set_canvas_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
+    pub fn set_canvas_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("canvas_image", v)
     }
 }

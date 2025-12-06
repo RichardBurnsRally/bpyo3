@@ -48,29 +48,26 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSampleIndex<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSampleIndex<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleIndex<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleIndex<'py> {}
-impl<'py> IsGeometryNodeSampleIndex<'py> for GeometryNodeSampleIndex<'py> {}
 impl<'py> GeometryNodeSampleIndex<'py> {
-}
-pub trait IsGeometryNodeSampleIndex<'py>: IsGeometryNode<'py> {
-    fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
+    pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
-    fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
+    pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
-    fn get_domain(&self) -> PyResult<AttributeDomainItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
-    fn get_clamp(&self) -> PyResult<bool> {
+    pub fn get_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp")?;
         x.extract()
     }
-    fn set_clamp(&self, v: bool) -> PyResult<()> {
+    pub fn set_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("clamp", v)
     }
 }

@@ -47,25 +47,22 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketString<'py> {
 }
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketString<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketString<'py> {}
-impl<'py> IsNodeTreeInterfaceSocketString<'py> for NodeTreeInterfaceSocketString<'py> {}
 impl<'py> NodeTreeInterfaceSocketString<'py> {
-}
-pub trait IsNodeTreeInterfaceSocketString<'py>: IsNodeTreeInterfaceSocket<'py> {
-    fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
+    pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;
         x.extract()
     }
-    fn set_subtype(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
+    pub fn set_subtype(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("subtype", v)
     }
-    fn get_default_value(&self) -> PyResult<String> {
+    pub fn get_default_value(&self) -> PyResult<String> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: &str) -> PyResult<()> {
+    pub fn set_default_value(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
-    fn draw(
+    pub fn draw(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
@@ -79,7 +76,7 @@ pub trait IsNodeTreeInterfaceSocketString<'py>: IsNodeTreeInterfaceSocket<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn init_socket<T0, T1>(
+    pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,
@@ -100,7 +97,7 @@ pub trait IsNodeTreeInterfaceSocketString<'py>: IsNodeTreeInterfaceSocket<'py> {
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
-    fn from_socket<T0, T1>(
+    pub fn from_socket<T0, T1>(
         &self,
         node: &T0,
         socket: &T1,

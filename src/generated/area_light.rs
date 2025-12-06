@@ -47,95 +47,92 @@ impl<'py> IntoPyObject<'py> for AreaLight<'py> {
 }
 impl<'py> IsLight<'py> for AreaLight<'py> {}
 impl<'py> IsID<'py> for AreaLight<'py> {}
-impl<'py> IsAreaLight<'py> for AreaLight<'py> {}
 impl<'py> AreaLight<'py> {
-}
-pub trait IsAreaLight<'py>: IsLight<'py> {
-    fn get_energy(&self) -> PyResult<f32> {
+    pub fn get_energy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("energy")?;
         x.extract()
     }
-    fn set_energy(&self, v: f32) -> PyResult<()> {
+    pub fn set_energy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("energy", v)
     }
-    fn get_shadow_buffer_clip_start(&self) -> PyResult<f32> {
+    pub fn get_shadow_buffer_clip_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_buffer_clip_start")?;
         x.extract()
     }
-    fn set_shadow_buffer_clip_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_buffer_clip_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_buffer_clip_start", v)
     }
-    fn get_shadow_soft_size(&self) -> PyResult<f32> {
+    pub fn get_shadow_soft_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_soft_size")?;
         x.extract()
     }
-    fn set_shadow_soft_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_soft_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_soft_size", v)
     }
-    fn get_shadow_filter_radius(&self) -> PyResult<f32> {
+    pub fn get_shadow_filter_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_filter_radius")?;
         x.extract()
     }
-    fn set_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_filter_radius", v)
     }
-    fn get_shadow_maximum_resolution(&self) -> PyResult<f32> {
+    pub fn get_shadow_maximum_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_maximum_resolution")?;
         x.extract()
     }
-    fn set_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_maximum_resolution", v)
     }
-    fn get_use_shadow_jitter(&self) -> PyResult<bool> {
+    pub fn get_use_shadow_jitter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shadow_jitter")?;
         x.extract()
     }
-    fn set_use_shadow_jitter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_shadow_jitter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadow_jitter", v)
     }
-    fn get_shadow_jitter_overblur(&self) -> PyResult<f32> {
+    pub fn get_shadow_jitter_overblur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_jitter_overblur")?;
         x.extract()
     }
-    fn set_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_jitter_overblur", v)
     }
-    fn get_use_absolute_resolution(&self) -> PyResult<bool> {
+    pub fn get_use_absolute_resolution(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_absolute_resolution")?;
         x.extract()
     }
-    fn set_use_absolute_resolution(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_absolute_resolution(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_absolute_resolution", v)
     }
-    fn get_shape(&self) -> PyResult<AreaLightShape> {
+    pub fn get_shape(&self) -> PyResult<AreaLightShape> {
         let x = self.bound().getattr("shape")?;
         x.extract()
     }
-    fn set_shape(&self, v: AreaLightShape) -> PyResult<()> {
+    pub fn set_shape(&self, v: AreaLightShape) -> PyResult<()> {
         self.bound().setattr("shape", v)
     }
-    fn get_size(&self) -> PyResult<f32> {
+    pub fn get_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    fn set_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
-    fn get_size_y(&self) -> PyResult<f32> {
+    pub fn get_size_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_y")?;
         x.extract()
     }
-    fn set_size_y(&self, v: f32) -> PyResult<()> {
+    pub fn set_size_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_y", v)
     }
-    fn get_spread(&self) -> PyResult<f32> {
+    pub fn get_spread(&self) -> PyResult<f32> {
         let x = self.bound().getattr("spread")?;
         x.extract()
     }
-    fn set_spread(&self, v: f32) -> PyResult<()> {
+    pub fn set_spread(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("spread", v)
     }
-    fn inline_shader_nodes(
+    pub fn inline_shader_nodes(
         &self,
     ) -> PyResult<()>
     {

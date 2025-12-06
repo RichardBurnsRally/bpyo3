@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for ThemeStatusBar<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeStatusBar<'py> for ThemeStatusBar<'py> {}
 impl<'py> ThemeStatusBar<'py> {
-}
-pub trait IsThemeStatusBar<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }

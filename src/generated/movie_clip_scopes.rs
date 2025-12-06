@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for MovieClipScopes<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMovieClipScopes<'py> for MovieClipScopes<'py> {}
 impl<'py> MovieClipScopes<'py> {
-}
-pub trait IsMovieClipScopes<'py>: BpyStruct<'py> {
 }

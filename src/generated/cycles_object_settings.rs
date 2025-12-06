@@ -46,78 +46,75 @@ impl<'py> IntoPyObject<'py> for CyclesObjectSettings<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for CyclesObjectSettings<'py> {}
-impl<'py> IsCyclesObjectSettings<'py> for CyclesObjectSettings<'py> {}
 impl<'py> CyclesObjectSettings<'py> {
-}
-pub trait IsCyclesObjectSettings<'py>: IsPropertyGroup<'py> {
-    fn get_use_motion_blur(&self) -> PyResult<bool> {
+    pub fn get_use_motion_blur(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_motion_blur")?;
         x.extract()
     }
-    fn set_use_motion_blur(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_motion_blur(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_motion_blur", v)
     }
-    fn get_use_deform_motion(&self) -> PyResult<bool> {
+    pub fn get_use_deform_motion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deform_motion")?;
         x.extract()
     }
-    fn set_use_deform_motion(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_deform_motion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deform_motion", v)
     }
-    fn get_motion_steps(&self) -> PyResult<i64> {
+    pub fn get_motion_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("motion_steps")?;
         x.extract()
     }
-    fn set_motion_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_motion_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("motion_steps", v)
     }
-    fn get_use_camera_cull(&self) -> PyResult<bool> {
+    pub fn get_use_camera_cull(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_camera_cull")?;
         x.extract()
     }
-    fn set_use_camera_cull(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_camera_cull(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_camera_cull", v)
     }
-    fn get_use_distance_cull(&self) -> PyResult<bool> {
+    pub fn get_use_distance_cull(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_distance_cull")?;
         x.extract()
     }
-    fn set_use_distance_cull(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_distance_cull(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_distance_cull", v)
     }
-    fn get_shadow_terminator_offset(&self) -> PyResult<f32> {
+    pub fn get_shadow_terminator_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_terminator_offset")?;
         x.extract()
     }
-    fn set_shadow_terminator_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_terminator_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_terminator_offset", v)
     }
-    fn get_shadow_terminator_geometry_offset(&self) -> PyResult<f32> {
+    pub fn get_shadow_terminator_geometry_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_terminator_geometry_offset")?;
         x.extract()
     }
-    fn set_shadow_terminator_geometry_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_shadow_terminator_geometry_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_terminator_geometry_offset", v)
     }
-    fn get_ao_distance(&self) -> PyResult<f32> {
+    pub fn get_ao_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ao_distance")?;
         x.extract()
     }
-    fn set_ao_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_ao_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ao_distance", v)
     }
-    fn get_is_caustics_caster(&self) -> PyResult<bool> {
+    pub fn get_is_caustics_caster(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_caustics_caster")?;
         x.extract()
     }
-    fn set_is_caustics_caster(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_caustics_caster(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_caustics_caster", v)
     }
-    fn get_is_caustics_receiver(&self) -> PyResult<bool> {
+    pub fn get_is_caustics_receiver(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_caustics_receiver")?;
         x.extract()
     }
-    fn set_is_caustics_receiver(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_caustics_receiver(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_caustics_receiver", v)
     }
 }

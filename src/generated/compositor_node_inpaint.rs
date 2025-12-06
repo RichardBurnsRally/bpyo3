@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeInpaint<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeInpaint<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeInpaint<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeInpaint<'py> {}
-impl<'py> IsCompositorNodeInpaint<'py> for CompositorNodeInpaint<'py> {}
 impl<'py> CompositorNodeInpaint<'py> {
-}
-pub trait IsCompositorNodeInpaint<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

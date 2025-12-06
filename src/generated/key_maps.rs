@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for KeyMaps<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsKeyMaps<'py> for KeyMaps<'py> {}
 impl<'py> KeyMaps<'py> {
-}
-pub trait IsKeyMaps<'py>: BpyStruct<'py> {
-    fn new(
+    pub fn new(
         &self,
         name: &str,
         space_type: Option<SpaceTypeItems>,
@@ -78,7 +75,7 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn remove(
+    pub fn remove(
         &self,
         keymap: &KeyMap<'py>,
     ) -> PyResult<()>
@@ -90,7 +87,7 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
-    fn clear(
+    pub fn clear(
         &self,
     ) -> PyResult<()>
     {
@@ -100,7 +97,7 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    fn find(
+    pub fn find(
         &self,
         name: &str,
         space_type: Option<SpaceTypeItems>,
@@ -121,7 +118,7 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("find", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn find_match(
+    pub fn find_match(
         &self,
         keymap: &KeyMap<'py>,
     ) -> PyResult<(KeyMap<'py>)>
@@ -133,7 +130,7 @@ pub trait IsKeyMaps<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("find_match", args, None)?;
         Ok(result.extract()?)
     }
-    fn find_modal(
+    pub fn find_modal(
         &self,
         name: &str,
     ) -> PyResult<(KeyMap<'py>)>

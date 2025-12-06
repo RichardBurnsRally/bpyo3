@@ -45,69 +45,66 @@ impl<'py> IntoPyObject<'py> for ImageUser<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsImageUser<'py> for ImageUser<'py> {}
 impl<'py> ImageUser<'py> {
-}
-pub trait IsImageUser<'py>: BpyStruct<'py> {
-    fn get_use_auto_refresh(&self) -> PyResult<bool> {
+    pub fn get_use_auto_refresh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_refresh")?;
         x.extract()
     }
-    fn set_use_auto_refresh(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_refresh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_refresh", v)
     }
-    fn get_frame_current(&self) -> PyResult<i64> {
+    pub fn get_frame_current(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_current")?;
         x.extract()
     }
-    fn set_frame_current(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_current(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_current", v)
     }
-    fn get_use_cyclic(&self) -> PyResult<bool> {
+    pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
-    fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
-    fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
-    fn set_frame_duration(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_duration(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
-    fn get_frame_offset(&self) -> PyResult<i64> {
+    pub fn get_frame_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
-    fn set_frame_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
-    fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
-    fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
-    fn get_multilayer_layer(&self) -> PyResult<i64> {
+    pub fn get_multilayer_layer(&self) -> PyResult<i64> {
         let x = self.bound().getattr("multilayer_layer")?;
         x.extract()
     }
-    fn get_multilayer_pass(&self) -> PyResult<i64> {
+    pub fn get_multilayer_pass(&self) -> PyResult<i64> {
         let x = self.bound().getattr("multilayer_pass")?;
         x.extract()
     }
-    fn get_multilayer_view(&self) -> PyResult<i64> {
+    pub fn get_multilayer_view(&self) -> PyResult<i64> {
         let x = self.bound().getattr("multilayer_view")?;
         x.extract()
     }
-    fn get_tile(&self) -> PyResult<i64> {
+    pub fn get_tile(&self) -> PyResult<i64> {
         let x = self.bound().getattr("tile")?;
         x.extract()
     }
-    fn set_tile(&self, v: i64) -> PyResult<()> {
+    pub fn set_tile(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("tile", v)
     }
 }

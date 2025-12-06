@@ -48,44 +48,41 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexBrick<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexBrick<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexBrick<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexBrick<'py> {}
-impl<'py> IsShaderNodeTexBrick<'py> for ShaderNodeTexBrick<'py> {}
 impl<'py> ShaderNodeTexBrick<'py> {
-}
-pub trait IsShaderNodeTexBrick<'py>: IsShaderNode<'py> {
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }
-    fn get_offset_frequency(&self) -> PyResult<i64> {
+    pub fn get_offset_frequency(&self) -> PyResult<i64> {
         let x = self.bound().getattr("offset_frequency")?;
         x.extract()
     }
-    fn set_offset_frequency(&self, v: i64) -> PyResult<()> {
+    pub fn set_offset_frequency(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("offset_frequency", v)
     }
-    fn get_squash_frequency(&self) -> PyResult<i64> {
+    pub fn get_squash_frequency(&self) -> PyResult<i64> {
         let x = self.bound().getattr("squash_frequency")?;
         x.extract()
     }
-    fn set_squash_frequency(&self, v: i64) -> PyResult<()> {
+    pub fn set_squash_frequency(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("squash_frequency", v)
     }
-    fn get_offset(&self) -> PyResult<f32> {
+    pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_squash(&self) -> PyResult<f32> {
+    pub fn get_squash(&self) -> PyResult<f32> {
         let x = self.bound().getattr("squash")?;
         x.extract()
     }
-    fn set_squash(&self, v: f32) -> PyResult<()> {
+    pub fn set_squash(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("squash", v)
     }
 }

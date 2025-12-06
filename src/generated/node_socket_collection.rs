@@ -47,15 +47,12 @@ impl<'py> IntoPyObject<'py> for NodeSocketCollection<'py> {
 }
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketCollection<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketCollection<'py> {}
-impl<'py> IsNodeSocketCollection<'py> for NodeSocketCollection<'py> {}
 impl<'py> NodeSocketCollection<'py> {
-}
-pub trait IsNodeSocketCollection<'py>: IsNodeSocketStandard<'py> {
-    fn get_default_value(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_default_value(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    fn set_default_value(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_default_value(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
 }

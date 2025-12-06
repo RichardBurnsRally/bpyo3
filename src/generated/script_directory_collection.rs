@@ -45,8 +45,5 @@ impl<'py> IntoPyObject<'py> for ScriptDirectoryCollection<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsScriptDirectoryCollection<'py> for ScriptDirectoryCollection<'py> {}
 impl<'py> ScriptDirectoryCollection<'py> {
-}
-pub trait IsScriptDirectoryCollection<'py>: BpyStruct<'py> {
 }

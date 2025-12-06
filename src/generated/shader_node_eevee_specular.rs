@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for ShaderNodeEeveeSpecular<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeEeveeSpecular<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeEeveeSpecular<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeEeveeSpecular<'py> {}
-impl<'py> IsShaderNodeEeveeSpecular<'py> for ShaderNodeEeveeSpecular<'py> {}
 impl<'py> ShaderNodeEeveeSpecular<'py> {
-}
-pub trait IsShaderNodeEeveeSpecular<'py>: IsShaderNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeEeveeSpecularInputNodeSocketColor {

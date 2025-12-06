@@ -166,96 +166,93 @@ impl<'py> IntoPyObject<'py> for UserExtensionRepo<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsUserExtensionRepo<'py> for UserExtensionRepo<'py> {}
 impl<'py> UserExtensionRepo<'py> {
-}
-pub trait IsUserExtensionRepo<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_module(&self) -> PyResult<String> {
+    pub fn get_module(&self) -> PyResult<String> {
         let x = self.bound().getattr("module")?;
         x.extract()
     }
-    fn set_module(&self, v: &str) -> PyResult<()> {
+    pub fn set_module(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("module", v)
     }
-    fn get_custom_directory(&self) -> PyResult<String> {
+    pub fn get_custom_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("custom_directory")?;
         x.extract()
     }
-    fn set_custom_directory(&self, v: &str) -> PyResult<()> {
+    pub fn set_custom_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("custom_directory", v)
     }
-    fn get_directory(&self) -> PyResult<String> {
+    pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()
     }
-    fn get_remote_url(&self) -> PyResult<String> {
+    pub fn get_remote_url(&self) -> PyResult<String> {
         let x = self.bound().getattr("remote_url")?;
         x.extract()
     }
-    fn set_remote_url(&self, v: &str) -> PyResult<()> {
+    pub fn set_remote_url(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("remote_url", v)
     }
-    fn get_access_token(&self) -> PyResult<String> {
+    pub fn get_access_token(&self) -> PyResult<String> {
         let x = self.bound().getattr("access_token")?;
         x.extract()
     }
-    fn set_access_token(&self, v: &str) -> PyResult<()> {
+    pub fn set_access_token(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("access_token", v)
     }
-    fn get_source(&self) -> PyResult<UserExtensionRepoSource> {
+    pub fn get_source(&self) -> PyResult<UserExtensionRepoSource> {
         let x = self.bound().getattr("source")?;
         x.extract()
     }
-    fn set_source(&self, v: UserExtensionRepoSource) -> PyResult<()> {
+    pub fn set_source(&self, v: UserExtensionRepoSource) -> PyResult<()> {
         self.bound().setattr("source", v)
     }
-    fn get_use_cache(&self) -> PyResult<bool> {
+    pub fn get_use_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cache")?;
         x.extract()
     }
-    fn set_use_cache(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cache", v)
     }
-    fn get_enabled(&self) -> PyResult<bool> {
+    pub fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("enabled")?;
         x.extract()
     }
-    fn set_enabled(&self, v: bool) -> PyResult<()> {
+    pub fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("enabled", v)
     }
-    fn get_use_sync_on_startup(&self) -> PyResult<bool> {
+    pub fn get_use_sync_on_startup(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sync_on_startup")?;
         x.extract()
     }
-    fn set_use_sync_on_startup(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sync_on_startup(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sync_on_startup", v)
     }
-    fn get_use_access_token(&self) -> PyResult<bool> {
+    pub fn get_use_access_token(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_access_token")?;
         x.extract()
     }
-    fn set_use_access_token(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_access_token(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_access_token", v)
     }
-    fn get_use_custom_directory(&self) -> PyResult<bool> {
+    pub fn get_use_custom_directory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_directory")?;
         x.extract()
     }
-    fn set_use_custom_directory(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_custom_directory(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_directory", v)
     }
-    fn get_use_remote_url(&self) -> PyResult<bool> {
+    pub fn get_use_remote_url(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_remote_url")?;
         x.extract()
     }
-    fn set_use_remote_url(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_remote_url(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_remote_url", v)
     }
 }

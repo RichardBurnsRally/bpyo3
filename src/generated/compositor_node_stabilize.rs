@@ -48,18 +48,15 @@ impl<'py> IntoPyObject<'py> for CompositorNodeStabilize<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeStabilize<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeStabilize<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeStabilize<'py> {}
-impl<'py> IsCompositorNodeStabilize<'py> for CompositorNodeStabilize<'py> {}
 impl<'py> CompositorNodeStabilize<'py> {
-}
-pub trait IsCompositorNodeStabilize<'py>: IsCompositorNode<'py> {
-    fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
+    pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
-    fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
+    pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

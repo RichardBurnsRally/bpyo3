@@ -45,11 +45,8 @@ impl<'py> IntoPyObject<'py> for AreaSpaces<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsAreaSpaces<'py> for AreaSpaces<'py> {}
 impl<'py> AreaSpaces<'py> {
-}
-pub trait IsAreaSpaces<'py>: BpyStruct<'py> {
-    fn get_active(&self) -> PyResult<SomeSpace<'py>> {
+    pub fn get_active(&self) -> PyResult<SomeSpace<'py>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }

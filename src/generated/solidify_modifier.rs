@@ -46,183 +46,180 @@ impl<'py> IntoPyObject<'py> for SolidifyModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for SolidifyModifier<'py> {}
-impl<'py> IsSolidifyModifier<'py> for SolidifyModifier<'py> {}
 impl<'py> SolidifyModifier<'py> {
-}
-pub trait IsSolidifyModifier<'py>: IsModifier<'py> {
-    fn get_solidify_mode(&self) -> PyResult<SolidifyModifierSolidifyMode> {
+    pub fn get_solidify_mode(&self) -> PyResult<SolidifyModifierSolidifyMode> {
         let x = self.bound().getattr("solidify_mode")?;
         x.extract()
     }
-    fn set_solidify_mode(&self, v: SolidifyModifierSolidifyMode) -> PyResult<()> {
+    pub fn set_solidify_mode(&self, v: SolidifyModifierSolidifyMode) -> PyResult<()> {
         self.bound().setattr("solidify_mode", v)
     }
-    fn get_thickness(&self) -> PyResult<f32> {
+    pub fn get_thickness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness")?;
         x.extract()
     }
-    fn set_thickness(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness", v)
     }
-    fn get_thickness_clamp(&self) -> PyResult<f32> {
+    pub fn get_thickness_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_clamp")?;
         x.extract()
     }
-    fn set_thickness_clamp(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_clamp", v)
     }
-    fn get_use_thickness_angle_clamp(&self) -> PyResult<bool> {
+    pub fn get_use_thickness_angle_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_thickness_angle_clamp")?;
         x.extract()
     }
-    fn set_use_thickness_angle_clamp(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_thickness_angle_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_thickness_angle_clamp", v)
     }
-    fn get_thickness_vertex_group(&self) -> PyResult<f32> {
+    pub fn get_thickness_vertex_group(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_vertex_group")?;
         x.extract()
     }
-    fn set_thickness_vertex_group(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_vertex_group(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_vertex_group", v)
     }
-    fn get_offset(&self) -> PyResult<f32> {
+    pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
-    fn set_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-    fn get_edge_crease_inner(&self) -> PyResult<f32> {
+    pub fn get_edge_crease_inner(&self) -> PyResult<f32> {
         let x = self.bound().getattr("edge_crease_inner")?;
         x.extract()
     }
-    fn set_edge_crease_inner(&self, v: f32) -> PyResult<()> {
+    pub fn set_edge_crease_inner(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("edge_crease_inner", v)
     }
-    fn get_edge_crease_outer(&self) -> PyResult<f32> {
+    pub fn get_edge_crease_outer(&self) -> PyResult<f32> {
         let x = self.bound().getattr("edge_crease_outer")?;
         x.extract()
     }
-    fn set_edge_crease_outer(&self, v: f32) -> PyResult<()> {
+    pub fn set_edge_crease_outer(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("edge_crease_outer", v)
     }
-    fn get_edge_crease_rim(&self) -> PyResult<f32> {
+    pub fn get_edge_crease_rim(&self) -> PyResult<f32> {
         let x = self.bound().getattr("edge_crease_rim")?;
         x.extract()
     }
-    fn set_edge_crease_rim(&self, v: f32) -> PyResult<()> {
+    pub fn set_edge_crease_rim(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("edge_crease_rim", v)
     }
-    fn get_material_offset(&self) -> PyResult<i64> {
+    pub fn get_material_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_offset")?;
         x.extract()
     }
-    fn set_material_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_offset", v)
     }
-    fn get_material_offset_rim(&self) -> PyResult<i64> {
+    pub fn get_material_offset_rim(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_offset_rim")?;
         x.extract()
     }
-    fn set_material_offset_rim(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_offset_rim(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_offset_rim", v)
     }
-    fn get_vertex_group(&self) -> PyResult<String> {
+    pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
-    fn set_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    fn get_shell_vertex_group(&self) -> PyResult<String> {
+    pub fn get_shell_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("shell_vertex_group")?;
         x.extract()
     }
-    fn set_shell_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_shell_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("shell_vertex_group", v)
     }
-    fn get_rim_vertex_group(&self) -> PyResult<String> {
+    pub fn get_rim_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("rim_vertex_group")?;
         x.extract()
     }
-    fn set_rim_vertex_group(&self, v: &str) -> PyResult<()> {
+    pub fn set_rim_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("rim_vertex_group", v)
     }
-    fn get_use_rim(&self) -> PyResult<bool> {
+    pub fn get_use_rim(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rim")?;
         x.extract()
     }
-    fn set_use_rim(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rim(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rim", v)
     }
-    fn get_use_even_offset(&self) -> PyResult<bool> {
+    pub fn get_use_even_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_even_offset")?;
         x.extract()
     }
-    fn set_use_even_offset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_even_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_even_offset", v)
     }
-    fn get_use_quality_normals(&self) -> PyResult<bool> {
+    pub fn get_use_quality_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_quality_normals")?;
         x.extract()
     }
-    fn set_use_quality_normals(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_quality_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_quality_normals", v)
     }
-    fn get_invert_vertex_group(&self) -> PyResult<bool> {
+    pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
-    fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
+    pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
-    fn get_use_flat_faces(&self) -> PyResult<bool> {
+    pub fn get_use_flat_faces(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flat_faces")?;
         x.extract()
     }
-    fn set_use_flat_faces(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_flat_faces(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flat_faces", v)
     }
-    fn get_use_flip_normals(&self) -> PyResult<bool> {
+    pub fn get_use_flip_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_normals")?;
         x.extract()
     }
-    fn set_use_flip_normals(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_flip_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_normals", v)
     }
-    fn get_use_rim_only(&self) -> PyResult<bool> {
+    pub fn get_use_rim_only(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rim_only")?;
         x.extract()
     }
-    fn set_use_rim_only(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_rim_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rim_only", v)
     }
-    fn get_nonmanifold_thickness_mode(&self) -> PyResult<SolidifyModifierNonmanifoldThicknessMode> {
+    pub fn get_nonmanifold_thickness_mode(&self) -> PyResult<SolidifyModifierNonmanifoldThicknessMode> {
         let x = self.bound().getattr("nonmanifold_thickness_mode")?;
         x.extract()
     }
-    fn set_nonmanifold_thickness_mode(&self, v: SolidifyModifierNonmanifoldThicknessMode) -> PyResult<()> {
+    pub fn set_nonmanifold_thickness_mode(&self, v: SolidifyModifierNonmanifoldThicknessMode) -> PyResult<()> {
         self.bound().setattr("nonmanifold_thickness_mode", v)
     }
-    fn get_nonmanifold_boundary_mode(&self) -> PyResult<SolidifyModifierNonmanifoldBoundaryMode> {
+    pub fn get_nonmanifold_boundary_mode(&self) -> PyResult<SolidifyModifierNonmanifoldBoundaryMode> {
         let x = self.bound().getattr("nonmanifold_boundary_mode")?;
         x.extract()
     }
-    fn set_nonmanifold_boundary_mode(&self, v: SolidifyModifierNonmanifoldBoundaryMode) -> PyResult<()> {
+    pub fn set_nonmanifold_boundary_mode(&self, v: SolidifyModifierNonmanifoldBoundaryMode) -> PyResult<()> {
         self.bound().setattr("nonmanifold_boundary_mode", v)
     }
-    fn get_nonmanifold_merge_threshold(&self) -> PyResult<f32> {
+    pub fn get_nonmanifold_merge_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nonmanifold_merge_threshold")?;
         x.extract()
     }
-    fn set_nonmanifold_merge_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_nonmanifold_merge_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nonmanifold_merge_threshold", v)
     }
-    fn get_bevel_convex(&self) -> PyResult<f32> {
+    pub fn get_bevel_convex(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bevel_convex")?;
         x.extract()
     }
-    fn set_bevel_convex(&self, v: f32) -> PyResult<()> {
+    pub fn set_bevel_convex(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bevel_convex", v)
     }
 }

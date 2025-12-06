@@ -631,369 +631,366 @@ impl<'py> IntoPyObject<'py> for FreestyleLineStyle<'py> {
     }
 }
 impl<'py> IsID<'py> for FreestyleLineStyle<'py> {}
-impl<'py> IsFreestyleLineStyle<'py> for FreestyleLineStyle<'py> {}
 impl<'py> FreestyleLineStyle<'py> {
-}
-pub trait IsFreestyleLineStyle<'py>: IsID<'py> {
-    fn get_texture_slots(&self) -> PyResult<LineStyleTextureSlots<'py>> {
+    pub fn get_texture_slots(&self) -> PyResult<LineStyleTextureSlots<'py>> {
         let x = self.bound().getattr("texture_slots")?;
         x.extract()
     }
-    fn get_active_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
+    pub fn get_active_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("active_texture")?;
         x.extract()
     }
-    fn set_active_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active_texture", v)
     }
-    fn get_active_texture_index(&self) -> PyResult<i64> {
+    pub fn get_active_texture_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_texture_index")?;
         x.extract()
     }
-    fn set_active_texture_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_texture_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_texture_index", v)
     }
-    fn get_panel(&self) -> PyResult<FreestyleLineStylePanel> {
+    pub fn get_panel(&self) -> PyResult<FreestyleLineStylePanel> {
         let x = self.bound().getattr("panel")?;
         x.extract()
     }
-    fn set_panel(&self, v: FreestyleLineStylePanel) -> PyResult<()> {
+    pub fn set_panel(&self, v: FreestyleLineStylePanel) -> PyResult<()> {
         self.bound().setattr("panel", v)
     }
-    fn get_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
-    fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-    fn get_alpha(&self) -> PyResult<f32> {
+    pub fn get_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
-    fn set_alpha(&self, v: f32) -> PyResult<()> {
+    pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
-    fn get_thickness(&self) -> PyResult<f32> {
+    pub fn get_thickness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness")?;
         x.extract()
     }
-    fn set_thickness(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness", v)
     }
-    fn get_thickness_position(&self) -> PyResult<FreestyleLineStyleThicknessPosition> {
+    pub fn get_thickness_position(&self) -> PyResult<FreestyleLineStyleThicknessPosition> {
         let x = self.bound().getattr("thickness_position")?;
         x.extract()
     }
-    fn set_thickness_position(&self, v: FreestyleLineStyleThicknessPosition) -> PyResult<()> {
+    pub fn set_thickness_position(&self, v: FreestyleLineStyleThicknessPosition) -> PyResult<()> {
         self.bound().setattr("thickness_position", v)
     }
-    fn get_thickness_ratio(&self) -> PyResult<f32> {
+    pub fn get_thickness_ratio(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_ratio")?;
         x.extract()
     }
-    fn set_thickness_ratio(&self, v: f32) -> PyResult<()> {
+    pub fn set_thickness_ratio(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_ratio", v)
     }
-    fn get_color_modifiers(&self) -> PyResult<LineStyleColorModifiers<'py>> {
+    pub fn get_color_modifiers(&self) -> PyResult<LineStyleColorModifiers<'py>> {
         let x = self.bound().getattr("color_modifiers")?;
         x.extract()
     }
-    fn get_alpha_modifiers(&self) -> PyResult<LineStyleAlphaModifiers<'py>> {
+    pub fn get_alpha_modifiers(&self) -> PyResult<LineStyleAlphaModifiers<'py>> {
         let x = self.bound().getattr("alpha_modifiers")?;
         x.extract()
     }
-    fn get_thickness_modifiers(&self) -> PyResult<LineStyleThicknessModifiers<'py>> {
+    pub fn get_thickness_modifiers(&self) -> PyResult<LineStyleThicknessModifiers<'py>> {
         let x = self.bound().getattr("thickness_modifiers")?;
         x.extract()
     }
-    fn get_geometry_modifiers(&self) -> PyResult<LineStyleGeometryModifiers<'py>> {
+    pub fn get_geometry_modifiers(&self) -> PyResult<LineStyleGeometryModifiers<'py>> {
         let x = self.bound().getattr("geometry_modifiers")?;
         x.extract()
     }
-    fn get_use_chaining(&self) -> PyResult<bool> {
+    pub fn get_use_chaining(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_chaining")?;
         x.extract()
     }
-    fn set_use_chaining(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_chaining(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_chaining", v)
     }
-    fn get_chaining(&self) -> PyResult<FreestyleLineStyleChaining> {
+    pub fn get_chaining(&self) -> PyResult<FreestyleLineStyleChaining> {
         let x = self.bound().getattr("chaining")?;
         x.extract()
     }
-    fn set_chaining(&self, v: FreestyleLineStyleChaining) -> PyResult<()> {
+    pub fn set_chaining(&self, v: FreestyleLineStyleChaining) -> PyResult<()> {
         self.bound().setattr("chaining", v)
     }
-    fn get_rounds(&self) -> PyResult<i64> {
+    pub fn get_rounds(&self) -> PyResult<i64> {
         let x = self.bound().getattr("rounds")?;
         x.extract()
     }
-    fn set_rounds(&self, v: i64) -> PyResult<()> {
+    pub fn set_rounds(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("rounds", v)
     }
-    fn get_use_same_object(&self) -> PyResult<bool> {
+    pub fn get_use_same_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_same_object")?;
         x.extract()
     }
-    fn set_use_same_object(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_same_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_same_object", v)
     }
-    fn get_use_split_length(&self) -> PyResult<bool> {
+    pub fn get_use_split_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_split_length")?;
         x.extract()
     }
-    fn set_use_split_length(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_split_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_split_length", v)
     }
-    fn get_split_length(&self) -> PyResult<f32> {
+    pub fn get_split_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("split_length")?;
         x.extract()
     }
-    fn set_split_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_split_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("split_length", v)
     }
-    fn get_use_angle_min(&self) -> PyResult<bool> {
+    pub fn get_use_angle_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_angle_min")?;
         x.extract()
     }
-    fn set_use_angle_min(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_angle_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_angle_min", v)
     }
-    fn get_angle_min(&self) -> PyResult<f32> {
+    pub fn get_angle_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_min")?;
         x.extract()
     }
-    fn set_angle_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_min", v)
     }
-    fn get_use_angle_max(&self) -> PyResult<bool> {
+    pub fn get_use_angle_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_angle_max")?;
         x.extract()
     }
-    fn set_use_angle_max(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_angle_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_angle_max", v)
     }
-    fn get_angle_max(&self) -> PyResult<f32> {
+    pub fn get_angle_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_max")?;
         x.extract()
     }
-    fn set_angle_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_angle_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_max", v)
     }
-    fn get_use_length_min(&self) -> PyResult<bool> {
+    pub fn get_use_length_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_length_min")?;
         x.extract()
     }
-    fn set_use_length_min(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_length_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_length_min", v)
     }
-    fn get_length_min(&self) -> PyResult<f32> {
+    pub fn get_length_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("length_min")?;
         x.extract()
     }
-    fn set_length_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_length_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("length_min", v)
     }
-    fn get_use_length_max(&self) -> PyResult<bool> {
+    pub fn get_use_length_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_length_max")?;
         x.extract()
     }
-    fn set_use_length_max(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_length_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_length_max", v)
     }
-    fn get_length_max(&self) -> PyResult<f32> {
+    pub fn get_length_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("length_max")?;
         x.extract()
     }
-    fn set_length_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_length_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("length_max", v)
     }
-    fn get_use_chain_count(&self) -> PyResult<bool> {
+    pub fn get_use_chain_count(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_chain_count")?;
         x.extract()
     }
-    fn set_use_chain_count(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_chain_count(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_chain_count", v)
     }
-    fn get_chain_count(&self) -> PyResult<i64> {
+    pub fn get_chain_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("chain_count")?;
         x.extract()
     }
-    fn set_chain_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_chain_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("chain_count", v)
     }
-    fn get_use_split_pattern(&self) -> PyResult<bool> {
+    pub fn get_use_split_pattern(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_split_pattern")?;
         x.extract()
     }
-    fn set_use_split_pattern(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_split_pattern(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_split_pattern", v)
     }
-    fn get_split_dash1(&self) -> PyResult<i64> {
+    pub fn get_split_dash1(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_dash1")?;
         x.extract()
     }
-    fn set_split_dash1(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_dash1(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_dash1", v)
     }
-    fn get_split_gap1(&self) -> PyResult<i64> {
+    pub fn get_split_gap1(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_gap1")?;
         x.extract()
     }
-    fn set_split_gap1(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_gap1(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_gap1", v)
     }
-    fn get_split_dash2(&self) -> PyResult<i64> {
+    pub fn get_split_dash2(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_dash2")?;
         x.extract()
     }
-    fn set_split_dash2(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_dash2(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_dash2", v)
     }
-    fn get_split_gap2(&self) -> PyResult<i64> {
+    pub fn get_split_gap2(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_gap2")?;
         x.extract()
     }
-    fn set_split_gap2(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_gap2(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_gap2", v)
     }
-    fn get_split_dash3(&self) -> PyResult<i64> {
+    pub fn get_split_dash3(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_dash3")?;
         x.extract()
     }
-    fn set_split_dash3(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_dash3(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_dash3", v)
     }
-    fn get_split_gap3(&self) -> PyResult<i64> {
+    pub fn get_split_gap3(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_gap3")?;
         x.extract()
     }
-    fn set_split_gap3(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_gap3(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_gap3", v)
     }
-    fn get_material_boundary(&self) -> PyResult<bool> {
+    pub fn get_material_boundary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("material_boundary")?;
         x.extract()
     }
-    fn set_material_boundary(&self, v: bool) -> PyResult<()> {
+    pub fn set_material_boundary(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("material_boundary", v)
     }
-    fn get_use_sorting(&self) -> PyResult<bool> {
+    pub fn get_use_sorting(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sorting")?;
         x.extract()
     }
-    fn set_use_sorting(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sorting(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sorting", v)
     }
-    fn get_sort_key(&self) -> PyResult<FreestyleLineStyleSortKey> {
+    pub fn get_sort_key(&self) -> PyResult<FreestyleLineStyleSortKey> {
         let x = self.bound().getattr("sort_key")?;
         x.extract()
     }
-    fn set_sort_key(&self, v: FreestyleLineStyleSortKey) -> PyResult<()> {
+    pub fn set_sort_key(&self, v: FreestyleLineStyleSortKey) -> PyResult<()> {
         self.bound().setattr("sort_key", v)
     }
-    fn get_sort_order(&self) -> PyResult<FreestyleLineStyleSortOrder> {
+    pub fn get_sort_order(&self) -> PyResult<FreestyleLineStyleSortOrder> {
         let x = self.bound().getattr("sort_order")?;
         x.extract()
     }
-    fn set_sort_order(&self, v: FreestyleLineStyleSortOrder) -> PyResult<()> {
+    pub fn set_sort_order(&self, v: FreestyleLineStyleSortOrder) -> PyResult<()> {
         self.bound().setattr("sort_order", v)
     }
-    fn get_integration_type(&self) -> PyResult<FreestyleLineStyleIntegrationType> {
+    pub fn get_integration_type(&self) -> PyResult<FreestyleLineStyleIntegrationType> {
         let x = self.bound().getattr("integration_type")?;
         x.extract()
     }
-    fn set_integration_type(&self, v: FreestyleLineStyleIntegrationType) -> PyResult<()> {
+    pub fn set_integration_type(&self, v: FreestyleLineStyleIntegrationType) -> PyResult<()> {
         self.bound().setattr("integration_type", v)
     }
-    fn get_use_dashed_line(&self) -> PyResult<bool> {
+    pub fn get_use_dashed_line(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dashed_line")?;
         x.extract()
     }
-    fn set_use_dashed_line(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_dashed_line(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dashed_line", v)
     }
-    fn get_caps(&self) -> PyResult<FreestyleLineStyleCaps> {
+    pub fn get_caps(&self) -> PyResult<FreestyleLineStyleCaps> {
         let x = self.bound().getattr("caps")?;
         x.extract()
     }
-    fn set_caps(&self, v: FreestyleLineStyleCaps) -> PyResult<()> {
+    pub fn set_caps(&self, v: FreestyleLineStyleCaps) -> PyResult<()> {
         self.bound().setattr("caps", v)
     }
-    fn get_dash1(&self) -> PyResult<i64> {
+    pub fn get_dash1(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dash1")?;
         x.extract()
     }
-    fn set_dash1(&self, v: i64) -> PyResult<()> {
+    pub fn set_dash1(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dash1", v)
     }
-    fn get_gap1(&self) -> PyResult<i64> {
+    pub fn get_gap1(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gap1")?;
         x.extract()
     }
-    fn set_gap1(&self, v: i64) -> PyResult<()> {
+    pub fn set_gap1(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gap1", v)
     }
-    fn get_dash2(&self) -> PyResult<i64> {
+    pub fn get_dash2(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dash2")?;
         x.extract()
     }
-    fn set_dash2(&self, v: i64) -> PyResult<()> {
+    pub fn set_dash2(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dash2", v)
     }
-    fn get_gap2(&self) -> PyResult<i64> {
+    pub fn get_gap2(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gap2")?;
         x.extract()
     }
-    fn set_gap2(&self, v: i64) -> PyResult<()> {
+    pub fn set_gap2(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gap2", v)
     }
-    fn get_dash3(&self) -> PyResult<i64> {
+    pub fn get_dash3(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dash3")?;
         x.extract()
     }
-    fn set_dash3(&self, v: i64) -> PyResult<()> {
+    pub fn set_dash3(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dash3", v)
     }
-    fn get_gap3(&self) -> PyResult<i64> {
+    pub fn get_gap3(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gap3")?;
         x.extract()
     }
-    fn set_gap3(&self, v: i64) -> PyResult<()> {
+    pub fn set_gap3(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gap3", v)
     }
-    fn get_use_texture(&self) -> PyResult<bool> {
+    pub fn get_use_texture(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_texture")?;
         x.extract()
     }
-    fn set_use_texture(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_texture(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_texture", v)
     }
-    fn get_texture_spacing(&self) -> PyResult<f32> {
+    pub fn get_texture_spacing(&self) -> PyResult<f32> {
         let x = self.bound().getattr("texture_spacing")?;
         x.extract()
     }
-    fn set_texture_spacing(&self, v: f32) -> PyResult<()> {
+    pub fn set_texture_spacing(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("texture_spacing", v)
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
+    pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn get_use_nodes(&self) -> PyResult<bool> {
+    pub fn get_use_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nodes")?;
         x.extract()
     }
-    fn set_use_nodes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_nodes", v)
     }
 }

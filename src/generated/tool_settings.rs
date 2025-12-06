@@ -45,877 +45,874 @@ impl<'py> IntoPyObject<'py> for ToolSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsToolSettings<'py> for ToolSettings<'py> {}
 impl<'py> ToolSettings<'py> {
-}
-pub trait IsToolSettings<'py>: BpyStruct<'py> {
-    fn get_sculpt(&self) -> PyResult<Sculpt<'py>> {
+    pub fn get_sculpt(&self) -> PyResult<Sculpt<'py>> {
         let x = self.bound().getattr("sculpt")?;
         x.extract()
     }
-    fn get_curves_sculpt(&self) -> PyResult<CurvesSculpt<'py>> {
+    pub fn get_curves_sculpt(&self) -> PyResult<CurvesSculpt<'py>> {
         let x = self.bound().getattr("curves_sculpt")?;
         x.extract()
     }
-    fn get_use_auto_normalize(&self) -> PyResult<bool> {
+    pub fn get_use_auto_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_normalize")?;
         x.extract()
     }
-    fn set_use_auto_normalize(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_auto_normalize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_normalize", v)
     }
-    fn get_use_lock_relative(&self) -> PyResult<bool> {
+    pub fn get_use_lock_relative(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_lock_relative")?;
         x.extract()
     }
-    fn set_use_lock_relative(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_lock_relative(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_lock_relative", v)
     }
-    fn get_use_multipaint(&self) -> PyResult<bool> {
+    pub fn get_use_multipaint(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multipaint")?;
         x.extract()
     }
-    fn set_use_multipaint(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_multipaint(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multipaint", v)
     }
-    fn get_vertex_group_user(&self) -> PyResult<ToolSettingsVertexGroupUser> {
+    pub fn get_vertex_group_user(&self) -> PyResult<ToolSettingsVertexGroupUser> {
         let x = self.bound().getattr("vertex_group_user")?;
         x.extract()
     }
-    fn set_vertex_group_user(&self, v: ToolSettingsVertexGroupUser) -> PyResult<()> {
+    pub fn set_vertex_group_user(&self, v: ToolSettingsVertexGroupUser) -> PyResult<()> {
         self.bound().setattr("vertex_group_user", v)
     }
-    fn get_vertex_group_subset(&self) -> PyResult<ToolSettingsVertexGroupSubset> {
+    pub fn get_vertex_group_subset(&self) -> PyResult<ToolSettingsVertexGroupSubset> {
         let x = self.bound().getattr("vertex_group_subset")?;
         x.extract()
     }
-    fn set_vertex_group_subset(&self, v: ToolSettingsVertexGroupSubset) -> PyResult<()> {
+    pub fn set_vertex_group_subset(&self, v: ToolSettingsVertexGroupSubset) -> PyResult<()> {
         self.bound().setattr("vertex_group_subset", v)
     }
-    fn get_vertex_paint(&self) -> PyResult<VertexPaint<'py>> {
+    pub fn get_vertex_paint(&self) -> PyResult<VertexPaint<'py>> {
         let x = self.bound().getattr("vertex_paint")?;
         x.extract()
     }
-    fn get_weight_paint(&self) -> PyResult<VertexPaint<'py>> {
+    pub fn get_weight_paint(&self) -> PyResult<VertexPaint<'py>> {
         let x = self.bound().getattr("weight_paint")?;
         x.extract()
     }
-    fn get_image_paint(&self) -> PyResult<ImagePaint<'py>> {
+    pub fn get_image_paint(&self) -> PyResult<ImagePaint<'py>> {
         let x = self.bound().getattr("image_paint")?;
         x.extract()
     }
-    fn get_paint_mode(&self) -> PyResult<PaintModeSettings<'py>> {
+    pub fn get_paint_mode(&self) -> PyResult<PaintModeSettings<'py>> {
         let x = self.bound().getattr("paint_mode")?;
         x.extract()
     }
-    fn get_uv_sculpt(&self) -> PyResult<UvSculpt<'py>> {
+    pub fn get_uv_sculpt(&self) -> PyResult<UvSculpt<'py>> {
         let x = self.bound().getattr("uv_sculpt")?;
         x.extract()
     }
-    fn get_gpencil_paint(&self) -> PyResult<GpPaint<'py>> {
+    pub fn get_gpencil_paint(&self) -> PyResult<GpPaint<'py>> {
         let x = self.bound().getattr("gpencil_paint")?;
         x.extract()
     }
-    fn get_gpencil_vertex_paint(&self) -> PyResult<GpVertexPaint<'py>> {
+    pub fn get_gpencil_vertex_paint(&self) -> PyResult<GpVertexPaint<'py>> {
         let x = self.bound().getattr("gpencil_vertex_paint")?;
         x.extract()
     }
-    fn get_gpencil_sculpt_paint(&self) -> PyResult<GpSculptPaint<'py>> {
+    pub fn get_gpencil_sculpt_paint(&self) -> PyResult<GpSculptPaint<'py>> {
         let x = self.bound().getattr("gpencil_sculpt_paint")?;
         x.extract()
     }
-    fn get_gpencil_weight_paint(&self) -> PyResult<GpWeightPaint<'py>> {
+    pub fn get_gpencil_weight_paint(&self) -> PyResult<GpWeightPaint<'py>> {
         let x = self.bound().getattr("gpencil_weight_paint")?;
         x.extract()
     }
-    fn get_particle_edit(&self) -> PyResult<ParticleEdit<'py>> {
+    pub fn get_particle_edit(&self) -> PyResult<ParticleEdit<'py>> {
         let x = self.bound().getattr("particle_edit")?;
         x.extract()
     }
-    fn get_uv_sculpt_lock_borders(&self) -> PyResult<bool> {
+    pub fn get_uv_sculpt_lock_borders(&self) -> PyResult<bool> {
         let x = self.bound().getattr("uv_sculpt_lock_borders")?;
         x.extract()
     }
-    fn set_uv_sculpt_lock_borders(&self, v: bool) -> PyResult<()> {
+    pub fn set_uv_sculpt_lock_borders(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("uv_sculpt_lock_borders", v)
     }
-    fn get_uv_sculpt_all_islands(&self) -> PyResult<bool> {
+    pub fn get_uv_sculpt_all_islands(&self) -> PyResult<bool> {
         let x = self.bound().getattr("uv_sculpt_all_islands")?;
         x.extract()
     }
-    fn set_uv_sculpt_all_islands(&self, v: bool) -> PyResult<()> {
+    pub fn set_uv_sculpt_all_islands(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("uv_sculpt_all_islands", v)
     }
-    fn get_lock_object_mode(&self) -> PyResult<bool> {
+    pub fn get_lock_object_mode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_object_mode")?;
         x.extract()
     }
-    fn set_lock_object_mode(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_object_mode(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_object_mode", v)
     }
-    fn get_workspace_tool_type(&self) -> PyResult<ToolSettingsWorkspaceToolType> {
+    pub fn get_workspace_tool_type(&self) -> PyResult<ToolSettingsWorkspaceToolType> {
         let x = self.bound().getattr("workspace_tool_type")?;
         x.extract()
     }
-    fn set_workspace_tool_type(&self, v: ToolSettingsWorkspaceToolType) -> PyResult<()> {
+    pub fn set_workspace_tool_type(&self, v: ToolSettingsWorkspaceToolType) -> PyResult<()> {
         self.bound().setattr("workspace_tool_type", v)
     }
-    fn get_use_proportional_edit(&self) -> PyResult<bool> {
+    pub fn get_use_proportional_edit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proportional_edit")?;
         x.extract()
     }
-    fn set_use_proportional_edit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proportional_edit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proportional_edit", v)
     }
-    fn get_use_proportional_edit_objects(&self) -> PyResult<bool> {
+    pub fn get_use_proportional_edit_objects(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proportional_edit_objects")?;
         x.extract()
     }
-    fn set_use_proportional_edit_objects(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proportional_edit_objects(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proportional_edit_objects", v)
     }
-    fn get_use_proportional_projected(&self) -> PyResult<bool> {
+    pub fn get_use_proportional_projected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proportional_projected")?;
         x.extract()
     }
-    fn set_use_proportional_projected(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proportional_projected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proportional_projected", v)
     }
-    fn get_use_proportional_connected(&self) -> PyResult<bool> {
+    pub fn get_use_proportional_connected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proportional_connected")?;
         x.extract()
     }
-    fn set_use_proportional_connected(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proportional_connected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proportional_connected", v)
     }
-    fn get_use_proportional_edit_mask(&self) -> PyResult<bool> {
+    pub fn get_use_proportional_edit_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proportional_edit_mask")?;
         x.extract()
     }
-    fn set_use_proportional_edit_mask(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proportional_edit_mask(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proportional_edit_mask", v)
     }
-    fn get_use_proportional_action(&self) -> PyResult<bool> {
+    pub fn get_use_proportional_action(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proportional_action")?;
         x.extract()
     }
-    fn set_use_proportional_action(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proportional_action(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proportional_action", v)
     }
-    fn get_use_proportional_fcurve(&self) -> PyResult<bool> {
+    pub fn get_use_proportional_fcurve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proportional_fcurve")?;
         x.extract()
     }
-    fn set_use_proportional_fcurve(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_proportional_fcurve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proportional_fcurve", v)
     }
-    fn get_lock_markers(&self) -> PyResult<bool> {
+    pub fn get_lock_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_markers")?;
         x.extract()
     }
-    fn set_lock_markers(&self, v: bool) -> PyResult<()> {
+    pub fn set_lock_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_markers", v)
     }
-    fn get_proportional_edit_falloff(&self) -> PyResult<ProportionalFalloffItems> {
+    pub fn get_proportional_edit_falloff(&self) -> PyResult<ProportionalFalloffItems> {
         let x = self.bound().getattr("proportional_edit_falloff")?;
         x.extract()
     }
-    fn set_proportional_edit_falloff(&self, v: ProportionalFalloffItems) -> PyResult<()> {
+    pub fn set_proportional_edit_falloff(&self, v: ProportionalFalloffItems) -> PyResult<()> {
         self.bound().setattr("proportional_edit_falloff", v)
     }
-    fn get_proportional_size(&self) -> PyResult<f32> {
+    pub fn get_proportional_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("proportional_size")?;
         x.extract()
     }
-    fn set_proportional_size(&self, v: f32) -> PyResult<()> {
+    pub fn set_proportional_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("proportional_size", v)
     }
-    fn get_proportional_distance(&self) -> PyResult<f32> {
+    pub fn get_proportional_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("proportional_distance")?;
         x.extract()
     }
-    fn set_proportional_distance(&self, v: f32) -> PyResult<()> {
+    pub fn set_proportional_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("proportional_distance", v)
     }
-    fn get_double_threshold(&self) -> PyResult<f32> {
+    pub fn get_double_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("double_threshold")?;
         x.extract()
     }
-    fn set_double_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_double_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("double_threshold", v)
     }
-    fn get_transform_pivot_point(&self) -> PyResult<ToolSettingsTransformPivotPoint> {
+    pub fn get_transform_pivot_point(&self) -> PyResult<ToolSettingsTransformPivotPoint> {
         let x = self.bound().getattr("transform_pivot_point")?;
         x.extract()
     }
-    fn set_transform_pivot_point(&self, v: ToolSettingsTransformPivotPoint) -> PyResult<()> {
+    pub fn set_transform_pivot_point(&self, v: ToolSettingsTransformPivotPoint) -> PyResult<()> {
         self.bound().setattr("transform_pivot_point", v)
     }
-    fn get_use_transform_pivot_point_align(&self) -> PyResult<bool> {
+    pub fn get_use_transform_pivot_point_align(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform_pivot_point_align")?;
         x.extract()
     }
-    fn set_use_transform_pivot_point_align(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transform_pivot_point_align(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform_pivot_point_align", v)
     }
-    fn get_use_transform_data_origin(&self) -> PyResult<bool> {
+    pub fn get_use_transform_data_origin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform_data_origin")?;
         x.extract()
     }
-    fn set_use_transform_data_origin(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transform_data_origin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform_data_origin", v)
     }
-    fn get_use_transform_skip_children(&self) -> PyResult<bool> {
+    pub fn get_use_transform_skip_children(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform_skip_children")?;
         x.extract()
     }
-    fn set_use_transform_skip_children(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transform_skip_children(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform_skip_children", v)
     }
-    fn get_use_transform_correct_face_attributes(&self) -> PyResult<bool> {
+    pub fn get_use_transform_correct_face_attributes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform_correct_face_attributes")?;
         x.extract()
     }
-    fn set_use_transform_correct_face_attributes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transform_correct_face_attributes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform_correct_face_attributes", v)
     }
-    fn get_use_transform_correct_keep_connected(&self) -> PyResult<bool> {
+    pub fn get_use_transform_correct_keep_connected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform_correct_keep_connected")?;
         x.extract()
     }
-    fn set_use_transform_correct_keep_connected(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transform_correct_keep_connected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform_correct_keep_connected", v)
     }
-    fn get_use_mesh_automerge(&self) -> PyResult<bool> {
+    pub fn get_use_mesh_automerge(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mesh_automerge")?;
         x.extract()
     }
-    fn set_use_mesh_automerge(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mesh_automerge(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mesh_automerge", v)
     }
-    fn get_use_mesh_automerge_and_split(&self) -> PyResult<bool> {
+    pub fn get_use_mesh_automerge_and_split(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mesh_automerge_and_split")?;
         x.extract()
     }
-    fn set_use_mesh_automerge_and_split(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mesh_automerge_and_split(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mesh_automerge_and_split", v)
     }
-    fn get_use_snap(&self) -> PyResult<bool> {
+    pub fn get_use_snap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap")?;
         x.extract()
     }
-    fn set_use_snap(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap", v)
     }
-    fn get_use_snap_node(&self) -> PyResult<bool> {
+    pub fn get_use_snap_node(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_node")?;
         x.extract()
     }
-    fn set_use_snap_node(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_node(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_node", v)
     }
-    fn get_use_snap_sequencer(&self) -> PyResult<bool> {
+    pub fn get_use_snap_sequencer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_sequencer")?;
         x.extract()
     }
-    fn set_use_snap_sequencer(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_sequencer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_sequencer", v)
     }
-    fn get_use_snap_uv(&self) -> PyResult<bool> {
+    pub fn get_use_snap_uv(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_uv")?;
         x.extract()
     }
-    fn set_use_snap_uv(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_uv(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_uv", v)
     }
-    fn get_use_snap_align_rotation(&self) -> PyResult<bool> {
+    pub fn get_use_snap_align_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_align_rotation")?;
         x.extract()
     }
-    fn set_use_snap_align_rotation(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_align_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_align_rotation", v)
     }
-    fn get_use_snap_grid_absolute(&self) -> PyResult<bool> {
+    pub fn get_use_snap_grid_absolute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_grid_absolute")?;
         x.extract()
     }
-    fn set_use_snap_grid_absolute(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_grid_absolute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_grid_absolute", v)
     }
-    fn get_snap_angle_increment_2d(&self) -> PyResult<f32> {
+    pub fn get_snap_angle_increment_2d(&self) -> PyResult<f32> {
         let x = self.bound().getattr("snap_angle_increment_2d")?;
         x.extract()
     }
-    fn set_snap_angle_increment_2d(&self, v: f32) -> PyResult<()> {
+    pub fn set_snap_angle_increment_2d(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("snap_angle_increment_2d", v)
     }
-    fn get_snap_angle_increment_2d_precision(&self) -> PyResult<f32> {
+    pub fn get_snap_angle_increment_2d_precision(&self) -> PyResult<f32> {
         let x = self.bound().getattr("snap_angle_increment_2d_precision")?;
         x.extract()
     }
-    fn set_snap_angle_increment_2d_precision(&self, v: f32) -> PyResult<()> {
+    pub fn set_snap_angle_increment_2d_precision(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("snap_angle_increment_2d_precision", v)
     }
-    fn get_snap_angle_increment_3d(&self) -> PyResult<f32> {
+    pub fn get_snap_angle_increment_3d(&self) -> PyResult<f32> {
         let x = self.bound().getattr("snap_angle_increment_3d")?;
         x.extract()
     }
-    fn set_snap_angle_increment_3d(&self, v: f32) -> PyResult<()> {
+    pub fn set_snap_angle_increment_3d(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("snap_angle_increment_3d", v)
     }
-    fn get_snap_angle_increment_3d_precision(&self) -> PyResult<f32> {
+    pub fn get_snap_angle_increment_3d_precision(&self) -> PyResult<f32> {
         let x = self.bound().getattr("snap_angle_increment_3d_precision")?;
         x.extract()
     }
-    fn set_snap_angle_increment_3d_precision(&self, v: f32) -> PyResult<()> {
+    pub fn set_snap_angle_increment_3d_precision(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("snap_angle_increment_3d_precision", v)
     }
-    fn get_snap_elements(&self) -> PyResult<HashSet<SnapElementItems>> {
+    pub fn get_snap_elements(&self) -> PyResult<HashSet<SnapElementItems>> {
         let x = self.bound().getattr("snap_elements")?;
         x.extract()
     }
-    fn set_snap_elements(&self, v: HashSet<SnapElementItems>) -> PyResult<()> {
+    pub fn set_snap_elements(&self, v: HashSet<SnapElementItems>) -> PyResult<()> {
         self.bound().setattr("snap_elements", v)
     }
-    fn get_snap_elements_base(&self) -> PyResult<HashSet<ToolSettingsSnapElementsBase>> {
+    pub fn get_snap_elements_base(&self) -> PyResult<HashSet<ToolSettingsSnapElementsBase>> {
         let x = self.bound().getattr("snap_elements_base")?;
         x.extract()
     }
-    fn set_snap_elements_base(&self, v: HashSet<ToolSettingsSnapElementsBase>) -> PyResult<()> {
+    pub fn set_snap_elements_base(&self, v: HashSet<ToolSettingsSnapElementsBase>) -> PyResult<()> {
         self.bound().setattr("snap_elements_base", v)
     }
-    fn get_snap_elements_individual(&self) -> PyResult<HashSet<ToolSettingsSnapElementsIndividual>> {
+    pub fn get_snap_elements_individual(&self) -> PyResult<HashSet<ToolSettingsSnapElementsIndividual>> {
         let x = self.bound().getattr("snap_elements_individual")?;
         x.extract()
     }
-    fn set_snap_elements_individual(&self, v: HashSet<ToolSettingsSnapElementsIndividual>) -> PyResult<()> {
+    pub fn set_snap_elements_individual(&self, v: HashSet<ToolSettingsSnapElementsIndividual>) -> PyResult<()> {
         self.bound().setattr("snap_elements_individual", v)
     }
-    fn get_snap_face_nearest_steps(&self) -> PyResult<i64> {
+    pub fn get_snap_face_nearest_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("snap_face_nearest_steps")?;
         x.extract()
     }
-    fn set_snap_face_nearest_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_snap_face_nearest_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("snap_face_nearest_steps", v)
     }
-    fn get_use_snap_to_same_target(&self) -> PyResult<bool> {
+    pub fn get_use_snap_to_same_target(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_to_same_target")?;
         x.extract()
     }
-    fn set_use_snap_to_same_target(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_to_same_target(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_to_same_target", v)
     }
-    fn get_use_snap_anim(&self) -> PyResult<bool> {
+    pub fn get_use_snap_anim(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_anim")?;
         x.extract()
     }
-    fn set_use_snap_anim(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_anim(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_anim", v)
     }
-    fn get_use_snap_driver(&self) -> PyResult<bool> {
+    pub fn get_use_snap_driver(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_driver")?;
         x.extract()
     }
-    fn set_use_snap_driver(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_driver(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_driver", v)
     }
-    fn get_use_snap_time_absolute(&self) -> PyResult<bool> {
+    pub fn get_use_snap_time_absolute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_time_absolute")?;
         x.extract()
     }
-    fn set_use_snap_time_absolute(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_time_absolute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_time_absolute", v)
     }
-    fn get_use_snap_driver_absolute(&self) -> PyResult<bool> {
+    pub fn get_use_snap_driver_absolute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_driver_absolute")?;
         x.extract()
     }
-    fn set_use_snap_driver_absolute(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_driver_absolute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_driver_absolute", v)
     }
-    fn get_snap_anim_element(&self) -> PyResult<SnapAnimationElementItems> {
+    pub fn get_snap_anim_element(&self) -> PyResult<SnapAnimationElementItems> {
         let x = self.bound().getattr("snap_anim_element")?;
         x.extract()
     }
-    fn set_snap_anim_element(&self, v: SnapAnimationElementItems) -> PyResult<()> {
+    pub fn set_snap_anim_element(&self, v: SnapAnimationElementItems) -> PyResult<()> {
         self.bound().setattr("snap_anim_element", v)
     }
-    fn get_use_snap_playhead(&self) -> PyResult<bool> {
+    pub fn get_use_snap_playhead(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_playhead")?;
         x.extract()
     }
-    fn set_use_snap_playhead(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_playhead(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_playhead", v)
     }
-    fn get_snap_playhead_element(&self) -> PyResult<HashSet<ToolSettingsSnapPlayheadElement>> {
+    pub fn get_snap_playhead_element(&self) -> PyResult<HashSet<ToolSettingsSnapPlayheadElement>> {
         let x = self.bound().getattr("snap_playhead_element")?;
         x.extract()
     }
-    fn set_snap_playhead_element(&self, v: HashSet<ToolSettingsSnapPlayheadElement>) -> PyResult<()> {
+    pub fn set_snap_playhead_element(&self, v: HashSet<ToolSettingsSnapPlayheadElement>) -> PyResult<()> {
         self.bound().setattr("snap_playhead_element", v)
     }
-    fn get_snap_playhead_frame_step(&self) -> PyResult<i64> {
+    pub fn get_snap_playhead_frame_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("snap_playhead_frame_step")?;
         x.extract()
     }
-    fn set_snap_playhead_frame_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_snap_playhead_frame_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("snap_playhead_frame_step", v)
     }
-    fn get_snap_playhead_second_step(&self) -> PyResult<i64> {
+    pub fn get_snap_playhead_second_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("snap_playhead_second_step")?;
         x.extract()
     }
-    fn set_snap_playhead_second_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_snap_playhead_second_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("snap_playhead_second_step", v)
     }
-    fn get_playhead_snap_distance(&self) -> PyResult<i64> {
+    pub fn get_playhead_snap_distance(&self) -> PyResult<i64> {
         let x = self.bound().getattr("playhead_snap_distance")?;
         x.extract()
     }
-    fn set_playhead_snap_distance(&self, v: i64) -> PyResult<()> {
+    pub fn set_playhead_snap_distance(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("playhead_snap_distance", v)
     }
-    fn get_snap_uv_element(&self) -> PyResult<HashSet<ToolSettingsSnapUvElement>> {
+    pub fn get_snap_uv_element(&self) -> PyResult<HashSet<ToolSettingsSnapUvElement>> {
         let x = self.bound().getattr("snap_uv_element")?;
         x.extract()
     }
-    fn set_snap_uv_element(&self, v: HashSet<ToolSettingsSnapUvElement>) -> PyResult<()> {
+    pub fn set_snap_uv_element(&self, v: HashSet<ToolSettingsSnapUvElement>) -> PyResult<()> {
         self.bound().setattr("snap_uv_element", v)
     }
-    fn get_snap_target(&self) -> PyResult<SnapSourceItems> {
+    pub fn get_snap_target(&self) -> PyResult<SnapSourceItems> {
         let x = self.bound().getattr("snap_target")?;
         x.extract()
     }
-    fn set_snap_target(&self, v: SnapSourceItems) -> PyResult<()> {
+    pub fn set_snap_target(&self, v: SnapSourceItems) -> PyResult<()> {
         self.bound().setattr("snap_target", v)
     }
-    fn get_use_snap_peel_object(&self) -> PyResult<bool> {
+    pub fn get_use_snap_peel_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_peel_object")?;
         x.extract()
     }
-    fn set_use_snap_peel_object(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_peel_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_peel_object", v)
     }
-    fn get_use_snap_backface_culling(&self) -> PyResult<bool> {
+    pub fn get_use_snap_backface_culling(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_backface_culling")?;
         x.extract()
     }
-    fn set_use_snap_backface_culling(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_backface_culling(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_backface_culling", v)
     }
-    fn get_use_snap_self(&self) -> PyResult<bool> {
+    pub fn get_use_snap_self(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_self")?;
         x.extract()
     }
-    fn set_use_snap_self(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_self(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_self", v)
     }
-    fn get_use_snap_edit(&self) -> PyResult<bool> {
+    pub fn get_use_snap_edit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_edit")?;
         x.extract()
     }
-    fn set_use_snap_edit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_edit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_edit", v)
     }
-    fn get_use_snap_nonedit(&self) -> PyResult<bool> {
+    pub fn get_use_snap_nonedit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_nonedit")?;
         x.extract()
     }
-    fn set_use_snap_nonedit(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_nonedit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_nonedit", v)
     }
-    fn get_use_snap_selectable(&self) -> PyResult<bool> {
+    pub fn get_use_snap_selectable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_selectable")?;
         x.extract()
     }
-    fn set_use_snap_selectable(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_selectable(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_selectable", v)
     }
-    fn get_use_snap_translate(&self) -> PyResult<bool> {
+    pub fn get_use_snap_translate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_translate")?;
         x.extract()
     }
-    fn set_use_snap_translate(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_translate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_translate", v)
     }
-    fn get_use_snap_rotate(&self) -> PyResult<bool> {
+    pub fn get_use_snap_rotate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_rotate")?;
         x.extract()
     }
-    fn set_use_snap_rotate(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_rotate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_rotate", v)
     }
-    fn get_use_snap_scale(&self) -> PyResult<bool> {
+    pub fn get_use_snap_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_scale")?;
         x.extract()
     }
-    fn set_use_snap_scale(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_snap_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_scale", v)
     }
-    fn get_plane_axis(&self) -> PyResult<AxisXyzItems> {
+    pub fn get_plane_axis(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("plane_axis")?;
         x.extract()
     }
-    fn set_plane_axis(&self, v: AxisXyzItems) -> PyResult<()> {
+    pub fn set_plane_axis(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("plane_axis", v)
     }
-    fn get_plane_axis_auto(&self) -> PyResult<bool> {
+    pub fn get_plane_axis_auto(&self) -> PyResult<bool> {
         let x = self.bound().getattr("plane_axis_auto")?;
         x.extract()
     }
-    fn set_plane_axis_auto(&self, v: bool) -> PyResult<()> {
+    pub fn set_plane_axis_auto(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("plane_axis_auto", v)
     }
-    fn get_plane_depth(&self) -> PyResult<ToolSettingsPlaneDepth> {
+    pub fn get_plane_depth(&self) -> PyResult<ToolSettingsPlaneDepth> {
         let x = self.bound().getattr("plane_depth")?;
         x.extract()
     }
-    fn set_plane_depth(&self, v: ToolSettingsPlaneDepth) -> PyResult<()> {
+    pub fn set_plane_depth(&self, v: ToolSettingsPlaneDepth) -> PyResult<()> {
         self.bound().setattr("plane_depth", v)
     }
-    fn get_plane_orientation(&self) -> PyResult<ToolSettingsPlaneOrientation> {
+    pub fn get_plane_orientation(&self) -> PyResult<ToolSettingsPlaneOrientation> {
         let x = self.bound().getattr("plane_orientation")?;
         x.extract()
     }
-    fn set_plane_orientation(&self, v: ToolSettingsPlaneOrientation) -> PyResult<()> {
+    pub fn set_plane_orientation(&self, v: ToolSettingsPlaneOrientation) -> PyResult<()> {
         self.bound().setattr("plane_orientation", v)
     }
-    fn get_snap_elements_tool(&self) -> PyResult<ToolSettingsSnapElementsTool> {
+    pub fn get_snap_elements_tool(&self) -> PyResult<ToolSettingsSnapElementsTool> {
         let x = self.bound().getattr("snap_elements_tool")?;
         x.extract()
     }
-    fn set_snap_elements_tool(&self, v: ToolSettingsSnapElementsTool) -> PyResult<()> {
+    pub fn set_snap_elements_tool(&self, v: ToolSettingsSnapElementsTool) -> PyResult<()> {
         self.bound().setattr("snap_elements_tool", v)
     }
-    fn get_use_gpencil_draw_additive(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_draw_additive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_draw_additive")?;
         x.extract()
     }
-    fn set_use_gpencil_draw_additive(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_draw_additive(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_draw_additive", v)
     }
-    fn get_use_gpencil_draw_onback(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_draw_onback(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_draw_onback")?;
         x.extract()
     }
-    fn set_use_gpencil_draw_onback(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_draw_onback(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_draw_onback", v)
     }
-    fn get_use_gpencil_thumbnail_list(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_thumbnail_list(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_thumbnail_list")?;
         x.extract()
     }
-    fn set_use_gpencil_thumbnail_list(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_thumbnail_list(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_thumbnail_list", v)
     }
-    fn get_use_gpencil_weight_data_add(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_weight_data_add(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_weight_data_add")?;
         x.extract()
     }
-    fn set_use_gpencil_weight_data_add(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_weight_data_add(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_weight_data_add", v)
     }
-    fn get_use_gpencil_automerge_strokes(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_automerge_strokes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_automerge_strokes")?;
         x.extract()
     }
-    fn set_use_gpencil_automerge_strokes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_automerge_strokes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_automerge_strokes", v)
     }
-    fn get_gpencil_sculpt(&self) -> PyResult<GPencilSculptSettings<'py>> {
+    pub fn get_gpencil_sculpt(&self) -> PyResult<GPencilSculptSettings<'py>> {
         let x = self.bound().getattr("gpencil_sculpt")?;
         x.extract()
     }
-    fn get_gpencil_interpolate(&self) -> PyResult<GPencilInterpolateSettings<'py>> {
+    pub fn get_gpencil_interpolate(&self) -> PyResult<GPencilInterpolateSettings<'py>> {
         let x = self.bound().getattr("gpencil_interpolate")?;
         x.extract()
     }
-    fn get_gpencil_stroke_placement_view3d(&self) -> PyResult<ToolSettingsGpencilStrokePlacementView3D> {
+    pub fn get_gpencil_stroke_placement_view3d(&self) -> PyResult<ToolSettingsGpencilStrokePlacementView3D> {
         let x = self.bound().getattr("gpencil_stroke_placement_view3d")?;
         x.extract()
     }
-    fn set_gpencil_stroke_placement_view3d(&self, v: ToolSettingsGpencilStrokePlacementView3D) -> PyResult<()> {
+    pub fn set_gpencil_stroke_placement_view3d(&self, v: ToolSettingsGpencilStrokePlacementView3D) -> PyResult<()> {
         self.bound().setattr("gpencil_stroke_placement_view3d", v)
     }
-    fn get_gpencil_stroke_snap_mode(&self) -> PyResult<ToolSettingsGpencilStrokeSnapMode> {
+    pub fn get_gpencil_stroke_snap_mode(&self) -> PyResult<ToolSettingsGpencilStrokeSnapMode> {
         let x = self.bound().getattr("gpencil_stroke_snap_mode")?;
         x.extract()
     }
-    fn set_gpencil_stroke_snap_mode(&self, v: ToolSettingsGpencilStrokeSnapMode) -> PyResult<()> {
+    pub fn set_gpencil_stroke_snap_mode(&self, v: ToolSettingsGpencilStrokeSnapMode) -> PyResult<()> {
         self.bound().setattr("gpencil_stroke_snap_mode", v)
     }
-    fn get_gpencil_surface_offset(&self) -> PyResult<f32> {
+    pub fn get_gpencil_surface_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gpencil_surface_offset")?;
         x.extract()
     }
-    fn set_gpencil_surface_offset(&self, v: f32) -> PyResult<()> {
+    pub fn set_gpencil_surface_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gpencil_surface_offset", v)
     }
-    fn get_use_gpencil_project_only_selected(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_project_only_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_project_only_selected")?;
         x.extract()
     }
-    fn set_use_gpencil_project_only_selected(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_project_only_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_project_only_selected", v)
     }
-    fn get_gpencil_selectmode_edit(&self) -> PyResult<GreasePencilSelectmodeItems> {
+    pub fn get_gpencil_selectmode_edit(&self) -> PyResult<GreasePencilSelectmodeItems> {
         let x = self.bound().getattr("gpencil_selectmode_edit")?;
         x.extract()
     }
-    fn set_gpencil_selectmode_edit(&self, v: GreasePencilSelectmodeItems) -> PyResult<()> {
+    pub fn set_gpencil_selectmode_edit(&self, v: GreasePencilSelectmodeItems) -> PyResult<()> {
         self.bound().setattr("gpencil_selectmode_edit", v)
     }
-    fn get_use_gpencil_select_mask_point(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_select_mask_point(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_select_mask_point")?;
         x.extract()
     }
-    fn set_use_gpencil_select_mask_point(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_select_mask_point(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_select_mask_point", v)
     }
-    fn get_use_gpencil_select_mask_stroke(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_select_mask_stroke(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_select_mask_stroke")?;
         x.extract()
     }
-    fn set_use_gpencil_select_mask_stroke(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_select_mask_stroke(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_select_mask_stroke", v)
     }
-    fn get_use_gpencil_select_mask_segment(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_select_mask_segment(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_select_mask_segment")?;
         x.extract()
     }
-    fn set_use_gpencil_select_mask_segment(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_select_mask_segment(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_select_mask_segment", v)
     }
-    fn get_use_gpencil_vertex_select_mask_point(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_vertex_select_mask_point(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_vertex_select_mask_point")?;
         x.extract()
     }
-    fn set_use_gpencil_vertex_select_mask_point(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_vertex_select_mask_point(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_vertex_select_mask_point", v)
     }
-    fn get_use_gpencil_vertex_select_mask_stroke(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_vertex_select_mask_stroke(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_vertex_select_mask_stroke")?;
         x.extract()
     }
-    fn set_use_gpencil_vertex_select_mask_stroke(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_vertex_select_mask_stroke(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_vertex_select_mask_stroke", v)
     }
-    fn get_use_gpencil_vertex_select_mask_segment(&self) -> PyResult<bool> {
+    pub fn get_use_gpencil_vertex_select_mask_segment(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_vertex_select_mask_segment")?;
         x.extract()
     }
-    fn set_use_gpencil_vertex_select_mask_segment(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_gpencil_vertex_select_mask_segment(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_vertex_select_mask_segment", v)
     }
-    fn get_use_grease_pencil_multi_frame_editing(&self) -> PyResult<bool> {
+    pub fn get_use_grease_pencil_multi_frame_editing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_grease_pencil_multi_frame_editing")?;
         x.extract()
     }
-    fn set_use_grease_pencil_multi_frame_editing(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_grease_pencil_multi_frame_editing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_grease_pencil_multi_frame_editing", v)
     }
-    fn get_annotation_stroke_placement_view2d(&self) -> PyResult<ToolSettingsAnnotationStrokePlacementView2D> {
+    pub fn get_annotation_stroke_placement_view2d(&self) -> PyResult<ToolSettingsAnnotationStrokePlacementView2D> {
         let x = self.bound().getattr("annotation_stroke_placement_view2d")?;
         x.extract()
     }
-    fn set_annotation_stroke_placement_view2d(&self, v: ToolSettingsAnnotationStrokePlacementView2D) -> PyResult<()> {
+    pub fn set_annotation_stroke_placement_view2d(&self, v: ToolSettingsAnnotationStrokePlacementView2D) -> PyResult<()> {
         self.bound().setattr("annotation_stroke_placement_view2d", v)
     }
-    fn get_annotation_stroke_placement_view3d(&self) -> PyResult<ToolSettingsAnnotationStrokePlacementView3D> {
+    pub fn get_annotation_stroke_placement_view3d(&self) -> PyResult<ToolSettingsAnnotationStrokePlacementView3D> {
         let x = self.bound().getattr("annotation_stroke_placement_view3d")?;
         x.extract()
     }
-    fn set_annotation_stroke_placement_view3d(&self, v: ToolSettingsAnnotationStrokePlacementView3D) -> PyResult<()> {
+    pub fn set_annotation_stroke_placement_view3d(&self, v: ToolSettingsAnnotationStrokePlacementView3D) -> PyResult<()> {
         self.bound().setattr("annotation_stroke_placement_view3d", v)
     }
-    fn get_use_annotation_stroke_endpoints(&self) -> PyResult<bool> {
+    pub fn get_use_annotation_stroke_endpoints(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_annotation_stroke_endpoints")?;
         x.extract()
     }
-    fn set_use_annotation_stroke_endpoints(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_annotation_stroke_endpoints(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_annotation_stroke_endpoints", v)
     }
-    fn get_use_annotation_project_only_selected(&self) -> PyResult<bool> {
+    pub fn get_use_annotation_project_only_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_annotation_project_only_selected")?;
         x.extract()
     }
-    fn set_use_annotation_project_only_selected(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_annotation_project_only_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_annotation_project_only_selected", v)
     }
-    fn get_annotation_thickness(&self) -> PyResult<i64> {
+    pub fn get_annotation_thickness(&self) -> PyResult<i64> {
         let x = self.bound().getattr("annotation_thickness")?;
         x.extract()
     }
-    fn set_annotation_thickness(&self, v: i64) -> PyResult<()> {
+    pub fn set_annotation_thickness(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("annotation_thickness", v)
     }
-    fn get_use_keyframe_insert_auto(&self) -> PyResult<bool> {
+    pub fn get_use_keyframe_insert_auto(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_keyframe_insert_auto")?;
         x.extract()
     }
-    fn set_use_keyframe_insert_auto(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_keyframe_insert_auto(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_keyframe_insert_auto", v)
     }
-    fn get_auto_keying_mode(&self) -> PyResult<ToolSettingsAutoKeyingMode> {
+    pub fn get_auto_keying_mode(&self) -> PyResult<ToolSettingsAutoKeyingMode> {
         let x = self.bound().getattr("auto_keying_mode")?;
         x.extract()
     }
-    fn set_auto_keying_mode(&self, v: ToolSettingsAutoKeyingMode) -> PyResult<()> {
+    pub fn set_auto_keying_mode(&self, v: ToolSettingsAutoKeyingMode) -> PyResult<()> {
         self.bound().setattr("auto_keying_mode", v)
     }
-    fn get_use_record_with_nla(&self) -> PyResult<bool> {
+    pub fn get_use_record_with_nla(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_record_with_nla")?;
         x.extract()
     }
-    fn set_use_record_with_nla(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_record_with_nla(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_record_with_nla", v)
     }
-    fn get_use_keyframe_insert_keyingset(&self) -> PyResult<bool> {
+    pub fn get_use_keyframe_insert_keyingset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_keyframe_insert_keyingset")?;
         x.extract()
     }
-    fn set_use_keyframe_insert_keyingset(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_keyframe_insert_keyingset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_keyframe_insert_keyingset", v)
     }
-    fn get_use_keyframe_cycle_aware(&self) -> PyResult<bool> {
+    pub fn get_use_keyframe_cycle_aware(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_keyframe_cycle_aware")?;
         x.extract()
     }
-    fn set_use_keyframe_cycle_aware(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_keyframe_cycle_aware(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_keyframe_cycle_aware", v)
     }
-    fn get_keyframe_type(&self) -> PyResult<BeztripleKeyframeTypeItems> {
+    pub fn get_keyframe_type(&self) -> PyResult<BeztripleKeyframeTypeItems> {
         let x = self.bound().getattr("keyframe_type")?;
         x.extract()
     }
-    fn set_keyframe_type(&self, v: BeztripleKeyframeTypeItems) -> PyResult<()> {
+    pub fn set_keyframe_type(&self, v: BeztripleKeyframeTypeItems) -> PyResult<()> {
         self.bound().setattr("keyframe_type", v)
     }
-    fn get_anim_mirror_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_anim_mirror_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("anim_mirror_object")?;
         x.extract()
     }
-    fn set_anim_mirror_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_anim_mirror_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("anim_mirror_object", v)
     }
-    fn get_anim_mirror_bone(&self) -> PyResult<String> {
+    pub fn get_anim_mirror_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("anim_mirror_bone")?;
         x.extract()
     }
-    fn set_anim_mirror_bone(&self, v: &str) -> PyResult<()> {
+    pub fn set_anim_mirror_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("anim_mirror_bone", v)
     }
-    fn get_anim_relative_object(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_anim_relative_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("anim_relative_object")?;
         x.extract()
     }
-    fn set_anim_relative_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_anim_relative_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("anim_relative_object", v)
     }
-    fn get_anim_fix_to_cam_use_loc(&self) -> PyResult<bool> {
+    pub fn get_anim_fix_to_cam_use_loc(&self) -> PyResult<bool> {
         let x = self.bound().getattr("anim_fix_to_cam_use_loc")?;
         x.extract()
     }
-    fn set_anim_fix_to_cam_use_loc(&self, v: bool) -> PyResult<()> {
+    pub fn set_anim_fix_to_cam_use_loc(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("anim_fix_to_cam_use_loc", v)
     }
-    fn get_anim_fix_to_cam_use_rot(&self) -> PyResult<bool> {
+    pub fn get_anim_fix_to_cam_use_rot(&self) -> PyResult<bool> {
         let x = self.bound().getattr("anim_fix_to_cam_use_rot")?;
         x.extract()
     }
-    fn set_anim_fix_to_cam_use_rot(&self, v: bool) -> PyResult<()> {
+    pub fn set_anim_fix_to_cam_use_rot(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("anim_fix_to_cam_use_rot", v)
     }
-    fn get_anim_fix_to_cam_use_scale(&self) -> PyResult<bool> {
+    pub fn get_anim_fix_to_cam_use_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("anim_fix_to_cam_use_scale")?;
         x.extract()
     }
-    fn set_anim_fix_to_cam_use_scale(&self, v: bool) -> PyResult<()> {
+    pub fn set_anim_fix_to_cam_use_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("anim_fix_to_cam_use_scale", v)
     }
-    fn get_uv_select_mode(&self) -> PyResult<MeshSelectModeUvItems> {
+    pub fn get_uv_select_mode(&self) -> PyResult<MeshSelectModeUvItems> {
         let x = self.bound().getattr("uv_select_mode")?;
         x.extract()
     }
-    fn set_uv_select_mode(&self, v: MeshSelectModeUvItems) -> PyResult<()> {
+    pub fn set_uv_select_mode(&self, v: MeshSelectModeUvItems) -> PyResult<()> {
         self.bound().setattr("uv_select_mode", v)
     }
-    fn get_uv_sticky_select_mode(&self) -> PyResult<ToolSettingsUvStickySelectMode> {
+    pub fn get_uv_sticky_select_mode(&self) -> PyResult<ToolSettingsUvStickySelectMode> {
         let x = self.bound().getattr("uv_sticky_select_mode")?;
         x.extract()
     }
-    fn set_uv_sticky_select_mode(&self, v: ToolSettingsUvStickySelectMode) -> PyResult<()> {
+    pub fn set_uv_sticky_select_mode(&self, v: ToolSettingsUvStickySelectMode) -> PyResult<()> {
         self.bound().setattr("uv_sticky_select_mode", v)
     }
-    fn get_use_uv_select_sync(&self) -> PyResult<bool> {
+    pub fn get_use_uv_select_sync(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_uv_select_sync")?;
         x.extract()
     }
-    fn set_use_uv_select_sync(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_uv_select_sync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_uv_select_sync", v)
     }
-    fn get_use_uv_select_island(&self) -> PyResult<bool> {
+    pub fn get_use_uv_select_island(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_uv_select_island")?;
         x.extract()
     }
-    fn set_use_uv_select_island(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_uv_select_island(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_uv_select_island", v)
     }
-    fn get_show_uv_local_view(&self) -> PyResult<bool> {
+    pub fn get_show_uv_local_view(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_uv_local_view")?;
         x.extract()
     }
-    fn set_show_uv_local_view(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_uv_local_view(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_uv_local_view", v)
     }
-    fn get_use_uv_custom_region(&self) -> PyResult<bool> {
+    pub fn get_use_uv_custom_region(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_uv_custom_region")?;
         x.extract()
     }
-    fn set_use_uv_custom_region(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_uv_custom_region(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_uv_custom_region", v)
     }
-    fn get_mesh_select_mode(&self) -> PyResult<[bool; 3]> {
+    pub fn get_mesh_select_mode(&self) -> PyResult<[bool; 3]> {
         let x = self.bound().getattr("mesh_select_mode")?;
         x.extract()
     }
-    fn set_mesh_select_mode(&self, v: [bool; 3]) -> PyResult<()> {
+    pub fn set_mesh_select_mode(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("mesh_select_mode", v)
     }
-    fn get_vertex_group_weight(&self) -> PyResult<f32> {
+    pub fn get_vertex_group_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vertex_group_weight")?;
         x.extract()
     }
-    fn set_vertex_group_weight(&self, v: f32) -> PyResult<()> {
+    pub fn set_vertex_group_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vertex_group_weight", v)
     }
-    fn get_use_edge_path_live_unwrap(&self) -> PyResult<bool> {
+    pub fn get_use_edge_path_live_unwrap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_path_live_unwrap")?;
         x.extract()
     }
-    fn set_use_edge_path_live_unwrap(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_edge_path_live_unwrap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_path_live_unwrap", v)
     }
-    fn get_normal_vector(&self) -> PyResult<[f32; 3]> {
+    pub fn get_normal_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal_vector")?;
         x.extract()
     }
-    fn set_normal_vector(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_normal_vector(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("normal_vector", v)
     }
-    fn get_curve_paint_settings(&self) -> PyResult<CurvePaintSettings<'py>> {
+    pub fn get_curve_paint_settings(&self) -> PyResult<CurvePaintSettings<'py>> {
         let x = self.bound().getattr("curve_paint_settings")?;
         x.extract()
     }
-    fn get_statvis(&self) -> PyResult<MeshStatVis<'py>> {
+    pub fn get_statvis(&self) -> PyResult<MeshStatVis<'py>> {
         let x = self.bound().getattr("statvis")?;
         x.extract()
     }
-    fn get_custom_bevel_profile_preset(&self) -> PyResult<CurveProfile<'py>> {
+    pub fn get_custom_bevel_profile_preset(&self) -> PyResult<CurveProfile<'py>> {
         let x = self.bound().getattr("custom_bevel_profile_preset")?;
         x.extract()
     }
-    fn get_sequencer_tool_settings(&self) -> PyResult<SequencerToolSettings<'py>> {
+    pub fn get_sequencer_tool_settings(&self) -> PyResult<SequencerToolSettings<'py>> {
         let x = self.bound().getattr("sequencer_tool_settings")?;
         x.extract()
     }

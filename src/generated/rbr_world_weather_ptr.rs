@@ -77,22 +77,19 @@ impl<'py> IntoPyObject<'py> for RBRWorldWeatherPtr<'py> {
     }
 }
 impl<'py> IsPropertyGroup<'py> for RBRWorldWeatherPtr<'py> {}
-impl<'py> IsRBRWorldWeatherPtr<'py> for RBRWorldWeatherPtr<'py> {}
 impl<'py> RBRWorldWeatherPtr<'py> {
-}
-pub trait IsRBRWorldWeatherPtr<'py>: IsPropertyGroup<'py> {
-    fn get_world(&self) -> PyResult<Option<World<'py>>> {
+    pub fn get_world(&self) -> PyResult<Option<World<'py>>> {
         let x = self.bound().getattr("world")?;
         x.extract()
     }
-    fn set_world(&self, v: Option<&World<'py>>) -> PyResult<()> {
+    pub fn set_world(&self, v: Option<&World<'py>>) -> PyResult<()> {
         self.bound().setattr("world", v)
     }
-    fn get_overcast_time_of_day(&self) -> PyResult<RBRWorldWeatherPtrOvercastTimeOfDay> {
+    pub fn get_overcast_time_of_day(&self) -> PyResult<RBRWorldWeatherPtrOvercastTimeOfDay> {
         let x = self.bound().getattr("overcast_time_of_day")?;
         x.extract()
     }
-    fn set_overcast_time_of_day(&self, v: RBRWorldWeatherPtrOvercastTimeOfDay) -> PyResult<()> {
+    pub fn set_overcast_time_of_day(&self, v: RBRWorldWeatherPtrOvercastTimeOfDay) -> PyResult<()> {
         self.bound().setattr("overcast_time_of_day", v)
     }
 }

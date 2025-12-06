@@ -93,26 +93,23 @@ impl<'py> IntoPyObject<'py> for TexPaintSlot<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsTexPaintSlot<'py> for TexPaintSlot<'py> {}
 impl<'py> TexPaintSlot<'py> {
-}
-pub trait IsTexPaintSlot<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn get_icon_value(&self) -> PyResult<i64> {
+    pub fn get_icon_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("icon_value")?;
         x.extract()
     }
-    fn get_uv_layer(&self) -> PyResult<String> {
+    pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
-    fn set_uv_layer(&self, v: &str) -> PyResult<()> {
+    pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
-    fn get_is_valid(&self) -> PyResult<bool> {
+    pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }

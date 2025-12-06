@@ -45,43 +45,40 @@ impl<'py> IntoPyObject<'py> for MaterialLineArt<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsMaterialLineArt<'py> for MaterialLineArt<'py> {}
 impl<'py> MaterialLineArt<'py> {
-}
-pub trait IsMaterialLineArt<'py>: BpyStruct<'py> {
-    fn get_use_material_mask(&self) -> PyResult<bool> {
+    pub fn get_use_material_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_mask")?;
         x.extract()
     }
-    fn set_use_material_mask(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_material_mask(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_mask", v)
     }
-    fn get_use_material_mask_bits(&self) -> PyResult<[bool; 8]> {
+    pub fn get_use_material_mask_bits(&self) -> PyResult<[bool; 8]> {
         let x = self.bound().getattr("use_material_mask_bits")?;
         x.extract()
     }
-    fn set_use_material_mask_bits(&self, v: [bool; 8]) -> PyResult<()> {
+    pub fn set_use_material_mask_bits(&self, v: [bool; 8]) -> PyResult<()> {
         self.bound().setattr("use_material_mask_bits", v)
     }
-    fn get_mat_occlusion(&self) -> PyResult<i64> {
+    pub fn get_mat_occlusion(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mat_occlusion")?;
         x.extract()
     }
-    fn set_mat_occlusion(&self, v: i64) -> PyResult<()> {
+    pub fn set_mat_occlusion(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("mat_occlusion", v)
     }
-    fn get_intersection_priority(&self) -> PyResult<i64> {
+    pub fn get_intersection_priority(&self) -> PyResult<i64> {
         let x = self.bound().getattr("intersection_priority")?;
         x.extract()
     }
-    fn set_intersection_priority(&self, v: i64) -> PyResult<()> {
+    pub fn set_intersection_priority(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("intersection_priority", v)
     }
-    fn get_use_intersection_priority_override(&self) -> PyResult<bool> {
+    pub fn get_use_intersection_priority_override(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_intersection_priority_override")?;
         x.extract()
     }
-    fn set_use_intersection_priority_override(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_intersection_priority_override(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_intersection_priority_override", v)
     }
 }

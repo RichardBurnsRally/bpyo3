@@ -46,104 +46,101 @@ impl<'py> IntoPyObject<'py> for NodesModifier<'py> {
     }
 }
 impl<'py> IsModifier<'py> for NodesModifier<'py> {}
-impl<'py> IsNodesModifier<'py> for NodesModifier<'py> {}
 impl<'py> NodesModifier<'py> {
-}
-pub trait IsNodesModifier<'py>: IsModifier<'py> {
-    fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
+    pub fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_group")?;
         x.extract()
     }
-    fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("node_group", v)
     }
-    fn get_bake_directory(&self) -> PyResult<String> {
+    pub fn get_bake_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("bake_directory")?;
         x.extract()
     }
-    fn set_bake_directory(&self, v: &str) -> PyResult<()> {
+    pub fn set_bake_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bake_directory", v)
     }
-    fn get_bake_target(&self) -> PyResult<NodesModifierBakeTarget> {
+    pub fn get_bake_target(&self) -> PyResult<NodesModifierBakeTarget> {
         let x = self.bound().getattr("bake_target")?;
         x.extract()
     }
-    fn set_bake_target(&self, v: NodesModifierBakeTarget) -> PyResult<()> {
+    pub fn set_bake_target(&self, v: NodesModifierBakeTarget) -> PyResult<()> {
         self.bound().setattr("bake_target", v)
     }
-    fn get_bakes(&self) -> PyResult<NodesModifierBakes<'py>> {
+    pub fn get_bakes(&self) -> PyResult<NodesModifierBakes<'py>> {
         let x = self.bound().getattr("bakes")?;
         x.extract()
     }
-    fn get_panels(&self) -> PyResult<NodesModifierPanels<'py>> {
+    pub fn get_panels(&self) -> PyResult<NodesModifierPanels<'py>> {
         let x = self.bound().getattr("panels")?;
         x.extract()
     }
-    fn get_show_group_selector(&self) -> PyResult<bool> {
+    pub fn get_show_group_selector(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_group_selector")?;
         x.extract()
     }
-    fn set_show_group_selector(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_group_selector(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_group_selector", v)
     }
-    fn get_show_manage_panel(&self) -> PyResult<bool> {
+    pub fn get_show_manage_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_manage_panel")?;
         x.extract()
     }
-    fn set_show_manage_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_manage_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_manage_panel", v)
     }
-    fn get_node_warnings(&self) -> PyResult<BpyPropCollection<'py, NodesModifierWarning<'py>>> {
+    pub fn get_node_warnings(&self) -> PyResult<BpyPropCollection<'py, NodesModifierWarning<'py>>> {
         let x = self.bound().getattr("node_warnings")?;
         x.extract()
     }
-    fn get_open_output_attributes_panel(&self) -> PyResult<bool> {
+    pub fn get_open_output_attributes_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_output_attributes_panel")?;
         x.extract()
     }
-    fn set_open_output_attributes_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_output_attributes_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_output_attributes_panel", v)
     }
-    fn get_open_manage_panel(&self) -> PyResult<bool> {
+    pub fn get_open_manage_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_manage_panel")?;
         x.extract()
     }
-    fn set_open_manage_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_manage_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_manage_panel", v)
     }
-    fn get_open_bake_panel(&self) -> PyResult<bool> {
+    pub fn get_open_bake_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_bake_panel")?;
         x.extract()
     }
-    fn set_open_bake_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_bake_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_bake_panel", v)
     }
-    fn get_open_named_attributes_panel(&self) -> PyResult<bool> {
+    pub fn get_open_named_attributes_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_named_attributes_panel")?;
         x.extract()
     }
-    fn set_open_named_attributes_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_named_attributes_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_named_attributes_panel", v)
     }
-    fn get_open_bake_data_blocks_panel(&self) -> PyResult<bool> {
+    pub fn get_open_bake_data_blocks_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_bake_data_blocks_panel")?;
         x.extract()
     }
-    fn set_open_bake_data_blocks_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_bake_data_blocks_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_bake_data_blocks_panel", v)
     }
-    fn get_open_warnings_panel(&self) -> PyResult<bool> {
+    pub fn get_open_warnings_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("open_warnings_panel")?;
         x.extract()
     }
-    fn set_open_warnings_panel(&self, v: bool) -> PyResult<()> {
+    pub fn set_open_warnings_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_warnings_panel", v)
     }
-    fn bl_system_properties_get(
+    pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
     ) -> PyResult<(Option<SomePropertyGroup<'py>>)>

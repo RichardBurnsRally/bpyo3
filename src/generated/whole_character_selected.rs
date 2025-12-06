@@ -46,8 +46,5 @@ impl<'py> IntoPyObject<'py> for WholeCharacterSelected<'py> {
     }
 }
 impl<'py> IsKeyingSetInfo<'py> for WholeCharacterSelected<'py> {}
-impl<'py> IsWholeCharacterSelected<'py> for WholeCharacterSelected<'py> {}
 impl<'py> WholeCharacterSelected<'py> {
-}
-pub trait IsWholeCharacterSelected<'py>: IsKeyingSetInfo<'py> {
 }

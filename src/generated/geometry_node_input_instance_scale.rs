@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeInputInstanceScale<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputInstanceScale<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputInstanceScale<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputInstanceScale<'py> {}
-impl<'py> IsGeometryNodeInputInstanceScale<'py> for GeometryNodeInputInstanceScale<'py> {}
 impl<'py> GeometryNodeInputInstanceScale<'py> {
-}
-pub trait IsGeometryNodeInputInstanceScale<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputInstanceScaleOutputNodeSocketVector {

@@ -48,15 +48,12 @@ impl<'py> IntoPyObject<'py> for GeometryNodeSplitToInstances<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeSplitToInstances<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSplitToInstances<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSplitToInstances<'py> {}
-impl<'py> IsGeometryNodeSplitToInstances<'py> for GeometryNodeSplitToInstances<'py> {}
 impl<'py> GeometryNodeSplitToInstances<'py> {
-}
-pub trait IsGeometryNodeSplitToInstances<'py>: IsGeometryNode<'py> {
-    fn get_domain(&self) -> PyResult<AttributeDomainWithoutCornerItems> {
+    pub fn get_domain(&self) -> PyResult<AttributeDomainWithoutCornerItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
-    fn set_domain(&self, v: AttributeDomainWithoutCornerItems) -> PyResult<()> {
+    pub fn set_domain(&self, v: AttributeDomainWithoutCornerItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
 }

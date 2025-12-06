@@ -446,260 +446,257 @@ impl<'py> IntoPyObject<'py> for Material<'py> {
     }
 }
 impl<'py> IsID<'py> for Material<'py> {}
-impl<'py> IsMaterial<'py> for Material<'py> {}
 impl<'py> Material<'py> {
-}
-pub trait IsMaterial<'py>: IsID<'py> {
-    fn get_surface_render_method(&self) -> PyResult<MaterialSurfaceRenderMethod> {
+    pub fn get_surface_render_method(&self) -> PyResult<MaterialSurfaceRenderMethod> {
         let x = self.bound().getattr("surface_render_method")?;
         x.extract()
     }
-    fn set_surface_render_method(&self, v: MaterialSurfaceRenderMethod) -> PyResult<()> {
+    pub fn set_surface_render_method(&self, v: MaterialSurfaceRenderMethod) -> PyResult<()> {
         self.bound().setattr("surface_render_method", v)
     }
-    fn get_displacement_method(&self) -> PyResult<MaterialDisplacementMethod> {
+    pub fn get_displacement_method(&self) -> PyResult<MaterialDisplacementMethod> {
         let x = self.bound().getattr("displacement_method")?;
         x.extract()
     }
-    fn set_displacement_method(&self, v: MaterialDisplacementMethod) -> PyResult<()> {
+    pub fn set_displacement_method(&self, v: MaterialDisplacementMethod) -> PyResult<()> {
         self.bound().setattr("displacement_method", v)
     }
-    fn get_blend_method(&self) -> PyResult<MaterialBlendMethod> {
+    pub fn get_blend_method(&self) -> PyResult<MaterialBlendMethod> {
         let x = self.bound().getattr("blend_method")?;
         x.extract()
     }
-    fn set_blend_method(&self, v: MaterialBlendMethod) -> PyResult<()> {
+    pub fn set_blend_method(&self, v: MaterialBlendMethod) -> PyResult<()> {
         self.bound().setattr("blend_method", v)
     }
-    fn get_alpha_threshold(&self) -> PyResult<f32> {
+    pub fn get_alpha_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha_threshold")?;
         x.extract()
     }
-    fn set_alpha_threshold(&self, v: f32) -> PyResult<()> {
+    pub fn set_alpha_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha_threshold", v)
     }
-    fn get_use_transparency_overlap(&self) -> PyResult<bool> {
+    pub fn get_use_transparency_overlap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transparency_overlap")?;
         x.extract()
     }
-    fn set_use_transparency_overlap(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transparency_overlap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transparency_overlap", v)
     }
-    fn get_show_transparent_back(&self) -> PyResult<bool> {
+    pub fn get_show_transparent_back(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_transparent_back")?;
         x.extract()
     }
-    fn set_show_transparent_back(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_transparent_back(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_transparent_back", v)
     }
-    fn get_use_backface_culling(&self) -> PyResult<bool> {
+    pub fn get_use_backface_culling(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_backface_culling")?;
         x.extract()
     }
-    fn set_use_backface_culling(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_backface_culling(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_backface_culling", v)
     }
-    fn get_use_backface_culling_shadow(&self) -> PyResult<bool> {
+    pub fn get_use_backface_culling_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_backface_culling_shadow")?;
         x.extract()
     }
-    fn set_use_backface_culling_shadow(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_backface_culling_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_backface_culling_shadow", v)
     }
-    fn get_use_backface_culling_lightprobe_volume(&self) -> PyResult<bool> {
+    pub fn get_use_backface_culling_lightprobe_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_backface_culling_lightprobe_volume")?;
         x.extract()
     }
-    fn set_use_backface_culling_lightprobe_volume(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_backface_culling_lightprobe_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_backface_culling_lightprobe_volume", v)
     }
-    fn get_use_transparent_shadow(&self) -> PyResult<bool> {
+    pub fn get_use_transparent_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transparent_shadow")?;
         x.extract()
     }
-    fn set_use_transparent_shadow(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_transparent_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transparent_shadow", v)
     }
-    fn get_use_raytrace_refraction(&self) -> PyResult<bool> {
+    pub fn get_use_raytrace_refraction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_raytrace_refraction")?;
         x.extract()
     }
-    fn set_use_raytrace_refraction(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_raytrace_refraction(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_raytrace_refraction", v)
     }
-    fn get_use_screen_refraction(&self) -> PyResult<bool> {
+    pub fn get_use_screen_refraction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_screen_refraction")?;
         x.extract()
     }
-    fn set_use_screen_refraction(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_screen_refraction(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_screen_refraction", v)
     }
-    fn get_use_sss_translucency(&self) -> PyResult<bool> {
+    pub fn get_use_sss_translucency(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sss_translucency")?;
         x.extract()
     }
-    fn set_use_sss_translucency(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_sss_translucency(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sss_translucency", v)
     }
-    fn get_refraction_depth(&self) -> PyResult<f32> {
+    pub fn get_refraction_depth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("refraction_depth")?;
         x.extract()
     }
-    fn set_refraction_depth(&self, v: f32) -> PyResult<()> {
+    pub fn set_refraction_depth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("refraction_depth", v)
     }
-    fn get_thickness_mode(&self) -> PyResult<MaterialThicknessMode> {
+    pub fn get_thickness_mode(&self) -> PyResult<MaterialThicknessMode> {
         let x = self.bound().getattr("thickness_mode")?;
         x.extract()
     }
-    fn set_thickness_mode(&self, v: MaterialThicknessMode) -> PyResult<()> {
+    pub fn set_thickness_mode(&self, v: MaterialThicknessMode) -> PyResult<()> {
         self.bound().setattr("thickness_mode", v)
     }
-    fn get_use_thickness_from_shadow(&self) -> PyResult<bool> {
+    pub fn get_use_thickness_from_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_thickness_from_shadow")?;
         x.extract()
     }
-    fn set_use_thickness_from_shadow(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_thickness_from_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_thickness_from_shadow", v)
     }
-    fn get_volume_intersection_method(&self) -> PyResult<MaterialVolumeIntersectionMethod> {
+    pub fn get_volume_intersection_method(&self) -> PyResult<MaterialVolumeIntersectionMethod> {
         let x = self.bound().getattr("volume_intersection_method")?;
         x.extract()
     }
-    fn set_volume_intersection_method(&self, v: MaterialVolumeIntersectionMethod) -> PyResult<()> {
+    pub fn set_volume_intersection_method(&self, v: MaterialVolumeIntersectionMethod) -> PyResult<()> {
         self.bound().setattr("volume_intersection_method", v)
     }
-    fn get_max_vertex_displacement(&self) -> PyResult<f32> {
+    pub fn get_max_vertex_displacement(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_vertex_displacement")?;
         x.extract()
     }
-    fn set_max_vertex_displacement(&self, v: f32) -> PyResult<()> {
+    pub fn set_max_vertex_displacement(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_vertex_displacement", v)
     }
-    fn get_preview_render_type(&self) -> PyResult<MaterialPreviewRenderType> {
+    pub fn get_preview_render_type(&self) -> PyResult<MaterialPreviewRenderType> {
         let x = self.bound().getattr("preview_render_type")?;
         x.extract()
     }
-    fn set_preview_render_type(&self, v: MaterialPreviewRenderType) -> PyResult<()> {
+    pub fn set_preview_render_type(&self, v: MaterialPreviewRenderType) -> PyResult<()> {
         self.bound().setattr("preview_render_type", v)
     }
-    fn get_use_preview_world(&self) -> PyResult<bool> {
+    pub fn get_use_preview_world(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_preview_world")?;
         x.extract()
     }
-    fn set_use_preview_world(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_preview_world(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_preview_world", v)
     }
-    fn get_pass_index(&self) -> PyResult<i64> {
+    pub fn get_pass_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pass_index")?;
         x.extract()
     }
-    fn set_pass_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_pass_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pass_index", v)
     }
-    fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
+    pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn get_use_nodes(&self) -> PyResult<bool> {
+    pub fn get_use_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nodes")?;
         x.extract()
     }
-    fn set_use_nodes(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_nodes", v)
     }
-    fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
+    pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()
     }
-    fn get_texture_paint_images(&self) -> PyResult<BpyPropCollection<'py, Image<'py>>> {
+    pub fn get_texture_paint_images(&self) -> PyResult<BpyPropCollection<'py, Image<'py>>> {
         let x = self.bound().getattr("texture_paint_images")?;
         x.extract()
     }
-    fn get_texture_paint_slots(&self) -> PyResult<BpyPropCollection<'py, TexPaintSlot<'py>>> {
+    pub fn get_texture_paint_slots(&self) -> PyResult<BpyPropCollection<'py, TexPaintSlot<'py>>> {
         let x = self.bound().getattr("texture_paint_slots")?;
         x.extract()
     }
-    fn get_paint_active_slot(&self) -> PyResult<i64> {
+    pub fn get_paint_active_slot(&self) -> PyResult<i64> {
         let x = self.bound().getattr("paint_active_slot")?;
         x.extract()
     }
-    fn set_paint_active_slot(&self, v: i64) -> PyResult<()> {
+    pub fn set_paint_active_slot(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("paint_active_slot", v)
     }
-    fn get_paint_clone_slot(&self) -> PyResult<i64> {
+    pub fn get_paint_clone_slot(&self) -> PyResult<i64> {
         let x = self.bound().getattr("paint_clone_slot")?;
         x.extract()
     }
-    fn set_paint_clone_slot(&self, v: i64) -> PyResult<()> {
+    pub fn set_paint_clone_slot(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("paint_clone_slot", v)
     }
-    fn get_diffuse_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_diffuse_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("diffuse_color")?;
         x.extract()
     }
-    fn set_diffuse_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_diffuse_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("diffuse_color", v)
     }
-    fn get_specular_color(&self) -> PyResult<[f32; 3]> {
+    pub fn get_specular_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("specular_color")?;
         x.extract()
     }
-    fn set_specular_color(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_specular_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("specular_color", v)
     }
-    fn get_roughness(&self) -> PyResult<f32> {
+    pub fn get_roughness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("roughness")?;
         x.extract()
     }
-    fn set_roughness(&self, v: f32) -> PyResult<()> {
+    pub fn set_roughness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("roughness", v)
     }
-    fn get_specular_intensity(&self) -> PyResult<f32> {
+    pub fn get_specular_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("specular_intensity")?;
         x.extract()
     }
-    fn set_specular_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_specular_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("specular_intensity", v)
     }
-    fn get_metallic(&self) -> PyResult<f32> {
+    pub fn get_metallic(&self) -> PyResult<f32> {
         let x = self.bound().getattr("metallic")?;
         x.extract()
     }
-    fn set_metallic(&self, v: f32) -> PyResult<()> {
+    pub fn set_metallic(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("metallic", v)
     }
-    fn get_line_color(&self) -> PyResult<[f32; 4]> {
+    pub fn get_line_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("line_color")?;
         x.extract()
     }
-    fn set_line_color(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_line_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("line_color", v)
     }
-    fn get_line_priority(&self) -> PyResult<i64> {
+    pub fn get_line_priority(&self) -> PyResult<i64> {
         let x = self.bound().getattr("line_priority")?;
         x.extract()
     }
-    fn set_line_priority(&self, v: i64) -> PyResult<()> {
+    pub fn set_line_priority(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("line_priority", v)
     }
-    fn get_grease_pencil(&self) -> PyResult<MaterialGPencilStyle<'py>> {
+    pub fn get_grease_pencil(&self) -> PyResult<MaterialGPencilStyle<'py>> {
         let x = self.bound().getattr("grease_pencil")?;
         x.extract()
     }
-    fn get_is_grease_pencil(&self) -> PyResult<bool> {
+    pub fn get_is_grease_pencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_grease_pencil")?;
         x.extract()
     }
-    fn get_lineart(&self) -> PyResult<MaterialLineArt<'py>> {
+    pub fn get_lineart(&self) -> PyResult<MaterialLineArt<'py>> {
         let x = self.bound().getattr("lineart")?;
         x.extract()
     }
-    fn get_cycles(&self) -> PyResult<CyclesMaterialSettings<'py>> {
+    pub fn get_cycles(&self) -> PyResult<CyclesMaterialSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         x.extract()
     }
-    fn inline_shader_nodes(
+    pub fn inline_shader_nodes(
         &self,
     ) -> PyResult<(InlineShaderNodes<'py>)>
     {

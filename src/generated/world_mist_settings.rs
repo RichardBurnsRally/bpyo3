@@ -45,50 +45,47 @@ impl<'py> IntoPyObject<'py> for WorldMistSettings<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsWorldMistSettings<'py> for WorldMistSettings<'py> {}
 impl<'py> WorldMistSettings<'py> {
-}
-pub trait IsWorldMistSettings<'py>: BpyStruct<'py> {
-    fn get_use_mist(&self) -> PyResult<bool> {
+    pub fn get_use_mist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mist")?;
         x.extract()
     }
-    fn set_use_mist(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_mist(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mist", v)
     }
-    fn get_intensity(&self) -> PyResult<f32> {
+    pub fn get_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("intensity")?;
         x.extract()
     }
-    fn set_intensity(&self, v: f32) -> PyResult<()> {
+    pub fn set_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("intensity", v)
     }
-    fn get_start(&self) -> PyResult<f32> {
+    pub fn get_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("start")?;
         x.extract()
     }
-    fn set_start(&self, v: f32) -> PyResult<()> {
+    pub fn set_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("start", v)
     }
-    fn get_depth(&self) -> PyResult<f32> {
+    pub fn get_depth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("depth")?;
         x.extract()
     }
-    fn set_depth(&self, v: f32) -> PyResult<()> {
+    pub fn set_depth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("depth", v)
     }
-    fn get_height(&self) -> PyResult<f32> {
+    pub fn get_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
-    fn set_height(&self, v: f32) -> PyResult<()> {
+    pub fn set_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("height", v)
     }
-    fn get_falloff(&self) -> PyResult<WorldMistSettingsFalloff> {
+    pub fn get_falloff(&self) -> PyResult<WorldMistSettingsFalloff> {
         let x = self.bound().getattr("falloff")?;
         x.extract()
     }
-    fn set_falloff(&self, v: WorldMistSettingsFalloff) -> PyResult<()> {
+    pub fn set_falloff(&self, v: WorldMistSettingsFalloff) -> PyResult<()> {
         self.bound().setattr("falloff", v)
     }
 }

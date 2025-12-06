@@ -46,99 +46,96 @@ impl<'py> IntoPyObject<'py> for StretchToConstraint<'py> {
     }
 }
 impl<'py> IsConstraint<'py> for StretchToConstraint<'py> {}
-impl<'py> IsStretchToConstraint<'py> for StretchToConstraint<'py> {}
 impl<'py> StretchToConstraint<'py> {
-}
-pub trait IsStretchToConstraint<'py>: IsConstraint<'py> {
-    fn get_head_tail(&self) -> PyResult<f32> {
+    pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()
     }
-    fn set_head_tail(&self, v: f32) -> PyResult<()> {
+    pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("head_tail", v)
     }
-    fn get_use_bbone_shape(&self) -> PyResult<bool> {
+    pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bbone_shape")?;
         x.extract()
     }
-    fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bbone_shape", v)
     }
-    fn get_target(&self) -> PyResult<Option<Object<'py>>> {
+    pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
-    fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
+    pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
-    fn get_subtarget(&self) -> PyResult<String> {
+    pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
-    fn set_subtarget(&self, v: &str) -> PyResult<()> {
+    pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
-    fn get_volume(&self) -> PyResult<StretchToConstraintVolume> {
+    pub fn get_volume(&self) -> PyResult<StretchToConstraintVolume> {
         let x = self.bound().getattr("volume")?;
         x.extract()
     }
-    fn set_volume(&self, v: StretchToConstraintVolume) -> PyResult<()> {
+    pub fn set_volume(&self, v: StretchToConstraintVolume) -> PyResult<()> {
         self.bound().setattr("volume", v)
     }
-    fn get_keep_axis(&self) -> PyResult<StretchToConstraintKeepAxis> {
+    pub fn get_keep_axis(&self) -> PyResult<StretchToConstraintKeepAxis> {
         let x = self.bound().getattr("keep_axis")?;
         x.extract()
     }
-    fn set_keep_axis(&self, v: StretchToConstraintKeepAxis) -> PyResult<()> {
+    pub fn set_keep_axis(&self, v: StretchToConstraintKeepAxis) -> PyResult<()> {
         self.bound().setattr("keep_axis", v)
     }
-    fn get_rest_length(&self) -> PyResult<f32> {
+    pub fn get_rest_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rest_length")?;
         x.extract()
     }
-    fn set_rest_length(&self, v: f32) -> PyResult<()> {
+    pub fn set_rest_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rest_length", v)
     }
-    fn get_bulge(&self) -> PyResult<f32> {
+    pub fn get_bulge(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge")?;
         x.extract()
     }
-    fn set_bulge(&self, v: f32) -> PyResult<()> {
+    pub fn set_bulge(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge", v)
     }
-    fn get_use_bulge_min(&self) -> PyResult<bool> {
+    pub fn get_use_bulge_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bulge_min")?;
         x.extract()
     }
-    fn set_use_bulge_min(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bulge_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bulge_min", v)
     }
-    fn get_use_bulge_max(&self) -> PyResult<bool> {
+    pub fn get_use_bulge_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bulge_max")?;
         x.extract()
     }
-    fn set_use_bulge_max(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_bulge_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bulge_max", v)
     }
-    fn get_bulge_min(&self) -> PyResult<f32> {
+    pub fn get_bulge_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge_min")?;
         x.extract()
     }
-    fn set_bulge_min(&self, v: f32) -> PyResult<()> {
+    pub fn set_bulge_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge_min", v)
     }
-    fn get_bulge_max(&self) -> PyResult<f32> {
+    pub fn get_bulge_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge_max")?;
         x.extract()
     }
-    fn set_bulge_max(&self, v: f32) -> PyResult<()> {
+    pub fn set_bulge_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge_max", v)
     }
-    fn get_bulge_smooth(&self) -> PyResult<f32> {
+    pub fn get_bulge_smooth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge_smooth")?;
         x.extract()
     }
-    fn set_bulge_smooth(&self, v: f32) -> PyResult<()> {
+    pub fn set_bulge_smooth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge_smooth", v)
     }
 }

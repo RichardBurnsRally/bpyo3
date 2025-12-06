@@ -48,23 +48,20 @@ impl<'py> IntoPyObject<'py> for ShaderNodeTexGradient<'py> {
 impl<'py> IsShaderNode<'py> for ShaderNodeTexGradient<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexGradient<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexGradient<'py> {}
-impl<'py> IsShaderNodeTexGradient<'py> for ShaderNodeTexGradient<'py> {}
 impl<'py> ShaderNodeTexGradient<'py> {
-}
-pub trait IsShaderNodeTexGradient<'py>: IsShaderNode<'py> {
-    fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
+    pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()
     }
-    fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
+    pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         x.extract()
     }
-    fn get_gradient_type(&self) -> PyResult<ShaderNodeTexGradientGradientType> {
+    pub fn get_gradient_type(&self) -> PyResult<ShaderNodeTexGradientGradientType> {
         let x = self.bound().getattr("gradient_type")?;
         x.extract()
     }
-    fn set_gradient_type(&self, v: ShaderNodeTexGradientGradientType) -> PyResult<()> {
+    pub fn set_gradient_type(&self, v: ShaderNodeTexGradientGradientType) -> PyResult<()> {
         self.bound().setattr("gradient_type", v)
     }
 }

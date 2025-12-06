@@ -48,22 +48,19 @@ impl<'py> IntoPyObject<'py> for CompositorNodeGroup<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeGroup<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeGroup<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeGroup<'py> {}
-impl<'py> IsCompositorNodeGroup<'py> for CompositorNodeGroup<'py> {}
 impl<'py> CompositorNodeGroup<'py> {
-}
-pub trait IsCompositorNodeGroup<'py>: IsCompositorNode<'py> {
-    fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
+    pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
         for<'a> &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("node_tree", v)
     }
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

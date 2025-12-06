@@ -45,292 +45,289 @@ impl<'py> IntoPyObject<'py> for DopeSheet<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsDopeSheet<'py> for DopeSheet<'py> {}
 impl<'py> DopeSheet<'py> {
-}
-pub trait IsDopeSheet<'py>: BpyStruct<'py> {
-    fn get_source(&self) -> PyResult<SomeID<'py>> {
+    pub fn get_source(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("source")?;
         x.extract()
     }
-    fn get_show_datablock_filters(&self) -> PyResult<bool> {
+    pub fn get_show_datablock_filters(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_datablock_filters")?;
         x.extract()
     }
-    fn set_show_datablock_filters(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_datablock_filters(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_datablock_filters", v)
     }
-    fn get_show_only_selected(&self) -> PyResult<bool> {
+    pub fn get_show_only_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_selected")?;
         x.extract()
     }
-    fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_selected", v)
     }
-    fn get_show_only_slot_of_active_object(&self) -> PyResult<bool> {
+    pub fn get_show_only_slot_of_active_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_slot_of_active_object")?;
         x.extract()
     }
-    fn set_show_only_slot_of_active_object(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_only_slot_of_active_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_slot_of_active_object", v)
     }
-    fn get_show_hidden(&self) -> PyResult<bool> {
+    pub fn get_show_hidden(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_hidden")?;
         x.extract()
     }
-    fn set_show_hidden(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_hidden(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_hidden", v)
     }
-    fn get_use_datablock_sort(&self) -> PyResult<bool> {
+    pub fn get_use_datablock_sort(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_datablock_sort")?;
         x.extract()
     }
-    fn set_use_datablock_sort(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_datablock_sort(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_datablock_sort", v)
     }
-    fn get_use_filter_invert(&self) -> PyResult<bool> {
+    pub fn get_use_filter_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_invert")?;
         x.extract()
     }
-    fn set_use_filter_invert(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_filter_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_invert", v)
     }
-    fn get_show_only_errors(&self) -> PyResult<bool> {
+    pub fn get_show_only_errors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_errors")?;
         x.extract()
     }
-    fn set_show_only_errors(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_only_errors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_errors", v)
     }
-    fn get_filter_collection(&self) -> PyResult<Option<Collection<'py>>> {
+    pub fn get_filter_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("filter_collection")?;
         x.extract()
     }
-    fn set_filter_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
+    pub fn set_filter_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("filter_collection", v)
     }
-    fn get_filter_fcurve_name(&self) -> PyResult<String> {
+    pub fn get_filter_fcurve_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("filter_fcurve_name")?;
         x.extract()
     }
-    fn set_filter_fcurve_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_filter_fcurve_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filter_fcurve_name", v)
     }
-    fn get_filter_text(&self) -> PyResult<String> {
+    pub fn get_filter_text(&self) -> PyResult<String> {
         let x = self.bound().getattr("filter_text")?;
         x.extract()
     }
-    fn set_filter_text(&self, v: &str) -> PyResult<()> {
+    pub fn set_filter_text(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filter_text", v)
     }
-    fn get_use_multi_word_filter(&self) -> PyResult<bool> {
+    pub fn get_use_multi_word_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multi_word_filter")?;
         x.extract()
     }
-    fn set_use_multi_word_filter(&self, v: bool) -> PyResult<()> {
+    pub fn set_use_multi_word_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multi_word_filter", v)
     }
-    fn get_show_missing_nla(&self) -> PyResult<bool> {
+    pub fn get_show_missing_nla(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_missing_nla")?;
         x.extract()
     }
-    fn set_show_missing_nla(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_missing_nla(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_missing_nla", v)
     }
-    fn get_show_summary(&self) -> PyResult<bool> {
+    pub fn get_show_summary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_summary")?;
         x.extract()
     }
-    fn set_show_summary(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_summary(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_summary", v)
     }
-    fn get_show_expanded_summary(&self) -> PyResult<bool> {
+    pub fn get_show_expanded_summary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded_summary")?;
         x.extract()
     }
-    fn set_show_expanded_summary(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_expanded_summary(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded_summary", v)
     }
-    fn get_show_transforms(&self) -> PyResult<bool> {
+    pub fn get_show_transforms(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_transforms")?;
         x.extract()
     }
-    fn set_show_transforms(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_transforms(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_transforms", v)
     }
-    fn get_show_shapekeys(&self) -> PyResult<bool> {
+    pub fn get_show_shapekeys(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_shapekeys")?;
         x.extract()
     }
-    fn set_show_shapekeys(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_shapekeys(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_shapekeys", v)
     }
-    fn get_show_modifiers(&self) -> PyResult<bool> {
+    pub fn get_show_modifiers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_modifiers")?;
         x.extract()
     }
-    fn set_show_modifiers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_modifiers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_modifiers", v)
     }
-    fn get_show_meshes(&self) -> PyResult<bool> {
+    pub fn get_show_meshes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_meshes")?;
         x.extract()
     }
-    fn set_show_meshes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_meshes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_meshes", v)
     }
-    fn get_show_lattices(&self) -> PyResult<bool> {
+    pub fn get_show_lattices(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_lattices")?;
         x.extract()
     }
-    fn set_show_lattices(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_lattices(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_lattices", v)
     }
-    fn get_show_cameras(&self) -> PyResult<bool> {
+    pub fn get_show_cameras(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cameras")?;
         x.extract()
     }
-    fn set_show_cameras(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_cameras(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cameras", v)
     }
-    fn get_show_materials(&self) -> PyResult<bool> {
+    pub fn get_show_materials(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_materials")?;
         x.extract()
     }
-    fn set_show_materials(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_materials(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_materials", v)
     }
-    fn get_show_lights(&self) -> PyResult<bool> {
+    pub fn get_show_lights(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_lights")?;
         x.extract()
     }
-    fn set_show_lights(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_lights(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_lights", v)
     }
-    fn get_show_linestyles(&self) -> PyResult<bool> {
+    pub fn get_show_linestyles(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_linestyles")?;
         x.extract()
     }
-    fn set_show_linestyles(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_linestyles(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_linestyles", v)
     }
-    fn get_show_textures(&self) -> PyResult<bool> {
+    pub fn get_show_textures(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_textures")?;
         x.extract()
     }
-    fn set_show_textures(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_textures(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_textures", v)
     }
-    fn get_show_curves(&self) -> PyResult<bool> {
+    pub fn get_show_curves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_curves")?;
         x.extract()
     }
-    fn set_show_curves(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_curves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_curves", v)
     }
-    fn get_show_worlds(&self) -> PyResult<bool> {
+    pub fn get_show_worlds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_worlds")?;
         x.extract()
     }
-    fn set_show_worlds(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_worlds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_worlds", v)
     }
-    fn get_show_scenes(&self) -> PyResult<bool> {
+    pub fn get_show_scenes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_scenes")?;
         x.extract()
     }
-    fn set_show_scenes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_scenes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_scenes", v)
     }
-    fn get_show_particles(&self) -> PyResult<bool> {
+    pub fn get_show_particles(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_particles")?;
         x.extract()
     }
-    fn set_show_particles(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_particles(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_particles", v)
     }
-    fn get_show_metaballs(&self) -> PyResult<bool> {
+    pub fn get_show_metaballs(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_metaballs")?;
         x.extract()
     }
-    fn set_show_metaballs(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_metaballs(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_metaballs", v)
     }
-    fn get_show_armatures(&self) -> PyResult<bool> {
+    pub fn get_show_armatures(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_armatures")?;
         x.extract()
     }
-    fn set_show_armatures(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_armatures(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_armatures", v)
     }
-    fn get_show_nodes(&self) -> PyResult<bool> {
+    pub fn get_show_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_nodes")?;
         x.extract()
     }
-    fn set_show_nodes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_nodes", v)
     }
-    fn get_show_speakers(&self) -> PyResult<bool> {
+    pub fn get_show_speakers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_speakers")?;
         x.extract()
     }
-    fn set_show_speakers(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_speakers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_speakers", v)
     }
-    fn get_show_cache_files(&self) -> PyResult<bool> {
+    pub fn get_show_cache_files(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache_files")?;
         x.extract()
     }
-    fn set_show_cache_files(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_cache_files(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cache_files", v)
     }
-    fn get_show_hair_curves(&self) -> PyResult<bool> {
+    pub fn get_show_hair_curves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_hair_curves")?;
         x.extract()
     }
-    fn set_show_hair_curves(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_hair_curves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_hair_curves", v)
     }
-    fn get_show_pointclouds(&self) -> PyResult<bool> {
+    pub fn get_show_pointclouds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_pointclouds")?;
         x.extract()
     }
-    fn set_show_pointclouds(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_pointclouds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_pointclouds", v)
     }
-    fn get_show_volumes(&self) -> PyResult<bool> {
+    pub fn get_show_volumes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_volumes")?;
         x.extract()
     }
-    fn set_show_volumes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_volumes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_volumes", v)
     }
-    fn get_show_lightprobes(&self) -> PyResult<bool> {
+    pub fn get_show_lightprobes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_lightprobes")?;
         x.extract()
     }
-    fn set_show_lightprobes(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_lightprobes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_lightprobes", v)
     }
-    fn get_show_gpencil(&self) -> PyResult<bool> {
+    pub fn get_show_gpencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gpencil")?;
         x.extract()
     }
-    fn set_show_gpencil(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_gpencil(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gpencil", v)
     }
-    fn get_show_movieclips(&self) -> PyResult<bool> {
+    pub fn get_show_movieclips(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_movieclips")?;
         x.extract()
     }
-    fn set_show_movieclips(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_movieclips(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_movieclips", v)
     }
-    fn get_show_driver_fallback_as_error(&self) -> PyResult<bool> {
+    pub fn get_show_driver_fallback_as_error(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_driver_fallback_as_error")?;
         x.extract()
     }
-    fn set_show_driver_fallback_as_error(&self, v: bool) -> PyResult<()> {
+    pub fn set_show_driver_fallback_as_error(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_driver_fallback_as_error", v)
     }
 }

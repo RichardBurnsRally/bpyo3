@@ -96,36 +96,33 @@ impl<'py> IntoPyObject<'py> for SceneRenderView<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsSceneRenderView<'py> for SceneRenderView<'py> {}
 impl<'py> SceneRenderView<'py> {
-}
-pub trait IsSceneRenderView<'py>: BpyStruct<'py> {
-    fn get_name(&self) -> PyResult<String> {
+    pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-    fn set_name(&self, v: &str) -> PyResult<()> {
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    fn get_file_suffix(&self) -> PyResult<String> {
+    pub fn get_file_suffix(&self) -> PyResult<String> {
         let x = self.bound().getattr("file_suffix")?;
         x.extract()
     }
-    fn set_file_suffix(&self, v: &str) -> PyResult<()> {
+    pub fn set_file_suffix(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("file_suffix", v)
     }
-    fn get_camera_suffix(&self) -> PyResult<String> {
+    pub fn get_camera_suffix(&self) -> PyResult<String> {
         let x = self.bound().getattr("camera_suffix")?;
         x.extract()
     }
-    fn set_camera_suffix(&self, v: &str) -> PyResult<()> {
+    pub fn set_camera_suffix(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("camera_suffix", v)
     }
-    fn get_use(&self) -> PyResult<bool> {
+    pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
-    fn set_use(&self, v: bool) -> PyResult<()> {
+    pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
 }

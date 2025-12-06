@@ -45,425 +45,422 @@ impl<'py> IntoPyObject<'py> for ThemeView3D<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsThemeView3D<'py> for ThemeView3D<'py> {}
 impl<'py> ThemeView3D<'py> {
-}
-pub trait IsThemeView3D<'py>: BpyStruct<'py> {
-    fn get_space(&self) -> PyResult<ThemeSpaceGradient<'py>> {
+    pub fn get_space(&self) -> PyResult<ThemeSpaceGradient<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
-    fn get_grid(&self) -> PyResult<[f32; 4]> {
+    pub fn get_grid(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("grid")?;
         x.extract()
     }
-    fn set_grid(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_grid(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("grid", v)
     }
-    fn get_clipping_border_3d(&self) -> PyResult<[f32; 4]> {
+    pub fn get_clipping_border_3d(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("clipping_border_3d")?;
         x.extract()
     }
-    fn set_clipping_border_3d(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_clipping_border_3d(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("clipping_border_3d", v)
     }
-    fn get_wire(&self) -> PyResult<[f32; 3]> {
+    pub fn get_wire(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("wire")?;
         x.extract()
     }
-    fn set_wire(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_wire(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("wire", v)
     }
-    fn get_wire_edit(&self) -> PyResult<[f32; 3]> {
+    pub fn get_wire_edit(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("wire_edit")?;
         x.extract()
     }
-    fn set_wire_edit(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_wire_edit(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("wire_edit", v)
     }
-    fn get_edge_width(&self) -> PyResult<i64> {
+    pub fn get_edge_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("edge_width")?;
         x.extract()
     }
-    fn set_edge_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_edge_width(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("edge_width", v)
     }
-    fn get_gp_vertex(&self) -> PyResult<[f32; 3]> {
+    pub fn get_gp_vertex(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("gp_vertex")?;
         x.extract()
     }
-    fn set_gp_vertex(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_gp_vertex(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("gp_vertex", v)
     }
-    fn get_gp_vertex_select(&self) -> PyResult<[f32; 3]> {
+    pub fn get_gp_vertex_select(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("gp_vertex_select")?;
         x.extract()
     }
-    fn set_gp_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_gp_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("gp_vertex_select", v)
     }
-    fn get_gp_vertex_size(&self) -> PyResult<i64> {
+    pub fn get_gp_vertex_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gp_vertex_size")?;
         x.extract()
     }
-    fn set_gp_vertex_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_gp_vertex_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gp_vertex_size", v)
     }
-    fn get_text_grease_pencil(&self) -> PyResult<[f32; 3]> {
+    pub fn get_text_grease_pencil(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("text_grease_pencil")?;
         x.extract()
     }
-    fn set_text_grease_pencil(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_text_grease_pencil(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("text_grease_pencil", v)
     }
-    fn get_object_selected(&self) -> PyResult<[f32; 3]> {
+    pub fn get_object_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("object_selected")?;
         x.extract()
     }
-    fn set_object_selected(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_object_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("object_selected", v)
     }
-    fn get_object_active(&self) -> PyResult<[f32; 3]> {
+    pub fn get_object_active(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("object_active")?;
         x.extract()
     }
-    fn set_object_active(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_object_active(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("object_active", v)
     }
-    fn get_camera(&self) -> PyResult<[f32; 3]> {
+    pub fn get_camera(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("camera")?;
         x.extract()
     }
-    fn set_camera(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_camera(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("camera", v)
     }
-    fn get_empty(&self) -> PyResult<[f32; 3]> {
+    pub fn get_empty(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("empty")?;
         x.extract()
     }
-    fn set_empty(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_empty(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("empty", v)
     }
-    fn get_light(&self) -> PyResult<[f32; 4]> {
+    pub fn get_light(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("light")?;
         x.extract()
     }
-    fn set_light(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_light(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("light", v)
     }
-    fn get_speaker(&self) -> PyResult<[f32; 3]> {
+    pub fn get_speaker(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("speaker")?;
         x.extract()
     }
-    fn set_speaker(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_speaker(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("speaker", v)
     }
-    fn get_vertex(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vertex(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vertex")?;
         x.extract()
     }
-    fn set_vertex(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vertex(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex", v)
     }
-    fn get_vertex_select(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vertex_select(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vertex_select")?;
         x.extract()
     }
-    fn set_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex_select", v)
     }
-    fn get_vertex_size(&self) -> PyResult<i64> {
+    pub fn get_vertex_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vertex_size")?;
         x.extract()
     }
-    fn set_vertex_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_vertex_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vertex_size", v)
     }
-    fn get_edge_select(&self) -> PyResult<[f32; 3]> {
+    pub fn get_edge_select(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("edge_select")?;
         x.extract()
     }
-    fn set_edge_select(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_edge_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("edge_select", v)
     }
-    fn get_edge_mode_select(&self) -> PyResult<[f32; 3]> {
+    pub fn get_edge_mode_select(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("edge_mode_select")?;
         x.extract()
     }
-    fn set_edge_mode_select(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_edge_mode_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("edge_mode_select", v)
     }
-    fn get_face(&self) -> PyResult<[f32; 4]> {
+    pub fn get_face(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("face")?;
         x.extract()
     }
-    fn set_face(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_face(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("face", v)
     }
-    fn get_face_select(&self) -> PyResult<[f32; 4]> {
+    pub fn get_face_select(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("face_select")?;
         x.extract()
     }
-    fn set_face_select(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_face_select(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("face_select", v)
     }
-    fn get_face_mode_select(&self) -> PyResult<[f32; 4]> {
+    pub fn get_face_mode_select(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("face_mode_select")?;
         x.extract()
     }
-    fn set_face_mode_select(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_face_mode_select(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("face_mode_select", v)
     }
-    fn get_facedot_size(&self) -> PyResult<i64> {
+    pub fn get_facedot_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("facedot_size")?;
         x.extract()
     }
-    fn set_facedot_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_facedot_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("facedot_size", v)
     }
-    fn get_face_back(&self) -> PyResult<[f32; 4]> {
+    pub fn get_face_back(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("face_back")?;
         x.extract()
     }
-    fn set_face_back(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_face_back(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("face_back", v)
     }
-    fn get_face_front(&self) -> PyResult<[f32; 4]> {
+    pub fn get_face_front(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("face_front")?;
         x.extract()
     }
-    fn set_face_front(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_face_front(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("face_front", v)
     }
-    fn get_bevel(&self) -> PyResult<[f32; 3]> {
+    pub fn get_bevel(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bevel")?;
         x.extract()
     }
-    fn set_bevel(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_bevel(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bevel", v)
     }
-    fn get_seam(&self) -> PyResult<[f32; 3]> {
+    pub fn get_seam(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("seam")?;
         x.extract()
     }
-    fn set_seam(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_seam(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("seam", v)
     }
-    fn get_sharp(&self) -> PyResult<[f32; 3]> {
+    pub fn get_sharp(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("sharp")?;
         x.extract()
     }
-    fn set_sharp(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_sharp(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("sharp", v)
     }
-    fn get_crease(&self) -> PyResult<[f32; 3]> {
+    pub fn get_crease(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("crease")?;
         x.extract()
     }
-    fn set_crease(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_crease(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("crease", v)
     }
-    fn get_freestyle(&self) -> PyResult<[f32; 4]> {
+    pub fn get_freestyle(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("freestyle")?;
         x.extract()
     }
-    fn set_freestyle(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_freestyle(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("freestyle", v)
     }
-    fn get_extra_edge_len(&self) -> PyResult<[f32; 3]> {
+    pub fn get_extra_edge_len(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("extra_edge_len")?;
         x.extract()
     }
-    fn set_extra_edge_len(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_extra_edge_len(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("extra_edge_len", v)
     }
-    fn get_extra_edge_angle(&self) -> PyResult<[f32; 3]> {
+    pub fn get_extra_edge_angle(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("extra_edge_angle")?;
         x.extract()
     }
-    fn set_extra_edge_angle(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_extra_edge_angle(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("extra_edge_angle", v)
     }
-    fn get_extra_face_angle(&self) -> PyResult<[f32; 3]> {
+    pub fn get_extra_face_angle(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("extra_face_angle")?;
         x.extract()
     }
-    fn set_extra_face_angle(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_extra_face_angle(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("extra_face_angle", v)
     }
-    fn get_extra_face_area(&self) -> PyResult<[f32; 3]> {
+    pub fn get_extra_face_area(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("extra_face_area")?;
         x.extract()
     }
-    fn set_extra_face_area(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_extra_face_area(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("extra_face_area", v)
     }
-    fn get_editmesh_active(&self) -> PyResult<[f32; 4]> {
+    pub fn get_editmesh_active(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("editmesh_active")?;
         x.extract()
     }
-    fn set_editmesh_active(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_editmesh_active(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("editmesh_active", v)
     }
-    fn get_normal(&self) -> PyResult<[f32; 3]> {
+    pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
-    fn set_normal(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_normal(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("normal", v)
     }
-    fn get_vertex_normal(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vertex_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vertex_normal")?;
         x.extract()
     }
-    fn set_vertex_normal(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vertex_normal(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex_normal", v)
     }
-    fn get_split_normal(&self) -> PyResult<[f32; 3]> {
+    pub fn get_split_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("split_normal")?;
         x.extract()
     }
-    fn set_split_normal(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_split_normal(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("split_normal", v)
     }
-    fn get_vertex_unreferenced(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vertex_unreferenced(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vertex_unreferenced")?;
         x.extract()
     }
-    fn set_vertex_unreferenced(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vertex_unreferenced(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex_unreferenced", v)
     }
-    fn get_face_retopology(&self) -> PyResult<[f32; 4]> {
+    pub fn get_face_retopology(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("face_retopology")?;
         x.extract()
     }
-    fn set_face_retopology(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_face_retopology(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("face_retopology", v)
     }
-    fn get_nurb_uline(&self) -> PyResult<[f32; 3]> {
+    pub fn get_nurb_uline(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("nurb_uline")?;
         x.extract()
     }
-    fn set_nurb_uline(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_nurb_uline(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("nurb_uline", v)
     }
-    fn get_nurb_vline(&self) -> PyResult<[f32; 3]> {
+    pub fn get_nurb_vline(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("nurb_vline")?;
         x.extract()
     }
-    fn set_nurb_vline(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_nurb_vline(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("nurb_vline", v)
     }
-    fn get_nurb_sel_uline(&self) -> PyResult<[f32; 3]> {
+    pub fn get_nurb_sel_uline(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("nurb_sel_uline")?;
         x.extract()
     }
-    fn set_nurb_sel_uline(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_nurb_sel_uline(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("nurb_sel_uline", v)
     }
-    fn get_nurb_sel_vline(&self) -> PyResult<[f32; 3]> {
+    pub fn get_nurb_sel_vline(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("nurb_sel_vline")?;
         x.extract()
     }
-    fn set_nurb_sel_vline(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_nurb_sel_vline(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("nurb_sel_vline", v)
     }
-    fn get_bone_pose(&self) -> PyResult<[f32; 3]> {
+    pub fn get_bone_pose(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bone_pose")?;
         x.extract()
     }
-    fn set_bone_pose(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_bone_pose(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bone_pose", v)
     }
-    fn get_bone_pose_active(&self) -> PyResult<[f32; 3]> {
+    pub fn get_bone_pose_active(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bone_pose_active")?;
         x.extract()
     }
-    fn set_bone_pose_active(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_bone_pose_active(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bone_pose_active", v)
     }
-    fn get_bone_solid(&self) -> PyResult<[f32; 3]> {
+    pub fn get_bone_solid(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bone_solid")?;
         x.extract()
     }
-    fn set_bone_solid(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_bone_solid(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bone_solid", v)
     }
-    fn get_bone_locked_weight(&self) -> PyResult<[f32; 4]> {
+    pub fn get_bone_locked_weight(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("bone_locked_weight")?;
         x.extract()
     }
-    fn set_bone_locked_weight(&self, v: [f32; 4]) -> PyResult<()> {
+    pub fn set_bone_locked_weight(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("bone_locked_weight", v)
     }
-    fn get_before_current_frame(&self) -> PyResult<[f32; 3]> {
+    pub fn get_before_current_frame(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("before_current_frame")?;
         x.extract()
     }
-    fn set_before_current_frame(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_before_current_frame(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("before_current_frame", v)
     }
-    fn get_after_current_frame(&self) -> PyResult<[f32; 3]> {
+    pub fn get_after_current_frame(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("after_current_frame")?;
         x.extract()
     }
-    fn set_after_current_frame(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_after_current_frame(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("after_current_frame", v)
     }
-    fn get_bundle_solid(&self) -> PyResult<[f32; 3]> {
+    pub fn get_bundle_solid(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bundle_solid")?;
         x.extract()
     }
-    fn set_bundle_solid(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_bundle_solid(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bundle_solid", v)
     }
-    fn get_camera_path(&self) -> PyResult<[f32; 3]> {
+    pub fn get_camera_path(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("camera_path")?;
         x.extract()
     }
-    fn set_camera_path(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_camera_path(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("camera_path", v)
     }
-    fn get_camera_passepartout(&self) -> PyResult<[f32; 3]> {
+    pub fn get_camera_passepartout(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("camera_passepartout")?;
         x.extract()
     }
-    fn set_camera_passepartout(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_camera_passepartout(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("camera_passepartout", v)
     }
-    fn get_skin_root(&self) -> PyResult<[f32; 3]> {
+    pub fn get_skin_root(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("skin_root")?;
         x.extract()
     }
-    fn set_skin_root(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_skin_root(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("skin_root", v)
     }
-    fn get_view_overlay(&self) -> PyResult<[f32; 3]> {
+    pub fn get_view_overlay(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("view_overlay")?;
         x.extract()
     }
-    fn set_view_overlay(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_view_overlay(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("view_overlay", v)
     }
-    fn get_transform(&self) -> PyResult<[f32; 3]> {
+    pub fn get_transform(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("transform")?;
         x.extract()
     }
-    fn set_transform(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_transform(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("transform", v)
     }
-    fn get_outline_width(&self) -> PyResult<i64> {
+    pub fn get_outline_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("outline_width")?;
         x.extract()
     }
-    fn set_outline_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_outline_width(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("outline_width", v)
     }
-    fn get_object_origin_size(&self) -> PyResult<i64> {
+    pub fn get_object_origin_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("object_origin_size")?;
         x.extract()
     }
-    fn set_object_origin_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_object_origin_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("object_origin_size", v)
     }
 }

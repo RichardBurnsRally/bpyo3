@@ -48,11 +48,8 @@ impl<'py> IntoPyObject<'py> for CompositorNodeVecBlur<'py> {
 impl<'py> IsCompositorNode<'py> for CompositorNodeVecBlur<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeVecBlur<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeVecBlur<'py> {}
-impl<'py> IsCompositorNodeVecBlur<'py> for CompositorNodeVecBlur<'py> {}
 impl<'py> CompositorNodeVecBlur<'py> {
-}
-pub trait IsCompositorNodeVecBlur<'py>: IsCompositorNode<'py> {
-    fn update(
+    pub fn update(
         &self,
     ) -> PyResult<()>
     {

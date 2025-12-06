@@ -48,10 +48,7 @@ impl<'py> IntoPyObject<'py> for GeometryNodeToolSelection<'py> {
 impl<'py> IsGeometryNode<'py> for GeometryNodeToolSelection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeToolSelection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeToolSelection<'py> {}
-impl<'py> IsGeometryNodeToolSelection<'py> for GeometryNodeToolSelection<'py> {}
 impl<'py> GeometryNodeToolSelection<'py> {
-}
-pub trait IsGeometryNodeToolSelection<'py>: IsGeometryNode<'py> {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeToolSelectionOutputNodeSocketBool {

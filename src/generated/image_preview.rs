@@ -45,71 +45,68 @@ impl<'py> IntoPyObject<'py> for ImagePreview<'py> {
         Ok(self.0)
     }
 }
-impl<'py> IsImagePreview<'py> for ImagePreview<'py> {}
 impl<'py> ImagePreview<'py> {
-}
-pub trait IsImagePreview<'py>: BpyStruct<'py> {
-    fn get_is_image_custom(&self) -> PyResult<bool> {
+    pub fn get_is_image_custom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_image_custom")?;
         x.extract()
     }
-    fn set_is_image_custom(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_image_custom(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_image_custom", v)
     }
-    fn get_image_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_image_size(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("image_size")?;
         x.extract()
     }
-    fn set_image_size(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_image_size(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("image_size", v)
     }
-    fn get_image_pixels(&self) -> PyResult<i64> {
+    pub fn get_image_pixels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("image_pixels")?;
         x.extract()
     }
-    fn set_image_pixels(&self, v: i64) -> PyResult<()> {
+    pub fn set_image_pixels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("image_pixels", v)
     }
-    fn get_image_pixels_float(&self) -> PyResult<f32> {
+    pub fn get_image_pixels_float(&self) -> PyResult<f32> {
         let x = self.bound().getattr("image_pixels_float")?;
         x.extract()
     }
-    fn set_image_pixels_float(&self, v: f32) -> PyResult<()> {
+    pub fn set_image_pixels_float(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("image_pixels_float", v)
     }
-    fn get_is_icon_custom(&self) -> PyResult<bool> {
+    pub fn get_is_icon_custom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_icon_custom")?;
         x.extract()
     }
-    fn set_is_icon_custom(&self, v: bool) -> PyResult<()> {
+    pub fn set_is_icon_custom(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_icon_custom", v)
     }
-    fn get_icon_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_icon_size(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("icon_size")?;
         x.extract()
     }
-    fn set_icon_size(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_icon_size(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("icon_size", v)
     }
-    fn get_icon_pixels(&self) -> PyResult<i64> {
+    pub fn get_icon_pixels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("icon_pixels")?;
         x.extract()
     }
-    fn set_icon_pixels(&self, v: i64) -> PyResult<()> {
+    pub fn set_icon_pixels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("icon_pixels", v)
     }
-    fn get_icon_pixels_float(&self) -> PyResult<f32> {
+    pub fn get_icon_pixels_float(&self) -> PyResult<f32> {
         let x = self.bound().getattr("icon_pixels_float")?;
         x.extract()
     }
-    fn set_icon_pixels_float(&self, v: f32) -> PyResult<()> {
+    pub fn set_icon_pixels_float(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("icon_pixels_float", v)
     }
-    fn get_icon_id(&self) -> PyResult<i64> {
+    pub fn get_icon_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("icon_id")?;
         x.extract()
     }
-    fn reload(
+    pub fn reload(
         &self,
     ) -> PyResult<()>
     {
