@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodesModifierBakeDataBlocks<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodesModifierBakeDataBlocksPy(pub Py<PyAny>);
+impl Clone for NodesModifierBakeDataBlocksPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierBakeDataBlocks<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierBakeDataBlocks";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NodesModifierBakeDataBlocks<'py> {
     }
 }
 impl<'py> NodesModifierBakeDataBlocks<'py> {
+  pub fn unbind(self) -> NodesModifierBakeDataBlocksPy {
+     NodesModifierBakeDataBlocksPy(self.0.unbind())
+  }
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()

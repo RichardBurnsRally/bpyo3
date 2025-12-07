@@ -292,6 +292,13 @@ impl BpyPropCollectionTarget for SetImageTarget {
 
 #[derive(Clone, Debug)]
 pub struct Image<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ImagePy(pub Py<PyAny>);
+impl Clone for ImagePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Image<'py> {
     const PYTHON_TYPE: &'static str = "Image";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -325,6 +332,9 @@ impl<'py> IntoPyObject<'py> for Image<'py> {
 }
 impl<'py> IsID<'py> for Image<'py> {}
 impl<'py> Image<'py> {
+  pub fn unbind(self) -> ImagePy {
+     ImagePy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

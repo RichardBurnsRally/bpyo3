@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LightProbePlane<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LightProbePlanePy(pub Py<PyAny>);
+impl Clone for LightProbePlanePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LightProbePlane<'py> {
     const PYTHON_TYPE: &'static str = "LightProbePlane";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,4 +56,7 @@ impl<'py> IntoPyObject<'py> for LightProbePlane<'py> {
 impl<'py> IsLightProbe<'py> for LightProbePlane<'py> {}
 impl<'py> IsID<'py> for LightProbePlane<'py> {}
 impl<'py> LightProbePlane<'py> {
+  pub fn unbind(self) -> LightProbePlanePy {
+     LightProbePlanePy(self.0.unbind())
+  }
 }

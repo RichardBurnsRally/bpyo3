@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodesModifierPanels<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodesModifierPanelsPy(pub Py<PyAny>);
+impl Clone for NodesModifierPanelsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierPanels<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierPanels";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NodesModifierPanels<'py> {
     }
 }
 impl<'py> NodesModifierPanels<'py> {
+  pub fn unbind(self) -> NodesModifierPanelsPy {
+     NodesModifierPanelsPy(self.0.unbind())
+  }
 }
 impl<'py> IsBpyPropCollection<'py> for NodesModifierPanels<'py> {
     type Item = NodesModifierPanel<'py>;

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct OperatorStrokeElement<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct OperatorStrokeElementPy(pub Py<PyAny>);
+impl Clone for OperatorStrokeElementPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for OperatorStrokeElement<'py> {
     const PYTHON_TYPE: &'static str = "OperatorStrokeElement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for OperatorStrokeElement<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for OperatorStrokeElement<'py> {}
 impl<'py> OperatorStrokeElement<'py> {
+  pub fn unbind(self) -> OperatorStrokeElementPy {
+     OperatorStrokeElementPy(self.0.unbind())
+  }
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()

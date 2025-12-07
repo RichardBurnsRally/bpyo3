@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMix<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeMixPy(pub Py<PyAny>);
+impl Clone for ShaderNodeMixPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeMix<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeMix";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeMix<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMix<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMix<'py> {}
 impl<'py> ShaderNodeMix<'py> {
+  pub fn unbind(self) -> ShaderNodeMixPy {
+     ShaderNodeMixPy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<ShaderNodeMixDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

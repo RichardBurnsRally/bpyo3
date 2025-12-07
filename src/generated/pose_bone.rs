@@ -852,6 +852,13 @@ impl BpyPropCollectionTarget for SetPoseBoneTarget {
 
 #[derive(Clone, Debug)]
 pub struct PoseBone<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PoseBonePy(pub Py<PyAny>);
+impl Clone for PoseBonePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PoseBone<'py> {
     const PYTHON_TYPE: &'static str = "PoseBone";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -884,6 +891,9 @@ impl<'py> IntoPyObject<'py> for PoseBone<'py> {
     }
 }
 impl<'py> PoseBone<'py> {
+  pub fn unbind(self) -> PoseBonePy {
+     PoseBonePy(self.0.unbind())
+  }
     pub fn get_constraints(&self) -> PyResult<PoseBoneConstraints<'py>> {
         let x = self.bound().getattr("constraints")?;
         x.extract()

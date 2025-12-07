@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetParticleDupliWeightTarget {
 
 #[derive(Clone, Debug)]
 pub struct ParticleDupliWeight<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ParticleDupliWeightPy(pub Py<PyAny>);
+impl Clone for ParticleDupliWeightPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleDupliWeight<'py> {
     const PYTHON_TYPE: &'static str = "ParticleDupliWeight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for ParticleDupliWeight<'py> {
     }
 }
 impl<'py> ParticleDupliWeight<'py> {
+  pub fn unbind(self) -> ParticleDupliWeightPy {
+     ParticleDupliWeightPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

@@ -68,6 +68,13 @@ impl BpyPropCollectionTarget for SetShapeKeyPointTarget {
 
 #[derive(Clone, Debug)]
 pub struct ShapeKeyPoint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShapeKeyPointPy(pub Py<PyAny>);
+impl Clone for ShapeKeyPointPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShapeKeyPoint<'py> {
     const PYTHON_TYPE: &'static str = "ShapeKeyPoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -100,6 +107,9 @@ impl<'py> IntoPyObject<'py> for ShapeKeyPoint<'py> {
     }
 }
 impl<'py> ShapeKeyPoint<'py> {
+  pub fn unbind(self) -> ShapeKeyPointPy {
+     ShapeKeyPointPy(self.0.unbind())
+  }
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()

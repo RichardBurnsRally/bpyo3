@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetSplineCyclic<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSetSplineCyclicPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSetSplineCyclicPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSetSplineCyclic<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetSplineCyclic";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSetSplineCyclic<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetSplineCyclic<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetSplineCyclic<'py> {}
 impl<'py> GeometryNodeSetSplineCyclic<'py> {
+  pub fn unbind(self) -> GeometryNodeSetSplineCyclicPy {
+     GeometryNodeSetSplineCyclicPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetSplineCyclicInputNodeSocketGeometry {

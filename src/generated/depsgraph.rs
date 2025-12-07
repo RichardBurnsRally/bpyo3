@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Depsgraph<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DepsgraphPy(pub Py<PyAny>);
+impl Clone for DepsgraphPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Depsgraph<'py> {
     const PYTHON_TYPE: &'static str = "Depsgraph";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Depsgraph<'py> {
     }
 }
 impl<'py> Depsgraph<'py> {
+  pub fn unbind(self) -> DepsgraphPy {
+     DepsgraphPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<DepsgraphMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

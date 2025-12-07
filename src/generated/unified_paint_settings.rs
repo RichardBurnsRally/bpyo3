@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct UnifiedPaintSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UnifiedPaintSettingsPy(pub Py<PyAny>);
+impl Clone for UnifiedPaintSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UnifiedPaintSettings<'py> {
     const PYTHON_TYPE: &'static str = "UnifiedPaintSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for UnifiedPaintSettings<'py> {
     }
 }
 impl<'py> UnifiedPaintSettings<'py> {
+  pub fn unbind(self) -> UnifiedPaintSettingsPy {
+     UnifiedPaintSettingsPy(self.0.unbind())
+  }
     pub fn get_use_unified_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_unified_size")?;
         x.extract()

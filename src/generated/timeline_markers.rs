@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TimelineMarkers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TimelineMarkersPy(pub Py<PyAny>);
+impl Clone for TimelineMarkersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TimelineMarkers<'py> {
     const PYTHON_TYPE: &'static str = "TimelineMarkers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for TimelineMarkers<'py> {
     }
 }
 impl<'py> TimelineMarkers<'py> {
+  pub fn unbind(self) -> TimelineMarkersPy {
+     TimelineMarkersPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         name: &str,

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldAverage<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeFieldAveragePy(pub Py<PyAny>);
+impl Clone for GeometryNodeFieldAveragePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeFieldAverage<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldAverage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeFieldAverage<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldAverage<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldAverage<'py> {}
 impl<'py> GeometryNodeFieldAverage<'py> {
+  pub fn unbind(self) -> GeometryNodeFieldAveragePy {
+     GeometryNodeFieldAveragePy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<GeometryNodeFieldAverageDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

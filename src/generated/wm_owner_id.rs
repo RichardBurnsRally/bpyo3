@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetwmOwnerIDTarget {
 
 #[derive(Clone, Debug)]
 pub struct wmOwnerID<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct wmOwnerIDPy(pub Py<PyAny>);
+impl Clone for wmOwnerIDPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for wmOwnerID<'py> {
     const PYTHON_TYPE: &'static str = "wmOwnerID";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for wmOwnerID<'py> {
     }
 }
 impl<'py> wmOwnerID<'py> {
+  pub fn unbind(self) -> wmOwnerIDPy {
+     wmOwnerIDPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

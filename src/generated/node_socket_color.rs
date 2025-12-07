@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketColor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketColorPy(pub Py<PyAny>);
+impl Clone for NodeSocketColorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketColor<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeSocketColor<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketColor<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketColor<'py> {}
 impl<'py> NodeSocketColor<'py> {
+  pub fn unbind(self) -> NodeSocketColorPy {
+     NodeSocketColorPy(self.0.unbind())
+  }
     pub fn get_default_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()

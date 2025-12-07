@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeSliceString<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeSliceStringPy(pub Py<PyAny>);
+impl Clone for FunctionNodeSliceStringPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeSliceString<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeSliceString";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeSliceString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeSliceString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeSliceString<'py> {}
 impl<'py> FunctionNodeSliceString<'py> {
+  pub fn unbind(self) -> FunctionNodeSliceStringPy {
+     FunctionNodeSliceStringPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeSliceStringInputNodeSocketString {

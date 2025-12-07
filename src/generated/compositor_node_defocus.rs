@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDefocus<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeDefocusPy(pub Py<PyAny>);
+impl Clone for CompositorNodeDefocusPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeDefocus<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeDefocus";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeDefocus<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeDefocus<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeDefocus<'py> {}
 impl<'py> CompositorNodeDefocus<'py> {
+  pub fn unbind(self) -> CompositorNodeDefocusPy {
+     CompositorNodeDefocusPy(self.0.unbind())
+  }
     pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;
         x.extract()

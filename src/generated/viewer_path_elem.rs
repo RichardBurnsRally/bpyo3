@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetViewerPathElemTarget {
 
 #[derive(Clone, Debug)]
 pub struct ViewerPathElem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ViewerPathElemPy(pub Py<PyAny>);
+impl Clone for ViewerPathElemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "ViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -79,6 +86,9 @@ impl<'py> IntoPyObject<'py> for ViewerPathElem<'py> {
 }
 impl<'py> IsViewerPathElem<'py> for ViewerPathElem<'py> {}
 impl<'py> ViewerPathElem<'py> {
+  pub fn unbind(self) -> ViewerPathElemPy {
+     ViewerPathElemPy(self.0.unbind())
+  }
 }
 pub trait IsViewerPathElem<'py>: BpyStruct<'py> {
     fn get_type(&self) -> PyResult<ViewerPathElemType> {

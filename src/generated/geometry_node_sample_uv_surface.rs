@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSampleUVSurface<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSampleUVSurfacePy(pub Py<PyAny>);
+impl Clone for GeometryNodeSampleUVSurfacePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSampleUVSurface<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleUVSurface";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSampleUVSurface<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleUVSurface<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleUVSurface<'py> {}
 impl<'py> GeometryNodeSampleUVSurface<'py> {
+  pub fn unbind(self) -> GeometryNodeSampleUVSurfacePy {
+     GeometryNodeSampleUVSurfacePy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

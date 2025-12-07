@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeIndexSwitch<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeIndexSwitchPy(pub Py<PyAny>);
+impl Clone for GeometryNodeIndexSwitchPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeIndexSwitch<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeIndexSwitch";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> GeometryNodeIndexSwitch<'py> {
+  pub fn unbind(self) -> GeometryNodeIndexSwitchPy {
+     GeometryNodeIndexSwitchPy(self.0.unbind())
+  }
     pub fn get_index_switch_items(&self) -> PyResult<NodeIndexSwitchItems<'py>> {
         let x = self.bound().getattr("index_switch_items")?;
         x.extract()

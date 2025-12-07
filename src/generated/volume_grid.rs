@@ -71,6 +71,13 @@ impl BpyPropCollectionTarget for SetVolumeGridTarget {
 
 #[derive(Clone, Debug)]
 pub struct VolumeGrid<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VolumeGridPy(pub Py<PyAny>);
+impl Clone for VolumeGridPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VolumeGrid<'py> {
     const PYTHON_TYPE: &'static str = "VolumeGrid";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -103,6 +110,9 @@ impl<'py> IntoPyObject<'py> for VolumeGrid<'py> {
     }
 }
 impl<'py> VolumeGrid<'py> {
+  pub fn unbind(self) -> VolumeGridPy {
+     VolumeGridPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

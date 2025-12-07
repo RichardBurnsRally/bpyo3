@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeGroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeGroupPy(pub Py<PyAny>);
+impl Clone for CompositorNodeGroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeGroup<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeGroup<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeGroup<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeGroup<'py> {}
 impl<'py> CompositorNodeGroup<'py> {
+  pub fn unbind(self) -> CompositorNodeGroupPy {
+     CompositorNodeGroupPy(self.0.unbind())
+  }
     pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()

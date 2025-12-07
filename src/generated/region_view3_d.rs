@@ -260,6 +260,13 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
 
 #[derive(Clone, Debug)]
 pub struct RegionView3D<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RegionView3DPy(pub Py<PyAny>);
+impl Clone for RegionView3DPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RegionView3D<'py> {
     const PYTHON_TYPE: &'static str = "RegionView3D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -292,6 +299,9 @@ impl<'py> IntoPyObject<'py> for RegionView3D<'py> {
     }
 }
 impl<'py> RegionView3D<'py> {
+  pub fn unbind(self) -> RegionView3DPy {
+     RegionView3DPy(self.0.unbind())
+  }
     pub fn get_lock_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotation")?;
         x.extract()

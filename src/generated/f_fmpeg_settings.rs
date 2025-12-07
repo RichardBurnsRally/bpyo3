@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FFmpegSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FFmpegSettingsPy(pub Py<PyAny>);
+impl Clone for FFmpegSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FFmpegSettings<'py> {
     const PYTHON_TYPE: &'static str = "FFmpegSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for FFmpegSettings<'py> {
     }
 }
 impl<'py> FFmpegSettings<'py> {
+  pub fn unbind(self) -> FFmpegSettingsPy {
+     FFmpegSettingsPy(self.0.unbind())
+  }
     pub fn get_format(&self) -> PyResult<FFmpegSettingsFormat> {
         let x = self.bound().getattr("format")?;
         x.extract()

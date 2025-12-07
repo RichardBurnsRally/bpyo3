@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct View2D<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct View2DPy(pub Py<PyAny>);
+impl Clone for View2DPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for View2D<'py> {
     const PYTHON_TYPE: &'static str = "View2D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for View2D<'py> {
     }
 }
 impl<'py> View2D<'py> {
+  pub fn unbind(self) -> View2DPy {
+     View2DPy(self.0.unbind())
+  }
     pub fn region_to_view(
         &self,
         x: f32,

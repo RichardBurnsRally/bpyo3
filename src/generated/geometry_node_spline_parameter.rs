@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSplineParameter<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSplineParameterPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSplineParameterPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSplineParameter<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSplineParameter";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSplineParameter<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSplineParameter<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSplineParameter<'py> {}
 impl<'py> GeometryNodeSplineParameter<'py> {
+  pub fn unbind(self) -> GeometryNodeSplineParameterPy {
+     GeometryNodeSplineParameterPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSplineParameterOutputNodeSocketFloat {

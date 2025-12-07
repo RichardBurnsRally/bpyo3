@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeFrame<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeFramePy(pub Py<PyAny>);
+impl Clone for NodeFramePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeFrame<'py> {
     const PYTHON_TYPE: &'static str = "NodeFrame";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeFrame<'py> {
 impl<'py> IsNodeInternal<'py> for NodeFrame<'py> {}
 impl<'py> IsNode<'py> for NodeFrame<'py> {}
 impl<'py> NodeFrame<'py> {
+  pub fn unbind(self) -> NodeFramePy {
+     NodeFramePy(self.0.unbind())
+  }
     pub fn get_text(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("text")?;
         x.extract()

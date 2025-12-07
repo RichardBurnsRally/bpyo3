@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeGroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeGroupPy(pub Py<PyAny>);
+impl Clone for ShaderNodeGroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeGroup<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeGroup<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeGroup<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeGroup<'py> {}
 impl<'py> ShaderNodeGroup<'py> {
+  pub fn unbind(self) -> ShaderNodeGroupPy {
+     ShaderNodeGroupPy(self.0.unbind())
+  }
     pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()

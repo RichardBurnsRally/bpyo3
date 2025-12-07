@@ -444,6 +444,13 @@ impl BpyPropCollectionTarget for SetParticleSettingsTextureSlotTarget {
 
 #[derive(Clone, Debug)]
 pub struct ParticleSettingsTextureSlot<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ParticleSettingsTextureSlotPy(pub Py<PyAny>);
+impl Clone for ParticleSettingsTextureSlotPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleSettingsTextureSlot<'py> {
     const PYTHON_TYPE: &'static str = "ParticleSettingsTextureSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -477,6 +484,9 @@ impl<'py> IntoPyObject<'py> for ParticleSettingsTextureSlot<'py> {
 }
 impl<'py> IsTextureSlot<'py> for ParticleSettingsTextureSlot<'py> {}
 impl<'py> ParticleSettingsTextureSlot<'py> {
+  pub fn unbind(self) -> ParticleSettingsTextureSlotPy {
+     ParticleSettingsTextureSlotPy(self.0.unbind())
+  }
     pub fn get_texture_coords(&self) -> PyResult<ParticleSettingsTextureSlotTextureCoords> {
         let x = self.bound().getattr("texture_coords")?;
         x.extract()

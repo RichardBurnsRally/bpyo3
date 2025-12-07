@@ -94,6 +94,13 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneTrackTarget {
 
 #[derive(Clone, Debug)]
 pub struct MovieTrackingPlaneTrack<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieTrackingPlaneTrackPy(pub Py<PyAny>);
+impl Clone for MovieTrackingPlaneTrackPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingPlaneTrack<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingPlaneTrack";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -126,6 +133,9 @@ impl<'py> IntoPyObject<'py> for MovieTrackingPlaneTrack<'py> {
     }
 }
 impl<'py> MovieTrackingPlaneTrack<'py> {
+  pub fn unbind(self) -> MovieTrackingPlaneTrackPy {
+     MovieTrackingPlaneTrackPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

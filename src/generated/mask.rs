@@ -94,6 +94,13 @@ impl BpyPropCollectionTarget for SetMaskTarget {
 
 #[derive(Clone, Debug)]
 pub struct Mask<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaskPy(pub Py<PyAny>);
+impl Clone for MaskPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Mask<'py> {
     const PYTHON_TYPE: &'static str = "Mask";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -127,6 +134,9 @@ impl<'py> IntoPyObject<'py> for Mask<'py> {
 }
 impl<'py> IsID<'py> for Mask<'py> {}
 impl<'py> Mask<'py> {
+  pub fn unbind(self) -> MaskPy {
+     MaskPy(self.0.unbind())
+  }
     pub fn get_layers(&self) -> PyResult<MaskLayers<'py>> {
         let x = self.bound().getattr("layers")?;
         x.extract()

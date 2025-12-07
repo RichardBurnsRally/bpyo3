@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderFxSwirl<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderFxSwirlPy(pub Py<PyAny>);
+impl Clone for ShaderFxSwirlPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFxSwirl<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFxSwirl";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ShaderFxSwirl<'py> {
 }
 impl<'py> IsShaderFx<'py> for ShaderFxSwirl<'py> {}
 impl<'py> ShaderFxSwirl<'py> {
+  pub fn unbind(self) -> ShaderFxSwirlPy {
+     ShaderFxSwirlPy(self.0.unbind())
+  }
     pub fn get_radius(&self) -> PyResult<i64> {
         let x = self.bound().getattr("radius")?;
         x.extract()

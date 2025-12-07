@@ -70,6 +70,13 @@ impl BpyPropCollectionTarget for SetCurveSliceTarget {
 
 #[derive(Clone, Debug)]
 pub struct CurveSlice<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CurveSlicePy(pub Py<PyAny>);
+impl Clone for CurveSlicePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CurveSlice<'py> {
     const PYTHON_TYPE: &'static str = "CurveSlice";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -102,6 +109,9 @@ impl<'py> IntoPyObject<'py> for CurveSlice<'py> {
     }
 }
 impl<'py> CurveSlice<'py> {
+  pub fn unbind(self) -> CurveSlicePy {
+     CurveSlicePy(self.0.unbind())
+  }
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, CurvePoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeGroupInput<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeGroupInputPy(pub Py<PyAny>);
+impl Clone for NodeGroupInputPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeGroupInput<'py> {
     const PYTHON_TYPE: &'static str = "NodeGroupInput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -52,4 +59,7 @@ impl<'py> IsCompositorNode<'py> for NodeGroupInput<'py> {}
 impl<'py> IsGeometryNode<'py> for NodeGroupInput<'py> {}
 impl<'py> IsShaderNode<'py> for NodeGroupInput<'py> {}
 impl<'py> NodeGroupInput<'py> {
+  pub fn unbind(self) -> NodeGroupInputPy {
+     NodeGroupInputPy(self.0.unbind())
+  }
 }

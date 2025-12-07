@@ -68,6 +68,13 @@ impl BpyPropCollectionTarget for SetShort2AttributeValueTarget {
 
 #[derive(Clone, Debug)]
 pub struct Short2AttributeValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct Short2AttributeValuePy(pub Py<PyAny>);
+impl Clone for Short2AttributeValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Short2AttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "Short2AttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -100,6 +107,9 @@ impl<'py> IntoPyObject<'py> for Short2AttributeValue<'py> {
     }
 }
 impl<'py> Short2AttributeValue<'py> {
+  pub fn unbind(self) -> Short2AttributeValuePy {
+     Short2AttributeValuePy(self.0.unbind())
+  }
     pub fn get_value(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("value")?;
         x.extract()

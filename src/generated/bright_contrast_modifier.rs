@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BrightContrastModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BrightContrastModifierPy(pub Py<PyAny>);
+impl Clone for BrightContrastModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BrightContrastModifier<'py> {
     const PYTHON_TYPE: &'static str = "BrightContrastModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for BrightContrastModifier<'py> {
 }
 impl<'py> IsStripModifier<'py> for BrightContrastModifier<'py> {}
 impl<'py> BrightContrastModifier<'py> {
+  pub fn unbind(self) -> BrightContrastModifierPy {
+     BrightContrastModifierPy(self.0.unbind())
+  }
     pub fn get_bright(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bright")?;
         x.extract()

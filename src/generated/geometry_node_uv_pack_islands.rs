@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeUVPackIslands<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeUVPackIslandsPy(pub Py<PyAny>);
+impl Clone for GeometryNodeUVPackIslandsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeUVPackIslands<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeUVPackIslands";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeUVPackIslands<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeUVPackIslands<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeUVPackIslands<'py> {}
 impl<'py> GeometryNodeUVPackIslands<'py> {
+  pub fn unbind(self) -> GeometryNodeUVPackIslandsPy {
+     GeometryNodeUVPackIslandsPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeUVPackIslandsInputNodeSocketVector {

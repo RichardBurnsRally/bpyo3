@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LatticeModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LatticeModifierPy(pub Py<PyAny>);
+impl Clone for LatticeModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LatticeModifier<'py> {
     const PYTHON_TYPE: &'static str = "LatticeModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for LatticeModifier<'py> {
 }
 impl<'py> IsModifier<'py> for LatticeModifier<'py> {}
 impl<'py> LatticeModifier<'py> {
+  pub fn unbind(self) -> LatticeModifierPy {
+     LatticeModifierPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

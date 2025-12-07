@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct StripProxy<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StripProxyPy(pub Py<PyAny>);
+impl Clone for StripProxyPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StripProxy<'py> {
     const PYTHON_TYPE: &'static str = "StripProxy";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for StripProxy<'py> {
     }
 }
 impl<'py> StripProxy<'py> {
+  pub fn unbind(self) -> StripProxyPy {
+     StripProxyPy(self.0.unbind())
+  }
     pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()

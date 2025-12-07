@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_AlongStroke<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleAlphaModifier_AlongStrokePy(pub Py<PyAny>);
+impl Clone for LineStyleAlphaModifier_AlongStrokePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleAlphaModifier_AlongStroke<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_AlongStroke";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleAlphaModifier_AlongStroke<'py> {
 impl<'py> IsLineStyleAlphaModifier<'py> for LineStyleAlphaModifier_AlongStroke<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleAlphaModifier_AlongStroke<'py> {}
 impl<'py> LineStyleAlphaModifier_AlongStroke<'py> {
+  pub fn unbind(self) -> LineStyleAlphaModifier_AlongStrokePy {
+     LineStyleAlphaModifier_AlongStrokePy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

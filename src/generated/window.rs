@@ -84,6 +84,13 @@ impl BpyPropCollectionTarget for SetWindowTarget {
 
 #[derive(Clone, Debug)]
 pub struct Window<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct WindowPy(pub Py<PyAny>);
+impl Clone for WindowPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Window<'py> {
     const PYTHON_TYPE: &'static str = "Window";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -116,6 +123,9 @@ impl<'py> IntoPyObject<'py> for Window<'py> {
     }
 }
 impl<'py> Window<'py> {
+  pub fn unbind(self) -> WindowPy {
+     WindowPy(self.0.unbind())
+  }
     pub fn get_parent(&self) -> PyResult<Window<'py>> {
         let x = self.bound().getattr("parent")?;
         x.extract()

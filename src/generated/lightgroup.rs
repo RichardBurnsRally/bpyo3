@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetLightgroupTarget {
 
 #[derive(Clone, Debug)]
 pub struct Lightgroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LightgroupPy(pub Py<PyAny>);
+impl Clone for LightgroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Lightgroup<'py> {
     const PYTHON_TYPE: &'static str = "Lightgroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for Lightgroup<'py> {
     }
 }
 impl<'py> Lightgroup<'py> {
+  pub fn unbind(self) -> LightgroupPy {
+     LightgroupPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

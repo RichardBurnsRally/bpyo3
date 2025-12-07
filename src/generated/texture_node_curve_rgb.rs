@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TextureNodeCurveRGB<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextureNodeCurveRGBPy(pub Py<PyAny>);
+impl Clone for TextureNodeCurveRGBPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeCurveRGB<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeCurveRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsTextureNode<'py> for TextureNodeCurveRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeCurveRGB<'py> {}
 impl<'py> IsNode<'py> for TextureNodeCurveRGB<'py> {}
 impl<'py> TextureNodeCurveRGB<'py> {
+  pub fn unbind(self) -> TextureNodeCurveRGBPy {
+     TextureNodeCurveRGBPy(self.0.unbind())
+  }
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
         x.extract()

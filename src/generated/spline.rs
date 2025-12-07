@@ -255,6 +255,13 @@ impl BpyPropCollectionTarget for SetSplineTarget {
 
 #[derive(Clone, Debug)]
 pub struct Spline<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SplinePy(pub Py<PyAny>);
+impl Clone for SplinePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Spline<'py> {
     const PYTHON_TYPE: &'static str = "Spline";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -287,6 +294,9 @@ impl<'py> IntoPyObject<'py> for Spline<'py> {
     }
 }
 impl<'py> Spline<'py> {
+  pub fn unbind(self) -> SplinePy {
+     SplinePy(self.0.unbind())
+  }
     pub fn get_points(&self) -> PyResult<SplinePoints<'py>> {
         let x = self.bound().getattr("points")?;
         x.extract()

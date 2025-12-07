@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BlendDataSpeakers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BlendDataSpeakersPy(pub Py<PyAny>);
+impl Clone for BlendDataSpeakersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataSpeakers<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataSpeakers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BlendDataSpeakers<'py> {
     }
 }
 impl<'py> BlendDataSpeakers<'py> {
+  pub fn unbind(self) -> BlendDataSpeakersPy {
+     BlendDataSpeakersPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         name: &str,

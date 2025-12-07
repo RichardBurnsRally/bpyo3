@@ -56,6 +56,13 @@ impl BpyPropCollectionTarget for SetDriverVariableTarget {
 
 #[derive(Clone, Debug)]
 pub struct DriverVariable<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DriverVariablePy(pub Py<PyAny>);
+impl Clone for DriverVariablePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for DriverVariable<'py> {
     const PYTHON_TYPE: &'static str = "DriverVariable";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -88,6 +95,9 @@ impl<'py> IntoPyObject<'py> for DriverVariable<'py> {
     }
 }
 impl<'py> DriverVariable<'py> {
+  pub fn unbind(self) -> DriverVariablePy {
+     DriverVariablePy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

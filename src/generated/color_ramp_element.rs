@@ -96,6 +96,13 @@ impl BpyPropCollectionTarget for SetColorRampElementTarget {
 
 #[derive(Clone, Debug)]
 pub struct ColorRampElement<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ColorRampElementPy(pub Py<PyAny>);
+impl Clone for ColorRampElementPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ColorRampElement<'py> {
     const PYTHON_TYPE: &'static str = "ColorRampElement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -128,6 +135,9 @@ impl<'py> IntoPyObject<'py> for ColorRampElement<'py> {
     }
 }
 impl<'py> ColorRampElement<'py> {
+  pub fn unbind(self) -> ColorRampElementPy {
+     ColorRampElementPy(self.0.unbind())
+  }
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()

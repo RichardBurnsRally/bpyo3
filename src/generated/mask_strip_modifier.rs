@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MaskStripModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaskStripModifierPy(pub Py<PyAny>);
+impl Clone for MaskStripModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MaskStripModifier<'py> {
     const PYTHON_TYPE: &'static str = "MaskStripModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for MaskStripModifier<'py> {
 }
 impl<'py> IsStripModifier<'py> for MaskStripModifier<'py> {}
 impl<'py> MaskStripModifier<'py> {
+  pub fn unbind(self) -> MaskStripModifierPy {
+     MaskStripModifierPy(self.0.unbind())
+  }
 }

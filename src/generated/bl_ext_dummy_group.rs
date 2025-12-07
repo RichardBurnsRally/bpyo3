@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetBlExtDummyGroupTarget {
 
 #[derive(Clone, Debug)]
 pub struct BlExtDummyGroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BlExtDummyGroupPy(pub Py<PyAny>);
+impl Clone for BlExtDummyGroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BlExtDummyGroup<'py> {
     const PYTHON_TYPE: &'static str = "BlExtDummyGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -99,6 +106,9 @@ impl<'py> IntoPyObject<'py> for BlExtDummyGroup<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for BlExtDummyGroup<'py> {}
 impl<'py> BlExtDummyGroup<'py> {
+  pub fn unbind(self) -> BlExtDummyGroupPy {
+     BlExtDummyGroupPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterface<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfacePy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfacePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterface<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterface";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterface<'py> {
     }
 }
 impl<'py> NodeTreeInterface<'py> {
+  pub fn unbind(self) -> NodeTreeInterfacePy {
+     NodeTreeInterfacePy(self.0.unbind())
+  }
     pub fn get_items_tree(&self) -> PyResult<BpyPropCollection<'py, SomeNodeTreeInterfaceItem<'py>>> {
         let x = self.bound().getattr("items_tree")?;
         x.extract()

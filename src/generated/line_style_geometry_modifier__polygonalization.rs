@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_Polygonalization<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleGeometryModifier_PolygonalizationPy(pub Py<PyAny>);
+impl Clone for LineStyleGeometryModifier_PolygonalizationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_Polygonalization<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_Polygonalization";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_Polygonalization<'py> 
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_Polygonalization<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_Polygonalization<'py> {}
 impl<'py> LineStyleGeometryModifier_Polygonalization<'py> {
+  pub fn unbind(self) -> LineStyleGeometryModifier_PolygonalizationPy {
+     LineStyleGeometryModifier_PolygonalizationPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

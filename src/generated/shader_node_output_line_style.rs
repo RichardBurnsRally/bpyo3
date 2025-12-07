@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeOutputLineStyle<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeOutputLineStylePy(pub Py<PyAny>);
+impl Clone for ShaderNodeOutputLineStylePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeOutputLineStyle<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputLineStyle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> ShaderNodeOutputLineStyle<'py> {
+  pub fn unbind(self) -> ShaderNodeOutputLineStylePy {
+     ShaderNodeOutputLineStylePy(self.0.unbind())
+  }
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()

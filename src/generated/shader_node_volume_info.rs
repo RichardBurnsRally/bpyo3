@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeInfo<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeVolumeInfoPy(pub Py<PyAny>);
+impl Clone for ShaderNodeVolumeInfoPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVolumeInfo<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumeInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeVolumeInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVolumeInfo<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVolumeInfo<'py> {}
 impl<'py> ShaderNodeVolumeInfo<'py> {
+  pub fn unbind(self) -> ShaderNodeVolumeInfoPy {
+     ShaderNodeVolumeInfoPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeVolumeInfoOutputNodeSocketColor {

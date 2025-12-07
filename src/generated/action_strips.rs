@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ActionStrips<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionStripsPy(pub Py<PyAny>);
+impl Clone for ActionStripsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionStrips<'py> {
     const PYTHON_TYPE: &'static str = "ActionStrips";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ActionStrips<'py> {
     }
 }
 impl<'py> ActionStrips<'py> {
+  pub fn unbind(self) -> ActionStripsPy {
+     ActionStripsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         type_: Option<ActionStripsNewType>,

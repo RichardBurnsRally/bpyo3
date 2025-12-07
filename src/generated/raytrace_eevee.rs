@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RaytraceEEVEE<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RaytraceEEVEEPy(pub Py<PyAny>);
+impl Clone for RaytraceEEVEEPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RaytraceEEVEE<'py> {
     const PYTHON_TYPE: &'static str = "RaytraceEEVEE";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for RaytraceEEVEE<'py> {
     }
 }
 impl<'py> RaytraceEEVEE<'py> {
+  pub fn unbind(self) -> RaytraceEEVEEPy {
+     RaytraceEEVEEPy(self.0.unbind())
+  }
     pub fn get_resolution_scale(&self) -> PyResult<RaytraceEEVEEResolutionScale> {
         let x = self.bound().getattr("resolution_scale")?;
         x.extract()

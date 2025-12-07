@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRAddonPreferences<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRAddonPreferencesPy(pub Py<PyAny>);
+impl Clone for RBRAddonPreferencesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRAddonPreferences<'py> {
     const PYTHON_TYPE: &'static str = "RBRAddonPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRAddonPreferences<'py> {
 }
 impl<'py> IsAddonPreferences<'py> for RBRAddonPreferences<'py> {}
 impl<'py> RBRAddonPreferences<'py> {
+  pub fn unbind(self) -> RBRAddonPreferencesPy {
+     RBRAddonPreferencesPy(self.0.unbind())
+  }
     pub fn get_export_directories(&self) -> PyResult<BpyPropCollection<'py, RBRExportDirectory<'py>>> {
         let x = self.bound().getattr("export_directories")?;
         x.extract()

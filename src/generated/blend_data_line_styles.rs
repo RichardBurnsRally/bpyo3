@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BlendDataLineStyles<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BlendDataLineStylesPy(pub Py<PyAny>);
+impl Clone for BlendDataLineStylesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataLineStyles<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataLineStyles";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BlendDataLineStyles<'py> {
     }
 }
 impl<'py> BlendDataLineStyles<'py> {
+  pub fn unbind(self) -> BlendDataLineStylesPy {
+     BlendDataLineStylesPy(self.0.unbind())
+  }
     pub fn tag(
         &self,
         value: bool,

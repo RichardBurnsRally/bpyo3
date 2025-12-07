@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SurfaceCurve<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SurfaceCurvePy(pub Py<PyAny>);
+impl Clone for SurfaceCurvePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SurfaceCurve<'py> {
     const PYTHON_TYPE: &'static str = "SurfaceCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for SurfaceCurve<'py> {
 impl<'py> IsCurve<'py> for SurfaceCurve<'py> {}
 impl<'py> IsID<'py> for SurfaceCurve<'py> {}
 impl<'py> SurfaceCurve<'py> {
+  pub fn unbind(self) -> SurfaceCurvePy {
+     SurfaceCurvePy(self.0.unbind())
+  }
 }
 impl<'py> IntoItems<ObjectTypeCurveItems> for SurfaceCurve<'py> {
     const INTO_ITEMS: ObjectTypeCurveItems = ObjectTypeCurveItems::Surface;

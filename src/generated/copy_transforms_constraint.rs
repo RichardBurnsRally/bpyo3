@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CopyTransformsConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CopyTransformsConstraintPy(pub Py<PyAny>);
+impl Clone for CopyTransformsConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CopyTransformsConstraint<'py> {
     const PYTHON_TYPE: &'static str = "CopyTransformsConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CopyTransformsConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for CopyTransformsConstraint<'py> {}
 impl<'py> CopyTransformsConstraint<'py> {
+  pub fn unbind(self) -> CopyTransformsConstraintPy {
+     CopyTransformsConstraintPy(self.0.unbind())
+  }
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()

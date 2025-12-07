@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct StudioLights<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StudioLightsPy(pub Py<PyAny>);
+impl Clone for StudioLightsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StudioLights<'py> {
     const PYTHON_TYPE: &'static str = "StudioLights";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for StudioLights<'py> {
     }
 }
 impl<'py> StudioLights<'py> {
+  pub fn unbind(self) -> StudioLightsPy {
+     StudioLightsPy(self.0.unbind())
+  }
     pub fn load(
         &self,
         path: &str,

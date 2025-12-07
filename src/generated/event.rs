@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Event<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct EventPy(pub Py<PyAny>);
+impl Clone for EventPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Event<'py> {
     const PYTHON_TYPE: &'static str = "Event";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Event<'py> {
     }
 }
 impl<'py> Event<'py> {
+  pub fn unbind(self) -> EventPy {
+     EventPy(self.0.unbind())
+  }
     pub fn get_ascii(&self) -> PyResult<String> {
         let x = self.bound().getattr("ascii")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TextureNodeMath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextureNodeMathPy(pub Py<PyAny>);
+impl Clone for TextureNodeMathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeMath<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeMath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsTextureNode<'py> for TextureNodeMath<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeMath<'py> {}
 impl<'py> IsNode<'py> for TextureNodeMath<'py> {}
 impl<'py> TextureNodeMath<'py> {
+  pub fn unbind(self) -> TextureNodeMathPy {
+     TextureNodeMathPy(self.0.unbind())
+  }
     pub fn get_operation(&self) -> PyResult<NodeMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()

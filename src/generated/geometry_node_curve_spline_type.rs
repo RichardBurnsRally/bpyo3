@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveSplineType<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeCurveSplineTypePy(pub Py<PyAny>);
+impl Clone for GeometryNodeCurveSplineTypePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCurveSplineType<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveSplineType";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeCurveSplineType<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveSplineType<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveSplineType<'py> {}
 impl<'py> GeometryNodeCurveSplineType<'py> {
+  pub fn unbind(self) -> GeometryNodeCurveSplineTypePy {
+     GeometryNodeCurveSplineTypePy(self.0.unbind())
+  }
     pub fn get_spline_type(&self) -> PyResult<CurvesTypeItems> {
         let x = self.bound().getattr("spline_type")?;
         x.extract()

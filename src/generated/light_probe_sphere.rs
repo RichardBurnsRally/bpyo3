@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LightProbeSphere<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LightProbeSpherePy(pub Py<PyAny>);
+impl Clone for LightProbeSpherePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LightProbeSphere<'py> {
     const PYTHON_TYPE: &'static str = "LightProbeSphere";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LightProbeSphere<'py> {
 impl<'py> IsLightProbe<'py> for LightProbeSphere<'py> {}
 impl<'py> IsID<'py> for LightProbeSphere<'py> {}
 impl<'py> LightProbeSphere<'py> {
+  pub fn unbind(self) -> LightProbeSpherePy {
+     LightProbeSpherePy(self.0.unbind())
+  }
     pub fn get_influence_type(&self) -> PyResult<LightProbeSphereInfluenceType> {
         let x = self.bound().getattr("influence_type")?;
         x.extract()

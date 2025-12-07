@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfGlass<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeBsdfGlassPy(pub Py<PyAny>);
+impl Clone for ShaderNodeBsdfGlassPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeBsdfGlass<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfGlass";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeBsdfGlass<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfGlass<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfGlass<'py> {}
 impl<'py> ShaderNodeBsdfGlass<'py> {
+  pub fn unbind(self) -> ShaderNodeBsdfGlassPy {
+     ShaderNodeBsdfGlassPy(self.0.unbind())
+  }
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfGlassDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()

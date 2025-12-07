@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SimpleDeformModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SimpleDeformModifierPy(pub Py<PyAny>);
+impl Clone for SimpleDeformModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SimpleDeformModifier<'py> {
     const PYTHON_TYPE: &'static str = "SimpleDeformModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SimpleDeformModifier<'py> {
 }
 impl<'py> IsModifier<'py> for SimpleDeformModifier<'py> {}
 impl<'py> SimpleDeformModifier<'py> {
+  pub fn unbind(self) -> SimpleDeformModifierPy {
+     SimpleDeformModifierPy(self.0.unbind())
+  }
     pub fn get_deform_method(&self) -> PyResult<SimpleDeformModifierDeformMethod> {
         let x = self.bound().getattr("deform_method")?;
         x.extract()

@@ -80,6 +80,13 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerMaskTarget {
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilLayerMask<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilLayerMaskPy(pub Py<PyAny>);
+impl Clone for GreasePencilLayerMaskPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilLayerMask<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilLayerMask";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -112,6 +119,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilLayerMask<'py> {
     }
 }
 impl<'py> GreasePencilLayerMask<'py> {
+  pub fn unbind(self) -> GreasePencilLayerMaskPy {
+     GreasePencilLayerMaskPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

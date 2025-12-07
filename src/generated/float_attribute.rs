@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FloatAttribute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FloatAttributePy(pub Py<PyAny>);
+impl Clone for FloatAttributePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FloatAttribute<'py> {
     const PYTHON_TYPE: &'static str = "FloatAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FloatAttribute<'py> {
 }
 impl<'py> IsAttribute<'py> for FloatAttribute<'py> {}
 impl<'py> FloatAttribute<'py> {
+  pub fn unbind(self) -> FloatAttributePy {
+     FloatAttributePy(self.0.unbind())
+  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, FloatAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

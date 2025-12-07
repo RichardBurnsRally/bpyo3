@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeBooleanMath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeBooleanMathPy(pub Py<PyAny>);
+impl Clone for FunctionNodeBooleanMathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeBooleanMath<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeBooleanMath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeBooleanMath<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeBooleanMath<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeBooleanMath<'py> {}
 impl<'py> FunctionNodeBooleanMath<'py> {
+  pub fn unbind(self) -> FunctionNodeBooleanMathPy {
+     FunctionNodeBooleanMathPy(self.0.unbind())
+  }
     pub fn get_operation(&self) -> PyResult<NodeBooleanMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()

@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetConsoleLineTarget {
 
 #[derive(Clone, Debug)]
 pub struct ConsoleLine<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ConsoleLinePy(pub Py<PyAny>);
+impl Clone for ConsoleLinePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ConsoleLine<'py> {
     const PYTHON_TYPE: &'static str = "ConsoleLine";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for ConsoleLine<'py> {
     }
 }
 impl<'py> ConsoleLine<'py> {
+  pub fn unbind(self) -> ConsoleLinePy {
+     ConsoleLinePy(self.0.unbind())
+  }
     pub fn get_body(&self) -> PyResult<String> {
         let x = self.bound().getattr("body")?;
         x.extract()

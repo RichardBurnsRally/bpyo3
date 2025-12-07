@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct InlineShaderNodes<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct InlineShaderNodesPy(pub Py<PyAny>);
+impl Clone for InlineShaderNodesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for InlineShaderNodes<'py> {
     const PYTHON_TYPE: &'static str = "InlineShaderNodes";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for InlineShaderNodes<'py> {
     }
 }
 impl<'py> InlineShaderNodes<'py> {
+  pub fn unbind(self) -> InlineShaderNodesPy {
+     InlineShaderNodesPy(self.0.unbind())
+  }
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()

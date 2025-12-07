@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct UvSculpt<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UvSculptPy(pub Py<PyAny>);
+impl Clone for UvSculptPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UvSculpt<'py> {
     const PYTHON_TYPE: &'static str = "UvSculpt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for UvSculpt<'py> {
     }
 }
 impl<'py> UvSculpt<'py> {
+  pub fn unbind(self) -> UvSculptPy {
+     UvSculptPy(self.0.unbind())
+  }
     pub fn get_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("size")?;
         x.extract()

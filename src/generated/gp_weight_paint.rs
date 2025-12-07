@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GpWeightPaint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GpWeightPaintPy(pub Py<PyAny>);
+impl Clone for GpWeightPaintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GpWeightPaint<'py> {
     const PYTHON_TYPE: &'static str = "GpWeightPaint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for GpWeightPaint<'py> {
 }
 impl<'py> IsPaint<'py> for GpWeightPaint<'py> {}
 impl<'py> GpWeightPaint<'py> {
+  pub fn unbind(self) -> GpWeightPaintPy {
+     GpWeightPaintPy(self.0.unbind())
+  }
 }

@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetRetimingKeyTarget {
 
 #[derive(Clone, Debug)]
 pub struct RetimingKey<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RetimingKeyPy(pub Py<PyAny>);
+impl Clone for RetimingKeyPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RetimingKey<'py> {
     const PYTHON_TYPE: &'static str = "RetimingKey";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for RetimingKey<'py> {
     }
 }
 impl<'py> RetimingKey<'py> {
+  pub fn unbind(self) -> RetimingKeyPy {
+     RetimingKeyPy(self.0.unbind())
+  }
     pub fn get_timeline_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("timeline_frame")?;
         x.extract()

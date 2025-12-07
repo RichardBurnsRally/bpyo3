@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct DisplaySafeAreas<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DisplaySafeAreasPy(pub Py<PyAny>);
+impl Clone for DisplaySafeAreasPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for DisplaySafeAreas<'py> {
     const PYTHON_TYPE: &'static str = "DisplaySafeAreas";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for DisplaySafeAreas<'py> {
     }
 }
 impl<'py> DisplaySafeAreas<'py> {
+  pub fn unbind(self) -> DisplaySafeAreasPy {
+     DisplaySafeAreasPy(self.0.unbind())
+  }
     pub fn get_title(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("title")?;
         x.extract()

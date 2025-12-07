@@ -56,6 +56,13 @@ impl BpyPropCollectionTarget for SetMaterialSlotTarget {
 
 #[derive(Clone, Debug)]
 pub struct MaterialSlot<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaterialSlotPy(pub Py<PyAny>);
+impl Clone for MaterialSlotPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MaterialSlot<'py> {
     const PYTHON_TYPE: &'static str = "MaterialSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -88,6 +95,9 @@ impl<'py> IntoPyObject<'py> for MaterialSlot<'py> {
     }
 }
 impl<'py> MaterialSlot<'py> {
+  pub fn unbind(self) -> MaterialSlotPy {
+     MaterialSlotPy(self.0.unbind())
+  }
     pub fn get_link(&self) -> PyResult<MaterialSlotLink> {
         let x = self.bound().getattr("link")?;
         x.extract()

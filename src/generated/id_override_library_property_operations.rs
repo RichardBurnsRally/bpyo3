@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct IDOverrideLibraryPropertyOperations<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct IDOverrideLibraryPropertyOperationsPy(pub Py<PyAny>);
+impl Clone for IDOverrideLibraryPropertyOperationsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for IDOverrideLibraryPropertyOperations<'py> {
     const PYTHON_TYPE: &'static str = "IDOverrideLibraryPropertyOperations";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for IDOverrideLibraryPropertyOperations<'py> {
     }
 }
 impl<'py> IDOverrideLibraryPropertyOperations<'py> {
+  pub fn unbind(self) -> IDOverrideLibraryPropertyOperationsPy {
+     IDOverrideLibraryPropertyOperationsPy(self.0.unbind())
+  }
     pub fn add<T0, T1>(
         &self,
         operation: IDOverrideLibraryPropertyOperationsAddOperation,

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Paint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PaintPy(pub Py<PyAny>);
+impl Clone for PaintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Paint<'py> {
     const PYTHON_TYPE: &'static str = "Paint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for Paint<'py> {
 }
 impl<'py> IsPaint<'py> for Paint<'py> {}
 impl<'py> Paint<'py> {
+  pub fn unbind(self) -> PaintPy {
+     PaintPy(self.0.unbind())
+  }
 }
 pub trait IsPaint<'py>: BpyStruct<'py> {
     fn get_brush(&self) -> PyResult<Brush<'py>> {

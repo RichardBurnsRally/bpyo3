@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeEvaluateClosure<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeEvaluateClosurePy(pub Py<PyAny>);
+impl Clone for NodeEvaluateClosurePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeEvaluateClosure<'py> {
     const PYTHON_TYPE: &'static str = "NodeEvaluateClosure";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeEvaluateClosure<'py> {
 impl<'py> IsNodeInternal<'py> for NodeEvaluateClosure<'py> {}
 impl<'py> IsNode<'py> for NodeEvaluateClosure<'py> {}
 impl<'py> NodeEvaluateClosure<'py> {
+  pub fn unbind(self) -> NodeEvaluateClosurePy {
+     NodeEvaluateClosurePy(self.0.unbind())
+  }
     pub fn get_input_items(&self) -> PyResult<NodeEvaluateClosureInputItems<'py>> {
         let x = self.bound().getattr("input_items")?;
         x.extract()

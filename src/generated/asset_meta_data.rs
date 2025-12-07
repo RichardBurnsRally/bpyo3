@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AssetMetaData<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AssetMetaDataPy(pub Py<PyAny>);
+impl Clone for AssetMetaDataPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AssetMetaData<'py> {
     const PYTHON_TYPE: &'static str = "AssetMetaData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AssetMetaData<'py> {
     }
 }
 impl<'py> AssetMetaData<'py> {
+  pub fn unbind(self) -> AssetMetaDataPy {
+     AssetMetaDataPy(self.0.unbind())
+  }
     pub fn get_author(&self) -> PyResult<String> {
         let x = self.bound().getattr("author")?;
         x.extract()

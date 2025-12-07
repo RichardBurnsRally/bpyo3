@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BatchRenameAction<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BatchRenameActionPy(pub Py<PyAny>);
+impl Clone for BatchRenameActionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BatchRenameAction<'py> {
     const PYTHON_TYPE: &'static str = "BatchRenameAction";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for BatchRenameAction<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for BatchRenameAction<'py> {}
 impl<'py> BatchRenameAction<'py> {
+  pub fn unbind(self) -> BatchRenameActionPy {
+     BatchRenameActionPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<BatchRenameActionType> {
         let x = self.bound().getattr("type")?;
         x.extract()

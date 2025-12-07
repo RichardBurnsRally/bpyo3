@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct DisplaceModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DisplaceModifierPy(pub Py<PyAny>);
+impl Clone for DisplaceModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for DisplaceModifier<'py> {
     const PYTHON_TYPE: &'static str = "DisplaceModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for DisplaceModifier<'py> {
 }
 impl<'py> IsModifier<'py> for DisplaceModifier<'py> {}
 impl<'py> DisplaceModifier<'py> {
+  pub fn unbind(self) -> DisplaceModifierPy {
+     DisplaceModifierPy(self.0.unbind())
+  }
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()

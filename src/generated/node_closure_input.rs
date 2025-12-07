@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeClosureInput<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeClosureInputPy(pub Py<PyAny>);
+impl Clone for NodeClosureInputPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeClosureInput<'py> {
     const PYTHON_TYPE: &'static str = "NodeClosureInput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeClosureInput<'py> {
 impl<'py> IsNodeInternal<'py> for NodeClosureInput<'py> {}
 impl<'py> IsNode<'py> for NodeClosureInput<'py> {}
 impl<'py> NodeClosureInput<'py> {
+  pub fn unbind(self) -> NodeClosureInputPy {
+     NodeClosureInputPy(self.0.unbind())
+  }
     pub fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("paired_output")?;
         x.extract()

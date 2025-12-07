@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeTool3DCursor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeTool3DCursorPy(pub Py<PyAny>);
+impl Clone for GeometryNodeTool3DCursorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeTool3DCursor<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeTool3DCursor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeTool3DCursor<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeTool3DCursor<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeTool3DCursor<'py> {}
 impl<'py> GeometryNodeTool3DCursor<'py> {
+  pub fn unbind(self) -> GeometryNodeTool3DCursorPy {
+     GeometryNodeTool3DCursorPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeTool3DCursorOutputNodeSocketVectorTranslation {

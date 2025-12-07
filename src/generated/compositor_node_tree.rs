@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeTree<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeTreePy(pub Py<PyAny>);
+impl Clone for CompositorNodeTreePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeTree<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeTree";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for CompositorNodeTree<'py> {
 impl<'py> IsNodeTree<'py> for CompositorNodeTree<'py> {}
 impl<'py> IsID<'py> for CompositorNodeTree<'py> {}
 impl<'py> CompositorNodeTree<'py> {
+  pub fn unbind(self) -> CompositorNodeTreePy {
+     CompositorNodeTreePy(self.0.unbind())
+  }
     pub fn get_use_viewer_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_viewer_border")?;
         x.extract()

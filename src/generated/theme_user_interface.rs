@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeUserInterface<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeUserInterfacePy(pub Py<PyAny>);
+impl Clone for ThemeUserInterfacePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeUserInterface<'py> {
     const PYTHON_TYPE: &'static str = "ThemeUserInterface";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeUserInterface<'py> {
     }
 }
 impl<'py> ThemeUserInterface<'py> {
+  pub fn unbind(self) -> ThemeUserInterfacePy {
+     ThemeUserInterfacePy(self.0.unbind())
+  }
     pub fn get_wcol_regular(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_regular")?;
         x.extract()

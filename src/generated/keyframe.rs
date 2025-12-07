@@ -200,6 +200,13 @@ impl BpyPropCollectionTarget for SetKeyframeTarget {
 
 #[derive(Clone, Debug)]
 pub struct Keyframe<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KeyframePy(pub Py<PyAny>);
+impl Clone for KeyframePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Keyframe<'py> {
     const PYTHON_TYPE: &'static str = "Keyframe";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -232,6 +239,9 @@ impl<'py> IntoPyObject<'py> for Keyframe<'py> {
     }
 }
 impl<'py> Keyframe<'py> {
+  pub fn unbind(self) -> KeyframePy {
+     KeyframePy(self.0.unbind())
+  }
     pub fn get_select_left_handle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_left_handle")?;
         x.extract()

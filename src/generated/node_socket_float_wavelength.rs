@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketFloatWavelength<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketFloatWavelengthPy(pub Py<PyAny>);
+impl Clone for NodeSocketFloatWavelengthPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketFloatWavelength<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatWavelength";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeSocketFloatWavelength<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketFloatWavelength<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketFloatWavelength<'py> {}
 impl<'py> NodeSocketFloatWavelength<'py> {
+  pub fn unbind(self) -> NodeSocketFloatWavelengthPy {
+     NodeSocketFloatWavelengthPy(self.0.unbind())
+  }
     pub fn get_default_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_value")?;
         x.extract()

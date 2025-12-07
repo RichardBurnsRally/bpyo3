@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeLightPath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeLightPathPy(pub Py<PyAny>);
+impl Clone for ShaderNodeLightPathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeLightPath<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeLightPath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeLightPath<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeLightPath<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeLightPath<'py> {}
 impl<'py> ShaderNodeLightPath<'py> {
+  pub fn unbind(self) -> ShaderNodeLightPathPy {
+     ShaderNodeLightPathPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeLightPathOutputNodeSocketFloat {

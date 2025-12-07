@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeGeometryForeachGeometryElementMainItems<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeGeometryForeachGeometryElementMainItemsPy(pub Py<PyAny>);
+impl Clone for NodeGeometryForeachGeometryElementMainItemsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeGeometryForeachGeometryElementMainItems<'py> {
     const PYTHON_TYPE: &'static str = "NodeGeometryForeachGeometryElementMainItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NodeGeometryForeachGeometryElementMainItems<'py>
     }
 }
 impl<'py> NodeGeometryForeachGeometryElementMainItems<'py> {
+  pub fn unbind(self) -> NodeGeometryForeachGeometryElementMainItemsPy {
+     NodeGeometryForeachGeometryElementMainItemsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         socket_type: NodeSocketDataTypeItems,

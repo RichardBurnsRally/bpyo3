@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FileSelectParams<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FileSelectParamsPy(pub Py<PyAny>);
+impl Clone for FileSelectParamsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FileSelectParams<'py> {
     const PYTHON_TYPE: &'static str = "FileSelectParams";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for FileSelectParams<'py> {
     }
 }
 impl<'py> FileSelectParams<'py> {
+  pub fn unbind(self) -> FileSelectParamsPy {
+     FileSelectParamsPy(self.0.unbind())
+  }
     pub fn get_title(&self) -> PyResult<String> {
         let x = self.bound().getattr("title")?;
         x.extract()

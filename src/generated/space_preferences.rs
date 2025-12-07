@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpacePreferences<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpacePreferencesPy(pub Py<PyAny>);
+impl Clone for SpacePreferencesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpacePreferences<'py> {
     const PYTHON_TYPE: &'static str = "SpacePreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SpacePreferences<'py> {
 }
 impl<'py> IsSpace<'py> for SpacePreferences<'py> {}
 impl<'py> SpacePreferences<'py> {
+  pub fn unbind(self) -> SpacePreferencesPy {
+     SpacePreferencesPy(self.0.unbind())
+  }
     pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()

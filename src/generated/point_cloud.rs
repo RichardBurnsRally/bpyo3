@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetPointCloudTarget {
 
 #[derive(Clone, Debug)]
 pub struct PointCloud<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PointCloudPy(pub Py<PyAny>);
+impl Clone for PointCloudPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PointCloud<'py> {
     const PYTHON_TYPE: &'static str = "PointCloud";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -79,6 +86,9 @@ impl<'py> IntoPyObject<'py> for PointCloud<'py> {
 }
 impl<'py> IsID<'py> for PointCloud<'py> {}
 impl<'py> PointCloud<'py> {
+  pub fn unbind(self) -> PointCloudPy {
+     PointCloudPy(self.0.unbind())
+  }
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, Point<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()

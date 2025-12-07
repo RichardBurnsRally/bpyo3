@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ActionSlots<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionSlotsPy(pub Py<PyAny>);
+impl Clone for ActionSlotsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionSlots<'py> {
     const PYTHON_TYPE: &'static str = "ActionSlots";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ActionSlots<'py> {
     }
 }
 impl<'py> ActionSlots<'py> {
+  pub fn unbind(self) -> ActionSlotsPy {
+     ActionSlotsPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<ActionSlot<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

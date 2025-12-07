@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ImagePreview<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ImagePreviewPy(pub Py<PyAny>);
+impl Clone for ImagePreviewPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ImagePreview<'py> {
     const PYTHON_TYPE: &'static str = "ImagePreview";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ImagePreview<'py> {
     }
 }
 impl<'py> ImagePreview<'py> {
+  pub fn unbind(self) -> ImagePreviewPy {
+     ImagePreviewPy(self.0.unbind())
+  }
     pub fn get_is_image_custom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_image_custom")?;
         x.extract()

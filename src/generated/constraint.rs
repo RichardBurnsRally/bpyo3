@@ -150,6 +150,13 @@ impl BpyPropCollectionTarget for SetSomeConstraintTarget {
 
 #[derive(Clone, Debug)]
 pub struct Constraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ConstraintPy(pub Py<PyAny>);
+impl Clone for ConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Constraint<'py> {
     const PYTHON_TYPE: &'static str = "Constraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -183,6 +190,9 @@ impl<'py> IntoPyObject<'py> for Constraint<'py> {
 }
 impl<'py> IsConstraint<'py> for Constraint<'py> {}
 impl<'py> Constraint<'py> {
+  pub fn unbind(self) -> ConstraintPy {
+     ConstraintPy(self.0.unbind())
+  }
 }
 pub trait IsConstraint<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

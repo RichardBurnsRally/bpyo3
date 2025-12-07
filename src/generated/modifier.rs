@@ -185,6 +185,13 @@ impl BpyPropCollectionTarget for SetSomeModifierTarget {
 
 #[derive(Clone, Debug)]
 pub struct Modifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ModifierPy(pub Py<PyAny>);
+impl Clone for ModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Modifier<'py> {
     const PYTHON_TYPE: &'static str = "Modifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -218,6 +225,9 @@ impl<'py> IntoPyObject<'py> for Modifier<'py> {
 }
 impl<'py> IsModifier<'py> for Modifier<'py> {}
 impl<'py> Modifier<'py> {
+  pub fn unbind(self) -> ModifierPy {
+     ModifierPy(self.0.unbind())
+  }
 }
 pub trait IsModifier<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

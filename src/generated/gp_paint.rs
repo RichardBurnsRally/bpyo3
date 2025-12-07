@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GpPaint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GpPaintPy(pub Py<PyAny>);
+impl Clone for GpPaintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GpPaint<'py> {
     const PYTHON_TYPE: &'static str = "GpPaint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for GpPaint<'py> {
 }
 impl<'py> IsPaint<'py> for GpPaint<'py> {}
 impl<'py> GpPaint<'py> {
+  pub fn unbind(self) -> GpPaintPy {
+     GpPaintPy(self.0.unbind())
+  }
     pub fn get_color_mode(&self) -> PyResult<GpPaintColorMode> {
         let x = self.bound().getattr("color_mode")?;
         x.extract()

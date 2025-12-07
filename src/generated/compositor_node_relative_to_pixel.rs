@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeRelativeToPixel<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeRelativeToPixelPy(pub Py<PyAny>);
+impl Clone for CompositorNodeRelativeToPixelPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeRelativeToPixel<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeRelativeToPixel";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> CompositorNodeRelativeToPixel<'py> {
+  pub fn unbind(self) -> CompositorNodeRelativeToPixelPy {
+     CompositorNodeRelativeToPixelPy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<CompositorNodeRelativeToPixelDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

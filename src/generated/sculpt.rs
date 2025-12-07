@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Sculpt<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SculptPy(pub Py<PyAny>);
+impl Clone for SculptPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Sculpt<'py> {
     const PYTHON_TYPE: &'static str = "Sculpt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for Sculpt<'py> {
 }
 impl<'py> IsPaint<'py> for Sculpt<'py> {}
 impl<'py> Sculpt<'py> {
+  pub fn unbind(self) -> SculptPy {
+     SculptPy(self.0.unbind())
+  }
     pub fn get_lock_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_x")?;
         x.extract()

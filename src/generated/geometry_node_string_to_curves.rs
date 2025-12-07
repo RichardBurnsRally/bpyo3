@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeStringToCurves<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeStringToCurvesPy(pub Py<PyAny>);
+impl Clone for GeometryNodeStringToCurvesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeStringToCurves<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeStringToCurves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeStringToCurves<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeStringToCurves<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeStringToCurves<'py> {}
 impl<'py> GeometryNodeStringToCurves<'py> {
+  pub fn unbind(self) -> GeometryNodeStringToCurvesPy {
+     GeometryNodeStringToCurvesPy(self.0.unbind())
+  }
     pub fn get_font(&self) -> PyResult<Option<VectorFont<'py>>> {
         let x = self.bound().getattr("font")?;
         x.extract()

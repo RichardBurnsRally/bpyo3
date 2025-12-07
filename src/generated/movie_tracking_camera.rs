@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MovieTrackingCamera<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieTrackingCameraPy(pub Py<PyAny>);
+impl Clone for MovieTrackingCameraPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingCamera<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingCamera";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MovieTrackingCamera<'py> {
     }
 }
 impl<'py> MovieTrackingCamera<'py> {
+  pub fn unbind(self) -> MovieTrackingCameraPy {
+     MovieTrackingCameraPy(self.0.unbind())
+  }
     pub fn get_distortion_model(&self) -> PyResult<MovieTrackingCameraDistortionModel> {
         let x = self.bound().getattr("distortion_model")?;
         x.extract()

@@ -80,6 +80,13 @@ impl BpyPropCollectionTarget for SetKeyTarget {
 
 #[derive(Clone, Debug)]
 pub struct Key<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KeyPy(pub Py<PyAny>);
+impl Clone for KeyPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Key<'py> {
     const PYTHON_TYPE: &'static str = "Key";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -113,6 +120,9 @@ impl<'py> IntoPyObject<'py> for Key<'py> {
 }
 impl<'py> IsID<'py> for Key<'py> {}
 impl<'py> Key<'py> {
+  pub fn unbind(self) -> KeyPy {
+     KeyPy(self.0.unbind())
+  }
     pub fn get_reference_key(&self) -> PyResult<ShapeKey<'py>> {
         let x = self.bound().getattr("reference_key")?;
         x.extract()

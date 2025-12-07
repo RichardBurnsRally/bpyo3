@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TexMapping<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TexMappingPy(pub Py<PyAny>);
+impl Clone for TexMappingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TexMapping<'py> {
     const PYTHON_TYPE: &'static str = "TexMapping";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for TexMapping<'py> {
     }
 }
 impl<'py> TexMapping<'py> {
+  pub fn unbind(self) -> TexMappingPy {
+     TexMappingPy(self.0.unbind())
+  }
     pub fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
         let x = self.bound().getattr("vector_type")?;
         x.extract()

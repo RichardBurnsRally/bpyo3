@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeForeachGeometryElementOutput<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeForeachGeometryElementOutputPy(pub Py<PyAny>);
+impl Clone for GeometryNodeForeachGeometryElementOutputPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeForeachGeometryElementOutput<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeForeachGeometryElementOutput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeForeachGeometryElementOutput<'py> 
 impl<'py> IsNodeInternal<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
 impl<'py> GeometryNodeForeachGeometryElementOutput<'py> {
+  pub fn unbind(self) -> GeometryNodeForeachGeometryElementOutputPy {
+     GeometryNodeForeachGeometryElementOutputPy(self.0.unbind())
+  }
     pub fn get_input_items(&self) -> PyResult<NodeGeometryForeachGeometryElementInputItems<'py>> {
         let x = self.bound().getattr("input_items")?;
         x.extract()

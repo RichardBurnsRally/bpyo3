@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketVirtual<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketVirtualPy(pub Py<PyAny>);
+impl Clone for NodeSocketVirtualPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketVirtual<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketVirtual";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,4 +56,7 @@ impl<'py> IntoPyObject<'py> for NodeSocketVirtual<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketVirtual<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketVirtual<'py> {}
 impl<'py> NodeSocketVirtual<'py> {
+  pub fn unbind(self) -> NodeSocketVirtualPy {
+     NodeSocketVirtualPy(self.0.unbind())
+  }
 }

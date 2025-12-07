@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputVector<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeInputVectorPy(pub Py<PyAny>);
+impl Clone for FunctionNodeInputVectorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeInputVector<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputVector";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> FunctionNodeInputVector<'py> {
+  pub fn unbind(self) -> FunctionNodeInputVectorPy {
+     FunctionNodeInputVectorPy(self.0.unbind())
+  }
     pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()

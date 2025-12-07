@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGridDivergence<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeGridDivergencePy(pub Py<PyAny>);
+impl Clone for GeometryNodeGridDivergencePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGridDivergence<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridDivergence";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeGridDivergence<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGridDivergence<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGridDivergence<'py> {}
 impl<'py> GeometryNodeGridDivergence<'py> {
+  pub fn unbind(self) -> GeometryNodeGridDivergencePy {
+     GeometryNodeGridDivergencePy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeGridDivergenceInputNodeSocketVector {

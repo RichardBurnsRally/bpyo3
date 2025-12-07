@@ -68,6 +68,13 @@ impl BpyPropCollectionTarget for SetFloat4x4AttributeValueTarget {
 
 #[derive(Clone, Debug)]
 pub struct Float4x4AttributeValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct Float4x4AttributeValuePy(pub Py<PyAny>);
+impl Clone for Float4x4AttributeValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Float4x4AttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "Float4x4AttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -100,6 +107,9 @@ impl<'py> IntoPyObject<'py> for Float4x4AttributeValue<'py> {
     }
 }
 impl<'py> Float4x4AttributeValue<'py> {
+  pub fn unbind(self) -> Float4x4AttributeValuePy {
+     Float4x4AttributeValuePy(self.0.unbind())
+  }
     pub fn get_value(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("value")?;
         x.extract()

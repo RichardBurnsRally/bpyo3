@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SplineBezierPoints<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SplineBezierPointsPy(pub Py<PyAny>);
+impl Clone for SplineBezierPointsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SplineBezierPoints<'py> {
     const PYTHON_TYPE: &'static str = "SplineBezierPoints";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SplineBezierPoints<'py> {
     }
 }
 impl<'py> SplineBezierPoints<'py> {
+  pub fn unbind(self) -> SplineBezierPointsPy {
+     SplineBezierPointsPy(self.0.unbind())
+  }
     pub fn add(
         &self,
         count: i64,

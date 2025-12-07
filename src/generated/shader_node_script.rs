@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeScript<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeScriptPy(pub Py<PyAny>);
+impl Clone for ShaderNodeScriptPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeScript<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeScript";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeScript<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeScript<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeScript<'py> {}
 impl<'py> ShaderNodeScript<'py> {
+  pub fn unbind(self) -> ShaderNodeScriptPy {
+     ShaderNodeScriptPy(self.0.unbind())
+  }
     pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("script")?;
         x.extract()

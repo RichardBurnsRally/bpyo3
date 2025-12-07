@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGizmoLinear<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeGizmoLinearPy(pub Py<PyAny>);
+impl Clone for GeometryNodeGizmoLinearPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGizmoLinear<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGizmoLinear";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> GeometryNodeGizmoLinear<'py> {
+  pub fn unbind(self) -> GeometryNodeGizmoLinearPy {
+     GeometryNodeGizmoLinearPy(self.0.unbind())
+  }
     pub fn get_color_id(&self) -> PyResult<GeometryNodesGizmoColorItems> {
         let x = self.bound().getattr("color_id")?;
         x.extract()

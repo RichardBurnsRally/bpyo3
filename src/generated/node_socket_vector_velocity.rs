@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketVectorVelocity<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketVectorVelocityPy(pub Py<PyAny>);
+impl Clone for NodeSocketVectorVelocityPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketVectorVelocity<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorVelocity";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeSocketVectorVelocity<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketVectorVelocity<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketVectorVelocity<'py> {}
 impl<'py> NodeSocketVectorVelocity<'py> {
+  pub fn unbind(self) -> NodeSocketVectorVelocityPy {
+     NodeSocketVectorVelocityPy(self.0.unbind())
+  }
     pub fn get_default_value(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()

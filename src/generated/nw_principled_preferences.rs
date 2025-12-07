@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NWPrincipledPreferences<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NWPrincipledPreferencesPy(pub Py<PyAny>);
+impl Clone for NWPrincipledPreferencesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NWPrincipledPreferences<'py> {
     const PYTHON_TYPE: &'static str = "NWPrincipledPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for NWPrincipledPreferences<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for NWPrincipledPreferences<'py> {}
 impl<'py> NWPrincipledPreferences<'py> {
+  pub fn unbind(self) -> NWPrincipledPreferencesPy {
+     NWPrincipledPreferencesPy(self.0.unbind())
+  }
     pub fn get_base_color(&self) -> PyResult<String> {
         let x = self.bound().getattr("base_color")?;
         x.extract()

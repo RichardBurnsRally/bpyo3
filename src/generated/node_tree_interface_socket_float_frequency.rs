@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatFrequency<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfaceSocketFloatFrequencyPy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfaceSocketFloatFrequencyPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketFloatFrequency<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatFrequency";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketFloatFrequency<'py> {
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketFloatFrequency<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketFloatFrequency<'py> {}
 impl<'py> NodeTreeInterfaceSocketFloatFrequency<'py> {
+  pub fn unbind(self) -> NodeTreeInterfaceSocketFloatFrequencyPy {
+     NodeTreeInterfaceSocketFloatFrequencyPy(self.0.unbind())
+  }
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RigidBodyWorld<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RigidBodyWorldPy(pub Py<PyAny>);
+impl Clone for RigidBodyWorldPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RigidBodyWorld<'py> {
     const PYTHON_TYPE: &'static str = "RigidBodyWorld";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for RigidBodyWorld<'py> {
     }
 }
 impl<'py> RigidBodyWorld<'py> {
+  pub fn unbind(self) -> RigidBodyWorldPy {
+     RigidBodyWorldPy(self.0.unbind())
+  }
     pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()

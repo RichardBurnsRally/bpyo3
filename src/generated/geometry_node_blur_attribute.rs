@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeBlurAttribute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeBlurAttributePy(pub Py<PyAny>);
+impl Clone for GeometryNodeBlurAttributePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeBlurAttribute<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeBlurAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeBlurAttribute<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeBlurAttribute<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeBlurAttribute<'py> {}
 impl<'py> GeometryNodeBlurAttribute<'py> {
+  pub fn unbind(self) -> GeometryNodeBlurAttributePy {
+     GeometryNodeBlurAttributePy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PreferencesExtensions<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PreferencesExtensionsPy(pub Py<PyAny>);
+impl Clone for PreferencesExtensionsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesExtensions<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesExtensions";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PreferencesExtensions<'py> {
     }
 }
 impl<'py> PreferencesExtensions<'py> {
+  pub fn unbind(self) -> PreferencesExtensionsPy {
+     PreferencesExtensionsPy(self.0.unbind())
+  }
     pub fn get_use_online_access_handled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_online_access_handled")?;
         x.extract()

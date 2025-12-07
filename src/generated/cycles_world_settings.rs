@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CyclesWorldSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesWorldSettingsPy(pub Py<PyAny>);
+impl Clone for CyclesWorldSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesWorldSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesWorldSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CyclesWorldSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for CyclesWorldSettings<'py> {}
 impl<'py> CyclesWorldSettings<'py> {
+  pub fn unbind(self) -> CyclesWorldSettingsPy {
+     CyclesWorldSettingsPy(self.0.unbind())
+  }
     pub fn get_is_caustics_light(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_caustics_light")?;
         x.extract()

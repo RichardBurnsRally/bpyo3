@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BoolAttribute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BoolAttributePy(pub Py<PyAny>);
+impl Clone for BoolAttributePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BoolAttribute<'py> {
     const PYTHON_TYPE: &'static str = "BoolAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for BoolAttribute<'py> {
 }
 impl<'py> IsAttribute<'py> for BoolAttribute<'py> {}
 impl<'py> BoolAttribute<'py> {
+  pub fn unbind(self) -> BoolAttributePy {
+     BoolAttributePy(self.0.unbind())
+  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, BoolAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

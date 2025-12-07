@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MovieClipUser<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieClipUserPy(pub Py<PyAny>);
+impl Clone for MovieClipUserPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieClipUser<'py> {
     const PYTHON_TYPE: &'static str = "MovieClipUser";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MovieClipUser<'py> {
     }
 }
 impl<'py> MovieClipUser<'py> {
+  pub fn unbind(self) -> MovieClipUserPy {
+     MovieClipUserPy(self.0.unbind())
+  }
     pub fn get_frame_current(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_current")?;
         x.extract()

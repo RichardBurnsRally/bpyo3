@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ClothCollisionSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ClothCollisionSettingsPy(pub Py<PyAny>);
+impl Clone for ClothCollisionSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ClothCollisionSettings<'py> {
     const PYTHON_TYPE: &'static str = "ClothCollisionSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ClothCollisionSettings<'py> {
     }
 }
 impl<'py> ClothCollisionSettings<'py> {
+  pub fn unbind(self) -> ClothCollisionSettingsPy {
+     ClothCollisionSettingsPy(self.0.unbind())
+  }
     pub fn get_use_collision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_collision")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeBokehImage<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeBokehImagePy(pub Py<PyAny>);
+impl Clone for CompositorNodeBokehImagePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeBokehImage<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeBokehImage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeBokehImage<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeBokehImage<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeBokehImage<'py> {}
 impl<'py> CompositorNodeBokehImage<'py> {
+  pub fn unbind(self) -> CompositorNodeBokehImagePy {
+     CompositorNodeBokehImagePy(self.0.unbind())
+  }
     pub fn update(
         &self,
     ) -> PyResult<()>

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct OperatorMousePath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct OperatorMousePathPy(pub Py<PyAny>);
+impl Clone for OperatorMousePathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for OperatorMousePath<'py> {
     const PYTHON_TYPE: &'static str = "OperatorMousePath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for OperatorMousePath<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for OperatorMousePath<'py> {}
 impl<'py> OperatorMousePath<'py> {
+  pub fn unbind(self) -> OperatorMousePathPy {
+     OperatorMousePathPy(self.0.unbind())
+  }
     pub fn get_loc(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("loc")?;
         x.extract()

@@ -199,6 +199,13 @@ impl BpyPropCollectionTarget for SetFModifierTarget {
 
 #[derive(Clone, Debug)]
 pub struct FModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FModifierPy(pub Py<PyAny>);
+impl Clone for FModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FModifier<'py> {
     const PYTHON_TYPE: &'static str = "FModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -232,6 +239,9 @@ impl<'py> IntoPyObject<'py> for FModifier<'py> {
 }
 impl<'py> IsFModifier<'py> for FModifier<'py> {}
 impl<'py> FModifier<'py> {
+  pub fn unbind(self) -> FModifierPy {
+     FModifierPy(self.0.unbind())
+  }
 }
 pub trait IsFModifier<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

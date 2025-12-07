@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CyclesCurveRenderSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesCurveRenderSettingsPy(pub Py<PyAny>);
+impl Clone for CyclesCurveRenderSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesCurveRenderSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesCurveRenderSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CyclesCurveRenderSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for CyclesCurveRenderSettings<'py> {}
 impl<'py> CyclesCurveRenderSettings<'py> {
+  pub fn unbind(self) -> CyclesCurveRenderSettingsPy {
+     CyclesCurveRenderSettingsPy(self.0.unbind())
+  }
     pub fn get_shape(&self) -> PyResult<CyclesCurveRenderSettingsShape> {
         let x = self.bound().getattr("shape")?;
         x.extract()

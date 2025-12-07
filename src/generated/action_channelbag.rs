@@ -56,6 +56,13 @@ impl BpyPropCollectionTarget for SetActionChannelbagTarget {
 
 #[derive(Clone, Debug)]
 pub struct ActionChannelbag<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionChannelbagPy(pub Py<PyAny>);
+impl Clone for ActionChannelbagPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionChannelbag<'py> {
     const PYTHON_TYPE: &'static str = "ActionChannelbag";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -88,6 +95,9 @@ impl<'py> IntoPyObject<'py> for ActionChannelbag<'py> {
     }
 }
 impl<'py> ActionChannelbag<'py> {
+  pub fn unbind(self) -> ActionChannelbagPy {
+     ActionChannelbagPy(self.0.unbind())
+  }
     pub fn get_slot_handle(&self) -> PyResult<i64> {
         let x = self.bound().getattr("slot_handle")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct WeightedNormalModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct WeightedNormalModifierPy(pub Py<PyAny>);
+impl Clone for WeightedNormalModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for WeightedNormalModifier<'py> {
     const PYTHON_TYPE: &'static str = "WeightedNormalModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for WeightedNormalModifier<'py> {
 }
 impl<'py> IsModifier<'py> for WeightedNormalModifier<'py> {}
 impl<'py> WeightedNormalModifier<'py> {
+  pub fn unbind(self) -> WeightedNormalModifierPy {
+     WeightedNormalModifierPy(self.0.unbind())
+  }
     pub fn get_weight(&self) -> PyResult<i64> {
         let x = self.bound().getattr("weight")?;
         x.extract()

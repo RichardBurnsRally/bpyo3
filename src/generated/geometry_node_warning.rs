@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeWarning<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeWarningPy(pub Py<PyAny>);
+impl Clone for GeometryNodeWarningPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeWarning<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeWarning";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeWarning<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeWarning<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeWarning<'py> {}
 impl<'py> GeometryNodeWarning<'py> {
+  pub fn unbind(self) -> GeometryNodeWarningPy {
+     GeometryNodeWarningPy(self.0.unbind())
+  }
     pub fn get_warning_type(&self) -> PyResult<NodeWarningTypeItems> {
         let x = self.bound().getattr("warning_type")?;
         x.extract()

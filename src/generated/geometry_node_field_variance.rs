@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldVariance<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeFieldVariancePy(pub Py<PyAny>);
+impl Clone for GeometryNodeFieldVariancePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeFieldVariance<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldVariance";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeFieldVariance<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldVariance<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldVariance<'py> {}
 impl<'py> GeometryNodeFieldVariance<'py> {
+  pub fn unbind(self) -> GeometryNodeFieldVariancePy {
+     GeometryNodeFieldVariancePy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<GeometryNodeFieldVarianceDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

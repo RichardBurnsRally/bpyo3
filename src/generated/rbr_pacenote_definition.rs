@@ -94,6 +94,13 @@ impl BpyPropCollectionTarget for SetRBRPacenoteDefinitionTarget {
 
 #[derive(Clone, Debug)]
 pub struct RBRPacenoteDefinition<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRPacenoteDefinitionPy(pub Py<PyAny>);
+impl Clone for RBRPacenoteDefinitionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRPacenoteDefinition<'py> {
     const PYTHON_TYPE: &'static str = "RBRPacenoteDefinition";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -127,6 +134,9 @@ impl<'py> IntoPyObject<'py> for RBRPacenoteDefinition<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRPacenoteDefinition<'py> {}
 impl<'py> RBRPacenoteDefinition<'py> {
+  pub fn unbind(self) -> RBRPacenoteDefinitionPy {
+     RBRPacenoteDefinitionPy(self.0.unbind())
+  }
     pub fn get_location(&self) -> PyResult<f32> {
         let x = self.bound().getattr("location")?;
         x.extract()

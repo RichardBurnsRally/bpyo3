@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SequencerToolSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SequencerToolSettingsPy(pub Py<PyAny>);
+impl Clone for SequencerToolSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerToolSettings<'py> {
     const PYTHON_TYPE: &'static str = "SequencerToolSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SequencerToolSettings<'py> {
     }
 }
 impl<'py> SequencerToolSettings<'py> {
+  pub fn unbind(self) -> SequencerToolSettingsPy {
+     SequencerToolSettingsPy(self.0.unbind())
+  }
     pub fn get_fit_method(&self) -> PyResult<StripScaleMethodItems> {
         let x = self.bound().getattr("fit_method")?;
         x.extract()

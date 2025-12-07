@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CurvesSculpt<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CurvesSculptPy(pub Py<PyAny>);
+impl Clone for CurvesSculptPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CurvesSculpt<'py> {
     const PYTHON_TYPE: &'static str = "CurvesSculpt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for CurvesSculpt<'py> {
 }
 impl<'py> IsPaint<'py> for CurvesSculpt<'py> {}
 impl<'py> CurvesSculpt<'py> {
+  pub fn unbind(self) -> CurvesSculptPy {
+     CurvesSculptPy(self.0.unbind())
+  }
 }

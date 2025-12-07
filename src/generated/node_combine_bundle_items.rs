@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeCombineBundleItems<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeCombineBundleItemsPy(pub Py<PyAny>);
+impl Clone for NodeCombineBundleItemsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeCombineBundleItems<'py> {
     const PYTHON_TYPE: &'static str = "NodeCombineBundleItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NodeCombineBundleItems<'py> {
     }
 }
 impl<'py> NodeCombineBundleItems<'py> {
+  pub fn unbind(self) -> NodeCombineBundleItemsPy {
+     NodeCombineBundleItemsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         socket_type: NodeSocketDataTypeItems,

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeLensdist<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeLensdistPy(pub Py<PyAny>);
+impl Clone for CompositorNodeLensdistPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeLensdist<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeLensdist";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeLensdist<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeLensdist<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeLensdist<'py> {}
 impl<'py> CompositorNodeLensdist<'py> {
+  pub fn unbind(self) -> CompositorNodeLensdistPy {
+     CompositorNodeLensdistPy(self.0.unbind())
+  }
     pub fn update(
         &self,
     ) -> PyResult<()>

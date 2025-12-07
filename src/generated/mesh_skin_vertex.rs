@@ -96,6 +96,13 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexTarget {
 
 #[derive(Clone, Debug)]
 pub struct MeshSkinVertex<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshSkinVertexPy(pub Py<PyAny>);
+impl Clone for MeshSkinVertexPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshSkinVertex<'py> {
     const PYTHON_TYPE: &'static str = "MeshSkinVertex";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -128,6 +135,9 @@ impl<'py> IntoPyObject<'py> for MeshSkinVertex<'py> {
     }
 }
 impl<'py> MeshSkinVertex<'py> {
+  pub fn unbind(self) -> MeshSkinVertexPy {
+     MeshSkinVertexPy(self.0.unbind())
+  }
     pub fn get_radius(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("radius")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MaskParent<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaskParentPy(pub Py<PyAny>);
+impl Clone for MaskParentPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MaskParent<'py> {
     const PYTHON_TYPE: &'static str = "MaskParent";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MaskParent<'py> {
     }
 }
 impl<'py> MaskParent<'py> {
+  pub fn unbind(self) -> MaskParentPy {
+     MaskParentPy(self.0.unbind())
+  }
     pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("id")?;
         x.extract()

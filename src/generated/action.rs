@@ -153,6 +153,13 @@ impl BpyPropCollectionTarget for SetActionTarget {
 
 #[derive(Clone, Debug)]
 pub struct Action<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionPy(pub Py<PyAny>);
+impl Clone for ActionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Action<'py> {
     const PYTHON_TYPE: &'static str = "Action";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -186,6 +193,9 @@ impl<'py> IntoPyObject<'py> for Action<'py> {
 }
 impl<'py> IsID<'py> for Action<'py> {}
 impl<'py> Action<'py> {
+  pub fn unbind(self) -> ActionPy {
+     ActionPy(self.0.unbind())
+  }
     pub fn get_is_empty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_empty")?;
         x.extract()

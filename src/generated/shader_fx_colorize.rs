@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderFxColorize<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderFxColorizePy(pub Py<PyAny>);
+impl Clone for ShaderFxColorizePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFxColorize<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFxColorize";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ShaderFxColorize<'py> {
 }
 impl<'py> IsShaderFx<'py> for ShaderFxColorize<'py> {}
 impl<'py> ShaderFxColorize<'py> {
+  pub fn unbind(self) -> ShaderFxColorizePy {
+     ShaderFxColorizePy(self.0.unbind())
+  }
     pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeHueSaturation<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeHueSaturationPy(pub Py<PyAny>);
+impl Clone for ShaderNodeHueSaturationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeHueSaturation<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeHueSaturation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeHueSaturation<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeHueSaturation<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeHueSaturation<'py> {}
 impl<'py> ShaderNodeHueSaturation<'py> {
+  pub fn unbind(self) -> ShaderNodeHueSaturationPy {
+     ShaderNodeHueSaturationPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeHueSaturationInputNodeSocketFloat {

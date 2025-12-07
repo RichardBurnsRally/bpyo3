@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexWhiteNoise<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeTexWhiteNoisePy(pub Py<PyAny>);
+impl Clone for ShaderNodeTexWhiteNoisePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeTexWhiteNoise<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexWhiteNoise";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> ShaderNodeTexWhiteNoise<'py> {
+  pub fn unbind(self) -> ShaderNodeTexWhiteNoisePy {
+     ShaderNodeTexWhiteNoisePy(self.0.unbind())
+  }
     pub fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexWhiteNoiseNoiseDimensions> {
         let x = self.bound().getattr("noise_dimensions")?;
         x.extract()

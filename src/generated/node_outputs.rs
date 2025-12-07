@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeOutputs<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeOutputsPy(pub Py<PyAny>);
+impl Clone for NodeOutputsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeOutputs<'py> {
     const PYTHON_TYPE: &'static str = "NodeOutputs";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NodeOutputs<'py> {
     }
 }
 impl<'py> NodeOutputs<'py> {
+  pub fn unbind(self) -> NodeOutputsPy {
+     NodeOutputsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         type_: &str,

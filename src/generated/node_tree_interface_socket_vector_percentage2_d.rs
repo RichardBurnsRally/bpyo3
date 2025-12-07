@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorPercentage2D<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfaceSocketVectorPercentage2DPy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfaceSocketVectorPercentage2DPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketVectorPercentage2D<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorPercentage2D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketVectorPercentage2D<'py> {
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketVectorPercentage2D<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketVectorPercentage2D<'py> {}
 impl<'py> NodeTreeInterfaceSocketVectorPercentage2D<'py> {
+  pub fn unbind(self) -> NodeTreeInterfaceSocketVectorPercentage2DPy {
+     NodeTreeInterfaceSocketVectorPercentage2DPy(self.0.unbind())
+  }
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;
         x.extract()

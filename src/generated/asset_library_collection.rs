@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AssetLibraryCollection<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AssetLibraryCollectionPy(pub Py<PyAny>);
+impl Clone for AssetLibraryCollectionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AssetLibraryCollection<'py> {
     const PYTHON_TYPE: &'static str = "AssetLibraryCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AssetLibraryCollection<'py> {
     }
 }
 impl<'py> AssetLibraryCollection<'py> {
+  pub fn unbind(self) -> AssetLibraryCollectionPy {
+     AssetLibraryCollectionPy(self.0.unbind())
+  }
 }
 impl<'py> IsBpyPropCollection<'py> for AssetLibraryCollection<'py> {
     type Item = UserAssetLibrary<'py>;

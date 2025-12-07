@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SceneDisplay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SceneDisplayPy(pub Py<PyAny>);
+impl Clone for SceneDisplayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SceneDisplay<'py> {
     const PYTHON_TYPE: &'static str = "SceneDisplay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SceneDisplay<'py> {
     }
 }
 impl<'py> SceneDisplay<'py> {
+  pub fn unbind(self) -> SceneDisplayPy {
+     SceneDisplayPy(self.0.unbind())
+  }
     pub fn get_light_direction(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("light_direction")?;
         x.extract()

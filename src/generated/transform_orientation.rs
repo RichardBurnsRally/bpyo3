@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TransformOrientation<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TransformOrientationPy(pub Py<PyAny>);
+impl Clone for TransformOrientationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TransformOrientation<'py> {
     const PYTHON_TYPE: &'static str = "TransformOrientation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for TransformOrientation<'py> {
     }
 }
 impl<'py> TransformOrientation<'py> {
+  pub fn unbind(self) -> TransformOrientationPy {
+     TransformOrientationPy(self.0.unbind())
+  }
     pub fn get_matrix(&self) -> PyResult<[[f32; 3]; 3]> {
         let x = self.bound().getattr("matrix")?;
         x.extract()

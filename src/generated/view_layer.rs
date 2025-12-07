@@ -675,6 +675,13 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
 
 #[derive(Clone, Debug)]
 pub struct ViewLayer<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ViewLayerPy(pub Py<PyAny>);
+impl Clone for ViewLayerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ViewLayer<'py> {
     const PYTHON_TYPE: &'static str = "ViewLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -707,6 +714,9 @@ impl<'py> IntoPyObject<'py> for ViewLayer<'py> {
     }
 }
 impl<'py> ViewLayer<'py> {
+  pub fn unbind(self) -> ViewLayerPy {
+     ViewLayerPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

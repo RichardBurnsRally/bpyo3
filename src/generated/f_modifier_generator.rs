@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FModifierGenerator<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FModifierGeneratorPy(pub Py<PyAny>);
+impl Clone for FModifierGeneratorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierGenerator<'py> {
     const PYTHON_TYPE: &'static str = "FModifierGenerator";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FModifierGenerator<'py> {
 }
 impl<'py> IsFModifier<'py> for FModifierGenerator<'py> {}
 impl<'py> FModifierGenerator<'py> {
+  pub fn unbind(self) -> FModifierGeneratorPy {
+     FModifierGeneratorPy(self.0.unbind())
+  }
     pub fn get_use_additive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_additive")?;
         x.extract()

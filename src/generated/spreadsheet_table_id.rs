@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpreadsheetTableID<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpreadsheetTableIDPy(pub Py<PyAny>);
+impl Clone for SpreadsheetTableIDPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetTableID<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetTableID";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SpreadsheetTableID<'py> {
     }
 }
 impl<'py> SpreadsheetTableID<'py> {
+  pub fn unbind(self) -> SpreadsheetTableIDPy {
+     SpreadsheetTableIDPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<SpreadsheetTableIDType> {
         let x = self.bound().getattr("type")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CacheFileLayers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CacheFileLayersPy(pub Py<PyAny>);
+impl Clone for CacheFileLayersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CacheFileLayers<'py> {
     const PYTHON_TYPE: &'static str = "CacheFileLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for CacheFileLayers<'py> {
     }
 }
 impl<'py> CacheFileLayers<'py> {
+  pub fn unbind(self) -> CacheFileLayersPy {
+     CacheFileLayersPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<CacheFileLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

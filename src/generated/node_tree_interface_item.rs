@@ -63,6 +63,13 @@ impl BpyPropCollectionTarget for SetNodeTreeInterfaceItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfaceItemPy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfaceItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -96,6 +103,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceItem<'py> {
 }
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceItem<'py> {}
 impl<'py> NodeTreeInterfaceItem<'py> {
+  pub fn unbind(self) -> NodeTreeInterfaceItemPy {
+     NodeTreeInterfaceItemPy(self.0.unbind())
+  }
 }
 pub trait IsNodeTreeInterfaceItem<'py>: BpyStruct<'py> {
     fn get_item_type(&self) -> PyResult<NodeTreeInterfaceItemTypeItems> {

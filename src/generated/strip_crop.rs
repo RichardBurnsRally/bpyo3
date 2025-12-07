@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct StripCrop<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StripCropPy(pub Py<PyAny>);
+impl Clone for StripCropPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StripCrop<'py> {
     const PYTHON_TYPE: &'static str = "StripCrop";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for StripCrop<'py> {
     }
 }
 impl<'py> StripCrop<'py> {
+  pub fn unbind(self) -> StripCropPy {
+     StripCropPy(self.0.unbind())
+  }
     pub fn get_max_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_y")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGridCurl<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeGridCurlPy(pub Py<PyAny>);
+impl Clone for GeometryNodeGridCurlPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGridCurl<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridCurl";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeGridCurl<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGridCurl<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGridCurl<'py> {}
 impl<'py> GeometryNodeGridCurl<'py> {
+  pub fn unbind(self) -> GeometryNodeGridCurlPy {
+     GeometryNodeGridCurlPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeGridCurlInputNodeSocketVector {

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_DistanceFromObject<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleColorModifier_DistanceFromObjectPy(pub Py<PyAny>);
+impl Clone for LineStyleColorModifier_DistanceFromObjectPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifier_DistanceFromObject<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_DistanceFromObject";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleColorModifier_DistanceFromObject<'py> {
 impl<'py> IsLineStyleColorModifier<'py> for LineStyleColorModifier_DistanceFromObject<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleColorModifier_DistanceFromObject<'py> {}
 impl<'py> LineStyleColorModifier_DistanceFromObject<'py> {
+  pub fn unbind(self) -> LineStyleColorModifier_DistanceFromObjectPy {
+     LineStyleColorModifier_DistanceFromObjectPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

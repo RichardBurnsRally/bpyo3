@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetNodeTreePathTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeTreePath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreePathPy(pub Py<PyAny>);
+impl Clone for NodeTreePathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreePath<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreePath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for NodeTreePath<'py> {
     }
 }
 impl<'py> NodeTreePath<'py> {
+  pub fn unbind(self) -> NodeTreePathPy {
+     NodeTreePathPy(self.0.unbind())
+  }
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()

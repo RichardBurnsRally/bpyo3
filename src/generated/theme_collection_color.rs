@@ -68,6 +68,13 @@ impl BpyPropCollectionTarget for SetThemeCollectionColorTarget {
 
 #[derive(Clone, Debug)]
 pub struct ThemeCollectionColor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeCollectionColorPy(pub Py<PyAny>);
+impl Clone for ThemeCollectionColorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeCollectionColor<'py> {
     const PYTHON_TYPE: &'static str = "ThemeCollectionColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -100,6 +107,9 @@ impl<'py> IntoPyObject<'py> for ThemeCollectionColor<'py> {
     }
 }
 impl<'py> ThemeCollectionColor<'py> {
+  pub fn unbind(self) -> ThemeCollectionColorPy {
+     ThemeCollectionColorPy(self.0.unbind())
+  }
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()

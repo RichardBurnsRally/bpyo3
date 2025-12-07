@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MaterialLineArt<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaterialLineArtPy(pub Py<PyAny>);
+impl Clone for MaterialLineArtPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MaterialLineArt<'py> {
     const PYTHON_TYPE: &'static str = "MaterialLineArt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MaterialLineArt<'py> {
     }
 }
 impl<'py> MaterialLineArt<'py> {
+  pub fn unbind(self) -> MaterialLineArtPy {
+     MaterialLineArtPy(self.0.unbind())
+  }
     pub fn get_use_material_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_mask")?;
         x.extract()

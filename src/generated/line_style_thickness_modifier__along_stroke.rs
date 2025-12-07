@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_AlongStroke<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleThicknessModifier_AlongStrokePy(pub Py<PyAny>);
+impl Clone for LineStyleThicknessModifier_AlongStrokePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleThicknessModifier_AlongStroke<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_AlongStroke";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier_AlongStroke<'py> {
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier_AlongStroke<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_AlongStroke<'py> {}
 impl<'py> LineStyleThicknessModifier_AlongStroke<'py> {
+  pub fn unbind(self) -> LineStyleThicknessModifier_AlongStrokePy {
+     LineStyleThicknessModifier_AlongStrokePy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

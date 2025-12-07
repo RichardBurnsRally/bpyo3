@@ -1154,6 +1154,13 @@ impl BpyPropCollectionTarget for SetObjectTarget {
 
 #[derive(Clone, Debug)]
 pub struct Object<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ObjectPy(pub Py<PyAny>);
+impl Clone for ObjectPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Object<'py> {
     const PYTHON_TYPE: &'static str = "Object";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -1187,6 +1194,9 @@ impl<'py> IntoPyObject<'py> for Object<'py> {
 }
 impl<'py> IsID<'py> for Object<'py> {}
 impl<'py> Object<'py> {
+  pub fn unbind(self) -> ObjectPy {
+     ObjectPy(self.0.unbind())
+  }
     pub fn get_data(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

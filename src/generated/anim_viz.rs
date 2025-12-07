@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AnimViz<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AnimVizPy(pub Py<PyAny>);
+impl Clone for AnimVizPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AnimViz<'py> {
     const PYTHON_TYPE: &'static str = "AnimViz";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AnimViz<'py> {
     }
 }
 impl<'py> AnimViz<'py> {
+  pub fn unbind(self) -> AnimVizPy {
+     AnimVizPy(self.0.unbind())
+  }
     pub fn get_motion_path(&self) -> PyResult<AnimVizMotionPaths<'py>> {
         let x = self.bound().getattr("motion_path")?;
         x.extract()

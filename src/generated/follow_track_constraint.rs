@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FollowTrackConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FollowTrackConstraintPy(pub Py<PyAny>);
+impl Clone for FollowTrackConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FollowTrackConstraint<'py> {
     const PYTHON_TYPE: &'static str = "FollowTrackConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FollowTrackConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for FollowTrackConstraint<'py> {}
 impl<'py> FollowTrackConstraint<'py> {
+  pub fn unbind(self) -> FollowTrackConstraintPy {
+     FollowTrackConstraintPy(self.0.unbind())
+  }
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()

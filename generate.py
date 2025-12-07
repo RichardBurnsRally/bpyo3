@@ -625,6 +625,13 @@ class Trait:
         """Generate struct definition and basic trait implementations."""
         writer.write(f"#[derive(Clone, Debug)]")
         writer.write(f"pub struct {self.pyid}<'py>(pub Bound<'py, PyAny>);")
+        writer.write(f"#[derive(Debug)]")
+        writer.write(f"pub struct {self.pyid}Py(pub Py<PyAny>);")
+        writer.write(f"impl Clone for {self.pyid}Py {{")
+        writer.write(f"    fn clone(&self) -> Self {{")
+        writer.write(f"        Python::attach(|py| Self(self.0.clone_ref(py)))")
+        writer.write(f"    }}")
+        writer.write(f"}}")
         self.write_struct_impl(writer)
         for trait_pyid in self.trait_pyids:
             other = reachable_types[trait_pyid]
@@ -633,6 +640,9 @@ class Trait:
             if len(other.concrete_impl_pyids) > 1:
                 writer.write(f"impl<'py> Is{other.pyid}<'py> for {self.pyid}<'py> {{}}")
         writer.write(f"impl<'py> {self.pyid}<'py> {{")
+        writer.write(f"  pub fn unbind(self) -> {self.pyid}Py {{")
+        writer.write(f"     {self.pyid}Py(self.0.unbind())")
+        writer.write(f"  }}")
         # If this type has 0 or 1 concrete implementations, write methods directly here
         if len(self.concrete_impl_pyids) <= 1:
             for prop in self.props:

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AssetTags<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AssetTagsPy(pub Py<PyAny>);
+impl Clone for AssetTagsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AssetTags<'py> {
     const PYTHON_TYPE: &'static str = "AssetTags";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AssetTags<'py> {
     }
 }
 impl<'py> AssetTags<'py> {
+  pub fn unbind(self) -> AssetTagsPy {
+     AssetTagsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         name: &str,

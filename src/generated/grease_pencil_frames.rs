@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilFrames<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilFramesPy(pub Py<PyAny>);
+impl Clone for GreasePencilFramesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilFrames<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilFrames";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilFrames<'py> {
     }
 }
 impl<'py> GreasePencilFrames<'py> {
+  pub fn unbind(self) -> GreasePencilFramesPy {
+     GreasePencilFramesPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         frame_number: i64,

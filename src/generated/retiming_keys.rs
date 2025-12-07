@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RetimingKeys<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RetimingKeysPy(pub Py<PyAny>);
+impl Clone for RetimingKeysPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RetimingKeys<'py> {
     const PYTHON_TYPE: &'static str = "RetimingKeys";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for RetimingKeys<'py> {
     }
 }
 impl<'py> RetimingKeys<'py> {
+  pub fn unbind(self) -> RetimingKeysPy {
+     RetimingKeysPy(self.0.unbind())
+  }
     pub fn add(
         &self,
         timeline_frame: Option<i64>,

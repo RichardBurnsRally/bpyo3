@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShrinkwrapConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShrinkwrapConstraintPy(pub Py<PyAny>);
+impl Clone for ShrinkwrapConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShrinkwrapConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ShrinkwrapConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ShrinkwrapConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for ShrinkwrapConstraint<'py> {}
 impl<'py> ShrinkwrapConstraint<'py> {
+  pub fn unbind(self) -> ShrinkwrapConstraintPy {
+     ShrinkwrapConstraintPy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeValToRGB<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeValToRGBPy(pub Py<PyAny>);
+impl Clone for ShaderNodeValToRGBPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeValToRGB<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeValToRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeValToRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeValToRGB<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeValToRGB<'py> {}
 impl<'py> ShaderNodeValToRGB<'py> {
+  pub fn unbind(self) -> ShaderNodeValToRGBPy {
+     ShaderNodeValToRGBPy(self.0.unbind())
+  }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         x.extract()

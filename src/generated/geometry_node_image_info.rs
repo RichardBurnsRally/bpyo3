@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeImageInfo<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeImageInfoPy(pub Py<PyAny>);
+impl Clone for GeometryNodeImageInfoPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeImageInfo<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeImageInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeImageInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeImageInfo<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeImageInfo<'py> {}
 impl<'py> GeometryNodeImageInfo<'py> {
+  pub fn unbind(self) -> GeometryNodeImageInfoPy {
+     GeometryNodeImageInfoPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeImageInfoInputNodeSocketImage {

@@ -122,6 +122,13 @@ impl BpyPropCollectionTarget for SetCurvesTarget {
 
 #[derive(Clone, Debug)]
 pub struct Curves<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CurvesPy(pub Py<PyAny>);
+impl Clone for CurvesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Curves<'py> {
     const PYTHON_TYPE: &'static str = "Curves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -155,6 +162,9 @@ impl<'py> IntoPyObject<'py> for Curves<'py> {
 }
 impl<'py> IsID<'py> for Curves<'py> {}
 impl<'py> Curves<'py> {
+  pub fn unbind(self) -> CurvesPy {
+     CurvesPy(self.0.unbind())
+  }
     pub fn get_curves(&self) -> PyResult<BpyPropCollection<'py, CurveSlice<'py>>> {
         let x = self.bound().getattr("curves")?;
         x.extract()

@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetLineStyleGeometryModifierTarget {
 
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleGeometryModifierPy(pub Py<PyAny>);
+impl Clone for LineStyleGeometryModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -80,6 +87,9 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier<'py> {
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier<'py> {}
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier<'py> {}
 impl<'py> LineStyleGeometryModifier<'py> {
+  pub fn unbind(self) -> LineStyleGeometryModifierPy {
+     LineStyleGeometryModifierPy(self.0.unbind())
+  }
 }
 pub trait IsLineStyleGeometryModifier<'py>: IsLineStyleModifier<'py> {
     fn get_name(&self) -> PyResult<String> {

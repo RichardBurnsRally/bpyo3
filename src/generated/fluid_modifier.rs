@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FluidModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FluidModifierPy(pub Py<PyAny>);
+impl Clone for FluidModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FluidModifier<'py> {
     const PYTHON_TYPE: &'static str = "FluidModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FluidModifier<'py> {
 }
 impl<'py> IsModifier<'py> for FluidModifier<'py> {}
 impl<'py> FluidModifier<'py> {
+  pub fn unbind(self) -> FluidModifierPy {
+     FluidModifierPy(self.0.unbind())
+  }
     pub fn get_domain_settings(&self) -> PyResult<FluidDomainSettings<'py>> {
         let x = self.bound().getattr("domain_settings")?;
         x.extract()

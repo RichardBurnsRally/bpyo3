@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputColor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeInputColorPy(pub Py<PyAny>);
+impl Clone for FunctionNodeInputColorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeInputColor<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeInputColor<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputColor<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputColor<'py> {}
 impl<'py> FunctionNodeInputColor<'py> {
+  pub fn unbind(self) -> FunctionNodeInputColorPy {
+     FunctionNodeInputColorPy(self.0.unbind())
+  }
     pub fn get_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("value")?;
         x.extract()

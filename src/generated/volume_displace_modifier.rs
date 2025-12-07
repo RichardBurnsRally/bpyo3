@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct VolumeDisplaceModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VolumeDisplaceModifierPy(pub Py<PyAny>);
+impl Clone for VolumeDisplaceModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VolumeDisplaceModifier<'py> {
     const PYTHON_TYPE: &'static str = "VolumeDisplaceModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for VolumeDisplaceModifier<'py> {
 }
 impl<'py> IsModifier<'py> for VolumeDisplaceModifier<'py> {}
 impl<'py> VolumeDisplaceModifier<'py> {
+  pub fn unbind(self) -> VolumeDisplaceModifierPy {
+     VolumeDisplaceModifierPy(self.0.unbind())
+  }
     pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()

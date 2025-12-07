@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct wmTools<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct wmToolsPy(pub Py<PyAny>);
+impl Clone for wmToolsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for wmTools<'py> {
     const PYTHON_TYPE: &'static str = "wmTools";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for wmTools<'py> {
     }
 }
 impl<'py> wmTools<'py> {
+  pub fn unbind(self) -> wmToolsPy {
+     wmToolsPy(self.0.unbind())
+  }
     pub fn from_space_view3d_mode(
         &self,
         mode: ContextModeItems,

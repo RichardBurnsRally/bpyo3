@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FModifierNoise<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FModifierNoisePy(pub Py<PyAny>);
+impl Clone for FModifierNoisePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierNoise<'py> {
     const PYTHON_TYPE: &'static str = "FModifierNoise";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FModifierNoise<'py> {
 }
 impl<'py> IsFModifier<'py> for FModifierNoise<'py> {}
 impl<'py> FModifierNoise<'py> {
+  pub fn unbind(self) -> FModifierNoisePy {
+     FModifierNoisePy(self.0.unbind())
+  }
     pub fn get_blend_type(&self) -> PyResult<FModifierNoiseBlendType> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()

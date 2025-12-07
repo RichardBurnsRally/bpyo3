@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TriangulateModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TriangulateModifierPy(pub Py<PyAny>);
+impl Clone for TriangulateModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TriangulateModifier<'py> {
     const PYTHON_TYPE: &'static str = "TriangulateModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for TriangulateModifier<'py> {
 }
 impl<'py> IsModifier<'py> for TriangulateModifier<'py> {}
 impl<'py> TriangulateModifier<'py> {
+  pub fn unbind(self) -> TriangulateModifierPy {
+     TriangulateModifierPy(self.0.unbind())
+  }
     pub fn get_quad_method(&self) -> PyResult<ModifierTriangulateQuadMethodItems> {
         let x = self.bound().getattr("quad_method")?;
         x.extract()

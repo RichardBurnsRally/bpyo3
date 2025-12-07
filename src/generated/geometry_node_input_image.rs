@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputImage<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeInputImagePy(pub Py<PyAny>);
+impl Clone for GeometryNodeInputImagePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputImage<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputImage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeInputImage<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputImage<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputImage<'py> {}
 impl<'py> GeometryNodeInputImage<'py> {
+  pub fn unbind(self) -> GeometryNodeInputImagePy {
+     GeometryNodeInputImagePy(self.0.unbind())
+  }
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()

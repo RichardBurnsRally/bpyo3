@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetMeshNormal<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSetMeshNormalPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSetMeshNormalPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSetMeshNormal<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetMeshNormal";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> GeometryNodeSetMeshNormal<'py> {
+  pub fn unbind(self) -> GeometryNodeSetMeshNormalPy {
+     GeometryNodeSetMeshNormalPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeSetMeshNormalMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

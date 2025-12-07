@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CyclesView3DShadingSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesView3DShadingSettingsPy(pub Py<PyAny>);
+impl Clone for CyclesView3DShadingSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesView3DShadingSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesView3DShadingSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CyclesView3DShadingSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for CyclesView3DShadingSettings<'py> {}
 impl<'py> CyclesView3DShadingSettings<'py> {
+  pub fn unbind(self) -> CyclesView3DShadingSettingsPy {
+     CyclesView3DShadingSettingsPy(self.0.unbind())
+  }
     pub fn get_render_pass(&self) -> PyResult<CyclesView3DShadingSettingsRenderPass> {
         let x = self.bound().getattr("render_pass")?;
         x.extract()

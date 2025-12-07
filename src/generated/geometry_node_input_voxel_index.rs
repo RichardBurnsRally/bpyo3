@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputVoxelIndex<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeInputVoxelIndexPy(pub Py<PyAny>);
+impl Clone for GeometryNodeInputVoxelIndexPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputVoxelIndex<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputVoxelIndex";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeInputVoxelIndex<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputVoxelIndex<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputVoxelIndex<'py> {}
 impl<'py> GeometryNodeInputVoxelIndex<'py> {
+  pub fn unbind(self) -> GeometryNodeInputVoxelIndexPy {
+     GeometryNodeInputVoxelIndexPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputVoxelIndexOutputNodeSocketInt {

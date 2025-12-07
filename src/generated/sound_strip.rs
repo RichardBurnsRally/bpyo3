@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SoundStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SoundStripPy(pub Py<PyAny>);
+impl Clone for SoundStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SoundStrip<'py> {
     const PYTHON_TYPE: &'static str = "SoundStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SoundStrip<'py> {
 }
 impl<'py> IsStrip<'py> for SoundStrip<'py> {}
 impl<'py> SoundStrip<'py> {
+  pub fn unbind(self) -> SoundStripPy {
+     SoundStripPy(self.0.unbind())
+  }
     pub fn get_sound(&self) -> PyResult<Option<Sound<'py>>> {
         let x = self.bound().getattr("sound")?;
         x.extract()

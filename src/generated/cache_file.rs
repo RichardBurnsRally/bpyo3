@@ -136,6 +136,13 @@ impl BpyPropCollectionTarget for SetCacheFileTarget {
 
 #[derive(Clone, Debug)]
 pub struct CacheFile<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CacheFilePy(pub Py<PyAny>);
+impl Clone for CacheFilePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CacheFile<'py> {
     const PYTHON_TYPE: &'static str = "CacheFile";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -169,6 +176,9 @@ impl<'py> IntoPyObject<'py> for CacheFile<'py> {
 }
 impl<'py> IsID<'py> for CacheFile<'py> {}
 impl<'py> CacheFile<'py> {
+  pub fn unbind(self) -> CacheFilePy {
+     CacheFilePy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketBundle<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfaceSocketBundlePy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfaceSocketBundlePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketBundle<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketBundle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketBundle<'py> {
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketBundle<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketBundle<'py> {}
 impl<'py> NodeTreeInterfaceSocketBundle<'py> {
+  pub fn unbind(self) -> NodeTreeInterfaceSocketBundlePy {
+     NodeTreeInterfaceSocketBundlePy(self.0.unbind())
+  }
     pub fn draw(
         &self,
         context: &Context<'py>,

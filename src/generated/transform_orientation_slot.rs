@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetTransformOrientationSlotTarget {
 
 #[derive(Clone, Debug)]
 pub struct TransformOrientationSlot<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TransformOrientationSlotPy(pub Py<PyAny>);
+impl Clone for TransformOrientationSlotPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TransformOrientationSlot<'py> {
     const PYTHON_TYPE: &'static str = "TransformOrientationSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for TransformOrientationSlot<'py> {
     }
 }
 impl<'py> TransformOrientationSlot<'py> {
+  pub fn unbind(self) -> TransformOrientationSlotPy {
+     TransformOrientationSlotPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<TransformOrientationItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

@@ -159,6 +159,13 @@ impl BpyPropCollectionTarget for SetFCurveTarget {
 
 #[derive(Clone, Debug)]
 pub struct FCurve<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FCurvePy(pub Py<PyAny>);
+impl Clone for FCurvePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FCurve<'py> {
     const PYTHON_TYPE: &'static str = "FCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -191,6 +198,9 @@ impl<'py> IntoPyObject<'py> for FCurve<'py> {
     }
 }
 impl<'py> FCurve<'py> {
+  pub fn unbind(self) -> FCurvePy {
+     FCurvePy(self.0.unbind())
+  }
     pub fn get_extrapolation(&self) -> PyResult<FCurveExtrapolation> {
         let x = self.bound().getattr("extrapolation")?;
         x.extract()

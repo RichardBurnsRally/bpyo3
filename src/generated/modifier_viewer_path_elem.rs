@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ModifierViewerPathElem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ModifierViewerPathElemPy(pub Py<PyAny>);
+impl Clone for ModifierViewerPathElemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ModifierViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "ModifierViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ModifierViewerPathElem<'py> {
 }
 impl<'py> IsViewerPathElem<'py> for ModifierViewerPathElem<'py> {}
 impl<'py> ModifierViewerPathElem<'py> {
+  pub fn unbind(self) -> ModifierViewerPathElemPy {
+     ModifierViewerPathElemPy(self.0.unbind())
+  }
     pub fn get_modifier_uid(&self) -> PyResult<i64> {
         let x = self.bound().getattr("modifier_uid")?;
         x.extract()

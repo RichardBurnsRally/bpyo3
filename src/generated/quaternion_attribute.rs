@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct QuaternionAttribute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct QuaternionAttributePy(pub Py<PyAny>);
+impl Clone for QuaternionAttributePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for QuaternionAttribute<'py> {
     const PYTHON_TYPE: &'static str = "QuaternionAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for QuaternionAttribute<'py> {
 }
 impl<'py> IsAttribute<'py> for QuaternionAttribute<'py> {}
 impl<'py> QuaternionAttribute<'py> {
+  pub fn unbind(self) -> QuaternionAttributePy {
+     QuaternionAttributePy(self.0.unbind())
+  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, QuaternionAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

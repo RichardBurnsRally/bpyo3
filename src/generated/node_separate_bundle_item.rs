@@ -57,6 +57,13 @@ impl BpyPropCollectionTarget for SetNodeSeparateBundleItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeSeparateBundleItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSeparateBundleItemPy(pub Py<PyAny>);
+impl Clone for NodeSeparateBundleItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSeparateBundleItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeSeparateBundleItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -89,6 +96,9 @@ impl<'py> IntoPyObject<'py> for NodeSeparateBundleItem<'py> {
     }
 }
 impl<'py> NodeSeparateBundleItem<'py> {
+  pub fn unbind(self) -> NodeSeparateBundleItemPy {
+     NodeSeparateBundleItemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

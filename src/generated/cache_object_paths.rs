@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CacheObjectPaths<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CacheObjectPathsPy(pub Py<PyAny>);
+impl Clone for CacheObjectPathsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CacheObjectPaths<'py> {
     const PYTHON_TYPE: &'static str = "CacheObjectPaths";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for CacheObjectPaths<'py> {
     }
 }
 impl<'py> CacheObjectPaths<'py> {
+  pub fn unbind(self) -> CacheObjectPathsPy {
+     CacheObjectPathsPy(self.0.unbind())
+  }
 }
 impl<'py> IsBpyPropCollection<'py> for CacheObjectPaths<'py> {
     type Item = CacheObjectPath<'py>;

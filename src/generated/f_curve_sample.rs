@@ -82,6 +82,13 @@ impl BpyPropCollectionTarget for SetFCurveSampleTarget {
 
 #[derive(Clone, Debug)]
 pub struct FCurveSample<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FCurveSamplePy(pub Py<PyAny>);
+impl Clone for FCurveSamplePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FCurveSample<'py> {
     const PYTHON_TYPE: &'static str = "FCurveSample";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -114,6 +121,9 @@ impl<'py> IntoPyObject<'py> for FCurveSample<'py> {
     }
 }
 impl<'py> FCurveSample<'py> {
+  pub fn unbind(self) -> FCurveSamplePy {
+     FCurveSamplePy(self.0.unbind())
+  }
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()

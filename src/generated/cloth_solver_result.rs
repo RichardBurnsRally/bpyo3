@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ClothSolverResult<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ClothSolverResultPy(pub Py<PyAny>);
+impl Clone for ClothSolverResultPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ClothSolverResult<'py> {
     const PYTHON_TYPE: &'static str = "ClothSolverResult";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ClothSolverResult<'py> {
     }
 }
 impl<'py> ClothSolverResult<'py> {
+  pub fn unbind(self) -> ClothSolverResultPy {
+     ClothSolverResultPy(self.0.unbind())
+  }
     pub fn get_status(&self) -> PyResult<HashSet<ClothSolverResultStatus>> {
         let x = self.bound().getattr("status")?;
         x.extract()

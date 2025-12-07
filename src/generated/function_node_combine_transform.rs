@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeCombineTransform<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeCombineTransformPy(pub Py<PyAny>);
+impl Clone for FunctionNodeCombineTransformPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeCombineTransform<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeCombineTransform";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeCombineTransform<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeCombineTransform<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeCombineTransform<'py> {}
 impl<'py> FunctionNodeCombineTransform<'py> {
+  pub fn unbind(self) -> FunctionNodeCombineTransformPy {
+     FunctionNodeCombineTransformPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeCombineTransformInputNodeSocketVectorTranslation {

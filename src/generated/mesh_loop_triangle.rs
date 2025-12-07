@@ -116,6 +116,13 @@ impl BpyPropCollectionTarget for SetMeshLoopTriangleTarget {
 
 #[derive(Clone, Debug)]
 pub struct MeshLoopTriangle<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshLoopTrianglePy(pub Py<PyAny>);
+impl Clone for MeshLoopTrianglePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshLoopTriangle<'py> {
     const PYTHON_TYPE: &'static str = "MeshLoopTriangle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -148,6 +155,9 @@ impl<'py> IntoPyObject<'py> for MeshLoopTriangle<'py> {
     }
 }
 impl<'py> MeshLoopTriangle<'py> {
+  pub fn unbind(self) -> MeshLoopTrianglePy {
+     MeshLoopTrianglePy(self.0.unbind())
+  }
     pub fn get_vertices(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("vertices")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeOutliner<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeOutlinerPy(pub Py<PyAny>);
+impl Clone for ThemeOutlinerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeOutliner<'py> {
     const PYTHON_TYPE: &'static str = "ThemeOutliner";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeOutliner<'py> {
     }
 }
 impl<'py> ThemeOutliner<'py> {
+  pub fn unbind(self) -> ThemeOutlinerPy {
+     ThemeOutlinerPy(self.0.unbind())
+  }
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()

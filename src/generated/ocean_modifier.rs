@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct OceanModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct OceanModifierPy(pub Py<PyAny>);
+impl Clone for OceanModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for OceanModifier<'py> {
     const PYTHON_TYPE: &'static str = "OceanModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for OceanModifier<'py> {
 }
 impl<'py> IsModifier<'py> for OceanModifier<'py> {}
 impl<'py> OceanModifier<'py> {
+  pub fn unbind(self) -> OceanModifierPy {
+     OceanModifierPy(self.0.unbind())
+  }
     pub fn get_geometry_mode(&self) -> PyResult<OceanModifierGeometryMode> {
         let x = self.bound().getattr("geometry_mode")?;
         x.extract()

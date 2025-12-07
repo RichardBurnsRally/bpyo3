@@ -244,6 +244,13 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilLayer<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilLayerPy(pub Py<PyAny>);
+impl Clone for GreasePencilLayerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilLayer<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -277,6 +284,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilLayer<'py> {
 }
 impl<'py> IsGreasePencilTreeNode<'py> for GreasePencilLayer<'py> {}
 impl<'py> GreasePencilLayer<'py> {
+  pub fn unbind(self) -> GreasePencilLayerPy {
+     GreasePencilLayerPy(self.0.unbind())
+  }
     pub fn get_frames(&self) -> PyResult<GreasePencilFrames<'py>> {
         let x = self.bound().getattr("frames")?;
         x.extract()

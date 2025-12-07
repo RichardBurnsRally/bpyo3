@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ParticleSystems<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ParticleSystemsPy(pub Py<PyAny>);
+impl Clone for ParticleSystemsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleSystems<'py> {
     const PYTHON_TYPE: &'static str = "ParticleSystems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ParticleSystems<'py> {
     }
 }
 impl<'py> ParticleSystems<'py> {
+  pub fn unbind(self) -> ParticleSystemsPy {
+     ParticleSystemsPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<ParticleSystem<'py>> {
         let x = self.bound().getattr("active")?;
         x.extract()

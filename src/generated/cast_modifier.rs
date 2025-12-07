@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CastModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CastModifierPy(pub Py<PyAny>);
+impl Clone for CastModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CastModifier<'py> {
     const PYTHON_TYPE: &'static str = "CastModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CastModifier<'py> {
 }
 impl<'py> IsModifier<'py> for CastModifier<'py> {}
 impl<'py> CastModifier<'py> {
+  pub fn unbind(self) -> CastModifierPy {
+     CastModifierPy(self.0.unbind())
+  }
     pub fn get_cast_type(&self) -> PyResult<CastModifierCastType> {
         let x = self.bound().getattr("cast_type")?;
         x.extract()

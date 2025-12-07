@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LocRotScaleCProp<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LocRotScaleCPropPy(pub Py<PyAny>);
+impl Clone for LocRotScaleCPropPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LocRotScaleCProp<'py> {
     const PYTHON_TYPE: &'static str = "LocRotScaleCProp";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for LocRotScaleCProp<'py> {
 }
 impl<'py> IsKeyingSetInfo<'py> for LocRotScaleCProp<'py> {}
 impl<'py> LocRotScaleCProp<'py> {
+  pub fn unbind(self) -> LocRotScaleCPropPy {
+     LocRotScaleCPropPy(self.0.unbind())
+  }
 }

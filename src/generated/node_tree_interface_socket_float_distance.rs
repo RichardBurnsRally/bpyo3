@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatDistance<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfaceSocketFloatDistancePy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfaceSocketFloatDistancePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketFloatDistance<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatDistance";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketFloatDistance<'py> {
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketFloatDistance<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketFloatDistance<'py> {}
 impl<'py> NodeTreeInterfaceSocketFloatDistance<'py> {
+  pub fn unbind(self) -> NodeTreeInterfaceSocketFloatDistancePy {
+     NodeTreeInterfaceSocketFloatDistancePy(self.0.unbind())
+  }
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;
         x.extract()

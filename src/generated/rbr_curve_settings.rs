@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRCurveSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRCurveSettingsPy(pub Py<PyAny>);
+impl Clone for RBRCurveSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRCurveSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRCurveSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRCurveSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRCurveSettings<'py> {}
 impl<'py> RBRCurveSettings<'py> {
+  pub fn unbind(self) -> RBRCurveSettingsPy {
+     RBRCurveSettingsPy(self.0.unbind())
+  }
     pub fn get_curve_type(&self) -> PyResult<RBRCurveSettingsCurveType> {
         let x = self.bound().getattr("curve_type")?;
         x.extract()

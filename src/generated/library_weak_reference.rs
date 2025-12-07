@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LibraryWeakReference<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LibraryWeakReferencePy(pub Py<PyAny>);
+impl Clone for LibraryWeakReferencePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LibraryWeakReference<'py> {
     const PYTHON_TYPE: &'static str = "LibraryWeakReference";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for LibraryWeakReference<'py> {
     }
 }
 impl<'py> LibraryWeakReference<'py> {
+  pub fn unbind(self) -> LibraryWeakReferencePy {
+     LibraryWeakReferencePy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

@@ -143,6 +143,13 @@ impl BpyPropCollectionTarget for SetArmatureTarget {
 
 #[derive(Clone, Debug)]
 pub struct Armature<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ArmaturePy(pub Py<PyAny>);
+impl Clone for ArmaturePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Armature<'py> {
     const PYTHON_TYPE: &'static str = "Armature";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -176,6 +183,9 @@ impl<'py> IntoPyObject<'py> for Armature<'py> {
 }
 impl<'py> IsID<'py> for Armature<'py> {}
 impl<'py> Armature<'py> {
+  pub fn unbind(self) -> ArmaturePy {
+     ArmaturePy(self.0.unbind())
+  }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()

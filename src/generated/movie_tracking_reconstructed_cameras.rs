@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MovieTrackingReconstructedCameras<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieTrackingReconstructedCamerasPy(pub Py<PyAny>);
+impl Clone for MovieTrackingReconstructedCamerasPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingReconstructedCameras<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingReconstructedCameras";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MovieTrackingReconstructedCameras<'py> {
     }
 }
 impl<'py> MovieTrackingReconstructedCameras<'py> {
+  pub fn unbind(self) -> MovieTrackingReconstructedCamerasPy {
+     MovieTrackingReconstructedCamerasPy(self.0.unbind())
+  }
     pub fn find_frame(
         &self,
         frame: Option<i64>,

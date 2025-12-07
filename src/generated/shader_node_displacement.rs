@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeDisplacement<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeDisplacementPy(pub Py<PyAny>);
+impl Clone for ShaderNodeDisplacementPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeDisplacement<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeDisplacement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeDisplacement<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeDisplacement<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeDisplacement<'py> {}
 impl<'py> ShaderNodeDisplacement<'py> {
+  pub fn unbind(self) -> ShaderNodeDisplacementPy {
+     ShaderNodeDisplacementPy(self.0.unbind())
+  }
     pub fn get_space(&self) -> PyResult<ShaderNodeDisplacementSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()

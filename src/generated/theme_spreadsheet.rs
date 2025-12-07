@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeSpreadsheet<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeSpreadsheetPy(pub Py<PyAny>);
+impl Clone for ThemeSpreadsheetPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeSpreadsheet<'py> {
     const PYTHON_TYPE: &'static str = "ThemeSpreadsheet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeSpreadsheet<'py> {
     }
 }
 impl<'py> ThemeSpreadsheet<'py> {
+  pub fn unbind(self) -> ThemeSpreadsheetPy {
+     ThemeSpreadsheetPy(self.0.unbind())
+  }
     pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("row_alternate")?;
         x.extract()

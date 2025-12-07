@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveArc<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeCurveArcPy(pub Py<PyAny>);
+impl Clone for GeometryNodeCurveArcPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCurveArc<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveArc";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> GeometryNodeCurveArc<'py> {
+  pub fn unbind(self) -> GeometryNodeCurveArcPy {
+     GeometryNodeCurveArcPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurveArcMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

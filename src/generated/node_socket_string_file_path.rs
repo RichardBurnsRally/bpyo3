@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketStringFilePath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketStringFilePathPy(pub Py<PyAny>);
+impl Clone for NodeSocketStringFilePathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketStringFilePath<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketStringFilePath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeSocketStringFilePath<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketStringFilePath<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketStringFilePath<'py> {}
 impl<'py> NodeSocketStringFilePath<'py> {
+  pub fn unbind(self) -> NodeSocketStringFilePathPy {
+     NodeSocketStringFilePathPy(self.0.unbind())
+  }
     pub fn get_default_value(&self) -> PyResult<String> {
         let x = self.bound().getattr("default_value")?;
         x.extract()

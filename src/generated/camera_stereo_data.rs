@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CameraStereoData<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CameraStereoDataPy(pub Py<PyAny>);
+impl Clone for CameraStereoDataPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CameraStereoData<'py> {
     const PYTHON_TYPE: &'static str = "CameraStereoData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for CameraStereoData<'py> {
     }
 }
 impl<'py> CameraStereoData<'py> {
+  pub fn unbind(self) -> CameraStereoDataPy {
+     CameraStereoDataPy(self.0.unbind())
+  }
     pub fn get_convergence_mode(&self) -> PyResult<CameraStereoDataConvergenceMode> {
         let x = self.bound().getattr("convergence_mode")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MeshCacheModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshCacheModifierPy(pub Py<PyAny>);
+impl Clone for MeshCacheModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshCacheModifier<'py> {
     const PYTHON_TYPE: &'static str = "MeshCacheModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for MeshCacheModifier<'py> {
 }
 impl<'py> IsModifier<'py> for MeshCacheModifier<'py> {}
 impl<'py> MeshCacheModifier<'py> {
+  pub fn unbind(self) -> MeshCacheModifierPy {
+     MeshCacheModifierPy(self.0.unbind())
+  }
     pub fn get_cache_format(&self) -> PyResult<MeshCacheModifierCacheFormat> {
         let x = self.bound().getattr("cache_format")?;
         x.extract()

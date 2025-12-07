@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BrushTextureSlot<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BrushTextureSlotPy(pub Py<PyAny>);
+impl Clone for BrushTextureSlotPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BrushTextureSlot<'py> {
     const PYTHON_TYPE: &'static str = "BrushTextureSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for BrushTextureSlot<'py> {
 }
 impl<'py> IsTextureSlot<'py> for BrushTextureSlot<'py> {}
 impl<'py> BrushTextureSlot<'py> {
+  pub fn unbind(self) -> BrushTextureSlotPy {
+     BrushTextureSlotPy(self.0.unbind())
+  }
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()

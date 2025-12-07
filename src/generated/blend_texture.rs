@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BlendTexture<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BlendTexturePy(pub Py<PyAny>);
+impl Clone for BlendTexturePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BlendTexture<'py> {
     const PYTHON_TYPE: &'static str = "BlendTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for BlendTexture<'py> {
 impl<'py> IsTexture<'py> for BlendTexture<'py> {}
 impl<'py> IsID<'py> for BlendTexture<'py> {}
 impl<'py> BlendTexture<'py> {
+  pub fn unbind(self) -> BlendTexturePy {
+     BlendTexturePy(self.0.unbind())
+  }
     pub fn get_progression(&self) -> PyResult<BlendTextureProgression> {
         let x = self.bound().getattr("progression")?;
         x.extract()

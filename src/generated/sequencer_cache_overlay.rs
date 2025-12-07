@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SequencerCacheOverlay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SequencerCacheOverlayPy(pub Py<PyAny>);
+impl Clone for SequencerCacheOverlayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerCacheOverlay<'py> {
     const PYTHON_TYPE: &'static str = "SequencerCacheOverlay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SequencerCacheOverlay<'py> {
     }
 }
 impl<'py> SequencerCacheOverlay<'py> {
+  pub fn unbind(self) -> SequencerCacheOverlayPy {
+     SequencerCacheOverlayPy(self.0.unbind())
+  }
     pub fn get_show_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache")?;
         x.extract()

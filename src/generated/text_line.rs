@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetTextLineTarget {
 
 #[derive(Clone, Debug)]
 pub struct TextLine<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextLinePy(pub Py<PyAny>);
+impl Clone for TextLinePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextLine<'py> {
     const PYTHON_TYPE: &'static str = "TextLine";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for TextLine<'py> {
     }
 }
 impl<'py> TextLine<'py> {
+  pub fn unbind(self) -> TextLinePy {
+     TextLinePy(self.0.unbind())
+  }
     pub fn get_body(&self) -> PyResult<String> {
         let x = self.bound().getattr("body")?;
         x.extract()

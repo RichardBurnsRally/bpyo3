@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BakeSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BakeSettingsPy(pub Py<PyAny>);
+impl Clone for BakeSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BakeSettings<'py> {
     const PYTHON_TYPE: &'static str = "BakeSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BakeSettings<'py> {
     }
 }
 impl<'py> BakeSettings<'py> {
+  pub fn unbind(self) -> BakeSettingsPy {
+     BakeSettingsPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<BakeSettingsType> {
         let x = self.bound().getattr("type")?;
         x.extract()

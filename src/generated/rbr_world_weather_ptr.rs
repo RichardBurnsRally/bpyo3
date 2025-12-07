@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetRBRWorldWeatherPtrTarget {
 
 #[derive(Clone, Debug)]
 pub struct RBRWorldWeatherPtr<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRWorldWeatherPtrPy(pub Py<PyAny>);
+impl Clone for RBRWorldWeatherPtrPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRWorldWeatherPtr<'py> {
     const PYTHON_TYPE: &'static str = "RBRWorldWeatherPtr";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -79,6 +86,9 @@ impl<'py> IntoPyObject<'py> for RBRWorldWeatherPtr<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRWorldWeatherPtr<'py> {}
 impl<'py> RBRWorldWeatherPtr<'py> {
+  pub fn unbind(self) -> RBRWorldWeatherPtrPy {
+     RBRWorldWeatherPtrPy(self.0.unbind())
+  }
     pub fn get_world(&self) -> PyResult<Option<World<'py>>> {
         let x = self.bound().getattr("world")?;
         x.extract()

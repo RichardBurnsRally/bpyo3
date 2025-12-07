@@ -56,6 +56,13 @@ impl BpyPropCollectionTarget for SetOperatorTarget {
 
 #[derive(Clone, Debug)]
 pub struct Operator<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct OperatorPy(pub Py<PyAny>);
+impl Clone for OperatorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Operator<'py> {
     const PYTHON_TYPE: &'static str = "Operator";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -88,6 +95,9 @@ impl<'py> IntoPyObject<'py> for Operator<'py> {
     }
 }
 impl<'py> Operator<'py> {
+  pub fn unbind(self) -> OperatorPy {
+     OperatorPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

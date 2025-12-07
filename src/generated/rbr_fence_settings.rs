@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRFenceSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRFenceSettingsPy(pub Py<PyAny>);
+impl Clone for RBRFenceSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRFenceSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRFenceSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRFenceSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRFenceSettings<'py> {}
 impl<'py> RBRFenceSettings<'py> {
+  pub fn unbind(self) -> RBRFenceSettingsPy {
+     RBRFenceSettingsPy(self.0.unbind())
+  }
     pub fn get_fence_kind(&self) -> PyResult<RBRFenceSettingsFenceKind> {
         let x = self.bound().getattr("fence_kind")?;
         x.extract()

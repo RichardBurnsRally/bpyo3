@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SceneHydra<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SceneHydraPy(pub Py<PyAny>);
+impl Clone for SceneHydraPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SceneHydra<'py> {
     const PYTHON_TYPE: &'static str = "SceneHydra";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SceneHydra<'py> {
     }
 }
 impl<'py> SceneHydra<'py> {
+  pub fn unbind(self) -> SceneHydraPy {
+     SceneHydraPy(self.0.unbind())
+  }
     pub fn get_export_method(&self) -> PyResult<SceneHydraExportMethod> {
         let x = self.bound().getattr("export_method")?;
         x.extract()

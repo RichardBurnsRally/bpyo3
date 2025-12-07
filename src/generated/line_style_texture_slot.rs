@@ -108,6 +108,13 @@ impl BpyPropCollectionTarget for SetLineStyleTextureSlotTarget {
 
 #[derive(Clone, Debug)]
 pub struct LineStyleTextureSlot<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleTextureSlotPy(pub Py<PyAny>);
+impl Clone for LineStyleTextureSlotPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleTextureSlot<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleTextureSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -141,6 +148,9 @@ impl<'py> IntoPyObject<'py> for LineStyleTextureSlot<'py> {
 }
 impl<'py> IsTextureSlot<'py> for LineStyleTextureSlot<'py> {}
 impl<'py> LineStyleTextureSlot<'py> {
+  pub fn unbind(self) -> LineStyleTextureSlotPy {
+     LineStyleTextureSlotPy(self.0.unbind())
+  }
     pub fn get_mapping_x(&self) -> PyResult<LineStyleTextureSlotMappingX> {
         let x = self.bound().getattr("mapping_x")?;
         x.extract()

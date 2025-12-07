@@ -70,6 +70,13 @@ impl BpyPropCollectionTarget for SetStripElementTarget {
 
 #[derive(Clone, Debug)]
 pub struct StripElement<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StripElementPy(pub Py<PyAny>);
+impl Clone for StripElementPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StripElement<'py> {
     const PYTHON_TYPE: &'static str = "StripElement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -102,6 +109,9 @@ impl<'py> IntoPyObject<'py> for StripElement<'py> {
     }
 }
 impl<'py> StripElement<'py> {
+  pub fn unbind(self) -> StripElementPy {
+     StripElementPy(self.0.unbind())
+  }
     pub fn get_filename(&self) -> PyResult<String> {
         let x = self.bound().getattr("filename")?;
         x.extract()

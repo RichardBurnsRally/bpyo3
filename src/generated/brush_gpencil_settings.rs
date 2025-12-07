@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BrushGpencilSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BrushGpencilSettingsPy(pub Py<PyAny>);
+impl Clone for BrushGpencilSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BrushGpencilSettings<'py> {
     const PYTHON_TYPE: &'static str = "BrushGpencilSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BrushGpencilSettings<'py> {
     }
 }
 impl<'py> BrushGpencilSettings<'py> {
+  pub fn unbind(self) -> BrushGpencilSettingsPy {
+     BrushGpencilSettingsPy(self.0.unbind())
+  }
     pub fn get_pen_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pen_strength")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Location<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LocationPy(pub Py<PyAny>);
+impl Clone for LocationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Location<'py> {
     const PYTHON_TYPE: &'static str = "Location";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for Location<'py> {
 }
 impl<'py> IsKeyingSetInfo<'py> for Location<'py> {}
 impl<'py> Location<'py> {
+  pub fn unbind(self) -> LocationPy {
+     LocationPy(self.0.unbind())
+  }
 }

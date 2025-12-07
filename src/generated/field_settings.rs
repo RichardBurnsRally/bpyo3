@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FieldSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FieldSettingsPy(pub Py<PyAny>);
+impl Clone for FieldSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FieldSettings<'py> {
     const PYTHON_TYPE: &'static str = "FieldSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for FieldSettings<'py> {
     }
 }
 impl<'py> FieldSettings<'py> {
+  pub fn unbind(self) -> FieldSettingsPy {
+     FieldSettingsPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<FieldSettingsType> {
         let x = self.bound().getattr("type")?;
         x.extract()

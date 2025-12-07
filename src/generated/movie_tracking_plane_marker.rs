@@ -96,6 +96,13 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneMarkerTarget {
 
 #[derive(Clone, Debug)]
 pub struct MovieTrackingPlaneMarker<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieTrackingPlaneMarkerPy(pub Py<PyAny>);
+impl Clone for MovieTrackingPlaneMarkerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingPlaneMarker<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingPlaneMarker";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -128,6 +135,9 @@ impl<'py> IntoPyObject<'py> for MovieTrackingPlaneMarker<'py> {
     }
 }
 impl<'py> MovieTrackingPlaneMarker<'py> {
+  pub fn unbind(self) -> MovieTrackingPlaneMarkerPy {
+     MovieTrackingPlaneMarkerPy(self.0.unbind())
+  }
     pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()

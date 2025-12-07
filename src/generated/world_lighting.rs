@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct WorldLighting<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct WorldLightingPy(pub Py<PyAny>);
+impl Clone for WorldLightingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for WorldLighting<'py> {
     const PYTHON_TYPE: &'static str = "WorldLighting";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for WorldLighting<'py> {
     }
 }
 impl<'py> WorldLighting<'py> {
+  pub fn unbind(self) -> WorldLightingPy {
+     WorldLightingPy(self.0.unbind())
+  }
     pub fn get_ao_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ao_factor")?;
         x.extract()

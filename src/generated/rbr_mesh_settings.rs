@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRMeshSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRMeshSettingsPy(pub Py<PyAny>);
+impl Clone for RBRMeshSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRMeshSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRMeshSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRMeshSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRMeshSettings<'py> {}
 impl<'py> RBRMeshSettings<'py> {
+  pub fn unbind(self) -> RBRMeshSettingsPy {
+     RBRMeshSettingsPy(self.0.unbind())
+  }
     pub fn get_mesh_type(&self) -> PyResult<RBRMeshSettingsMeshType> {
         let x = self.bound().getattr("mesh_type")?;
         x.extract()

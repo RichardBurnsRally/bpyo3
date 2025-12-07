@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PreferencesKeymap<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PreferencesKeymapPy(pub Py<PyAny>);
+impl Clone for PreferencesKeymapPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesKeymap<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesKeymap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PreferencesKeymap<'py> {
     }
 }
 impl<'py> PreferencesKeymap<'py> {
+  pub fn unbind(self) -> PreferencesKeymapPy {
+     PreferencesKeymapPy(self.0.unbind())
+  }
     pub fn get_show_ui_keyconfig(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_ui_keyconfig")?;
         x.extract()

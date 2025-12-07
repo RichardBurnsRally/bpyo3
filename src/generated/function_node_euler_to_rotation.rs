@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeEulerToRotation<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeEulerToRotationPy(pub Py<PyAny>);
+impl Clone for FunctionNodeEulerToRotationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeEulerToRotation<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeEulerToRotation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeEulerToRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeEulerToRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeEulerToRotation<'py> {}
 impl<'py> FunctionNodeEulerToRotation<'py> {
+  pub fn unbind(self) -> FunctionNodeEulerToRotationPy {
+     FunctionNodeEulerToRotationPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeEulerToRotationInputNodeSocketVectorEuler {

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeColorBalance<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeColorBalancePy(pub Py<PyAny>);
+impl Clone for CompositorNodeColorBalancePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeColorBalance<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeColorBalance";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeColorBalance<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeColorBalance<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeColorBalance<'py> {}
 impl<'py> CompositorNodeColorBalance<'py> {
+  pub fn unbind(self) -> CompositorNodeColorBalancePy {
+     CompositorNodeColorBalancePy(self.0.unbind())
+  }
     pub fn get_input_whitepoint(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("input_whitepoint")?;
         x.extract()

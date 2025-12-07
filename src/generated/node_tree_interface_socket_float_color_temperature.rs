@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketFloatColorTemperature<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfaceSocketFloatColorTemperaturePy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfaceSocketFloatColorTemperaturePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketFloatColorTemperature<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatColorTemperature";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketFloatColorTemperature<'py
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketFloatColorTemperature<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketFloatColorTemperature<'py> {}
 impl<'py> NodeTreeInterfaceSocketFloatColorTemperature<'py> {
+  pub fn unbind(self) -> NodeTreeInterfaceSocketFloatColorTemperaturePy {
+     NodeTreeInterfaceSocketFloatColorTemperaturePy(self.0.unbind())
+  }
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;
         x.extract()

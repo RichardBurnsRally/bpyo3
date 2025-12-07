@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct UVLoopLayers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UVLoopLayersPy(pub Py<PyAny>);
+impl Clone for UVLoopLayersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UVLoopLayers<'py> {
     const PYTHON_TYPE: &'static str = "UVLoopLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for UVLoopLayers<'py> {
     }
 }
 impl<'py> UVLoopLayers<'py> {
+  pub fn unbind(self) -> UVLoopLayersPy {
+     UVLoopLayersPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<MeshUVLoopLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

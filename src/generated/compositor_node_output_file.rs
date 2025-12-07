@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeOutputFile<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeOutputFilePy(pub Py<PyAny>);
+impl Clone for CompositorNodeOutputFilePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeOutputFile<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeOutputFile";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeOutputFile<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeOutputFile<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeOutputFile<'py> {}
 impl<'py> CompositorNodeOutputFile<'py> {
+  pub fn unbind(self) -> CompositorNodeOutputFilePy {
+     CompositorNodeOutputFilePy(self.0.unbind())
+  }
     pub fn get_file_output_items(&self) -> PyResult<NodeCompositorFileOutputItems<'py>> {
         let x = self.bound().getattr("file_output_items")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SPHFluidSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SPHFluidSettingsPy(pub Py<PyAny>);
+impl Clone for SPHFluidSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SPHFluidSettings<'py> {
     const PYTHON_TYPE: &'static str = "SPHFluidSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SPHFluidSettings<'py> {
     }
 }
 impl<'py> SPHFluidSettings<'py> {
+  pub fn unbind(self) -> SPHFluidSettingsPy {
+     SPHFluidSettingsPy(self.0.unbind())
+  }
     pub fn get_solver(&self) -> PyResult<SPHFluidSettingsSolver> {
         let x = self.bound().getattr("solver")?;
         x.extract()

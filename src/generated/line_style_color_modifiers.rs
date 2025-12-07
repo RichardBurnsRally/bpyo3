@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleColorModifiers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleColorModifiersPy(pub Py<PyAny>);
+impl Clone for LineStyleColorModifiersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifiers<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifiers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for LineStyleColorModifiers<'py> {
     }
 }
 impl<'py> LineStyleColorModifiers<'py> {
+  pub fn unbind(self) -> LineStyleColorModifiersPy {
+     LineStyleColorModifiersPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         name: &str,

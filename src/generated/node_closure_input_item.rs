@@ -57,6 +57,13 @@ impl BpyPropCollectionTarget for SetNodeClosureInputItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeClosureInputItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeClosureInputItemPy(pub Py<PyAny>);
+impl Clone for NodeClosureInputItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeClosureInputItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeClosureInputItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -89,6 +96,9 @@ impl<'py> IntoPyObject<'py> for NodeClosureInputItem<'py> {
     }
 }
 impl<'py> NodeClosureInputItem<'py> {
+  pub fn unbind(self) -> NodeClosureInputItemPy {
+     NodeClosureInputItemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

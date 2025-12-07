@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TextureNodeMixRGB<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextureNodeMixRGBPy(pub Py<PyAny>);
+impl Clone for TextureNodeMixRGBPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeMixRGB<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeMixRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsTextureNode<'py> for TextureNodeMixRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeMixRGB<'py> {}
 impl<'py> IsNode<'py> for TextureNodeMixRGB<'py> {}
 impl<'py> TextureNodeMixRGB<'py> {
+  pub fn unbind(self) -> TextureNodeMixRGBPy {
+     TextureNodeMixRGBPy(self.0.unbind())
+  }
     pub fn get_blend_type(&self) -> PyResult<RampBlendItems> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()

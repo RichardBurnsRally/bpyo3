@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ScriptDirectoryCollection<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ScriptDirectoryCollectionPy(pub Py<PyAny>);
+impl Clone for ScriptDirectoryCollectionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ScriptDirectoryCollection<'py> {
     const PYTHON_TYPE: &'static str = "ScriptDirectoryCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ScriptDirectoryCollection<'py> {
     }
 }
 impl<'py> ScriptDirectoryCollection<'py> {
+  pub fn unbind(self) -> ScriptDirectoryCollectionPy {
+     ScriptDirectoryCollectionPy(self.0.unbind())
+  }
 }
 impl<'py> IsBpyPropCollection<'py> for ScriptDirectoryCollection<'py> {
     type Item = ScriptDirectory<'py>;

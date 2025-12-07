@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LockedTrackConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LockedTrackConstraintPy(pub Py<PyAny>);
+impl Clone for LockedTrackConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LockedTrackConstraint<'py> {
     const PYTHON_TYPE: &'static str = "LockedTrackConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for LockedTrackConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for LockedTrackConstraint<'py> {}
 impl<'py> LockedTrackConstraint<'py> {
+  pub fn unbind(self) -> LockedTrackConstraintPy {
+     LockedTrackConstraintPy(self.0.unbind())
+  }
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()

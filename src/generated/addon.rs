@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetAddonTarget {
 
 #[derive(Clone, Debug)]
 pub struct Addon<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AddonPy(pub Py<PyAny>);
+impl Clone for AddonPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Addon<'py> {
     const PYTHON_TYPE: &'static str = "Addon";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for Addon<'py> {
     }
 }
 impl<'py> Addon<'py> {
+  pub fn unbind(self) -> AddonPy {
+     AddonPy(self.0.unbind())
+  }
     pub fn get_module(&self) -> PyResult<String> {
         let x = self.bound().getattr("module")?;
         x.extract()

@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetNodesModifierPanelTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodesModifierPanel<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodesModifierPanelPy(pub Py<PyAny>);
+impl Clone for NodesModifierPanelPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierPanel<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierPanel";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for NodesModifierPanel<'py> {
     }
 }
 impl<'py> NodesModifierPanel<'py> {
+  pub fn unbind(self) -> NodesModifierPanelPy {
+     NodesModifierPanelPy(self.0.unbind())
+  }
     pub fn get_is_open(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_open")?;
         x.extract()

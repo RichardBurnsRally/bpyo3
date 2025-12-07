@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RigidBodyConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RigidBodyConstraintPy(pub Py<PyAny>);
+impl Clone for RigidBodyConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RigidBodyConstraint<'py> {
     const PYTHON_TYPE: &'static str = "RigidBodyConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for RigidBodyConstraint<'py> {
     }
 }
 impl<'py> RigidBodyConstraint<'py> {
+  pub fn unbind(self) -> RigidBodyConstraintPy {
+     RigidBodyConstraintPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<RigidbodyConstraintTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

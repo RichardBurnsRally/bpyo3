@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct IDPropertyWrapPtr<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct IDPropertyWrapPtrPy(pub Py<PyAny>);
+impl Clone for IDPropertyWrapPtrPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for IDPropertyWrapPtr<'py> {
     const PYTHON_TYPE: &'static str = "IDPropertyWrapPtr";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for IDPropertyWrapPtr<'py> {
     }
 }
 impl<'py> IDPropertyWrapPtr<'py> {
+  pub fn unbind(self) -> IDPropertyWrapPtrPy {
+     IDPropertyWrapPtrPy(self.0.unbind())
+  }
     pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,

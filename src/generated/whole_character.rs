@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct WholeCharacter<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct WholeCharacterPy(pub Py<PyAny>);
+impl Clone for WholeCharacterPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for WholeCharacter<'py> {
     const PYTHON_TYPE: &'static str = "WholeCharacter";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for WholeCharacter<'py> {
 }
 impl<'py> IsKeyingSetInfo<'py> for WholeCharacter<'py> {}
 impl<'py> WholeCharacter<'py> {
+  pub fn unbind(self) -> WholeCharacterPy {
+     WholeCharacterPy(self.0.unbind())
+  }
 }

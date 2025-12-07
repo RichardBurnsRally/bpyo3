@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FModifierCycles<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FModifierCyclesPy(pub Py<PyAny>);
+impl Clone for FModifierCyclesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierCycles<'py> {
     const PYTHON_TYPE: &'static str = "FModifierCycles";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FModifierCycles<'py> {
 }
 impl<'py> IsFModifier<'py> for FModifierCycles<'py> {}
 impl<'py> FModifierCycles<'py> {
+  pub fn unbind(self) -> FModifierCyclesPy {
+     FModifierCyclesPy(self.0.unbind())
+  }
     pub fn get_mode_before(&self) -> PyResult<FModifierCyclesModeBefore> {
         let x = self.bound().getattr("mode_before")?;
         x.extract()

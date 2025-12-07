@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FollowPathConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FollowPathConstraintPy(pub Py<PyAny>);
+impl Clone for FollowPathConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FollowPathConstraint<'py> {
     const PYTHON_TYPE: &'static str = "FollowPathConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FollowPathConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for FollowPathConstraint<'py> {}
 impl<'py> FollowPathConstraint<'py> {
+  pub fn unbind(self) -> FollowPathConstraintPy {
+     FollowPathConstraintPy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

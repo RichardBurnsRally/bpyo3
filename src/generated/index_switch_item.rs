@@ -56,6 +56,13 @@ impl BpyPropCollectionTarget for SetIndexSwitchItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct IndexSwitchItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct IndexSwitchItemPy(pub Py<PyAny>);
+impl Clone for IndexSwitchItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for IndexSwitchItem<'py> {
     const PYTHON_TYPE: &'static str = "IndexSwitchItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -88,6 +95,9 @@ impl<'py> IntoPyObject<'py> for IndexSwitchItem<'py> {
     }
 }
 impl<'py> IndexSwitchItem<'py> {
+  pub fn unbind(self) -> IndexSwitchItemPy {
+     IndexSwitchItemPy(self.0.unbind())
+  }
     pub fn get_identifier(&self) -> PyResult<i64> {
         let x = self.bound().getattr("identifier")?;
         x.extract()

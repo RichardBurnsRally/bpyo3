@@ -143,6 +143,13 @@ impl BpyPropCollectionTarget for SetActionGroupTarget {
 
 #[derive(Clone, Debug)]
 pub struct ActionGroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionGroupPy(pub Py<PyAny>);
+impl Clone for ActionGroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionGroup<'py> {
     const PYTHON_TYPE: &'static str = "ActionGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -175,6 +182,9 @@ impl<'py> IntoPyObject<'py> for ActionGroup<'py> {
     }
 }
 impl<'py> ActionGroup<'py> {
+  pub fn unbind(self) -> ActionGroupPy {
+     ActionGroupPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

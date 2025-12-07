@@ -56,6 +56,13 @@ impl BpyPropCollectionTarget for SetMacroTarget {
 
 #[derive(Clone, Debug)]
 pub struct Macro<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MacroPy(pub Py<PyAny>);
+impl Clone for MacroPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Macro<'py> {
     const PYTHON_TYPE: &'static str = "Macro";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -88,6 +95,9 @@ impl<'py> IntoPyObject<'py> for Macro<'py> {
     }
 }
 impl<'py> Macro<'py> {
+  pub fn unbind(self) -> MacroPy {
+     MacroPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

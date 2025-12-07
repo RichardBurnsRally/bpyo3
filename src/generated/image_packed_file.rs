@@ -63,6 +63,13 @@ impl BpyPropCollectionTarget for SetImagePackedFileTarget {
 
 #[derive(Clone, Debug)]
 pub struct ImagePackedFile<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ImagePackedFilePy(pub Py<PyAny>);
+impl Clone for ImagePackedFilePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ImagePackedFile<'py> {
     const PYTHON_TYPE: &'static str = "ImagePackedFile";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -95,6 +102,9 @@ impl<'py> IntoPyObject<'py> for ImagePackedFile<'py> {
     }
 }
 impl<'py> ImagePackedFile<'py> {
+  pub fn unbind(self) -> ImagePackedFilePy {
+     ImagePackedFilePy(self.0.unbind())
+  }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
         x.extract()

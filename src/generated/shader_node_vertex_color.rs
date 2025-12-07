@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVertexColor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeVertexColorPy(pub Py<PyAny>);
+impl Clone for ShaderNodeVertexColorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVertexColor<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVertexColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeVertexColor<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVertexColor<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVertexColor<'py> {}
 impl<'py> ShaderNodeVertexColor<'py> {
+  pub fn unbind(self) -> ShaderNodeVertexColorPy {
+     ShaderNodeVertexColorPy(self.0.unbind())
+  }
     pub fn get_layer_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("layer_name")?;
         x.extract()

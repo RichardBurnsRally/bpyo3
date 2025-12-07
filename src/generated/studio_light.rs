@@ -78,6 +78,13 @@ impl BpyPropCollectionTarget for SetStudioLightTarget {
 
 #[derive(Clone, Debug)]
 pub struct StudioLight<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StudioLightPy(pub Py<PyAny>);
+impl Clone for StudioLightPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StudioLight<'py> {
     const PYTHON_TYPE: &'static str = "StudioLight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -110,6 +117,9 @@ impl<'py> IntoPyObject<'py> for StudioLight<'py> {
     }
 }
 impl<'py> StudioLight<'py> {
+  pub fn unbind(self) -> StudioLightPy {
+     StudioLightPy(self.0.unbind())
+  }
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()

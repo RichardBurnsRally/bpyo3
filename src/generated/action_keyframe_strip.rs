@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ActionKeyframeStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionKeyframeStripPy(pub Py<PyAny>);
+impl Clone for ActionKeyframeStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionKeyframeStrip<'py> {
     const PYTHON_TYPE: &'static str = "ActionKeyframeStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ActionKeyframeStrip<'py> {
     }
 }
 impl<'py> ActionKeyframeStrip<'py> {
+  pub fn unbind(self) -> ActionKeyframeStripPy {
+     ActionKeyframeStripPy(self.0.unbind())
+  }
     pub fn get_channelbags(&self) -> PyResult<ActionChannelbags<'py>> {
         let x = self.bound().getattr("channelbags")?;
         x.extract()

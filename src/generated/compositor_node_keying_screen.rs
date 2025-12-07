@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeKeyingScreen<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeKeyingScreenPy(pub Py<PyAny>);
+impl Clone for CompositorNodeKeyingScreenPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeKeyingScreen<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeKeyingScreen";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeKeyingScreen<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeKeyingScreen<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeKeyingScreen<'py> {}
 impl<'py> CompositorNodeKeyingScreen<'py> {
+  pub fn unbind(self) -> CompositorNodeKeyingScreenPy {
+     CompositorNodeKeyingScreenPy(self.0.unbind())
+  }
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()

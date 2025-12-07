@@ -109,6 +109,13 @@ impl BpyPropCollectionTarget for SetDepsgraphObjectInstanceTarget {
 
 #[derive(Clone, Debug)]
 pub struct DepsgraphObjectInstance<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DepsgraphObjectInstancePy(pub Py<PyAny>);
+impl Clone for DepsgraphObjectInstancePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for DepsgraphObjectInstance<'py> {
     const PYTHON_TYPE: &'static str = "DepsgraphObjectInstance";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -141,6 +148,9 @@ impl<'py> IntoPyObject<'py> for DepsgraphObjectInstance<'py> {
     }
 }
 impl<'py> DepsgraphObjectInstance<'py> {
+  pub fn unbind(self) -> DepsgraphObjectInstancePy {
+     DepsgraphObjectInstancePy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Object<'py>> {
         let x = self.bound().getattr("object")?;
         x.extract()

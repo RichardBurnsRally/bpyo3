@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGizmoTransform<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeGizmoTransformPy(pub Py<PyAny>);
+impl Clone for GeometryNodeGizmoTransformPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGizmoTransform<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGizmoTransform";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeGizmoTransform<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGizmoTransform<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGizmoTransform<'py> {}
 impl<'py> GeometryNodeGizmoTransform<'py> {
+  pub fn unbind(self) -> GeometryNodeGizmoTransformPy {
+     GeometryNodeGizmoTransformPy(self.0.unbind())
+  }
     pub fn get_use_translation_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_translation_x")?;
         x.extract()

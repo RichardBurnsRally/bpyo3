@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeTree<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeTreePy(pub Py<PyAny>);
+impl Clone for GeometryNodeTreePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeTree<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeTree";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for GeometryNodeTree<'py> {
 impl<'py> IsNodeTree<'py> for GeometryNodeTree<'py> {}
 impl<'py> IsID<'py> for GeometryNodeTree<'py> {}
 impl<'py> GeometryNodeTree<'py> {
+  pub fn unbind(self) -> GeometryNodeTreePy {
+     GeometryNodeTreePy(self.0.unbind())
+  }
     pub fn get_is_tool(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_tool")?;
         x.extract()

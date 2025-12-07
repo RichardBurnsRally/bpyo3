@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshBoolean<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeMeshBooleanPy(pub Py<PyAny>);
+impl Clone for GeometryNodeMeshBooleanPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeMeshBoolean<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshBoolean";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeMeshBoolean<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshBoolean<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshBoolean<'py> {}
 impl<'py> GeometryNodeMeshBoolean<'py> {
+  pub fn unbind(self) -> GeometryNodeMeshBooleanPy {
+     GeometryNodeMeshBooleanPy(self.0.unbind())
+  }
     pub fn get_operation(&self) -> PyResult<GeometryNodeMeshBooleanOperation> {
         let x = self.bound().getattr("operation")?;
         x.extract()

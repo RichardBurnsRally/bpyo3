@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldToGrid<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeFieldToGridPy(pub Py<PyAny>);
+impl Clone for GeometryNodeFieldToGridPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeFieldToGrid<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldToGrid";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> GeometryNodeFieldToGrid<'py> {
+  pub fn unbind(self) -> GeometryNodeFieldToGridPy {
+     GeometryNodeFieldToGridPy(self.0.unbind())
+  }
     pub fn get_grid_items(&self) -> PyResult<GeometryNodeFieldToGridItems<'py>> {
         let x = self.bound().getattr("grid_items")?;
         x.extract()

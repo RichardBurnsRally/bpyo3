@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FCurveModifiers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FCurveModifiersPy(pub Py<PyAny>);
+impl Clone for FCurveModifiersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FCurveModifiers<'py> {
     const PYTHON_TYPE: &'static str = "FCurveModifiers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for FCurveModifiers<'py> {
     }
 }
 impl<'py> FCurveModifiers<'py> {
+  pub fn unbind(self) -> FCurveModifiersPy {
+     FCurveModifiersPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<SomeFModifier<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

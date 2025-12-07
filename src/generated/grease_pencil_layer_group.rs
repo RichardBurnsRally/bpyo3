@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerGroupTarget {
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilLayerGroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilLayerGroupPy(pub Py<PyAny>);
+impl Clone for GreasePencilLayerGroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilLayerGroup<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilLayerGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -99,6 +106,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilLayerGroup<'py> {
 }
 impl<'py> IsGreasePencilTreeNode<'py> for GreasePencilLayerGroup<'py> {}
 impl<'py> GreasePencilLayerGroup<'py> {
+  pub fn unbind(self) -> GreasePencilLayerGroupPy {
+     GreasePencilLayerGroupPy(self.0.unbind())
+  }
     pub fn get_is_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_expanded")?;
         x.extract()

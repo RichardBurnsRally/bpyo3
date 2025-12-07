@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ColorRamp<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ColorRampPy(pub Py<PyAny>);
+impl Clone for ColorRampPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ColorRamp<'py> {
     const PYTHON_TYPE: &'static str = "ColorRamp";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ColorRamp<'py> {
     }
 }
 impl<'py> ColorRamp<'py> {
+  pub fn unbind(self) -> ColorRampPy {
+     ColorRampPy(self.0.unbind())
+  }
     pub fn get_elements(&self) -> PyResult<ColorRampElements<'py>> {
         let x = self.bound().getattr("elements")?;
         x.extract()

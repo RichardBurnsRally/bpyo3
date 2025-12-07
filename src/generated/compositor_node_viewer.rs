@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeViewer<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeViewerPy(pub Py<PyAny>);
+impl Clone for CompositorNodeViewerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeViewer<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeViewer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeViewer<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeViewer<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeViewer<'py> {}
 impl<'py> CompositorNodeViewer<'py> {
+  pub fn unbind(self) -> CompositorNodeViewerPy {
+     CompositorNodeViewerPy(self.0.unbind())
+  }
     pub fn get_ui_shortcut(&self) -> PyResult<i64> {
         let x = self.bound().getattr("ui_shortcut")?;
         x.extract()

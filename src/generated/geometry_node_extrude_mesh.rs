@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeExtrudeMesh<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeExtrudeMeshPy(pub Py<PyAny>);
+impl Clone for GeometryNodeExtrudeMeshPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeExtrudeMesh<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeExtrudeMesh";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeExtrudeMesh<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeExtrudeMesh<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeExtrudeMesh<'py> {}
 impl<'py> GeometryNodeExtrudeMesh<'py> {
+  pub fn unbind(self) -> GeometryNodeExtrudeMeshPy {
+     GeometryNodeExtrudeMeshPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeExtrudeMeshMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

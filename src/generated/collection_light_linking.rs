@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CollectionLightLinking<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CollectionLightLinkingPy(pub Py<PyAny>);
+impl Clone for CollectionLightLinkingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CollectionLightLinking<'py> {
     const PYTHON_TYPE: &'static str = "CollectionLightLinking";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for CollectionLightLinking<'py> {
     }
 }
 impl<'py> CollectionLightLinking<'py> {
+  pub fn unbind(self) -> CollectionLightLinkingPy {
+     CollectionLightLinkingPy(self.0.unbind())
+  }
     pub fn get_link_state(&self) -> PyResult<CollectionLightLinkingLinkState> {
         let x = self.bound().getattr("link_state")?;
         x.extract()

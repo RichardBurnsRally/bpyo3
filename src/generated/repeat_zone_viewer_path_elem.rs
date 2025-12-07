@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RepeatZoneViewerPathElem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RepeatZoneViewerPathElemPy(pub Py<PyAny>);
+impl Clone for RepeatZoneViewerPathElemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RepeatZoneViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "RepeatZoneViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RepeatZoneViewerPathElem<'py> {
 }
 impl<'py> IsViewerPathElem<'py> for RepeatZoneViewerPathElem<'py> {}
 impl<'py> RepeatZoneViewerPathElem<'py> {
+  pub fn unbind(self) -> RepeatZoneViewerPathElemPy {
+     RepeatZoneViewerPathElemPy(self.0.unbind())
+  }
     pub fn get_repeat_output_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("repeat_output_node_id")?;
         x.extract()

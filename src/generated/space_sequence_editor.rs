@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceSequenceEditor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceSequenceEditorPy(pub Py<PyAny>);
+impl Clone for SpaceSequenceEditorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceSequenceEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceSequenceEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SpaceSequenceEditor<'py> {
 }
 impl<'py> IsSpace<'py> for SpaceSequenceEditor<'py> {}
 impl<'py> SpaceSequenceEditor<'py> {
+  pub fn unbind(self) -> SpaceSequenceEditorPy {
+     SpaceSequenceEditorPy(self.0.unbind())
+  }
     pub fn get_show_region_tool_header(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_tool_header")?;
         x.extract()

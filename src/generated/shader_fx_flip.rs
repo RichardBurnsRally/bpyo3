@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderFxFlip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderFxFlipPy(pub Py<PyAny>);
+impl Clone for ShaderFxFlipPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFxFlip<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFxFlip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ShaderFxFlip<'py> {
 }
 impl<'py> IsShaderFx<'py> for ShaderFxFlip<'py> {}
 impl<'py> ShaderFxFlip<'py> {
+  pub fn unbind(self) -> ShaderFxFlipPy {
+     ShaderFxFlipPy(self.0.unbind())
+  }
     pub fn get_use_flip_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_x")?;
         x.extract()

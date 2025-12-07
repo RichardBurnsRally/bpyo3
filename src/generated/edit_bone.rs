@@ -666,6 +666,13 @@ impl BpyPropCollectionTarget for SetEditBoneTarget {
 
 #[derive(Clone, Debug)]
 pub struct EditBone<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct EditBonePy(pub Py<PyAny>);
+impl Clone for EditBonePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for EditBone<'py> {
     const PYTHON_TYPE: &'static str = "EditBone";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -698,6 +705,9 @@ impl<'py> IntoPyObject<'py> for EditBone<'py> {
     }
 }
 impl<'py> EditBone<'py> {
+  pub fn unbind(self) -> EditBonePy {
+     EditBonePy(self.0.unbind())
+  }
     pub fn get_collections(&self) -> PyResult<BpyPropCollection<'py, BoneCollection<'py>>> {
         let x = self.bound().getattr("collections")?;
         x.extract()

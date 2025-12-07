@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SequencerPreviewOverlay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SequencerPreviewOverlayPy(pub Py<PyAny>);
+impl Clone for SequencerPreviewOverlayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerPreviewOverlay<'py> {
     const PYTHON_TYPE: &'static str = "SequencerPreviewOverlay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SequencerPreviewOverlay<'py> {
     }
 }
 impl<'py> SequencerPreviewOverlay<'py> {
+  pub fn unbind(self) -> SequencerPreviewOverlayPy {
+     SequencerPreviewOverlayPy(self.0.unbind())
+  }
     pub fn get_show_safe_areas(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_safe_areas")?;
         x.extract()

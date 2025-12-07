@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfHairPrincipled<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeBsdfHairPrincipledPy(pub Py<PyAny>);
+impl Clone for ShaderNodeBsdfHairPrincipledPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeBsdfHairPrincipled<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfHairPrincipled";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> ShaderNodeBsdfHairPrincipled<'py> {
+  pub fn unbind(self) -> ShaderNodeBsdfHairPrincipledPy {
+     ShaderNodeBsdfHairPrincipledPy(self.0.unbind())
+  }
     pub fn get_model(&self) -> PyResult<ShaderNodeBsdfHairPrincipledModel> {
         let x = self.bound().getattr("model")?;
         x.extract()

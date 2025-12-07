@@ -146,6 +146,13 @@ impl BpyPropCollectionTarget for SetMovieClipTarget {
 
 #[derive(Clone, Debug)]
 pub struct MovieClip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieClipPy(pub Py<PyAny>);
+impl Clone for MovieClipPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieClip<'py> {
     const PYTHON_TYPE: &'static str = "MovieClip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -179,6 +186,9 @@ impl<'py> IntoPyObject<'py> for MovieClip<'py> {
 }
 impl<'py> IsID<'py> for MovieClip<'py> {}
 impl<'py> MovieClip<'py> {
+  pub fn unbind(self) -> MovieClipPy {
+     MovieClipPy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

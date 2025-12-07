@@ -122,6 +122,13 @@ impl BpyPropCollectionTarget for SetVolumeTarget {
 
 #[derive(Clone, Debug)]
 pub struct Volume<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VolumePy(pub Py<PyAny>);
+impl Clone for VolumePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Volume<'py> {
     const PYTHON_TYPE: &'static str = "Volume";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -155,6 +162,9 @@ impl<'py> IntoPyObject<'py> for Volume<'py> {
 }
 impl<'py> IsID<'py> for Volume<'py> {}
 impl<'py> Volume<'py> {
+  pub fn unbind(self) -> VolumePy {
+     VolumePy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

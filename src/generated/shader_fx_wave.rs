@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderFxWave<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderFxWavePy(pub Py<PyAny>);
+impl Clone for ShaderFxWavePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFxWave<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFxWave";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ShaderFxWave<'py> {
 }
 impl<'py> IsShaderFx<'py> for ShaderFxWave<'py> {}
 impl<'py> ShaderFxWave<'py> {
+  pub fn unbind(self) -> ShaderFxWavePy {
+     ShaderFxWavePy(self.0.unbind())
+  }
     pub fn get_orientation(&self) -> PyResult<ShaderFxWaveOrientation> {
         let x = self.bound().getattr("orientation")?;
         x.extract()

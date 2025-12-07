@@ -63,6 +63,13 @@ impl BpyPropCollectionTarget for SetTexPaintSlotTarget {
 
 #[derive(Clone, Debug)]
 pub struct TexPaintSlot<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TexPaintSlotPy(pub Py<PyAny>);
+impl Clone for TexPaintSlotPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TexPaintSlot<'py> {
     const PYTHON_TYPE: &'static str = "TexPaintSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -95,6 +102,9 @@ impl<'py> IntoPyObject<'py> for TexPaintSlot<'py> {
     }
 }
 impl<'py> TexPaintSlot<'py> {
+  pub fn unbind(self) -> TexPaintSlotPy {
+     TexPaintSlotPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

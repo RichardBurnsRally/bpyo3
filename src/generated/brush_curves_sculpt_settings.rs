@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BrushCurvesSculptSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BrushCurvesSculptSettingsPy(pub Py<PyAny>);
+impl Clone for BrushCurvesSculptSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BrushCurvesSculptSettings<'py> {
     const PYTHON_TYPE: &'static str = "BrushCurvesSculptSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BrushCurvesSculptSettings<'py> {
     }
 }
 impl<'py> BrushCurvesSculptSettings<'py> {
+  pub fn unbind(self) -> BrushCurvesSculptSettingsPy {
+     BrushCurvesSculptSettingsPy(self.0.unbind())
+  }
     pub fn get_add_amount(&self) -> PyResult<i64> {
         let x = self.bound().getattr("add_amount")?;
         x.extract()

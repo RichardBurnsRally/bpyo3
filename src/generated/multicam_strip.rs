@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MulticamStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MulticamStripPy(pub Py<PyAny>);
+impl Clone for MulticamStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MulticamStrip<'py> {
     const PYTHON_TYPE: &'static str = "MulticamStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for MulticamStrip<'py> {
 impl<'py> IsEffectStrip<'py> for MulticamStrip<'py> {}
 impl<'py> IsStrip<'py> for MulticamStrip<'py> {}
 impl<'py> MulticamStrip<'py> {
+  pub fn unbind(self) -> MulticamStripPy {
+     MulticamStripPy(self.0.unbind())
+  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

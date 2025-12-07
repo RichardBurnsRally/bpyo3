@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeRLayers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeRLayersPy(pub Py<PyAny>);
+impl Clone for CompositorNodeRLayersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeRLayers<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeRLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> CompositorNodeRLayers<'py> {
+  pub fn unbind(self) -> CompositorNodeRLayersPy {
+     CompositorNodeRLayersPy(self.0.unbind())
+  }
     pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;
         x.extract()

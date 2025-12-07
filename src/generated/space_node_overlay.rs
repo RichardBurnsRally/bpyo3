@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceNodeOverlay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceNodeOverlayPy(pub Py<PyAny>);
+impl Clone for SpaceNodeOverlayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceNodeOverlay<'py> {
     const PYTHON_TYPE: &'static str = "SpaceNodeOverlay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SpaceNodeOverlay<'py> {
     }
 }
 impl<'py> SpaceNodeOverlay<'py> {
+  pub fn unbind(self) -> SpaceNodeOverlayPy {
+     SpaceNodeOverlayPy(self.0.unbind())
+  }
     pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()

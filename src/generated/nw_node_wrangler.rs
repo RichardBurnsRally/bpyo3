@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NWNodeWrangler<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NWNodeWranglerPy(pub Py<PyAny>);
+impl Clone for NWNodeWranglerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NWNodeWrangler<'py> {
     const PYTHON_TYPE: &'static str = "NWNodeWrangler";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for NWNodeWrangler<'py> {
 }
 impl<'py> IsAddonPreferences<'py> for NWNodeWrangler<'py> {}
 impl<'py> NWNodeWrangler<'py> {
+  pub fn unbind(self) -> NWNodeWranglerPy {
+     NWNodeWranglerPy(self.0.unbind())
+  }
     pub fn get_merge_hide(&self) -> PyResult<NWNodeWranglerMergeHide> {
         let x = self.bound().getattr("merge_hide")?;
         x.extract()

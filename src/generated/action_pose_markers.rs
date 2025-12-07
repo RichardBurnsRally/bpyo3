@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ActionPoseMarkers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionPoseMarkersPy(pub Py<PyAny>);
+impl Clone for ActionPoseMarkersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionPoseMarkers<'py> {
     const PYTHON_TYPE: &'static str = "ActionPoseMarkers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ActionPoseMarkers<'py> {
     }
 }
 impl<'py> ActionPoseMarkers<'py> {
+  pub fn unbind(self) -> ActionPoseMarkersPy {
+     ActionPoseMarkersPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<TimelineMarker<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

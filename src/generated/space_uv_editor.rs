@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceUVEditor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceUVEditorPy(pub Py<PyAny>);
+impl Clone for SpaceUVEditorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceUVEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceUVEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SpaceUVEditor<'py> {
     }
 }
 impl<'py> SpaceUVEditor<'py> {
+  pub fn unbind(self) -> SpaceUVEditorPy {
+     SpaceUVEditorPy(self.0.unbind())
+  }
     pub fn get_edge_display_type(&self) -> PyResult<SpaceUVEditorEdgeDisplayType> {
         let x = self.bound().getattr("edge_display_type")?;
         x.extract()

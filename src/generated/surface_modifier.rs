@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SurfaceModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SurfaceModifierPy(pub Py<PyAny>);
+impl Clone for SurfaceModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SurfaceModifier<'py> {
     const PYTHON_TYPE: &'static str = "SurfaceModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SurfaceModifier<'py> {
 }
 impl<'py> IsModifier<'py> for SurfaceModifier<'py> {}
 impl<'py> SurfaceModifier<'py> {
+  pub fn unbind(self) -> SurfaceModifierPy {
+     SurfaceModifierPy(self.0.unbind())
+  }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for SurfaceModifier<'py> {
     const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::SurfaceDeform;

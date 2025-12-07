@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PivotConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PivotConstraintPy(pub Py<PyAny>);
+impl Clone for PivotConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PivotConstraint<'py> {
     const PYTHON_TYPE: &'static str = "PivotConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for PivotConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for PivotConstraint<'py> {}
 impl<'py> PivotConstraint<'py> {
+  pub fn unbind(self) -> PivotConstraintPy {
+     PivotConstraintPy(self.0.unbind())
+  }
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()

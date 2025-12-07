@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSimulationOutput<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSimulationOutputPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSimulationOutputPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSimulationOutput<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSimulationOutput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSimulationOutput<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSimulationOutput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSimulationOutput<'py> {}
 impl<'py> GeometryNodeSimulationOutput<'py> {
+  pub fn unbind(self) -> GeometryNodeSimulationOutputPy {
+     GeometryNodeSimulationOutputPy(self.0.unbind())
+  }
     pub fn get_state_items(&self) -> PyResult<NodeGeometrySimulationOutputItems<'py>> {
         let x = self.bound().getattr("state_items")?;
         x.extract()

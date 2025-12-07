@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CopyLocationConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CopyLocationConstraintPy(pub Py<PyAny>);
+impl Clone for CopyLocationConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CopyLocationConstraint<'py> {
     const PYTHON_TYPE: &'static str = "CopyLocationConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CopyLocationConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for CopyLocationConstraint<'py> {}
 impl<'py> CopyLocationConstraint<'py> {
+  pub fn unbind(self) -> CopyLocationConstraintPy {
+     CopyLocationConstraintPy(self.0.unbind())
+  }
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()

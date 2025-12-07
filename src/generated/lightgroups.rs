@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Lightgroups<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LightgroupsPy(pub Py<PyAny>);
+impl Clone for LightgroupsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Lightgroups<'py> {
     const PYTHON_TYPE: &'static str = "Lightgroups";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Lightgroups<'py> {
     }
 }
 impl<'py> Lightgroups<'py> {
+  pub fn unbind(self) -> LightgroupsPy {
+     LightgroupsPy(self.0.unbind())
+  }
     pub fn add(
         &self,
         name: Option<&str>,

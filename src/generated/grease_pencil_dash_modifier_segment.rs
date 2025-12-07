@@ -136,6 +136,13 @@ impl BpyPropCollectionTarget for SetGreasePencilDashModifierSegmentTarget {
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilDashModifierSegment<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilDashModifierSegmentPy(pub Py<PyAny>);
+impl Clone for GreasePencilDashModifierSegmentPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilDashModifierSegment<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilDashModifierSegment";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -168,6 +175,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilDashModifierSegment<'py> {
     }
 }
 impl<'py> GreasePencilDashModifierSegment<'py> {
+  pub fn unbind(self) -> GreasePencilDashModifierSegmentPy {
+     GreasePencilDashModifierSegmentPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

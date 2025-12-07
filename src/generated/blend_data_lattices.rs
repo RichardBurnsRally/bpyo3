@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BlendDataLattices<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BlendDataLatticesPy(pub Py<PyAny>);
+impl Clone for BlendDataLatticesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataLattices<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataLattices";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BlendDataLattices<'py> {
     }
 }
 impl<'py> BlendDataLattices<'py> {
+  pub fn unbind(self) -> BlendDataLatticesPy {
+     BlendDataLatticesPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         name: &str,

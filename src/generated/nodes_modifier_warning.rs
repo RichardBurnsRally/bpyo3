@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetNodesModifierWarningTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodesModifierWarning<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodesModifierWarningPy(pub Py<PyAny>);
+impl Clone for NodesModifierWarningPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierWarning<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierWarning";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for NodesModifierWarning<'py> {
     }
 }
 impl<'py> NodesModifierWarning<'py> {
+  pub fn unbind(self) -> NodesModifierWarningPy {
+     NodesModifierWarningPy(self.0.unbind())
+  }
     pub fn get_message(&self) -> PyResult<String> {
         let x = self.bound().getattr("message")?;
         x.extract()

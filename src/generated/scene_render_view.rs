@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetSceneRenderViewTarget {
 
 #[derive(Clone, Debug)]
 pub struct SceneRenderView<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SceneRenderViewPy(pub Py<PyAny>);
+impl Clone for SceneRenderViewPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SceneRenderView<'py> {
     const PYTHON_TYPE: &'static str = "SceneRenderView";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for SceneRenderView<'py> {
     }
 }
 impl<'py> SceneRenderView<'py> {
+  pub fn unbind(self) -> SceneRenderViewPy {
+     SceneRenderViewPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

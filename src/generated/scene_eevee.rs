@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SceneEEVEE<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SceneEEVEEPy(pub Py<PyAny>);
+impl Clone for SceneEEVEEPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SceneEEVEE<'py> {
     const PYTHON_TYPE: &'static str = "SceneEEVEE";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SceneEEVEE<'py> {
     }
 }
 impl<'py> SceneEEVEE<'py> {
+  pub fn unbind(self) -> SceneEEVEEPy {
+     SceneEEVEEPy(self.0.unbind())
+  }
     pub fn get_gi_diffuse_bounces(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gi_diffuse_bounces")?;
         x.extract()

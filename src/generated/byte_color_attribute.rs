@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ByteColorAttribute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ByteColorAttributePy(pub Py<PyAny>);
+impl Clone for ByteColorAttributePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ByteColorAttribute<'py> {
     const PYTHON_TYPE: &'static str = "ByteColorAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ByteColorAttribute<'py> {
 }
 impl<'py> IsAttribute<'py> for ByteColorAttribute<'py> {}
 impl<'py> ByteColorAttribute<'py> {
+  pub fn unbind(self) -> ByteColorAttributePy {
+     ByteColorAttributePy(self.0.unbind())
+  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, ByteColorAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

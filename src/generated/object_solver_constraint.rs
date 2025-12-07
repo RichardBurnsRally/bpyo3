@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ObjectSolverConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ObjectSolverConstraintPy(pub Py<PyAny>);
+impl Clone for ObjectSolverConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ObjectSolverConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ObjectSolverConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ObjectSolverConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for ObjectSolverConstraint<'py> {}
 impl<'py> ObjectSolverConstraint<'py> {
+  pub fn unbind(self) -> ObjectSolverConstraintPy {
+     ObjectSolverConstraintPy(self.0.unbind())
+  }
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()

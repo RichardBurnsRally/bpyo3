@@ -600,6 +600,13 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
 
 #[derive(Clone, Debug)]
 pub struct FreestyleLineStyle<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FreestyleLineStylePy(pub Py<PyAny>);
+impl Clone for FreestyleLineStylePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FreestyleLineStyle<'py> {
     const PYTHON_TYPE: &'static str = "FreestyleLineStyle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -633,6 +640,9 @@ impl<'py> IntoPyObject<'py> for FreestyleLineStyle<'py> {
 }
 impl<'py> IsID<'py> for FreestyleLineStyle<'py> {}
 impl<'py> FreestyleLineStyle<'py> {
+  pub fn unbind(self) -> FreestyleLineStylePy {
+     FreestyleLineStylePy(self.0.unbind())
+  }
     pub fn get_texture_slots(&self) -> PyResult<LineStyleTextureSlots<'py>> {
         let x = self.bound().getattr("texture_slots")?;
         x.extract()

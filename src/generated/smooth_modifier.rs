@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SmoothModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SmoothModifierPy(pub Py<PyAny>);
+impl Clone for SmoothModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SmoothModifier<'py> {
     const PYTHON_TYPE: &'static str = "SmoothModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SmoothModifier<'py> {
 }
 impl<'py> IsModifier<'py> for SmoothModifier<'py> {}
 impl<'py> SmoothModifier<'py> {
+  pub fn unbind(self) -> SmoothModifierPy {
+     SmoothModifierPy(self.0.unbind())
+  }
     pub fn get_use_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x")?;
         x.extract()

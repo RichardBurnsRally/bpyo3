@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FloorConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FloorConstraintPy(pub Py<PyAny>);
+impl Clone for FloorConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FloorConstraint<'py> {
     const PYTHON_TYPE: &'static str = "FloorConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FloorConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for FloorConstraint<'py> {}
 impl<'py> FloorConstraint<'py> {
+  pub fn unbind(self) -> FloorConstraintPy {
+     FloorConstraintPy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

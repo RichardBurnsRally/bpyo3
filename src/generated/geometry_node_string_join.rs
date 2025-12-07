@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeStringJoin<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeStringJoinPy(pub Py<PyAny>);
+impl Clone for GeometryNodeStringJoinPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeStringJoin<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeStringJoin";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeStringJoin<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeStringJoin<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeStringJoin<'py> {}
 impl<'py> GeometryNodeStringJoin<'py> {
+  pub fn unbind(self) -> GeometryNodeStringJoinPy {
+     GeometryNodeStringJoinPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeStringJoinInputNodeSocketString {

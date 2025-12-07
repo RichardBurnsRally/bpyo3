@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeHueCorrect<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeHueCorrectPy(pub Py<PyAny>);
+impl Clone for CompositorNodeHueCorrectPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeHueCorrect<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeHueCorrect";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeHueCorrect<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeHueCorrect<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeHueCorrect<'py> {}
 impl<'py> CompositorNodeHueCorrect<'py> {
+  pub fn unbind(self) -> CompositorNodeHueCorrectPy {
+     CompositorNodeHueCorrectPy(self.0.unbind())
+  }
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
         x.extract()

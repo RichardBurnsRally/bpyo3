@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNode<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodePy(pub Py<PyAny>);
+impl Clone for GeometryNodePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNode<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNode";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsNodeInternal<'py> for GeometryNode<'py> {}
 impl<'py> IsNode<'py> for GeometryNode<'py> {}
 impl<'py> IsGeometryNode<'py> for GeometryNode<'py> {}
 impl<'py> GeometryNode<'py> {
+  pub fn unbind(self) -> GeometryNodePy {
+     GeometryNodePy(self.0.unbind())
+  }
 }
 pub trait IsGeometryNode<'py>: IsNodeInternal<'py> {
 }

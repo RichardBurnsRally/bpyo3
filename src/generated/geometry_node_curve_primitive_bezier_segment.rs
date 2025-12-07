@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurvePrimitiveBezierSegment<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeCurvePrimitiveBezierSegmentPy(pub Py<PyAny>);
+impl Clone for GeometryNodeCurvePrimitiveBezierSegmentPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurvePrimitiveBezierSegment";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {}
 impl<'py> GeometryNodeCurvePrimitiveBezierSegment<'py> {
+  pub fn unbind(self) -> GeometryNodeCurvePrimitiveBezierSegmentPy {
+     GeometryNodeCurvePrimitiveBezierSegmentPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveBezierSegmentMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

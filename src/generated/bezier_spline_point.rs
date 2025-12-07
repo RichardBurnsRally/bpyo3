@@ -198,6 +198,13 @@ impl BpyPropCollectionTarget for SetBezierSplinePointTarget {
 
 #[derive(Clone, Debug)]
 pub struct BezierSplinePoint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BezierSplinePointPy(pub Py<PyAny>);
+impl Clone for BezierSplinePointPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BezierSplinePoint<'py> {
     const PYTHON_TYPE: &'static str = "BezierSplinePoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -230,6 +237,9 @@ impl<'py> IntoPyObject<'py> for BezierSplinePoint<'py> {
     }
 }
 impl<'py> BezierSplinePoint<'py> {
+  pub fn unbind(self) -> BezierSplinePointPy {
+     BezierSplinePointPy(self.0.unbind())
+  }
     pub fn get_select_left_handle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_left_handle")?;
         x.extract()

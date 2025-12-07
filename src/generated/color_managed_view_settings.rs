@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ColorManagedViewSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ColorManagedViewSettingsPy(pub Py<PyAny>);
+impl Clone for ColorManagedViewSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ColorManagedViewSettings<'py> {
     const PYTHON_TYPE: &'static str = "ColorManagedViewSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ColorManagedViewSettings<'py> {
     }
 }
 impl<'py> ColorManagedViewSettings<'py> {
+  pub fn unbind(self) -> ColorManagedViewSettingsPy {
+     ColorManagedViewSettingsPy(self.0.unbind())
+  }
     pub fn get_look(&self) -> PyResult<ColorManagedViewSettingsLook> {
         let x = self.bound().getattr("look")?;
         x.extract()

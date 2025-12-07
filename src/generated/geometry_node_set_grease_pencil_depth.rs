@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetGreasePencilDepth<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSetGreasePencilDepthPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSetGreasePencilDepthPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSetGreasePencilDepth<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetGreasePencilDepth";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> GeometryNodeSetGreasePencilDepth<'py> {
+  pub fn unbind(self) -> GeometryNodeSetGreasePencilDepthPy {
+     GeometryNodeSetGreasePencilDepthPy(self.0.unbind())
+  }
     pub fn get_depth_order(&self) -> PyResult<StrokeDepthOrderItems> {
         let x = self.bound().getattr("depth_order")?;
         x.extract()

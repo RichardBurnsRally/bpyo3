@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeRadialTiling<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeRadialTilingPy(pub Py<PyAny>);
+impl Clone for ShaderNodeRadialTilingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeRadialTiling<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeRadialTiling";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeRadialTiling<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeRadialTiling<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeRadialTiling<'py> {}
 impl<'py> ShaderNodeRadialTiling<'py> {
+  pub fn unbind(self) -> ShaderNodeRadialTilingPy {
+     ShaderNodeRadialTilingPy(self.0.unbind())
+  }
     pub fn get_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("normalize")?;
         x.extract()

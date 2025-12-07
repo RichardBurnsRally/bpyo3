@@ -2259,6 +2259,13 @@ impl BpyPropCollectionTarget for SetBrushTarget {
 
 #[derive(Clone, Debug)]
 pub struct Brush<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BrushPy(pub Py<PyAny>);
+impl Clone for BrushPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Brush<'py> {
     const PYTHON_TYPE: &'static str = "Brush";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -2292,6 +2299,9 @@ impl<'py> IntoPyObject<'py> for Brush<'py> {
 }
 impl<'py> IsID<'py> for Brush<'py> {}
 impl<'py> Brush<'py> {
+  pub fn unbind(self) -> BrushPy {
+     BrushPy(self.0.unbind())
+  }
     pub fn get_has_unsaved_changes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_unsaved_changes")?;
         x.extract()

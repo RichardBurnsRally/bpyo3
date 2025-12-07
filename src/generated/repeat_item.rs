@@ -57,6 +57,13 @@ impl BpyPropCollectionTarget for SetRepeatItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct RepeatItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RepeatItemPy(pub Py<PyAny>);
+impl Clone for RepeatItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RepeatItem<'py> {
     const PYTHON_TYPE: &'static str = "RepeatItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -89,6 +96,9 @@ impl<'py> IntoPyObject<'py> for RepeatItem<'py> {
     }
 }
 impl<'py> RepeatItem<'py> {
+  pub fn unbind(self) -> RepeatItemPy {
+     RepeatItemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

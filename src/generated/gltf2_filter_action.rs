@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GLTF2_filter_action<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GLTF2_filter_actionPy(pub Py<PyAny>);
+impl Clone for GLTF2_filter_actionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GLTF2_filter_action<'py> {
     const PYTHON_TYPE: &'static str = "GLTF2_filter_action";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for GLTF2_filter_action<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for GLTF2_filter_action<'py> {}
 impl<'py> GLTF2_filter_action<'py> {
+  pub fn unbind(self) -> GLTF2_filter_actionPy {
+     GLTF2_filter_actionPy(self.0.unbind())
+  }
     pub fn get_keep(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep")?;
         x.extract()

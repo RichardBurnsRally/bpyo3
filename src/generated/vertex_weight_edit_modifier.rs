@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct VertexWeightEditModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VertexWeightEditModifierPy(pub Py<PyAny>);
+impl Clone for VertexWeightEditModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VertexWeightEditModifier<'py> {
     const PYTHON_TYPE: &'static str = "VertexWeightEditModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for VertexWeightEditModifier<'py> {
 }
 impl<'py> IsModifier<'py> for VertexWeightEditModifier<'py> {}
 impl<'py> VertexWeightEditModifier<'py> {
+  pub fn unbind(self) -> VertexWeightEditModifierPy {
+     VertexWeightEditModifierPy(self.0.unbind())
+  }
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()

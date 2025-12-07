@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AttributeGroupGreasePencil<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AttributeGroupGreasePencilPy(pub Py<PyAny>);
+impl Clone for AttributeGroupGreasePencilPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AttributeGroupGreasePencil<'py> {
     const PYTHON_TYPE: &'static str = "AttributeGroupGreasePencil";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AttributeGroupGreasePencil<'py> {
     }
 }
 impl<'py> AttributeGroupGreasePencil<'py> {
+  pub fn unbind(self) -> AttributeGroupGreasePencilPy {
+     AttributeGroupGreasePencilPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

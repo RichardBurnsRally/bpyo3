@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpreadsheetTableIDGeometry<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpreadsheetTableIDGeometryPy(pub Py<PyAny>);
+impl Clone for SpreadsheetTableIDGeometryPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetTableIDGeometry<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetTableIDGeometry";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SpreadsheetTableIDGeometry<'py> {
     }
 }
 impl<'py> SpreadsheetTableIDGeometry<'py> {
+  pub fn unbind(self) -> SpreadsheetTableIDGeometryPy {
+     SpreadsheetTableIDGeometryPy(self.0.unbind())
+  }
     pub fn get_object_eval_state(&self) -> PyResult<SpreadsheetTableIDGeometryObjectEvalState> {
         let x = self.bound().getattr("object_eval_state")?;
         x.extract()

@@ -57,6 +57,13 @@ impl BpyPropCollectionTarget for SetForeachGeometryElementInputItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct ForeachGeometryElementInputItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ForeachGeometryElementInputItemPy(pub Py<PyAny>);
+impl Clone for ForeachGeometryElementInputItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ForeachGeometryElementInputItem<'py> {
     const PYTHON_TYPE: &'static str = "ForeachGeometryElementInputItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -89,6 +96,9 @@ impl<'py> IntoPyObject<'py> for ForeachGeometryElementInputItem<'py> {
     }
 }
 impl<'py> ForeachGeometryElementInputItem<'py> {
+  pub fn unbind(self) -> ForeachGeometryElementInputItemPy {
+     ForeachGeometryElementInputItemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

@@ -73,6 +73,13 @@ impl BpyPropCollectionTarget for SetVertexGroupTarget {
 
 #[derive(Clone, Debug)]
 pub struct VertexGroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VertexGroupPy(pub Py<PyAny>);
+impl Clone for VertexGroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VertexGroup<'py> {
     const PYTHON_TYPE: &'static str = "VertexGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -105,6 +112,9 @@ impl<'py> IntoPyObject<'py> for VertexGroup<'py> {
     }
 }
 impl<'py> VertexGroup<'py> {
+  pub fn unbind(self) -> VertexGroupPy {
+     VertexGroupPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

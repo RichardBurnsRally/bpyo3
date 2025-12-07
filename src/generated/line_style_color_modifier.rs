@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetLineStyleColorModifierTarget {
 
 #[derive(Clone, Debug)]
 pub struct LineStyleColorModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleColorModifierPy(pub Py<PyAny>);
+impl Clone for LineStyleColorModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -80,6 +87,9 @@ impl<'py> IntoPyObject<'py> for LineStyleColorModifier<'py> {
 impl<'py> IsLineStyleModifier<'py> for LineStyleColorModifier<'py> {}
 impl<'py> IsLineStyleColorModifier<'py> for LineStyleColorModifier<'py> {}
 impl<'py> LineStyleColorModifier<'py> {
+  pub fn unbind(self) -> LineStyleColorModifierPy {
+     LineStyleColorModifierPy(self.0.unbind())
+  }
 }
 pub trait IsLineStyleColorModifier<'py>: IsLineStyleModifier<'py> {
     fn get_name(&self) -> PyResult<String> {

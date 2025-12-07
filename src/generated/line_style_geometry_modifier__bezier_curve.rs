@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_BezierCurve<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleGeometryModifier_BezierCurvePy(pub Py<PyAny>);
+impl Clone for LineStyleGeometryModifier_BezierCurvePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_BezierCurve<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_BezierCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_BezierCurve<'py> {
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_BezierCurve<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_BezierCurve<'py> {}
 impl<'py> LineStyleGeometryModifier_BezierCurve<'py> {
+  pub fn unbind(self) -> LineStyleGeometryModifier_BezierCurvePy {
+     LineStyleGeometryModifier_BezierCurvePy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

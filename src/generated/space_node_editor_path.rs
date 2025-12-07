@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceNodeEditorPath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceNodeEditorPathPy(pub Py<PyAny>);
+impl Clone for SpaceNodeEditorPathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceNodeEditorPath<'py> {
     const PYTHON_TYPE: &'static str = "SpaceNodeEditorPath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SpaceNodeEditorPath<'py> {
     }
 }
 impl<'py> SpaceNodeEditorPath<'py> {
+  pub fn unbind(self) -> SpaceNodeEditorPathPy {
+     SpaceNodeEditorPathPy(self.0.unbind())
+  }
     pub fn get_to_string(&self) -> PyResult<String> {
         let x = self.bound().getattr("to_string")?;
         x.extract()

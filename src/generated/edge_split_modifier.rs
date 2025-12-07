@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct EdgeSplitModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct EdgeSplitModifierPy(pub Py<PyAny>);
+impl Clone for EdgeSplitModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for EdgeSplitModifier<'py> {
     const PYTHON_TYPE: &'static str = "EdgeSplitModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for EdgeSplitModifier<'py> {
 }
 impl<'py> IsModifier<'py> for EdgeSplitModifier<'py> {}
 impl<'py> EdgeSplitModifier<'py> {
+  pub fn unbind(self) -> EdgeSplitModifierPy {
+     EdgeSplitModifierPy(self.0.unbind())
+  }
     pub fn get_split_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("split_angle")?;
         x.extract()

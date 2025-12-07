@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeInvert<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeInvertPy(pub Py<PyAny>);
+impl Clone for ShaderNodeInvertPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeInvert<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeInvert";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeInvert<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeInvert<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeInvert<'py> {}
 impl<'py> ShaderNodeInvert<'py> {
+  pub fn unbind(self) -> ShaderNodeInvertPy {
+     ShaderNodeInvertPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeInvertInputNodeSocketFloatFactor {

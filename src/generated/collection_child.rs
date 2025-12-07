@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetCollectionChildTarget {
 
 #[derive(Clone, Debug)]
 pub struct CollectionChild<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CollectionChildPy(pub Py<PyAny>);
+impl Clone for CollectionChildPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CollectionChild<'py> {
     const PYTHON_TYPE: &'static str = "CollectionChild";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for CollectionChild<'py> {
     }
 }
 impl<'py> CollectionChild<'py> {
+  pub fn unbind(self) -> CollectionChildPy {
+     CollectionChildPy(self.0.unbind())
+  }
     pub fn get_light_linking(&self) -> PyResult<CollectionLightLinking<'py>> {
         let x = self.bound().getattr("light_linking")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurvePrimitiveQuadrilateral<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeCurvePrimitiveQuadrilateralPy(pub Py<PyAny>);
+impl Clone for GeometryNodeCurvePrimitiveQuadrilateralPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurvePrimitiveQuadrilateral";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
 impl<'py> GeometryNodeCurvePrimitiveQuadrilateral<'py> {
+  pub fn unbind(self) -> GeometryNodeCurvePrimitiveQuadrilateralPy {
+     GeometryNodeCurvePrimitiveQuadrilateralPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveQuadrilateralMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

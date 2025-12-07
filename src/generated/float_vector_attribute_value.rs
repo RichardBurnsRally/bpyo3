@@ -68,6 +68,13 @@ impl BpyPropCollectionTarget for SetFloatVectorAttributeValueTarget {
 
 #[derive(Clone, Debug)]
 pub struct FloatVectorAttributeValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FloatVectorAttributeValuePy(pub Py<PyAny>);
+impl Clone for FloatVectorAttributeValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FloatVectorAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "FloatVectorAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -100,6 +107,9 @@ impl<'py> IntoPyObject<'py> for FloatVectorAttributeValue<'py> {
     }
 }
 impl<'py> FloatVectorAttributeValue<'py> {
+  pub fn unbind(self) -> FloatVectorAttributeValuePy {
+     FloatVectorAttributeValuePy(self.0.unbind())
+  }
     pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()

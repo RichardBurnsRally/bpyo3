@@ -138,6 +138,13 @@ impl BpyPropCollectionTarget for SetMeshEdgeTarget {
 
 #[derive(Clone, Debug)]
 pub struct MeshEdge<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshEdgePy(pub Py<PyAny>);
+impl Clone for MeshEdgePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshEdge<'py> {
     const PYTHON_TYPE: &'static str = "MeshEdge";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -170,6 +177,9 @@ impl<'py> IntoPyObject<'py> for MeshEdge<'py> {
     }
 }
 impl<'py> MeshEdge<'py> {
+  pub fn unbind(self) -> MeshEdgePy {
+     MeshEdgePy(self.0.unbind())
+  }
     pub fn get_vertices(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("vertices")?;
         x.extract()

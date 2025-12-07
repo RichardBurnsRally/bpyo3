@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeRegions<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeRegionsPy(pub Py<PyAny>);
+impl Clone for ThemeRegionsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeRegions<'py> {
     const PYTHON_TYPE: &'static str = "ThemeRegions";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeRegions<'py> {
     }
 }
 impl<'py> ThemeRegions<'py> {
+  pub fn unbind(self) -> ThemeRegionsPy {
+     ThemeRegionsPy(self.0.unbind())
+  }
     pub fn get_asset_shelf(&self) -> PyResult<ThemeRegionsAssetShelf<'py>> {
         let x = self.bound().getattr("asset_shelf")?;
         x.extract()

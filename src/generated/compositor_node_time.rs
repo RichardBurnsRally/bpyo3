@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeTime<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeTimePy(pub Py<PyAny>);
+impl Clone for CompositorNodeTimePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeTime<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeTime";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeTime<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeTime<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeTime<'py> {}
 impl<'py> CompositorNodeTime<'py> {
+  pub fn unbind(self) -> CompositorNodeTimePy {
+     CompositorNodeTimePy(self.0.unbind())
+  }
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         x.extract()

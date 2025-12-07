@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BrushCapabilitiesSculpt<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BrushCapabilitiesSculptPy(pub Py<PyAny>);
+impl Clone for BrushCapabilitiesSculptPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BrushCapabilitiesSculpt<'py> {
     const PYTHON_TYPE: &'static str = "BrushCapabilitiesSculpt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BrushCapabilitiesSculpt<'py> {
     }
 }
 impl<'py> BrushCapabilitiesSculpt<'py> {
+  pub fn unbind(self) -> BrushCapabilitiesSculptPy {
+     BrushCapabilitiesSculptPy(self.0.unbind())
+  }
     pub fn get_has_accumulate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_accumulate")?;
         x.extract()

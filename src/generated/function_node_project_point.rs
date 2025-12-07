@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeProjectPoint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeProjectPointPy(pub Py<PyAny>);
+impl Clone for FunctionNodeProjectPointPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeProjectPoint<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeProjectPoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> FunctionNodeProjectPoint<'py> {
+  pub fn unbind(self) -> FunctionNodeProjectPointPy {
+     FunctionNodeProjectPointPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeProjectPointInputNodeSocketVectorXYZ {

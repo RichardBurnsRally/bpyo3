@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MultiplyStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MultiplyStripPy(pub Py<PyAny>);
+impl Clone for MultiplyStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MultiplyStrip<'py> {
     const PYTHON_TYPE: &'static str = "MultiplyStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for MultiplyStrip<'py> {
 impl<'py> IsEffectStrip<'py> for MultiplyStrip<'py> {}
 impl<'py> IsStrip<'py> for MultiplyStrip<'py> {}
 impl<'py> MultiplyStrip<'py> {
+  pub fn unbind(self) -> MultiplyStripPy {
+     MultiplyStripPy(self.0.unbind())
+  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

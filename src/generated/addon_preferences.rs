@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AddonPreferences<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AddonPreferencesPy(pub Py<PyAny>);
+impl Clone for AddonPreferencesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AddonPreferences<'py> {
     const PYTHON_TYPE: &'static str = "AddonPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for AddonPreferences<'py> {
 }
 impl<'py> IsAddonPreferences<'py> for AddonPreferences<'py> {}
 impl<'py> AddonPreferences<'py> {
+  pub fn unbind(self) -> AddonPreferencesPy {
+     AddonPreferencesPy(self.0.unbind())
+  }
 }
 pub trait IsAddonPreferences<'py>: BpyStruct<'py> {
     fn get_bl_idname(&self) -> PyResult<String> {

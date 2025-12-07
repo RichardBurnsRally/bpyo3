@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LimitRotationConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LimitRotationConstraintPy(pub Py<PyAny>);
+impl Clone for LimitRotationConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LimitRotationConstraint<'py> {
     const PYTHON_TYPE: &'static str = "LimitRotationConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for LimitRotationConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for LimitRotationConstraint<'py> {}
 impl<'py> LimitRotationConstraint<'py> {
+  pub fn unbind(self) -> LimitRotationConstraintPy {
+     LimitRotationConstraintPy(self.0.unbind())
+  }
     pub fn get_use_limit_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_limit_x")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeRGBCurve<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeRGBCurvePy(pub Py<PyAny>);
+impl Clone for ShaderNodeRGBCurvePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeRGBCurve<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeRGBCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> ShaderNodeRGBCurve<'py> {
+  pub fn unbind(self) -> ShaderNodeRGBCurvePy {
+     ShaderNodeRGBCurvePy(self.0.unbind())
+  }
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
         x.extract()

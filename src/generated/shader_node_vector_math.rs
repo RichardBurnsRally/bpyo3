@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVectorMath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeVectorMathPy(pub Py<PyAny>);
+impl Clone for ShaderNodeVectorMathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVectorMath<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorMath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> ShaderNodeVectorMath<'py> {
+  pub fn unbind(self) -> ShaderNodeVectorMathPy {
+     ShaderNodeVectorMathPy(self.0.unbind())
+  }
     pub fn get_operation(&self) -> PyResult<NodeVecMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()

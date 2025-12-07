@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PathCompareCollection<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PathCompareCollectionPy(pub Py<PyAny>);
+impl Clone for PathCompareCollectionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PathCompareCollection<'py> {
     const PYTHON_TYPE: &'static str = "PathCompareCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PathCompareCollection<'py> {
     }
 }
 impl<'py> PathCompareCollection<'py> {
+  pub fn unbind(self) -> PathCompareCollectionPy {
+     PathCompareCollectionPy(self.0.unbind())
+  }
 }
 impl<'py> IsBpyPropCollection<'py> for PathCompareCollection<'py> {
     type Item = PathCompare<'py>;

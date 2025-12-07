@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeRegionsScrubbing<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeRegionsScrubbingPy(pub Py<PyAny>);
+impl Clone for ThemeRegionsScrubbingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeRegionsScrubbing<'py> {
     const PYTHON_TYPE: &'static str = "ThemeRegionsScrubbing";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeRegionsScrubbing<'py> {
     }
 }
 impl<'py> ThemeRegionsScrubbing<'py> {
+  pub fn unbind(self) -> ThemeRegionsScrubbingPy {
+     ThemeRegionsScrubbingPy(self.0.unbind())
+  }
     pub fn get_back(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("back")?;
         x.extract()

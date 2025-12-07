@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ColorMixStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ColorMixStripPy(pub Py<PyAny>);
+impl Clone for ColorMixStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ColorMixStrip<'py> {
     const PYTHON_TYPE: &'static str = "ColorMixStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for ColorMixStrip<'py> {
 impl<'py> IsEffectStrip<'py> for ColorMixStrip<'py> {}
 impl<'py> IsStrip<'py> for ColorMixStrip<'py> {}
 impl<'py> ColorMixStrip<'py> {
+  pub fn unbind(self) -> ColorMixStripPy {
+     ColorMixStripPy(self.0.unbind())
+  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCornersOfFace<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeCornersOfFacePy(pub Py<PyAny>);
+impl Clone for GeometryNodeCornersOfFacePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCornersOfFace<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCornersOfFace";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeCornersOfFace<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCornersOfFace<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCornersOfFace<'py> {}
 impl<'py> GeometryNodeCornersOfFace<'py> {
+  pub fn unbind(self) -> GeometryNodeCornersOfFacePy {
+     GeometryNodeCornersOfFacePy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCornersOfFaceInputNodeSocketInt {

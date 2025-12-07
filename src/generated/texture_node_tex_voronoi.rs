@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TextureNodeTexVoronoi<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextureNodeTexVoronoiPy(pub Py<PyAny>);
+impl Clone for TextureNodeTexVoronoiPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeTexVoronoi<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeTexVoronoi";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,4 +57,7 @@ impl<'py> IsTextureNode<'py> for TextureNodeTexVoronoi<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeTexVoronoi<'py> {}
 impl<'py> IsNode<'py> for TextureNodeTexVoronoi<'py> {}
 impl<'py> TextureNodeTexVoronoi<'py> {
+  pub fn unbind(self) -> TextureNodeTexVoronoiPy {
+     TextureNodeTexVoronoiPy(self.0.unbind())
+  }
 }

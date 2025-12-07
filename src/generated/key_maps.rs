@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct KeyMaps<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KeyMapsPy(pub Py<PyAny>);
+impl Clone for KeyMapsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for KeyMaps<'py> {
     const PYTHON_TYPE: &'static str = "KeyMaps";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for KeyMaps<'py> {
     }
 }
 impl<'py> KeyMaps<'py> {
+  pub fn unbind(self) -> KeyMapsPy {
+     KeyMapsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         name: &str,

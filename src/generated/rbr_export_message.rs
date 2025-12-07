@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetRBRExportMessageTarget {
 
 #[derive(Clone, Debug)]
 pub struct RBRExportMessage<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRExportMessagePy(pub Py<PyAny>);
+impl Clone for RBRExportMessagePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRExportMessage<'py> {
     const PYTHON_TYPE: &'static str = "RBRExportMessage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -79,6 +86,9 @@ impl<'py> IntoPyObject<'py> for RBRExportMessage<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRExportMessage<'py> {}
 impl<'py> RBRExportMessage<'py> {
+  pub fn unbind(self) -> RBRExportMessagePy {
+     RBRExportMessagePy(self.0.unbind())
+  }
     pub fn get_message(&self) -> PyResult<String> {
         let x = self.bound().getattr("message")?;
         x.extract()

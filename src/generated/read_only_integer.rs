@@ -56,6 +56,13 @@ impl BpyPropCollectionTarget for SetReadOnlyIntegerTarget {
 
 #[derive(Clone, Debug)]
 pub struct ReadOnlyInteger<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ReadOnlyIntegerPy(pub Py<PyAny>);
+impl Clone for ReadOnlyIntegerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ReadOnlyInteger<'py> {
     const PYTHON_TYPE: &'static str = "ReadOnlyInteger";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -88,6 +95,9 @@ impl<'py> IntoPyObject<'py> for ReadOnlyInteger<'py> {
     }
 }
 impl<'py> ReadOnlyInteger<'py> {
+  pub fn unbind(self) -> ReadOnlyIntegerPy {
+     ReadOnlyIntegerPy(self.0.unbind())
+  }
     pub fn get_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("value")?;
         x.extract()

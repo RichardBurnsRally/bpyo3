@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetXrActionMapTarget {
 
 #[derive(Clone, Debug)]
 pub struct XrActionMap<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct XrActionMapPy(pub Py<PyAny>);
+impl Clone for XrActionMapPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for XrActionMap<'py> {
     const PYTHON_TYPE: &'static str = "XrActionMap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for XrActionMap<'py> {
     }
 }
 impl<'py> XrActionMap<'py> {
+  pub fn unbind(self) -> XrActionMapPy {
+     XrActionMapPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

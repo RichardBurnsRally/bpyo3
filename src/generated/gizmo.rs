@@ -420,6 +420,13 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
 
 #[derive(Clone, Debug)]
 pub struct Gizmo<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GizmoPy(pub Py<PyAny>);
+impl Clone for GizmoPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Gizmo<'py> {
     const PYTHON_TYPE: &'static str = "Gizmo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -452,6 +459,9 @@ impl<'py> IntoPyObject<'py> for Gizmo<'py> {
     }
 }
 impl<'py> Gizmo<'py> {
+  pub fn unbind(self) -> GizmoPy {
+     GizmoPy(self.0.unbind())
+  }
     pub fn get_properties(&self) -> PyResult<GizmoProperties<'py>> {
         let x = self.bound().getattr("properties")?;
         x.extract()

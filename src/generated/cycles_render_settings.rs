@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CyclesRenderSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesRenderSettingsPy(pub Py<PyAny>);
+impl Clone for CyclesRenderSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesRenderSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesRenderSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CyclesRenderSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for CyclesRenderSettings<'py> {}
 impl<'py> CyclesRenderSettings<'py> {
+  pub fn unbind(self) -> CyclesRenderSettingsPy {
+     CyclesRenderSettingsPy(self.0.unbind())
+  }
     pub fn get_device(&self) -> PyResult<CyclesRenderSettingsDevice> {
         let x = self.bound().getattr("device")?;
         x.extract()

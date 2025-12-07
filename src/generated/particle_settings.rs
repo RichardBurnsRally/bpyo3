@@ -1951,6 +1951,13 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
 
 #[derive(Clone, Debug)]
 pub struct ParticleSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ParticleSettingsPy(pub Py<PyAny>);
+impl Clone for ParticleSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleSettings<'py> {
     const PYTHON_TYPE: &'static str = "ParticleSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -1984,6 +1991,9 @@ impl<'py> IntoPyObject<'py> for ParticleSettings<'py> {
 }
 impl<'py> IsID<'py> for ParticleSettings<'py> {}
 impl<'py> ParticleSettings<'py> {
+  pub fn unbind(self) -> ParticleSettingsPy {
+     ParticleSettingsPy(self.0.unbind())
+  }
     pub fn get_texture_slots(&self) -> PyResult<ParticleSettingsTextureSlots<'py>> {
         let x = self.bound().getattr("texture_slots")?;
         x.extract()

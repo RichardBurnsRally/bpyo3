@@ -89,6 +89,13 @@ impl BpyPropCollectionTarget for SetCurvePointTarget {
 
 #[derive(Clone, Debug)]
 pub struct CurvePoint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CurvePointPy(pub Py<PyAny>);
+impl Clone for CurvePointPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CurvePoint<'py> {
     const PYTHON_TYPE: &'static str = "CurvePoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -121,6 +128,9 @@ impl<'py> IntoPyObject<'py> for CurvePoint<'py> {
     }
 }
 impl<'py> CurvePoint<'py> {
+  pub fn unbind(self) -> CurvePointPy {
+     CurvePointPy(self.0.unbind())
+  }
     pub fn get_position(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("position")?;
         x.extract()

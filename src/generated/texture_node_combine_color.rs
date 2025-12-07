@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TextureNodeCombineColor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextureNodeCombineColorPy(pub Py<PyAny>);
+impl Clone for TextureNodeCombineColorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeCombineColor<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeCombineColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsTextureNode<'py> for TextureNodeCombineColor<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeCombineColor<'py> {}
 impl<'py> IsNode<'py> for TextureNodeCombineColor<'py> {}
 impl<'py> TextureNodeCombineColor<'py> {
+  pub fn unbind(self) -> TextureNodeCombineColorPy {
+     TextureNodeCombineColorPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()

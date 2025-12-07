@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TextCurve<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextCurvePy(pub Py<PyAny>);
+impl Clone for TextCurvePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextCurve<'py> {
     const PYTHON_TYPE: &'static str = "TextCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for TextCurve<'py> {
 impl<'py> IsCurve<'py> for TextCurve<'py> {}
 impl<'py> IsID<'py> for TextCurve<'py> {}
 impl<'py> TextCurve<'py> {
+  pub fn unbind(self) -> TextCurvePy {
+     TextCurvePy(self.0.unbind())
+  }
     pub fn get_align_x(&self) -> PyResult<TextCurveAlignX> {
         let x = self.bound().getattr("align_x")?;
         x.extract()

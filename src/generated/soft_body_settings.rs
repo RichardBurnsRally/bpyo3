@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SoftBodySettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SoftBodySettingsPy(pub Py<PyAny>);
+impl Clone for SoftBodySettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SoftBodySettings<'py> {
     const PYTHON_TYPE: &'static str = "SoftBodySettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SoftBodySettings<'py> {
     }
 }
 impl<'py> SoftBodySettings<'py> {
+  pub fn unbind(self) -> SoftBodySettingsPy {
+     SoftBodySettingsPy(self.0.unbind())
+  }
     pub fn get_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("friction")?;
         x.extract()

@@ -261,6 +261,13 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
 
 #[derive(Clone, Debug)]
 pub struct AnnotationLayer<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AnnotationLayerPy(pub Py<PyAny>);
+impl Clone for AnnotationLayerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AnnotationLayer<'py> {
     const PYTHON_TYPE: &'static str = "AnnotationLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -293,6 +300,9 @@ impl<'py> IntoPyObject<'py> for AnnotationLayer<'py> {
     }
 }
 impl<'py> AnnotationLayer<'py> {
+  pub fn unbind(self) -> AnnotationLayerPy {
+     AnnotationLayerPy(self.0.unbind())
+  }
     pub fn get_info(&self) -> PyResult<String> {
         let x = self.bound().getattr("info")?;
         x.extract()

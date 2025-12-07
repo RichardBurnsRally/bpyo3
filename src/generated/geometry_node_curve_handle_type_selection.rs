@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveHandleTypeSelection<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeCurveHandleTypeSelectionPy(pub Py<PyAny>);
+impl Clone for GeometryNodeCurveHandleTypeSelectionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCurveHandleTypeSelection<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveHandleTypeSelection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeCurveHandleTypeSelection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveHandleTypeSelection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveHandleTypeSelection<'py> {}
 impl<'py> GeometryNodeCurveHandleTypeSelection<'py> {
+  pub fn unbind(self) -> GeometryNodeCurveHandleTypeSelectionPy {
+     GeometryNodeCurveHandleTypeSelectionPy(self.0.unbind())
+  }
     pub fn get_handle_type(&self) -> PyResult<GeometryNodeCurveHandleTypeSelectionHandleType> {
         let x = self.bound().getattr("handle_type")?;
         x.extract()

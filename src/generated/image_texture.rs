@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ImageTexture<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ImageTexturePy(pub Py<PyAny>);
+impl Clone for ImageTexturePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ImageTexture<'py> {
     const PYTHON_TYPE: &'static str = "ImageTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for ImageTexture<'py> {
 impl<'py> IsTexture<'py> for ImageTexture<'py> {}
 impl<'py> IsID<'py> for ImageTexture<'py> {}
 impl<'py> ImageTexture<'py> {
+  pub fn unbind(self) -> ImageTexturePy {
+     ImageTexturePy(self.0.unbind())
+  }
     pub fn get_use_interpolation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_interpolation")?;
         x.extract()

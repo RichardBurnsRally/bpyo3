@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SequencerCompositorModifierData<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SequencerCompositorModifierDataPy(pub Py<PyAny>);
+impl Clone for SequencerCompositorModifierDataPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerCompositorModifierData<'py> {
     const PYTHON_TYPE: &'static str = "SequencerCompositorModifierData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SequencerCompositorModifierData<'py> {
 }
 impl<'py> IsStripModifier<'py> for SequencerCompositorModifierData<'py> {}
 impl<'py> SequencerCompositorModifierData<'py> {
+  pub fn unbind(self) -> SequencerCompositorModifierDataPy {
+     SequencerCompositorModifierDataPy(self.0.unbind())
+  }
     pub fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_group")?;
         x.extract()

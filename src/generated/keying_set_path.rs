@@ -136,6 +136,13 @@ impl BpyPropCollectionTarget for SetKeyingSetPathTarget {
 
 #[derive(Clone, Debug)]
 pub struct KeyingSetPath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KeyingSetPathPy(pub Py<PyAny>);
+impl Clone for KeyingSetPathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for KeyingSetPath<'py> {
     const PYTHON_TYPE: &'static str = "KeyingSetPath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -168,6 +175,9 @@ impl<'py> IntoPyObject<'py> for KeyingSetPath<'py> {
     }
 }
 impl<'py> KeyingSetPath<'py> {
+  pub fn unbind(self) -> KeyingSetPathPy {
+     KeyingSetPathPy(self.0.unbind())
+  }
     pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("id")?;
         x.extract()

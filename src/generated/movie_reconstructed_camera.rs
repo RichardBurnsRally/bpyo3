@@ -71,6 +71,13 @@ impl BpyPropCollectionTarget for SetMovieReconstructedCameraTarget {
 
 #[derive(Clone, Debug)]
 pub struct MovieReconstructedCamera<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieReconstructedCameraPy(pub Py<PyAny>);
+impl Clone for MovieReconstructedCameraPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieReconstructedCamera<'py> {
     const PYTHON_TYPE: &'static str = "MovieReconstructedCamera";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -103,6 +110,9 @@ impl<'py> IntoPyObject<'py> for MovieReconstructedCamera<'py> {
     }
 }
 impl<'py> MovieReconstructedCamera<'py> {
+  pub fn unbind(self) -> MovieReconstructedCameraPy {
+     MovieReconstructedCameraPy(self.0.unbind())
+  }
     pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()

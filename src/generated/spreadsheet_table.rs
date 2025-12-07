@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetSpreadsheetTableTarget {
 
 #[derive(Clone, Debug)]
 pub struct SpreadsheetTable<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpreadsheetTablePy(pub Py<PyAny>);
+impl Clone for SpreadsheetTablePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetTable<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetTable";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for SpreadsheetTable<'py> {
     }
 }
 impl<'py> SpreadsheetTable<'py> {
+  pub fn unbind(self) -> SpreadsheetTablePy {
+     SpreadsheetTablePy(self.0.unbind())
+  }
     pub fn get_id(&self) -> PyResult<SpreadsheetTableID<'py>> {
         let x = self.bound().getattr("id")?;
         x.extract()

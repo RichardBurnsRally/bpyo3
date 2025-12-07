@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilArmatureModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilArmatureModifierPy(pub Py<PyAny>);
+impl Clone for GreasePencilArmatureModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilArmatureModifier<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilArmatureModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilArmatureModifier<'py> {
 }
 impl<'py> IsModifier<'py> for GreasePencilArmatureModifier<'py> {}
 impl<'py> GreasePencilArmatureModifier<'py> {
+  pub fn unbind(self) -> GreasePencilArmatureModifierPy {
+     GreasePencilArmatureModifierPy(self.0.unbind())
+  }
     pub fn get_vertex_group_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_name")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SequencerTimelineOverlay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SequencerTimelineOverlayPy(pub Py<PyAny>);
+impl Clone for SequencerTimelineOverlayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerTimelineOverlay<'py> {
     const PYTHON_TYPE: &'static str = "SequencerTimelineOverlay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SequencerTimelineOverlay<'py> {
     }
 }
 impl<'py> SequencerTimelineOverlay<'py> {
+  pub fn unbind(self) -> SequencerTimelineOverlayPy {
+     SequencerTimelineOverlayPy(self.0.unbind())
+  }
     pub fn get_waveform_display_type(&self) -> PyResult<SequencerTimelineOverlayWaveformDisplayType> {
         let x = self.bound().getattr("waveform_display_type")?;
         x.extract()

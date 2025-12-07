@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetIntAttributeValueTarget {
 
 #[derive(Clone, Debug)]
 pub struct IntAttributeValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct IntAttributeValuePy(pub Py<PyAny>);
+impl Clone for IntAttributeValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for IntAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "IntAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for IntAttributeValue<'py> {
     }
 }
 impl<'py> IntAttributeValue<'py> {
+  pub fn unbind(self) -> IntAttributeValuePy {
+     IntAttributeValuePy(self.0.unbind())
+  }
     pub fn get_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("value")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshCylinder<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeMeshCylinderPy(pub Py<PyAny>);
+impl Clone for GeometryNodeMeshCylinderPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeMeshCylinder<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshCylinder";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeMeshCylinder<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshCylinder<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshCylinder<'py> {}
 impl<'py> GeometryNodeMeshCylinder<'py> {
+  pub fn unbind(self) -> GeometryNodeMeshCylinderPy {
+     GeometryNodeMeshCylinderPy(self.0.unbind())
+  }
     pub fn get_fill_type(&self) -> PyResult<NodeGeometryMeshCircleFillTypeItems> {
         let x = self.bound().getattr("fill_type")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeUVMap<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeUVMapPy(pub Py<PyAny>);
+impl Clone for ShaderNodeUVMapPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeUVMap<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeUVMap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> ShaderNodeUVMap<'py> {
+  pub fn unbind(self) -> ShaderNodeUVMapPy {
+     ShaderNodeUVMapPy(self.0.unbind())
+  }
     pub fn get_from_instancer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("from_instancer")?;
         x.extract()

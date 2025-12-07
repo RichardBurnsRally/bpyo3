@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RenderSlots<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RenderSlotsPy(pub Py<PyAny>);
+impl Clone for RenderSlotsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RenderSlots<'py> {
     const PYTHON_TYPE: &'static str = "RenderSlots";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for RenderSlots<'py> {
     }
 }
 impl<'py> RenderSlots<'py> {
+  pub fn unbind(self) -> RenderSlotsPy {
+     RenderSlotsPy(self.0.unbind())
+  }
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()

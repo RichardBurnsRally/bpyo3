@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ParticleInstanceModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ParticleInstanceModifierPy(pub Py<PyAny>);
+impl Clone for ParticleInstanceModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleInstanceModifier<'py> {
     const PYTHON_TYPE: &'static str = "ParticleInstanceModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ParticleInstanceModifier<'py> {
 }
 impl<'py> IsModifier<'py> for ParticleInstanceModifier<'py> {}
 impl<'py> ParticleInstanceModifier<'py> {
+  pub fn unbind(self) -> ParticleInstanceModifierPy {
+     ParticleInstanceModifierPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

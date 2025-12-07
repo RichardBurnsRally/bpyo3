@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct VolumeRender<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VolumeRenderPy(pub Py<PyAny>);
+impl Clone for VolumeRenderPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VolumeRender<'py> {
     const PYTHON_TYPE: &'static str = "VolumeRender";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for VolumeRender<'py> {
     }
 }
 impl<'py> VolumeRender<'py> {
+  pub fn unbind(self) -> VolumeRenderPy {
+     VolumeRenderPy(self.0.unbind())
+  }
     pub fn get_precision(&self) -> PyResult<VolumeRenderPrecision> {
         let x = self.bound().getattr("precision")?;
         x.extract()

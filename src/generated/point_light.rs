@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PointLight<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PointLightPy(pub Py<PyAny>);
+impl Clone for PointLightPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PointLight<'py> {
     const PYTHON_TYPE: &'static str = "PointLight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for PointLight<'py> {
 impl<'py> IsLight<'py> for PointLight<'py> {}
 impl<'py> IsID<'py> for PointLight<'py> {}
 impl<'py> PointLight<'py> {
+  pub fn unbind(self) -> PointLightPy {
+     PointLightPy(self.0.unbind())
+  }
     pub fn get_use_soft_falloff(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_soft_falloff")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderFxRim<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderFxRimPy(pub Py<PyAny>);
+impl Clone for ShaderFxRimPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFxRim<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFxRim";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ShaderFxRim<'py> {
 }
 impl<'py> IsShaderFx<'py> for ShaderFxRim<'py> {}
 impl<'py> ShaderFxRim<'py> {
+  pub fn unbind(self) -> ShaderFxRimPy {
+     ShaderFxRimPy(self.0.unbind())
+  }
     pub fn get_offset(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()

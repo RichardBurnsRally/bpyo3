@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SequencerTonemapModifierData<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SequencerTonemapModifierDataPy(pub Py<PyAny>);
+impl Clone for SequencerTonemapModifierDataPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerTonemapModifierData<'py> {
     const PYTHON_TYPE: &'static str = "SequencerTonemapModifierData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SequencerTonemapModifierData<'py> {
 }
 impl<'py> IsStripModifier<'py> for SequencerTonemapModifierData<'py> {}
 impl<'py> SequencerTonemapModifierData<'py> {
+  pub fn unbind(self) -> SequencerTonemapModifierDataPy {
+     SequencerTonemapModifierDataPy(self.0.unbind())
+  }
     pub fn get_tonemap_type(&self) -> PyResult<SequencerTonemapModifierDataTonemapType> {
         let x = self.bound().getattr("tonemap_type")?;
         x.extract()

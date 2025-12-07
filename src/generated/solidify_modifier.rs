@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SolidifyModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SolidifyModifierPy(pub Py<PyAny>);
+impl Clone for SolidifyModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SolidifyModifier<'py> {
     const PYTHON_TYPE: &'static str = "SolidifyModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SolidifyModifier<'py> {
 }
 impl<'py> IsModifier<'py> for SolidifyModifier<'py> {}
 impl<'py> SolidifyModifier<'py> {
+  pub fn unbind(self) -> SolidifyModifierPy {
+     SolidifyModifierPy(self.0.unbind())
+  }
     pub fn get_solidify_mode(&self) -> PyResult<SolidifyModifierSolidifyMode> {
         let x = self.bound().getattr("solidify_mode")?;
         x.extract()

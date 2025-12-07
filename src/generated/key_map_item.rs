@@ -269,6 +269,13 @@ impl BpyPropCollectionTarget for SetKeyMapItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct KeyMapItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KeyMapItemPy(pub Py<PyAny>);
+impl Clone for KeyMapItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for KeyMapItem<'py> {
     const PYTHON_TYPE: &'static str = "KeyMapItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -301,6 +308,9 @@ impl<'py> IntoPyObject<'py> for KeyMapItem<'py> {
     }
 }
 impl<'py> KeyMapItem<'py> {
+  pub fn unbind(self) -> KeyMapItemPy {
+     KeyMapItemPy(self.0.unbind())
+  }
     pub fn get_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("idname")?;
         x.extract()

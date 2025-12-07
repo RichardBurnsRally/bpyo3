@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ForeachGeometryElementZoneViewerPathElem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ForeachGeometryElementZoneViewerPathElemPy(pub Py<PyAny>);
+impl Clone for ForeachGeometryElementZoneViewerPathElemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ForeachGeometryElementZoneViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "ForeachGeometryElementZoneViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ForeachGeometryElementZoneViewerPathElem<'py> {
 }
 impl<'py> IsViewerPathElem<'py> for ForeachGeometryElementZoneViewerPathElem<'py> {}
 impl<'py> ForeachGeometryElementZoneViewerPathElem<'py> {
+  pub fn unbind(self) -> ForeachGeometryElementZoneViewerPathElemPy {
+     ForeachGeometryElementZoneViewerPathElemPy(self.0.unbind())
+  }
     pub fn get_zone_output_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("zone_output_node_id")?;
         x.extract()

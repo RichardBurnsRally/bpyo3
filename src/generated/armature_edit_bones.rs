@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ArmatureEditBones<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ArmatureEditBonesPy(pub Py<PyAny>);
+impl Clone for ArmatureEditBonesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ArmatureEditBones<'py> {
     const PYTHON_TYPE: &'static str = "ArmatureEditBones";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ArmatureEditBones<'py> {
     }
 }
 impl<'py> ArmatureEditBones<'py> {
+  pub fn unbind(self) -> ArmatureEditBonesPy {
+     ArmatureEditBonesPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<EditBone<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

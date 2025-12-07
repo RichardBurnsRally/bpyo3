@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AreaSpaces<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AreaSpacesPy(pub Py<PyAny>);
+impl Clone for AreaSpacesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AreaSpaces<'py> {
     const PYTHON_TYPE: &'static str = "AreaSpaces";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AreaSpaces<'py> {
     }
 }
 impl<'py> AreaSpaces<'py> {
+  pub fn unbind(self) -> AreaSpacesPy {
+     AreaSpacesPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<SomeSpace<'py>> {
         let x = self.bound().getattr("active")?;
         x.extract()

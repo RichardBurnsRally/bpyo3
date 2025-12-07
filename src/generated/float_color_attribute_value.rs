@@ -84,6 +84,13 @@ impl BpyPropCollectionTarget for SetFloatColorAttributeValueTarget {
 
 #[derive(Clone, Debug)]
 pub struct FloatColorAttributeValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FloatColorAttributeValuePy(pub Py<PyAny>);
+impl Clone for FloatColorAttributeValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FloatColorAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "FloatColorAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -116,6 +123,9 @@ impl<'py> IntoPyObject<'py> for FloatColorAttributeValue<'py> {
     }
 }
 impl<'py> FloatColorAttributeValue<'py> {
+  pub fn unbind(self) -> FloatColorAttributeValuePy {
+     FloatColorAttributeValuePy(self.0.unbind())
+  }
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()

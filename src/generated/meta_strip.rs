@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MetaStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MetaStripPy(pub Py<PyAny>);
+impl Clone for MetaStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MetaStrip<'py> {
     const PYTHON_TYPE: &'static str = "MetaStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for MetaStrip<'py> {
 }
 impl<'py> IsStrip<'py> for MetaStrip<'py> {}
 impl<'py> MetaStrip<'py> {
+  pub fn unbind(self) -> MetaStripPy {
+     MetaStripPy(self.0.unbind())
+  }
     pub fn get_strips(&self) -> PyResult<StripsMeta<'py>> {
         let x = self.bound().getattr("strips")?;
         x.extract()

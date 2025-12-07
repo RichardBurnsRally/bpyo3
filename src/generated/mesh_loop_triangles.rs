@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MeshLoopTriangles<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshLoopTrianglesPy(pub Py<PyAny>);
+impl Clone for MeshLoopTrianglesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshLoopTriangles<'py> {
     const PYTHON_TYPE: &'static str = "MeshLoopTriangles";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MeshLoopTriangles<'py> {
     }
 }
 impl<'py> MeshLoopTriangles<'py> {
+  pub fn unbind(self) -> MeshLoopTrianglesPy {
+     MeshLoopTrianglesPy(self.0.unbind())
+  }
 }
 impl<'py> IsBpyPropCollection<'py> for MeshLoopTriangles<'py> {
     type Item = MeshLoopTriangle<'py>;

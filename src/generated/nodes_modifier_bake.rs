@@ -115,6 +115,13 @@ impl BpyPropCollectionTarget for SetNodesModifierBakeTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodesModifierBake<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodesModifierBakePy(pub Py<PyAny>);
+impl Clone for NodesModifierBakePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierBake<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierBake";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -147,6 +154,9 @@ impl<'py> IntoPyObject<'py> for NodesModifierBake<'py> {
     }
 }
 impl<'py> NodesModifierBake<'py> {
+  pub fn unbind(self) -> NodesModifierBakePy {
+     NodesModifierBakePy(self.0.unbind())
+  }
     pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()

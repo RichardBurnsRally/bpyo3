@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeLinks<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeLinksPy(pub Py<PyAny>);
+impl Clone for NodeLinksPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeLinks<'py> {
     const PYTHON_TYPE: &'static str = "NodeLinks";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NodeLinks<'py> {
     }
 }
 impl<'py> NodeLinks<'py> {
+  pub fn unbind(self) -> NodeLinksPy {
+     NodeLinksPy(self.0.unbind())
+  }
     pub fn new<T0, T1>(
         &self,
         input: &T0,

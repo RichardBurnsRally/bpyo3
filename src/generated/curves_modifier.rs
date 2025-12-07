@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CurvesModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CurvesModifierPy(pub Py<PyAny>);
+impl Clone for CurvesModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CurvesModifier<'py> {
     const PYTHON_TYPE: &'static str = "CurvesModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CurvesModifier<'py> {
 }
 impl<'py> IsStripModifier<'py> for CurvesModifier<'py> {}
 impl<'py> CurvesModifier<'py> {
+  pub fn unbind(self) -> CurvesModifierPy {
+     CurvesModifierPy(self.0.unbind())
+  }
     pub fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_mapping")?;
         x.extract()

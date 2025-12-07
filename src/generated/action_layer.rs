@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetActionLayerTarget {
 
 #[derive(Clone, Debug)]
 pub struct ActionLayer<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionLayerPy(pub Py<PyAny>);
+impl Clone for ActionLayerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionLayer<'py> {
     const PYTHON_TYPE: &'static str = "ActionLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for ActionLayer<'py> {
     }
 }
 impl<'py> ActionLayer<'py> {
+  pub fn unbind(self) -> ActionLayerPy {
+     ActionLayerPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

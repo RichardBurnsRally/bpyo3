@@ -82,6 +82,13 @@ impl BpyPropCollectionTarget for SetMotionPathVertTarget {
 
 #[derive(Clone, Debug)]
 pub struct MotionPathVert<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MotionPathVertPy(pub Py<PyAny>);
+impl Clone for MotionPathVertPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MotionPathVert<'py> {
     const PYTHON_TYPE: &'static str = "MotionPathVert";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -114,6 +121,9 @@ impl<'py> IntoPyObject<'py> for MotionPathVert<'py> {
     }
 }
 impl<'py> MotionPathVert<'py> {
+  pub fn unbind(self) -> MotionPathVertPy {
+     MotionPathVertPy(self.0.unbind())
+  }
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()

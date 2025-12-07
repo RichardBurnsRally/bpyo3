@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PointCache<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PointCachePy(pub Py<PyAny>);
+impl Clone for PointCachePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PointCache<'py> {
     const PYTHON_TYPE: &'static str = "PointCache";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PointCache<'py> {
     }
 }
 impl<'py> PointCache<'py> {
+  pub fn unbind(self) -> PointCachePy {
+     PointCachePy(self.0.unbind())
+  }
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()

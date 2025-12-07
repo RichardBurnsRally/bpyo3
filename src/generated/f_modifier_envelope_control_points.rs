@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FModifierEnvelopeControlPoints<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FModifierEnvelopeControlPointsPy(pub Py<PyAny>);
+impl Clone for FModifierEnvelopeControlPointsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierEnvelopeControlPoints<'py> {
     const PYTHON_TYPE: &'static str = "FModifierEnvelopeControlPoints";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for FModifierEnvelopeControlPoints<'py> {
     }
 }
 impl<'py> FModifierEnvelopeControlPoints<'py> {
+  pub fn unbind(self) -> FModifierEnvelopeControlPointsPy {
+     FModifierEnvelopeControlPointsPy(self.0.unbind())
+  }
     pub fn add(
         &self,
         frame: f32,

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SelectedUvElement<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SelectedUvElementPy(pub Py<PyAny>);
+impl Clone for SelectedUvElementPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SelectedUvElement<'py> {
     const PYTHON_TYPE: &'static str = "SelectedUvElement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SelectedUvElement<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for SelectedUvElement<'py> {}
 impl<'py> SelectedUvElement<'py> {
+  pub fn unbind(self) -> SelectedUvElementPy {
+     SelectedUvElementPy(self.0.unbind())
+  }
     pub fn get_element_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("element_index")?;
         x.extract()

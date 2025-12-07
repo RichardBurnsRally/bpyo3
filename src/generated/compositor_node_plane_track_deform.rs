@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodePlaneTrackDeform<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodePlaneTrackDeformPy(pub Py<PyAny>);
+impl Clone for CompositorNodePlaneTrackDeformPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodePlaneTrackDeform<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodePlaneTrackDeform";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodePlaneTrackDeform<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodePlaneTrackDeform<'py> {}
 impl<'py> IsNode<'py> for CompositorNodePlaneTrackDeform<'py> {}
 impl<'py> CompositorNodePlaneTrackDeform<'py> {
+  pub fn unbind(self) -> CompositorNodePlaneTrackDeformPy {
+     CompositorNodePlaneTrackDeformPy(self.0.unbind())
+  }
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()

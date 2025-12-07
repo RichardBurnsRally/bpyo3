@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PaintModeSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PaintModeSettingsPy(pub Py<PyAny>);
+impl Clone for PaintModeSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PaintModeSettings<'py> {
     const PYTHON_TYPE: &'static str = "PaintModeSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PaintModeSettings<'py> {
     }
 }
 impl<'py> PaintModeSettings<'py> {
+  pub fn unbind(self) -> PaintModeSettingsPy {
+     PaintModeSettingsPy(self.0.unbind())
+  }
     pub fn get_canvas_source(&self) -> PyResult<PaintModeSettingsCanvasSource> {
         let x = self.bound().getattr("canvas_source")?;
         x.extract()

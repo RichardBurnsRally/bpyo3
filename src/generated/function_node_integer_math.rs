@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeIntegerMath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeIntegerMathPy(pub Py<PyAny>);
+impl Clone for FunctionNodeIntegerMathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeIntegerMath<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeIntegerMath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeIntegerMath<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeIntegerMath<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeIntegerMath<'py> {}
 impl<'py> FunctionNodeIntegerMath<'py> {
+  pub fn unbind(self) -> FunctionNodeIntegerMathPy {
+     FunctionNodeIntegerMathPy(self.0.unbind())
+  }
     pub fn get_operation(&self) -> PyResult<NodeIntegerMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()

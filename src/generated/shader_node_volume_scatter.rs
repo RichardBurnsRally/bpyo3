@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeScatter<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeVolumeScatterPy(pub Py<PyAny>);
+impl Clone for ShaderNodeVolumeScatterPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVolumeScatter<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumeScatter";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeVolumeScatter<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVolumeScatter<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVolumeScatter<'py> {}
 impl<'py> ShaderNodeVolumeScatter<'py> {
+  pub fn unbind(self) -> ShaderNodeVolumeScatterPy {
+     ShaderNodeVolumeScatterPy(self.0.unbind())
+  }
     pub fn get_phase(&self) -> PyResult<ShaderNodeVolumeScatterPhase> {
         let x = self.bound().getattr("phase")?;
         x.extract()

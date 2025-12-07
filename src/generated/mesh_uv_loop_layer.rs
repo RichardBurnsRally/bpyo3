@@ -94,6 +94,13 @@ impl BpyPropCollectionTarget for SetMeshUVLoopLayerTarget {
 
 #[derive(Clone, Debug)]
 pub struct MeshUVLoopLayer<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshUVLoopLayerPy(pub Py<PyAny>);
+impl Clone for MeshUVLoopLayerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshUVLoopLayer<'py> {
     const PYTHON_TYPE: &'static str = "MeshUVLoopLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -126,6 +133,9 @@ impl<'py> IntoPyObject<'py> for MeshUVLoopLayer<'py> {
     }
 }
 impl<'py> MeshUVLoopLayer<'py> {
+  pub fn unbind(self) -> MeshUVLoopLayerPy {
+     MeshUVLoopLayerPy(self.0.unbind())
+  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshUVLoop<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeEllipseMask<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeEllipseMaskPy(pub Py<PyAny>);
+impl Clone for CompositorNodeEllipseMaskPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeEllipseMask<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeEllipseMask";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeEllipseMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeEllipseMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeEllipseMask<'py> {}
 impl<'py> CompositorNodeEllipseMask<'py> {
+  pub fn unbind(self) -> CompositorNodeEllipseMaskPy {
+     CompositorNodeEllipseMaskPy(self.0.unbind())
+  }
     pub fn update(
         &self,
     ) -> PyResult<()>

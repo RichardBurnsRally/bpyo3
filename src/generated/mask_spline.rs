@@ -94,6 +94,13 @@ impl BpyPropCollectionTarget for SetMaskSplineTarget {
 
 #[derive(Clone, Debug)]
 pub struct MaskSpline<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaskSplinePy(pub Py<PyAny>);
+impl Clone for MaskSplinePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MaskSpline<'py> {
     const PYTHON_TYPE: &'static str = "MaskSpline";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -126,6 +133,9 @@ impl<'py> IntoPyObject<'py> for MaskSpline<'py> {
     }
 }
 impl<'py> MaskSpline<'py> {
+  pub fn unbind(self) -> MaskSplinePy {
+     MaskSplinePy(self.0.unbind())
+  }
     pub fn get_offset_mode(&self) -> PyResult<MaskSplineOffsetMode> {
         let x = self.bound().getattr("offset_mode")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RenderSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RenderSettingsPy(pub Py<PyAny>);
+impl Clone for RenderSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RenderSettings<'py> {
     const PYTHON_TYPE: &'static str = "RenderSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for RenderSettings<'py> {
     }
 }
 impl<'py> RenderSettings<'py> {
+  pub fn unbind(self) -> RenderSettingsPy {
+     RenderSettingsPy(self.0.unbind())
+  }
     pub fn get_image_settings(&self) -> PyResult<ImageFormatSettings<'py>> {
         let x = self.bound().getattr("image_settings")?;
         x.extract()

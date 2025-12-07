@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ObjectModifiers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ObjectModifiersPy(pub Py<PyAny>);
+impl Clone for ObjectModifiersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ObjectModifiers<'py> {
     const PYTHON_TYPE: &'static str = "ObjectModifiers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ObjectModifiers<'py> {
     }
 }
 impl<'py> ObjectModifiers<'py> {
+  pub fn unbind(self) -> ObjectModifiersPy {
+     ObjectModifiersPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<SomeModifier<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

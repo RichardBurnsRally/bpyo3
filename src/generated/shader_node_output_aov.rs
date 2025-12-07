@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeOutputAOV<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeOutputAOVPy(pub Py<PyAny>);
+impl Clone for ShaderNodeOutputAOVPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeOutputAOV<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputAOV";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> ShaderNodeOutputAOV<'py> {
+  pub fn unbind(self) -> ShaderNodeOutputAOVPy {
+     ShaderNodeOutputAOVPy(self.0.unbind())
+  }
     pub fn get_aov_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("aov_name")?;
         x.extract()

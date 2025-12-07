@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetConstraintTargetBoneTarget {
 
 #[derive(Clone, Debug)]
 pub struct ConstraintTargetBone<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ConstraintTargetBonePy(pub Py<PyAny>);
+impl Clone for ConstraintTargetBonePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ConstraintTargetBone<'py> {
     const PYTHON_TYPE: &'static str = "ConstraintTargetBone";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for ConstraintTargetBone<'py> {
     }
 }
 impl<'py> ConstraintTargetBone<'py> {
+  pub fn unbind(self) -> ConstraintTargetBonePy {
+     ConstraintTargetBonePy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

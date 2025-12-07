@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetCurveMapTarget {
 
 #[derive(Clone, Debug)]
 pub struct CurveMap<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CurveMapPy(pub Py<PyAny>);
+impl Clone for CurveMapPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CurveMap<'py> {
     const PYTHON_TYPE: &'static str = "CurveMap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for CurveMap<'py> {
     }
 }
 impl<'py> CurveMap<'py> {
+  pub fn unbind(self) -> CurveMapPy {
+     CurveMapPy(self.0.unbind())
+  }
     pub fn get_points(&self) -> PyResult<CurveMapPoints<'py>> {
         let x = self.bound().getattr("points")?;
         x.extract()

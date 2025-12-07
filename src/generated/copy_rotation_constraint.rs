@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CopyRotationConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CopyRotationConstraintPy(pub Py<PyAny>);
+impl Clone for CopyRotationConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CopyRotationConstraint<'py> {
     const PYTHON_TYPE: &'static str = "CopyRotationConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CopyRotationConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for CopyRotationConstraint<'py> {}
 impl<'py> CopyRotationConstraint<'py> {
+  pub fn unbind(self) -> CopyRotationConstraintPy {
+     CopyRotationConstraintPy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeFormatString<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeFormatStringPy(pub Py<PyAny>);
+impl Clone for FunctionNodeFormatStringPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeFormatString<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeFormatString";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> FunctionNodeFormatString<'py> {
+  pub fn unbind(self) -> FunctionNodeFormatStringPy {
+     FunctionNodeFormatStringPy(self.0.unbind())
+  }
     pub fn get_format_items(&self) -> PyResult<NodeFunctionFormatStringItems<'py>> {
         let x = self.bound().getattr("format_items")?;
         x.extract()

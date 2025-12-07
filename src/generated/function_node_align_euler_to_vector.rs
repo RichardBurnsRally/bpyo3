@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeAlignEulerToVector<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeAlignEulerToVectorPy(pub Py<PyAny>);
+impl Clone for FunctionNodeAlignEulerToVectorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeAlignEulerToVector<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeAlignEulerToVector";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeAlignEulerToVector<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAlignEulerToVector<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAlignEulerToVector<'py> {}
 impl<'py> FunctionNodeAlignEulerToVector<'py> {
+  pub fn unbind(self) -> FunctionNodeAlignEulerToVectorPy {
+     FunctionNodeAlignEulerToVectorPy(self.0.unbind())
+  }
     pub fn get_axis(&self) -> PyResult<FunctionNodeAlignEulerToVectorAxis> {
         let x = self.bound().getattr("axis")?;
         x.extract()

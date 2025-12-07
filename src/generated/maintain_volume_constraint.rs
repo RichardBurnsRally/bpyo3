@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MaintainVolumeConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaintainVolumeConstraintPy(pub Py<PyAny>);
+impl Clone for MaintainVolumeConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MaintainVolumeConstraint<'py> {
     const PYTHON_TYPE: &'static str = "MaintainVolumeConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for MaintainVolumeConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for MaintainVolumeConstraint<'py> {}
 impl<'py> MaintainVolumeConstraint<'py> {
+  pub fn unbind(self) -> MaintainVolumeConstraintPy {
+     MaintainVolumeConstraintPy(self.0.unbind())
+  }
     pub fn get_free_axis(&self) -> PyResult<MaintainVolumeConstraintFreeAxis> {
         let x = self.bound().getattr("free_axis")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MaskSplinePoints<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaskSplinePointsPy(pub Py<PyAny>);
+impl Clone for MaskSplinePointsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MaskSplinePoints<'py> {
     const PYTHON_TYPE: &'static str = "MaskSplinePoints";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MaskSplinePoints<'py> {
     }
 }
 impl<'py> MaskSplinePoints<'py> {
+  pub fn unbind(self) -> MaskSplinePointsPy {
+     MaskSplinePointsPy(self.0.unbind())
+  }
     pub fn add(
         &self,
         count: i64,

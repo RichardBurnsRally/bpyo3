@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct StretchToConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StretchToConstraintPy(pub Py<PyAny>);
+impl Clone for StretchToConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StretchToConstraint<'py> {
     const PYTHON_TYPE: &'static str = "StretchToConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for StretchToConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for StretchToConstraint<'py> {}
 impl<'py> StretchToConstraint<'py> {
+  pub fn unbind(self) -> StretchToConstraintPy {
+     StretchToConstraintPy(self.0.unbind())
+  }
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()

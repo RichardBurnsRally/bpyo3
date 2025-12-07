@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SceneStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SceneStripPy(pub Py<PyAny>);
+impl Clone for SceneStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SceneStrip<'py> {
     const PYTHON_TYPE: &'static str = "SceneStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SceneStrip<'py> {
 }
 impl<'py> IsStrip<'py> for SceneStrip<'py> {}
 impl<'py> SceneStrip<'py> {
+  pub fn unbind(self) -> SceneStripPy {
+     SceneStripPy(self.0.unbind())
+  }
     pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;
         x.extract()

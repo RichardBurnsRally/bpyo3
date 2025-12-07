@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeProximity<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeProximityPy(pub Py<PyAny>);
+impl Clone for GeometryNodeProximityPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeProximity<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeProximity";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeProximity<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeProximity<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeProximity<'py> {}
 impl<'py> GeometryNodeProximity<'py> {
+  pub fn unbind(self) -> GeometryNodeProximityPy {
+     GeometryNodeProximityPy(self.0.unbind())
+  }
     pub fn get_target_element(&self) -> PyResult<GeometryNodeProximityTargetElement> {
         let x = self.bound().getattr("target_element")?;
         x.extract()

@@ -108,6 +108,13 @@ impl BpyPropCollectionTarget for SetStripModifierTarget {
 
 #[derive(Clone, Debug)]
 pub struct StripModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StripModifierPy(pub Py<PyAny>);
+impl Clone for StripModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StripModifier<'py> {
     const PYTHON_TYPE: &'static str = "StripModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -141,6 +148,9 @@ impl<'py> IntoPyObject<'py> for StripModifier<'py> {
 }
 impl<'py> IsStripModifier<'py> for StripModifier<'py> {}
 impl<'py> StripModifier<'py> {
+  pub fn unbind(self) -> StripModifierPy {
+     StripModifierPy(self.0.unbind())
+  }
 }
 pub trait IsStripModifier<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

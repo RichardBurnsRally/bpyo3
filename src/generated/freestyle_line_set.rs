@@ -416,6 +416,13 @@ impl BpyPropCollectionTarget for SetFreestyleLineSetTarget {
 
 #[derive(Clone, Debug)]
 pub struct FreestyleLineSet<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FreestyleLineSetPy(pub Py<PyAny>);
+impl Clone for FreestyleLineSetPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FreestyleLineSet<'py> {
     const PYTHON_TYPE: &'static str = "FreestyleLineSet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -448,6 +455,9 @@ impl<'py> IntoPyObject<'py> for FreestyleLineSet<'py> {
     }
 }
 impl<'py> FreestyleLineSet<'py> {
+  pub fn unbind(self) -> FreestyleLineSetPy {
+     FreestyleLineSetPy(self.0.unbind())
+  }
     pub fn get_linestyle(&self) -> PyResult<FreestyleLineStyle<'py>> {
         let x = self.bound().getattr("linestyle")?;
         x.extract()

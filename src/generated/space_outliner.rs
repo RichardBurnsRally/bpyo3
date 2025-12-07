@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceOutliner<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceOutlinerPy(pub Py<PyAny>);
+impl Clone for SpaceOutlinerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceOutliner<'py> {
     const PYTHON_TYPE: &'static str = "SpaceOutliner";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SpaceOutliner<'py> {
 }
 impl<'py> IsSpace<'py> for SpaceOutliner<'py> {}
 impl<'py> SpaceOutliner<'py> {
+  pub fn unbind(self) -> SpaceOutlinerPy {
+     SpaceOutlinerPy(self.0.unbind())
+  }
     pub fn get_display_mode(&self) -> PyResult<SpaceOutlinerDisplayMode> {
         let x = self.bound().getattr("display_mode")?;
         x.extract()

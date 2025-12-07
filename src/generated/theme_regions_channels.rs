@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeRegionsChannels<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeRegionsChannelsPy(pub Py<PyAny>);
+impl Clone for ThemeRegionsChannelsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeRegionsChannels<'py> {
     const PYTHON_TYPE: &'static str = "ThemeRegionsChannels";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeRegionsChannels<'py> {
     }
 }
 impl<'py> ThemeRegionsChannels<'py> {
+  pub fn unbind(self) -> ThemeRegionsChannelsPy {
+     ThemeRegionsChannelsPy(self.0.unbind())
+  }
     pub fn get_back(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("back")?;
         x.extract()

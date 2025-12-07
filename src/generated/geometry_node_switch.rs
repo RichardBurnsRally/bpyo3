@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSwitch<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSwitchPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSwitchPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSwitch<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSwitch";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSwitch<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSwitch<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSwitch<'py> {}
 impl<'py> GeometryNodeSwitch<'py> {
+  pub fn unbind(self) -> GeometryNodeSwitchPy {
+     GeometryNodeSwitchPy(self.0.unbind())
+  }
     pub fn get_input_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("input_type")?;
         x.extract()

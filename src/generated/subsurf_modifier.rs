@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SubsurfModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SubsurfModifierPy(pub Py<PyAny>);
+impl Clone for SubsurfModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SubsurfModifier<'py> {
     const PYTHON_TYPE: &'static str = "SubsurfModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SubsurfModifier<'py> {
 }
 impl<'py> IsModifier<'py> for SubsurfModifier<'py> {}
 impl<'py> SubsurfModifier<'py> {
+  pub fn unbind(self) -> SubsurfModifierPy {
+     SubsurfModifierPy(self.0.unbind())
+  }
     pub fn get_uv_smooth(&self) -> PyResult<SubdivisionUvSmoothItems> {
         let x = self.bound().getattr("uv_smooth")?;
         x.extract()

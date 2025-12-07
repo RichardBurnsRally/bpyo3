@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_TipRemover<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleGeometryModifier_TipRemoverPy(pub Py<PyAny>);
+impl Clone for LineStyleGeometryModifier_TipRemoverPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_TipRemover<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_TipRemover";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_TipRemover<'py> {
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_TipRemover<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_TipRemover<'py> {}
 impl<'py> LineStyleGeometryModifier_TipRemover<'py> {
+  pub fn unbind(self) -> LineStyleGeometryModifier_TipRemoverPy {
+     LineStyleGeometryModifier_TipRemoverPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

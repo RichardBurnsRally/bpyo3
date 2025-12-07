@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMapRange<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeMapRangePy(pub Py<PyAny>);
+impl Clone for ShaderNodeMapRangePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeMapRange<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeMapRange";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> ShaderNodeMapRange<'py> {
+  pub fn unbind(self) -> ShaderNodeMapRangePy {
+     ShaderNodeMapRangePy(self.0.unbind())
+  }
     pub fn get_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp")?;
         x.extract()

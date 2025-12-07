@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MultiresModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MultiresModifierPy(pub Py<PyAny>);
+impl Clone for MultiresModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MultiresModifier<'py> {
     const PYTHON_TYPE: &'static str = "MultiresModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for MultiresModifier<'py> {
 }
 impl<'py> IsModifier<'py> for MultiresModifier<'py> {}
 impl<'py> MultiresModifier<'py> {
+  pub fn unbind(self) -> MultiresModifierPy {
+     MultiresModifierPy(self.0.unbind())
+  }
     pub fn get_uv_smooth(&self) -> PyResult<SubdivisionUvSmoothItems> {
         let x = self.bound().getattr("uv_smooth")?;
         x.extract()

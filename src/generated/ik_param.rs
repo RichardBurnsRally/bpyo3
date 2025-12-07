@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct IKParam<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct IKParamPy(pub Py<PyAny>);
+impl Clone for IKParamPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for IKParam<'py> {
     const PYTHON_TYPE: &'static str = "IKParam";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for IKParam<'py> {
     }
 }
 impl<'py> IKParam<'py> {
+  pub fn unbind(self) -> IKParamPy {
+     IKParamPy(self.0.unbind())
+  }
     pub fn get_ik_solver(&self) -> PyResult<IKParamIkSolver> {
         let x = self.bound().getattr("ik_solver")?;
         x.extract()

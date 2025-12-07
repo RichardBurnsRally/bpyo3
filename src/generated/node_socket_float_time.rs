@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketFloatTime<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketFloatTimePy(pub Py<PyAny>);
+impl Clone for NodeSocketFloatTimePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketFloatTime<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatTime";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeSocketFloatTime<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketFloatTime<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketFloatTime<'py> {}
 impl<'py> NodeSocketFloatTime<'py> {
+  pub fn unbind(self) -> NodeSocketFloatTimePy {
+     NodeSocketFloatTimePy(self.0.unbind())
+  }
     pub fn get_default_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_value")?;
         x.extract()

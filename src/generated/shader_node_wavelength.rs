@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeWavelength<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeWavelengthPy(pub Py<PyAny>);
+impl Clone for ShaderNodeWavelengthPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeWavelength<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeWavelength";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeWavelength<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeWavelength<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeWavelength<'py> {}
 impl<'py> ShaderNodeWavelength<'py> {
+  pub fn unbind(self) -> ShaderNodeWavelengthPy {
+     ShaderNodeWavelengthPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeWavelengthInputNodeSocketFloatWavelength {

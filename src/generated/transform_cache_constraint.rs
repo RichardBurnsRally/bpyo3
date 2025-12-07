@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TransformCacheConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TransformCacheConstraintPy(pub Py<PyAny>);
+impl Clone for TransformCacheConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TransformCacheConstraint<'py> {
     const PYTHON_TYPE: &'static str = "TransformCacheConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for TransformCacheConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for TransformCacheConstraint<'py> {}
 impl<'py> TransformCacheConstraint<'py> {
+  pub fn unbind(self) -> TransformCacheConstraintPy {
+     TransformCacheConstraintPy(self.0.unbind())
+  }
     pub fn get_cache_file(&self) -> PyResult<Option<CacheFile<'py>>> {
         let x = self.bound().getattr("cache_file")?;
         x.extract()

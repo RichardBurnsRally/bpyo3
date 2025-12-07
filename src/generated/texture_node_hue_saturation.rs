@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TextureNodeHueSaturation<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextureNodeHueSaturationPy(pub Py<PyAny>);
+impl Clone for TextureNodeHueSaturationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeHueSaturation<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeHueSaturation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,4 +57,7 @@ impl<'py> IsTextureNode<'py> for TextureNodeHueSaturation<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeHueSaturation<'py> {}
 impl<'py> IsNode<'py> for TextureNodeHueSaturation<'py> {}
 impl<'py> TextureNodeHueSaturation<'py> {
+  pub fn unbind(self) -> TextureNodeHueSaturationPy {
+     TextureNodeHueSaturationPy(self.0.unbind())
+  }
 }

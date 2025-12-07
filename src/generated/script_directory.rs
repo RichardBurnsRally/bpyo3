@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetScriptDirectoryTarget {
 
 #[derive(Clone, Debug)]
 pub struct ScriptDirectory<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ScriptDirectoryPy(pub Py<PyAny>);
+impl Clone for ScriptDirectoryPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ScriptDirectory<'py> {
     const PYTHON_TYPE: &'static str = "ScriptDirectory";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for ScriptDirectory<'py> {
     }
 }
 impl<'py> ScriptDirectory<'py> {
+  pub fn unbind(self) -> ScriptDirectoryPy {
+     ScriptDirectoryPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

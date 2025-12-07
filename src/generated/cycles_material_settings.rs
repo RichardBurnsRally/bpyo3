@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CyclesMaterialSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesMaterialSettingsPy(pub Py<PyAny>);
+impl Clone for CyclesMaterialSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesMaterialSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesMaterialSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CyclesMaterialSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for CyclesMaterialSettings<'py> {}
 impl<'py> CyclesMaterialSettings<'py> {
+  pub fn unbind(self) -> CyclesMaterialSettingsPy {
+     CyclesMaterialSettingsPy(self.0.unbind())
+  }
     pub fn get_emission_sampling(&self) -> PyResult<CyclesMaterialSettingsEmissionSampling> {
         let x = self.bound().getattr("emission_sampling")?;
         x.extract()

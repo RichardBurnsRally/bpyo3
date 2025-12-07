@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetPaintCurveTarget {
 
 #[derive(Clone, Debug)]
 pub struct PaintCurve<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PaintCurvePy(pub Py<PyAny>);
+impl Clone for PaintCurvePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PaintCurve<'py> {
     const PYTHON_TYPE: &'static str = "PaintCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -79,4 +86,7 @@ impl<'py> IntoPyObject<'py> for PaintCurve<'py> {
 }
 impl<'py> IsID<'py> for PaintCurve<'py> {}
 impl<'py> PaintCurve<'py> {
+  pub fn unbind(self) -> PaintCurvePy {
+     PaintCurvePy(self.0.unbind())
+  }
 }

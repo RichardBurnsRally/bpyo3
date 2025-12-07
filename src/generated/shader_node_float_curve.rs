@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeFloatCurve<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeFloatCurvePy(pub Py<PyAny>);
+impl Clone for ShaderNodeFloatCurvePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeFloatCurve<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeFloatCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeFloatCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeFloatCurve<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeFloatCurve<'py> {}
 impl<'py> ShaderNodeFloatCurve<'py> {
+  pub fn unbind(self) -> ShaderNodeFloatCurvePy {
+     ShaderNodeFloatCurvePy(self.0.unbind())
+  }
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
         x.extract()

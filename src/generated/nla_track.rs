@@ -122,6 +122,13 @@ impl BpyPropCollectionTarget for SetNlaTrackTarget {
 
 #[derive(Clone, Debug)]
 pub struct NlaTrack<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NlaTrackPy(pub Py<PyAny>);
+impl Clone for NlaTrackPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NlaTrack<'py> {
     const PYTHON_TYPE: &'static str = "NlaTrack";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -154,6 +161,9 @@ impl<'py> IntoPyObject<'py> for NlaTrack<'py> {
     }
 }
 impl<'py> NlaTrack<'py> {
+  pub fn unbind(self) -> NlaTrackPy {
+     NlaTrackPy(self.0.unbind())
+  }
     pub fn get_strips(&self) -> PyResult<NlaStrips<'py>> {
         let x = self.bound().getattr("strips")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SceneObjects<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SceneObjectsPy(pub Py<PyAny>);
+impl Clone for SceneObjectsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SceneObjects<'py> {
     const PYTHON_TYPE: &'static str = "SceneObjects";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SceneObjects<'py> {
     }
 }
 impl<'py> SceneObjects<'py> {
+  pub fn unbind(self) -> SceneObjectsPy {
+     SceneObjectsPy(self.0.unbind())
+  }
 }
 impl<'py> IsBpyPropCollection<'py> for SceneObjects<'py> {
     type Item = Object<'py>;

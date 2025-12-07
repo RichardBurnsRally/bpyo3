@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilv3LayerGroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilv3LayerGroupPy(pub Py<PyAny>);
+impl Clone for GreasePencilv3LayerGroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilv3LayerGroup<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilv3LayerGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilv3LayerGroup<'py> {
     }
 }
 impl<'py> GreasePencilv3LayerGroup<'py> {
+  pub fn unbind(self) -> GreasePencilv3LayerGroupPy {
+     GreasePencilv3LayerGroupPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<GreasePencilLayerGroup<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

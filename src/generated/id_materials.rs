@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct IDMaterials<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct IDMaterialsPy(pub Py<PyAny>);
+impl Clone for IDMaterialsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for IDMaterials<'py> {
     const PYTHON_TYPE: &'static str = "IDMaterials";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for IDMaterials<'py> {
     }
 }
 impl<'py> IDMaterials<'py> {
+  pub fn unbind(self) -> IDMaterialsPy {
+     IDMaterialsPy(self.0.unbind())
+  }
     pub fn append(
         &self,
         material: &Material<'py>,

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct UILayout<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UILayoutPy(pub Py<PyAny>);
+impl Clone for UILayoutPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UILayout<'py> {
     const PYTHON_TYPE: &'static str = "UILayout";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for UILayout<'py> {
     }
 }
 impl<'py> UILayout<'py> {
+  pub fn unbind(self) -> UILayoutPy {
+     UILayoutPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()

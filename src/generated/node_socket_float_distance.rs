@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketFloatDistance<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketFloatDistancePy(pub Py<PyAny>);
+impl Clone for NodeSocketFloatDistancePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketFloatDistance<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatDistance";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeSocketFloatDistance<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketFloatDistance<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketFloatDistance<'py> {}
 impl<'py> NodeSocketFloatDistance<'py> {
+  pub fn unbind(self) -> NodeSocketFloatDistancePy {
+     NodeSocketFloatDistancePy(self.0.unbind())
+  }
     pub fn get_default_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_value")?;
         x.extract()

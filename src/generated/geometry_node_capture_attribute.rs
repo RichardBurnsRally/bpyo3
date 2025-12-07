@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCaptureAttribute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeCaptureAttributePy(pub Py<PyAny>);
+impl Clone for GeometryNodeCaptureAttributePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCaptureAttribute<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCaptureAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeCaptureAttribute<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCaptureAttribute<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCaptureAttribute<'py> {}
 impl<'py> GeometryNodeCaptureAttribute<'py> {
+  pub fn unbind(self) -> GeometryNodeCaptureAttributePy {
+     GeometryNodeCaptureAttributePy(self.0.unbind())
+  }
     pub fn get_capture_items(&self) -> PyResult<NodeGeometryCaptureAttributeItems<'py>> {
         let x = self.bound().getattr("capture_items")?;
         x.extract()

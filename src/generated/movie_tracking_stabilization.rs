@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MovieTrackingStabilization<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieTrackingStabilizationPy(pub Py<PyAny>);
+impl Clone for MovieTrackingStabilizationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingStabilization<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingStabilization";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MovieTrackingStabilization<'py> {
     }
 }
 impl<'py> MovieTrackingStabilization<'py> {
+  pub fn unbind(self) -> MovieTrackingStabilizationPy {
+     MovieTrackingStabilizationPy(self.0.unbind())
+  }
     pub fn get_use_2d_stabilization(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_2d_stabilization")?;
         x.extract()

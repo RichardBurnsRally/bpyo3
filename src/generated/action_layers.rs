@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ActionLayers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionLayersPy(pub Py<PyAny>);
+impl Clone for ActionLayersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionLayers<'py> {
     const PYTHON_TYPE: &'static str = "ActionLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ActionLayers<'py> {
     }
 }
 impl<'py> ActionLayers<'py> {
+  pub fn unbind(self) -> ActionLayersPy {
+     ActionLayersPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         name: &str,

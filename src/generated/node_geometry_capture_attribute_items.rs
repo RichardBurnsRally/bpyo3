@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeGeometryCaptureAttributeItems<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeGeometryCaptureAttributeItemsPy(pub Py<PyAny>);
+impl Clone for NodeGeometryCaptureAttributeItemsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeGeometryCaptureAttributeItems<'py> {
     const PYTHON_TYPE: &'static str = "NodeGeometryCaptureAttributeItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NodeGeometryCaptureAttributeItems<'py> {
     }
 }
 impl<'py> NodeGeometryCaptureAttributeItems<'py> {
+  pub fn unbind(self) -> NodeGeometryCaptureAttributeItemsPy {
+     NodeGeometryCaptureAttributeItemsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         socket_type: NodeSocketDataTypeItems,

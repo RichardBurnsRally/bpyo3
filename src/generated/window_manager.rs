@@ -115,6 +115,13 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
 
 #[derive(Clone, Debug)]
 pub struct WindowManager<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct WindowManagerPy(pub Py<PyAny>);
+impl Clone for WindowManagerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for WindowManager<'py> {
     const PYTHON_TYPE: &'static str = "WindowManager";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -148,6 +155,9 @@ impl<'py> IntoPyObject<'py> for WindowManager<'py> {
 }
 impl<'py> IsID<'py> for WindowManager<'py> {}
 impl<'py> WindowManager<'py> {
+  pub fn unbind(self) -> WindowManagerPy {
+     WindowManagerPy(self.0.unbind())
+  }
     pub fn get_operators(&self) -> PyResult<BpyPropCollection<'py, Operator<'py>>> {
         let x = self.bound().getattr("operators")?;
         x.extract()

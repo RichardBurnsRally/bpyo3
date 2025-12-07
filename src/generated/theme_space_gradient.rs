@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeSpaceGradient<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeSpaceGradientPy(pub Py<PyAny>);
+impl Clone for ThemeSpaceGradientPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeSpaceGradient<'py> {
     const PYTHON_TYPE: &'static str = "ThemeSpaceGradient";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeSpaceGradient<'py> {
     }
 }
 impl<'py> ThemeSpaceGradient<'py> {
+  pub fn unbind(self) -> ThemeSpaceGradientPy {
+     ThemeSpaceGradientPy(self.0.unbind())
+  }
     pub fn get_gradients(&self) -> PyResult<ThemeGradientColors<'py>> {
         let x = self.bound().getattr("gradients")?;
         x.extract()

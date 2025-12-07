@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeNewGeometry<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeNewGeometryPy(pub Py<PyAny>);
+impl Clone for ShaderNodeNewGeometryPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeNewGeometry<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeNewGeometry";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeNewGeometry<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeNewGeometry<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeNewGeometry<'py> {}
 impl<'py> ShaderNodeNewGeometry<'py> {
+  pub fn unbind(self) -> ShaderNodeNewGeometryPy {
+     ShaderNodeNewGeometryPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeNewGeometryOutputNodeSocketVector {

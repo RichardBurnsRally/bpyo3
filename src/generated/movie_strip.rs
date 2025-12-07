@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MovieStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieStripPy(pub Py<PyAny>);
+impl Clone for MovieStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieStrip<'py> {
     const PYTHON_TYPE: &'static str = "MovieStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for MovieStrip<'py> {
 }
 impl<'py> IsStrip<'py> for MovieStrip<'py> {}
 impl<'py> MovieStrip<'py> {
+  pub fn unbind(self) -> MovieStripPy {
+     MovieStripPy(self.0.unbind())
+  }
     pub fn get_stream_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("stream_index")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TextureNodeValToRGB<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextureNodeValToRGBPy(pub Py<PyAny>);
+impl Clone for TextureNodeValToRGBPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeValToRGB<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeValToRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsTextureNode<'py> for TextureNodeValToRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeValToRGB<'py> {}
 impl<'py> IsNode<'py> for TextureNodeValToRGB<'py> {}
 impl<'py> TextureNodeValToRGB<'py> {
+  pub fn unbind(self) -> TextureNodeValToRGBPy {
+     TextureNodeValToRGBPy(self.0.unbind())
+  }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         x.extract()

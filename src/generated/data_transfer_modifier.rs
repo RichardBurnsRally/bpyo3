@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct DataTransferModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DataTransferModifierPy(pub Py<PyAny>);
+impl Clone for DataTransferModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for DataTransferModifier<'py> {
     const PYTHON_TYPE: &'static str = "DataTransferModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for DataTransferModifier<'py> {
 }
 impl<'py> IsModifier<'py> for DataTransferModifier<'py> {}
 impl<'py> DataTransferModifier<'py> {
+  pub fn unbind(self) -> DataTransferModifierPy {
+     DataTransferModifierPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

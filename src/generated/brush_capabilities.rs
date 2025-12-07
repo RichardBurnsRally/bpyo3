@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BrushCapabilities<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BrushCapabilitiesPy(pub Py<PyAny>);
+impl Clone for BrushCapabilitiesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BrushCapabilities<'py> {
     const PYTHON_TYPE: &'static str = "BrushCapabilities";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BrushCapabilities<'py> {
     }
 }
 impl<'py> BrushCapabilities<'py> {
+  pub fn unbind(self) -> BrushCapabilitiesPy {
+     BrushCapabilitiesPy(self.0.unbind())
+  }
     pub fn get_has_overlay(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_overlay")?;
         x.extract()

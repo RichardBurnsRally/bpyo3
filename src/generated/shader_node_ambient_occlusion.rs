@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeAmbientOcclusion<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeAmbientOcclusionPy(pub Py<PyAny>);
+impl Clone for ShaderNodeAmbientOcclusionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeAmbientOcclusion<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeAmbientOcclusion";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> ShaderNodeAmbientOcclusion<'py> {
+  pub fn unbind(self) -> ShaderNodeAmbientOcclusionPy {
+     ShaderNodeAmbientOcclusionPy(self.0.unbind())
+  }
     pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeInternal<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeInternalPy(pub Py<PyAny>);
+impl Clone for NodeInternalPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeInternal<'py> {
     const PYTHON_TYPE: &'static str = "NodeInternal";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeInternal<'py> {
 impl<'py> IsNode<'py> for NodeInternal<'py> {}
 impl<'py> IsNodeInternal<'py> for NodeInternal<'py> {}
 impl<'py> NodeInternal<'py> {
+  pub fn unbind(self) -> NodeInternalPy {
+     NodeInternalPy(self.0.unbind())
+  }
 }
 pub trait IsNodeInternal<'py>: IsNode<'py> {
     fn poll_instance<T0>(

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct VolumeToMeshModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VolumeToMeshModifierPy(pub Py<PyAny>);
+impl Clone for VolumeToMeshModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VolumeToMeshModifier<'py> {
     const PYTHON_TYPE: &'static str = "VolumeToMeshModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for VolumeToMeshModifier<'py> {
 }
 impl<'py> IsModifier<'py> for VolumeToMeshModifier<'py> {}
 impl<'py> VolumeToMeshModifier<'py> {
+  pub fn unbind(self) -> VolumeToMeshModifierPy {
+     VolumeToMeshModifierPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

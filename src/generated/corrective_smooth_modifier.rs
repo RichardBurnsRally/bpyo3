@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CorrectiveSmoothModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CorrectiveSmoothModifierPy(pub Py<PyAny>);
+impl Clone for CorrectiveSmoothModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CorrectiveSmoothModifier<'py> {
     const PYTHON_TYPE: &'static str = "CorrectiveSmoothModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CorrectiveSmoothModifier<'py> {
 }
 impl<'py> IsModifier<'py> for CorrectiveSmoothModifier<'py> {}
 impl<'py> CorrectiveSmoothModifier<'py> {
+  pub fn unbind(self) -> CorrectiveSmoothModifierPy {
+     CorrectiveSmoothModifierPy(self.0.unbind())
+  }
     pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;
         x.extract()

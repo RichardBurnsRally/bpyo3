@@ -230,6 +230,13 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
 
 #[derive(Clone, Debug)]
 pub struct SpreadsheetRowFilter<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpreadsheetRowFilterPy(pub Py<PyAny>);
+impl Clone for SpreadsheetRowFilterPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetRowFilter<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetRowFilter";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -262,6 +269,9 @@ impl<'py> IntoPyObject<'py> for SpreadsheetRowFilter<'py> {
     }
 }
 impl<'py> SpreadsheetRowFilter<'py> {
+  pub fn unbind(self) -> SpreadsheetRowFilterPy {
+     SpreadsheetRowFilterPy(self.0.unbind())
+  }
     pub fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("enabled")?;
         x.extract()

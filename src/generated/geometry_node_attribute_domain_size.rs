@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeAttributeDomainSize<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeAttributeDomainSizePy(pub Py<PyAny>);
+impl Clone for GeometryNodeAttributeDomainSizePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeAttributeDomainSize<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeAttributeDomainSize";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> GeometryNodeAttributeDomainSize<'py> {
+  pub fn unbind(self) -> GeometryNodeAttributeDomainSizePy {
+     GeometryNodeAttributeDomainSizePy(self.0.unbind())
+  }
     pub fn get_component(&self) -> PyResult<GeometryComponentTypeItems> {
         let x = self.bound().getattr("component")?;
         x.extract()

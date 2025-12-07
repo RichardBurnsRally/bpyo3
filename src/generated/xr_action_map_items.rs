@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct XrActionMapItems<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct XrActionMapItemsPy(pub Py<PyAny>);
+impl Clone for XrActionMapItemsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for XrActionMapItems<'py> {
     const PYTHON_TYPE: &'static str = "XrActionMapItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for XrActionMapItems<'py> {
     }
 }
 impl<'py> XrActionMapItems<'py> {
+  pub fn unbind(self) -> XrActionMapItemsPy {
+     XrActionMapItemsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         name: &str,

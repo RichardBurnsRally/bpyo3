@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MaskSplines<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaskSplinesPy(pub Py<PyAny>);
+impl Clone for MaskSplinesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MaskSplines<'py> {
     const PYTHON_TYPE: &'static str = "MaskSplines";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MaskSplines<'py> {
     }
 }
 impl<'py> MaskSplines<'py> {
+  pub fn unbind(self) -> MaskSplinesPy {
+     MaskSplinesPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<MaskSpline<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

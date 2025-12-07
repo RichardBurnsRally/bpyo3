@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ClothModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ClothModifierPy(pub Py<PyAny>);
+impl Clone for ClothModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ClothModifier<'py> {
     const PYTHON_TYPE: &'static str = "ClothModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ClothModifier<'py> {
 }
 impl<'py> IsModifier<'py> for ClothModifier<'py> {}
 impl<'py> ClothModifier<'py> {
+  pub fn unbind(self) -> ClothModifierPy {
+     ClothModifierPy(self.0.unbind())
+  }
     pub fn get_settings(&self) -> PyResult<ClothSettings<'py>> {
         let x = self.bound().getattr("settings")?;
         x.extract()

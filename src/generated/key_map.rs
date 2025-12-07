@@ -101,6 +101,13 @@ impl BpyPropCollectionTarget for SetKeyMapTarget {
 
 #[derive(Clone, Debug)]
 pub struct KeyMap<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KeyMapPy(pub Py<PyAny>);
+impl Clone for KeyMapPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for KeyMap<'py> {
     const PYTHON_TYPE: &'static str = "KeyMap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -133,6 +140,9 @@ impl<'py> IntoPyObject<'py> for KeyMap<'py> {
     }
 }
 impl<'py> KeyMap<'py> {
+  pub fn unbind(self) -> KeyMapPy {
+     KeyMapPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

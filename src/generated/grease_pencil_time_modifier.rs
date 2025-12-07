@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilTimeModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilTimeModifierPy(pub Py<PyAny>);
+impl Clone for GreasePencilTimeModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilTimeModifier<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilTimeModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilTimeModifier<'py> {
 }
 impl<'py> IsModifier<'py> for GreasePencilTimeModifier<'py> {}
 impl<'py> GreasePencilTimeModifier<'py> {
+  pub fn unbind(self) -> GreasePencilTimeModifierPy {
+     GreasePencilTimeModifierPy(self.0.unbind())
+  }
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputSpecialCharacters<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeInputSpecialCharactersPy(pub Py<PyAny>);
+impl Clone for FunctionNodeInputSpecialCharactersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeInputSpecialCharacters<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputSpecialCharacters";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeInputSpecialCharacters<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputSpecialCharacters<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputSpecialCharacters<'py> {}
 impl<'py> FunctionNodeInputSpecialCharacters<'py> {
+  pub fn unbind(self) -> FunctionNodeInputSpecialCharactersPy {
+     FunctionNodeInputSpecialCharactersPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeInputSpecialCharactersOutputNodeSocketString {

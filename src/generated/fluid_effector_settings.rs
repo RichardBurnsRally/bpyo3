@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FluidEffectorSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FluidEffectorSettingsPy(pub Py<PyAny>);
+impl Clone for FluidEffectorSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FluidEffectorSettings<'py> {
     const PYTHON_TYPE: &'static str = "FluidEffectorSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for FluidEffectorSettings<'py> {
     }
 }
 impl<'py> FluidEffectorSettings<'py> {
+  pub fn unbind(self) -> FluidEffectorSettingsPy {
+     FluidEffectorSettingsPy(self.0.unbind())
+  }
     pub fn get_effector_type(&self) -> PyResult<FluidEffectorSettingsEffectorType> {
         let x = self.bound().getattr("effector_type")?;
         x.extract()

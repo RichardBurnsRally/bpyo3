@@ -57,6 +57,13 @@ impl BpyPropCollectionTarget for SetNodeClosureOutputItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeClosureOutputItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeClosureOutputItemPy(pub Py<PyAny>);
+impl Clone for NodeClosureOutputItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeClosureOutputItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeClosureOutputItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -89,6 +96,9 @@ impl<'py> IntoPyObject<'py> for NodeClosureOutputItem<'py> {
     }
 }
 impl<'py> NodeClosureOutputItem<'py> {
+  pub fn unbind(self) -> NodeClosureOutputItemPy {
+     NodeClosureOutputItemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

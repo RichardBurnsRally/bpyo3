@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct KeyingSetPaths<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KeyingSetPathsPy(pub Py<PyAny>);
+impl Clone for KeyingSetPathsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for KeyingSetPaths<'py> {
     const PYTHON_TYPE: &'static str = "KeyingSetPaths";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for KeyingSetPaths<'py> {
     }
 }
 impl<'py> KeyingSetPaths<'py> {
+  pub fn unbind(self) -> KeyingSetPathsPy {
+     KeyingSetPathsPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<KeyingSetPath<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

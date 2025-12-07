@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSortElements<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSortElementsPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSortElementsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSortElements<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSortElements";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSortElements<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSortElements<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSortElements<'py> {}
 impl<'py> GeometryNodeSortElements<'py> {
+  pub fn unbind(self) -> GeometryNodeSortElementsPy {
+     GeometryNodeSortElementsPy(self.0.unbind())
+  }
     pub fn get_domain(&self) -> PyResult<GeometryNodeSortElementsDomain> {
         let x = self.bound().getattr("domain")?;
         x.extract()

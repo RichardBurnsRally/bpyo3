@@ -57,6 +57,13 @@ impl BpyPropCollectionTarget for SetNodeGeometryCaptureAttributeItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeGeometryCaptureAttributeItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeGeometryCaptureAttributeItemPy(pub Py<PyAny>);
+impl Clone for NodeGeometryCaptureAttributeItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeGeometryCaptureAttributeItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeGeometryCaptureAttributeItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -89,6 +96,9 @@ impl<'py> IntoPyObject<'py> for NodeGeometryCaptureAttributeItem<'py> {
     }
 }
 impl<'py> NodeGeometryCaptureAttributeItem<'py> {
+  pub fn unbind(self) -> NodeGeometryCaptureAttributeItemPy {
+     NodeGeometryCaptureAttributeItemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeAccumulateField<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeAccumulateFieldPy(pub Py<PyAny>);
+impl Clone for GeometryNodeAccumulateFieldPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeAccumulateField<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeAccumulateField";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeAccumulateField<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeAccumulateField<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeAccumulateField<'py> {}
 impl<'py> GeometryNodeAccumulateField<'py> {
+  pub fn unbind(self) -> GeometryNodeAccumulateFieldPy {
+     GeometryNodeAccumulateFieldPy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<GeometryNodeAccumulateFieldDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

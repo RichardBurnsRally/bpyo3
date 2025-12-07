@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct VolumeDisplay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VolumeDisplayPy(pub Py<PyAny>);
+impl Clone for VolumeDisplayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VolumeDisplay<'py> {
     const PYTHON_TYPE: &'static str = "VolumeDisplay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for VolumeDisplay<'py> {
     }
 }
 impl<'py> VolumeDisplay<'py> {
+  pub fn unbind(self) -> VolumeDisplayPy {
+     VolumeDisplayPy(self.0.unbind())
+  }
     pub fn get_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("density")?;
         x.extract()

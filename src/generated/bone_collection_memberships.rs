@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BoneCollectionMemberships<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BoneCollectionMembershipsPy(pub Py<PyAny>);
+impl Clone for BoneCollectionMembershipsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BoneCollectionMemberships<'py> {
     const PYTHON_TYPE: &'static str = "BoneCollectionMemberships";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BoneCollectionMemberships<'py> {
     }
 }
 impl<'py> BoneCollectionMemberships<'py> {
+  pub fn unbind(self) -> BoneCollectionMembershipsPy {
+     BoneCollectionMembershipsPy(self.0.unbind())
+  }
     pub fn clear(
         &self,
     ) -> PyResult<()>

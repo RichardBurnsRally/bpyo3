@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ActionConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionConstraintPy(pub Py<PyAny>);
+impl Clone for ActionConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ActionConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ActionConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for ActionConstraint<'py> {}
 impl<'py> ActionConstraint<'py> {
+  pub fn unbind(self) -> ActionConstraintPy {
+     ActionConstraintPy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

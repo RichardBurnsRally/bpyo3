@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetXrUserPathTarget {
 
 #[derive(Clone, Debug)]
 pub struct XrUserPath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct XrUserPathPy(pub Py<PyAny>);
+impl Clone for XrUserPathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for XrUserPath<'py> {
     const PYTHON_TYPE: &'static str = "XrUserPath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for XrUserPath<'py> {
     }
 }
 impl<'py> XrUserPath<'py> {
+  pub fn unbind(self) -> XrUserPathPy {
+     XrUserPathPy(self.0.unbind())
+  }
     pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()

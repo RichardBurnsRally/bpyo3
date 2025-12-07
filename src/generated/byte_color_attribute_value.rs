@@ -84,6 +84,13 @@ impl BpyPropCollectionTarget for SetByteColorAttributeValueTarget {
 
 #[derive(Clone, Debug)]
 pub struct ByteColorAttributeValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ByteColorAttributeValuePy(pub Py<PyAny>);
+impl Clone for ByteColorAttributeValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ByteColorAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "ByteColorAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -116,6 +123,9 @@ impl<'py> IntoPyObject<'py> for ByteColorAttributeValue<'py> {
     }
 }
 impl<'py> ByteColorAttributeValue<'py> {
+  pub fn unbind(self) -> ByteColorAttributeValuePy {
+     ByteColorAttributeValuePy(self.0.unbind())
+  }
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()

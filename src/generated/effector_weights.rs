@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct EffectorWeights<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct EffectorWeightsPy(pub Py<PyAny>);
+impl Clone for EffectorWeightsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for EffectorWeights<'py> {
     const PYTHON_TYPE: &'static str = "EffectorWeights";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for EffectorWeights<'py> {
     }
 }
 impl<'py> EffectorWeights<'py> {
+  pub fn unbind(self) -> EffectorWeightsPy {
+     EffectorWeightsPy(self.0.unbind())
+  }
     pub fn get_apply_to_hair_growing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("apply_to_hair_growing")?;
         x.extract()

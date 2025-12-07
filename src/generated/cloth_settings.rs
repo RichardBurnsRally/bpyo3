@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ClothSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ClothSettingsPy(pub Py<PyAny>);
+impl Clone for ClothSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ClothSettings<'py> {
     const PYTHON_TYPE: &'static str = "ClothSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ClothSettings<'py> {
     }
 }
 impl<'py> ClothSettings<'py> {
+  pub fn unbind(self) -> ClothSettingsPy {
+     ClothSettingsPy(self.0.unbind())
+  }
     pub fn get_goal_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("goal_min")?;
         x.extract()

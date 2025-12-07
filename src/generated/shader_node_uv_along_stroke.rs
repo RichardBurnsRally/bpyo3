@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeUVAlongStroke<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeUVAlongStrokePy(pub Py<PyAny>);
+impl Clone for ShaderNodeUVAlongStrokePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeUVAlongStroke<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeUVAlongStroke";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> ShaderNodeUVAlongStroke<'py> {
+  pub fn unbind(self) -> ShaderNodeUVAlongStrokePy {
+     ShaderNodeUVAlongStrokePy(self.0.unbind())
+  }
     pub fn get_use_tips(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tips")?;
         x.extract()

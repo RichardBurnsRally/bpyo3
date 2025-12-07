@@ -115,6 +115,13 @@ impl BpyPropCollectionTarget for SetLayerCollectionTarget {
 
 #[derive(Clone, Debug)]
 pub struct LayerCollection<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LayerCollectionPy(pub Py<PyAny>);
+impl Clone for LayerCollectionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LayerCollection<'py> {
     const PYTHON_TYPE: &'static str = "LayerCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -147,6 +154,9 @@ impl<'py> IntoPyObject<'py> for LayerCollection<'py> {
     }
 }
 impl<'py> LayerCollection<'py> {
+  pub fn unbind(self) -> LayerCollectionPy {
+     LayerCollectionPy(self.0.unbind())
+  }
     pub fn get_collection(&self) -> PyResult<Collection<'py>> {
         let x = self.bound().getattr("collection")?;
         x.extract()

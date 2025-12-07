@@ -143,6 +143,13 @@ impl BpyPropCollectionTarget for SetTextTarget {
 
 #[derive(Clone, Debug)]
 pub struct Text<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextPy(pub Py<PyAny>);
+impl Clone for TextPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Text<'py> {
     const PYTHON_TYPE: &'static str = "Text";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -176,6 +183,9 @@ impl<'py> IntoPyObject<'py> for Text<'py> {
 }
 impl<'py> IsID<'py> for Text<'py> {}
 impl<'py> Text<'py> {
+  pub fn unbind(self) -> TextPy {
+     TextPy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

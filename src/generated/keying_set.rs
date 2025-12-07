@@ -115,6 +115,13 @@ impl BpyPropCollectionTarget for SetKeyingSetTarget {
 
 #[derive(Clone, Debug)]
 pub struct KeyingSet<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KeyingSetPy(pub Py<PyAny>);
+impl Clone for KeyingSetPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for KeyingSet<'py> {
     const PYTHON_TYPE: &'static str = "KeyingSet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -147,6 +154,9 @@ impl<'py> IntoPyObject<'py> for KeyingSet<'py> {
     }
 }
 impl<'py> KeyingSet<'py> {
+  pub fn unbind(self) -> KeyingSetPy {
+     KeyingSetPy(self.0.unbind())
+  }
     pub fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;
         x.extract()

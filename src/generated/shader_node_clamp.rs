@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeClamp<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeClampPy(pub Py<PyAny>);
+impl Clone for ShaderNodeClampPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeClamp<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeClamp";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeClamp<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeClamp<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeClamp<'py> {}
 impl<'py> ShaderNodeClamp<'py> {
+  pub fn unbind(self) -> ShaderNodeClampPy {
+     ShaderNodeClampPy(self.0.unbind())
+  }
     pub fn get_clamp_type(&self) -> PyResult<NodeClampItems> {
         let x = self.bound().getattr("clamp_type")?;
         x.extract()

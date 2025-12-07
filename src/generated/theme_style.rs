@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetThemeStyleTarget {
 
 #[derive(Clone, Debug)]
 pub struct ThemeStyle<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeStylePy(pub Py<PyAny>);
+impl Clone for ThemeStylePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeStyle<'py> {
     const PYTHON_TYPE: &'static str = "ThemeStyle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for ThemeStyle<'py> {
     }
 }
 impl<'py> ThemeStyle<'py> {
+  pub fn unbind(self) -> ThemeStylePy {
+     ThemeStylePy(self.0.unbind())
+  }
     pub fn get_panel_title(&self) -> PyResult<ThemeFontStyle<'py>> {
         let x = self.bound().getattr("panel_title")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AnnotationFrames<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AnnotationFramesPy(pub Py<PyAny>);
+impl Clone for AnnotationFramesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AnnotationFrames<'py> {
     const PYTHON_TYPE: &'static str = "AnnotationFrames";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AnnotationFrames<'py> {
     }
 }
 impl<'py> AnnotationFrames<'py> {
+  pub fn unbind(self) -> AnnotationFramesPy {
+     AnnotationFramesPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         frame_number: i64,

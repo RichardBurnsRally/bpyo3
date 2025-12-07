@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeHashValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeHashValuePy(pub Py<PyAny>);
+impl Clone for FunctionNodeHashValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeHashValue<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeHashValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeHashValue<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeHashValue<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeHashValue<'py> {}
 impl<'py> FunctionNodeHashValue<'py> {
+  pub fn unbind(self) -> FunctionNodeHashValuePy {
+     FunctionNodeHashValuePy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketGeometry<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketGeometryPy(pub Py<PyAny>);
+impl Clone for NodeSocketGeometryPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketGeometry<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketGeometry";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,4 +56,7 @@ impl<'py> IntoPyObject<'py> for NodeSocketGeometry<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketGeometry<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketGeometry<'py> {}
 impl<'py> NodeSocketGeometry<'py> {
+  pub fn unbind(self) -> NodeSocketGeometryPy {
+     NodeSocketGeometryPy(self.0.unbind())
+  }
 }

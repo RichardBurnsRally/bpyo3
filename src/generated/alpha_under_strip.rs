@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AlphaUnderStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AlphaUnderStripPy(pub Py<PyAny>);
+impl Clone for AlphaUnderStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AlphaUnderStrip<'py> {
     const PYTHON_TYPE: &'static str = "AlphaUnderStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for AlphaUnderStrip<'py> {
 impl<'py> IsEffectStrip<'py> for AlphaUnderStrip<'py> {}
 impl<'py> IsStrip<'py> for AlphaUnderStrip<'py> {}
 impl<'py> AlphaUnderStrip<'py> {
+  pub fn unbind(self) -> AlphaUnderStripPy {
+     AlphaUnderStripPy(self.0.unbind())
+  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

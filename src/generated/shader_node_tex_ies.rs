@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexIES<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeTexIESPy(pub Py<PyAny>);
+impl Clone for ShaderNodeTexIESPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeTexIES<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexIES";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> ShaderNodeTexIES<'py> {
+  pub fn unbind(self) -> ShaderNodeTexIESPy {
+     ShaderNodeTexIESPy(self.0.unbind())
+  }
     pub fn get_ies(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("ies")?;
         x.extract()

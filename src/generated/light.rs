@@ -244,6 +244,13 @@ impl BpyPropCollectionTarget for SetSomeLightTarget {
 
 #[derive(Clone, Debug)]
 pub struct Light<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LightPy(pub Py<PyAny>);
+impl Clone for LightPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Light<'py> {
     const PYTHON_TYPE: &'static str = "Light";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -278,6 +285,9 @@ impl<'py> IntoPyObject<'py> for Light<'py> {
 impl<'py> IsID<'py> for Light<'py> {}
 impl<'py> IsLight<'py> for Light<'py> {}
 impl<'py> Light<'py> {
+  pub fn unbind(self) -> LightPy {
+     LightPy(self.0.unbind())
+  }
 }
 pub trait IsLight<'py>: IsID<'py> {
     fn get_type(&self) -> PyResult<LightTypeItems> {

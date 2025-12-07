@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRSceneSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRSceneSettingsPy(pub Py<PyAny>);
+impl Clone for RBRSceneSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRSceneSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRSceneSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRSceneSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRSceneSettings<'py> {}
 impl<'py> RBRSceneSettings<'py> {
+  pub fn unbind(self) -> RBRSceneSettingsPy {
+     RBRSceneSettingsPy(self.0.unbind())
+  }
     pub fn get_geom_block_specular_glossiness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("geom_block_specular_glossiness")?;
         x.extract()

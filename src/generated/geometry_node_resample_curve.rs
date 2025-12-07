@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeResampleCurve<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeResampleCurvePy(pub Py<PyAny>);
+impl Clone for GeometryNodeResampleCurvePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeResampleCurve<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeResampleCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeResampleCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeResampleCurve<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeResampleCurve<'py> {}
 impl<'py> GeometryNodeResampleCurve<'py> {
+  pub fn unbind(self) -> GeometryNodeResampleCurvePy {
+     GeometryNodeResampleCurvePy(self.0.unbind())
+  }
     pub fn get_keep_last_segment(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep_last_segment")?;
         x.extract()

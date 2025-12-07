@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct StripTransform<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StripTransformPy(pub Py<PyAny>);
+impl Clone for StripTransformPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StripTransform<'py> {
     const PYTHON_TYPE: &'static str = "StripTransform";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for StripTransform<'py> {
     }
 }
 impl<'py> StripTransform<'py> {
+  pub fn unbind(self) -> StripTransformPy {
+     StripTransformPy(self.0.unbind())
+  }
     pub fn get_scale_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_x")?;
         x.extract()

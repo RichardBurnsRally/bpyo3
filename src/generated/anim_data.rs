@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AnimData<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AnimDataPy(pub Py<PyAny>);
+impl Clone for AnimDataPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AnimData<'py> {
     const PYTHON_TYPE: &'static str = "AnimData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AnimData<'py> {
     }
 }
 impl<'py> AnimData<'py> {
+  pub fn unbind(self) -> AnimDataPy {
+     AnimDataPy(self.0.unbind())
+  }
     pub fn get_nla_tracks(&self) -> PyResult<NlaTracks<'py>> {
         let x = self.bound().getattr("nla_tracks")?;
         x.extract()

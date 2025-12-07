@@ -178,6 +178,13 @@ impl BpyPropCollectionTarget for SetPointCacheItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct PointCacheItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PointCacheItemPy(pub Py<PyAny>);
+impl Clone for PointCacheItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PointCacheItem<'py> {
     const PYTHON_TYPE: &'static str = "PointCacheItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -210,6 +217,9 @@ impl<'py> IntoPyObject<'py> for PointCacheItem<'py> {
     }
 }
 impl<'py> PointCacheItem<'py> {
+  pub fn unbind(self) -> PointCacheItemPy {
+     PointCacheItemPy(self.0.unbind())
+  }
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()

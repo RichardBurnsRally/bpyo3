@@ -119,6 +119,13 @@ impl BpyPropCollectionTarget for SetMeshVertexTarget {
 
 #[derive(Clone, Debug)]
 pub struct MeshVertex<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshVertexPy(pub Py<PyAny>);
+impl Clone for MeshVertexPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshVertex<'py> {
     const PYTHON_TYPE: &'static str = "MeshVertex";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -151,6 +158,9 @@ impl<'py> IntoPyObject<'py> for MeshVertex<'py> {
     }
 }
 impl<'py> MeshVertex<'py> {
+  pub fn unbind(self) -> MeshVertexPy {
+     MeshVertexPy(self.0.unbind())
+  }
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()

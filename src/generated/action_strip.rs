@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetActionStripTarget {
 
 #[derive(Clone, Debug)]
 pub struct ActionStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionStripPy(pub Py<PyAny>);
+impl Clone for ActionStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionStrip<'py> {
     const PYTHON_TYPE: &'static str = "ActionStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for ActionStrip<'py> {
     }
 }
 impl<'py> ActionStrip<'py> {
+  pub fn unbind(self) -> ActionStripPy {
+     ActionStripPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<ActionStripType> {
         let x = self.bound().getattr("type")?;
         x.extract()

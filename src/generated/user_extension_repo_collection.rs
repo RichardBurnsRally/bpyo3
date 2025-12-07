@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct UserExtensionRepoCollection<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UserExtensionRepoCollectionPy(pub Py<PyAny>);
+impl Clone for UserExtensionRepoCollectionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UserExtensionRepoCollection<'py> {
     const PYTHON_TYPE: &'static str = "UserExtensionRepoCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for UserExtensionRepoCollection<'py> {
     }
 }
 impl<'py> UserExtensionRepoCollection<'py> {
+  pub fn unbind(self) -> UserExtensionRepoCollectionPy {
+     UserExtensionRepoCollectionPy(self.0.unbind())
+  }
 }
 impl<'py> IsBpyPropCollection<'py> for UserExtensionRepoCollection<'py> {
     type Item = UserExtensionRepo<'py>;

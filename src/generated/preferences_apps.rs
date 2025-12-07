@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PreferencesApps<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PreferencesAppsPy(pub Py<PyAny>);
+impl Clone for PreferencesAppsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesApps<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesApps";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PreferencesApps<'py> {
     }
 }
 impl<'py> PreferencesApps<'py> {
+  pub fn unbind(self) -> PreferencesAppsPy {
+     PreferencesAppsPy(self.0.unbind())
+  }
     pub fn get_show_corner_split(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_corner_split")?;
         x.extract()

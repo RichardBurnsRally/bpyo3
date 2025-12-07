@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SubtractStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SubtractStripPy(pub Py<PyAny>);
+impl Clone for SubtractStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SubtractStrip<'py> {
     const PYTHON_TYPE: &'static str = "SubtractStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for SubtractStrip<'py> {
 impl<'py> IsEffectStrip<'py> for SubtractStrip<'py> {}
 impl<'py> IsStrip<'py> for SubtractStrip<'py> {}
 impl<'py> SubtractStrip<'py> {
+  pub fn unbind(self) -> SubtractStripPy {
+     SubtractStripPy(self.0.unbind())
+  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

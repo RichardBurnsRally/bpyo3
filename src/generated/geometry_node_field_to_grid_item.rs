@@ -64,6 +64,13 @@ impl BpyPropCollectionTarget for SetGeometryNodeFieldToGridItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldToGridItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeFieldToGridItemPy(pub Py<PyAny>);
+impl Clone for GeometryNodeFieldToGridItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeFieldToGridItem<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldToGridItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -96,6 +103,9 @@ impl<'py> IntoPyObject<'py> for GeometryNodeFieldToGridItem<'py> {
     }
 }
 impl<'py> GeometryNodeFieldToGridItem<'py> {
+  pub fn unbind(self) -> GeometryNodeFieldToGridItemPy {
+     GeometryNodeFieldToGridItemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

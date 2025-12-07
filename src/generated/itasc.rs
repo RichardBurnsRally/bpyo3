@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Itasc<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ItascPy(pub Py<PyAny>);
+impl Clone for ItascPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Itasc<'py> {
     const PYTHON_TYPE: &'static str = "Itasc";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Itasc<'py> {
     }
 }
 impl<'py> Itasc<'py> {
+  pub fn unbind(self) -> ItascPy {
+     ItascPy(self.0.unbind())
+  }
     pub fn get_precision(&self) -> PyResult<f32> {
         let x = self.bound().getattr("precision")?;
         x.extract()

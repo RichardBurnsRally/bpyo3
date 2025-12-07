@@ -250,6 +250,13 @@ impl BpyPropCollectionTarget for SetParticleTarget {
 
 #[derive(Clone, Debug)]
 pub struct Particle<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ParticlePy(pub Py<PyAny>);
+impl Clone for ParticlePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Particle<'py> {
     const PYTHON_TYPE: &'static str = "Particle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -282,6 +289,9 @@ impl<'py> IntoPyObject<'py> for Particle<'py> {
     }
 }
 impl<'py> Particle<'py> {
+  pub fn unbind(self) -> ParticlePy {
+     ParticlePy(self.0.unbind())
+  }
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()

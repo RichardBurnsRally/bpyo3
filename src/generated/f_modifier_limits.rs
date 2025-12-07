@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FModifierLimits<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FModifierLimitsPy(pub Py<PyAny>);
+impl Clone for FModifierLimitsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierLimits<'py> {
     const PYTHON_TYPE: &'static str = "FModifierLimits";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FModifierLimits<'py> {
 }
 impl<'py> IsFModifier<'py> for FModifierLimits<'py> {}
 impl<'py> FModifierLimits<'py> {
+  pub fn unbind(self) -> FModifierLimitsPy {
+     FModifierLimitsPy(self.0.unbind())
+  }
     pub fn get_use_min_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_min_x")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVectorTransform<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeVectorTransformPy(pub Py<PyAny>);
+impl Clone for ShaderNodeVectorTransformPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVectorTransform<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorTransform";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeVectorTransform<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVectorTransform<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorTransform<'py> {}
 impl<'py> ShaderNodeVectorTransform<'py> {
+  pub fn unbind(self) -> ShaderNodeVectorTransformPy {
+     ShaderNodeVectorTransformPy(self.0.unbind())
+  }
     pub fn get_vector_type(&self) -> PyResult<ShaderNodeVectorTransformVectorType> {
         let x = self.bound().getattr("vector_type")?;
         x.extract()

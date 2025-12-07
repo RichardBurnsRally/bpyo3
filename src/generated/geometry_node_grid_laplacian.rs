@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGridLaplacian<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeGridLaplacianPy(pub Py<PyAny>);
+impl Clone for GeometryNodeGridLaplacianPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGridLaplacian<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridLaplacian";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeGridLaplacian<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGridLaplacian<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGridLaplacian<'py> {}
 impl<'py> GeometryNodeGridLaplacian<'py> {
+  pub fn unbind(self) -> GeometryNodeGridLaplacianPy {
+     GeometryNodeGridLaplacianPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeGridLaplacianInputNodeSocketFloat {

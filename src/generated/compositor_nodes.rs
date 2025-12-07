@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodes<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodesPy(pub Py<PyAny>);
+impl Clone for CompositorNodesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodes<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodes";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for CompositorNodes<'py> {
     }
 }
 impl<'py> CompositorNodes<'py> {
+  pub fn unbind(self) -> CompositorNodesPy {
+     CompositorNodesPy(self.0.unbind())
+  }
     pub fn new<A>(
         &self,
     ) -> PyResult<(A)>

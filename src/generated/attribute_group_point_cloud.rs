@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AttributeGroupPointCloud<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AttributeGroupPointCloudPy(pub Py<PyAny>);
+impl Clone for AttributeGroupPointCloudPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AttributeGroupPointCloud<'py> {
     const PYTHON_TYPE: &'static str = "AttributeGroupPointCloud";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AttributeGroupPointCloud<'py> {
     }
 }
 impl<'py> AttributeGroupPointCloud<'py> {
+  pub fn unbind(self) -> AttributeGroupPointCloudPy {
+     AttributeGroupPointCloudPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

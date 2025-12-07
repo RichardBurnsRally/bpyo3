@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeFresnel<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeFresnelPy(pub Py<PyAny>);
+impl Clone for ShaderNodeFresnelPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeFresnel<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeFresnel";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeFresnel<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeFresnel<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeFresnel<'py> {}
 impl<'py> ShaderNodeFresnel<'py> {
+  pub fn unbind(self) -> ShaderNodeFresnelPy {
+     ShaderNodeFresnelPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeFresnelInputNodeSocketFloat {

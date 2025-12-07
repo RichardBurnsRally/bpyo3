@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ImageUser<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ImageUserPy(pub Py<PyAny>);
+impl Clone for ImageUserPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ImageUser<'py> {
     const PYTHON_TYPE: &'static str = "ImageUser";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ImageUser<'py> {
     }
 }
 impl<'py> ImageUser<'py> {
+  pub fn unbind(self) -> ImageUserPy {
+     ImageUserPy(self.0.unbind())
+  }
     pub fn get_use_auto_refresh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_refresh")?;
         x.extract()

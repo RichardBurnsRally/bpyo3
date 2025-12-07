@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LaplacianDeformModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LaplacianDeformModifierPy(pub Py<PyAny>);
+impl Clone for LaplacianDeformModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LaplacianDeformModifier<'py> {
     const PYTHON_TYPE: &'static str = "LaplacianDeformModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for LaplacianDeformModifier<'py> {
 }
 impl<'py> IsModifier<'py> for LaplacianDeformModifier<'py> {}
 impl<'py> LaplacianDeformModifier<'py> {
+  pub fn unbind(self) -> LaplacianDeformModifierPy {
+     LaplacianDeformModifierPy(self.0.unbind())
+  }
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()

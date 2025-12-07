@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct XrComponentPaths<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct XrComponentPathsPy(pub Py<PyAny>);
+impl Clone for XrComponentPathsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for XrComponentPaths<'py> {
     const PYTHON_TYPE: &'static str = "XrComponentPaths";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for XrComponentPaths<'py> {
     }
 }
 impl<'py> XrComponentPaths<'py> {
+  pub fn unbind(self) -> XrComponentPathsPy {
+     XrComponentPathsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         path: &str,

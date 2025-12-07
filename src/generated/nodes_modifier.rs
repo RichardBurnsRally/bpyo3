@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodesModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodesModifierPy(pub Py<PyAny>);
+impl Clone for NodesModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifier<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for NodesModifier<'py> {
 }
 impl<'py> IsModifier<'py> for NodesModifier<'py> {}
 impl<'py> NodesModifier<'py> {
+  pub fn unbind(self) -> NodesModifierPy {
+     NodesModifierPy(self.0.unbind())
+  }
     pub fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_group")?;
         x.extract()

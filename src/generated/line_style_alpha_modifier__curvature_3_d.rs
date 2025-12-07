@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_Curvature_3D<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleAlphaModifier_Curvature_3DPy(pub Py<PyAny>);
+impl Clone for LineStyleAlphaModifier_Curvature_3DPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleAlphaModifier_Curvature_3D<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_Curvature_3D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleAlphaModifier_Curvature_3D<'py> {
 impl<'py> IsLineStyleAlphaModifier<'py> for LineStyleAlphaModifier_Curvature_3D<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleAlphaModifier_Curvature_3D<'py> {}
 impl<'py> LineStyleAlphaModifier_Curvature_3D<'py> {
+  pub fn unbind(self) -> LineStyleAlphaModifier_Curvature_3DPy {
+     LineStyleAlphaModifier_Curvature_3DPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

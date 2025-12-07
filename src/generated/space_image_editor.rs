@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceImageEditor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceImageEditorPy(pub Py<PyAny>);
+impl Clone for SpaceImageEditorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceImageEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceImageEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SpaceImageEditor<'py> {
 }
 impl<'py> IsSpace<'py> for SpaceImageEditor<'py> {}
 impl<'py> SpaceImageEditor<'py> {
+  pub fn unbind(self) -> SpaceImageEditorPy {
+     SpaceImageEditorPy(self.0.unbind())
+  }
     pub fn get_show_region_tool_header(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_tool_header")?;
         x.extract()

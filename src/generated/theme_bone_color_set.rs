@@ -114,6 +114,13 @@ impl BpyPropCollectionTarget for SetThemeBoneColorSetTarget {
 
 #[derive(Clone, Debug)]
 pub struct ThemeBoneColorSet<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeBoneColorSetPy(pub Py<PyAny>);
+impl Clone for ThemeBoneColorSetPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeBoneColorSet<'py> {
     const PYTHON_TYPE: &'static str = "ThemeBoneColorSet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -146,6 +153,9 @@ impl<'py> IntoPyObject<'py> for ThemeBoneColorSet<'py> {
     }
 }
 impl<'py> ThemeBoneColorSet<'py> {
+  pub fn unbind(self) -> ThemeBoneColorSetPy {
+     ThemeBoneColorSetPy(self.0.unbind())
+  }
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()

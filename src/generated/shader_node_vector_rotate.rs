@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVectorRotate<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeVectorRotatePy(pub Py<PyAny>);
+impl Clone for ShaderNodeVectorRotatePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVectorRotate<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorRotate";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeVectorRotate<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVectorRotate<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorRotate<'py> {}
 impl<'py> ShaderNodeVectorRotate<'py> {
+  pub fn unbind(self) -> ShaderNodeVectorRotatePy {
+     ShaderNodeVectorRotatePy(self.0.unbind())
+  }
     pub fn get_rotation_type(&self) -> PyResult<ShaderNodeVectorRotateRotationType> {
         let x = self.bound().getattr("rotation_type")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TextureSlot<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextureSlotPy(pub Py<PyAny>);
+impl Clone for TextureSlotPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextureSlot<'py> {
     const PYTHON_TYPE: &'static str = "TextureSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for TextureSlot<'py> {
 }
 impl<'py> IsTextureSlot<'py> for TextureSlot<'py> {}
 impl<'py> TextureSlot<'py> {
+  pub fn unbind(self) -> TextureSlotPy {
+     TextureSlotPy(self.0.unbind())
+  }
 }
 pub trait IsTextureSlot<'py>: BpyStruct<'py> {
     fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {

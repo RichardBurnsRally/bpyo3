@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetAssetTagTarget {
 
 #[derive(Clone, Debug)]
 pub struct AssetTag<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AssetTagPy(pub Py<PyAny>);
+impl Clone for AssetTagPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AssetTag<'py> {
     const PYTHON_TYPE: &'static str = "AssetTag";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for AssetTag<'py> {
     }
 }
 impl<'py> AssetTag<'py> {
+  pub fn unbind(self) -> AssetTagPy {
+     AssetTagPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

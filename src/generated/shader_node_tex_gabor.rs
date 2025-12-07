@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexGabor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeTexGaborPy(pub Py<PyAny>);
+impl Clone for ShaderNodeTexGaborPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeTexGabor<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexGabor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeTexGabor<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexGabor<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexGabor<'py> {}
 impl<'py> ShaderNodeTexGabor<'py> {
+  pub fn unbind(self) -> ShaderNodeTexGaborPy {
+     ShaderNodeTexGaborPy(self.0.unbind())
+  }
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()

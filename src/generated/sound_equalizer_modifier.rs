@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SoundEqualizerModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SoundEqualizerModifierPy(pub Py<PyAny>);
+impl Clone for SoundEqualizerModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SoundEqualizerModifier<'py> {
     const PYTHON_TYPE: &'static str = "SoundEqualizerModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SoundEqualizerModifier<'py> {
 }
 impl<'py> IsStripModifier<'py> for SoundEqualizerModifier<'py> {}
 impl<'py> SoundEqualizerModifier<'py> {
+  pub fn unbind(self) -> SoundEqualizerModifierPy {
+     SoundEqualizerModifierPy(self.0.unbind())
+  }
     pub fn get_graphics(&self) -> PyResult<BpyPropCollection<'py, EQCurveMappingData<'py>>> {
         let x = self.bound().getattr("graphics")?;
         x.extract()

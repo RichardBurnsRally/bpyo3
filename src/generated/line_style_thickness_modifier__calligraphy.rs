@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_Calligraphy<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleThicknessModifier_CalligraphyPy(pub Py<PyAny>);
+impl Clone for LineStyleThicknessModifier_CalligraphyPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleThicknessModifier_Calligraphy<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Calligraphy";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier_Calligraphy<'py> {
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier_Calligraphy<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_Calligraphy<'py> {}
 impl<'py> LineStyleThicknessModifier_Calligraphy<'py> {
+  pub fn unbind(self) -> LineStyleThicknessModifier_CalligraphyPy {
+     LineStyleThicknessModifier_CalligraphyPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

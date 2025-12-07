@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ChildOfConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ChildOfConstraintPy(pub Py<PyAny>);
+impl Clone for ChildOfConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ChildOfConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ChildOfConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ChildOfConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for ChildOfConstraint<'py> {}
 impl<'py> ChildOfConstraint<'py> {
+  pub fn unbind(self) -> ChildOfConstraintPy {
+     ChildOfConstraintPy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

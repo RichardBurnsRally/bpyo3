@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LimitDistanceConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LimitDistanceConstraintPy(pub Py<PyAny>);
+impl Clone for LimitDistanceConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LimitDistanceConstraint<'py> {
     const PYTHON_TYPE: &'static str = "LimitDistanceConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for LimitDistanceConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for LimitDistanceConstraint<'py> {}
 impl<'py> LimitDistanceConstraint<'py> {
+  pub fn unbind(self) -> LimitDistanceConstraintPy {
+     LimitDistanceConstraintPy(self.0.unbind())
+  }
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()

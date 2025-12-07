@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeWidgetColors<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeWidgetColorsPy(pub Py<PyAny>);
+impl Clone for ThemeWidgetColorsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeWidgetColors<'py> {
     const PYTHON_TYPE: &'static str = "ThemeWidgetColors";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeWidgetColors<'py> {
     }
 }
 impl<'py> ThemeWidgetColors<'py> {
+  pub fn unbind(self) -> ThemeWidgetColorsPy {
+     ThemeWidgetColorsPy(self.0.unbind())
+  }
     pub fn get_outline(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("outline")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MeshDeformModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshDeformModifierPy(pub Py<PyAny>);
+impl Clone for MeshDeformModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshDeformModifier<'py> {
     const PYTHON_TYPE: &'static str = "MeshDeformModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for MeshDeformModifier<'py> {
 }
 impl<'py> IsModifier<'py> for MeshDeformModifier<'py> {}
 impl<'py> MeshDeformModifier<'py> {
+  pub fn unbind(self) -> MeshDeformModifierPy {
+     MeshDeformModifierPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

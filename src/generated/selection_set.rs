@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetSelectionSetTarget {
 
 #[derive(Clone, Debug)]
 pub struct SelectionSet<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SelectionSetPy(pub Py<PyAny>);
+impl Clone for SelectionSetPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SelectionSet<'py> {
     const PYTHON_TYPE: &'static str = "SelectionSet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -99,6 +106,9 @@ impl<'py> IntoPyObject<'py> for SelectionSet<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for SelectionSet<'py> {}
 impl<'py> SelectionSet<'py> {
+  pub fn unbind(self) -> SelectionSetPy {
+     SelectionSetPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

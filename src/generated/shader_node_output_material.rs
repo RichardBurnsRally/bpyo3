@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeOutputMaterial<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeOutputMaterialPy(pub Py<PyAny>);
+impl Clone for ShaderNodeOutputMaterialPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeOutputMaterial<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputMaterial";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeOutputMaterial<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputMaterial<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputMaterial<'py> {}
 impl<'py> ShaderNodeOutputMaterial<'py> {
+  pub fn unbind(self) -> ShaderNodeOutputMaterialPy {
+     ShaderNodeOutputMaterialPy(self.0.unbind())
+  }
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()

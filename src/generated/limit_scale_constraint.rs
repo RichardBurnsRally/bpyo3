@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LimitScaleConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LimitScaleConstraintPy(pub Py<PyAny>);
+impl Clone for LimitScaleConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LimitScaleConstraint<'py> {
     const PYTHON_TYPE: &'static str = "LimitScaleConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for LimitScaleConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for LimitScaleConstraint<'py> {}
 impl<'py> LimitScaleConstraint<'py> {
+  pub fn unbind(self) -> LimitScaleConstraintPy {
+     LimitScaleConstraintPy(self.0.unbind())
+  }
     pub fn get_use_min_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_min_x")?;
         x.extract()

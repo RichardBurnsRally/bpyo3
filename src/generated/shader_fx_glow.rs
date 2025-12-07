@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderFxGlow<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderFxGlowPy(pub Py<PyAny>);
+impl Clone for ShaderFxGlowPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFxGlow<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFxGlow";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ShaderFxGlow<'py> {
 }
 impl<'py> IsShaderFx<'py> for ShaderFxGlow<'py> {}
 impl<'py> ShaderFxGlow<'py> {
+  pub fn unbind(self) -> ShaderFxGlowPy {
+     ShaderFxGlowPy(self.0.unbind())
+  }
     pub fn get_glow_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("glow_color")?;
         x.extract()

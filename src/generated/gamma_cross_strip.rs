@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GammaCrossStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GammaCrossStripPy(pub Py<PyAny>);
+impl Clone for GammaCrossStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GammaCrossStrip<'py> {
     const PYTHON_TYPE: &'static str = "GammaCrossStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for GammaCrossStrip<'py> {
 impl<'py> IsEffectStrip<'py> for GammaCrossStrip<'py> {}
 impl<'py> IsStrip<'py> for GammaCrossStrip<'py> {}
 impl<'py> GammaCrossStrip<'py> {
+  pub fn unbind(self) -> GammaCrossStripPy {
+     GammaCrossStripPy(self.0.unbind())
+  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

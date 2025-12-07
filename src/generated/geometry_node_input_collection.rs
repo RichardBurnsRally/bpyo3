@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputCollection<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeInputCollectionPy(pub Py<PyAny>);
+impl Clone for GeometryNodeInputCollectionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputCollection<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> GeometryNodeInputCollection<'py> {
+  pub fn unbind(self) -> GeometryNodeInputCollectionPy {
+     GeometryNodeInputCollectionPy(self.0.unbind())
+  }
     pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexChecker<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeTexCheckerPy(pub Py<PyAny>);
+impl Clone for ShaderNodeTexCheckerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeTexChecker<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexChecker";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeTexChecker<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexChecker<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexChecker<'py> {}
 impl<'py> ShaderNodeTexChecker<'py> {
+  pub fn unbind(self) -> ShaderNodeTexCheckerPy {
+     ShaderNodeTexCheckerPy(self.0.unbind())
+  }
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         x.extract()

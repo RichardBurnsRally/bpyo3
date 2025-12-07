@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeCoefficients<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeVolumeCoefficientsPy(pub Py<PyAny>);
+impl Clone for ShaderNodeVolumeCoefficientsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVolumeCoefficients<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumeCoefficients";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeVolumeCoefficients<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVolumeCoefficients<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVolumeCoefficients<'py> {}
 impl<'py> ShaderNodeVolumeCoefficients<'py> {
+  pub fn unbind(self) -> ShaderNodeVolumeCoefficientsPy {
+     ShaderNodeVolumeCoefficientsPy(self.0.unbind())
+  }
     pub fn get_phase(&self) -> PyResult<ShaderNodeVolumeCoefficientsPhase> {
         let x = self.bound().getattr("phase")?;
         x.extract()

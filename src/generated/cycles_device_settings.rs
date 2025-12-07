@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetCyclesDeviceSettingsTarget {
 
 #[derive(Clone, Debug)]
 pub struct CyclesDeviceSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesDeviceSettingsPy(pub Py<PyAny>);
+impl Clone for CyclesDeviceSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesDeviceSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesDeviceSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -99,6 +106,9 @@ impl<'py> IntoPyObject<'py> for CyclesDeviceSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for CyclesDeviceSettings<'py> {}
 impl<'py> CyclesDeviceSettings<'py> {
+  pub fn unbind(self) -> CyclesDeviceSettingsPy {
+     CyclesDeviceSettingsPy(self.0.unbind())
+  }
     pub fn get_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("id")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeGradientColors<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeGradientColorsPy(pub Py<PyAny>);
+impl Clone for ThemeGradientColorsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeGradientColors<'py> {
     const PYTHON_TYPE: &'static str = "ThemeGradientColors";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeGradientColors<'py> {
     }
 }
 impl<'py> ThemeGradientColors<'py> {
+  pub fn unbind(self) -> ThemeGradientColorsPy {
+     ThemeGradientColorsPy(self.0.unbind())
+  }
     pub fn get_background_type(&self) -> PyResult<ThemeGradientColorsBackgroundType> {
         let x = self.bound().getattr("background_type")?;
         x.extract()

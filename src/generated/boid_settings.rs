@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BoidSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BoidSettingsPy(pub Py<PyAny>);
+impl Clone for BoidSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BoidSettings<'py> {
     const PYTHON_TYPE: &'static str = "BoidSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BoidSettings<'py> {
     }
 }
 impl<'py> BoidSettings<'py> {
+  pub fn unbind(self) -> BoidSettingsPy {
+     BoidSettingsPy(self.0.unbind())
+  }
     pub fn get_land_smooth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("land_smooth")?;
         x.extract()

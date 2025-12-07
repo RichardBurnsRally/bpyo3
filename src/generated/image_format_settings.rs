@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ImageFormatSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ImageFormatSettingsPy(pub Py<PyAny>);
+impl Clone for ImageFormatSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ImageFormatSettings<'py> {
     const PYTHON_TYPE: &'static str = "ImageFormatSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ImageFormatSettings<'py> {
     }
 }
 impl<'py> ImageFormatSettings<'py> {
+  pub fn unbind(self) -> ImageFormatSettingsPy {
+     ImageFormatSettingsPy(self.0.unbind())
+  }
     pub fn get_media_type(&self) -> PyResult<ImageFormatSettingsMediaType> {
         let x = self.bound().getattr("media_type")?;
         x.extract()

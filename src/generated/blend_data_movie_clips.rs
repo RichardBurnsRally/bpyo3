@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BlendDataMovieClips<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BlendDataMovieClipsPy(pub Py<PyAny>);
+impl Clone for BlendDataMovieClipsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataMovieClips<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataMovieClips";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BlendDataMovieClips<'py> {
     }
 }
 impl<'py> BlendDataMovieClips<'py> {
+  pub fn unbind(self) -> BlendDataMovieClipsPy {
+     BlendDataMovieClipsPy(self.0.unbind())
+  }
     pub fn tag(
         &self,
         value: bool,

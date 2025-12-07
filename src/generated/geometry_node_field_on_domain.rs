@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldOnDomain<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeFieldOnDomainPy(pub Py<PyAny>);
+impl Clone for GeometryNodeFieldOnDomainPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeFieldOnDomain<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldOnDomain";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeFieldOnDomain<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldOnDomain<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldOnDomain<'py> {}
 impl<'py> GeometryNodeFieldOnDomain<'py> {
+  pub fn unbind(self) -> GeometryNodeFieldOnDomainPy {
+     GeometryNodeFieldOnDomainPy(self.0.unbind())
+  }
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()

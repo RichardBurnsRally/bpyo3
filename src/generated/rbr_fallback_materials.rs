@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRFallbackMaterials<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRFallbackMaterialsPy(pub Py<PyAny>);
+impl Clone for RBRFallbackMaterialsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRFallbackMaterials<'py> {
     const PYTHON_TYPE: &'static str = "RBRFallbackMaterials";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRFallbackMaterials<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRFallbackMaterials<'py> {}
 impl<'py> RBRFallbackMaterials<'py> {
+  pub fn unbind(self) -> RBRFallbackMaterialsPy {
+     RBRFallbackMaterialsPy(self.0.unbind())
+  }
     pub fn get_dry_new(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("dry_new")?;
         x.extract()

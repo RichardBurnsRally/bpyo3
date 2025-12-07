@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CameraBackgroundImages<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CameraBackgroundImagesPy(pub Py<PyAny>);
+impl Clone for CameraBackgroundImagesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CameraBackgroundImages<'py> {
     const PYTHON_TYPE: &'static str = "CameraBackgroundImages";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for CameraBackgroundImages<'py> {
     }
 }
 impl<'py> CameraBackgroundImages<'py> {
+  pub fn unbind(self) -> CameraBackgroundImagesPy {
+     CameraBackgroundImagesPy(self.0.unbind())
+  }
     pub fn new(
         &self,
     ) -> PyResult<(CameraBackgroundImage<'py>)>

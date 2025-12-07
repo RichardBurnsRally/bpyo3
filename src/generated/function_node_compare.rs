@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeCompare<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeComparePy(pub Py<PyAny>);
+impl Clone for FunctionNodeComparePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeCompare<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeCompare";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeCompare<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeCompare<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeCompare<'py> {}
 impl<'py> FunctionNodeCompare<'py> {
+  pub fn unbind(self) -> FunctionNodeComparePy {
+     FunctionNodeComparePy(self.0.unbind())
+  }
     pub fn get_operation(&self) -> PyResult<NodeCompareOperationItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()

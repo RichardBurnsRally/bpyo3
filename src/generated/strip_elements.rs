@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct StripElements<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StripElementsPy(pub Py<PyAny>);
+impl Clone for StripElementsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StripElements<'py> {
     const PYTHON_TYPE: &'static str = "StripElements";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for StripElements<'py> {
     }
 }
 impl<'py> StripElements<'py> {
+  pub fn unbind(self) -> StripElementsPy {
+     StripElementsPy(self.0.unbind())
+  }
     pub fn append(
         &self,
         filename: &str,

@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetUnknownTypeTarget {
 
 #[derive(Clone, Debug)]
 pub struct UnknownType<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UnknownTypePy(pub Py<PyAny>);
+impl Clone for UnknownTypePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UnknownType<'py> {
     const PYTHON_TYPE: &'static str = "UnknownType";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for UnknownType<'py> {
     }
 }
 impl<'py> UnknownType<'py> {
+  pub fn unbind(self) -> UnknownTypePy {
+     UnknownTypePy(self.0.unbind())
+  }
 }
 impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, UnknownType<'py>> {
     type Item = UnknownType<'py>;

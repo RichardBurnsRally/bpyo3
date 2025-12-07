@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AddStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AddStripPy(pub Py<PyAny>);
+impl Clone for AddStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AddStrip<'py> {
     const PYTHON_TYPE: &'static str = "AddStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for AddStrip<'py> {
 impl<'py> IsEffectStrip<'py> for AddStrip<'py> {}
 impl<'py> IsStrip<'py> for AddStrip<'py> {}
 impl<'py> AddStrip<'py> {
+  pub fn unbind(self) -> AddStripPy {
+     AddStripPy(self.0.unbind())
+  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

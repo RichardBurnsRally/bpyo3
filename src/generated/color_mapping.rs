@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ColorMapping<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ColorMappingPy(pub Py<PyAny>);
+impl Clone for ColorMappingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ColorMapping<'py> {
     const PYTHON_TYPE: &'static str = "ColorMapping";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ColorMapping<'py> {
     }
 }
 impl<'py> ColorMapping<'py> {
+  pub fn unbind(self) -> ColorMappingPy {
+     ColorMappingPy(self.0.unbind())
+  }
     pub fn get_use_color_ramp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_color_ramp")?;
         x.extract()

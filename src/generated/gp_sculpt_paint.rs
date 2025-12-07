@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GpSculptPaint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GpSculptPaintPy(pub Py<PyAny>);
+impl Clone for GpSculptPaintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GpSculptPaint<'py> {
     const PYTHON_TYPE: &'static str = "GpSculptPaint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for GpSculptPaint<'py> {
 }
 impl<'py> IsPaint<'py> for GpSculptPaint<'py> {}
 impl<'py> GpSculptPaint<'py> {
+  pub fn unbind(self) -> GpSculptPaintPy {
+     GpSculptPaintPy(self.0.unbind())
+  }
 }

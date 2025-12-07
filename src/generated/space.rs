@@ -80,6 +80,13 @@ impl BpyPropCollectionTarget for SetSpaceTarget {
 
 #[derive(Clone, Debug)]
 pub struct Space<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpacePy(pub Py<PyAny>);
+impl Clone for SpacePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Space<'py> {
     const PYTHON_TYPE: &'static str = "Space";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -113,6 +120,9 @@ impl<'py> IntoPyObject<'py> for Space<'py> {
 }
 impl<'py> IsSpace<'py> for Space<'py> {}
 impl<'py> Space<'py> {
+  pub fn unbind(self) -> SpacePy {
+     SpacePy(self.0.unbind())
+  }
 }
 pub trait IsSpace<'py>: BpyStruct<'py> {
     fn get_type(&self) -> PyResult<SpaceTypeItems> {

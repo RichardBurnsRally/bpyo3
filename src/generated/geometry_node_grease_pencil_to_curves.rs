@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGreasePencilToCurves<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeGreasePencilToCurvesPy(pub Py<PyAny>);
+impl Clone for GeometryNodeGreasePencilToCurvesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGreasePencilToCurves<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGreasePencilToCurves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeGreasePencilToCurves<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGreasePencilToCurves<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGreasePencilToCurves<'py> {}
 impl<'py> GeometryNodeGreasePencilToCurves<'py> {
+  pub fn unbind(self) -> GeometryNodeGreasePencilToCurvesPy {
+     GeometryNodeGreasePencilToCurvesPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeGreasePencilToCurvesInputNodeSocketGeometry {

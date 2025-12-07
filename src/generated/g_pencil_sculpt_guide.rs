@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GPencilSculptGuide<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GPencilSculptGuidePy(pub Py<PyAny>);
+impl Clone for GPencilSculptGuidePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GPencilSculptGuide<'py> {
     const PYTHON_TYPE: &'static str = "GPencilSculptGuide";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for GPencilSculptGuide<'py> {
     }
 }
 impl<'py> GPencilSculptGuide<'py> {
+  pub fn unbind(self) -> GPencilSculptGuidePy {
+     GPencilSculptGuidePy(self.0.unbind())
+  }
     pub fn get_use_guide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_guide")?;
         x.extract()

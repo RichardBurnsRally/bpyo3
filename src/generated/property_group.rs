@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetPropertyGroupTarget {
 
 #[derive(Clone, Debug)]
 pub struct PropertyGroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PropertyGroupPy(pub Py<PyAny>);
+impl Clone for PropertyGroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PropertyGroup<'py> {
     const PYTHON_TYPE: &'static str = "PropertyGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -79,6 +86,9 @@ impl<'py> IntoPyObject<'py> for PropertyGroup<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for PropertyGroup<'py> {}
 impl<'py> PropertyGroup<'py> {
+  pub fn unbind(self) -> PropertyGroupPy {
+     PropertyGroupPy(self.0.unbind())
+  }
 }
 pub trait IsPropertyGroup<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

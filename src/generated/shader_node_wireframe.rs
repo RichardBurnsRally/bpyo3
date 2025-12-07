@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeWireframe<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeWireframePy(pub Py<PyAny>);
+impl Clone for ShaderNodeWireframePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeWireframe<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeWireframe";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> ShaderNodeWireframe<'py> {
+  pub fn unbind(self) -> ShaderNodeWireframePy {
+     ShaderNodeWireframePy(self.0.unbind())
+  }
     pub fn get_use_pixel_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pixel_size")?;
         x.extract()

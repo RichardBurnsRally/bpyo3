@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FModifierFunctionGenerator<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FModifierFunctionGeneratorPy(pub Py<PyAny>);
+impl Clone for FModifierFunctionGeneratorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierFunctionGenerator<'py> {
     const PYTHON_TYPE: &'static str = "FModifierFunctionGenerator";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for FModifierFunctionGenerator<'py> {
 }
 impl<'py> IsFModifier<'py> for FModifierFunctionGenerator<'py> {}
 impl<'py> FModifierFunctionGenerator<'py> {
+  pub fn unbind(self) -> FModifierFunctionGeneratorPy {
+     FModifierFunctionGeneratorPy(self.0.unbind())
+  }
     pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()

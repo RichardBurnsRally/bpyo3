@@ -80,6 +80,13 @@ impl BpyPropCollectionTarget for SetAnnotationFrameTarget {
 
 #[derive(Clone, Debug)]
 pub struct AnnotationFrame<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AnnotationFramePy(pub Py<PyAny>);
+impl Clone for AnnotationFramePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AnnotationFrame<'py> {
     const PYTHON_TYPE: &'static str = "AnnotationFrame";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -112,6 +119,9 @@ impl<'py> IntoPyObject<'py> for AnnotationFrame<'py> {
     }
 }
 impl<'py> AnnotationFrame<'py> {
+  pub fn unbind(self) -> AnnotationFramePy {
+     AnnotationFramePy(self.0.unbind())
+  }
     pub fn get_strokes(&self) -> PyResult<BpyPropCollection<'py, AnnotationStroke<'py>>> {
         let x = self.bound().getattr("strokes")?;
         x.extract()

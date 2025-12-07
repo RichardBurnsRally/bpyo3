@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NDOFMotionEventData<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NDOFMotionEventDataPy(pub Py<PyAny>);
+impl Clone for NDOFMotionEventDataPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NDOFMotionEventData<'py> {
     const PYTHON_TYPE: &'static str = "NDOFMotionEventData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NDOFMotionEventData<'py> {
     }
 }
 impl<'py> NDOFMotionEventData<'py> {
+  pub fn unbind(self) -> NDOFMotionEventDataPy {
+     NDOFMotionEventDataPy(self.0.unbind())
+  }
     pub fn get_translation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("translation")?;
         x.extract()

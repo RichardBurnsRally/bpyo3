@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ArmatureConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ArmatureConstraintPy(pub Py<PyAny>);
+impl Clone for ArmatureConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ArmatureConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ArmatureConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ArmatureConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for ArmatureConstraint<'py> {}
 impl<'py> ArmatureConstraint<'py> {
+  pub fn unbind(self) -> ArmatureConstraintPy {
+     ArmatureConstraintPy(self.0.unbind())
+  }
     pub fn get_targets(&self) -> PyResult<ArmatureConstraintTargets<'py>> {
         let x = self.bound().getattr("targets")?;
         x.extract()

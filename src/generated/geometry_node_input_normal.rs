@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputNormal<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeInputNormalPy(pub Py<PyAny>);
+impl Clone for GeometryNodeInputNormalPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputNormal<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputNormal";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> GeometryNodeInputNormal<'py> {
+  pub fn unbind(self) -> GeometryNodeInputNormalPy {
+     GeometryNodeInputNormalPy(self.0.unbind())
+  }
     pub fn get_legacy_corner_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("legacy_corner_normals")?;
         x.extract()

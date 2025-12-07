@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Timer<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TimerPy(pub Py<PyAny>);
+impl Clone for TimerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Timer<'py> {
     const PYTHON_TYPE: &'static str = "Timer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Timer<'py> {
     }
 }
 impl<'py> Timer<'py> {
+  pub fn unbind(self) -> TimerPy {
+     TimerPy(self.0.unbind())
+  }
     pub fn get_time_step(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_step")?;
         x.extract()

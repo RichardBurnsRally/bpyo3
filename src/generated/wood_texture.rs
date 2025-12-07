@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct WoodTexture<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct WoodTexturePy(pub Py<PyAny>);
+impl Clone for WoodTexturePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for WoodTexture<'py> {
     const PYTHON_TYPE: &'static str = "WoodTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for WoodTexture<'py> {
 impl<'py> IsTexture<'py> for WoodTexture<'py> {}
 impl<'py> IsID<'py> for WoodTexture<'py> {}
 impl<'py> WoodTexture<'py> {
+  pub fn unbind(self) -> WoodTexturePy {
+     WoodTexturePy(self.0.unbind())
+  }
     pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()

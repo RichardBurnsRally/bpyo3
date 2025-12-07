@@ -206,6 +206,13 @@ impl BpyPropCollectionTarget for SetSpeakerTarget {
 
 #[derive(Clone, Debug)]
 pub struct Speaker<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpeakerPy(pub Py<PyAny>);
+impl Clone for SpeakerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Speaker<'py> {
     const PYTHON_TYPE: &'static str = "Speaker";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -239,6 +246,9 @@ impl<'py> IntoPyObject<'py> for Speaker<'py> {
 }
 impl<'py> IsID<'py> for Speaker<'py> {}
 impl<'py> Speaker<'py> {
+  pub fn unbind(self) -> SpeakerPy {
+     SpeakerPy(self.0.unbind())
+  }
     pub fn get_muted(&self) -> PyResult<bool> {
         let x = self.bound().getattr("muted")?;
         x.extract()

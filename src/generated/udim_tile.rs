@@ -146,6 +146,13 @@ impl BpyPropCollectionTarget for SetUDIMTileTarget {
 
 #[derive(Clone, Debug)]
 pub struct UDIMTile<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UDIMTilePy(pub Py<PyAny>);
+impl Clone for UDIMTilePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UDIMTile<'py> {
     const PYTHON_TYPE: &'static str = "UDIMTile";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -178,6 +185,9 @@ impl<'py> IntoPyObject<'py> for UDIMTile<'py> {
     }
 }
 impl<'py> UDIMTile<'py> {
+  pub fn unbind(self) -> UDIMTilePy {
+     UDIMTilePy(self.0.unbind())
+  }
     pub fn get_label(&self) -> PyResult<String> {
         let x = self.bound().getattr("label")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeDistributePointsInGrid<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeDistributePointsInGridPy(pub Py<PyAny>);
+impl Clone for GeometryNodeDistributePointsInGridPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeDistributePointsInGrid<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeDistributePointsInGrid";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeDistributePointsInGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDistributePointsInGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDistributePointsInGrid<'py> {}
 impl<'py> GeometryNodeDistributePointsInGrid<'py> {
+  pub fn unbind(self) -> GeometryNodeDistributePointsInGridPy {
+     GeometryNodeDistributePointsInGridPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeDistributePointsInGridMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

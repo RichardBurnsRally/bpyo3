@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CollectionObjects<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CollectionObjectsPy(pub Py<PyAny>);
+impl Clone for CollectionObjectsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CollectionObjects<'py> {
     const PYTHON_TYPE: &'static str = "CollectionObjects";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for CollectionObjects<'py> {
     }
 }
 impl<'py> CollectionObjects<'py> {
+  pub fn unbind(self) -> CollectionObjectsPy {
+     CollectionObjectsPy(self.0.unbind())
+  }
     pub fn link(
         &self,
         object: &Object<'py>,

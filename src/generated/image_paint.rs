@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ImagePaint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ImagePaintPy(pub Py<PyAny>);
+impl Clone for ImagePaintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ImagePaint<'py> {
     const PYTHON_TYPE: &'static str = "ImagePaint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ImagePaint<'py> {
 }
 impl<'py> IsPaint<'py> for ImagePaint<'py> {}
 impl<'py> ImagePaint<'py> {
+  pub fn unbind(self) -> ImagePaintPy {
+     ImagePaintPy(self.0.unbind())
+  }
     pub fn get_use_occlude(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_occlude")?;
         x.extract()

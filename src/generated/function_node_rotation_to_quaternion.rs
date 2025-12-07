@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeRotationToQuaternion<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeRotationToQuaternionPy(pub Py<PyAny>);
+impl Clone for FunctionNodeRotationToQuaternionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeRotationToQuaternion<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotationToQuaternion";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeRotationToQuaternion<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeRotationToQuaternion<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeRotationToQuaternion<'py> {}
 impl<'py> FunctionNodeRotationToQuaternion<'py> {
+  pub fn unbind(self) -> FunctionNodeRotationToQuaternionPy {
+     FunctionNodeRotationToQuaternionPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeRotationToQuaternionInputNodeSocketRotation {

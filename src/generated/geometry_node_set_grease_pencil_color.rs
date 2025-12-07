@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetGreasePencilColor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSetGreasePencilColorPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSetGreasePencilColorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSetGreasePencilColor<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetGreasePencilColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> GeometryNodeSetGreasePencilColor<'py> {
+  pub fn unbind(self) -> GeometryNodeSetGreasePencilColorPy {
+     GeometryNodeSetGreasePencilColorPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeSetGreasePencilColorMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

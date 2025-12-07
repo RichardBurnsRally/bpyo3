@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct WarpModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct WarpModifierPy(pub Py<PyAny>);
+impl Clone for WarpModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for WarpModifier<'py> {
     const PYTHON_TYPE: &'static str = "WarpModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for WarpModifier<'py> {
 }
 impl<'py> IsModifier<'py> for WarpModifier<'py> {}
 impl<'py> WarpModifier<'py> {
+  pub fn unbind(self) -> WarpModifierPy {
+     WarpModifierPy(self.0.unbind())
+  }
     pub fn get_object_from(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object_from")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Short2Attribute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct Short2AttributePy(pub Py<PyAny>);
+impl Clone for Short2AttributePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Short2Attribute<'py> {
     const PYTHON_TYPE: &'static str = "Short2Attribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for Short2Attribute<'py> {
 }
 impl<'py> IsAttribute<'py> for Short2Attribute<'py> {}
 impl<'py> Short2Attribute<'py> {
+  pub fn unbind(self) -> Short2AttributePy {
+     Short2AttributePy(self.0.unbind())
+  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, Short2AttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

@@ -94,6 +94,13 @@ impl BpyPropCollectionTarget for SetRBRContainerObjectTarget {
 
 #[derive(Clone, Debug)]
 pub struct RBRContainerObject<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRContainerObjectPy(pub Py<PyAny>);
+impl Clone for RBRContainerObjectPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRContainerObject<'py> {
     const PYTHON_TYPE: &'static str = "RBRContainerObject";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -127,6 +134,9 @@ impl<'py> IntoPyObject<'py> for RBRContainerObject<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRContainerObject<'py> {}
 impl<'py> RBRContainerObject<'py> {
+  pub fn unbind(self) -> RBRContainerObjectPy {
+     RBRContainerObjectPy(self.0.unbind())
+  }
     pub fn get_container_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("container_name")?;
         x.extract()

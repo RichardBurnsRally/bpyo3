@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CyclesPreferences<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesPreferencesPy(pub Py<PyAny>);
+impl Clone for CyclesPreferencesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesPreferences<'py> {
     const PYTHON_TYPE: &'static str = "CyclesPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CyclesPreferences<'py> {
 }
 impl<'py> IsAddonPreferences<'py> for CyclesPreferences<'py> {}
 impl<'py> CyclesPreferences<'py> {
+  pub fn unbind(self) -> CyclesPreferencesPy {
+     CyclesPreferencesPy(self.0.unbind())
+  }
     pub fn get_compute_device_type(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("compute_device_type")?;
         x.extract()

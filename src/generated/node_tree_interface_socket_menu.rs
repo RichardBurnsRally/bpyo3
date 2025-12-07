@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketMenu<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfaceSocketMenuPy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfaceSocketMenuPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketMenu<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketMenu";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketMenu<'py> {
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketMenu<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketMenu<'py> {}
 impl<'py> NodeTreeInterfaceSocketMenu<'py> {
+  pub fn unbind(self) -> NodeTreeInterfaceSocketMenuPy {
+     NodeTreeInterfaceSocketMenuPy(self.0.unbind())
+  }
     pub fn get_default_value(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("default_value")?;
         x.extract()

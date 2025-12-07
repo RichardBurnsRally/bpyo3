@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ObjectLightLinking<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ObjectLightLinkingPy(pub Py<PyAny>);
+impl Clone for ObjectLightLinkingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ObjectLightLinking<'py> {
     const PYTHON_TYPE: &'static str = "ObjectLightLinking";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ObjectLightLinking<'py> {
     }
 }
 impl<'py> ObjectLightLinking<'py> {
+  pub fn unbind(self) -> ObjectLightLinkingPy {
+     ObjectLightLinkingPy(self.0.unbind())
+  }
     pub fn get_receiver_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("receiver_collection")?;
         x.extract()

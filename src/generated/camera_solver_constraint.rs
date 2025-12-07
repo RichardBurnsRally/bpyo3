@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CameraSolverConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CameraSolverConstraintPy(pub Py<PyAny>);
+impl Clone for CameraSolverConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CameraSolverConstraint<'py> {
     const PYTHON_TYPE: &'static str = "CameraSolverConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CameraSolverConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for CameraSolverConstraint<'py> {}
 impl<'py> CameraSolverConstraint<'py> {
+  pub fn unbind(self) -> CameraSolverConstraintPy {
+     CameraSolverConstraintPy(self.0.unbind())
+  }
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()

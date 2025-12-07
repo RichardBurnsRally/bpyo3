@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSampleNearest<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSampleNearestPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSampleNearestPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSampleNearest<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleNearest";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> GeometryNodeSampleNearest<'py> {
+  pub fn unbind(self) -> GeometryNodeSampleNearestPy {
+     GeometryNodeSampleNearestPy(self.0.unbind())
+  }
     pub fn get_domain(&self) -> PyResult<AttributeDomainOnlyMeshItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()

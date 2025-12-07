@@ -94,6 +94,13 @@ impl BpyPropCollectionTarget for SetAreaTarget {
 
 #[derive(Clone, Debug)]
 pub struct Area<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AreaPy(pub Py<PyAny>);
+impl Clone for AreaPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Area<'py> {
     const PYTHON_TYPE: &'static str = "Area";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -126,6 +133,9 @@ impl<'py> IntoPyObject<'py> for Area<'py> {
     }
 }
 impl<'py> Area<'py> {
+  pub fn unbind(self) -> AreaPy {
+     AreaPy(self.0.unbind())
+  }
     pub fn get_spaces(&self) -> PyResult<AreaSpaces<'py>> {
         let x = self.bound().getattr("spaces")?;
         x.extract()

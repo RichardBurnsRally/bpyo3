@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSampleGrid<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSampleGridPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSampleGridPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSampleGrid<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSampleGrid";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSampleGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleGrid<'py> {}
 impl<'py> GeometryNodeSampleGrid<'py> {
+  pub fn unbind(self) -> GeometryNodeSampleGridPy {
+     GeometryNodeSampleGridPy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

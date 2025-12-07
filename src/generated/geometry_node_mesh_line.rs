@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshLine<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeMeshLinePy(pub Py<PyAny>);
+impl Clone for GeometryNodeMeshLinePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeMeshLine<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeMeshLine";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeMeshLine<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshLine<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshLine<'py> {}
 impl<'py> GeometryNodeMeshLine<'py> {
+  pub fn unbind(self) -> GeometryNodeMeshLinePy {
+     GeometryNodeMeshLinePy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeMeshLineMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

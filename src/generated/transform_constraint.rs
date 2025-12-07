@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TransformConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TransformConstraintPy(pub Py<PyAny>);
+impl Clone for TransformConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TransformConstraint<'py> {
     const PYTHON_TYPE: &'static str = "TransformConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for TransformConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for TransformConstraint<'py> {}
 impl<'py> TransformConstraint<'py> {
+  pub fn unbind(self) -> TransformConstraintPy {
+     TransformConstraintPy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

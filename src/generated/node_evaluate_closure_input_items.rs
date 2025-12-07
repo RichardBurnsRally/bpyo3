@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeEvaluateClosureInputItems<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeEvaluateClosureInputItemsPy(pub Py<PyAny>);
+impl Clone for NodeEvaluateClosureInputItemsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeEvaluateClosureInputItems<'py> {
     const PYTHON_TYPE: &'static str = "NodeEvaluateClosureInputItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NodeEvaluateClosureInputItems<'py> {
     }
 }
 impl<'py> NodeEvaluateClosureInputItems<'py> {
+  pub fn unbind(self) -> NodeEvaluateClosureInputItemsPy {
+     NodeEvaluateClosureInputItemsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         socket_type: NodeSocketDataTypeItems,

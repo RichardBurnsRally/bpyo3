@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceNLA<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceNLAPy(pub Py<PyAny>);
+impl Clone for SpaceNLAPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceNLA<'py> {
     const PYTHON_TYPE: &'static str = "SpaceNLA";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SpaceNLA<'py> {
 }
 impl<'py> IsSpace<'py> for SpaceNLA<'py> {}
 impl<'py> SpaceNLA<'py> {
+  pub fn unbind(self) -> SpaceNLAPy {
+     SpaceNLAPy(self.0.unbind())
+  }
     pub fn get_show_region_footer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_footer")?;
         x.extract()

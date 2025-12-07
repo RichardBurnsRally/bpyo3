@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeConvertToDisplay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeConvertToDisplayPy(pub Py<PyAny>);
+impl Clone for CompositorNodeConvertToDisplayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeConvertToDisplay<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeConvertToDisplay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> CompositorNodeConvertToDisplay<'py> {
+  pub fn unbind(self) -> CompositorNodeConvertToDisplayPy {
+     CompositorNodeConvertToDisplayPy(self.0.unbind())
+  }
     pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
         let x = self.bound().getattr("view_settings")?;
         x.extract()

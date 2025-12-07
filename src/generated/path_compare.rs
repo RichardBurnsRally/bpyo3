@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetPathCompareTarget {
 
 #[derive(Clone, Debug)]
 pub struct PathCompare<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PathComparePy(pub Py<PyAny>);
+impl Clone for PathComparePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PathCompare<'py> {
     const PYTHON_TYPE: &'static str = "PathCompare";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for PathCompare<'py> {
     }
 }
 impl<'py> PathCompare<'py> {
+  pub fn unbind(self) -> PathComparePy {
+     PathComparePy(self.0.unbind())
+  }
     pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()

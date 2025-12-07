@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GPencilInterpolateSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GPencilInterpolateSettingsPy(pub Py<PyAny>);
+impl Clone for GPencilInterpolateSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GPencilInterpolateSettings<'py> {
     const PYTHON_TYPE: &'static str = "GPencilInterpolateSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for GPencilInterpolateSettings<'py> {
     }
 }
 impl<'py> GPencilInterpolateSettings<'py> {
+  pub fn unbind(self) -> GPencilInterpolateSettingsPy {
+     GPencilInterpolateSettingsPy(self.0.unbind())
+  }
     pub fn get_interpolation_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("interpolation_curve")?;
         x.extract()

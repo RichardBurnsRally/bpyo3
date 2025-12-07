@@ -68,6 +68,13 @@ impl BpyPropCollectionTarget for SetAnnotationStrokePointTarget {
 
 #[derive(Clone, Debug)]
 pub struct AnnotationStrokePoint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AnnotationStrokePointPy(pub Py<PyAny>);
+impl Clone for AnnotationStrokePointPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AnnotationStrokePoint<'py> {
     const PYTHON_TYPE: &'static str = "AnnotationStrokePoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -100,6 +107,9 @@ impl<'py> IntoPyObject<'py> for AnnotationStrokePoint<'py> {
     }
 }
 impl<'py> AnnotationStrokePoint<'py> {
+  pub fn unbind(self) -> AnnotationStrokePointPy {
+     AnnotationStrokePointPy(self.0.unbind())
+  }
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()

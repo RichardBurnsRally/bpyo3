@@ -194,6 +194,13 @@ impl BpyPropCollectionTarget for SetWorldTarget {
 
 #[derive(Clone, Debug)]
 pub struct World<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct WorldPy(pub Py<PyAny>);
+impl Clone for WorldPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for World<'py> {
     const PYTHON_TYPE: &'static str = "World";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -227,6 +234,9 @@ impl<'py> IntoPyObject<'py> for World<'py> {
 }
 impl<'py> IsID<'py> for World<'py> {}
 impl<'py> World<'py> {
+  pub fn unbind(self) -> WorldPy {
+     WorldPy(self.0.unbind())
+  }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         x.extract()

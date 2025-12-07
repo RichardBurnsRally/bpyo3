@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexCoord<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeTexCoordPy(pub Py<PyAny>);
+impl Clone for ShaderNodeTexCoordPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeTexCoord<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexCoord";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeTexCoord<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexCoord<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexCoord<'py> {}
 impl<'py> ShaderNodeTexCoord<'py> {
+  pub fn unbind(self) -> ShaderNodeTexCoordPy {
+     ShaderNodeTexCoordPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

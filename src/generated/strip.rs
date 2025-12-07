@@ -297,6 +297,13 @@ impl BpyPropCollectionTarget for SetStripTarget {
 
 #[derive(Clone, Debug)]
 pub struct Strip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StripPy(pub Py<PyAny>);
+impl Clone for StripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Strip<'py> {
     const PYTHON_TYPE: &'static str = "Strip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -330,6 +337,9 @@ impl<'py> IntoPyObject<'py> for Strip<'py> {
 }
 impl<'py> IsStrip<'py> for Strip<'py> {}
 impl<'py> Strip<'py> {
+  pub fn unbind(self) -> StripPy {
+     StripPy(self.0.unbind())
+  }
 }
 pub trait IsStrip<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

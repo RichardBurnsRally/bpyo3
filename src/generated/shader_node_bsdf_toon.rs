@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfToon<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeBsdfToonPy(pub Py<PyAny>);
+impl Clone for ShaderNodeBsdfToonPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeBsdfToon<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfToon";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeBsdfToon<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfToon<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfToon<'py> {}
 impl<'py> ShaderNodeBsdfToon<'py> {
+  pub fn unbind(self) -> ShaderNodeBsdfToonPy {
+     ShaderNodeBsdfToonPy(self.0.unbind())
+  }
     pub fn get_component(&self) -> PyResult<ShaderNodeBsdfToonComponent> {
         let x = self.bound().getattr("component")?;
         x.extract()

@@ -94,6 +94,13 @@ impl BpyPropCollectionTarget for SetNodeLinkTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeLink<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeLinkPy(pub Py<PyAny>);
+impl Clone for NodeLinkPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeLink<'py> {
     const PYTHON_TYPE: &'static str = "NodeLink";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -126,6 +133,9 @@ impl<'py> IntoPyObject<'py> for NodeLink<'py> {
     }
 }
 impl<'py> NodeLink<'py> {
+  pub fn unbind(self) -> NodeLinkPy {
+     NodeLinkPy(self.0.unbind())
+  }
     pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()

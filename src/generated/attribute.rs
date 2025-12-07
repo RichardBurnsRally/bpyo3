@@ -63,6 +63,13 @@ impl BpyPropCollectionTarget for SetSomeAttributeTarget {
 
 #[derive(Clone, Debug)]
 pub struct Attribute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AttributePy(pub Py<PyAny>);
+impl Clone for AttributePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Attribute<'py> {
     const PYTHON_TYPE: &'static str = "Attribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -96,6 +103,9 @@ impl<'py> IntoPyObject<'py> for Attribute<'py> {
 }
 impl<'py> IsAttribute<'py> for Attribute<'py> {}
 impl<'py> Attribute<'py> {
+  pub fn unbind(self) -> AttributePy {
+     AttributePy(self.0.unbind())
+  }
 }
 pub trait IsAttribute<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

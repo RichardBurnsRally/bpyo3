@@ -112,6 +112,13 @@ impl BpyPropCollectionTarget for SetParticleHairKeyTarget {
 
 #[derive(Clone, Debug)]
 pub struct ParticleHairKey<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ParticleHairKeyPy(pub Py<PyAny>);
+impl Clone for ParticleHairKeyPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleHairKey<'py> {
     const PYTHON_TYPE: &'static str = "ParticleHairKey";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -144,6 +151,9 @@ impl<'py> IntoPyObject<'py> for ParticleHairKey<'py> {
     }
 }
 impl<'py> ParticleHairKey<'py> {
+  pub fn unbind(self) -> ParticleHairKeyPy {
+     ParticleHairKeyPy(self.0.unbind())
+  }
     pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;
         x.extract()

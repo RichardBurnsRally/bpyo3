@@ -57,6 +57,13 @@ impl BpyPropCollectionTarget for SetMeshNormalValueTarget {
 
 #[derive(Clone, Debug)]
 pub struct MeshNormalValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshNormalValuePy(pub Py<PyAny>);
+impl Clone for MeshNormalValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshNormalValue<'py> {
     const PYTHON_TYPE: &'static str = "MeshNormalValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -89,6 +96,9 @@ impl<'py> IntoPyObject<'py> for MeshNormalValue<'py> {
     }
 }
 impl<'py> MeshNormalValue<'py> {
+  pub fn unbind(self) -> MeshNormalValuePy {
+     MeshNormalValuePy(self.0.unbind())
+  }
     pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()

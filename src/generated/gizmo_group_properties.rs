@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GizmoGroupProperties<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GizmoGroupPropertiesPy(pub Py<PyAny>);
+impl Clone for GizmoGroupPropertiesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GizmoGroupProperties<'py> {
     const PYTHON_TYPE: &'static str = "GizmoGroupProperties";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for GizmoGroupProperties<'py> {
     }
 }
 impl<'py> GizmoGroupProperties<'py> {
+  pub fn unbind(self) -> GizmoGroupPropertiesPy {
+     GizmoGroupPropertiesPy(self.0.unbind())
+  }
     pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,

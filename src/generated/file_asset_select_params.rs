@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FileAssetSelectParams<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FileAssetSelectParamsPy(pub Py<PyAny>);
+impl Clone for FileAssetSelectParamsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FileAssetSelectParams<'py> {
     const PYTHON_TYPE: &'static str = "FileAssetSelectParams";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for FileAssetSelectParams<'py> {
     }
 }
 impl<'py> FileAssetSelectParams<'py> {
+  pub fn unbind(self) -> FileAssetSelectParamsPy {
+     FileAssetSelectParamsPy(self.0.unbind())
+  }
     pub fn get_asset_library_reference(&self) -> PyResult<FileAssetSelectParamsAssetLibraryReference> {
         let x = self.bound().getattr("asset_library_reference")?;
         x.extract()

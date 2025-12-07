@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeProperties<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemePropertiesPy(pub Py<PyAny>);
+impl Clone for ThemePropertiesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeProperties<'py> {
     const PYTHON_TYPE: &'static str = "ThemeProperties";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeProperties<'py> {
     }
 }
 impl<'py> ThemeProperties<'py> {
+  pub fn unbind(self) -> ThemePropertiesPy {
+     ThemePropertiesPy(self.0.unbind())
+  }
     pub fn get_match(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("match")?;
         x.extract()

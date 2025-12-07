@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetVectorFontTarget {
 
 #[derive(Clone, Debug)]
 pub struct VectorFont<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VectorFontPy(pub Py<PyAny>);
+impl Clone for VectorFontPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VectorFont<'py> {
     const PYTHON_TYPE: &'static str = "VectorFont";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -79,6 +86,9 @@ impl<'py> IntoPyObject<'py> for VectorFont<'py> {
 }
 impl<'py> IsID<'py> for VectorFont<'py> {}
 impl<'py> VectorFont<'py> {
+  pub fn unbind(self) -> VectorFontPy {
+     VectorFontPy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

@@ -68,6 +68,13 @@ impl BpyPropCollectionTarget for SetQuaternionAttributeValueTarget {
 
 #[derive(Clone, Debug)]
 pub struct QuaternionAttributeValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct QuaternionAttributeValuePy(pub Py<PyAny>);
+impl Clone for QuaternionAttributeValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for QuaternionAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "QuaternionAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -100,6 +107,9 @@ impl<'py> IntoPyObject<'py> for QuaternionAttributeValue<'py> {
     }
 }
 impl<'py> QuaternionAttributeValue<'py> {
+  pub fn unbind(self) -> QuaternionAttributeValuePy {
+     QuaternionAttributeValuePy(self.0.unbind())
+  }
     pub fn get_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("value")?;
         x.extract()

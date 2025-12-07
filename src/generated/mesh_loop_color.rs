@@ -68,6 +68,13 @@ impl BpyPropCollectionTarget for SetMeshLoopColorTarget {
 
 #[derive(Clone, Debug)]
 pub struct MeshLoopColor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshLoopColorPy(pub Py<PyAny>);
+impl Clone for MeshLoopColorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshLoopColor<'py> {
     const PYTHON_TYPE: &'static str = "MeshLoopColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -100,6 +107,9 @@ impl<'py> IntoPyObject<'py> for MeshLoopColor<'py> {
     }
 }
 impl<'py> MeshLoopColor<'py> {
+  pub fn unbind(self) -> MeshLoopColorPy {
+     MeshLoopColorPy(self.0.unbind())
+  }
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()

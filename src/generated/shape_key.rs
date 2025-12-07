@@ -129,6 +129,13 @@ impl BpyPropCollectionTarget for SetShapeKeyTarget {
 
 #[derive(Clone, Debug)]
 pub struct ShapeKey<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShapeKeyPy(pub Py<PyAny>);
+impl Clone for ShapeKeyPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShapeKey<'py> {
     const PYTHON_TYPE: &'static str = "ShapeKey";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -161,6 +168,9 @@ impl<'py> IntoPyObject<'py> for ShapeKey<'py> {
     }
 }
 impl<'py> ShapeKey<'py> {
+  pub fn unbind(self) -> ShapeKeyPy {
+     ShapeKeyPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

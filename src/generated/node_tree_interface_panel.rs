@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfacePanel<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfacePanelPy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfacePanelPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfacePanel<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfacePanel";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfacePanel<'py> {
 }
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfacePanel<'py> {}
 impl<'py> NodeTreeInterfacePanel<'py> {
+  pub fn unbind(self) -> NodeTreeInterfacePanelPy {
+     NodeTreeInterfacePanelPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

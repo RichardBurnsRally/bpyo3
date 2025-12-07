@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct VoronoiTexture<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VoronoiTexturePy(pub Py<PyAny>);
+impl Clone for VoronoiTexturePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VoronoiTexture<'py> {
     const PYTHON_TYPE: &'static str = "VoronoiTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for VoronoiTexture<'py> {
 impl<'py> IsTexture<'py> for VoronoiTexture<'py> {}
 impl<'py> IsID<'py> for VoronoiTexture<'py> {}
 impl<'py> VoronoiTexture<'py> {
+  pub fn unbind(self) -> VoronoiTexturePy {
+     VoronoiTexturePy(self.0.unbind())
+  }
     pub fn get_weight_1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_1")?;
         x.extract()

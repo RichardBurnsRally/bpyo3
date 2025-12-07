@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMergeLayers<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeMergeLayersPy(pub Py<PyAny>);
+impl Clone for GeometryNodeMergeLayersPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeMergeLayers<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeMergeLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeMergeLayers<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMergeLayers<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMergeLayers<'py> {}
 impl<'py> GeometryNodeMergeLayers<'py> {
+  pub fn unbind(self) -> GeometryNodeMergeLayersPy {
+     GeometryNodeMergeLayersPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeMergeLayersMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

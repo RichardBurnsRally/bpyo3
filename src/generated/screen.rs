@@ -234,6 +234,13 @@ impl BpyPropCollectionTarget for SetScreenTarget {
 
 #[derive(Clone, Debug)]
 pub struct Screen<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ScreenPy(pub Py<PyAny>);
+impl Clone for ScreenPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Screen<'py> {
     const PYTHON_TYPE: &'static str = "Screen";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -267,6 +274,9 @@ impl<'py> IntoPyObject<'py> for Screen<'py> {
 }
 impl<'py> IsID<'py> for Screen<'py> {}
 impl<'py> Screen<'py> {
+  pub fn unbind(self) -> ScreenPy {
+     ScreenPy(self.0.unbind())
+  }
     pub fn get_areas(&self) -> PyResult<BpyPropCollection<'py, Area<'py>>> {
         let x = self.bound().getattr("areas")?;
         x.extract()

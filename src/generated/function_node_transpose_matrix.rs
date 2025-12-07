@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeTransposeMatrix<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeTransposeMatrixPy(pub Py<PyAny>);
+impl Clone for FunctionNodeTransposeMatrixPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeTransposeMatrix<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeTransposeMatrix";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeTransposeMatrix<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeTransposeMatrix<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeTransposeMatrix<'py> {}
 impl<'py> FunctionNodeTransposeMatrix<'py> {
+  pub fn unbind(self) -> FunctionNodeTransposeMatrixPy {
+     FunctionNodeTransposeMatrixPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeTransposeMatrixInputNodeSocketMatrix {

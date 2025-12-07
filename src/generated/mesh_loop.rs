@@ -118,6 +118,13 @@ impl BpyPropCollectionTarget for SetMeshLoopTarget {
 
 #[derive(Clone, Debug)]
 pub struct MeshLoop<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshLoopPy(pub Py<PyAny>);
+impl Clone for MeshLoopPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshLoop<'py> {
     const PYTHON_TYPE: &'static str = "MeshLoop";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -150,6 +157,9 @@ impl<'py> IntoPyObject<'py> for MeshLoop<'py> {
     }
 }
 impl<'py> MeshLoop<'py> {
+  pub fn unbind(self) -> MeshLoopPy {
+     MeshLoopPy(self.0.unbind())
+  }
     pub fn get_vertex_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vertex_index")?;
         x.extract()

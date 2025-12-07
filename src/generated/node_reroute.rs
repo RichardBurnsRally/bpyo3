@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeReroute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeReroutePy(pub Py<PyAny>);
+impl Clone for NodeReroutePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeReroute<'py> {
     const PYTHON_TYPE: &'static str = "NodeReroute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeReroute<'py> {
 impl<'py> IsNodeInternal<'py> for NodeReroute<'py> {}
 impl<'py> IsNode<'py> for NodeReroute<'py> {}
 impl<'py> NodeReroute<'py> {
+  pub fn unbind(self) -> NodeReroutePy {
+     NodeReroutePy(self.0.unbind())
+  }
     pub fn get_socket_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("socket_idname")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeLightFalloff<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeLightFalloffPy(pub Py<PyAny>);
+impl Clone for ShaderNodeLightFalloffPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeLightFalloff<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeLightFalloff";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeLightFalloff<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeLightFalloff<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeLightFalloff<'py> {}
 impl<'py> ShaderNodeLightFalloff<'py> {
+  pub fn unbind(self) -> ShaderNodeLightFalloffPy {
+     ShaderNodeLightFalloffPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeLightFalloffInputNodeSocketFloat {

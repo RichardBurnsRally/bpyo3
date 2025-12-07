@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_CreaseAngle<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleColorModifier_CreaseAnglePy(pub Py<PyAny>);
+impl Clone for LineStyleColorModifier_CreaseAnglePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifier_CreaseAngle<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_CreaseAngle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleColorModifier_CreaseAngle<'py> {
 impl<'py> IsLineStyleColorModifier<'py> for LineStyleColorModifier_CreaseAngle<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleColorModifier_CreaseAngle<'py> {}
 impl<'py> LineStyleColorModifier_CreaseAngle<'py> {
+  pub fn unbind(self) -> LineStyleColorModifier_CreaseAnglePy {
+     LineStyleColorModifier_CreaseAnglePy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

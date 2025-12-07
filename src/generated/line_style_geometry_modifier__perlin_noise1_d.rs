@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_PerlinNoise1D<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleGeometryModifier_PerlinNoise1DPy(pub Py<PyAny>);
+impl Clone for LineStyleGeometryModifier_PerlinNoise1DPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_PerlinNoise1D<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_PerlinNoise1D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_PerlinNoise1D<'py> {
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_PerlinNoise1D<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_PerlinNoise1D<'py> {}
 impl<'py> LineStyleGeometryModifier_PerlinNoise1D<'py> {
+  pub fn unbind(self) -> LineStyleGeometryModifier_PerlinNoise1DPy {
+     LineStyleGeometryModifier_PerlinNoise1DPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

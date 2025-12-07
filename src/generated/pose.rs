@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Pose<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PosePy(pub Py<PyAny>);
+impl Clone for PosePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Pose<'py> {
     const PYTHON_TYPE: &'static str = "Pose";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Pose<'py> {
     }
 }
 impl<'py> Pose<'py> {
+  pub fn unbind(self) -> PosePy {
+     PosePy(self.0.unbind())
+  }
     pub fn get_bones(&self) -> PyResult<BpyPropCollection<'py, PoseBone<'py>>> {
         let x = self.bound().getattr("bones")?;
         x.extract()

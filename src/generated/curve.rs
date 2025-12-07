@@ -399,6 +399,13 @@ impl BpyPropCollectionTarget for SetSomeCurveTarget {
 
 #[derive(Clone, Debug)]
 pub struct Curve<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CurvePy(pub Py<PyAny>);
+impl Clone for CurvePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Curve<'py> {
     const PYTHON_TYPE: &'static str = "Curve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -433,6 +440,9 @@ impl<'py> IntoPyObject<'py> for Curve<'py> {
 impl<'py> IsID<'py> for Curve<'py> {}
 impl<'py> IsCurve<'py> for Curve<'py> {}
 impl<'py> Curve<'py> {
+  pub fn unbind(self) -> CurvePy {
+     CurvePy(self.0.unbind())
+  }
 }
 pub trait IsCurve<'py>: IsID<'py> {
     fn get_shape_keys(&self) -> PyResult<Key<'py>> {

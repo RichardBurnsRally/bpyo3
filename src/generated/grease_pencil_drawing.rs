@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilDrawing<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilDrawingPy(pub Py<PyAny>);
+impl Clone for GreasePencilDrawingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilDrawing<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilDrawing";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilDrawing<'py> {
     }
 }
 impl<'py> GreasePencilDrawing<'py> {
+  pub fn unbind(self) -> GreasePencilDrawingPy {
+     GreasePencilDrawingPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<GreasePencilDrawingType> {
         let x = self.bound().getattr("type")?;
         x.extract()

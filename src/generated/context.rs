@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Context<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ContextPy(pub Py<PyAny>);
+impl Clone for ContextPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Context<'py> {
     const PYTHON_TYPE: &'static str = "Context";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Context<'py> {
     }
 }
 impl<'py> Context<'py> {
+  pub fn unbind(self) -> ContextPy {
+     ContextPy(self.0.unbind())
+  }
     pub fn get_window_manager(&self) -> PyResult<WindowManager<'py>> {
         let x = self.bound().getattr("window_manager")?;
         x.extract()

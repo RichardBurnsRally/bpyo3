@@ -184,6 +184,13 @@ impl BpyPropCollectionTarget for SetMaskSplinePointTarget {
 
 #[derive(Clone, Debug)]
 pub struct MaskSplinePoint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaskSplinePointPy(pub Py<PyAny>);
+impl Clone for MaskSplinePointPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MaskSplinePoint<'py> {
     const PYTHON_TYPE: &'static str = "MaskSplinePoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -216,6 +223,9 @@ impl<'py> IntoPyObject<'py> for MaskSplinePoint<'py> {
     }
 }
 impl<'py> MaskSplinePoint<'py> {
+  pub fn unbind(self) -> MaskSplinePointPy {
+     MaskSplinePointPy(self.0.unbind())
+  }
     pub fn get_handle_left(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("handle_left")?;
         x.extract()

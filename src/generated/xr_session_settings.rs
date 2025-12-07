@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct XrSessionSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct XrSessionSettingsPy(pub Py<PyAny>);
+impl Clone for XrSessionSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for XrSessionSettings<'py> {
     const PYTHON_TYPE: &'static str = "XrSessionSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for XrSessionSettings<'py> {
     }
 }
 impl<'py> XrSessionSettings<'py> {
+  pub fn unbind(self) -> XrSessionSettingsPy {
+     XrSessionSettingsPy(self.0.unbind())
+  }
     pub fn get_shading(&self) -> PyResult<View3DShading<'py>> {
         let x = self.bound().getattr("shading")?;
         x.extract()

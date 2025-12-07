@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct VertexPaint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct VertexPaintPy(pub Py<PyAny>);
+impl Clone for VertexPaintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for VertexPaint<'py> {
     const PYTHON_TYPE: &'static str = "VertexPaint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for VertexPaint<'py> {
 }
 impl<'py> IsPaint<'py> for VertexPaint<'py> {}
 impl<'py> VertexPaint<'py> {
+  pub fn unbind(self) -> VertexPaintPy {
+     VertexPaintPy(self.0.unbind())
+  }
     pub fn get_use_group_restrict(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_group_restrict")?;
         x.extract()

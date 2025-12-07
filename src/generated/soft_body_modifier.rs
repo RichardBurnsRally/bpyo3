@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SoftBodyModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SoftBodyModifierPy(pub Py<PyAny>);
+impl Clone for SoftBodyModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SoftBodyModifier<'py> {
     const PYTHON_TYPE: &'static str = "SoftBodyModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SoftBodyModifier<'py> {
 }
 impl<'py> IsModifier<'py> for SoftBodyModifier<'py> {}
 impl<'py> SoftBodyModifier<'py> {
+  pub fn unbind(self) -> SoftBodyModifierPy {
+     SoftBodyModifierPy(self.0.unbind())
+  }
     pub fn get_settings(&self) -> PyResult<SoftBodySettings<'py>> {
         let x = self.bound().getattr("settings")?;
         x.extract()

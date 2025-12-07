@@ -185,6 +185,13 @@ impl BpyPropCollectionTarget for SetNodeSocketTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeSocket<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketPy(pub Py<PyAny>);
+impl Clone for NodeSocketPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocket<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocket";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -218,6 +225,9 @@ impl<'py> IntoPyObject<'py> for NodeSocket<'py> {
 }
 impl<'py> IsNodeSocket<'py> for NodeSocket<'py> {}
 impl<'py> NodeSocket<'py> {
+  pub fn unbind(self) -> NodeSocketPy {
+     NodeSocketPy(self.0.unbind())
+  }
 }
 pub trait IsNodeSocket<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct StripColorBalanceData<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StripColorBalanceDataPy(pub Py<PyAny>);
+impl Clone for StripColorBalanceDataPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StripColorBalanceData<'py> {
     const PYTHON_TYPE: &'static str = "StripColorBalanceData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for StripColorBalanceData<'py> {
     }
 }
 impl<'py> StripColorBalanceData<'py> {
+  pub fn unbind(self) -> StripColorBalanceDataPy {
+     StripColorBalanceDataPy(self.0.unbind())
+  }
     pub fn get_correction_method(&self) -> PyResult<StripColorBalanceDataCorrectionMethod> {
         let x = self.bound().getattr("correction_method")?;
         x.extract()

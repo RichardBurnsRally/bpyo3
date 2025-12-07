@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BuildModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BuildModifierPy(pub Py<PyAny>);
+impl Clone for BuildModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BuildModifier<'py> {
     const PYTHON_TYPE: &'static str = "BuildModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for BuildModifier<'py> {
 }
 impl<'py> IsModifier<'py> for BuildModifier<'py> {}
 impl<'py> BuildModifier<'py> {
+  pub fn unbind(self) -> BuildModifierPy {
+     BuildModifierPy(self.0.unbind())
+  }
     pub fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()

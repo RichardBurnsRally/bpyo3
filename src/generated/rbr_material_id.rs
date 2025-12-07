@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetRBRMaterialIdTarget {
 
 #[derive(Clone, Debug)]
 pub struct RBRMaterialId<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRMaterialIdPy(pub Py<PyAny>);
+impl Clone for RBRMaterialIdPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRMaterialId<'py> {
     const PYTHON_TYPE: &'static str = "RBRMaterialId";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -99,6 +106,9 @@ impl<'py> IntoPyObject<'py> for RBRMaterialId<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRMaterialId<'py> {}
 impl<'py> RBRMaterialId<'py> {
+  pub fn unbind(self) -> RBRMaterialIdPy {
+     RBRMaterialIdPy(self.0.unbind())
+  }
     pub fn get_material_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_id")?;
         x.extract()

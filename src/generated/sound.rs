@@ -87,6 +87,13 @@ impl BpyPropCollectionTarget for SetSoundTarget {
 
 #[derive(Clone, Debug)]
 pub struct Sound<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SoundPy(pub Py<PyAny>);
+impl Clone for SoundPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Sound<'py> {
     const PYTHON_TYPE: &'static str = "Sound";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -120,6 +127,9 @@ impl<'py> IntoPyObject<'py> for Sound<'py> {
 }
 impl<'py> IsID<'py> for Sound<'py> {}
 impl<'py> Sound<'py> {
+  pub fn unbind(self) -> SoundPy {
+     SoundPy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

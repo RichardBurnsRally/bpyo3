@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeNormalMap<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeNormalMapPy(pub Py<PyAny>);
+impl Clone for ShaderNodeNormalMapPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeNormalMap<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeNormalMap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeNormalMap<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeNormalMap<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeNormalMap<'py> {}
 impl<'py> ShaderNodeNormalMap<'py> {
+  pub fn unbind(self) -> ShaderNodeNormalMapPy {
+     ShaderNodeNormalMapPy(self.0.unbind())
+  }
     pub fn get_space(&self) -> PyResult<ShaderNodeNormalMapSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()

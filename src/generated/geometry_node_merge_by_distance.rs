@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMergeByDistance<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeMergeByDistancePy(pub Py<PyAny>);
+impl Clone for GeometryNodeMergeByDistancePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeMergeByDistance<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeMergeByDistance";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeMergeByDistance<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMergeByDistance<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMergeByDistance<'py> {}
 impl<'py> GeometryNodeMergeByDistance<'py> {
+  pub fn unbind(self) -> GeometryNodeMergeByDistancePy {
+     GeometryNodeMergeByDistancePy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMergeByDistanceInputNodeSocketGeometry {

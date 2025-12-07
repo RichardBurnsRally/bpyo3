@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetCurveHandlePositions<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeSetCurveHandlePositionsPy(pub Py<PyAny>);
+impl Clone for GeometryNodeSetCurveHandlePositionsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSetCurveHandlePositions<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetCurveHandlePositions";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSetCurveHandlePositions<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetCurveHandlePositions<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetCurveHandlePositions<'py> {}
 impl<'py> GeometryNodeSetCurveHandlePositions<'py> {
+  pub fn unbind(self) -> GeometryNodeSetCurveHandlePositionsPy {
+     GeometryNodeSetCurveHandlePositionsPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<NodeGeometryCurveHandleSideItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()

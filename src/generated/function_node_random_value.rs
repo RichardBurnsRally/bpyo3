@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeRandomValue<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeRandomValuePy(pub Py<PyAny>);
+impl Clone for FunctionNodeRandomValuePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeRandomValue<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeRandomValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeRandomValue<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeRandomValue<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeRandomValue<'py> {}
 impl<'py> FunctionNodeRandomValue<'py> {
+  pub fn unbind(self) -> FunctionNodeRandomValuePy {
+     FunctionNodeRandomValuePy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

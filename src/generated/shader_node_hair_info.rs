@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeHairInfo<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeHairInfoPy(pub Py<PyAny>);
+impl Clone for ShaderNodeHairInfoPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeHairInfo<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeHairInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeHairInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeHairInfo<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeHairInfo<'py> {}
 impl<'py> ShaderNodeHairInfo<'py> {
+  pub fn unbind(self) -> ShaderNodeHairInfoPy {
+     ShaderNodeHairInfoPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeHairInfoOutputNodeSocketFloat {

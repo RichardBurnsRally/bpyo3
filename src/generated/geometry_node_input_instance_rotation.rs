@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputInstanceRotation<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeInputInstanceRotationPy(pub Py<PyAny>);
+impl Clone for GeometryNodeInputInstanceRotationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputInstanceRotation<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputInstanceRotation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeInputInstanceRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputInstanceRotation<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputInstanceRotation<'py> {}
 impl<'py> GeometryNodeInputInstanceRotation<'py> {
+  pub fn unbind(self) -> GeometryNodeInputInstanceRotationPy {
+     GeometryNodeInputInstanceRotationPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputInstanceRotationOutputNodeSocketRotation {

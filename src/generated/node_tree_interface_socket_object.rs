@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketObject<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfaceSocketObjectPy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfaceSocketObjectPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketObject<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketObject";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketObject<'py> {
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketObject<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketObject<'py> {}
 impl<'py> NodeTreeInterfaceSocketObject<'py> {
+  pub fn unbind(self) -> NodeTreeInterfaceSocketObjectPy {
+     NodeTreeInterfaceSocketObjectPy(self.0.unbind())
+  }
     pub fn get_default_value(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("default_value")?;
         x.extract()

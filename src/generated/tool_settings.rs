@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ToolSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ToolSettingsPy(pub Py<PyAny>);
+impl Clone for ToolSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ToolSettings<'py> {
     const PYTHON_TYPE: &'static str = "ToolSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ToolSettings<'py> {
     }
 }
 impl<'py> ToolSettings<'py> {
+  pub fn unbind(self) -> ToolSettingsPy {
+     ToolSettingsPy(self.0.unbind())
+  }
     pub fn get_sculpt(&self) -> PyResult<Sculpt<'py>> {
         let x = self.bound().getattr("sculpt")?;
         x.extract()

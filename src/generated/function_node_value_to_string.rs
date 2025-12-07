@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeValueToString<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeValueToStringPy(pub Py<PyAny>);
+impl Clone for FunctionNodeValueToStringPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeValueToString<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeValueToString";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeValueToString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeValueToString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeValueToString<'py> {}
 impl<'py> FunctionNodeValueToString<'py> {
+  pub fn unbind(self) -> FunctionNodeValueToStringPy {
+     FunctionNodeValueToStringPy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<FunctionNodeValueToStringDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

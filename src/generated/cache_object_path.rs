@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetCacheObjectPathTarget {
 
 #[derive(Clone, Debug)]
 pub struct CacheObjectPath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CacheObjectPathPy(pub Py<PyAny>);
+impl Clone for CacheObjectPathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CacheObjectPath<'py> {
     const PYTHON_TYPE: &'static str = "CacheObjectPath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for CacheObjectPath<'py> {
     }
 }
 impl<'py> CacheObjectPath<'py> {
+  pub fn unbind(self) -> CacheObjectPathPy {
+     CacheObjectPathPy(self.0.unbind())
+  }
     pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()

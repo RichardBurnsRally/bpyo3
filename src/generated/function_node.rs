@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNode<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodePy(pub Py<PyAny>);
+impl Clone for FunctionNodePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNode<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNode";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNode<'py> {}
 impl<'py> IsNode<'py> for FunctionNode<'py> {}
 impl<'py> IsFunctionNode<'py> for FunctionNode<'py> {}
 impl<'py> FunctionNode<'py> {
+  pub fn unbind(self) -> FunctionNodePy {
+     FunctionNodePy(self.0.unbind())
+  }
 }
 pub trait IsFunctionNode<'py>: IsNodeInternal<'py> {
 }

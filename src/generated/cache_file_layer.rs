@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetCacheFileLayerTarget {
 
 #[derive(Clone, Debug)]
 pub struct CacheFileLayer<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CacheFileLayerPy(pub Py<PyAny>);
+impl Clone for CacheFileLayerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CacheFileLayer<'py> {
     const PYTHON_TYPE: &'static str = "CacheFileLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for CacheFileLayer<'py> {
     }
 }
 impl<'py> CacheFileLayer<'py> {
+  pub fn unbind(self) -> CacheFileLayerPy {
+     CacheFileLayerPy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

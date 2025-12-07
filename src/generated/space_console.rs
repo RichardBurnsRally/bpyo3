@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceConsole<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceConsolePy(pub Py<PyAny>);
+impl Clone for SpaceConsolePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceConsole<'py> {
     const PYTHON_TYPE: &'static str = "SpaceConsole";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SpaceConsole<'py> {
 }
 impl<'py> IsSpace<'py> for SpaceConsole<'py> {}
 impl<'py> SpaceConsole<'py> {
+  pub fn unbind(self) -> SpaceConsolePy {
+     SpaceConsolePy(self.0.unbind())
+  }
     pub fn get_font_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("font_size")?;
         x.extract()

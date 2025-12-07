@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeRotateRotation<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeRotateRotationPy(pub Py<PyAny>);
+impl Clone for FunctionNodeRotateRotationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeRotateRotation<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotateRotation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> FunctionNodeRotateRotation<'py> {
+  pub fn unbind(self) -> FunctionNodeRotateRotationPy {
+     FunctionNodeRotateRotationPy(self.0.unbind())
+  }
     pub fn get_rotation_space(&self) -> PyResult<FunctionNodeRotateRotationRotationSpace> {
         let x = self.bound().getattr("rotation_space")?;
         x.extract()

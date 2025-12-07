@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct XrEventData<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct XrEventDataPy(pub Py<PyAny>);
+impl Clone for XrEventDataPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for XrEventData<'py> {
     const PYTHON_TYPE: &'static str = "XrEventData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for XrEventData<'py> {
     }
 }
 impl<'py> XrEventData<'py> {
+  pub fn unbind(self) -> XrEventDataPy {
+     XrEventDataPy(self.0.unbind())
+  }
     pub fn get_action_set(&self) -> PyResult<String> {
         let x = self.bound().getattr("action_set")?;
         x.extract()

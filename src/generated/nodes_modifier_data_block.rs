@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetNodesModifierDataBlockTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodesModifierDataBlock<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodesModifierDataBlockPy(pub Py<PyAny>);
+impl Clone for NodesModifierDataBlockPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierDataBlock<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierDataBlock";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for NodesModifierDataBlock<'py> {
     }
 }
 impl<'py> NodesModifierDataBlock<'py> {
+  pub fn unbind(self) -> NodesModifierDataBlockPy {
+     NodesModifierDataBlockPy(self.0.unbind())
+  }
     pub fn get_id_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("id_name")?;
         x.extract()

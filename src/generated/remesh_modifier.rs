@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RemeshModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RemeshModifierPy(pub Py<PyAny>);
+impl Clone for RemeshModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RemeshModifier<'py> {
     const PYTHON_TYPE: &'static str = "RemeshModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RemeshModifier<'py> {
 }
 impl<'py> IsModifier<'py> for RemeshModifier<'py> {}
 impl<'py> RemeshModifier<'py> {
+  pub fn unbind(self) -> RemeshModifierPy {
+     RemeshModifierPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<RemeshModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

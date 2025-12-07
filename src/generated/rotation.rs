@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Rotation<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RotationPy(pub Py<PyAny>);
+impl Clone for RotationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Rotation<'py> {
     const PYTHON_TYPE: &'static str = "Rotation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for Rotation<'py> {
 }
 impl<'py> IsKeyingSetInfo<'py> for Rotation<'py> {}
 impl<'py> Rotation<'py> {
+  pub fn unbind(self) -> RotationPy {
+     RotationPy(self.0.unbind())
+  }
 }

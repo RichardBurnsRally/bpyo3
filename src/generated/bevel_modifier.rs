@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BevelModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BevelModifierPy(pub Py<PyAny>);
+impl Clone for BevelModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BevelModifier<'py> {
     const PYTHON_TYPE: &'static str = "BevelModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for BevelModifier<'py> {
 }
 impl<'py> IsModifier<'py> for BevelModifier<'py> {}
 impl<'py> BevelModifier<'py> {
+  pub fn unbind(self) -> BevelModifierPy {
+     BevelModifierPy(self.0.unbind())
+  }
     pub fn get_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("width")?;
         x.extract()

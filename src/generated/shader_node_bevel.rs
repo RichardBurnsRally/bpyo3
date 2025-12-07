@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBevel<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeBevelPy(pub Py<PyAny>);
+impl Clone for ShaderNodeBevelPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeBevel<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeBevel";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeBevel<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBevel<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBevel<'py> {}
 impl<'py> ShaderNodeBevel<'py> {
+  pub fn unbind(self) -> ShaderNodeBevelPy {
+     ShaderNodeBevelPy(self.0.unbind())
+  }
     pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()

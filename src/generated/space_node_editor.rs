@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceNodeEditor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceNodeEditorPy(pub Py<PyAny>);
+impl Clone for SpaceNodeEditorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceNodeEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceNodeEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SpaceNodeEditor<'py> {
 }
 impl<'py> IsSpace<'py> for SpaceNodeEditor<'py> {}
 impl<'py> SpaceNodeEditor<'py> {
+  pub fn unbind(self) -> SpaceNodeEditorPy {
+     SpaceNodeEditorPy(self.0.unbind())
+  }
     pub fn get_show_region_toolbar(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_toolbar")?;
         x.extract()

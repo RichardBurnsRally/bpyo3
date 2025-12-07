@@ -70,6 +70,13 @@ impl BpyPropCollectionTarget for SetDepsgraphUpdateTarget {
 
 #[derive(Clone, Debug)]
 pub struct DepsgraphUpdate<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DepsgraphUpdatePy(pub Py<PyAny>);
+impl Clone for DepsgraphUpdatePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for DepsgraphUpdate<'py> {
     const PYTHON_TYPE: &'static str = "DepsgraphUpdate";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -102,6 +109,9 @@ impl<'py> IntoPyObject<'py> for DepsgraphUpdate<'py> {
     }
 }
 impl<'py> DepsgraphUpdate<'py> {
+  pub fn unbind(self) -> DepsgraphUpdatePy {
+     DepsgraphUpdatePy(self.0.unbind())
+  }
     pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
         x.extract()

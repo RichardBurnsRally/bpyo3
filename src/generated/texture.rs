@@ -192,6 +192,13 @@ impl BpyPropCollectionTarget for SetTextureTarget {
 
 #[derive(Clone, Debug)]
 pub struct Texture<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TexturePy(pub Py<PyAny>);
+impl Clone for TexturePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Texture<'py> {
     const PYTHON_TYPE: &'static str = "Texture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -226,6 +233,9 @@ impl<'py> IntoPyObject<'py> for Texture<'py> {
 impl<'py> IsID<'py> for Texture<'py> {}
 impl<'py> IsTexture<'py> for Texture<'py> {}
 impl<'py> Texture<'py> {
+  pub fn unbind(self) -> TexturePy {
+     TexturePy(self.0.unbind())
+  }
 }
 pub trait IsTexture<'py>: IsID<'py> {
     fn get_type(&self) -> PyResult<TextureTypeItems> {

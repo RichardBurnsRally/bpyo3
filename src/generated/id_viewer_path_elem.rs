@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct IDViewerPathElem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct IDViewerPathElemPy(pub Py<PyAny>);
+impl Clone for IDViewerPathElemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for IDViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "IDViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for IDViewerPathElem<'py> {
 }
 impl<'py> IsViewerPathElem<'py> for IDViewerPathElem<'py> {}
 impl<'py> IDViewerPathElem<'py> {
+  pub fn unbind(self) -> IDViewerPathElemPy {
+     IDViewerPathElemPy(self.0.unbind())
+  }
     pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
         x.extract()

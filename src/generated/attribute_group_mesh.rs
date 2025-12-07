@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AttributeGroupMesh<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AttributeGroupMeshPy(pub Py<PyAny>);
+impl Clone for AttributeGroupMeshPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AttributeGroupMesh<'py> {
     const PYTHON_TYPE: &'static str = "AttributeGroupMesh";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for AttributeGroupMesh<'py> {
     }
 }
 impl<'py> AttributeGroupMesh<'py> {
+  pub fn unbind(self) -> AttributeGroupMeshPy {
+     AttributeGroupMeshPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

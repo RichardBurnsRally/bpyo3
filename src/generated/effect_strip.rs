@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct EffectStrip<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct EffectStripPy(pub Py<PyAny>);
+impl Clone for EffectStripPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for EffectStrip<'py> {
     const PYTHON_TYPE: &'static str = "EffectStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for EffectStrip<'py> {
 impl<'py> IsStrip<'py> for EffectStrip<'py> {}
 impl<'py> IsEffectStrip<'py> for EffectStrip<'py> {}
 impl<'py> EffectStrip<'py> {
+  pub fn unbind(self) -> EffectStripPy {
+     EffectStripPy(self.0.unbind())
+  }
 }
 pub trait IsEffectStrip<'py>: IsStrip<'py> {
     fn get_use_deinterlace(&self) -> PyResult<bool> {

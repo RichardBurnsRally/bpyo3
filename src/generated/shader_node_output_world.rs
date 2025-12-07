@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeOutputWorld<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeOutputWorldPy(pub Py<PyAny>);
+impl Clone for ShaderNodeOutputWorldPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeOutputWorld<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputWorld";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeOutputWorld<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputWorld<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputWorld<'py> {}
 impl<'py> ShaderNodeOutputWorld<'py> {
+  pub fn unbind(self) -> ShaderNodeOutputWorldPy {
+     ShaderNodeOutputWorldPy(self.0.unbind())
+  }
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()

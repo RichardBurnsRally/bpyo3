@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGroup<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeGroupPy(pub Py<PyAny>);
+impl Clone for GeometryNodeGroupPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGroup<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeGroup<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGroup<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGroup<'py> {}
 impl<'py> GeometryNodeGroup<'py> {
+  pub fn unbind(self) -> GeometryNodeGroupPy {
+     GeometryNodeGroupPy(self.0.unbind())
+  }
     pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()

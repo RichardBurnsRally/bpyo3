@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MeshStatVis<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshStatVisPy(pub Py<PyAny>);
+impl Clone for MeshStatVisPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshStatVis<'py> {
     const PYTHON_TYPE: &'static str = "MeshStatVis";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MeshStatVis<'py> {
     }
 }
 impl<'py> MeshStatVis<'py> {
+  pub fn unbind(self) -> MeshStatVisPy {
+     MeshStatVisPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<MeshStatVisType> {
         let x = self.bound().getattr("type")?;
         x.extract()

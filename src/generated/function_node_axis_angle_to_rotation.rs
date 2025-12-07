@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeAxisAngleToRotation<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeAxisAngleToRotationPy(pub Py<PyAny>);
+impl Clone for FunctionNodeAxisAngleToRotationPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeAxisAngleToRotation<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeAxisAngleToRotation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> FunctionNodeAxisAngleToRotation<'py> {
+  pub fn unbind(self) -> FunctionNodeAxisAngleToRotationPy {
+     FunctionNodeAxisAngleToRotationPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeAxisAngleToRotationInputNodeSocketVector {

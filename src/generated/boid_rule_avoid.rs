@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BoidRuleAvoid<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BoidRuleAvoidPy(pub Py<PyAny>);
+impl Clone for BoidRuleAvoidPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BoidRuleAvoid<'py> {
     const PYTHON_TYPE: &'static str = "BoidRuleAvoid";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for BoidRuleAvoid<'py> {
 }
 impl<'py> IsBoidRule<'py> for BoidRuleAvoid<'py> {}
 impl<'py> BoidRuleAvoid<'py> {
+  pub fn unbind(self) -> BoidRuleAvoidPy {
+     BoidRuleAvoidPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

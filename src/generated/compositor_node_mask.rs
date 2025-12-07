@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeMask<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeMaskPy(pub Py<PyAny>);
+impl Clone for CompositorNodeMaskPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeMask<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeMask";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeMask<'py> {}
 impl<'py> CompositorNodeMask<'py> {
+  pub fn unbind(self) -> CompositorNodeMaskPy {
+     CompositorNodeMaskPy(self.0.unbind())
+  }
     pub fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {
         let x = self.bound().getattr("mask")?;
         x.extract()

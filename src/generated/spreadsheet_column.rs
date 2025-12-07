@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetSpreadsheetColumnTarget {
 
 #[derive(Clone, Debug)]
 pub struct SpreadsheetColumn<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpreadsheetColumnPy(pub Py<PyAny>);
+impl Clone for SpreadsheetColumnPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetColumn<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetColumn";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for SpreadsheetColumn<'py> {
     }
 }
 impl<'py> SpreadsheetColumn<'py> {
+  pub fn unbind(self) -> SpreadsheetColumnPy {
+     SpreadsheetColumnPy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<SpreadsheetColumnDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

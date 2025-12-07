@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBackground<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeBackgroundPy(pub Py<PyAny>);
+impl Clone for ShaderNodeBackgroundPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeBackground<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeBackground";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeBackground<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBackground<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBackground<'py> {}
 impl<'py> ShaderNodeBackground<'py> {
+  pub fn unbind(self) -> ShaderNodeBackgroundPy {
+     ShaderNodeBackgroundPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeBackgroundInputNodeSocketColor {

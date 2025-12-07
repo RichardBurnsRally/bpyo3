@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FreestyleModules<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FreestyleModulesPy(pub Py<PyAny>);
+impl Clone for FreestyleModulesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FreestyleModules<'py> {
     const PYTHON_TYPE: &'static str = "FreestyleModules";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for FreestyleModules<'py> {
     }
 }
 impl<'py> FreestyleModules<'py> {
+  pub fn unbind(self) -> FreestyleModulesPy {
+     FreestyleModulesPy(self.0.unbind())
+  }
     pub fn new(
         &self,
     ) -> PyResult<(FreestyleModuleSettings<'py>)>

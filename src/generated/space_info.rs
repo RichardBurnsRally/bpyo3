@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceInfo<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceInfoPy(pub Py<PyAny>);
+impl Clone for SpaceInfoPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceInfo<'py> {
     const PYTHON_TYPE: &'static str = "SpaceInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SpaceInfo<'py> {
 }
 impl<'py> IsSpace<'py> for SpaceInfo<'py> {}
 impl<'py> SpaceInfo<'py> {
+  pub fn unbind(self) -> SpaceInfoPy {
+     SpaceInfoPy(self.0.unbind())
+  }
     pub fn get_show_report_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_report_debug")?;
         x.extract()

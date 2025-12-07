@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Scopes<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ScopesPy(pub Py<PyAny>);
+impl Clone for ScopesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Scopes<'py> {
     const PYTHON_TYPE: &'static str = "Scopes";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Scopes<'py> {
     }
 }
 impl<'py> Scopes<'py> {
+  pub fn unbind(self) -> ScopesPy {
+     ScopesPy(self.0.unbind())
+  }
     pub fn get_use_full_resolution(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_full_resolution")?;
         x.extract()

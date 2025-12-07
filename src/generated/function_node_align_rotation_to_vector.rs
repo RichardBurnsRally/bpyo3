@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeAlignRotationToVector<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeAlignRotationToVectorPy(pub Py<PyAny>);
+impl Clone for FunctionNodeAlignRotationToVectorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeAlignRotationToVector<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeAlignRotationToVector";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> FunctionNodeAlignRotationToVector<'py> {
+  pub fn unbind(self) -> FunctionNodeAlignRotationToVectorPy {
+     FunctionNodeAlignRotationToVectorPy(self.0.unbind())
+  }
     pub fn get_axis(&self) -> PyResult<FunctionNodeAlignRotationToVectorAxis> {
         let x = self.bound().getattr("axis")?;
         x.extract()

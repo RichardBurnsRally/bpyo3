@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketIntUnsigned<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketIntUnsignedPy(pub Py<PyAny>);
+impl Clone for NodeSocketIntUnsignedPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketIntUnsigned<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketIntUnsigned";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeSocketIntUnsigned<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketIntUnsigned<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketIntUnsigned<'py> {}
 impl<'py> NodeSocketIntUnsigned<'py> {
+  pub fn unbind(self) -> NodeSocketIntUnsignedPy {
+     NodeSocketIntUnsignedPy(self.0.unbind())
+  }
     pub fn get_default_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_value")?;
         x.extract()

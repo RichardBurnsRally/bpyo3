@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct XrSessionState<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct XrSessionStatePy(pub Py<PyAny>);
+impl Clone for XrSessionStatePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for XrSessionState<'py> {
     const PYTHON_TYPE: &'static str = "XrSessionState";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for XrSessionState<'py> {
     }
 }
 impl<'py> XrSessionState<'py> {
+  pub fn unbind(self) -> XrSessionStatePy {
+     XrSessionStatePy(self.0.unbind())
+  }
     pub fn get_viewer_pose_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("viewer_pose_location")?;
         x.extract()

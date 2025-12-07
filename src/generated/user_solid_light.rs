@@ -128,6 +128,13 @@ impl BpyPropCollectionTarget for SetUserSolidLightTarget {
 
 #[derive(Clone, Debug)]
 pub struct UserSolidLight<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UserSolidLightPy(pub Py<PyAny>);
+impl Clone for UserSolidLightPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UserSolidLight<'py> {
     const PYTHON_TYPE: &'static str = "UserSolidLight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -160,6 +167,9 @@ impl<'py> IntoPyObject<'py> for UserSolidLight<'py> {
     }
 }
 impl<'py> UserSolidLight<'py> {
+  pub fn unbind(self) -> UserSolidLightPy {
+     UserSolidLightPy(self.0.unbind())
+  }
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()

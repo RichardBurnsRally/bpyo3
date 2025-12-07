@@ -108,6 +108,13 @@ impl BpyPropCollectionTarget for SetTextBoxTarget {
 
 #[derive(Clone, Debug)]
 pub struct TextBox<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TextBoxPy(pub Py<PyAny>);
+impl Clone for TextBoxPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TextBox<'py> {
     const PYTHON_TYPE: &'static str = "TextBox";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -140,6 +147,9 @@ impl<'py> IntoPyObject<'py> for TextBox<'py> {
     }
 }
 impl<'py> TextBox<'py> {
+  pub fn unbind(self) -> TextBoxPy {
+     TextBoxPy(self.0.unbind())
+  }
     pub fn get_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("x")?;
         x.extract()

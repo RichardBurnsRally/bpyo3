@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetNodeEnumItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeEnumItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeEnumItemPy(pub Py<PyAny>);
+impl Clone for NodeEnumItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeEnumItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeEnumItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for NodeEnumItem<'py> {
     }
 }
 impl<'py> NodeEnumItem<'py> {
+  pub fn unbind(self) -> NodeEnumItemPy {
+     NodeEnumItemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

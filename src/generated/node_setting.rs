@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSetting<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSettingPy(pub Py<PyAny>);
+impl Clone for NodeSettingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSetting<'py> {
     const PYTHON_TYPE: &'static str = "NodeSetting";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for NodeSetting<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for NodeSetting<'py> {}
 impl<'py> NodeSetting<'py> {
+  pub fn unbind(self) -> NodeSettingPy {
+     NodeSettingPy(self.0.unbind())
+  }
     pub fn get_value(&self) -> PyResult<String> {
         let x = self.bound().getattr("value")?;
         x.extract()

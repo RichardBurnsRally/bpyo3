@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct KinematicConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KinematicConstraintPy(pub Py<PyAny>);
+impl Clone for KinematicConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for KinematicConstraint<'py> {
     const PYTHON_TYPE: &'static str = "KinematicConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for KinematicConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for KinematicConstraint<'py> {}
 impl<'py> KinematicConstraint<'py> {
+  pub fn unbind(self) -> KinematicConstraintPy {
+     KinematicConstraintPy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

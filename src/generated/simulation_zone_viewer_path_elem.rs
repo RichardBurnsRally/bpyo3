@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SimulationZoneViewerPathElem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SimulationZoneViewerPathElemPy(pub Py<PyAny>);
+impl Clone for SimulationZoneViewerPathElemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SimulationZoneViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "SimulationZoneViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SimulationZoneViewerPathElem<'py> {
 }
 impl<'py> IsViewerPathElem<'py> for SimulationZoneViewerPathElem<'py> {}
 impl<'py> SimulationZoneViewerPathElem<'py> {
+  pub fn unbind(self) -> SimulationZoneViewerPathElemPy {
+     SimulationZoneViewerPathElemPy(self.0.unbind())
+  }
     pub fn get_sim_output_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("sim_output_node_id")?;
         x.extract()

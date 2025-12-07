@@ -102,6 +102,13 @@ impl BpyPropCollectionTarget for SetNodeCompositorFileOutputItemTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeCompositorFileOutputItem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeCompositorFileOutputItemPy(pub Py<PyAny>);
+impl Clone for NodeCompositorFileOutputItemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeCompositorFileOutputItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeCompositorFileOutputItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -134,6 +141,9 @@ impl<'py> IntoPyObject<'py> for NodeCompositorFileOutputItem<'py> {
     }
 }
 impl<'py> NodeCompositorFileOutputItem<'py> {
+  pub fn unbind(self) -> NodeCompositorFileOutputItemPy {
+     NodeCompositorFileOutputItemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

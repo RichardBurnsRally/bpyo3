@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputString<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FunctionNodeInputStringPy(pub Py<PyAny>);
+impl Clone for FunctionNodeInputStringPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeInputString<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputString";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -51,6 +58,9 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeInputString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputString<'py> {}
 impl<'py> FunctionNodeInputString<'py> {
+  pub fn unbind(self) -> FunctionNodeInputStringPy {
+     FunctionNodeInputStringPy(self.0.unbind())
+  }
     pub fn get_string(&self) -> PyResult<String> {
         let x = self.bound().getattr("string")?;
         x.extract()

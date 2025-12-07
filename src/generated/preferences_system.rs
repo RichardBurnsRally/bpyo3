@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PreferencesSystem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PreferencesSystemPy(pub Py<PyAny>);
+impl Clone for PreferencesSystemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesSystem<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesSystem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PreferencesSystem<'py> {
     }
 }
 impl<'py> PreferencesSystem<'py> {
+  pub fn unbind(self) -> PreferencesSystemPy {
+     PreferencesSystemPy(self.0.unbind())
+  }
     pub fn get_ui_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ui_scale")?;
         x.extract()

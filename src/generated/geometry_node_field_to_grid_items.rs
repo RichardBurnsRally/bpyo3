@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldToGridItems<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeFieldToGridItemsPy(pub Py<PyAny>);
+impl Clone for GeometryNodeFieldToGridItemsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeFieldToGridItems<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldToGridItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for GeometryNodeFieldToGridItems<'py> {
     }
 }
 impl<'py> GeometryNodeFieldToGridItems<'py> {
+  pub fn unbind(self) -> GeometryNodeFieldToGridItemsPy {
+     GeometryNodeFieldToGridItemsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         socket_type: NodeSocketDataTypeItems,

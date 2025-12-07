@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderFxShadow<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderFxShadowPy(pub Py<PyAny>);
+impl Clone for ShaderFxShadowPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFxShadow<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFxShadow";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ShaderFxShadow<'py> {
 }
 impl<'py> IsShaderFx<'py> for ShaderFxShadow<'py> {}
 impl<'py> ShaderFxShadow<'py> {
+  pub fn unbind(self) -> ShaderFxShadowPy {
+     ShaderFxShadowPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

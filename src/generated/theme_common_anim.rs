@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeCommonAnim<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeCommonAnimPy(pub Py<PyAny>);
+impl Clone for ThemeCommonAnimPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeCommonAnim<'py> {
     const PYTHON_TYPE: &'static str = "ThemeCommonAnim";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeCommonAnim<'py> {
     }
 }
 impl<'py> ThemeCommonAnim<'py> {
+  pub fn unbind(self) -> ThemeCommonAnimPy {
+     ThemeCommonAnimPy(self.0.unbind())
+  }
     pub fn get_playhead(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("playhead")?;
         x.extract()

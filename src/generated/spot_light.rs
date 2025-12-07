@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpotLight<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpotLightPy(pub Py<PyAny>);
+impl Clone for SpotLightPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpotLight<'py> {
     const PYTHON_TYPE: &'static str = "SpotLight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for SpotLight<'py> {
 impl<'py> IsLight<'py> for SpotLight<'py> {}
 impl<'py> IsID<'py> for SpotLight<'py> {}
 impl<'py> SpotLight<'py> {
+  pub fn unbind(self) -> SpotLightPy {
+     SpotLightPy(self.0.unbind())
+  }
     pub fn get_energy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("energy")?;
         x.extract()

@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetFreestyleModuleSettingsTarget {
 
 #[derive(Clone, Debug)]
 pub struct FreestyleModuleSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FreestyleModuleSettingsPy(pub Py<PyAny>);
+impl Clone for FreestyleModuleSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FreestyleModuleSettings<'py> {
     const PYTHON_TYPE: &'static str = "FreestyleModuleSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for FreestyleModuleSettings<'py> {
     }
 }
 impl<'py> FreestyleModuleSettings<'py> {
+  pub fn unbind(self) -> FreestyleModuleSettingsPy {
+     FreestyleModuleSettingsPy(self.0.unbind())
+  }
     pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("script")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeRepeatInput<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeRepeatInputPy(pub Py<PyAny>);
+impl Clone for GeometryNodeRepeatInputPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeRepeatInput<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeRepeatInput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeRepeatInput<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeRepeatInput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeRepeatInput<'py> {}
 impl<'py> GeometryNodeRepeatInput<'py> {
+  pub fn unbind(self) -> GeometryNodeRepeatInputPy {
+     GeometryNodeRepeatInputPy(self.0.unbind())
+  }
     pub fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("paired_output")?;
         x.extract()

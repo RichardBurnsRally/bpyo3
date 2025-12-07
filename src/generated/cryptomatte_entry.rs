@@ -56,6 +56,13 @@ impl BpyPropCollectionTarget for SetCryptomatteEntryTarget {
 
 #[derive(Clone, Debug)]
 pub struct CryptomatteEntry<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CryptomatteEntryPy(pub Py<PyAny>);
+impl Clone for CryptomatteEntryPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CryptomatteEntry<'py> {
     const PYTHON_TYPE: &'static str = "CryptomatteEntry";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -88,6 +95,9 @@ impl<'py> IntoPyObject<'py> for CryptomatteEntry<'py> {
     }
 }
 impl<'py> CryptomatteEntry<'py> {
+  pub fn unbind(self) -> CryptomatteEntryPy {
+     CryptomatteEntryPy(self.0.unbind())
+  }
     pub fn get_encoded_hash(&self) -> PyResult<f32> {
         let x = self.bound().getattr("encoded_hash")?;
         x.extract()

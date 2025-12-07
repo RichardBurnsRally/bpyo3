@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTangent<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeTangentPy(pub Py<PyAny>);
+impl Clone for ShaderNodeTangentPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeTangent<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeTangent";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeTangent<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTangent<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTangent<'py> {}
 impl<'py> ShaderNodeTangent<'py> {
+  pub fn unbind(self) -> ShaderNodeTangentPy {
+     ShaderNodeTangentPy(self.0.unbind())
+  }
     pub fn get_direction_type(&self) -> PyResult<ShaderNodeTangentDirectionType> {
         let x = self.bound().getattr("direction_type")?;
         x.extract()

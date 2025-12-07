@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CyclesLightSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesLightSettingsPy(pub Py<PyAny>);
+impl Clone for CyclesLightSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesLightSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesLightSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CyclesLightSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for CyclesLightSettings<'py> {}
 impl<'py> CyclesLightSettings<'py> {
+  pub fn unbind(self) -> CyclesLightSettingsPy {
+     CyclesLightSettingsPy(self.0.unbind())
+  }
     pub fn get_max_bounces(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_bounces")?;
         x.extract()

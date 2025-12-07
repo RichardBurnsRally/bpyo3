@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct StripsMeta<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct StripsMetaPy(pub Py<PyAny>);
+impl Clone for StripsMetaPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for StripsMeta<'py> {
     const PYTHON_TYPE: &'static str = "StripsMeta";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for StripsMeta<'py> {
     }
 }
 impl<'py> StripsMeta<'py> {
+  pub fn unbind(self) -> StripsMetaPy {
+     StripsMetaPy(self.0.unbind())
+  }
     pub fn new_clip(
         &self,
         name: &str,

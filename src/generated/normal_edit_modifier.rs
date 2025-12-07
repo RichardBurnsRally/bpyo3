@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NormalEditModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NormalEditModifierPy(pub Py<PyAny>);
+impl Clone for NormalEditModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NormalEditModifier<'py> {
     const PYTHON_TYPE: &'static str = "NormalEditModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for NormalEditModifier<'py> {
 }
 impl<'py> IsModifier<'py> for NormalEditModifier<'py> {}
 impl<'py> NormalEditModifier<'py> {
+  pub fn unbind(self) -> NormalEditModifierPy {
+     NormalEditModifierPy(self.0.unbind())
+  }
     pub fn get_mode(&self) -> PyResult<NormalEditModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

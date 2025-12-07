@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRMaterialMaps<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRMaterialMapsPy(pub Py<PyAny>);
+impl Clone for RBRMaterialMapsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRMaterialMaps<'py> {
     const PYTHON_TYPE: &'static str = "RBRMaterialMaps";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRMaterialMaps<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRMaterialMaps<'py> {}
 impl<'py> RBRMaterialMaps<'py> {
+  pub fn unbind(self) -> RBRMaterialMapsPy {
+     RBRMaterialMapsPy(self.0.unbind())
+  }
     pub fn get_position_1(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("position_1")?;
         x.extract()

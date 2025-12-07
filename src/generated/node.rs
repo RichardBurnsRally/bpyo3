@@ -318,6 +318,13 @@ impl BpyPropCollectionTarget for SetNodeTarget {
 
 #[derive(Clone, Debug)]
 pub struct Node<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodePy(pub Py<PyAny>);
+impl Clone for NodePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Node<'py> {
     const PYTHON_TYPE: &'static str = "Node";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -351,6 +358,9 @@ impl<'py> IntoPyObject<'py> for Node<'py> {
 }
 impl<'py> IsNode<'py> for Node<'py> {}
 impl<'py> Node<'py> {
+  pub fn unbind(self) -> NodePy {
+     NodePy(self.0.unbind())
+  }
 }
 pub trait IsNode<'py>: BpyStruct<'py> {
     fn get_type(&self) -> PyResult<String> {

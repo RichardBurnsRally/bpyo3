@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ScrewModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ScrewModifierPy(pub Py<PyAny>);
+impl Clone for ScrewModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ScrewModifier<'py> {
     const PYTHON_TYPE: &'static str = "ScrewModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ScrewModifier<'py> {
 }
 impl<'py> IsModifier<'py> for ScrewModifier<'py> {}
 impl<'py> ScrewModifier<'py> {
+  pub fn unbind(self) -> ScrewModifierPy {
+     ScrewModifierPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

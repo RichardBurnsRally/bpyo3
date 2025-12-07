@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BlendData<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BlendDataPy(pub Py<PyAny>);
+impl Clone for BlendDataPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BlendData<'py> {
     const PYTHON_TYPE: &'static str = "BlendData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BlendData<'py> {
     }
 }
 impl<'py> BlendData<'py> {
+  pub fn unbind(self) -> BlendDataPy {
+     BlendDataPy(self.0.unbind())
+  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

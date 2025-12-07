@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_Curvature_3D<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleColorModifier_Curvature_3DPy(pub Py<PyAny>);
+impl Clone for LineStyleColorModifier_Curvature_3DPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifier_Curvature_3D<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_Curvature_3D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for LineStyleColorModifier_Curvature_3D<'py> {
 impl<'py> IsLineStyleColorModifier<'py> for LineStyleColorModifier_Curvature_3D<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleColorModifier_Curvature_3D<'py> {}
 impl<'py> LineStyleColorModifier_Curvature_3D<'py> {
+  pub fn unbind(self) -> LineStyleColorModifier_Curvature_3DPy {
+     LineStyleColorModifier_Curvature_3DPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

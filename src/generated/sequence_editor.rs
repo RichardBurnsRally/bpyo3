@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SequenceEditor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SequenceEditorPy(pub Py<PyAny>);
+impl Clone for SequenceEditorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SequenceEditor<'py> {
     const PYTHON_TYPE: &'static str = "SequenceEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SequenceEditor<'py> {
     }
 }
 impl<'py> SequenceEditor<'py> {
+  pub fn unbind(self) -> SequenceEditorPy {
+     SequenceEditorPy(self.0.unbind())
+  }
     pub fn get_strips(&self) -> PyResult<StripsTopLevel<'py>> {
         let x = self.bound().getattr("strips")?;
         x.extract()

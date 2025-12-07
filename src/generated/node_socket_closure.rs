@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeSocketClosure<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeSocketClosurePy(pub Py<PyAny>);
+impl Clone for NodeSocketClosurePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketClosure<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketClosure";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,4 +56,7 @@ impl<'py> IntoPyObject<'py> for NodeSocketClosure<'py> {
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketClosure<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketClosure<'py> {}
 impl<'py> NodeSocketClosure<'py> {
+  pub fn unbind(self) -> NodeSocketClosurePy {
+     NodeSocketClosurePy(self.0.unbind())
+  }
 }

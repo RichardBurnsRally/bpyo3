@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeStoreNamedGrid<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeStoreNamedGridPy(pub Py<PyAny>);
+impl Clone for GeometryNodeStoreNamedGridPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeStoreNamedGrid<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeStoreNamedGrid";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeStoreNamedGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeStoreNamedGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeStoreNamedGrid<'py> {}
 impl<'py> GeometryNodeStoreNamedGrid<'py> {
+  pub fn unbind(self) -> GeometryNodeStoreNamedGridPy {
+     GeometryNodeStoreNamedGridPy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<VolumeGridDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

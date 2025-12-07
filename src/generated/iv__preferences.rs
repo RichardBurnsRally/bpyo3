@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct IV_Preferences<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct IV_PreferencesPy(pub Py<PyAny>);
+impl Clone for IV_PreferencesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for IV_Preferences<'py> {
     const PYTHON_TYPE: &'static str = "IV_Preferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for IV_Preferences<'py> {
 }
 impl<'py> IsAddonPreferences<'py> for IV_Preferences<'py> {}
 impl<'py> IV_Preferences<'py> {
+  pub fn unbind(self) -> IV_PreferencesPy {
+     IV_PreferencesPy(self.0.unbind())
+  }
     pub fn get_panel_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("panel_filter")?;
         x.extract()

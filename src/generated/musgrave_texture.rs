@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MusgraveTexture<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MusgraveTexturePy(pub Py<PyAny>);
+impl Clone for MusgraveTexturePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MusgraveTexture<'py> {
     const PYTHON_TYPE: &'static str = "MusgraveTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for MusgraveTexture<'py> {
 impl<'py> IsTexture<'py> for MusgraveTexture<'py> {}
 impl<'py> IsID<'py> for MusgraveTexture<'py> {}
 impl<'py> MusgraveTexture<'py> {
+  pub fn unbind(self) -> MusgraveTexturePy {
+     MusgraveTexturePy(self.0.unbind())
+  }
     pub fn get_musgrave_type(&self) -> PyResult<MusgraveTextureMusgraveType> {
         let x = self.bound().getattr("musgrave_type")?;
         x.extract()

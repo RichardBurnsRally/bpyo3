@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ParticleBrush<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ParticleBrushPy(pub Py<PyAny>);
+impl Clone for ParticleBrushPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleBrush<'py> {
     const PYTHON_TYPE: &'static str = "ParticleBrush";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ParticleBrush<'py> {
     }
 }
 impl<'py> ParticleBrush<'py> {
+  pub fn unbind(self) -> ParticleBrushPy {
+     ParticleBrushPy(self.0.unbind())
+  }
     pub fn get_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("size")?;
         x.extract()

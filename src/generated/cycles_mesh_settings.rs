@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CyclesMeshSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesMeshSettingsPy(pub Py<PyAny>);
+impl Clone for CyclesMeshSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesMeshSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesMeshSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for CyclesMeshSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for CyclesMeshSettings<'py> {}
 impl<'py> CyclesMeshSettings<'py> {
+  pub fn unbind(self) -> CyclesMeshSettingsPy {
+     CyclesMeshSettingsPy(self.0.unbind())
+  }
 }

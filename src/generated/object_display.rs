@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ObjectDisplay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ObjectDisplayPy(pub Py<PyAny>);
+impl Clone for ObjectDisplayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ObjectDisplay<'py> {
     const PYTHON_TYPE: &'static str = "ObjectDisplay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ObjectDisplay<'py> {
     }
 }
 impl<'py> ObjectDisplay<'py> {
+  pub fn unbind(self) -> ObjectDisplayPy {
+     ObjectDisplayPy(self.0.unbind())
+  }
     pub fn get_show_shadows(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_shadows")?;
         x.extract()

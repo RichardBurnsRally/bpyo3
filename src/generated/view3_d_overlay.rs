@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct View3DOverlay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct View3DOverlayPy(pub Py<PyAny>);
+impl Clone for View3DOverlayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for View3DOverlay<'py> {
     const PYTHON_TYPE: &'static str = "View3DOverlay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for View3DOverlay<'py> {
     }
 }
 impl<'py> View3DOverlay<'py> {
+  pub fn unbind(self) -> View3DOverlayPy {
+     View3DOverlayPy(self.0.unbind())
+  }
     pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()

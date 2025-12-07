@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCollectionInfo<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeCollectionInfoPy(pub Py<PyAny>);
+impl Clone for GeometryNodeCollectionInfoPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCollectionInfo<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCollectionInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> GeometryNodeCollectionInfo<'py> {
+  pub fn unbind(self) -> GeometryNodeCollectionInfoPy {
+     GeometryNodeCollectionInfoPy(self.0.unbind())
+  }
     pub fn get_transform_space(&self) -> PyResult<GeometryNodeCollectionInfoTransformSpace> {
         let x = self.bound().getattr("transform_space")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeSqueeze<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeSqueezePy(pub Py<PyAny>);
+impl Clone for ShaderNodeSqueezePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeSqueeze<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeSqueeze";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeSqueeze<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeSqueeze<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeSqueeze<'py> {}
 impl<'py> ShaderNodeSqueeze<'py> {
+  pub fn unbind(self) -> ShaderNodeSqueezePy {
+     ShaderNodeSqueezePy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeSqueezeInputNodeSocketFloat {

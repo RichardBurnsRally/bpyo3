@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NlaTracks<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NlaTracksPy(pub Py<PyAny>);
+impl Clone for NlaTracksPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NlaTracks<'py> {
     const PYTHON_TYPE: &'static str = "NlaTracks";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for NlaTracks<'py> {
     }
 }
 impl<'py> NlaTracks<'py> {
+  pub fn unbind(self) -> NlaTracksPy {
+     NlaTracksPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<NlaTrack<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

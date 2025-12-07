@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Stereo3dDisplay<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct Stereo3dDisplayPy(pub Py<PyAny>);
+impl Clone for Stereo3dDisplayPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Stereo3dDisplay<'py> {
     const PYTHON_TYPE: &'static str = "Stereo3dDisplay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Stereo3dDisplay<'py> {
     }
 }
 impl<'py> Stereo3dDisplay<'py> {
+  pub fn unbind(self) -> Stereo3dDisplayPy {
+     Stereo3dDisplayPy(self.0.unbind())
+  }
     pub fn get_display_mode(&self) -> PyResult<Stereo3DDisplayItems> {
         let x = self.bound().getattr("display_mode")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct View3DShading<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct View3DShadingPy(pub Py<PyAny>);
+impl Clone for View3DShadingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for View3DShading<'py> {
     const PYTHON_TYPE: &'static str = "View3DShading";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for View3DShading<'py> {
     }
 }
 impl<'py> View3DShading<'py> {
+  pub fn unbind(self) -> View3DShadingPy {
+     View3DShadingPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<ShadingTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

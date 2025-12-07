@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct KeyConfigPreferences<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct KeyConfigPreferencesPy(pub Py<PyAny>);
+impl Clone for KeyConfigPreferencesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for KeyConfigPreferences<'py> {
     const PYTHON_TYPE: &'static str = "KeyConfigPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for KeyConfigPreferences<'py> {
     }
 }
 impl<'py> KeyConfigPreferences<'py> {
+  pub fn unbind(self) -> KeyConfigPreferencesPy {
+     KeyConfigPreferencesPy(self.0.unbind())
+  }
     pub fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;
         x.extract()

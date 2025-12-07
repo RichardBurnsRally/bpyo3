@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CollisionModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CollisionModifierPy(pub Py<PyAny>);
+impl Clone for CollisionModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CollisionModifier<'py> {
     const PYTHON_TYPE: &'static str = "CollisionModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CollisionModifier<'py> {
 }
 impl<'py> IsModifier<'py> for CollisionModifier<'py> {}
 impl<'py> CollisionModifier<'py> {
+  pub fn unbind(self) -> CollisionModifierPy {
+     CollisionModifierPy(self.0.unbind())
+  }
     pub fn get_settings(&self) -> PyResult<CollisionSettings<'py>> {
         let x = self.bound().getattr("settings")?;
         x.extract()

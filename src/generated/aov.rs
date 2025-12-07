@@ -66,6 +66,13 @@ impl BpyPropCollectionTarget for SetAOVTarget {
 
 #[derive(Clone, Debug)]
 pub struct AOV<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AOVPy(pub Py<PyAny>);
+impl Clone for AOVPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AOV<'py> {
     const PYTHON_TYPE: &'static str = "AOV";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -98,6 +105,9 @@ impl<'py> IntoPyObject<'py> for AOV<'py> {
     }
 }
 impl<'py> AOV<'py> {
+  pub fn unbind(self) -> AOVPy {
+     AOVPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

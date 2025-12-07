@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PreferencesEdit<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PreferencesEditPy(pub Py<PyAny>);
+impl Clone for PreferencesEditPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesEdit<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesEdit";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PreferencesEdit<'py> {
     }
 }
 impl<'py> PreferencesEdit<'py> {
+  pub fn unbind(self) -> PreferencesEditPy {
+     PreferencesEditPy(self.0.unbind())
+  }
     pub fn get_material_link(&self) -> PyResult<PreferencesEditMaterialLink> {
         let x = self.bound().getattr("material_link")?;
         x.extract()

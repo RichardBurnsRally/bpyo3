@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SpaceGraphEditor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SpaceGraphEditorPy(pub Py<PyAny>);
+impl Clone for SpaceGraphEditorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceGraphEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceGraphEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for SpaceGraphEditor<'py> {
 }
 impl<'py> IsSpace<'py> for SpaceGraphEditor<'py> {}
 impl<'py> SpaceGraphEditor<'py> {
+  pub fn unbind(self) -> SpaceGraphEditorPy {
+     SpaceGraphEditorPy(self.0.unbind())
+  }
     pub fn get_show_region_footer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_footer")?;
         x.extract()

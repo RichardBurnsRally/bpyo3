@@ -166,6 +166,13 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
 
 #[derive(Clone, Debug)]
 pub struct MovieTrackingMarker<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieTrackingMarkerPy(pub Py<PyAny>);
+impl Clone for MovieTrackingMarkerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingMarker<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingMarker";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -198,6 +205,9 @@ impl<'py> IntoPyObject<'py> for MovieTrackingMarker<'py> {
     }
 }
 impl<'py> MovieTrackingMarker<'py> {
+  pub fn unbind(self) -> MovieTrackingMarkerPy {
+     MovieTrackingMarkerPy(self.0.unbind())
+  }
     pub fn get_co(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("co")?;
         x.extract()

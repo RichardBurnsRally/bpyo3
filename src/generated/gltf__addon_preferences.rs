@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GLTF_AddonPreferences<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GLTF_AddonPreferencesPy(pub Py<PyAny>);
+impl Clone for GLTF_AddonPreferencesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GLTF_AddonPreferences<'py> {
     const PYTHON_TYPE: &'static str = "GLTF_AddonPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for GLTF_AddonPreferences<'py> {
 }
 impl<'py> IsAddonPreferences<'py> for GLTF_AddonPreferences<'py> {}
 impl<'py> GLTF_AddonPreferences<'py> {
+  pub fn unbind(self) -> GLTF_AddonPreferencesPy {
+     GLTF_AddonPreferencesPy(self.0.unbind())
+  }
     pub fn get_settings_node_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("settings_node_ui")?;
         x.extract()

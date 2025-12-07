@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MovieTrackingDopesheet<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MovieTrackingDopesheetPy(pub Py<PyAny>);
+impl Clone for MovieTrackingDopesheetPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingDopesheet<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingDopesheet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MovieTrackingDopesheet<'py> {
     }
 }
 impl<'py> MovieTrackingDopesheet<'py> {
+  pub fn unbind(self) -> MovieTrackingDopesheetPy {
+     MovieTrackingDopesheetPy(self.0.unbind())
+  }
     pub fn get_sort_method(&self) -> PyResult<MovieTrackingDopesheetSortMethod> {
         let x = self.bound().getattr("sort_method")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct LineStyleModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleModifierPy(pub Py<PyAny>);
+impl Clone for LineStyleModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for LineStyleModifier<'py> {
 }
 impl<'py> IsLineStyleModifier<'py> for LineStyleModifier<'py> {}
 impl<'py> LineStyleModifier<'py> {
+  pub fn unbind(self) -> LineStyleModifierPy {
+     LineStyleModifierPy(self.0.unbind())
+  }
 }
 pub trait IsLineStyleModifier<'py>: BpyStruct<'py> {
 }

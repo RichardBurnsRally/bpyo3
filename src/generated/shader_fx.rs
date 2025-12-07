@@ -108,6 +108,13 @@ impl BpyPropCollectionTarget for SetShaderFxTarget {
 
 #[derive(Clone, Debug)]
 pub struct ShaderFx<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderFxPy(pub Py<PyAny>);
+impl Clone for ShaderFxPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFx<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFx";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -141,6 +148,9 @@ impl<'py> IntoPyObject<'py> for ShaderFx<'py> {
 }
 impl<'py> IsShaderFx<'py> for ShaderFx<'py> {}
 impl<'py> ShaderFx<'py> {
+  pub fn unbind(self) -> ShaderFxPy {
+     ShaderFxPy(self.0.unbind())
+  }
 }
 pub trait IsShaderFx<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

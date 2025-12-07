@@ -115,6 +115,13 @@ impl BpyPropCollectionTarget for SetLatticeTarget {
 
 #[derive(Clone, Debug)]
 pub struct Lattice<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LatticePy(pub Py<PyAny>);
+impl Clone for LatticePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Lattice<'py> {
     const PYTHON_TYPE: &'static str = "Lattice";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -148,6 +155,9 @@ impl<'py> IntoPyObject<'py> for Lattice<'py> {
 }
 impl<'py> IsID<'py> for Lattice<'py> {}
 impl<'py> Lattice<'py> {
+  pub fn unbind(self) -> LatticePy {
+     LatticePy(self.0.unbind())
+  }
     pub fn get_points_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_u")?;
         x.extract()

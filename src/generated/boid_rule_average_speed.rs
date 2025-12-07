@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BoidRuleAverageSpeed<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BoidRuleAverageSpeedPy(pub Py<PyAny>);
+impl Clone for BoidRuleAverageSpeedPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BoidRuleAverageSpeed<'py> {
     const PYTHON_TYPE: &'static str = "BoidRuleAverageSpeed";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for BoidRuleAverageSpeed<'py> {
 }
 impl<'py> IsBoidRule<'py> for BoidRuleAverageSpeed<'py> {}
 impl<'py> BoidRuleAverageSpeed<'py> {
+  pub fn unbind(self) -> BoidRuleAverageSpeedPy {
+     BoidRuleAverageSpeedPy(self.0.unbind())
+  }
     pub fn get_wander(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wander")?;
         x.extract()

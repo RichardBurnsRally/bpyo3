@@ -94,6 +94,13 @@ impl BpyPropCollectionTarget for SetFModifierEnvelopeControlPointTarget {
 
 #[derive(Clone, Debug)]
 pub struct FModifierEnvelopeControlPoint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct FModifierEnvelopeControlPointPy(pub Py<PyAny>);
+impl Clone for FModifierEnvelopeControlPointPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierEnvelopeControlPoint<'py> {
     const PYTHON_TYPE: &'static str = "FModifierEnvelopeControlPoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -126,6 +133,9 @@ impl<'py> IntoPyObject<'py> for FModifierEnvelopeControlPoint<'py> {
     }
 }
 impl<'py> FModifierEnvelopeControlPoint<'py> {
+  pub fn unbind(self) -> FModifierEnvelopeControlPointPy {
+     FModifierEnvelopeControlPointPy(self.0.unbind())
+  }
     pub fn get_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min")?;
         x.extract()

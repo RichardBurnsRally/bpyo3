@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeImageEditor<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeImageEditorPy(pub Py<PyAny>);
+impl Clone for ThemeImageEditorPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeImageEditor<'py> {
     const PYTHON_TYPE: &'static str = "ThemeImageEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeImageEditor<'py> {
     }
 }
 impl<'py> ThemeImageEditor<'py> {
+  pub fn unbind(self) -> ThemeImageEditorPy {
+     ThemeImageEditorPy(self.0.unbind())
+  }
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         x.extract()

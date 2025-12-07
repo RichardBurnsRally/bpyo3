@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMapping<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeMappingPy(pub Py<PyAny>);
+impl Clone for ShaderNodeMappingPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeMapping<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeMapping";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeMapping<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMapping<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMapping<'py> {}
 impl<'py> ShaderNodeMapping<'py> {
+  pub fn unbind(self) -> ShaderNodeMappingPy {
+     ShaderNodeMappingPy(self.0.unbind())
+  }
     pub fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
         let x = self.bound().getattr("vector_type")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct DecimateModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DecimateModifierPy(pub Py<PyAny>);
+impl Clone for DecimateModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for DecimateModifier<'py> {
     const PYTHON_TYPE: &'static str = "DecimateModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for DecimateModifier<'py> {
 }
 impl<'py> IsModifier<'py> for DecimateModifier<'py> {}
 impl<'py> DecimateModifier<'py> {
+  pub fn unbind(self) -> DecimateModifierPy {
+     DecimateModifierPy(self.0.unbind())
+  }
     pub fn get_decimate_type(&self) -> PyResult<DecimateModifierDecimateType> {
         let x = self.bound().getattr("decimate_type")?;
         x.extract()

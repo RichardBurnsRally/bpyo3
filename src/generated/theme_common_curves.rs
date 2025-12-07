@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ThemeCommonCurves<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ThemeCommonCurvesPy(pub Py<PyAny>);
+impl Clone for ThemeCommonCurvesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeCommonCurves<'py> {
     const PYTHON_TYPE: &'static str = "ThemeCommonCurves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ThemeCommonCurves<'py> {
     }
 }
 impl<'py> ThemeCommonCurves<'py> {
+  pub fn unbind(self) -> ThemeCommonCurvesPy {
+     ThemeCommonCurvesPy(self.0.unbind())
+  }
     pub fn get_handle_free(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_free")?;
         x.extract()

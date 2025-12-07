@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CopyScaleConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CopyScaleConstraintPy(pub Py<PyAny>);
+impl Clone for CopyScaleConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CopyScaleConstraint<'py> {
     const PYTHON_TYPE: &'static str = "CopyScaleConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for CopyScaleConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for CopyScaleConstraint<'py> {}
 impl<'py> CopyScaleConstraint<'py> {
+  pub fn unbind(self) -> CopyScaleConstraintPy {
+     CopyScaleConstraintPy(self.0.unbind())
+  }
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()

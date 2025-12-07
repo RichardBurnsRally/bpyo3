@@ -73,6 +73,13 @@ impl BpyPropCollectionTarget for SetGreasePencilFrameTarget {
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilFrame<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilFramePy(pub Py<PyAny>);
+impl Clone for GreasePencilFramePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilFrame<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilFrame";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -105,6 +112,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilFrame<'py> {
     }
 }
 impl<'py> GreasePencilFrame<'py> {
+  pub fn unbind(self) -> GreasePencilFramePy {
+     GreasePencilFramePy(self.0.unbind())
+  }
     pub fn get_drawing(&self) -> PyResult<Option<GreasePencilDrawing<'py>>> {
         let x = self.bound().getattr("drawing")?;
         x.extract()

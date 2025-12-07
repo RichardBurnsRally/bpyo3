@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct TrackToConstraint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct TrackToConstraintPy(pub Py<PyAny>);
+impl Clone for TrackToConstraintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for TrackToConstraint<'py> {
     const PYTHON_TYPE: &'static str = "TrackToConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for TrackToConstraint<'py> {
 }
 impl<'py> IsConstraint<'py> for TrackToConstraint<'py> {}
 impl<'py> TrackToConstraint<'py> {
+  pub fn unbind(self) -> TrackToConstraintPy {
+     TrackToConstraintPy(self.0.unbind())
+  }
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()

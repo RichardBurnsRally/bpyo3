@@ -201,6 +201,13 @@ impl BpyPropCollectionTarget for SetCameraBackgroundImageTarget {
 
 #[derive(Clone, Debug)]
 pub struct CameraBackgroundImage<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CameraBackgroundImagePy(pub Py<PyAny>);
+impl Clone for CameraBackgroundImagePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CameraBackgroundImage<'py> {
     const PYTHON_TYPE: &'static str = "CameraBackgroundImage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -233,6 +240,9 @@ impl<'py> IntoPyObject<'py> for CameraBackgroundImage<'py> {
     }
 }
 impl<'py> CameraBackgroundImage<'py> {
+  pub fn unbind(self) -> CameraBackgroundImagePy {
+     CameraBackgroundImagePy(self.0.unbind())
+  }
     pub fn get_is_override_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_override_data")?;
         x.extract()

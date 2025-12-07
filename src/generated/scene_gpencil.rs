@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct SceneGpencil<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct SceneGpencilPy(pub Py<PyAny>);
+impl Clone for SceneGpencilPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for SceneGpencil<'py> {
     const PYTHON_TYPE: &'static str = "SceneGpencil";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for SceneGpencil<'py> {
     }
 }
 impl<'py> SceneGpencil<'py> {
+  pub fn unbind(self) -> SceneGpencilPy {
+     SceneGpencilPy(self.0.unbind())
+  }
     pub fn get_antialias_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("antialias_threshold")?;
         x.extract()

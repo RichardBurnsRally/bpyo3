@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CurveSplines<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CurveSplinesPy(pub Py<PyAny>);
+impl Clone for CurveSplinesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CurveSplines<'py> {
     const PYTHON_TYPE: &'static str = "CurveSplines";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for CurveSplines<'py> {
     }
 }
 impl<'py> CurveSplines<'py> {
+  pub fn unbind(self) -> CurveSplinesPy {
+     CurveSplinesPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<Option<Spline<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()

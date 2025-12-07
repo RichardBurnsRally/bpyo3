@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GreasePencilLineartModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GreasePencilLineartModifierPy(pub Py<PyAny>);
+impl Clone for GreasePencilLineartModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilLineartModifier<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilLineartModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for GreasePencilLineartModifier<'py> {
 }
 impl<'py> IsModifier<'py> for GreasePencilLineartModifier<'py> {}
 impl<'py> GreasePencilLineartModifier<'py> {
+  pub fn unbind(self) -> GreasePencilLineartModifierPy {
+     GreasePencilLineartModifierPy(self.0.unbind())
+  }
     pub fn get_use_custom_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_camera")?;
         x.extract()

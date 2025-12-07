@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct UnitSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UnitSettingsPy(pub Py<PyAny>);
+impl Clone for UnitSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UnitSettings<'py> {
     const PYTHON_TYPE: &'static str = "UnitSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for UnitSettings<'py> {
     }
 }
 impl<'py> UnitSettings<'py> {
+  pub fn unbind(self) -> UnitSettingsPy {
+     UnitSettingsPy(self.0.unbind())
+  }
     pub fn get_system(&self) -> PyResult<UnitSettingsSystem> {
         let x = self.bound().getattr("system")?;
         x.extract()

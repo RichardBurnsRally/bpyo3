@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRWorldSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRWorldSettingsPy(pub Py<PyAny>);
+impl Clone for RBRWorldSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRWorldSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRWorldSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRWorldSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRWorldSettings<'py> {}
 impl<'py> RBRWorldSettings<'py> {
+  pub fn unbind(self) -> RBRWorldSettingsPy {
+     RBRWorldSettingsPy(self.0.unbind())
+  }
     pub fn get_weather(&self) -> PyResult<RBRWorldSettingsWeather> {
         let x = self.bound().getattr("weather")?;
         x.extract()

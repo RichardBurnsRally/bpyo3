@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRCameraSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRCameraSettingsPy(pub Py<PyAny>);
+impl Clone for RBRCameraSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRCameraSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRCameraSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRCameraSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRCameraSettings<'py> {}
 impl<'py> RBRCameraSettings<'py> {
+  pub fn unbind(self) -> RBRCameraSettingsPy {
+     RBRCameraSettingsPy(self.0.unbind())
+  }
     pub fn get_look_at_car(&self) -> PyResult<bool> {
         let x = self.bound().getattr("look_at_car")?;
         x.extract()

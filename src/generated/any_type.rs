@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct AnyType<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct AnyTypePy(pub Py<PyAny>);
+impl Clone for AnyTypePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for AnyType<'py> {
     const PYTHON_TYPE: &'static str = "AnyType";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,4 +54,7 @@ impl<'py> IntoPyObject<'py> for AnyType<'py> {
     }
 }
 impl<'py> AnyType<'py> {
+  pub fn unbind(self) -> AnyTypePy {
+     AnyTypePy(self.0.unbind())
+  }
 }

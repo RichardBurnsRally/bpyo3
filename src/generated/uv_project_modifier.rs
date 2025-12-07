@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct UVProjectModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct UVProjectModifierPy(pub Py<PyAny>);
+impl Clone for UVProjectModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for UVProjectModifier<'py> {
     const PYTHON_TYPE: &'static str = "UVProjectModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for UVProjectModifier<'py> {
 }
 impl<'py> IsModifier<'py> for UVProjectModifier<'py> {}
 impl<'py> UVProjectModifier<'py> {
+  pub fn unbind(self) -> UVProjectModifierPy {
+     UVProjectModifierPy(self.0.unbind())
+  }
     pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()

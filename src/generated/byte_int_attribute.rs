@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ByteIntAttribute<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ByteIntAttributePy(pub Py<PyAny>);
+impl Clone for ByteIntAttributePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ByteIntAttribute<'py> {
     const PYTHON_TYPE: &'static str = "ByteIntAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for ByteIntAttribute<'py> {
 }
 impl<'py> IsAttribute<'py> for ByteIntAttribute<'py> {}
 impl<'py> ByteIntAttribute<'py> {
+  pub fn unbind(self) -> ByteIntAttributePy {
+     ByteIntAttributePy(self.0.unbind())
+  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, ByteIntAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

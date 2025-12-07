@@ -188,6 +188,13 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
 
 #[derive(Clone, Debug)]
 pub struct Collection<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CollectionPy(pub Py<PyAny>);
+impl Clone for CollectionPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Collection<'py> {
     const PYTHON_TYPE: &'static str = "Collection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -221,6 +228,9 @@ impl<'py> IntoPyObject<'py> for Collection<'py> {
 }
 impl<'py> IsID<'py> for Collection<'py> {}
 impl<'py> Collection<'py> {
+  pub fn unbind(self) -> CollectionPy {
+     CollectionPy(self.0.unbind())
+  }
     pub fn get_instance_offset(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("instance_offset")?;
         x.extract()

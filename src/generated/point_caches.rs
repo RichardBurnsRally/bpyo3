@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PointCaches<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PointCachesPy(pub Py<PyAny>);
+impl Clone for PointCachesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PointCaches<'py> {
     const PYTHON_TYPE: &'static str = "PointCaches";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PointCaches<'py> {
     }
 }
 impl<'py> PointCaches<'py> {
+  pub fn unbind(self) -> PointCachesPy {
+     PointCachesPy(self.0.unbind())
+  }
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()

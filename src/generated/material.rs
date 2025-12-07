@@ -415,6 +415,13 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
 
 #[derive(Clone, Debug)]
 pub struct Material<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MaterialPy(pub Py<PyAny>);
+impl Clone for MaterialPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Material<'py> {
     const PYTHON_TYPE: &'static str = "Material";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -448,6 +455,9 @@ impl<'py> IntoPyObject<'py> for Material<'py> {
 }
 impl<'py> IsID<'py> for Material<'py> {}
 impl<'py> Material<'py> {
+  pub fn unbind(self) -> MaterialPy {
+     MaterialPy(self.0.unbind())
+  }
     pub fn get_surface_render_method(&self) -> PyResult<MaterialSurfaceRenderMethod> {
         let x = self.bound().getattr("surface_render_method")?;
         x.extract()

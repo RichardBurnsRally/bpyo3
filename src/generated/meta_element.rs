@@ -210,6 +210,13 @@ impl BpyPropCollectionTarget for SetMetaElementTarget {
 
 #[derive(Clone, Debug)]
 pub struct MetaElement<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MetaElementPy(pub Py<PyAny>);
+impl Clone for MetaElementPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MetaElement<'py> {
     const PYTHON_TYPE: &'static str = "MetaElement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -242,6 +249,9 @@ impl<'py> IntoPyObject<'py> for MetaElement<'py> {
     }
 }
 impl<'py> MetaElement<'py> {
+  pub fn unbind(self) -> MetaElementPy {
+     MetaElementPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<MetaelemTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeSubsurfaceScattering<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeSubsurfaceScatteringPy(pub Py<PyAny>);
+impl Clone for ShaderNodeSubsurfaceScatteringPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeSubsurfaceScattering<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeSubsurfaceScattering";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> ShaderNodeSubsurfaceScattering<'py> {
+  pub fn unbind(self) -> ShaderNodeSubsurfaceScatteringPy {
+     ShaderNodeSubsurfaceScatteringPy(self.0.unbind())
+  }
     pub fn get_falloff(&self) -> PyResult<ShaderNodeSubsurfaceScatteringFalloff> {
         let x = self.bound().getattr("falloff")?;
         x.extract()

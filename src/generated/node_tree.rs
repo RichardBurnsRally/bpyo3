@@ -88,6 +88,13 @@ impl BpyPropCollectionTarget for SetNodeTreeTarget {
 
 #[derive(Clone, Debug)]
 pub struct NodeTree<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreePy(pub Py<PyAny>);
+impl Clone for NodeTreePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTree<'py> {
     const PYTHON_TYPE: &'static str = "NodeTree";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -122,6 +129,9 @@ impl<'py> IntoPyObject<'py> for NodeTree<'py> {
 impl<'py> IsID<'py> for NodeTree<'py> {}
 impl<'py> IsNodeTree<'py> for NodeTree<'py> {}
 impl<'py> NodeTree<'py> {
+  pub fn unbind(self) -> NodeTreePy {
+     NodeTreePy(self.0.unbind())
+  }
 }
 pub trait IsNodeTree<'py>: IsID<'py> {
     fn get_color_tag(&self) -> PyResult<NodeTreeColorTag> {

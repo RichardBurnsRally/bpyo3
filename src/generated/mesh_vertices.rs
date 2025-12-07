@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MeshVertices<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshVerticesPy(pub Py<PyAny>);
+impl Clone for MeshVerticesPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshVertices<'py> {
     const PYTHON_TYPE: &'static str = "MeshVertices";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MeshVertices<'py> {
     }
 }
 impl<'py> MeshVertices<'py> {
+  pub fn unbind(self) -> MeshVerticesPy {
+     MeshVerticesPy(self.0.unbind())
+  }
     pub fn add(
         &self,
         count: i64,

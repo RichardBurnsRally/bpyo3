@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct Driver<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DriverPy(pub Py<PyAny>);
+impl Clone for DriverPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Driver<'py> {
     const PYTHON_TYPE: &'static str = "Driver";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for Driver<'py> {
     }
 }
 impl<'py> Driver<'py> {
+  pub fn unbind(self) -> DriverPy {
+     DriverPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<DriverType> {
         let x = self.bound().getattr("type")?;
         x.extract()

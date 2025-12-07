@@ -77,6 +77,13 @@ impl BpyPropCollectionTarget for SetWorkSpaceToolTarget {
 
 #[derive(Clone, Debug)]
 pub struct WorkSpaceTool<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct WorkSpaceToolPy(pub Py<PyAny>);
+impl Clone for WorkSpaceToolPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for WorkSpaceTool<'py> {
     const PYTHON_TYPE: &'static str = "WorkSpaceTool";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -109,6 +116,9 @@ impl<'py> IntoPyObject<'py> for WorkSpaceTool<'py> {
     }
 }
 impl<'py> WorkSpaceTool<'py> {
+  pub fn unbind(self) -> WorkSpaceToolPy {
+     WorkSpaceToolPy(self.0.unbind())
+  }
     pub fn get_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("idname")?;
         x.extract()

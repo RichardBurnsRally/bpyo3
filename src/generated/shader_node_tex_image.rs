@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexImage<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeTexImagePy(pub Py<PyAny>);
+impl Clone for ShaderNodeTexImagePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeTexImage<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexImage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeTexImage<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexImage<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexImage<'py> {}
 impl<'py> ShaderNodeTexImage<'py> {
+  pub fn unbind(self) -> ShaderNodeTexImagePy {
+     ShaderNodeTexImagePy(self.0.unbind())
+  }
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()

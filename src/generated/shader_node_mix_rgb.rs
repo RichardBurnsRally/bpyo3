@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMixRGB<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ShaderNodeMixRGBPy(pub Py<PyAny>);
+impl Clone for ShaderNodeMixRGBPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeMixRGB<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeMixRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsShaderNode<'py> for ShaderNodeMixRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMixRGB<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMixRGB<'py> {}
 impl<'py> ShaderNodeMixRGB<'py> {
+  pub fn unbind(self) -> ShaderNodeMixRGBPy {
+     ShaderNodeMixRGBPy(self.0.unbind())
+  }
     pub fn get_blend_type(&self) -> PyResult<RampBlendItems> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()

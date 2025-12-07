@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BlendFileColorspace<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BlendFileColorspacePy(pub Py<PyAny>);
+impl Clone for BlendFileColorspacePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BlendFileColorspace<'py> {
     const PYTHON_TYPE: &'static str = "BlendFileColorspace";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BlendFileColorspace<'py> {
     }
 }
 impl<'py> BlendFileColorspace<'py> {
+  pub fn unbind(self) -> BlendFileColorspacePy {
+     BlendFileColorspacePy(self.0.unbind())
+  }
     pub fn get_working_space(&self) -> PyResult<BlendFileColorspaceWorkingSpace> {
         let x = self.bound().getattr("working_space")?;
         x.extract()

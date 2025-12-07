@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct ActionChannelbags<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ActionChannelbagsPy(pub Py<PyAny>);
+impl Clone for ActionChannelbagsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ActionChannelbags<'py> {
     const PYTHON_TYPE: &'static str = "ActionChannelbags";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for ActionChannelbags<'py> {
     }
 }
 impl<'py> ActionChannelbags<'py> {
+  pub fn unbind(self) -> ActionChannelbagsPy {
+     ActionChannelbagsPy(self.0.unbind())
+  }
     pub fn new(
         &self,
         slot: &ActionSlot<'py>,

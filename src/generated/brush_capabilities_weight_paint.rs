@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BrushCapabilitiesWeightPaint<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BrushCapabilitiesWeightPaintPy(pub Py<PyAny>);
+impl Clone for BrushCapabilitiesWeightPaintPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BrushCapabilitiesWeightPaint<'py> {
     const PYTHON_TYPE: &'static str = "BrushCapabilitiesWeightPaint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for BrushCapabilitiesWeightPaint<'py> {
     }
 }
 impl<'py> BrushCapabilitiesWeightPaint<'py> {
+  pub fn unbind(self) -> BrushCapabilitiesWeightPaintPy {
+     BrushCapabilitiesWeightPaintPy(self.0.unbind())
+  }
     pub fn get_has_weight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_weight")?;
         x.extract()

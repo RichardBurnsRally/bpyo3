@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct BoidRuleFollowLeader<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct BoidRuleFollowLeaderPy(pub Py<PyAny>);
+impl Clone for BoidRuleFollowLeaderPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for BoidRuleFollowLeader<'py> {
     const PYTHON_TYPE: &'static str = "BoidRuleFollowLeader";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for BoidRuleFollowLeader<'py> {
 }
 impl<'py> IsBoidRule<'py> for BoidRuleFollowLeader<'py> {}
 impl<'py> BoidRuleFollowLeader<'py> {
+  pub fn unbind(self) -> BoidRuleFollowLeaderPy {
+     BoidRuleFollowLeaderPy(self.0.unbind())
+  }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()

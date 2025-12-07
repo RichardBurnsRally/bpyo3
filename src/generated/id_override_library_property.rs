@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetIDOverrideLibraryPropertyTarget {
 
 #[derive(Clone, Debug)]
 pub struct IDOverrideLibraryProperty<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct IDOverrideLibraryPropertyPy(pub Py<PyAny>);
+impl Clone for IDOverrideLibraryPropertyPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for IDOverrideLibraryProperty<'py> {
     const PYTHON_TYPE: &'static str = "IDOverrideLibraryProperty";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for IDOverrideLibraryProperty<'py> {
     }
 }
 impl<'py> IDOverrideLibraryProperty<'py> {
+  pub fn unbind(self) -> IDOverrideLibraryPropertyPy {
+     IDOverrideLibraryPropertyPy(self.0.unbind())
+  }
     pub fn get_rna_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("rna_path")?;
         x.extract()

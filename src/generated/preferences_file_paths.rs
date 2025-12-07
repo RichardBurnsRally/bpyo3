@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PreferencesFilePaths<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PreferencesFilePathsPy(pub Py<PyAny>);
+impl Clone for PreferencesFilePathsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesFilePaths<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesFilePaths";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PreferencesFilePaths<'py> {
     }
 }
 impl<'py> PreferencesFilePaths<'py> {
+  pub fn unbind(self) -> PreferencesFilePathsPy {
+     PreferencesFilePathsPy(self.0.unbind())
+  }
     pub fn get_show_hidden_files_datablocks(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_hidden_files_datablocks")?;
         x.extract()

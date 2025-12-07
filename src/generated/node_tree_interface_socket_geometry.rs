@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketGeometry<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeTreeInterfaceSocketGeometryPy(pub Py<PyAny>);
+impl Clone for NodeTreeInterfaceSocketGeometryPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketGeometry<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketGeometry";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -49,6 +56,9 @@ impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketGeometry<'py> {
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketGeometry<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketGeometry<'py> {}
 impl<'py> NodeTreeInterfaceSocketGeometry<'py> {
+  pub fn unbind(self) -> NodeTreeInterfaceSocketGeometryPy {
+     NodeTreeInterfaceSocketGeometryPy(self.0.unbind())
+  }
     pub fn draw(
         &self,
         context: &Context<'py>,

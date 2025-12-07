@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PreferencesInput<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PreferencesInputPy(pub Py<PyAny>);
+impl Clone for PreferencesInputPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesInput<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesInput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PreferencesInput<'py> {
     }
 }
 impl<'py> PreferencesInput<'py> {
+  pub fn unbind(self) -> PreferencesInputPy {
+     PreferencesInputPy(self.0.unbind())
+  }
     pub fn get_view_zoom_method(&self) -> PyResult<PreferencesInputViewZoomMethod> {
         let x = self.bound().getattr("view_zoom_method")?;
         x.extract()

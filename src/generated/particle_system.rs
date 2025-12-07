@@ -353,6 +353,13 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
 
 #[derive(Clone, Debug)]
 pub struct ParticleSystem<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct ParticleSystemPy(pub Py<PyAny>);
+impl Clone for ParticleSystemPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleSystem<'py> {
     const PYTHON_TYPE: &'static str = "ParticleSystem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -385,6 +392,9 @@ impl<'py> IntoPyObject<'py> for ParticleSystem<'py> {
     }
 }
 impl<'py> ParticleSystem<'py> {
+  pub fn unbind(self) -> ParticleSystemPy {
+     ParticleSystemPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

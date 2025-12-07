@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexLayerTarget {
 
 #[derive(Clone, Debug)]
 pub struct MeshSkinVertexLayer<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MeshSkinVertexLayerPy(pub Py<PyAny>);
+impl Clone for MeshSkinVertexLayerPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MeshSkinVertexLayer<'py> {
     const PYTHON_TYPE: &'static str = "MeshSkinVertexLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for MeshSkinVertexLayer<'py> {
     }
 }
 impl<'py> MeshSkinVertexLayer<'py> {
+  pub fn unbind(self) -> MeshSkinVertexLayerPy {
+     MeshSkinVertexLayerPy(self.0.unbind())
+  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

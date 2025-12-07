@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct HookModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct HookModifierPy(pub Py<PyAny>);
+impl Clone for HookModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for HookModifier<'py> {
     const PYTHON_TYPE: &'static str = "HookModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for HookModifier<'py> {
 }
 impl<'py> IsModifier<'py> for HookModifier<'py> {}
 impl<'py> HookModifier<'py> {
+  pub fn unbind(self) -> HookModifierPy {
+     HookModifierPy(self.0.unbind())
+  }
     pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()

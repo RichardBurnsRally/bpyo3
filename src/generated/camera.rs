@@ -698,6 +698,13 @@ impl BpyPropCollectionTarget for SetCameraTarget {
 
 #[derive(Clone, Debug)]
 pub struct Camera<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CameraPy(pub Py<PyAny>);
+impl Clone for CameraPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for Camera<'py> {
     const PYTHON_TYPE: &'static str = "Camera";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -731,6 +738,9 @@ impl<'py> IntoPyObject<'py> for Camera<'py> {
 }
 impl<'py> IsID<'py> for Camera<'py> {}
 impl<'py> Camera<'py> {
+  pub fn unbind(self) -> CameraPy {
+     CameraPy(self.0.unbind())
+  }
     pub fn get_type(&self) -> PyResult<CameraType> {
         let x = self.bound().getattr("type")?;
         x.extract()

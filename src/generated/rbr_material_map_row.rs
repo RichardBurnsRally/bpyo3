@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetRBRMaterialMapRowTarget {
 
 #[derive(Clone, Debug)]
 pub struct RBRMaterialMapRow<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRMaterialMapRowPy(pub Py<PyAny>);
+impl Clone for RBRMaterialMapRowPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRMaterialMapRow<'py> {
     const PYTHON_TYPE: &'static str = "RBRMaterialMapRow";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -79,6 +86,9 @@ impl<'py> IntoPyObject<'py> for RBRMaterialMapRow<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRMaterialMapRow<'py> {}
 impl<'py> RBRMaterialMapRow<'py> {
+  pub fn unbind(self) -> RBRMaterialMapRowPy {
+     RBRMaterialMapRowPy(self.0.unbind())
+  }
     pub fn get_cols(&self) -> PyResult<BpyPropCollection<'py, RBRMaterialId<'py>>> {
         let x = self.bound().getattr("cols")?;
         x.extract()

@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CyclesCustomCameraSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CyclesCustomCameraSettingsPy(pub Py<PyAny>);
+impl Clone for CyclesCustomCameraSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesCustomCameraSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesCustomCameraSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,4 +55,7 @@ impl<'py> IntoPyObject<'py> for CyclesCustomCameraSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for CyclesCustomCameraSettings<'py> {}
 impl<'py> CyclesCustomCameraSettings<'py> {
+  pub fn unbind(self) -> CyclesCustomCameraSettingsPy {
+     CyclesCustomCameraSettingsPy(self.0.unbind())
+  }
 }

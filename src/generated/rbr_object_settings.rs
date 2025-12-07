@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct RBRObjectSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct RBRObjectSettingsPy(pub Py<PyAny>);
+impl Clone for RBRObjectSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for RBRObjectSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRObjectSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -48,6 +55,9 @@ impl<'py> IntoPyObject<'py> for RBRObjectSettings<'py> {
 }
 impl<'py> IsPropertyGroup<'py> for RBRObjectSettings<'py> {}
 impl<'py> RBRObjectSettings<'py> {
+  pub fn unbind(self) -> RBRObjectSettingsPy {
+     RBRObjectSettingsPy(self.0.unbind())
+  }
     pub fn get_contains_instances(&self) -> PyResult<bool> {
         let x = self.bound().getattr("contains_instances")?;
         x.extract()

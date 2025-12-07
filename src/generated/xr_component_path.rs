@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetXrComponentPathTarget {
 
 #[derive(Clone, Debug)]
 pub struct XrComponentPath<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct XrComponentPathPy(pub Py<PyAny>);
+impl Clone for XrComponentPathPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for XrComponentPath<'py> {
     const PYTHON_TYPE: &'static str = "XrComponentPath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -78,6 +85,9 @@ impl<'py> IntoPyObject<'py> for XrComponentPath<'py> {
     }
 }
 impl<'py> XrComponentPath<'py> {
+  pub fn unbind(self) -> XrComponentPathPy {
+     XrComponentPathPy(self.0.unbind())
+  }
     pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()

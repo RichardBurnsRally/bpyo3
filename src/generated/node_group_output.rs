@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct NodeGroupOutput<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct NodeGroupOutputPy(pub Py<PyAny>);
+impl Clone for NodeGroupOutputPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for NodeGroupOutput<'py> {
     const PYTHON_TYPE: &'static str = "NodeGroupOutput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -52,6 +59,9 @@ impl<'py> IsCompositorNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsGeometryNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsShaderNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> NodeGroupOutput<'py> {
+  pub fn unbind(self) -> NodeGroupOutputPy {
+     NodeGroupOutputPy(self.0.unbind())
+  }
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()

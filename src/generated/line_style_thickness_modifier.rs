@@ -46,6 +46,13 @@ impl BpyPropCollectionTarget for SetLineStyleThicknessModifierTarget {
 
 #[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct LineStyleThicknessModifierPy(pub Py<PyAny>);
+impl Clone for LineStyleThicknessModifierPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleThicknessModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -80,6 +87,9 @@ impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier<'py> {
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier<'py> {}
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier<'py> {}
 impl<'py> LineStyleThicknessModifier<'py> {
+  pub fn unbind(self) -> LineStyleThicknessModifierPy {
+     LineStyleThicknessModifierPy(self.0.unbind())
+  }
 }
 pub trait IsLineStyleThicknessModifier<'py>: IsLineStyleModifier<'py> {
     fn get_name(&self) -> PyResult<String> {

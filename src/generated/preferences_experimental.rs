@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct PreferencesExperimental<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct PreferencesExperimentalPy(pub Py<PyAny>);
+impl Clone for PreferencesExperimentalPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesExperimental<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesExperimental";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for PreferencesExperimental<'py> {
     }
 }
 impl<'py> PreferencesExperimental<'py> {
+  pub fn unbind(self) -> PreferencesExperimentalPy {
+     PreferencesExperimentalPy(self.0.unbind())
+  }
     pub fn get_use_undo_legacy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_undo_legacy")?;
         x.extract()

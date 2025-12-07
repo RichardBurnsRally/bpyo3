@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct CompositorNodeConvertColorSpace<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct CompositorNodeConvertColorSpacePy(pub Py<PyAny>);
+impl Clone for CompositorNodeConvertColorSpacePy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeConvertColorSpace<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeConvertColorSpace";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> CompositorNodeConvertColorSpace<'py> {
+  pub fn unbind(self) -> CompositorNodeConvertColorSpacePy {
+     CompositorNodeConvertColorSpacePy(self.0.unbind())
+  }
     pub fn get_from_color_space(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
         let x = self.bound().getattr("from_color_space")?;
         x.extract()

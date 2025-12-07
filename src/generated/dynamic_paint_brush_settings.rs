@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct DynamicPaintBrushSettings<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct DynamicPaintBrushSettingsPy(pub Py<PyAny>);
+impl Clone for DynamicPaintBrushSettingsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for DynamicPaintBrushSettings<'py> {
     const PYTHON_TYPE: &'static str = "DynamicPaintBrushSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for DynamicPaintBrushSettings<'py> {
     }
 }
 impl<'py> DynamicPaintBrushSettings<'py> {
+  pub fn unbind(self) -> DynamicPaintBrushSettingsPy {
+     DynamicPaintBrushSettingsPy(self.0.unbind())
+  }
     pub fn get_paint_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("paint_color")?;
         x.extract()

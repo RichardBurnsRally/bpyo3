@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldMinAndMax<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeFieldMinAndMaxPy(pub Py<PyAny>);
+impl Clone for GeometryNodeFieldMinAndMaxPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeFieldMinAndMax<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldMinAndMax";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeFieldMinAndMax<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldMinAndMax<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldMinAndMax<'py> {}
 impl<'py> GeometryNodeFieldMinAndMax<'py> {
+  pub fn unbind(self) -> GeometryNodeFieldMinAndMaxPy {
+     GeometryNodeFieldMinAndMaxPy(self.0.unbind())
+  }
     pub fn get_data_type(&self) -> PyResult<GeometryNodeFieldMinAndMaxDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

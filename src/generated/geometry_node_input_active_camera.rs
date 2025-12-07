@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputActiveCamera<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct GeometryNodeInputActiveCameraPy(pub Py<PyAny>);
+impl Clone for GeometryNodeInputActiveCameraPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputActiveCamera<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputActiveCamera";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -50,6 +57,9 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeInputActiveCamera<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputActiveCamera<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputActiveCamera<'py> {}
 impl<'py> GeometryNodeInputActiveCamera<'py> {
+  pub fn unbind(self) -> GeometryNodeInputActiveCameraPy {
+     GeometryNodeInputActiveCameraPy(self.0.unbind())
+  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputActiveCameraOutputNodeSocketObject {

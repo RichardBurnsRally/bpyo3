@@ -15,6 +15,13 @@ use super::*;
 
 #[derive(Clone, Debug)]
 pub struct MetaBallElements<'py>(pub Bound<'py, PyAny>);
+#[derive(Debug)]
+pub struct MetaBallElementsPy(pub Py<PyAny>);
+impl Clone for MetaBallElementsPy {
+    fn clone(&self) -> Self {
+        Python::attach(|py| Self(self.0.clone_ref(py)))
+    }
+}
 impl<'py> BpyStruct<'py> for MetaBallElements<'py> {
     const PYTHON_TYPE: &'static str = "MetaBallElements";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -47,6 +54,9 @@ impl<'py> IntoPyObject<'py> for MetaBallElements<'py> {
     }
 }
 impl<'py> MetaBallElements<'py> {
+  pub fn unbind(self) -> MetaBallElementsPy {
+     MetaBallElementsPy(self.0.unbind())
+  }
     pub fn get_active(&self) -> PyResult<MetaElement<'py>> {
         let x = self.bound().getattr("active")?;
         x.extract()
