@@ -93,3 +93,6 @@ impl<'py> ReadOnlyInteger<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ReadOnlyInteger<'py>> {
+    type Item = ReadOnlyInteger<'py>;
+}

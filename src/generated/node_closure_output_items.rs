@@ -98,3 +98,6 @@ impl<'py> NodeClosureOutputItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeClosureOutputItems<'py> {
+    type Item = NodeClosureOutputItem<'py>;
+}

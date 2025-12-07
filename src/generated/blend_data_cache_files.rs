@@ -60,3 +60,6 @@ impl<'py> BlendDataCacheFiles<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataCacheFiles<'py> {
+    type Item = CacheFile<'py>;
+}

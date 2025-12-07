@@ -107,3 +107,6 @@ impl<'py> RBRMaterialId<'py> {
         self.bound().setattr("material_id", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRMaterialId<'py>> {
+    type Item = RBRMaterialId<'py>;
+}

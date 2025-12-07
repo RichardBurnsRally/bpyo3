@@ -57,3 +57,6 @@ impl<'py> SoftBodyModifier<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for SoftBodyModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::SoftBody;
+}

@@ -84,3 +84,6 @@ impl<'py> RBRMaterialMap<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRMaterialMap<'py>> {
+    type Item = RBRMaterialMap<'py>;
+}

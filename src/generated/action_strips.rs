@@ -75,3 +75,6 @@ impl<'py> ActionStrips<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ActionStrips<'py> {
+    type Item = ActionStrip<'py>;
+}

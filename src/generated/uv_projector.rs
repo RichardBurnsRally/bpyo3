@@ -86,3 +86,6 @@ impl<'py> UVProjector<'py> {
         self.bound().setattr("object", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, UVProjector<'py>> {
+    type Item = UVProjector<'py>;
+}

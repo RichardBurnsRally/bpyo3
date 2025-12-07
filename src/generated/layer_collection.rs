@@ -224,3 +224,6 @@ impl<'py> LayerCollection<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, LayerCollection<'py>> {
+    type Item = LayerCollection<'py>;
+}

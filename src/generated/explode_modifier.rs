@@ -112,3 +112,6 @@ impl<'py> ExplodeModifier<'py> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for ExplodeModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Explode;
+}

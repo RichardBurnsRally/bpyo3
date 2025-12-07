@@ -233,3 +233,6 @@ impl<'py> StripsMeta<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for StripsMeta<'py> {
+    type Item = Strip<'py>;
+}

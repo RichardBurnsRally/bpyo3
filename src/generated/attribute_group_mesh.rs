@@ -149,3 +149,6 @@ impl<'py> AttributeGroupMesh<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AttributeGroupMesh<'py> {
+    type Item = SomeAttribute<'py>;
+}

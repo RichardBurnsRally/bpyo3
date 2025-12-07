@@ -272,3 +272,6 @@ impl<'py> Window<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Window<'py>> {
+    type Item = Window<'py>;
+}

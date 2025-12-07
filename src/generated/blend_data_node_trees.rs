@@ -102,3 +102,6 @@ impl<'py> BlendDataNodeTrees<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataNodeTrees<'py> {
+    type Item = NodeTree<'py>;
+}

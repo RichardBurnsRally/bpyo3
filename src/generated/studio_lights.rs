@@ -96,3 +96,6 @@ impl<'py> StudioLights<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for StudioLights<'py> {
+    type Item = StudioLight<'py>;
+}

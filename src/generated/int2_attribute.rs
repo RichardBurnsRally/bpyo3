@@ -53,3 +53,6 @@ impl<'py> Int2Attribute<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<AttributeTypeItems> for Int2Attribute<'py> {
+    const INTO_ITEMS: AttributeTypeItems = AttributeTypeItems::Int322D;
+}

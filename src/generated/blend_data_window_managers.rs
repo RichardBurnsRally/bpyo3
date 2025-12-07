@@ -60,3 +60,6 @@ impl<'py> BlendDataWindowManagers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataWindowManagers<'py> {
+    type Item = WindowManager<'py>;
+}

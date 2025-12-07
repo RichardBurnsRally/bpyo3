@@ -233,3 +233,6 @@ impl<'py> StripsTopLevel<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for StripsTopLevel<'py> {
+    type Item = Strip<'py>;
+}

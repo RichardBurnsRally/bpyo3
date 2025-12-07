@@ -77,3 +77,6 @@ impl<'py> AssetTags<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AssetTags<'py> {
+    type Item = AssetTag<'py>;
+}

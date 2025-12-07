@@ -108,3 +108,6 @@ impl<'py> Short2AttributeValue<'py> {
         self.bound().setattr("value", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Short2AttributeValue<'py>> {
+    type Item = Short2AttributeValue<'py>;
+}

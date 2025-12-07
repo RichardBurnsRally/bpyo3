@@ -134,3 +134,6 @@ impl<'py> MultiresModifier<'py> {
         self.bound().setattr("use_sculpt_base_mesh", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for MultiresModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Multires;
+}

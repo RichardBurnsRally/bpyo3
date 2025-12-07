@@ -118,3 +118,6 @@ impl<'py> BlendDataMeshes<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataMeshes<'py> {
+    type Item = Mesh<'py>;
+}

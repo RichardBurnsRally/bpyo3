@@ -97,3 +97,6 @@ impl<'py> BlendDataPointClouds<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataPointClouds<'py> {
+    type Item = PointCloud<'py>;
+}

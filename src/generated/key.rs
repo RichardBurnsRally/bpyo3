@@ -144,3 +144,6 @@ impl<'py> Key<'py> {
         self.bound().setattr("eval_time", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Key<'py>> {
+    type Item = Key<'py>;
+}

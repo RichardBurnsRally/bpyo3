@@ -112,3 +112,6 @@ impl<'py> RemeshModifier<'py> {
         self.bound().setattr("use_smooth_shade", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for RemeshModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Remesh;
+}

@@ -72,3 +72,6 @@ impl<'py> ActionLayers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ActionLayers<'py> {
+    type Item = ActionLayer<'py>;
+}

@@ -60,3 +60,6 @@ impl<'py> BlendDataWorkSpaces<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataWorkSpaces<'py> {
+    type Item = WorkSpace<'py>;
+}

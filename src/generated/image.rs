@@ -725,3 +725,6 @@ impl<'py> Image<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Image<'py>> {
+    type Item = Image<'py>;
+}

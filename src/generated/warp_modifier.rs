@@ -162,3 +162,6 @@ impl<'py> WarpModifier<'py> {
         self.bound().setattr("texture_coords_bone", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for WarpModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Warp;
+}

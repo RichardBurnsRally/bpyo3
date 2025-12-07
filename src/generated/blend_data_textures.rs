@@ -102,3 +102,6 @@ impl<'py> BlendDataTextures<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataTextures<'py> {
+    type Item = Texture<'py>;
+}

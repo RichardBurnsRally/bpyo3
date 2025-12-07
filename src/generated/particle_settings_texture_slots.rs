@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for ParticleSettingsTextureSlots<'py> {
 }
 impl<'py> ParticleSettingsTextureSlots<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for ParticleSettingsTextureSlots<'py> {
+    type Item = ParticleSettingsTextureSlot<'py>;
+}

@@ -83,3 +83,6 @@ impl<'py> Linesets<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for Linesets<'py> {
+    type Item = FreestyleLineSet<'py>;
+}

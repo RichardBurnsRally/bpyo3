@@ -134,3 +134,6 @@ impl<'py> SequenceTimelineChannel<'py> {
         self.bound().setattr("mute", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SequenceTimelineChannel<'py>> {
+    type Item = SequenceTimelineChannel<'py>;
+}

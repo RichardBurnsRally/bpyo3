@@ -84,3 +84,6 @@ impl<'py> SkinModifier<'py> {
         self.bound().setattr("use_z_symmetry", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for SkinModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Skin;
+}

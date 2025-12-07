@@ -103,3 +103,6 @@ impl<'py> BlendDataLights<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataLights<'py> {
+    type Item = SomeLight<'py>;
+}

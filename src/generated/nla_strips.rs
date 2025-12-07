@@ -76,3 +76,6 @@ impl<'py> NlaStrips<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NlaStrips<'py> {
+    type Item = NlaStrip<'py>;
+}

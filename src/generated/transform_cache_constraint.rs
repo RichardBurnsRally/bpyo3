@@ -63,3 +63,6 @@ impl<'py> TransformCacheConstraint<'py> {
         self.bound().setattr("object_path", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for TransformCacheConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::TransformCache;
+}

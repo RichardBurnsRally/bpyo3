@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for Addons<'py> {
 }
 impl<'py> Addons<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for Addons<'py> {
+    type Item = Addon<'py>;
+}

@@ -102,3 +102,6 @@ impl<'py> BlendDataSounds<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataSounds<'py> {
+    type Item = Sound<'py>;
+}

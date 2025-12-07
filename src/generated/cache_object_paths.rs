@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for CacheObjectPaths<'py> {
 }
 impl<'py> CacheObjectPaths<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for CacheObjectPaths<'py> {
+    type Item = CacheObjectPath<'py>;
+}

@@ -93,3 +93,6 @@ impl<'py> LoopColors<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for LoopColors<'py> {
+    type Item = MeshLoopColorLayer<'py>;
+}

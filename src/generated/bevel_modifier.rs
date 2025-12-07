@@ -221,3 +221,6 @@ impl<'py> BevelModifier<'py> {
         self.bound().setattr("vmesh_method", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for BevelModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Bevel;
+}

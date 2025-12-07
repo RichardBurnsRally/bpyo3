@@ -60,3 +60,6 @@ impl<'py> SplineBezierPoints<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for SplineBezierPoints<'py> {
+    type Item = BezierSplinePoint<'py>;
+}

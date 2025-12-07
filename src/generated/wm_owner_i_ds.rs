@@ -82,3 +82,6 @@ impl<'py> wmOwnerIDs<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for wmOwnerIDs<'py> {
+    type Item = wmOwnerID<'py>;
+}

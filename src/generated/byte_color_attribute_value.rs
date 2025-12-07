@@ -131,3 +131,6 @@ impl<'py> ByteColorAttributeValue<'py> {
         self.bound().setattr("color_srgb", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ByteColorAttributeValue<'py>> {
+    type Item = ByteColorAttributeValue<'py>;
+}

@@ -97,3 +97,6 @@ impl<'py> BlendDataWorlds<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataWorlds<'py> {
+    type Item = World<'py>;
+}

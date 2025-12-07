@@ -87,3 +87,6 @@ impl<'py> NodesModifierWarning<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, NodesModifierWarning<'py>> {
+    type Item = NodesModifierWarning<'py>;
+}

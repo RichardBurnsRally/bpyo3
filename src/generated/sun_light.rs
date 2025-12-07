@@ -144,3 +144,6 @@ impl<'py> SunLight<'py> {
         Ok(())
     }
 }
+impl<'py> IntoItems<LightTypeItems> for SunLight<'py> {
+    const INTO_ITEMS: LightTypeItems = LightTypeItems::Sun;
+}

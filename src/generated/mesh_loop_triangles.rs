@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for MeshLoopTriangles<'py> {
 }
 impl<'py> MeshLoopTriangles<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for MeshLoopTriangles<'py> {
+    type Item = MeshLoopTriangle<'py>;
+}

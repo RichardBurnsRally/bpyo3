@@ -84,3 +84,6 @@ impl<'py> WeldModifier<'py> {
         self.bound().setattr("loose_edges", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for WeldModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Weld;
+}

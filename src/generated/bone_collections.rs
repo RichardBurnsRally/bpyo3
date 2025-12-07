@@ -116,3 +116,6 @@ impl<'py> BoneCollections<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BoneCollections<'py> {
+    type Item = BoneCollection<'py>;
+}

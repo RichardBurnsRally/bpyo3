@@ -84,3 +84,6 @@ impl<'py> XrComponentPaths<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for XrComponentPaths<'py> {
+    type Item = XrComponentPath<'py>;
+}

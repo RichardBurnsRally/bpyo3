@@ -114,3 +114,6 @@ impl<'py> wmTools<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for wmTools<'py> {
+    type Item = WorkSpaceTool<'py>;
+}

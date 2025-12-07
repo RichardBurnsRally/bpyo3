@@ -74,3 +74,6 @@ impl<'py> LaplacianDeformModifier<'py> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for LaplacianDeformModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Laplaciandeform;
+}

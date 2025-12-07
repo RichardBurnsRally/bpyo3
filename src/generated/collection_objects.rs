@@ -72,3 +72,6 @@ impl<'py> CollectionObjects<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for CollectionObjects<'py> {
+    type Item = Object<'py>;
+}

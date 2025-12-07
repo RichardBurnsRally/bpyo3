@@ -79,3 +79,6 @@ impl<'py> CacheFileLayers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for CacheFileLayers<'py> {
+    type Item = CacheFileLayer<'py>;
+}

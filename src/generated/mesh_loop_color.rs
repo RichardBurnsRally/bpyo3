@@ -108,3 +108,6 @@ impl<'py> MeshLoopColor<'py> {
         self.bound().setattr("color", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MeshLoopColor<'py>> {
+    type Item = MeshLoopColor<'py>;
+}

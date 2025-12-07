@@ -111,3 +111,6 @@ impl<'py> MaterialSlot<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MaterialSlot<'py>> {
+    type Item = MaterialSlot<'py>;
+}

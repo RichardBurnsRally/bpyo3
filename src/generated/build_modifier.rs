@@ -84,3 +84,6 @@ impl<'py> BuildModifier<'py> {
         self.bound().setattr("seed", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for BuildModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Build;
+}

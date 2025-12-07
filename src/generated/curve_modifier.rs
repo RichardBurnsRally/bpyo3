@@ -77,3 +77,6 @@ impl<'py> CurveModifier<'py> {
         self.bound().setattr("deform_axis", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for CurveModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Curve;
+}

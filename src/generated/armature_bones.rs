@@ -55,3 +55,6 @@ impl<'py> ArmatureBones<'py> {
         self.bound().setattr("active", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ArmatureBones<'py> {
+    type Item = Bone<'py>;
+}

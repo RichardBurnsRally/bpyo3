@@ -129,3 +129,6 @@ impl<'py> MeshUVLoop<'py> {
         self.bound().setattr("pin_uv", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MeshUVLoop<'py>> {
+    type Item = MeshUVLoop<'py>;
+}

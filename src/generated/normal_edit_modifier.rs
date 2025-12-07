@@ -119,3 +119,6 @@ impl<'py> NormalEditModifier<'py> {
         self.bound().setattr("use_direction_parallel", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for NormalEditModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::NormalEdit;
+}

@@ -129,3 +129,6 @@ impl<'py> FCurveSample<'py> {
         self.bound().setattr("co", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, FCurveSample<'py>> {
+    type Item = FCurveSample<'py>;
+}

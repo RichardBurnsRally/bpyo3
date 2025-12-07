@@ -86,3 +86,6 @@ impl<'py> TextLine<'py> {
         self.bound().setattr("body", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, TextLine<'py>> {
+    type Item = TextLine<'py>;
+}

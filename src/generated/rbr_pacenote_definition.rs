@@ -149,3 +149,6 @@ impl<'py> RBRPacenoteDefinition<'py> {
         self.bound().setattr("pacenote_id", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRPacenoteDefinition<'py>> {
+    type Item = RBRPacenoteDefinition<'py>;
+}

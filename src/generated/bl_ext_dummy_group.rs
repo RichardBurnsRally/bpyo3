@@ -114,3 +114,6 @@ impl<'py> BlExtDummyGroup<'py> {
         self.bound().setattr("show_tag", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, BlExtDummyGroup<'py>> {
+    type Item = BlExtDummyGroup<'py>;
+}

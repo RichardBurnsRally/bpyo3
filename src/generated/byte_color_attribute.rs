@@ -53,3 +53,6 @@ impl<'py> ByteColorAttribute<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<AttributeTypeItems> for ByteColorAttribute<'py> {
+    const INTO_ITEMS: AttributeTypeItems = AttributeTypeItems::ByteColor;
+}

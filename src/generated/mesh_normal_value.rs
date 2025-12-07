@@ -94,3 +94,6 @@ impl<'py> MeshNormalValue<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MeshNormalValue<'py>> {
+    type Item = MeshNormalValue<'py>;
+}

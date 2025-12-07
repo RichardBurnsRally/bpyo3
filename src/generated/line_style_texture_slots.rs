@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for LineStyleTextureSlots<'py> {
 }
 impl<'py> LineStyleTextureSlots<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for LineStyleTextureSlots<'py> {
+    type Item = LineStyleTextureSlot<'py>;
+}

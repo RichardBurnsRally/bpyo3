@@ -140,3 +140,6 @@ impl<'py> UVWarpModifier<'py> {
         self.bound().setattr("uv_layer", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for UVWarpModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::UvWarp;
+}

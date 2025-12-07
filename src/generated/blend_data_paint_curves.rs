@@ -60,3 +60,6 @@ impl<'py> BlendDataPaintCurves<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataPaintCurves<'py> {
+    type Item = PaintCurve<'py>;
+}

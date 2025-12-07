@@ -98,3 +98,6 @@ impl<'py> NodeCompositorFileOutputItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeCompositorFileOutputItems<'py> {
+    type Item = NodeCompositorFileOutputItem<'py>;
+}

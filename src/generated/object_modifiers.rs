@@ -113,3 +113,6 @@ impl<'py> ObjectModifiers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ObjectModifiers<'py> {
+    type Item = SomeModifier<'py>;
+}

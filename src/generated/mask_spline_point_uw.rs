@@ -148,3 +148,6 @@ impl<'py> MaskSplinePointUW<'py> {
         self.bound().setattr("select", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MaskSplinePointUW<'py>> {
+    type Item = MaskSplinePointUW<'py>;
+}

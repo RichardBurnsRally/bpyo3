@@ -119,3 +119,6 @@ impl<'py> BooleanModifier<'py> {
         self.bound().setattr("debug_options", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for BooleanModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Boolean;
+}

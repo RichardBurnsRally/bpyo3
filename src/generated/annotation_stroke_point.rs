@@ -108,3 +108,6 @@ impl<'py> AnnotationStrokePoint<'py> {
         self.bound().setattr("co", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, AnnotationStrokePoint<'py>> {
+    type Item = AnnotationStrokePoint<'py>;
+}

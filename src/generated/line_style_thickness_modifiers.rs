@@ -77,3 +77,6 @@ impl<'py> LineStyleThicknessModifiers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for LineStyleThicknessModifiers<'py> {
+    type Item = LineStyleThicknessModifier<'py>;
+}

@@ -70,3 +70,6 @@ impl<'py> AOVs<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AOVs<'py> {
+    type Item = AOV<'py>;
+}

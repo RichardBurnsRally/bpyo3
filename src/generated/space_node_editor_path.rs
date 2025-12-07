@@ -109,3 +109,6 @@ impl<'py> SpaceNodeEditorPath<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for SpaceNodeEditorPath<'py> {
+    type Item = NodeTreePath<'py>;
+}

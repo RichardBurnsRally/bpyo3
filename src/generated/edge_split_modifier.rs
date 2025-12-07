@@ -70,3 +70,6 @@ impl<'py> EdgeSplitModifier<'py> {
         self.bound().setattr("use_edge_sharp", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for EdgeSplitModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::EdgeSplit;
+}

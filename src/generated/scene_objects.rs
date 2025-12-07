@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for SceneObjects<'py> {
 }
 impl<'py> SceneObjects<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for SceneObjects<'py> {
+    type Item = Object<'py>;
+}

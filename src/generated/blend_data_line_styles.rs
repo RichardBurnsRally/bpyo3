@@ -97,3 +97,6 @@ impl<'py> BlendDataLineStyles<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataLineStyles<'py> {
+    type Item = FreestyleLineStyle<'py>;
+}

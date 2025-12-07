@@ -94,3 +94,6 @@ impl<'py> RBRExportDirectory<'py> {
         self.bound().setattr("directory", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRExportDirectory<'py>> {
+    type Item = RBRExportDirectory<'py>;
+}

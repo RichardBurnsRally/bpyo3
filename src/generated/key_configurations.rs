@@ -135,3 +135,6 @@ impl<'py> KeyConfigurations<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for KeyConfigurations<'py> {
+    type Item = KeyConfig<'py>;
+}

@@ -106,3 +106,6 @@ impl<'py> BoolAttributeValue<'py> {
         self.bound().setattr("value", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, BoolAttributeValue<'py>> {
+    type Item = BoolAttributeValue<'py>;
+}

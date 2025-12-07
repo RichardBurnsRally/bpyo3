@@ -80,3 +80,6 @@ impl<'py> ArmatureConstraintTargets<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ArmatureConstraintTargets<'py> {
+    type Item = ConstraintTargetBone<'py>;
+}

@@ -97,3 +97,6 @@ impl<'py> CryptomatteEntry<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, CryptomatteEntry<'py>> {
+    type Item = CryptomatteEntry<'py>;
+}

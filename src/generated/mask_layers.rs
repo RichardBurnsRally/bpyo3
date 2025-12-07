@@ -92,3 +92,6 @@ impl<'py> MaskLayers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for MaskLayers<'py> {
+    type Item = MaskLayer<'py>;
+}

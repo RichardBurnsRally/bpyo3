@@ -108,3 +108,6 @@ impl<'py> FloatVectorAttributeValue<'py> {
         self.bound().setattr("vector", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, FloatVectorAttributeValue<'py>> {
+    type Item = FloatVectorAttributeValue<'py>;
+}

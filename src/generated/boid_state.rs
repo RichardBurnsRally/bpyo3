@@ -191,3 +191,6 @@ impl<'py> BoidState<'py> {
         self.bound().setattr("falloff", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, BoidState<'py>> {
+    type Item = BoidState<'py>;
+}

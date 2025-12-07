@@ -77,3 +77,6 @@ impl<'py> LineStyleAlphaModifiers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for LineStyleAlphaModifiers<'py> {
+    type Item = LineStyleAlphaModifier<'py>;
+}

@@ -87,3 +87,6 @@ impl<'py> ObjectShaderFx<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ObjectShaderFx<'py> {
+    type Item = ShaderFx<'py>;
+}

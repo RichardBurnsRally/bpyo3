@@ -108,3 +108,6 @@ impl<'py> ShapeKeyPoint<'py> {
         self.bound().setattr("co", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ShapeKeyPoint<'py>> {
+    type Item = ShapeKeyPoint<'py>;
+}

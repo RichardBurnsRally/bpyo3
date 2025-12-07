@@ -98,3 +98,6 @@ impl<'py> StripModifiers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for StripModifiers<'py> {
+    type Item = StripModifier<'py>;
+}

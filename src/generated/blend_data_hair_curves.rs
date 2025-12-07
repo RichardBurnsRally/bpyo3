@@ -97,3 +97,6 @@ impl<'py> BlendDataHairCurves<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataHairCurves<'py> {
+    type Item = Curves<'py>;
+}

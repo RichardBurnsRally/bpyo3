@@ -126,3 +126,6 @@ impl<'py> SimpleDeformModifier<'py> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for SimpleDeformModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::SimpleDeform;
+}

@@ -55,3 +55,6 @@ impl<'py> MovieTrackingObjectPlaneTracks<'py> {
         self.bound().setattr("active", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for MovieTrackingObjectPlaneTracks<'py> {
+    type Item = MovieTrackingPlaneTrack<'py>;
+}

@@ -94,3 +94,6 @@ impl<'py> NodeIndexSwitchItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeIndexSwitchItems<'py> {
+    type Item = IndexSwitchItem<'py>;
+}

@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for AssetLibraryCollection<'py> {
 }
 impl<'py> AssetLibraryCollection<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for AssetLibraryCollection<'py> {
+    type Item = UserAssetLibrary<'py>;
+}

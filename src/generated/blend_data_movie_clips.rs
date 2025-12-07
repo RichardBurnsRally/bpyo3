@@ -102,3 +102,6 @@ impl<'py> BlendDataMovieClips<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataMovieClips<'py> {
+    type Item = MovieClip<'py>;
+}

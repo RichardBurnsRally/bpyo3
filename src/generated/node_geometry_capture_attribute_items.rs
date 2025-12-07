@@ -98,3 +98,6 @@ impl<'py> NodeGeometryCaptureAttributeItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeGeometryCaptureAttributeItems<'py> {
+    type Item = NodeGeometryCaptureAttributeItem<'py>;
+}

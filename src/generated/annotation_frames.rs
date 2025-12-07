@@ -89,3 +89,6 @@ impl<'py> AnnotationFrames<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AnnotationFrames<'py> {
+    type Item = AnnotationFrame<'py>;
+}

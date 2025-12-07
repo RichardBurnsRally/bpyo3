@@ -59,3 +59,6 @@ impl<'py> ParticleSystems<'py> {
         self.bound().setattr("active_index", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ParticleSystems<'py> {
+    type Item = ParticleSystem<'py>;
+}

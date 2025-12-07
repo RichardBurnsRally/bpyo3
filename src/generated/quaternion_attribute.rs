@@ -53,3 +53,6 @@ impl<'py> QuaternionAttribute<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<AttributeTypeItems> for QuaternionAttribute<'py> {
+    const INTO_ITEMS: AttributeTypeItems = AttributeTypeItems::Quaternion;
+}

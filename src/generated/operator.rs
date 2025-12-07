@@ -262,3 +262,6 @@ impl<'py> Operator<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Operator<'py>> {
+    type Item = Operator<'py>;
+}

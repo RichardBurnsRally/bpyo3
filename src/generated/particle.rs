@@ -402,3 +402,6 @@ impl<'py> Particle<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Particle<'py>> {
+    type Item = Particle<'py>;
+}

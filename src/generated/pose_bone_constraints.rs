@@ -116,3 +116,6 @@ impl<'py> PoseBoneConstraints<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for PoseBoneConstraints<'py> {
+    type Item = SomeConstraint<'py>;
+}

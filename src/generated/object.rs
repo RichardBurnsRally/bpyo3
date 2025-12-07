@@ -2420,3 +2420,6 @@ impl<'py> Object<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Object<'py>> {
+    type Item = Object<'py>;
+}

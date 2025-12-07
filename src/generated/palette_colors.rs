@@ -87,3 +87,6 @@ impl<'py> PaletteColors<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for PaletteColors<'py> {
+    type Item = PaletteColor<'py>;
+}

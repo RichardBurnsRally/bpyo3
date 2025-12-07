@@ -77,3 +77,6 @@ impl<'py> TriangulateModifier<'py> {
         self.bound().setattr("keep_custom_normals", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for TriangulateModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Triangulate;
+}

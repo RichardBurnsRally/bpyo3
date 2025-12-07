@@ -98,3 +98,6 @@ impl<'py> SmoothModifier<'py> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for SmoothModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Smooth;
+}

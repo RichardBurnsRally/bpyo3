@@ -128,3 +128,6 @@ impl<'py> CyclesDeviceSettings<'py> {
         self.bound().setattr("type", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, CyclesDeviceSettings<'py>> {
+    type Item = CyclesDeviceSettings<'py>;
+}

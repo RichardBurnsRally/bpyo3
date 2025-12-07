@@ -55,3 +55,6 @@ impl<'py> NodesModifierBakeDataBlocks<'py> {
         self.bound().setattr("active_index", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodesModifierBakeDataBlocks<'py> {
+    type Item = NodesModifierDataBlock<'py>;
+}

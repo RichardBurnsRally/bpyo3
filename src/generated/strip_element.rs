@@ -122,3 +122,6 @@ impl<'py> StripElement<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, StripElement<'py>> {
+    type Item = StripElement<'py>;
+}

@@ -123,3 +123,6 @@ impl<'py> PointLight<'py> {
         Ok(())
     }
 }
+impl<'py> IntoItems<LightTypeItems> for PointLight<'py> {
+    const INTO_ITEMS: LightTypeItems = LightTypeItems::Point;
+}

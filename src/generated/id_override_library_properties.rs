@@ -72,3 +72,6 @@ impl<'py> IDOverrideLibraryProperties<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for IDOverrideLibraryProperties<'py> {
+    type Item = IDOverrideLibraryProperty<'py>;
+}

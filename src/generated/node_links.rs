@@ -98,3 +98,6 @@ impl<'py> NodeLinks<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeLinks<'py> {
+    type Item = NodeLink<'py>;
+}

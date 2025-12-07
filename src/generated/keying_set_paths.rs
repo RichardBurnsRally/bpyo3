@@ -114,3 +114,6 @@ impl<'py> KeyingSetPaths<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for KeyingSetPaths<'py> {
+    type Item = KeyingSetPath<'py>;
+}

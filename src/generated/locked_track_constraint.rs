@@ -91,3 +91,6 @@ impl<'py> LockedTrackConstraint<'py> {
         self.bound().setattr("lock_axis", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for LockedTrackConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::LockedTrack;
+}

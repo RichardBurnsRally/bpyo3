@@ -98,3 +98,6 @@ impl<'py> LimitDistanceConstraint<'py> {
         self.bound().setattr("use_transform_limit", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for LimitDistanceConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::LimitDistance;
+}

@@ -59,3 +59,6 @@ impl<'py> DynamicPaintSurfaces<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for DynamicPaintSurfaces<'py> {
+    type Item = DynamicPaintSurface<'py>;
+}

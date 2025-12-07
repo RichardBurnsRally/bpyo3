@@ -91,3 +91,6 @@ impl<'py> MeshToVolumeModifier<'py> {
         self.bound().setattr("density", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for MeshToVolumeModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::MeshToVolume;
+}

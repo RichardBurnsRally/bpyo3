@@ -109,3 +109,6 @@ impl<'py> EnumPropertyItem<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, EnumPropertyItem<'py>> {
+    type Item = EnumPropertyItem<'py>;
+}

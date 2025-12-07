@@ -112,3 +112,6 @@ impl<'py> CopyScaleConstraint<'py> {
         self.bound().setattr("use_add", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for CopyScaleConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::CopyScale;
+}

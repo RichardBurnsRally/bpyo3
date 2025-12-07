@@ -140,3 +140,6 @@ impl<'py> LimitLocationConstraint<'py> {
         self.bound().setattr("use_transform_limit", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for LimitLocationConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::LimitLocation;
+}

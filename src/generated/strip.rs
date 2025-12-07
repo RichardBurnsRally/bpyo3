@@ -776,3 +776,6 @@ impl<'py> FromPyObject<'_, 'py> for SomeStrip<'py> {
         }
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Strip<'py>> {
+    type Item = Strip<'py>;
+}

@@ -140,3 +140,6 @@ impl<'py> Point<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Point<'py>> {
+    type Item = Point<'py>;
+}

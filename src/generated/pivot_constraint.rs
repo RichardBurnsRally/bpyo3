@@ -98,3 +98,6 @@ impl<'py> PivotConstraint<'py> {
         self.bound().setattr("rotation_range", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for PivotConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::Pivot;
+}

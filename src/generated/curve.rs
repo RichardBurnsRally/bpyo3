@@ -790,3 +790,6 @@ impl<'py> FromPyObject<'_, 'py> for SomeCurve<'py> {
         }
     }
 }
+impl<'py> IntoItems<ObjectTypeCurveItems> for Curve<'py> {
+    const INTO_ITEMS: ObjectTypeCurveItems = ObjectTypeCurveItems::Curve;
+}

@@ -151,3 +151,6 @@ impl<'py> SpotLight<'py> {
         Ok(())
     }
 }
+impl<'py> IntoItems<LightTypeItems> for SpotLight<'py> {
+    const INTO_ITEMS: LightTypeItems = LightTypeItems::Spot;
+}

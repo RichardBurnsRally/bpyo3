@@ -55,3 +55,6 @@ impl<'py> PointCaches<'py> {
         self.bound().setattr("active_index", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for PointCaches<'py> {
+    type Item = PointCacheItem<'py>;
+}

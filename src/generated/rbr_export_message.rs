@@ -108,3 +108,6 @@ impl<'py> RBRExportMessage<'py> {
         self.bound().setattr("node_name", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRExportMessage<'py>> {
+    type Item = RBRExportMessage<'py>;
+}

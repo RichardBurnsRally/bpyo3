@@ -98,3 +98,6 @@ impl<'py> NodeGeometryForeachGeometryElementInputItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeGeometryForeachGeometryElementInputItems<'py> {
+    type Item = ForeachGeometryElementInputItem<'py>;
+}

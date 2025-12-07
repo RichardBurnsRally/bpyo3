@@ -168,3 +168,6 @@ impl<'py> ArrayModifier<'py> {
         self.bound().setattr("offset_v", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for ArrayModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Array;
+}

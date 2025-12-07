@@ -105,3 +105,6 @@ impl<'py> FollowPathConstraint<'py> {
         self.bound().setattr("use_curve_radius", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for FollowPathConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::FollowPath;
+}

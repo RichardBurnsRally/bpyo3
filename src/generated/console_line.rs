@@ -120,3 +120,6 @@ impl<'py> ConsoleLine<'py> {
         self.bound().setattr("type", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ConsoleLine<'py>> {
+    type Item = ConsoleLine<'py>;
+}

@@ -98,3 +98,6 @@ impl<'py> WeightedNormalModifier<'py> {
         self.bound().setattr("use_face_influence", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for WeightedNormalModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::WeightedNormal;
+}

@@ -80,3 +80,6 @@ impl<'py> CameraBackgroundImages<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for CameraBackgroundImages<'py> {
+    type Item = CameraBackgroundImage<'py>;
+}

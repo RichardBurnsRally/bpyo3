@@ -127,3 +127,6 @@ impl<'py> SceneRenderView<'py> {
         self.bound().setattr("use", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SceneRenderView<'py>> {
+    type Item = SceneRenderView<'py>;
+}

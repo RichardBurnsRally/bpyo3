@@ -98,3 +98,6 @@ impl<'py> XrActionMapItems<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for XrActionMapItems<'py> {
+    type Item = XrActionMapItem<'py>;
+}

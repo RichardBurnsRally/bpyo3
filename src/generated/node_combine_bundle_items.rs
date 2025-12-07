@@ -98,3 +98,6 @@ impl<'py> NodeCombineBundleItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeCombineBundleItems<'py> {
+    type Item = NodeCombineBundleItem<'py>;
+}

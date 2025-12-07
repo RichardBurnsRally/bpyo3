@@ -53,3 +53,6 @@ impl<'py> FloatAttribute<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<AttributeTypeItems> for FloatAttribute<'py> {
+    const INTO_ITEMS: AttributeTypeItems = AttributeTypeItems::Float;
+}

@@ -50,3 +50,6 @@ impl<'py> IsCurve<'py> for SurfaceCurve<'py> {}
 impl<'py> IsID<'py> for SurfaceCurve<'py> {}
 impl<'py> SurfaceCurve<'py> {
 }
+impl<'py> IntoItems<ObjectTypeCurveItems> for SurfaceCurve<'py> {
+    const INTO_ITEMS: ObjectTypeCurveItems = ObjectTypeCurveItems::Surface;
+}

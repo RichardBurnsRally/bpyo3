@@ -77,3 +77,6 @@ impl<'py> RenderSlots<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for RenderSlots<'py> {
+    type Item = RenderSlot<'py>;
+}

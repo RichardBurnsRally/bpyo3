@@ -91,3 +91,6 @@ impl<'py> CollectionExports<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for CollectionExports<'py> {
+    type Item = CollectionExport<'py>;
+}

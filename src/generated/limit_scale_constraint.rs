@@ -140,3 +140,6 @@ impl<'py> LimitScaleConstraint<'py> {
         self.bound().setattr("use_transform_limit", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for LimitScaleConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::LimitScale;
+}

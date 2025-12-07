@@ -91,3 +91,6 @@ impl<'py> AnnotationLayers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AnnotationLayers<'py> {
+    type Item = AnnotationLayer<'py>;
+}

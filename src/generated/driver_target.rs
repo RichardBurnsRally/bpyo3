@@ -198,3 +198,6 @@ impl<'py> DriverTarget<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, DriverTarget<'py>> {
+    type Item = DriverTarget<'py>;
+}

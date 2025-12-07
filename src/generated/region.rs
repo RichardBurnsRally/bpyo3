@@ -169,3 +169,6 @@ impl<'py> Region<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Region<'py>> {
+    type Item = Region<'py>;
+}

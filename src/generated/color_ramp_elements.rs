@@ -72,3 +72,6 @@ impl<'py> ColorRampElements<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ColorRampElements<'py> {
+    type Item = ColorRampElement<'py>;
+}

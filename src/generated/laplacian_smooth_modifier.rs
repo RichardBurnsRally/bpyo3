@@ -119,3 +119,6 @@ impl<'py> LaplacianSmoothModifier<'py> {
         self.bound().setattr("invert_vertex_group", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for LaplacianSmoothModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Laplaciansmooth;
+}

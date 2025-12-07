@@ -79,3 +79,6 @@ impl<'py> IntoPyObject<'py> for ChildParticle<'py> {
 }
 impl<'py> ChildParticle<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ChildParticle<'py>> {
+    type Item = ChildParticle<'py>;
+}

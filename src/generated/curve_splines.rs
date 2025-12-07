@@ -89,3 +89,6 @@ impl<'py> CurveSplines<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for CurveSplines<'py> {
+    type Item = Spline<'py>;
+}

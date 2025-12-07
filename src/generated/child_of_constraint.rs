@@ -140,3 +140,6 @@ impl<'py> ChildOfConstraint<'py> {
         self.bound().setattr("inverse_matrix", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for ChildOfConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::ChildOf;
+}

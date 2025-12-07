@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for PathCompareCollection<'py> {
 }
 impl<'py> PathCompareCollection<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for PathCompareCollection<'py> {
+    type Item = PathCompare<'py>;
+}

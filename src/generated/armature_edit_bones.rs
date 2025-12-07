@@ -79,3 +79,6 @@ impl<'py> ArmatureEditBones<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ArmatureEditBones<'py> {
+    type Item = EditBone<'py>;
+}

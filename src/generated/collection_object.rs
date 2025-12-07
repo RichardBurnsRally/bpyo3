@@ -83,3 +83,6 @@ impl<'py> CollectionObject<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, CollectionObject<'py>> {
+    type Item = CollectionObject<'py>;
+}

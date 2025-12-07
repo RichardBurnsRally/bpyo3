@@ -270,3 +270,6 @@ impl<'py> OceanModifier<'py> {
         self.bound().setattr("filepath", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for OceanModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Ocean;
+}

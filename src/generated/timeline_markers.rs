@@ -87,3 +87,6 @@ impl<'py> TimelineMarkers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for TimelineMarkers<'py> {
+    type Item = TimelineMarker<'py>;
+}

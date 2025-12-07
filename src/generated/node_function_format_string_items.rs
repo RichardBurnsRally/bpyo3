@@ -98,3 +98,6 @@ impl<'py> NodeFunctionFormatStringItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeFunctionFormatStringItems<'py> {
+    type Item = NodeFunctionFormatStringItem<'py>;
+}

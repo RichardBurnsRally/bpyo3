@@ -211,3 +211,6 @@ impl<'py> TextCharacterFormat<'py> {
         self.bound().setattr("kerning", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, TextCharacterFormat<'py>> {
+    type Item = TextCharacterFormat<'py>;
+}

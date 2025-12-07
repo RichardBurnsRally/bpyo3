@@ -74,3 +74,6 @@ impl<'py> CurveProfilePoints<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for CurveProfilePoints<'py> {
+    type Item = CurveProfilePoint<'py>;
+}

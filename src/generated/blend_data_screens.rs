@@ -60,3 +60,6 @@ impl<'py> BlendDataScreens<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataScreens<'py> {
+    type Item = Screen<'py>;
+}

@@ -133,3 +133,6 @@ impl<'py> CastModifier<'py> {
         self.bound().setattr("vertex_group", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for CastModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Cast;
+}

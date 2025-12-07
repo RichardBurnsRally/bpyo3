@@ -53,3 +53,6 @@ impl<'py> CollisionModifier<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for CollisionModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Collision;
+}

@@ -79,3 +79,6 @@ impl<'py> IntoPyObject<'py> for UnknownType<'py> {
 }
 impl<'py> UnknownType<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, UnknownType<'py>> {
+    type Item = UnknownType<'py>;
+}

@@ -143,3 +143,6 @@ impl<'py> CurveProfilePoint<'py> {
         self.bound().setattr("select", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, CurveProfilePoint<'py>> {
+    type Item = CurveProfilePoint<'py>;
+}

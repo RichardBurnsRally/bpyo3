@@ -215,3 +215,6 @@ impl<'py> FromPyObject<'_, 'py> for SomeBoidRule<'py> {
         }
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, BoidRule<'py>> {
+    type Item = BoidRule<'py>;
+}

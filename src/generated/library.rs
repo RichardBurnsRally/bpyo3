@@ -174,3 +174,6 @@ impl<'py> Library<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Library<'py>> {
+    type Item = Library<'py>;
+}

@@ -118,3 +118,6 @@ impl<'py> SelectionSet<'py> {
         self.bound().setattr("is_selected", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SelectionSet<'py>> {
+    type Item = SelectionSet<'py>;
+}

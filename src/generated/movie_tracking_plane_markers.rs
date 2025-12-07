@@ -89,3 +89,6 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for MovieTrackingPlaneMarkers<'py> {
+    type Item = MovieTrackingPlaneMarker<'py>;
+}

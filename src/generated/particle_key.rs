@@ -198,3 +198,6 @@ impl<'py> ParticleKey<'py> {
         self.bound().setattr("time", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ParticleKey<'py>> {
+    type Item = ParticleKey<'py>;
+}

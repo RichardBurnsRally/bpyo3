@@ -154,3 +154,6 @@ impl<'py> SplineIKConstraint<'py> {
         self.bound().setattr("bulge_smooth", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for SplineIKConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::SplineIk;
+}

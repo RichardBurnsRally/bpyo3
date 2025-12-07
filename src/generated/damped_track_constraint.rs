@@ -84,3 +84,6 @@ impl<'py> DampedTrackConstraint<'py> {
         self.bound().setattr("track_axis", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for DampedTrackConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::DampedTrack;
+}

@@ -77,3 +77,6 @@ impl<'py> LineStyleColorModifiers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for LineStyleColorModifiers<'py> {
+    type Item = LineStyleColorModifier<'py>;
+}

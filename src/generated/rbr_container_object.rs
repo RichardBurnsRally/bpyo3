@@ -156,3 +156,6 @@ impl<'py> RBRContainerObject<'py> {
         self.bound().setattr("random_upper_bound", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRContainerObject<'py>> {
+    type Item = RBRContainerObject<'py>;
+}

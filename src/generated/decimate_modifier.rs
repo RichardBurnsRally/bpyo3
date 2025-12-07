@@ -137,3 +137,6 @@ impl<'py> DecimateModifier<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for DecimateModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Decimate;
+}

@@ -375,3 +375,6 @@ impl<'py> Screen<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Screen<'py>> {
+    type Item = Screen<'py>;
+}

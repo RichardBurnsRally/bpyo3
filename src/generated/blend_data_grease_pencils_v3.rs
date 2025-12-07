@@ -97,3 +97,6 @@ impl<'py> BlendDataGreasePencilsV3<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataGreasePencilsV3<'py> {
+    type Item = GreasePencil<'py>;
+}

@@ -218,3 +218,6 @@ impl<'py> GreasePencilDashModifierSegment<'py> {
         self.bound().setattr("use_cyclic", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, GreasePencilDashModifierSegment<'py>> {
+    type Item = GreasePencilDashModifierSegment<'py>;
+}

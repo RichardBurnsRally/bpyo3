@@ -70,3 +70,6 @@ impl<'py> ChannelDriverVariables<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ChannelDriverVariables<'py> {
+    type Item = DriverVariable<'py>;
+}

@@ -141,3 +141,6 @@ impl<'py> GreasePencilv3LayerGroup<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for GreasePencilv3LayerGroup<'py> {
+    type Item = GreasePencilLayerGroup<'py>;
+}

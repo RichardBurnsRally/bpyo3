@@ -169,3 +169,6 @@ impl<'py> TextBox<'py> {
         self.bound().setattr("height", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, TextBox<'py>> {
+    type Item = TextBox<'py>;
+}

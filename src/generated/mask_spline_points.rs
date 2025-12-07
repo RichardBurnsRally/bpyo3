@@ -72,3 +72,6 @@ impl<'py> MaskSplinePoints<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for MaskSplinePoints<'py> {
+    type Item = MaskSplinePoint<'py>;
+}

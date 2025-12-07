@@ -59,3 +59,6 @@ impl<'py> LayerObjects<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for LayerObjects<'py> {
+    type Item = Object<'py>;
+}

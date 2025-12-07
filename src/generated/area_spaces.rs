@@ -52,3 +52,6 @@ impl<'py> AreaSpaces<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AreaSpaces<'py> {
+    type Item = Space<'py>;
+}

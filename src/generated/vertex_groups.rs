@@ -99,3 +99,6 @@ impl<'py> VertexGroups<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for VertexGroups<'py> {
+    type Item = VertexGroup<'py>;
+}

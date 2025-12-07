@@ -139,3 +139,6 @@ impl<'py> HookModifier<'py> {
         Ok(())
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for HookModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Hook;
+}

@@ -166,3 +166,6 @@ impl<'py> LatticePoint<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, LatticePoint<'py>> {
+    type Item = LatticePoint<'py>;
+}

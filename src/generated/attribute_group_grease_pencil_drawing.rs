@@ -110,3 +110,6 @@ impl<'py> AttributeGroupGreasePencilDrawing<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AttributeGroupGreasePencilDrawing<'py> {
+    type Item = SomeAttribute<'py>;
+}

@@ -72,3 +72,6 @@ impl<'py> FModifierEnvelopeControlPoints<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for FModifierEnvelopeControlPoints<'py> {
+    type Item = FModifierEnvelopeControlPoint<'py>;
+}

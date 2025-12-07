@@ -409,3 +409,6 @@ impl<'py> RegionView3D<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RegionView3D<'py>> {
+    type Item = RegionView3D<'py>;
+}

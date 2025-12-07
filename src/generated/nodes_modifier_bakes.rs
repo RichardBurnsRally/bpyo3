@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for NodesModifierBakes<'py> {
 }
 impl<'py> NodesModifierBakes<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for NodesModifierBakes<'py> {
+    type Item = NodesModifierBake<'py>;
+}

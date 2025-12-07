@@ -115,3 +115,6 @@ impl<'py> TexPaintSlot<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, TexPaintSlot<'py>> {
+    type Item = TexPaintSlot<'py>;
+}

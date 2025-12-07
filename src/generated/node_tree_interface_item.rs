@@ -560,3 +560,6 @@ impl<'py> FromPyObject<'_, 'py> for SomeNodeTreeInterfaceItem<'py> {
         }
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, NodeTreeInterfaceItem<'py>> {
+    type Item = NodeTreeInterfaceItem<'py>;
+}

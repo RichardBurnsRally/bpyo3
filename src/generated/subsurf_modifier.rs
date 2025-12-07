@@ -161,3 +161,6 @@ impl<'py> SubsurfModifier<'py> {
         self.bound().setattr("open_advanced_panel", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for SubsurfModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Subsurf;
+}

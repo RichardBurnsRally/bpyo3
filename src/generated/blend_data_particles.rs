@@ -97,3 +97,6 @@ impl<'py> BlendDataParticles<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataParticles<'py> {
+    type Item = ParticleSettings<'py>;
+}

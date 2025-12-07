@@ -110,3 +110,6 @@ impl<'py> ParticleDupliWeight<'py> {
         self.bound().setattr("count", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ParticleDupliWeight<'py>> {
+    type Item = ParticleDupliWeight<'py>;
+}

@@ -91,3 +91,6 @@ impl<'py> MaskModifier<'py> {
         self.bound().setattr("threshold", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for MaskModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Mask;
+}

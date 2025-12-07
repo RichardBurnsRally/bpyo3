@@ -77,3 +77,6 @@ impl<'py> ClothModifier<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for ClothModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Cloth;
+}

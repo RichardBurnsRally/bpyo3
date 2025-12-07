@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for ScriptDirectoryCollection<'py> {
 }
 impl<'py> ScriptDirectoryCollection<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for ScriptDirectoryCollection<'py> {
+    type Item = ScriptDirectory<'py>;
+}

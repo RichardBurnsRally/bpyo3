@@ -146,3 +146,6 @@ impl<'py> ActionChannelbagFCurves<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ActionChannelbagFCurves<'py> {
+    type Item = FCurve<'py>;
+}

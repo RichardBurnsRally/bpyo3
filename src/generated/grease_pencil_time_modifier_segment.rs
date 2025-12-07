@@ -162,3 +162,6 @@ impl<'py> GreasePencilTimeModifierSegment<'py> {
         self.bound().setattr("segment_mode", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, GreasePencilTimeModifierSegment<'py>> {
+    type Item = GreasePencilTimeModifierSegment<'py>;
+}

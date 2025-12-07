@@ -55,3 +55,6 @@ impl<'py> GreasePencilLayerMasks<'py> {
         self.bound().setattr("active_mask_index", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for GreasePencilLayerMasks<'py> {
+    type Item = GreasePencilLayerMask<'py>;
+}

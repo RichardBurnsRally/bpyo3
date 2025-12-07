@@ -1401,3 +1401,6 @@ impl<'py> PoseBone<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, PoseBone<'py>> {
+    type Item = PoseBone<'py>;
+}

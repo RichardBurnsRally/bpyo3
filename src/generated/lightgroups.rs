@@ -75,3 +75,6 @@ impl<'py> Lightgroups<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for Lightgroups<'py> {
+    type Item = Lightgroup<'py>;
+}

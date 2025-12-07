@@ -84,3 +84,6 @@ impl<'py> ObjectSolverConstraint<'py> {
         self.bound().setattr("camera", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for ObjectSolverConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::ObjectSolver;
+}

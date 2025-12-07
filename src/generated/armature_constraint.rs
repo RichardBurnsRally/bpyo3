@@ -74,3 +74,6 @@ impl<'py> ArmatureConstraint<'py> {
         self.bound().setattr("use_current_location", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for ArmatureConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::Armature;
+}

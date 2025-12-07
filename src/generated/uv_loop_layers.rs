@@ -93,3 +93,6 @@ impl<'py> UVLoopLayers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for UVLoopLayers<'py> {
+    type Item = MeshUVLoopLayer<'py>;
+}

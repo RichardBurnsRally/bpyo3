@@ -88,3 +88,6 @@ impl<'py> MeshDeformModifier<'py> {
         self.bound().setattr("use_dynamic_bind", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for MeshDeformModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::MeshDeform;
+}

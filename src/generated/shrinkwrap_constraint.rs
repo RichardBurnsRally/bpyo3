@@ -133,3 +133,6 @@ impl<'py> ShrinkwrapConstraint<'py> {
         self.bound().setattr("track_axis", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for ShrinkwrapConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::Shrinkwrap;
+}

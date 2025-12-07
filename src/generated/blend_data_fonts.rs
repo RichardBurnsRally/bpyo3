@@ -102,3 +102,6 @@ impl<'py> BlendDataFonts<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataFonts<'py> {
+    type Item = VectorFont<'py>;
+}

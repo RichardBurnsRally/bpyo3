@@ -175,3 +175,6 @@ impl<'py> ThemeBoneColorSet<'py> {
         self.bound().setattr("show_colored_constraints", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ThemeBoneColorSet<'py>> {
+    type Item = ThemeBoneColorSet<'py>;
+}

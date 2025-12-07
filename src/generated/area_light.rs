@@ -144,3 +144,6 @@ impl<'py> AreaLight<'py> {
         Ok(())
     }
 }
+impl<'py> IntoItems<LightTypeItems> for AreaLight<'py> {
+    const INTO_ITEMS: LightTypeItems = LightTypeItems::Area;
+}

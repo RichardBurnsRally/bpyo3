@@ -62,3 +62,6 @@ impl<'py> KeyingSetsAll<'py> {
         self.bound().setattr("active_index", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for KeyingSetsAll<'py> {
+    type Item = KeyingSet<'py>;
+}

@@ -126,3 +126,6 @@ impl<'py> CopyLocationConstraint<'py> {
         self.bound().setattr("use_offset", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for CopyLocationConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::CopyLocation;
+}

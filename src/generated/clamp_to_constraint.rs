@@ -70,3 +70,6 @@ impl<'py> ClampToConstraint<'py> {
         self.bound().setattr("use_cyclic", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for ClampToConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::ClampTo;
+}

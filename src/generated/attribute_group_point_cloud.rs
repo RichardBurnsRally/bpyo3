@@ -110,3 +110,6 @@ impl<'py> AttributeGroupPointCloud<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AttributeGroupPointCloud<'py> {
+    type Item = SomeAttribute<'py>;
+}

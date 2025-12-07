@@ -73,3 +73,6 @@ impl<'py> RetimingKeys<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for RetimingKeys<'py> {
+    type Item = RetimingKey<'py>;
+}

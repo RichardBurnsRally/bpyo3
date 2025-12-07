@@ -77,3 +77,6 @@ impl<'py> LineStyleGeometryModifiers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for LineStyleGeometryModifiers<'py> {
+    type Item = LineStyleGeometryModifier<'py>;
+}

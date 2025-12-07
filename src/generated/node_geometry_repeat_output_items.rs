@@ -98,3 +98,6 @@ impl<'py> NodeGeometryRepeatOutputItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeGeometryRepeatOutputItems<'py> {
+    type Item = RepeatItem<'py>;
+}

@@ -224,3 +224,6 @@ impl<'py> SolidifyModifier<'py> {
         self.bound().setattr("bevel_convex", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for SolidifyModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Solidify;
+}

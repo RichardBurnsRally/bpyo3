@@ -183,3 +183,6 @@ impl<'py> VertexWeightEditModifier<'py> {
         self.bound().setattr("mask_tex_map_bone", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for VertexWeightEditModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::VertexWeightEdit;
+}

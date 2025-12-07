@@ -70,3 +70,6 @@ impl<'py> MaintainVolumeConstraint<'py> {
         self.bound().setattr("volume", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for MaintainVolumeConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::MaintainVolume;
+}

@@ -207,3 +207,6 @@ impl<'py> ParticleHairKey<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ParticleHairKey<'py>> {
+    type Item = ParticleHairKey<'py>;
+}

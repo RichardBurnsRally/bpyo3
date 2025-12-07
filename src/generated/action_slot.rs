@@ -201,3 +201,6 @@ impl<'py> ActionSlot<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ActionSlot<'py>> {
+    type Item = ActionSlot<'py>;
+}

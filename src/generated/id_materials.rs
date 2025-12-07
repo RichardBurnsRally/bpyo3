@@ -85,3 +85,6 @@ impl<'py> IDMaterials<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for IDMaterials<'py> {
+    type Item = Material<'py>;
+}

@@ -131,3 +131,6 @@ impl<'py> FileBrowserFSMenuEntry<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>> {
+    type Item = FileBrowserFSMenuEntry<'py>;
+}

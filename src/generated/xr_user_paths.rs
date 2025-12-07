@@ -84,3 +84,6 @@ impl<'py> XrUserPaths<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for XrUserPaths<'py> {
+    type Item = XrUserPath<'py>;
+}

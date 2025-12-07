@@ -117,3 +117,6 @@ impl<'py> VertexGroupElement<'py> {
         self.bound().setattr("weight", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, VertexGroupElement<'py>> {
+    type Item = VertexGroupElement<'py>;
+}

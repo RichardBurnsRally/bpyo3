@@ -368,3 +368,6 @@ impl<'py> SpreadsheetRowFilter<'py> {
         self.bound().setattr("value_boolean", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SpreadsheetRowFilter<'py>> {
+    type Item = SpreadsheetRowFilter<'py>;
+}

@@ -196,3 +196,6 @@ impl<'py> UserSolidLight<'py> {
         self.bound().setattr("diffuse_color", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, UserSolidLight<'py>> {
+    type Item = UserSolidLight<'py>;
+}

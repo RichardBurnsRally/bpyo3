@@ -63,3 +63,6 @@ impl<'py> CameraSolverConstraint<'py> {
         self.bound().setattr("use_active_clip", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for CameraSolverConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::CameraSolver;
+}

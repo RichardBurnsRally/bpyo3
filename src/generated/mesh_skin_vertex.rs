@@ -150,3 +150,6 @@ impl<'py> MeshSkinVertex<'py> {
         self.bound().setattr("use_loose", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MeshSkinVertex<'py>> {
+    type Item = MeshSkinVertex<'py>;
+}

@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for NodesModifierPanels<'py> {
 }
 impl<'py> NodesModifierPanels<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for NodesModifierPanels<'py> {
+    type Item = NodesModifierPanel<'py>;
+}

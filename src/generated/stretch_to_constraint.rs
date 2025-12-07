@@ -140,3 +140,6 @@ impl<'py> StretchToConstraint<'py> {
         self.bound().setattr("bulge_smooth", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for StretchToConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::StretchTo;
+}

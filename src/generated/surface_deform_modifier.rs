@@ -95,3 +95,6 @@ impl<'py> SurfaceDeformModifier<'py> {
         self.bound().setattr("strength", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for SurfaceDeformModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Surface;
+}

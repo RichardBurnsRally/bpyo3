@@ -91,3 +91,6 @@ impl<'py> ThemeStyle<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ThemeStyle<'py>> {
+    type Item = ThemeStyle<'py>;
+}

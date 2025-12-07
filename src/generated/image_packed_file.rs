@@ -125,3 +125,6 @@ impl<'py> ImagePackedFile<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ImagePackedFile<'py>> {
+    type Item = ImagePackedFile<'py>;
+}

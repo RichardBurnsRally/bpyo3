@@ -250,3 +250,6 @@ impl<'py> KeyMapItems<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for KeyMapItems<'py> {
+    type Item = KeyMapItem<'py>;
+}

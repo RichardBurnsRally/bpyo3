@@ -82,3 +82,6 @@ impl<'py> Gizmos<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for Gizmos<'py> {
+    type Item = Gizmo<'py>;
+}

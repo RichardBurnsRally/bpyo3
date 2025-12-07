@@ -116,3 +116,6 @@ impl<'py> CorrectiveSmoothModifier<'py> {
         self.bound().setattr("use_pin_boundary", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for CorrectiveSmoothModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::CorrectiveSmooth;
+}

@@ -119,3 +119,6 @@ impl<'py> DepsgraphUpdate<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, DepsgraphUpdate<'py>> {
+    type Item = DepsgraphUpdate<'py>;
+}

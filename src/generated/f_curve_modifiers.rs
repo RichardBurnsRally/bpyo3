@@ -86,3 +86,6 @@ impl<'py> FCurveModifiers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for FCurveModifiers<'py> {
+    type Item = FModifier<'py>;
+}

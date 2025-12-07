@@ -133,3 +133,6 @@ impl<'py> LimitRotationConstraint<'py> {
         self.bound().setattr("use_legacy_behavior", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for LimitRotationConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::LimitRotation;
+}

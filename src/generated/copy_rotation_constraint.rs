@@ -126,3 +126,6 @@ impl<'py> CopyRotationConstraint<'py> {
         self.bound().setattr("use_offset", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for CopyRotationConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::CopyRotation;
+}

@@ -83,3 +83,6 @@ impl<'py> AnnotationStroke<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, AnnotationStroke<'py>> {
+    type Item = AnnotationStroke<'py>;
+}

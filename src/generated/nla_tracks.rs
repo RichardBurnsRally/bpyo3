@@ -82,3 +82,6 @@ impl<'py> NlaTracks<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NlaTracks<'py> {
+    type Item = NlaTrack<'py>;
+}

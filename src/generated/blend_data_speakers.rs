@@ -97,3 +97,6 @@ impl<'py> BlendDataSpeakers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataSpeakers<'py> {
+    type Item = Speaker<'py>;
+}

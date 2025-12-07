@@ -87,3 +87,6 @@ impl<'py> SpreadsheetColumn<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SpreadsheetColumn<'py>> {
+    type Item = SpreadsheetColumn<'py>;
+}

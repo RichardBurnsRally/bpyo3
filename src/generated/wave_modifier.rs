@@ -228,3 +228,6 @@ impl<'py> WaveModifier<'py> {
         self.bound().setattr("texture_coords_bone", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for WaveModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Wave;
+}

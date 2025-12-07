@@ -236,3 +236,6 @@ impl<'py> TextCurve<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<ObjectTypeCurveItems> for TextCurve<'py> {
+    const INTO_ITEMS: ObjectTypeCurveItems = ObjectTypeCurveItems::Font;
+}

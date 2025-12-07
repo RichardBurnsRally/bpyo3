@@ -96,3 +96,6 @@ impl<'py> NodeMenuSwitchItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeMenuSwitchItems<'py> {
+    type Item = NodeEnumItem<'py>;
+}

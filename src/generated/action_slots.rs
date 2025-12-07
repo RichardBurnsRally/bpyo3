@@ -81,3 +81,6 @@ impl<'py> ActionSlots<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ActionSlots<'py> {
+    type Item = ActionSlot<'py>;
+}

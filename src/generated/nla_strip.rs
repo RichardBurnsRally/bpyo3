@@ -641,3 +641,6 @@ impl<'py> NlaStrip<'py> {
         self.bound().setattr("use_sync_length", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, NlaStrip<'py>> {
+    type Item = NlaStrip<'py>;
+}

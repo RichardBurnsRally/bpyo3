@@ -108,3 +108,6 @@ impl<'py> ThemeStripColor<'py> {
         self.bound().setattr("color", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ThemeStripColor<'py>> {
+    type Item = ThemeStripColor<'py>;
+}

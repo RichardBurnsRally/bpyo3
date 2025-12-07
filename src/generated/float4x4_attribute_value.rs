@@ -108,3 +108,6 @@ impl<'py> Float4x4AttributeValue<'py> {
         self.bound().setattr("value", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Float4x4AttributeValue<'py>> {
+    type Item = Float4x4AttributeValue<'py>;
+}

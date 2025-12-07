@@ -86,3 +86,6 @@ impl<'py> RenderViews<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for RenderViews<'py> {
+    type Item = SceneRenderView<'py>;
+}

@@ -140,3 +140,6 @@ impl<'py> GreasePencilv3Layers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for GreasePencilv3Layers<'py> {
+    type Item = GreasePencilLayer<'py>;
+}

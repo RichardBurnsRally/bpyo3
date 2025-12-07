@@ -98,3 +98,6 @@ impl<'py> NodeGeometrySimulationOutputItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeGeometrySimulationOutputItems<'py> {
+    type Item = SimulationStateItem<'py>;
+}

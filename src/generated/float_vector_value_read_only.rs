@@ -94,3 +94,6 @@ impl<'py> FloatVectorValueReadOnly<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, FloatVectorValueReadOnly<'py>> {
+    type Item = FloatVectorValueReadOnly<'py>;
+}

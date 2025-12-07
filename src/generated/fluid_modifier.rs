@@ -68,3 +68,6 @@ impl<'py> FluidModifier<'py> {
         self.bound().setattr("fluid_type", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for FluidModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Fluid;
+}

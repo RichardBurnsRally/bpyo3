@@ -157,3 +157,6 @@ impl<'py> NodesModifier<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for NodesModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Nodes;
+}

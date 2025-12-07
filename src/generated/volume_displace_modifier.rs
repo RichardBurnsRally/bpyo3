@@ -95,3 +95,6 @@ impl<'py> VolumeDisplaceModifier<'py> {
         self.bound().setattr("texture_sample_radius", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for VolumeDisplaceModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::VolumeDisplace;
+}

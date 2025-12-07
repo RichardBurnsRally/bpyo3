@@ -103,3 +103,6 @@ impl<'py> VolumeGrids<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for VolumeGrids<'py> {
+    type Item = VolumeGrid<'py>;
+}

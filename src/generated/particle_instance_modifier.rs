@@ -196,3 +196,6 @@ impl<'py> ParticleInstanceModifier<'py> {
         self.bound().setattr("value_layer_name", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for ParticleInstanceModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::ParticleInstance;
+}

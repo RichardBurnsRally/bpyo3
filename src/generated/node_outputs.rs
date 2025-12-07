@@ -110,3 +110,6 @@ impl<'py> NodeOutputs<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeOutputs<'py> {
+    type Item = NodeSocket<'py>;
+}

@@ -95,3 +95,6 @@ impl<'py> UVProjectModifier<'py> {
         self.bound().setattr("scale_y", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for UVProjectModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::UvProject;
+}

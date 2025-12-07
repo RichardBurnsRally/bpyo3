@@ -90,3 +90,6 @@ impl<'py> MeshSkinVertexLayer<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MeshSkinVertexLayer<'py>> {
+    type Item = MeshSkinVertexLayer<'py>;
+}

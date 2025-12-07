@@ -140,3 +140,6 @@ impl<'py> FCurveKeyframePoints<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for FCurveKeyframePoints<'py> {
+    type Item = Keyframe<'py>;
+}

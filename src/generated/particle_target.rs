@@ -187,3 +187,6 @@ impl<'py> ParticleTarget<'py> {
         self.bound().setattr("alliance", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ParticleTarget<'py>> {
+    type Item = ParticleTarget<'py>;
+}

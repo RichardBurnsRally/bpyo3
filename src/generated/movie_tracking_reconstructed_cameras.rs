@@ -78,3 +78,6 @@ impl<'py> MovieTrackingReconstructedCameras<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for MovieTrackingReconstructedCameras<'py> {
+    type Item = MovieReconstructedCamera<'py>;
+}

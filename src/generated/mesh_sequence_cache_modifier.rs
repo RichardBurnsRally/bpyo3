@@ -84,3 +84,6 @@ impl<'py> MeshSequenceCacheModifier<'py> {
         self.bound().setattr("velocity_scale", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for MeshSequenceCacheModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::MeshSequenceCache;
+}

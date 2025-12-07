@@ -72,3 +72,6 @@ impl<'py> StripElements<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for StripElements<'py> {
+    type Item = StripElement<'py>;
+}

@@ -130,3 +130,6 @@ impl<'py> DisplaceModifier<'py> {
         self.bound().setattr("texture_coords_bone", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for DisplaceModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Displace;
+}

@@ -86,3 +86,6 @@ impl<'py> StringAttributeValue<'py> {
         self.bound().setattr("value", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, StringAttributeValue<'py>> {
+    type Item = StringAttributeValue<'py>;
+}

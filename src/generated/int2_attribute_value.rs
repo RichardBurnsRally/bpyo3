@@ -108,3 +108,6 @@ impl<'py> Int2AttributeValue<'py> {
         self.bound().setattr("value", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Int2AttributeValue<'py>> {
+    type Item = Int2AttributeValue<'py>;
+}

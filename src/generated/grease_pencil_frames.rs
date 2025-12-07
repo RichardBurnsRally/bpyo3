@@ -105,3 +105,6 @@ impl<'py> GreasePencilFrames<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for GreasePencilFrames<'py> {
+    type Item = GreasePencilFrame<'py>;
+}

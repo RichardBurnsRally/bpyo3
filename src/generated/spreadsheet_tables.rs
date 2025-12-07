@@ -52,3 +52,6 @@ impl<'py> SpreadsheetTables<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for SpreadsheetTables<'py> {
+    type Item = SpreadsheetTable<'py>;
+}

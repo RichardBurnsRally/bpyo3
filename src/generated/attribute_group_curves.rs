@@ -110,3 +110,6 @@ impl<'py> AttributeGroupCurves<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AttributeGroupCurves<'py> {
+    type Item = SomeAttribute<'py>;
+}

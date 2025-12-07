@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for UserExtensionRepoCollection<'py> {
 }
 impl<'py> UserExtensionRepoCollection<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for UserExtensionRepoCollection<'py> {
+    type Item = UserExtensionRepo<'py>;
+}

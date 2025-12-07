@@ -178,3 +178,6 @@ impl<'py> FromPyObject<'_, 'py> for SomeViewerPathElem<'py> {
         }
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ViewerPathElem<'py>> {
+    type Item = ViewerPathElem<'py>;
+}

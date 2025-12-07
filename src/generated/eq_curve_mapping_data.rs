@@ -83,3 +83,6 @@ impl<'py> EQCurveMappingData<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, EQCurveMappingData<'py>> {
+    type Item = EQCurveMappingData<'py>;
+}

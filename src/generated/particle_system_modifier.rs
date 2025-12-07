@@ -53,3 +53,6 @@ impl<'py> ParticleSystemModifier<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for ParticleSystemModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::ParticleSystem;
+}

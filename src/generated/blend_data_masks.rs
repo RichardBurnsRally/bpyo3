@@ -97,3 +97,6 @@ impl<'py> BlendDataMasks<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataMasks<'py> {
+    type Item = Mask<'py>;
+}

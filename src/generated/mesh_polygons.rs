@@ -67,3 +67,6 @@ impl<'py> MeshPolygons<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for MeshPolygons<'py> {
+    type Item = MeshPolygon<'py>;
+}

@@ -64,3 +64,6 @@ impl<'py> DynamicPaintModifier<'py> {
         self.bound().setattr("ui_type", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for DynamicPaintModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::DynamicPaint;
+}

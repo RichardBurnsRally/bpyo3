@@ -126,3 +126,6 @@ impl<'py> ObjectConstraints<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ObjectConstraints<'py> {
+    type Item = SomeConstraint<'py>;
+}

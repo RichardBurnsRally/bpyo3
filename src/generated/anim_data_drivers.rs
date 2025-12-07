@@ -109,3 +109,6 @@ impl<'py> AnimDataDrivers<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for AnimDataDrivers<'py> {
+    type Item = FCurve<'py>;
+}

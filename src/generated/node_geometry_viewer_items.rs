@@ -98,3 +98,6 @@ impl<'py> NodeGeometryViewerItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeGeometryViewerItems<'py> {
+    type Item = NodeGeometryViewerItem<'py>;
+}

@@ -98,3 +98,6 @@ impl<'py> NodeSeparateBundleItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeSeparateBundleItems<'py> {
+    type Item = NodeSeparateBundleItem<'py>;
+}

@@ -114,3 +114,6 @@ impl<'py> BlendDataBrushes<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataBrushes<'py> {
+    type Item = Brush<'py>;
+}

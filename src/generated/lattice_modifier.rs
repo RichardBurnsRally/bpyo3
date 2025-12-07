@@ -77,3 +77,6 @@ impl<'py> LatticeModifier<'py> {
         self.bound().setattr("strength", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for LatticeModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Lattice;
+}

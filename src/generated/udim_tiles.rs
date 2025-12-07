@@ -103,3 +103,6 @@ impl<'py> UDIMTiles<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for UDIMTiles<'py> {
+    type Item = UDIMTile<'py>;
+}

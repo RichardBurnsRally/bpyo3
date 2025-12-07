@@ -81,3 +81,6 @@ impl<'py> KeyingSets<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for KeyingSets<'py> {
+    type Item = KeyingSet<'py>;
+}

@@ -70,3 +70,6 @@ impl<'py> FreestyleModules<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for FreestyleModules<'py> {
+    type Item = FreestyleModuleSettings<'py>;
+}

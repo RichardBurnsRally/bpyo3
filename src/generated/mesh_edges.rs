@@ -60,3 +60,6 @@ impl<'py> MeshEdges<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for MeshEdges<'py> {
+    type Item = MeshEdge<'py>;
+}

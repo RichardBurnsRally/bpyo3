@@ -87,3 +87,6 @@ impl<'py> SelectionEntry<'py> {
         self.bound().setattr("name", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SelectionEntry<'py>> {
+    type Item = SelectionEntry<'py>;
+}

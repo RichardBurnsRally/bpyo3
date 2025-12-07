@@ -210,3 +210,6 @@ impl<'py> KinematicConstraint<'py> {
         self.bound().setattr("distance", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for KinematicConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::Ik;
+}

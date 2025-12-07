@@ -91,3 +91,6 @@ impl<'py> CopyTransformsConstraint<'py> {
         self.bound().setattr("mix_mode", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for CopyTransformsConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::CopyTransforms;
+}

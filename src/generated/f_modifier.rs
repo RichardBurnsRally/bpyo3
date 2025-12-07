@@ -401,3 +401,6 @@ impl<'py> FromPyObject<'_, 'py> for SomeFModifier<'py> {
         }
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, FModifier<'py>> {
+    type Item = FModifier<'py>;
+}

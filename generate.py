@@ -1531,6 +1531,35 @@ def generate(output_dir: str) -> None:
     # Track module names for mod.rs
     module_names: List[str] = []
 
+    # Build mapping of which impls belong to which types
+    collection_impls_by_type: Dict[str, List[Tuple[str, str]]] = {}  # type_pyid -> [(struct_name, item_name)]
+    into_items_impls_by_type: Dict[str, List[Tuple[str, str]]] = {}  # type_pyid -> [(items_type, item_name)]
+
+    # Collect IsBpyPropCollection impls
+    for some_type in reachable_types.values():
+        if isinstance(some_type, Collection):
+            collection = some_type
+            item_name = substitute_item_type_directed_pair(collection.item_type.pyid)
+            if collection.collection_type is None:
+                # Write to item type's module
+                struct_name = f"BpyPropCollection<'py, {item_name}<'py>>"
+                target_pyid = collection.item_type.pyid
+            else:
+                # Write to collection type's module
+                struct_name = f"{collection.collection_type.pyid}<'py>"
+                target_pyid = collection.collection_type.pyid
+
+            if target_pyid not in collection_impls_by_type:
+                collection_impls_by_type[target_pyid] = []
+            collection_impls_by_type[target_pyid].append((struct_name, item_name))
+
+    # Collect IntoItems impls
+    for pair in TYPE_DIRECTED_PAIRS:
+        for item in pair.items:
+            if item.struct_name not in into_items_impls_by_type:
+                into_items_impls_by_type[item.struct_name] = []
+            into_items_impls_by_type[item.struct_name].append((pair.items_type, item.item_name))
+
     # Process each type and write to separate files
     for some_type in sorted(list(reachable_types.values()), key=type_sort_key):
         if isinstance(some_type, Enum):
@@ -1636,38 +1665,23 @@ def generate(output_dir: str) -> None:
                     writer.write(f"    }}")
                     writer.write(f"}}")
 
+                # Write IsBpyPropCollection impls for this type
+                if trait.pyid in collection_impls_by_type:
+                    for struct_name, item_name in collection_impls_by_type[trait.pyid]:
+                        writer.write(f"impl<'py> IsBpyPropCollection<'py> for {struct_name} {{")
+                        writer.write(f"    type Item = {item_name}<'py>;")
+                        writer.write(f"}}")
+
+                # Write IntoItems impls for this type
+                if trait.pyid in into_items_impls_by_type:
+                    for items_type, item_name in into_items_impls_by_type[trait.pyid]:
+                        writer.write(f"impl<'py> IntoItems<{items_type}> for {trait.pyid}<'py> {{")
+                        writer.write(f"    const INTO_ITEMS: {items_type} = {items_type}::{item_name};")
+                        writer.write(f"}}")
+
         elif isinstance(some_type, Collection):
-            # Collections are just impl blocks, write them to a special impls file
-            # We'll handle them later
+            # Collections are handled via collection_impls_by_type above
             pass
-
-    # Write impl blocks for TYPE_DIRECTED_PAIRS to a special file
-    impl_file_path = os.path.join(output_dir, "impls.rs")
-    module_names.append("impls")
-    with open(impl_file_path, 'w') as f:
-        writer = RustWriter(f)
-        writer.write(file_header())
-
-        # Collection impls
-        for some_type in reachable_types.values():
-            if isinstance(some_type, Collection):
-                collection = some_type
-                item_name = substitute_item_type_directed_pair(collection.item_type.pyid)
-                if collection.collection_type is None:
-                    struct_name = f"BpyPropCollection<'py, {item_name}<'py>>"
-                else:
-                    struct_name = f"{collection.collection_type.pyid}<'py>"
-                writer.write(f"impl<'py> IsBpyPropCollection<'py> for {struct_name} {{")
-                writer.write(f"    type Item = {item_name}<'py>;")
-                writer.write(f"}}")
-                writer.write()
-
-        # TYPE_DIRECTED_PAIRS impls
-        for pair in TYPE_DIRECTED_PAIRS:
-            for item in pair.items:
-                writer.write(f"impl<'py> IntoItems<{pair.items_type}> for {item.struct_name}<'py> {{")
-                writer.write(f"    const INTO_ITEMS: {pair.items_type} = {pair.items_type}::{item.item_name};")
-                writer.write(f"}}")
 
     # Generate mod.rs
     mod_file_path = os.path.join(output_dir, "mod.rs")

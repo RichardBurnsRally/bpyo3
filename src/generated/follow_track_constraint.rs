@@ -112,3 +112,6 @@ impl<'py> FollowTrackConstraint<'py> {
         self.bound().setattr("use_undistorted_position", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for FollowTrackConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::FollowTrack;
+}

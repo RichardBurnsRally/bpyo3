@@ -154,3 +154,6 @@ impl<'py> ScrewModifier<'py> {
         self.bound().setattr("use_stretch_v", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for ScrewModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Screw;
+}

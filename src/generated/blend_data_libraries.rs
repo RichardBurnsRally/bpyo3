@@ -85,3 +85,6 @@ impl<'py> BlendDataLibraries<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataLibraries<'py> {
+    type Item = Library<'py>;
+}

@@ -65,3 +65,6 @@ impl<'py> NlaStripFCurves<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NlaStripFCurves<'py> {
+    type Item = FCurve<'py>;
+}

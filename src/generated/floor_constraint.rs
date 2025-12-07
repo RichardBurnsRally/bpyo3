@@ -84,3 +84,6 @@ impl<'py> FloorConstraint<'py> {
         self.bound().setattr("offset", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for FloorConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::Floor;
+}

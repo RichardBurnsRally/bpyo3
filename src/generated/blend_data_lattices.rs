@@ -97,3 +97,6 @@ impl<'py> BlendDataLattices<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataLattices<'py> {
+    type Item = Lattice<'py>;
+}

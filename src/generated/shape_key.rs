@@ -267,3 +267,6 @@ impl<'py> ShapeKey<'py> {
         Ok(result.extract()?)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ShapeKey<'py>> {
+    type Item = ShapeKey<'py>;
+}

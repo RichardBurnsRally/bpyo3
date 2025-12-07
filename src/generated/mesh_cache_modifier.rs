@@ -168,3 +168,6 @@ impl<'py> MeshCacheModifier<'py> {
         self.bound().setattr("eval_factor", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for MeshCacheModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::MeshCache;
+}

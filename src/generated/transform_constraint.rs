@@ -392,3 +392,6 @@ impl<'py> TransformConstraint<'py> {
         self.bound().setattr("mix_mode_scale", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for TransformConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::Transform;
+}

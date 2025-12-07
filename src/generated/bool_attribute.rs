@@ -53,3 +53,6 @@ impl<'py> BoolAttribute<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<AttributeTypeItems> for BoolAttribute<'py> {
+    const INTO_ITEMS: AttributeTypeItems = AttributeTypeItems::Boolean;
+}

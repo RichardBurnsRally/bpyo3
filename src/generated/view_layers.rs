@@ -86,3 +86,6 @@ impl<'py> ViewLayers<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ViewLayers<'py> {
+    type Item = ViewLayer<'py>;
+}

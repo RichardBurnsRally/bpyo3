@@ -97,3 +97,6 @@ impl<'py> BlendDataMetaBalls<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataMetaBalls<'py> {
+    type Item = MetaBall<'py>;
+}

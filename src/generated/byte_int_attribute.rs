@@ -53,3 +53,6 @@ impl<'py> ByteIntAttribute<'py> {
         x.extract()
     }
 }
+impl<'py> IntoItems<AttributeTypeItems> for ByteIntAttribute<'py> {
+    const INTO_ITEMS: AttributeTypeItems = AttributeTypeItems::Int8;
+}

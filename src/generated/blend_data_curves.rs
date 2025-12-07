@@ -103,3 +103,6 @@ impl<'py> BlendDataCurves<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataCurves<'py> {
+    type Item = SomeCurve<'py>;
+}

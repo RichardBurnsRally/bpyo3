@@ -98,3 +98,6 @@ impl<'py> TrackToConstraint<'py> {
         self.bound().setattr("use_target_z", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for TrackToConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::TrackTo;
+}

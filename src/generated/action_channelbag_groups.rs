@@ -72,3 +72,6 @@ impl<'py> ActionChannelbagGroups<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for ActionChannelbagGroups<'py> {
+    type Item = ActionGroup<'py>;
+}

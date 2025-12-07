@@ -161,3 +161,6 @@ impl<'py> MirrorModifier<'py> {
         self.bound().setattr("mirror_object", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for MirrorModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Mirror;
+}

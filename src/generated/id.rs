@@ -980,3 +980,6 @@ impl<'py> FromPyObject<'_, 'py> for SomeID<'py> {
         }
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ID<'py>> {
+    type Item = ID<'py>;
+}

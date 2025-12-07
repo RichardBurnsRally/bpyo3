@@ -158,3 +158,6 @@ impl<'py> ActionConstraint<'py> {
         self.bound().setattr("use_eval_time", v)
     }
 }
+impl<'py> IntoItems<ConstraintTypeItems> for ActionConstraint<'py> {
+    const INTO_ITEMS: ConstraintTypeItems = ConstraintTypeItems::Action;
+}

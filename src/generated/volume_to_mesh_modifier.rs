@@ -105,3 +105,6 @@ impl<'py> VolumeToMeshModifier<'py> {
         self.bound().setattr("voxel_amount", v)
     }
 }
+impl<'py> IntoItems<ObjectModifierTypeItems> for VolumeToMeshModifier<'py> {
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::VolumeToMesh;
+}

@@ -117,3 +117,6 @@ impl<'py> TransformOrientationSlot<'py> {
         self.bound().setattr("use", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, TransformOrientationSlot<'py>> {
+    type Item = TransformOrientationSlot<'py>;
+}

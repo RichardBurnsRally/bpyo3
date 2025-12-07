@@ -129,3 +129,6 @@ impl<'py> MotionPathVert<'py> {
         self.bound().setattr("select", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MotionPathVert<'py>> {
+    type Item = MotionPathVert<'py>;
+}

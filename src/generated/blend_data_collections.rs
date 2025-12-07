@@ -97,3 +97,6 @@ impl<'py> BlendDataCollections<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BlendDataCollections<'py> {
+    type Item = Collection<'py>;
+}

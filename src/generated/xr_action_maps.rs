@@ -48,3 +48,6 @@ impl<'py> IntoPyObject<'py> for XrActionMaps<'py> {
 }
 impl<'py> XrActionMaps<'py> {
 }
+impl<'py> IsBpyPropCollection<'py> for XrActionMaps<'py> {
+    type Item = XrActionMap<'py>;
+}

@@ -89,3 +89,6 @@ impl<'py> MetaBallElements<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for MetaBallElements<'py> {
+    type Item = MetaElement<'py>;
+}

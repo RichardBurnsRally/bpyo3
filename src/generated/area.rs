@@ -194,3 +194,6 @@ impl<'py> Area<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Area<'py>> {
+    type Item = Area<'py>;
+}

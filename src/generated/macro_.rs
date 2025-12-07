@@ -176,3 +176,6 @@ impl<'py> Macro<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Macro<'py>> {
+    type Item = Macro<'py>;
+}

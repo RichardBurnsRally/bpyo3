@@ -98,3 +98,6 @@ impl<'py> GeometryNodeFieldToGridItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for GeometryNodeFieldToGridItems<'py> {
+    type Item = GeometryNodeFieldToGridItem<'py>;
+}

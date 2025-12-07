@@ -391,3 +391,6 @@ impl<'py> FCurve<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, FCurve<'py>> {
+    type Item = FCurve<'py>;
+}

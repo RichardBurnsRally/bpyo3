@@ -617,3 +617,6 @@ impl<'py> MovieTrackingTrack<'py> {
         self.bound().setattr("offset", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MovieTrackingTrack<'py>> {
+    type Item = MovieTrackingTrack<'py>;
+}

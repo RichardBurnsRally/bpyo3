@@ -190,3 +190,6 @@ impl<'py> DepsgraphObjectInstance<'py> {
         x.extract()
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, DepsgraphObjectInstance<'py>> {
+    type Item = DepsgraphObjectInstance<'py>;
+}

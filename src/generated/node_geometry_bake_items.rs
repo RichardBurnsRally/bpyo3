@@ -98,3 +98,6 @@ impl<'py> NodeGeometryBakeItems<'py> {
         Ok(())
     }
 }
+impl<'py> IsBpyPropCollection<'py> for NodeGeometryBakeItems<'py> {
+    type Item = NodeGeometryBakeItem<'py>;
+}

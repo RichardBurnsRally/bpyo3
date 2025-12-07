@@ -94,3 +94,6 @@ impl<'py> RBRWorldWeatherPtr<'py> {
         self.bound().setattr("overcast_time_of_day", v)
     }
 }
+impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRWorldWeatherPtr<'py>> {
+    type Item = RBRWorldWeatherPtr<'py>;
+}
