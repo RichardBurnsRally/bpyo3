@@ -4,8 +4,10 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-pyo3 = { version = "0.27", features = ["abi3-py39"] }
-bytemuck = { version = "1.18", features = ["extern_crate_alloc"] }
+# abi3-py311: blender >= 4.2 ships python 3.11, and the stable-ABI buffer
+# protocol (used for zero-copy foreach) needs 3.11+.
+pyo3 = { version = "0.27", features = ["abi3-py311"] }
+bytemuck = "1.18"
 
 [dev-dependencies]
 libc = "0.2"

@@ -1,7 +1,7 @@
 use std::marker::PhantomData;
 
 use pyo3::prelude::*;
-use pyo3::types::{PyBytes, PyList};
+use pyo3::types::PyList;
 use pyo3::exceptions::{PyIndexError, PyRuntimeError, PyStopIteration};
 
 use crate::NodeSocket;
@@ -69,42 +69,98 @@ pub trait BpyPropCollectionTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()>;
 }
 
-/// Build an array.array matching blender's raw types for the fast
-/// (buffer protocol) foreach path: f32 -> 'f', i32 -> 'i', bool -> 'B'.
-fn foreach_buffer<'py>(py: Python<'py>, values: &TargetValues<'_>) -> PyResult<Bound<'py, PyAny>> {
-    let array_type = py.import("array")?.getattr("array")?;
-    match values {
-        TargetValues::F32(v) => {
-            array_type.call1(("f", PyBytes::new(py, bytemuck::cast_slice(v))))
-        }
-        TargetValues::I64(v) => {
-            let raw: Vec<i32> = v.iter().map(|&x| x as i32).collect();
-            array_type.call1(("i", PyBytes::new(py, bytemuck::cast_slice(&raw))))
-        }
-        TargetValues::Bool(v) => {
-            let raw: Vec<u8> = v.iter().map(|&b| b as u8).collect();
-            array_type.call1(("B", PyBytes::new(py, &raw)))
-        }
-    }
+/// Exposes a region of rust memory to python via the buffer protocol, so
+/// blender's foreach_get/foreach_set can memcpy directly into/out of our
+/// Vecs (zero copies on the python side).
+///
+/// Safety: the pointer must stay valid while python can see the object.
+/// Construct via `with_foreach_buffer`, which confines the object to one
+/// foreach call and invalidates it afterwards.
+#[pyclass(unsendable)]
+pub struct ForeachBuffer {
+    ptr: *mut u8,
+    len_bytes: usize,
+    itemsize: usize,
+    // NUL-terminated struct-format string matching blender's raw type
+    format: &'static [u8],
+    readonly: bool,
+    // item count, pointed to by Py_buffer::shape
+    shape: [pyo3::ffi::Py_ssize_t; 1],
 }
 
-fn foreach_read_buffer(
-    buf: &Bound<'_, PyAny>,
-    kind: &TargetValues<'_>,
-) -> PyResult<OwnedTargetValues> {
-    let bytes: Vec<u8> = buf.call_method0("tobytes")?.extract()?;
-    Ok(match kind {
-        TargetValues::F32(_) => OwnedTargetValues::F32(bytemuck::pod_collect_to_vec(&bytes)),
-        TargetValues::I64(_) => OwnedTargetValues::I64(
-            bytemuck::pod_collect_to_vec::<u8, i32>(&bytes)
-                .into_iter()
-                .map(|x| x as i64)
-                .collect(),
-        ),
-        TargetValues::Bool(_) => {
-            OwnedTargetValues::Bool(bytes.into_iter().map(|b| b != 0).collect())
+#[pymethods]
+impl ForeachBuffer {
+    unsafe fn __getbuffer__(
+        slf: Bound<'_, Self>,
+        view: *mut pyo3::ffi::Py_buffer,
+        flags: std::os::raw::c_int,
+    ) -> PyResult<()> {
+        let me = slf.borrow();
+        if me.ptr.is_null() {
+            return Err(PyRuntimeError::new_err("ForeachBuffer used after invalidation"));
         }
-    })
+        let readonly = if me.readonly { 1 } else { 0 };
+        let ret = unsafe {
+            pyo3::ffi::PyBuffer_FillInfo(
+                view,
+                slf.as_ptr(),
+                me.ptr as *mut std::os::raw::c_void,
+                me.len_bytes as pyo3::ffi::Py_ssize_t,
+                readonly,
+                flags,
+            )
+        };
+        if ret != 0 {
+            return Err(PyErr::fetch(slf.py()));
+        }
+        // FillInfo describes plain bytes; patch in the real item layout.
+        unsafe {
+            (*view).itemsize = me.itemsize as pyo3::ffi::Py_ssize_t;
+            if !(*view).format.is_null() {
+                (*view).format = me.format.as_ptr() as *mut std::os::raw::c_char;
+            }
+            if !(*view).shape.is_null() {
+                (*view).shape = me.shape.as_ptr() as *mut pyo3::ffi::Py_ssize_t;
+            }
+        }
+        Ok(())
+    }
+
+    unsafe fn __releasebuffer__(&self, _view: *mut pyo3::ffi::Py_buffer) {}
+}
+
+/// Run `f` with a buffer-protocol view (a memoryview re-exporting a
+/// ForeachBuffer; blender accepts memoryviews but not arbitrary buffer
+/// exporters) over the given memory, invalidating the exporter afterwards
+/// in case python kept a reference.
+///
+/// Safety contract: `ptr` must point to `len_items * itemsize` valid bytes
+/// for the duration of `f`, and must only be written through if
+/// `readonly` is false.
+pub fn with_foreach_buffer<'py, R>(
+    py: Python<'py>,
+    ptr: *mut u8,
+    len_items: usize,
+    itemsize: usize,
+    format: &'static [u8],
+    readonly: bool,
+    f: impl FnOnce(&Bound<'py, PyAny>) -> R,
+) -> PyResult<R> {
+    let buf = Bound::new(py, ForeachBuffer {
+        ptr,
+        len_bytes: len_items * itemsize,
+        itemsize,
+        format,
+        readonly,
+        shape: [len_items as pyo3::ffi::Py_ssize_t],
+    })?;
+    let view = py.import("builtins")?.getattr("memoryview")?.call1((&buf,))?;
+    let result = f(&view);
+    // Release the memoryview's hold on our memory, then poison the
+    // exporter so any retained reference fails loudly.
+    view.call_method0("release")?;
+    buf.borrow_mut().ptr = std::ptr::null_mut();
+    Ok(result)
 }
 
 /// Boxed fallback for props whose raw type is not f32/i32/bool (blender
@@ -160,12 +216,29 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let attr = target.attribute_name();
         let values = target.values();
-        // Fast path: buffer protocol, falling back to a boxed list for
-        // props whose raw type doesn't match the buffer's.
-        let buf = foreach_buffer(py, &values)?;
-        if self.bound().call_method1("foreach_set", (&attr, &buf)).is_ok() {
+        // Zero-copy fast path: blender reads straight out of our memory.
+        // i64 is staged through i32 (blender's raw int type); rust bools
+        // are single 0/1 bytes so they can be exposed directly as 'B'.
+        let call = |buf: &Bound<'py, PyAny>| {
+            self.bound().call_method1("foreach_set", (&attr, buf)).map(|_| ())
+        };
+        let result = match &values {
+            TargetValues::F32(v) => {
+                with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 4, b"f\0", true, call)?
+            }
+            TargetValues::I64(v) => {
+                let staging: Vec<i32> = v.iter().map(|&x| x as i32).collect();
+                with_foreach_buffer(py, staging.as_ptr() as *mut u8, staging.len(), 4, b"i\0", true, call)?
+            }
+            TargetValues::Bool(v) => {
+                with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 1, b"B\0", true, call)?
+            }
+        };
+        if result.is_ok() {
             return Ok(());
         }
+        // Fallback: boxed list for props whose raw type isn't f32/i32/bool
+        // (blender rejects buffers of mismatched item size).
         let list = foreach_list(py, &values)?;
         self.bound().call_method1("foreach_set", (&attr, &list)).map_err(|e| {
             PyRuntimeError::new_err(format!("BpyPropCollection::foreach_set {attr}: {e}"))
@@ -176,20 +249,36 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
     fn foreach_get(&self, target: &mut <Self::Item as HasBpyPropCollectionTargets>::GetTarget) -> PyResult<()> {
         let py = self.bound().py();
         let attr = target.attribute_name();
-        // Fast path: buffer protocol, falling back to a boxed list for
-        // props whose raw type doesn't match the buffer's.
-        let buf = foreach_buffer(py, &target.values())?;
-        let values = match self.bound().call_method1("foreach_get", (&attr, &buf)) {
-            Ok(_) => foreach_read_buffer(&buf, &target.values())?,
-            Err(_) => {
-                let list = foreach_list(py, &target.values())?;
-                self.bound().call_method1("foreach_get", (&attr, &list)).map_err(|e| {
-                    PyRuntimeError::new_err(format!("BpyPropCollection::foreach_get {attr}: {e}"))
-                })?;
-                foreach_read_list(&list, &target.values())?
+        // Zero-copy fast path: blender writes straight into rust memory.
+        let call = |buf: &Bound<'py, PyAny>| {
+            self.bound().call_method1("foreach_get", (&attr, buf)).is_ok()
+        };
+        let fast = match target.values() {
+            TargetValues::F32(v) => {
+                let mut staging = vec![0f32; v.len()];
+                let ok = with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"f\0", false, call)?;
+                ok.then(|| OwnedTargetValues::F32(staging))
+            }
+            TargetValues::I64(v) => {
+                let mut staging = vec![0i32; v.len()];
+                let ok = with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"i\0", false, call)?;
+                ok.then(|| OwnedTargetValues::I64(staging.iter().map(|&x| x as i64).collect()))
+            }
+            TargetValues::Bool(v) => {
+                let mut staging = vec![0u8; v.len()];
+                let ok = with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 1, b"B\0", false, call)?;
+                ok.then(|| OwnedTargetValues::Bool(staging.iter().map(|&x| x != 0).collect()))
             }
         };
-        target.set_values(values)
+        if let Some(values) = fast {
+            return target.set_values(values);
+        }
+        // Fallback: boxed list for props whose raw type isn't f32/i32/bool.
+        let list = foreach_list(py, &target.values())?;
+        self.bound().call_method1("foreach_get", (&attr, &list)).map_err(|e| {
+            PyRuntimeError::new_err(format!("BpyPropCollection::foreach_get {attr}: {e}"))
+        })?;
+        target.set_values(foreach_read_list(&list, &target.values())?)
     }
 }
 

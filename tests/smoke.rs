@@ -103,6 +103,28 @@ fn run(py: Python<'_>) -> PyResult<()> {
     };
     assert!(coords.iter().all(|co| co[2].abs() == 2.0));
 
+    // The zero-copy buffer: verify the Py_buffer metadata python sees, and
+    // that blender accepts it directly (no fallback path involved here).
+    let sample = vec![1.0f32, 2.0, 3.0];
+    with_foreach_buffer(py, sample.as_ptr() as *mut u8, 3, 4, b"f\0", true, |mv| -> PyResult<()> {
+        assert_eq!(mv.getattr("format")?.extract::<String>()?, "f");
+        assert_eq!(mv.getattr("itemsize")?.extract::<usize>()?, 4);
+        assert_eq!(mv.len()?, 3);
+        assert_eq!(mv.get_item(1)?.extract::<f32>()?, 2.0);
+        Ok(())
+    })??;
+    let mut staging = vec![0f32; n * 3];
+    with_foreach_buffer(
+        py,
+        staging.as_mut_ptr() as *mut u8,
+        staging.len(),
+        4,
+        b"f\0",
+        false,
+        |buf| vertices.bound().call_method1("foreach_get", ("co", buf)).map(|_| ()),
+    )??;
+    assert!(staging.iter().all(|v| v.abs() == 1.0 || v.abs() == 2.0));
+
     // foreach on int (i32 buffer) and bool (u8 buffer) targets.
     let mut target = GetMeshVertexTarget::Index(vec![0; n]);
     vertices.foreach_get(&mut target)?;
