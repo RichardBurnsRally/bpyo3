@@ -29,16 +29,18 @@ impl BpyPropCollectionTarget for GetShort2AttributeValueTarget {
             Self::Value(_) => "value".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Value(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
+            Self::Value(v) => TargetValues::I64(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetShort2AttributeValueTarget::Value: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }
@@ -50,16 +52,18 @@ impl BpyPropCollectionTarget for SetShort2AttributeValueTarget {
             Self::Value(_) => "value".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Value(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
+            Self::Value(v) => TargetValues::I64(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetShort2AttributeValueTarget::Value: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }

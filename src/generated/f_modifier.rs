@@ -58,65 +58,98 @@ impl BpyPropCollectionTarget for GetFModifierTarget {
             Self::Influence(_) => "influence".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::IsValid(v) => PyList::new(py, v),
-            Self::Active(v) => PyList::new(py, v),
-            Self::UseRestrictedRange(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::BlendIn(v) => PyList::new(py, v),
-            Self::BlendOut(v) => PyList::new(py, v),
-            Self::UseInfluence(v) => PyList::new(py, v),
-            Self::Influence(v) => PyList::new(py, v),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRestrictedRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::BlendIn(v) => TargetValues::F32(v.as_slice()),
+            Self::BlendOut(v) => TargetValues::F32(v.as_slice()),
+            Self::UseInfluence(v) => TargetValues::Bool(v.as_slice()),
+            Self::Influence(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsValid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::IsValid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRestrictedRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::UseRestrictedRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendIn(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::BlendIn: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendOut(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::BlendOut: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInfluence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::UseInfluence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Influence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierTarget::Influence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -137,60 +170,90 @@ impl BpyPropCollectionTarget for SetFModifierTarget {
             Self::Influence(_) => "influence".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::Active(v) => PyList::new(py, v),
-            Self::UseRestrictedRange(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::BlendIn(v) => PyList::new(py, v),
-            Self::BlendOut(v) => PyList::new(py, v),
-            Self::UseInfluence(v) => PyList::new(py, v),
-            Self::Influence(v) => PyList::new(py, v),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRestrictedRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::BlendIn(v) => TargetValues::F32(v.as_slice()),
+            Self::BlendOut(v) => TargetValues::F32(v.as_slice()),
+            Self::UseInfluence(v) => TargetValues::Bool(v.as_slice()),
+            Self::Influence(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRestrictedRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::UseRestrictedRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendIn(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::BlendIn: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendOut(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::BlendOut: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInfluence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::UseInfluence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Influence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierTarget::Influence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

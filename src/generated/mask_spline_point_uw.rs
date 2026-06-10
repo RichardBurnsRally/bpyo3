@@ -35,25 +35,34 @@ impl BpyPropCollectionTarget for GetMaskSplinePointUWTarget {
             Self::Select(_) => "select".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::U(v) => PyList::new(py, v),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
+            Self::U(v) => TargetValues::F32(v.as_slice()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::U(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskSplinePointUWTarget::U: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskSplinePointUWTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskSplinePointUWTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -67,25 +76,34 @@ impl BpyPropCollectionTarget for SetMaskSplinePointUWTarget {
             Self::Select(_) => "select".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::U(v) => PyList::new(py, v),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
+            Self::U(v) => TargetValues::F32(v.as_slice()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::U(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskSplinePointUWTarget::U: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskSplinePointUWTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskSplinePointUWTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

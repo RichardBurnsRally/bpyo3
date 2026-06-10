@@ -252,425 +252,626 @@ impl BpyPropCollectionTarget for GetObjectTarget {
             Self::ActiveSelectionSet(_) => "active_selection_set".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::BoundBox(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ParentVertices(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::UseParentFinalIndices(v) => PyList::new(py, v),
-            Self::UseCameraLockParent(v) => PyList::new(py, v),
-            Self::ActiveMaterialIndex(v) => PyList::new(py, v),
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationQuaternion(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationAxisAngle(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationEuler(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Scale(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Dimensions(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DeltaLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DeltaRotationEuler(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DeltaRotationQuaternion(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DeltaScale(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::LockLocation(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LockRotation(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LockRotationW(v) => PyList::new(py, v),
-            Self::LockRotations4D(v) => PyList::new(py, v),
-            Self::LockScale(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::MatrixWorld(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixLocal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixBasis(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixParentInverse(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::EmptyDisplaySize(v) => PyList::new(py, v),
-            Self::EmptyImageOffset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ShowEmptyImagePerspective(v) => PyList::new(py, v),
-            Self::ShowEmptyImageOrthographic(v) => PyList::new(py, v),
-            Self::ShowEmptyImageOnlyAxisAligned(v) => PyList::new(py, v),
-            Self::UseEmptyImageAlpha(v) => PyList::new(py, v),
-            Self::AddRestPositionAttribute(v) => PyList::new(py, v),
-            Self::PassIndex(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseSimulationCache(v) => PyList::new(py, v),
-            Self::HideViewport(v) => PyList::new(py, v),
-            Self::HideSelect(v) => PyList::new(py, v),
-            Self::HideRender(v) => PyList::new(py, v),
-            Self::HideProbeVolume(v) => PyList::new(py, v),
-            Self::HideProbeSphere(v) => PyList::new(py, v),
-            Self::HideProbePlane(v) => PyList::new(py, v),
-            Self::HideSurfacePick(v) => PyList::new(py, v),
-            Self::ShowInstancerForRender(v) => PyList::new(py, v),
-            Self::ShowInstancerForViewport(v) => PyList::new(py, v),
-            Self::VisibleCamera(v) => PyList::new(py, v),
-            Self::VisibleDiffuse(v) => PyList::new(py, v),
-            Self::VisibleGlossy(v) => PyList::new(py, v),
-            Self::VisibleTransmission(v) => PyList::new(py, v),
-            Self::VisibleVolumeScatter(v) => PyList::new(py, v),
-            Self::VisibleShadow(v) => PyList::new(py, v),
-            Self::IsHoldout(v) => PyList::new(py, v),
-            Self::IsShadowCatcher(v) => PyList::new(py, v),
-            Self::UseInstanceVerticesRotation(v) => PyList::new(py, v),
-            Self::UseInstanceFacesScale(v) => PyList::new(py, v),
-            Self::InstanceFacesScale(v) => PyList::new(py, v),
-            Self::IsInstancer(v) => PyList::new(py, v),
-            Self::ShowBounds(v) => PyList::new(py, v),
-            Self::ShowName(v) => PyList::new(py, v),
-            Self::ShowAxis(v) => PyList::new(py, v),
-            Self::ShowTextureSpace(v) => PyList::new(py, v),
-            Self::ShowWire(v) => PyList::new(py, v),
-            Self::ShowAllEdges(v) => PyList::new(py, v),
-            Self::UseGreasePencilLights(v) => PyList::new(py, v),
-            Self::ShowTransparent(v) => PyList::new(py, v),
-            Self::ShowInFront(v) => PyList::new(py, v),
-            Self::ShowOnlyShapeKey(v) => PyList::new(py, v),
-            Self::UseShapeKeyEditMode(v) => PyList::new(py, v),
-            Self::ActiveShapeKeyIndex(v) => PyList::new(py, v),
-            Self::UseDynamicTopologySculpting(v) => PyList::new(py, v),
-            Self::IsFromInstancer(v) => PyList::new(py, v),
-            Self::IsFromSet(v) => PyList::new(py, v),
-            Self::UseMeshMirrorX(v) => PyList::new(py, v),
-            Self::UseMeshMirrorY(v) => PyList::new(py, v),
-            Self::UseMeshMirrorZ(v) => PyList::new(py, v),
-            Self::ShadowTerminatorNormalOffset(v) => PyList::new(py, v),
-            Self::ShadowTerminatorGeometryOffset(v) => PyList::new(py, v),
-            Self::ShadowTerminatorShadingOffset(v) => PyList::new(py, v),
-            Self::ActiveSelectionSet(v) => PyList::new(py, v),
+            Self::BoundBox(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::ParentVertices(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::UseParentFinalIndices(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCameraLockParent(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveMaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationAxisAngle(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationEuler(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Dimensions(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DeltaLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DeltaRotationEuler(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DeltaRotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DeltaScale(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::LockLocation(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LockRotation(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LockRotationW(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockRotations4D(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockScale(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::MatrixWorld(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixLocal(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixBasis(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixParentInverse(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::EmptyDisplaySize(v) => TargetValues::F32(v.as_slice()),
+            Self::EmptyImageOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ShowEmptyImagePerspective(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowEmptyImageOrthographic(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowEmptyImageOnlyAxisAligned(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEmptyImageAlpha(v) => TargetValues::Bool(v.as_slice()),
+            Self::AddRestPositionAttribute(v) => TargetValues::Bool(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseSimulationCache(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideProbeVolume(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideProbeSphere(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideProbePlane(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideSurfacePick(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInstancerForRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInstancerForViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleCamera(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleDiffuse(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleGlossy(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleTransmission(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleVolumeScatter(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsHoldout(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsShadowCatcher(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInstanceVerticesRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInstanceFacesScale(v) => TargetValues::Bool(v.as_slice()),
+            Self::InstanceFacesScale(v) => TargetValues::F32(v.as_slice()),
+            Self::IsInstancer(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowBounds(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowName(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowAxis(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowTextureSpace(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowWire(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowAllEdges(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGreasePencilLights(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowTransparent(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInFront(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowOnlyShapeKey(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseShapeKeyEditMode(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveShapeKeyIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseDynamicTopologySculpting(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsFromInstancer(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsFromSet(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMeshMirrorX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMeshMirrorY(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMeshMirrorZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShadowTerminatorNormalOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::ShadowTerminatorGeometryOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::ShadowTerminatorShadingOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::ActiveSelectionSet(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::BoundBox(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::BoundBox: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().array_chunks::<8>().collect();
                 Ok(())
             },
             Self::ParentVertices(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ParentVertices: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseParentFinalIndices(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseParentFinalIndices: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCameraLockParent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseCameraLockParent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveMaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ActiveMaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::RotationQuaternion(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::RotationQuaternion: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::RotationAxisAngle(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::RotationAxisAngle: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::RotationEuler(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::RotationEuler: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Scale(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::Scale: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Dimensions(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::Dimensions: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::DeltaLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::DeltaLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::DeltaRotationEuler(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::DeltaRotationEuler: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::DeltaRotationQuaternion(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::DeltaRotationQuaternion: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::DeltaScale(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::DeltaScale: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockLocation(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::LockLocation: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockRotation(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::LockRotation: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockRotationW(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::LockRotationW: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockRotations4D(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::LockRotations4D: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockScale(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::LockScale: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::MatrixWorld(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::MatrixWorld: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixLocal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::MatrixLocal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixBasis(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::MatrixBasis: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixParentInverse(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::MatrixParentInverse: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::EmptyDisplaySize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::EmptyDisplaySize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EmptyImageOffset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::EmptyImageOffset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::ShowEmptyImagePerspective(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowEmptyImagePerspective: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowEmptyImageOrthographic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowEmptyImageOrthographic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowEmptyImageOnlyAxisAligned(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowEmptyImageOnlyAxisAligned: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEmptyImageAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseEmptyImageAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AddRestPositionAttribute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::AddRestPositionAttribute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::PassIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::UseSimulationCache(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseSimulationCache: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::HideViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSelect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::HideSelect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::HideRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideProbeVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::HideProbeVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideProbeSphere(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::HideProbeSphere: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideProbePlane(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::HideProbePlane: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSurfacePick(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::HideSurfacePick: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInstancerForRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowInstancerForRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInstancerForViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowInstancerForViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleCamera(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::VisibleCamera: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleDiffuse(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::VisibleDiffuse: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleGlossy(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::VisibleGlossy: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleTransmission(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::VisibleTransmission: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleVolumeScatter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::VisibleVolumeScatter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::VisibleShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsHoldout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::IsHoldout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsShadowCatcher(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::IsShadowCatcher: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInstanceVerticesRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseInstanceVerticesRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInstanceFacesScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseInstanceFacesScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InstanceFacesScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::InstanceFacesScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsInstancer(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::IsInstancer: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBounds(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowBounds: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowName(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowName: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowAxis(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowAxis: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowTextureSpace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowTextureSpace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowWire(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowWire: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowAllEdges(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowAllEdges: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGreasePencilLights(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseGreasePencilLights: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowTransparent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowTransparent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInFront(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowInFront: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowOnlyShapeKey(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShowOnlyShapeKey: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseShapeKeyEditMode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseShapeKeyEditMode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveShapeKeyIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ActiveShapeKeyIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDynamicTopologySculpting(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseDynamicTopologySculpting: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsFromInstancer(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::IsFromInstancer: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsFromSet(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::IsFromSet: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMeshMirrorX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseMeshMirrorX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMeshMirrorY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseMeshMirrorY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMeshMirrorZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::UseMeshMirrorZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShadowTerminatorNormalOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShadowTerminatorNormalOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShadowTerminatorGeometryOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShadowTerminatorGeometryOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShadowTerminatorShadingOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ShadowTerminatorShadingOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveSelectionSet(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ActiveSelectionSet: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -753,399 +954,586 @@ impl BpyPropCollectionTarget for SetObjectTarget {
             Self::ActiveSelectionSet(_) => "active_selection_set".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ParentVertices(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::UseParentFinalIndices(v) => PyList::new(py, v),
-            Self::UseCameraLockParent(v) => PyList::new(py, v),
-            Self::ActiveMaterialIndex(v) => PyList::new(py, v),
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationQuaternion(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationAxisAngle(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationEuler(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Scale(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Dimensions(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DeltaLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DeltaRotationEuler(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DeltaRotationQuaternion(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DeltaScale(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::LockLocation(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LockRotation(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LockRotationW(v) => PyList::new(py, v),
-            Self::LockRotations4D(v) => PyList::new(py, v),
-            Self::LockScale(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::MatrixWorld(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixLocal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixBasis(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixParentInverse(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::EmptyDisplaySize(v) => PyList::new(py, v),
-            Self::EmptyImageOffset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ShowEmptyImagePerspective(v) => PyList::new(py, v),
-            Self::ShowEmptyImageOrthographic(v) => PyList::new(py, v),
-            Self::ShowEmptyImageOnlyAxisAligned(v) => PyList::new(py, v),
-            Self::UseEmptyImageAlpha(v) => PyList::new(py, v),
-            Self::AddRestPositionAttribute(v) => PyList::new(py, v),
-            Self::PassIndex(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseSimulationCache(v) => PyList::new(py, v),
-            Self::HideViewport(v) => PyList::new(py, v),
-            Self::HideSelect(v) => PyList::new(py, v),
-            Self::HideRender(v) => PyList::new(py, v),
-            Self::HideProbeVolume(v) => PyList::new(py, v),
-            Self::HideProbeSphere(v) => PyList::new(py, v),
-            Self::HideProbePlane(v) => PyList::new(py, v),
-            Self::HideSurfacePick(v) => PyList::new(py, v),
-            Self::ShowInstancerForRender(v) => PyList::new(py, v),
-            Self::ShowInstancerForViewport(v) => PyList::new(py, v),
-            Self::VisibleCamera(v) => PyList::new(py, v),
-            Self::VisibleDiffuse(v) => PyList::new(py, v),
-            Self::VisibleGlossy(v) => PyList::new(py, v),
-            Self::VisibleTransmission(v) => PyList::new(py, v),
-            Self::VisibleVolumeScatter(v) => PyList::new(py, v),
-            Self::VisibleShadow(v) => PyList::new(py, v),
-            Self::IsHoldout(v) => PyList::new(py, v),
-            Self::IsShadowCatcher(v) => PyList::new(py, v),
-            Self::UseInstanceVerticesRotation(v) => PyList::new(py, v),
-            Self::UseInstanceFacesScale(v) => PyList::new(py, v),
-            Self::InstanceFacesScale(v) => PyList::new(py, v),
-            Self::ShowBounds(v) => PyList::new(py, v),
-            Self::ShowName(v) => PyList::new(py, v),
-            Self::ShowAxis(v) => PyList::new(py, v),
-            Self::ShowTextureSpace(v) => PyList::new(py, v),
-            Self::ShowWire(v) => PyList::new(py, v),
-            Self::ShowAllEdges(v) => PyList::new(py, v),
-            Self::UseGreasePencilLights(v) => PyList::new(py, v),
-            Self::ShowTransparent(v) => PyList::new(py, v),
-            Self::ShowInFront(v) => PyList::new(py, v),
-            Self::ShowOnlyShapeKey(v) => PyList::new(py, v),
-            Self::UseShapeKeyEditMode(v) => PyList::new(py, v),
-            Self::ActiveShapeKeyIndex(v) => PyList::new(py, v),
-            Self::UseMeshMirrorX(v) => PyList::new(py, v),
-            Self::UseMeshMirrorY(v) => PyList::new(py, v),
-            Self::UseMeshMirrorZ(v) => PyList::new(py, v),
-            Self::ShadowTerminatorNormalOffset(v) => PyList::new(py, v),
-            Self::ShadowTerminatorGeometryOffset(v) => PyList::new(py, v),
-            Self::ShadowTerminatorShadingOffset(v) => PyList::new(py, v),
-            Self::ActiveSelectionSet(v) => PyList::new(py, v),
+            Self::ParentVertices(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::UseParentFinalIndices(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCameraLockParent(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveMaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationAxisAngle(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationEuler(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Dimensions(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DeltaLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DeltaRotationEuler(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DeltaRotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DeltaScale(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::LockLocation(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LockRotation(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LockRotationW(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockRotations4D(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockScale(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::MatrixWorld(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixLocal(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixBasis(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixParentInverse(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::EmptyDisplaySize(v) => TargetValues::F32(v.as_slice()),
+            Self::EmptyImageOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ShowEmptyImagePerspective(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowEmptyImageOrthographic(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowEmptyImageOnlyAxisAligned(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEmptyImageAlpha(v) => TargetValues::Bool(v.as_slice()),
+            Self::AddRestPositionAttribute(v) => TargetValues::Bool(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseSimulationCache(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideProbeVolume(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideProbeSphere(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideProbePlane(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideSurfacePick(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInstancerForRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInstancerForViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleCamera(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleDiffuse(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleGlossy(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleTransmission(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleVolumeScatter(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsHoldout(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsShadowCatcher(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInstanceVerticesRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInstanceFacesScale(v) => TargetValues::Bool(v.as_slice()),
+            Self::InstanceFacesScale(v) => TargetValues::F32(v.as_slice()),
+            Self::ShowBounds(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowName(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowAxis(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowTextureSpace(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowWire(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowAllEdges(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGreasePencilLights(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowTransparent(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInFront(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowOnlyShapeKey(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseShapeKeyEditMode(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveShapeKeyIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseMeshMirrorX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMeshMirrorY(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMeshMirrorZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShadowTerminatorNormalOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::ShadowTerminatorGeometryOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::ShadowTerminatorShadingOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::ActiveSelectionSet(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ParentVertices(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ParentVertices: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseParentFinalIndices(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseParentFinalIndices: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCameraLockParent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseCameraLockParent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveMaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ActiveMaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::RotationQuaternion(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::RotationQuaternion: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::RotationAxisAngle(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::RotationAxisAngle: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::RotationEuler(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::RotationEuler: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Scale(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::Scale: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Dimensions(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::Dimensions: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::DeltaLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::DeltaLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::DeltaRotationEuler(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::DeltaRotationEuler: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::DeltaRotationQuaternion(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::DeltaRotationQuaternion: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::DeltaScale(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::DeltaScale: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockLocation(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::LockLocation: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockRotation(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::LockRotation: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockRotationW(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::LockRotationW: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockRotations4D(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::LockRotations4D: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockScale(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::LockScale: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::MatrixWorld(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::MatrixWorld: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixLocal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::MatrixLocal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixBasis(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::MatrixBasis: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixParentInverse(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::MatrixParentInverse: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::EmptyDisplaySize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::EmptyDisplaySize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EmptyImageOffset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::EmptyImageOffset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::ShowEmptyImagePerspective(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowEmptyImagePerspective: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowEmptyImageOrthographic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowEmptyImageOrthographic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowEmptyImageOnlyAxisAligned(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowEmptyImageOnlyAxisAligned: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEmptyImageAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseEmptyImageAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AddRestPositionAttribute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::AddRestPositionAttribute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::PassIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::UseSimulationCache(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseSimulationCache: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::HideViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSelect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::HideSelect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::HideRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideProbeVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::HideProbeVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideProbeSphere(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::HideProbeSphere: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideProbePlane(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::HideProbePlane: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSurfacePick(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::HideSurfacePick: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInstancerForRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowInstancerForRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInstancerForViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowInstancerForViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleCamera(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::VisibleCamera: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleDiffuse(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::VisibleDiffuse: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleGlossy(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::VisibleGlossy: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleTransmission(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::VisibleTransmission: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleVolumeScatter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::VisibleVolumeScatter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibleShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::VisibleShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsHoldout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::IsHoldout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsShadowCatcher(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::IsShadowCatcher: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInstanceVerticesRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseInstanceVerticesRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInstanceFacesScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseInstanceFacesScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InstanceFacesScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::InstanceFacesScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBounds(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowBounds: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowName(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowName: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowAxis(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowAxis: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowTextureSpace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowTextureSpace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowWire(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowWire: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowAllEdges(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowAllEdges: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGreasePencilLights(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseGreasePencilLights: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowTransparent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowTransparent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInFront(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowInFront: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowOnlyShapeKey(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShowOnlyShapeKey: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseShapeKeyEditMode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseShapeKeyEditMode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveShapeKeyIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ActiveShapeKeyIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMeshMirrorX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseMeshMirrorX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMeshMirrorY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseMeshMirrorY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMeshMirrorZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::UseMeshMirrorZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShadowTerminatorNormalOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShadowTerminatorNormalOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShadowTerminatorGeometryOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShadowTerminatorGeometryOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShadowTerminatorShadingOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ShadowTerminatorShadingOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveSelectionSet(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ActiveSelectionSet: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

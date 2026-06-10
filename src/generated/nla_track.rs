@@ -42,40 +42,58 @@ impl BpyPropCollectionTarget for GetNlaTrackTarget {
             Self::Lock(_) => "lock".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsOverrideData(v) => PyList::new(py, v),
-            Self::Active(v) => PyList::new(py, v),
-            Self::IsSolo(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::Lock(v) => PyList::new(py, v),
+            Self::IsOverrideData(v) => TargetValues::Bool(v.as_slice()),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsSolo(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsOverrideData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaTrackTarget::IsOverrideData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaTrackTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsSolo(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaTrackTarget::IsSolo: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaTrackTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaTrackTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaTrackTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -90,30 +108,42 @@ impl BpyPropCollectionTarget for SetNlaTrackTarget {
             Self::Lock(_) => "lock".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsSolo(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::Lock(v) => PyList::new(py, v),
+            Self::IsSolo(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsSolo(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaTrackTarget::IsSolo: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaTrackTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaTrackTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaTrackTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

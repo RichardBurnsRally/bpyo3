@@ -34,31 +34,42 @@ impl BpyPropCollectionTarget for GetStudioLightTarget {
             Self::LightAmbient(_) => "light_ambient".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Index(v) => PyList::new(py, v),
-            Self::IsUserDefined(v) => PyList::new(py, v),
-            Self::HasSpecularHighlightPass(v) => PyList::new(py, v),
-            Self::LightAmbient(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::IsUserDefined(v) => TargetValues::Bool(v.as_slice()),
+            Self::HasSpecularHighlightPass(v) => TargetValues::Bool(v.as_slice()),
+            Self::LightAmbient(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetStudioLightTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsUserDefined(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStudioLightTarget::IsUserDefined: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HasSpecularHighlightPass(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStudioLightTarget::HasSpecularHighlightPass: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LightAmbient(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetStudioLightTarget::LightAmbient: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }
@@ -68,10 +79,10 @@ impl BpyPropCollectionTarget for SetStudioLightTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
 }

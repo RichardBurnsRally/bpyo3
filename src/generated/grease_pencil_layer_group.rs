@@ -29,15 +29,18 @@ impl BpyPropCollectionTarget for GetGreasePencilLayerGroupTarget {
             Self::IsExpanded(_) => "is_expanded".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsExpanded(v) => PyList::new(py, v),
+            Self::IsExpanded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerGroupTarget::IsExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -49,15 +52,18 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerGroupTarget {
             Self::IsExpanded(_) => "is_expanded".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsExpanded(v) => PyList::new(py, v),
+            Self::IsExpanded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerGroupTarget::IsExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

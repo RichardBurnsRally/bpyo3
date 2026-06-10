@@ -433,691 +433,1098 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
             Self::RadiusScale(_) => "radius_scale".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => PyList::new(py, v),
-            Self::IsFluid(v) => PyList::new(py, v),
-            Self::UseReactStartEnd(v) => PyList::new(py, v),
-            Self::UseReactMultiple(v) => PyList::new(py, v),
-            Self::UseRegrowHair(v) => PyList::new(py, v),
-            Self::ShowUnborn(v) => PyList::new(py, v),
-            Self::UseDead(v) => PyList::new(py, v),
-            Self::UseEmitRandom(v) => PyList::new(py, v),
-            Self::UseEvenDistribution(v) => PyList::new(py, v),
-            Self::UseDieOnCollision(v) => PyList::new(py, v),
-            Self::UseSizeDeflect(v) => PyList::new(py, v),
-            Self::UseRotations(v) => PyList::new(py, v),
-            Self::UseDynamicRotation(v) => PyList::new(py, v),
-            Self::UseMultiplySizeMass(v) => PyList::new(py, v),
-            Self::UseAdvancedHair(v) => PyList::new(py, v),
-            Self::LockBoidsToSurface(v) => PyList::new(py, v),
-            Self::UseHairBspline(v) => PyList::new(py, v),
-            Self::InvertGrid(v) => PyList::new(py, v),
-            Self::HexagonalGrid(v) => PyList::new(py, v),
-            Self::ApplyEffectorToChildren(v) => PyList::new(py, v),
-            Self::CreateLongHairChildren(v) => PyList::new(py, v),
-            Self::ApplyGuideToChildren(v) => PyList::new(py, v),
-            Self::UseSelfEffect(v) => PyList::new(py, v),
-            Self::ShowGuideHairs(v) => PyList::new(py, v),
-            Self::ShowHairGrid(v) => PyList::new(py, v),
-            Self::ShowVelocity(v) => PyList::new(py, v),
-            Self::ShowSize(v) => PyList::new(py, v),
-            Self::ShowHealth(v) => PyList::new(py, v),
-            Self::UseAbsolutePathTime(v) => PyList::new(py, v),
-            Self::UseParentParticles(v) => PyList::new(py, v),
-            Self::ShowNumber(v) => PyList::new(py, v),
-            Self::UseCollectionPickRandom(v) => PyList::new(py, v),
-            Self::UseCollectionCount(v) => PyList::new(py, v),
-            Self::UseGlobalInstance(v) => PyList::new(py, v),
-            Self::UseRotationInstance(v) => PyList::new(py, v),
-            Self::UseScaleInstance(v) => PyList::new(py, v),
-            Self::UseRenderAdaptive(v) => PyList::new(py, v),
-            Self::UseVelocityLength(v) => PyList::new(py, v),
-            Self::UseWholeCollection(v) => PyList::new(py, v),
-            Self::UseStrandPrimitive(v) => PyList::new(py, v),
-            Self::DisplaySize(v) => PyList::new(py, v),
-            Self::DisplayStep(v) => PyList::new(py, v),
-            Self::RenderStep(v) => PyList::new(py, v),
-            Self::HairStep(v) => PyList::new(py, v),
-            Self::BendingRandom(v) => PyList::new(py, v),
-            Self::KeysStep(v) => PyList::new(py, v),
-            Self::AdaptiveAngle(v) => PyList::new(py, v),
-            Self::AdaptivePixel(v) => PyList::new(py, v),
-            Self::DisplayPercentage(v) => PyList::new(py, v),
-            Self::Material(v) => PyList::new(py, v),
-            Self::ColorMaximum(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::Lifetime(v) => PyList::new(py, v),
-            Self::LifetimeRandom(v) => PyList::new(py, v),
-            Self::TimeTweak(v) => PyList::new(py, v),
-            Self::Timestep(v) => PyList::new(py, v),
-            Self::UseAdaptiveSubframes(v) => PyList::new(py, v),
-            Self::Subframes(v) => PyList::new(py, v),
-            Self::CourantTarget(v) => PyList::new(py, v),
-            Self::JitterFactor(v) => PyList::new(py, v),
-            Self::EffectHair(v) => PyList::new(py, v),
-            Self::Count(v) => PyList::new(py, v),
-            Self::Userjit(v) => PyList::new(py, v),
-            Self::GridResolution(v) => PyList::new(py, v),
-            Self::GridRandom(v) => PyList::new(py, v),
-            Self::EffectorAmount(v) => PyList::new(py, v),
-            Self::NormalFactor(v) => PyList::new(py, v),
-            Self::ObjectFactor(v) => PyList::new(py, v),
-            Self::FactorRandom(v) => PyList::new(py, v),
-            Self::ParticleFactor(v) => PyList::new(py, v),
-            Self::TangentFactor(v) => PyList::new(py, v),
-            Self::TangentPhase(v) => PyList::new(py, v),
-            Self::ReactorFactor(v) => PyList::new(py, v),
-            Self::ObjectAlignFactor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AngularVelocityFactor(v) => PyList::new(py, v),
-            Self::PhaseFactor(v) => PyList::new(py, v),
-            Self::RotationFactorRandom(v) => PyList::new(py, v),
-            Self::PhaseFactorRandom(v) => PyList::new(py, v),
-            Self::HairLength(v) => PyList::new(py, v),
-            Self::Mass(v) => PyList::new(py, v),
-            Self::ParticleSize(v) => PyList::new(py, v),
-            Self::SizeRandom(v) => PyList::new(py, v),
-            Self::DragFactor(v) => PyList::new(py, v),
-            Self::BrownianFactor(v) => PyList::new(py, v),
-            Self::Damping(v) => PyList::new(py, v),
-            Self::LengthRandom(v) => PyList::new(py, v),
-            Self::ChildPercent(v) => PyList::new(py, v),
-            Self::RenderedChildCount(v) => PyList::new(py, v),
-            Self::VirtualParents(v) => PyList::new(py, v),
-            Self::ChildSize(v) => PyList::new(py, v),
-            Self::ChildSizeRandom(v) => PyList::new(py, v),
-            Self::ChildRadius(v) => PyList::new(py, v),
-            Self::ChildRoundness(v) => PyList::new(py, v),
-            Self::ClumpFactor(v) => PyList::new(py, v),
-            Self::ClumpShape(v) => PyList::new(py, v),
-            Self::UseClumpCurve(v) => PyList::new(py, v),
-            Self::UseClumpNoise(v) => PyList::new(py, v),
-            Self::ClumpNoiseSize(v) => PyList::new(py, v),
-            Self::KinkAmplitude(v) => PyList::new(py, v),
-            Self::KinkAmplitudeClump(v) => PyList::new(py, v),
-            Self::KinkAmplitudeRandom(v) => PyList::new(py, v),
-            Self::KinkFrequency(v) => PyList::new(py, v),
-            Self::KinkShape(v) => PyList::new(py, v),
-            Self::KinkFlat(v) => PyList::new(py, v),
-            Self::KinkExtraSteps(v) => PyList::new(py, v),
-            Self::KinkAxisRandom(v) => PyList::new(py, v),
-            Self::Roughness1(v) => PyList::new(py, v),
-            Self::Roughness1Size(v) => PyList::new(py, v),
-            Self::Roughness2(v) => PyList::new(py, v),
-            Self::Roughness2Size(v) => PyList::new(py, v),
-            Self::Roughness2Threshold(v) => PyList::new(py, v),
-            Self::RoughnessEndpoint(v) => PyList::new(py, v),
-            Self::RoughnessEndShape(v) => PyList::new(py, v),
-            Self::UseRoughnessCurve(v) => PyList::new(py, v),
-            Self::ChildLength(v) => PyList::new(py, v),
-            Self::ChildLengthThreshold(v) => PyList::new(py, v),
-            Self::ChildPartingFactor(v) => PyList::new(py, v),
-            Self::ChildPartingMin(v) => PyList::new(py, v),
-            Self::ChildPartingMax(v) => PyList::new(py, v),
-            Self::BranchThreshold(v) => PyList::new(py, v),
-            Self::LineLengthTail(v) => PyList::new(py, v),
-            Self::LineLengthHead(v) => PyList::new(py, v),
-            Self::PathStart(v) => PyList::new(py, v),
-            Self::PathEnd(v) => PyList::new(py, v),
-            Self::TrailCount(v) => PyList::new(py, v),
-            Self::KeyedLoops(v) => PyList::new(py, v),
-            Self::UseModifierStack(v) => PyList::new(py, v),
-            Self::ActiveInstanceweightIndex(v) => PyList::new(py, v),
-            Self::Twist(v) => PyList::new(py, v),
-            Self::UseTwistCurve(v) => PyList::new(py, v),
-            Self::UseCloseTip(v) => PyList::new(py, v),
-            Self::Shape(v) => PyList::new(py, v),
-            Self::RootRadius(v) => PyList::new(py, v),
-            Self::TipRadius(v) => PyList::new(py, v),
-            Self::RadiusScale(v) => PyList::new(py, v),
+            Self::ActiveTextureIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::IsFluid(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseReactStartEnd(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseReactMultiple(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRegrowHair(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowUnborn(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDead(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEmitRandom(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEvenDistribution(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDieOnCollision(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSizeDeflect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRotations(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDynamicRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMultiplySizeMass(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAdvancedHair(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockBoidsToSurface(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseHairBspline(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertGrid(v) => TargetValues::Bool(v.as_slice()),
+            Self::HexagonalGrid(v) => TargetValues::Bool(v.as_slice()),
+            Self::ApplyEffectorToChildren(v) => TargetValues::Bool(v.as_slice()),
+            Self::CreateLongHairChildren(v) => TargetValues::Bool(v.as_slice()),
+            Self::ApplyGuideToChildren(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSelfEffect(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowGuideHairs(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowHairGrid(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowVelocity(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowHealth(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAbsolutePathTime(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseParentParticles(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowNumber(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCollectionPickRandom(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCollectionCount(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGlobalInstance(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRotationInstance(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseScaleInstance(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRenderAdaptive(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseVelocityLength(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseWholeCollection(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStrandPrimitive(v) => TargetValues::Bool(v.as_slice()),
+            Self::DisplaySize(v) => TargetValues::F32(v.as_slice()),
+            Self::DisplayStep(v) => TargetValues::I64(v.as_slice()),
+            Self::RenderStep(v) => TargetValues::I64(v.as_slice()),
+            Self::HairStep(v) => TargetValues::I64(v.as_slice()),
+            Self::BendingRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::KeysStep(v) => TargetValues::I64(v.as_slice()),
+            Self::AdaptiveAngle(v) => TargetValues::I64(v.as_slice()),
+            Self::AdaptivePixel(v) => TargetValues::I64(v.as_slice()),
+            Self::DisplayPercentage(v) => TargetValues::I64(v.as_slice()),
+            Self::Material(v) => TargetValues::I64(v.as_slice()),
+            Self::ColorMaximum(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::Lifetime(v) => TargetValues::F32(v.as_slice()),
+            Self::LifetimeRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::TimeTweak(v) => TargetValues::F32(v.as_slice()),
+            Self::Timestep(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAdaptiveSubframes(v) => TargetValues::Bool(v.as_slice()),
+            Self::Subframes(v) => TargetValues::I64(v.as_slice()),
+            Self::CourantTarget(v) => TargetValues::F32(v.as_slice()),
+            Self::JitterFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::EffectHair(v) => TargetValues::F32(v.as_slice()),
+            Self::Count(v) => TargetValues::I64(v.as_slice()),
+            Self::Userjit(v) => TargetValues::I64(v.as_slice()),
+            Self::GridResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::GridRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::EffectorAmount(v) => TargetValues::I64(v.as_slice()),
+            Self::NormalFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ObjectFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::FactorRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::ParticleFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TangentFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TangentPhase(v) => TargetValues::F32(v.as_slice()),
+            Self::ReactorFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ObjectAlignFactor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AngularVelocityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::PhaseFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::RotationFactorRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::PhaseFactorRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::HairLength(v) => TargetValues::F32(v.as_slice()),
+            Self::Mass(v) => TargetValues::F32(v.as_slice()),
+            Self::ParticleSize(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::DragFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::BrownianFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::Damping(v) => TargetValues::F32(v.as_slice()),
+            Self::LengthRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildPercent(v) => TargetValues::I64(v.as_slice()),
+            Self::RenderedChildCount(v) => TargetValues::I64(v.as_slice()),
+            Self::VirtualParents(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildSize(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildSizeRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildRadius(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildRoundness(v) => TargetValues::F32(v.as_slice()),
+            Self::ClumpFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ClumpShape(v) => TargetValues::F32(v.as_slice()),
+            Self::UseClumpCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseClumpNoise(v) => TargetValues::Bool(v.as_slice()),
+            Self::ClumpNoiseSize(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkAmplitude(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkAmplitudeClump(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkAmplitudeRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkFrequency(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkShape(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkFlat(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkExtraSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::KinkAxisRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness1(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness1Size(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness2(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness2Size(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness2Threshold(v) => TargetValues::F32(v.as_slice()),
+            Self::RoughnessEndpoint(v) => TargetValues::F32(v.as_slice()),
+            Self::RoughnessEndShape(v) => TargetValues::F32(v.as_slice()),
+            Self::UseRoughnessCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::ChildLength(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildLengthThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildPartingFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildPartingMin(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildPartingMax(v) => TargetValues::F32(v.as_slice()),
+            Self::BranchThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::LineLengthTail(v) => TargetValues::F32(v.as_slice()),
+            Self::LineLengthHead(v) => TargetValues::F32(v.as_slice()),
+            Self::PathStart(v) => TargetValues::F32(v.as_slice()),
+            Self::PathEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::TrailCount(v) => TargetValues::I64(v.as_slice()),
+            Self::KeyedLoops(v) => TargetValues::I64(v.as_slice()),
+            Self::UseModifierStack(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveInstanceweightIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Twist(v) => TargetValues::F32(v.as_slice()),
+            Self::UseTwistCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCloseTip(v) => TargetValues::Bool(v.as_slice()),
+            Self::Shape(v) => TargetValues::F32(v.as_slice()),
+            Self::RootRadius(v) => TargetValues::F32(v.as_slice()),
+            Self::TipRadius(v) => TargetValues::F32(v.as_slice()),
+            Self::RadiusScale(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ActiveTextureIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsFluid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::IsFluid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseReactStartEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseReactStartEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseReactMultiple(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseReactMultiple: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRegrowHair(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseRegrowHair: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowUnborn(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ShowUnborn: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDead(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseDead: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEmitRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseEmitRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEvenDistribution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseEvenDistribution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDieOnCollision(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseDieOnCollision: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSizeDeflect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseSizeDeflect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRotations(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseRotations: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDynamicRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseDynamicRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMultiplySizeMass(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseMultiplySizeMass: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAdvancedHair(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseAdvancedHair: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockBoidsToSurface(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::LockBoidsToSurface: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseHairBspline(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseHairBspline: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertGrid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::InvertGrid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HexagonalGrid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::HexagonalGrid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ApplyEffectorToChildren(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ApplyEffectorToChildren: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CreateLongHairChildren(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::CreateLongHairChildren: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ApplyGuideToChildren(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ApplyGuideToChildren: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSelfEffect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseSelfEffect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowGuideHairs(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ShowGuideHairs: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowHairGrid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ShowHairGrid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowVelocity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ShowVelocity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ShowSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowHealth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ShowHealth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAbsolutePathTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseAbsolutePathTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseParentParticles(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseParentParticles: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowNumber(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ShowNumber: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCollectionPickRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseCollectionPickRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCollectionCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseCollectionCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGlobalInstance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseGlobalInstance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRotationInstance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseRotationInstance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseScaleInstance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseScaleInstance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRenderAdaptive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseRenderAdaptive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseVelocityLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseVelocityLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseWholeCollection(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseWholeCollection: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrandPrimitive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseStrandPrimitive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplaySize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::DisplaySize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplayStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::DisplayStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::RenderStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HairStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::HairStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BendingRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::BendingRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KeysStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KeysStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AdaptiveAngle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::AdaptiveAngle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AdaptivePixel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::AdaptivePixel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplayPercentage(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::DisplayPercentage: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Material(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Material: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ColorMaximum(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ColorMaximum: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lifetime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Lifetime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LifetimeRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::LifetimeRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TimeTweak(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::TimeTweak: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Timestep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Timestep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAdaptiveSubframes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseAdaptiveSubframes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Subframes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Subframes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CourantTarget(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::CourantTarget: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::JitterFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::JitterFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EffectHair(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::EffectHair: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Count(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Count: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Userjit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Userjit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GridResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::GridResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GridRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::GridRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EffectorAmount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::EffectorAmount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::NormalFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::NormalFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ObjectFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ObjectFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FactorRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::FactorRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ParticleFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ParticleFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TangentFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::TangentFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TangentPhase(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::TangentPhase: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ReactorFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ReactorFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ObjectAlignFactor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ObjectAlignFactor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AngularVelocityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::AngularVelocityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PhaseFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::PhaseFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RotationFactorRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::RotationFactorRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PhaseFactorRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::PhaseFactorRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HairLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::HairLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mass(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Mass: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ParticleSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ParticleSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::SizeRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DragFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::DragFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BrownianFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::BrownianFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Damping(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Damping: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LengthRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::LengthRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildPercent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildPercent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderedChildCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::RenderedChildCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VirtualParents(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::VirtualParents: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildSizeRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildSizeRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildRoundness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildRoundness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClumpFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ClumpFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClumpShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ClumpShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClumpCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseClumpCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClumpNoise(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseClumpNoise: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClumpNoiseSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ClumpNoiseSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAmplitude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KinkAmplitude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAmplitudeClump(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KinkAmplitudeClump: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAmplitudeRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KinkAmplitudeRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkFrequency(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KinkFrequency: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KinkShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkFlat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KinkFlat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkExtraSteps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KinkExtraSteps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAxisRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KinkAxisRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Roughness1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness1Size(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Roughness1Size: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Roughness2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness2Size(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Roughness2Size: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness2Threshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Roughness2Threshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RoughnessEndpoint(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::RoughnessEndpoint: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RoughnessEndShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::RoughnessEndShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRoughnessCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseRoughnessCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildLengthThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildLengthThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildPartingFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildPartingFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildPartingMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildPartingMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildPartingMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildPartingMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BranchThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::BranchThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineLengthTail(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::LineLengthTail: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineLengthHead(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::LineLengthHead: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PathStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::PathStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PathEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::PathEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TrailCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::TrailCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KeyedLoops(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::KeyedLoops: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseModifierStack(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseModifierStack: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveInstanceweightIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::ActiveInstanceweightIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Twist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Twist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTwistCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseTwistCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCloseTip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::UseCloseTip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Shape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::Shape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RootRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::RootRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TipRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::TipRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RadiusScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTarget::RadiusScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -1263,686 +1670,1090 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
             Self::RadiusScale(_) => "radius_scale".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => PyList::new(py, v),
-            Self::UseReactStartEnd(v) => PyList::new(py, v),
-            Self::UseReactMultiple(v) => PyList::new(py, v),
-            Self::UseRegrowHair(v) => PyList::new(py, v),
-            Self::ShowUnborn(v) => PyList::new(py, v),
-            Self::UseDead(v) => PyList::new(py, v),
-            Self::UseEmitRandom(v) => PyList::new(py, v),
-            Self::UseEvenDistribution(v) => PyList::new(py, v),
-            Self::UseDieOnCollision(v) => PyList::new(py, v),
-            Self::UseSizeDeflect(v) => PyList::new(py, v),
-            Self::UseRotations(v) => PyList::new(py, v),
-            Self::UseDynamicRotation(v) => PyList::new(py, v),
-            Self::UseMultiplySizeMass(v) => PyList::new(py, v),
-            Self::UseAdvancedHair(v) => PyList::new(py, v),
-            Self::LockBoidsToSurface(v) => PyList::new(py, v),
-            Self::UseHairBspline(v) => PyList::new(py, v),
-            Self::InvertGrid(v) => PyList::new(py, v),
-            Self::HexagonalGrid(v) => PyList::new(py, v),
-            Self::ApplyEffectorToChildren(v) => PyList::new(py, v),
-            Self::CreateLongHairChildren(v) => PyList::new(py, v),
-            Self::ApplyGuideToChildren(v) => PyList::new(py, v),
-            Self::UseSelfEffect(v) => PyList::new(py, v),
-            Self::ShowGuideHairs(v) => PyList::new(py, v),
-            Self::ShowHairGrid(v) => PyList::new(py, v),
-            Self::ShowVelocity(v) => PyList::new(py, v),
-            Self::ShowSize(v) => PyList::new(py, v),
-            Self::ShowHealth(v) => PyList::new(py, v),
-            Self::UseAbsolutePathTime(v) => PyList::new(py, v),
-            Self::UseParentParticles(v) => PyList::new(py, v),
-            Self::ShowNumber(v) => PyList::new(py, v),
-            Self::UseCollectionPickRandom(v) => PyList::new(py, v),
-            Self::UseCollectionCount(v) => PyList::new(py, v),
-            Self::UseGlobalInstance(v) => PyList::new(py, v),
-            Self::UseRotationInstance(v) => PyList::new(py, v),
-            Self::UseScaleInstance(v) => PyList::new(py, v),
-            Self::UseRenderAdaptive(v) => PyList::new(py, v),
-            Self::UseVelocityLength(v) => PyList::new(py, v),
-            Self::UseWholeCollection(v) => PyList::new(py, v),
-            Self::UseStrandPrimitive(v) => PyList::new(py, v),
-            Self::DisplaySize(v) => PyList::new(py, v),
-            Self::DisplayStep(v) => PyList::new(py, v),
-            Self::RenderStep(v) => PyList::new(py, v),
-            Self::HairStep(v) => PyList::new(py, v),
-            Self::BendingRandom(v) => PyList::new(py, v),
-            Self::KeysStep(v) => PyList::new(py, v),
-            Self::AdaptiveAngle(v) => PyList::new(py, v),
-            Self::AdaptivePixel(v) => PyList::new(py, v),
-            Self::DisplayPercentage(v) => PyList::new(py, v),
-            Self::Material(v) => PyList::new(py, v),
-            Self::ColorMaximum(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::Lifetime(v) => PyList::new(py, v),
-            Self::LifetimeRandom(v) => PyList::new(py, v),
-            Self::TimeTweak(v) => PyList::new(py, v),
-            Self::Timestep(v) => PyList::new(py, v),
-            Self::UseAdaptiveSubframes(v) => PyList::new(py, v),
-            Self::Subframes(v) => PyList::new(py, v),
-            Self::CourantTarget(v) => PyList::new(py, v),
-            Self::JitterFactor(v) => PyList::new(py, v),
-            Self::EffectHair(v) => PyList::new(py, v),
-            Self::Count(v) => PyList::new(py, v),
-            Self::Userjit(v) => PyList::new(py, v),
-            Self::GridResolution(v) => PyList::new(py, v),
-            Self::GridRandom(v) => PyList::new(py, v),
-            Self::EffectorAmount(v) => PyList::new(py, v),
-            Self::NormalFactor(v) => PyList::new(py, v),
-            Self::ObjectFactor(v) => PyList::new(py, v),
-            Self::FactorRandom(v) => PyList::new(py, v),
-            Self::ParticleFactor(v) => PyList::new(py, v),
-            Self::TangentFactor(v) => PyList::new(py, v),
-            Self::TangentPhase(v) => PyList::new(py, v),
-            Self::ReactorFactor(v) => PyList::new(py, v),
-            Self::ObjectAlignFactor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AngularVelocityFactor(v) => PyList::new(py, v),
-            Self::PhaseFactor(v) => PyList::new(py, v),
-            Self::RotationFactorRandom(v) => PyList::new(py, v),
-            Self::PhaseFactorRandom(v) => PyList::new(py, v),
-            Self::HairLength(v) => PyList::new(py, v),
-            Self::Mass(v) => PyList::new(py, v),
-            Self::ParticleSize(v) => PyList::new(py, v),
-            Self::SizeRandom(v) => PyList::new(py, v),
-            Self::DragFactor(v) => PyList::new(py, v),
-            Self::BrownianFactor(v) => PyList::new(py, v),
-            Self::Damping(v) => PyList::new(py, v),
-            Self::LengthRandom(v) => PyList::new(py, v),
-            Self::ChildPercent(v) => PyList::new(py, v),
-            Self::RenderedChildCount(v) => PyList::new(py, v),
-            Self::VirtualParents(v) => PyList::new(py, v),
-            Self::ChildSize(v) => PyList::new(py, v),
-            Self::ChildSizeRandom(v) => PyList::new(py, v),
-            Self::ChildRadius(v) => PyList::new(py, v),
-            Self::ChildRoundness(v) => PyList::new(py, v),
-            Self::ClumpFactor(v) => PyList::new(py, v),
-            Self::ClumpShape(v) => PyList::new(py, v),
-            Self::UseClumpCurve(v) => PyList::new(py, v),
-            Self::UseClumpNoise(v) => PyList::new(py, v),
-            Self::ClumpNoiseSize(v) => PyList::new(py, v),
-            Self::KinkAmplitude(v) => PyList::new(py, v),
-            Self::KinkAmplitudeClump(v) => PyList::new(py, v),
-            Self::KinkAmplitudeRandom(v) => PyList::new(py, v),
-            Self::KinkFrequency(v) => PyList::new(py, v),
-            Self::KinkShape(v) => PyList::new(py, v),
-            Self::KinkFlat(v) => PyList::new(py, v),
-            Self::KinkExtraSteps(v) => PyList::new(py, v),
-            Self::KinkAxisRandom(v) => PyList::new(py, v),
-            Self::Roughness1(v) => PyList::new(py, v),
-            Self::Roughness1Size(v) => PyList::new(py, v),
-            Self::Roughness2(v) => PyList::new(py, v),
-            Self::Roughness2Size(v) => PyList::new(py, v),
-            Self::Roughness2Threshold(v) => PyList::new(py, v),
-            Self::RoughnessEndpoint(v) => PyList::new(py, v),
-            Self::RoughnessEndShape(v) => PyList::new(py, v),
-            Self::UseRoughnessCurve(v) => PyList::new(py, v),
-            Self::ChildLength(v) => PyList::new(py, v),
-            Self::ChildLengthThreshold(v) => PyList::new(py, v),
-            Self::ChildPartingFactor(v) => PyList::new(py, v),
-            Self::ChildPartingMin(v) => PyList::new(py, v),
-            Self::ChildPartingMax(v) => PyList::new(py, v),
-            Self::BranchThreshold(v) => PyList::new(py, v),
-            Self::LineLengthTail(v) => PyList::new(py, v),
-            Self::LineLengthHead(v) => PyList::new(py, v),
-            Self::PathStart(v) => PyList::new(py, v),
-            Self::PathEnd(v) => PyList::new(py, v),
-            Self::TrailCount(v) => PyList::new(py, v),
-            Self::KeyedLoops(v) => PyList::new(py, v),
-            Self::UseModifierStack(v) => PyList::new(py, v),
-            Self::ActiveInstanceweightIndex(v) => PyList::new(py, v),
-            Self::Twist(v) => PyList::new(py, v),
-            Self::UseTwistCurve(v) => PyList::new(py, v),
-            Self::UseCloseTip(v) => PyList::new(py, v),
-            Self::Shape(v) => PyList::new(py, v),
-            Self::RootRadius(v) => PyList::new(py, v),
-            Self::TipRadius(v) => PyList::new(py, v),
-            Self::RadiusScale(v) => PyList::new(py, v),
+            Self::ActiveTextureIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseReactStartEnd(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseReactMultiple(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRegrowHair(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowUnborn(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDead(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEmitRandom(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEvenDistribution(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDieOnCollision(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSizeDeflect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRotations(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDynamicRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMultiplySizeMass(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAdvancedHair(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockBoidsToSurface(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseHairBspline(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertGrid(v) => TargetValues::Bool(v.as_slice()),
+            Self::HexagonalGrid(v) => TargetValues::Bool(v.as_slice()),
+            Self::ApplyEffectorToChildren(v) => TargetValues::Bool(v.as_slice()),
+            Self::CreateLongHairChildren(v) => TargetValues::Bool(v.as_slice()),
+            Self::ApplyGuideToChildren(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSelfEffect(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowGuideHairs(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowHairGrid(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowVelocity(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowHealth(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAbsolutePathTime(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseParentParticles(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowNumber(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCollectionPickRandom(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCollectionCount(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGlobalInstance(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRotationInstance(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseScaleInstance(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRenderAdaptive(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseVelocityLength(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseWholeCollection(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStrandPrimitive(v) => TargetValues::Bool(v.as_slice()),
+            Self::DisplaySize(v) => TargetValues::F32(v.as_slice()),
+            Self::DisplayStep(v) => TargetValues::I64(v.as_slice()),
+            Self::RenderStep(v) => TargetValues::I64(v.as_slice()),
+            Self::HairStep(v) => TargetValues::I64(v.as_slice()),
+            Self::BendingRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::KeysStep(v) => TargetValues::I64(v.as_slice()),
+            Self::AdaptiveAngle(v) => TargetValues::I64(v.as_slice()),
+            Self::AdaptivePixel(v) => TargetValues::I64(v.as_slice()),
+            Self::DisplayPercentage(v) => TargetValues::I64(v.as_slice()),
+            Self::Material(v) => TargetValues::I64(v.as_slice()),
+            Self::ColorMaximum(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::Lifetime(v) => TargetValues::F32(v.as_slice()),
+            Self::LifetimeRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::TimeTweak(v) => TargetValues::F32(v.as_slice()),
+            Self::Timestep(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAdaptiveSubframes(v) => TargetValues::Bool(v.as_slice()),
+            Self::Subframes(v) => TargetValues::I64(v.as_slice()),
+            Self::CourantTarget(v) => TargetValues::F32(v.as_slice()),
+            Self::JitterFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::EffectHair(v) => TargetValues::F32(v.as_slice()),
+            Self::Count(v) => TargetValues::I64(v.as_slice()),
+            Self::Userjit(v) => TargetValues::I64(v.as_slice()),
+            Self::GridResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::GridRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::EffectorAmount(v) => TargetValues::I64(v.as_slice()),
+            Self::NormalFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ObjectFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::FactorRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::ParticleFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TangentFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TangentPhase(v) => TargetValues::F32(v.as_slice()),
+            Self::ReactorFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ObjectAlignFactor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AngularVelocityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::PhaseFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::RotationFactorRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::PhaseFactorRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::HairLength(v) => TargetValues::F32(v.as_slice()),
+            Self::Mass(v) => TargetValues::F32(v.as_slice()),
+            Self::ParticleSize(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::DragFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::BrownianFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::Damping(v) => TargetValues::F32(v.as_slice()),
+            Self::LengthRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildPercent(v) => TargetValues::I64(v.as_slice()),
+            Self::RenderedChildCount(v) => TargetValues::I64(v.as_slice()),
+            Self::VirtualParents(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildSize(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildSizeRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildRadius(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildRoundness(v) => TargetValues::F32(v.as_slice()),
+            Self::ClumpFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ClumpShape(v) => TargetValues::F32(v.as_slice()),
+            Self::UseClumpCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseClumpNoise(v) => TargetValues::Bool(v.as_slice()),
+            Self::ClumpNoiseSize(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkAmplitude(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkAmplitudeClump(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkAmplitudeRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkFrequency(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkShape(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkFlat(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkExtraSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::KinkAxisRandom(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness1(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness1Size(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness2(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness2Size(v) => TargetValues::F32(v.as_slice()),
+            Self::Roughness2Threshold(v) => TargetValues::F32(v.as_slice()),
+            Self::RoughnessEndpoint(v) => TargetValues::F32(v.as_slice()),
+            Self::RoughnessEndShape(v) => TargetValues::F32(v.as_slice()),
+            Self::UseRoughnessCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::ChildLength(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildLengthThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildPartingFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildPartingMin(v) => TargetValues::F32(v.as_slice()),
+            Self::ChildPartingMax(v) => TargetValues::F32(v.as_slice()),
+            Self::BranchThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::LineLengthTail(v) => TargetValues::F32(v.as_slice()),
+            Self::LineLengthHead(v) => TargetValues::F32(v.as_slice()),
+            Self::PathStart(v) => TargetValues::F32(v.as_slice()),
+            Self::PathEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::TrailCount(v) => TargetValues::I64(v.as_slice()),
+            Self::KeyedLoops(v) => TargetValues::I64(v.as_slice()),
+            Self::UseModifierStack(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveInstanceweightIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Twist(v) => TargetValues::F32(v.as_slice()),
+            Self::UseTwistCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCloseTip(v) => TargetValues::Bool(v.as_slice()),
+            Self::Shape(v) => TargetValues::F32(v.as_slice()),
+            Self::RootRadius(v) => TargetValues::F32(v.as_slice()),
+            Self::TipRadius(v) => TargetValues::F32(v.as_slice()),
+            Self::RadiusScale(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ActiveTextureIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseReactStartEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseReactStartEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseReactMultiple(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseReactMultiple: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRegrowHair(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseRegrowHair: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowUnborn(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ShowUnborn: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDead(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseDead: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEmitRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseEmitRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEvenDistribution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseEvenDistribution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDieOnCollision(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseDieOnCollision: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSizeDeflect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseSizeDeflect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRotations(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseRotations: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDynamicRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseDynamicRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMultiplySizeMass(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseMultiplySizeMass: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAdvancedHair(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseAdvancedHair: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockBoidsToSurface(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::LockBoidsToSurface: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseHairBspline(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseHairBspline: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertGrid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::InvertGrid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HexagonalGrid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::HexagonalGrid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ApplyEffectorToChildren(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ApplyEffectorToChildren: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CreateLongHairChildren(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::CreateLongHairChildren: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ApplyGuideToChildren(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ApplyGuideToChildren: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSelfEffect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseSelfEffect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowGuideHairs(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ShowGuideHairs: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowHairGrid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ShowHairGrid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowVelocity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ShowVelocity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ShowSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowHealth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ShowHealth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAbsolutePathTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseAbsolutePathTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseParentParticles(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseParentParticles: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowNumber(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ShowNumber: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCollectionPickRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseCollectionPickRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCollectionCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseCollectionCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGlobalInstance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseGlobalInstance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRotationInstance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseRotationInstance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseScaleInstance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseScaleInstance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRenderAdaptive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseRenderAdaptive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseVelocityLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseVelocityLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseWholeCollection(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseWholeCollection: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrandPrimitive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseStrandPrimitive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplaySize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::DisplaySize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplayStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::DisplayStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::RenderStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HairStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::HairStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BendingRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::BendingRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KeysStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KeysStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AdaptiveAngle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::AdaptiveAngle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AdaptivePixel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::AdaptivePixel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplayPercentage(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::DisplayPercentage: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Material(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Material: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ColorMaximum(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ColorMaximum: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lifetime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Lifetime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LifetimeRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::LifetimeRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TimeTweak(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::TimeTweak: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Timestep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Timestep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAdaptiveSubframes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseAdaptiveSubframes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Subframes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Subframes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CourantTarget(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::CourantTarget: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::JitterFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::JitterFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EffectHair(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::EffectHair: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Count(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Count: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Userjit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Userjit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GridResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::GridResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GridRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::GridRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EffectorAmount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::EffectorAmount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::NormalFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::NormalFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ObjectFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ObjectFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FactorRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::FactorRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ParticleFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ParticleFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TangentFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::TangentFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TangentPhase(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::TangentPhase: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ReactorFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ReactorFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ObjectAlignFactor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ObjectAlignFactor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AngularVelocityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::AngularVelocityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PhaseFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::PhaseFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RotationFactorRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::RotationFactorRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PhaseFactorRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::PhaseFactorRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HairLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::HairLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mass(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Mass: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ParticleSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ParticleSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::SizeRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DragFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::DragFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BrownianFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::BrownianFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Damping(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Damping: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LengthRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::LengthRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildPercent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildPercent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderedChildCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::RenderedChildCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VirtualParents(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::VirtualParents: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildSizeRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildSizeRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildRoundness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildRoundness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClumpFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ClumpFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClumpShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ClumpShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClumpCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseClumpCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClumpNoise(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseClumpNoise: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClumpNoiseSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ClumpNoiseSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAmplitude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KinkAmplitude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAmplitudeClump(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KinkAmplitudeClump: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAmplitudeRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KinkAmplitudeRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkFrequency(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KinkFrequency: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KinkShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkFlat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KinkFlat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkExtraSteps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KinkExtraSteps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAxisRandom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KinkAxisRandom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Roughness1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness1Size(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Roughness1Size: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Roughness2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness2Size(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Roughness2Size: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Roughness2Threshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Roughness2Threshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RoughnessEndpoint(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::RoughnessEndpoint: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RoughnessEndShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::RoughnessEndShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRoughnessCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseRoughnessCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildLengthThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildLengthThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildPartingFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildPartingFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildPartingMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildPartingMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildPartingMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildPartingMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BranchThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::BranchThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineLengthTail(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::LineLengthTail: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineLengthHead(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::LineLengthHead: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PathStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::PathStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PathEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::PathEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TrailCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::TrailCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KeyedLoops(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::KeyedLoops: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseModifierStack(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseModifierStack: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveInstanceweightIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::ActiveInstanceweightIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Twist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Twist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTwistCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseTwistCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCloseTip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::UseCloseTip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Shape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::Shape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RootRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::RootRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TipRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::TipRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RadiusScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTarget::RadiusScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

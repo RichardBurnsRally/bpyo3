@@ -40,35 +40,50 @@ impl BpyPropCollectionTarget for GetLatticeTarget {
             Self::IsEditmode(_) => "is_editmode".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PointsU(v) => PyList::new(py, v),
-            Self::PointsV(v) => PyList::new(py, v),
-            Self::PointsW(v) => PyList::new(py, v),
-            Self::UseOutside(v) => PyList::new(py, v),
-            Self::IsEditmode(v) => PyList::new(py, v),
+            Self::PointsU(v) => TargetValues::I64(v.as_slice()),
+            Self::PointsV(v) => TargetValues::I64(v.as_slice()),
+            Self::PointsW(v) => TargetValues::I64(v.as_slice()),
+            Self::UseOutside(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PointsU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetLatticeTarget::PointsU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PointsV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetLatticeTarget::PointsV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PointsW(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetLatticeTarget::PointsW: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOutside(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLatticeTarget::UseOutside: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEditmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLatticeTarget::IsEditmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -83,30 +98,42 @@ impl BpyPropCollectionTarget for SetLatticeTarget {
             Self::UseOutside(_) => "use_outside".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PointsU(v) => PyList::new(py, v),
-            Self::PointsV(v) => PyList::new(py, v),
-            Self::PointsW(v) => PyList::new(py, v),
-            Self::UseOutside(v) => PyList::new(py, v),
+            Self::PointsU(v) => TargetValues::I64(v.as_slice()),
+            Self::PointsV(v) => TargetValues::I64(v.as_slice()),
+            Self::PointsW(v) => TargetValues::I64(v.as_slice()),
+            Self::UseOutside(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PointsU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetLatticeTarget::PointsU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PointsV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetLatticeTarget::PointsV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PointsW(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetLatticeTarget::PointsW: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOutside(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLatticeTarget::UseOutside: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

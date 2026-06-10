@@ -104,140 +104,218 @@ impl BpyPropCollectionTarget for GetFreestyleLineSetTarget {
             Self::QiEnd(_) => "qi_end".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowRender(v) => PyList::new(py, v),
-            Self::SelectByVisibility(v) => PyList::new(py, v),
-            Self::SelectByEdgeTypes(v) => PyList::new(py, v),
-            Self::SelectByCollection(v) => PyList::new(py, v),
-            Self::SelectByImageBorder(v) => PyList::new(py, v),
-            Self::SelectByFaceMarks(v) => PyList::new(py, v),
-            Self::SelectSilhouette(v) => PyList::new(py, v),
-            Self::SelectBorder(v) => PyList::new(py, v),
-            Self::SelectCrease(v) => PyList::new(py, v),
-            Self::SelectRidgeValley(v) => PyList::new(py, v),
-            Self::SelectSuggestiveContour(v) => PyList::new(py, v),
-            Self::SelectMaterialBoundary(v) => PyList::new(py, v),
-            Self::SelectContour(v) => PyList::new(py, v),
-            Self::SelectExternalContour(v) => PyList::new(py, v),
-            Self::SelectEdgeMark(v) => PyList::new(py, v),
-            Self::ExcludeSilhouette(v) => PyList::new(py, v),
-            Self::ExcludeBorder(v) => PyList::new(py, v),
-            Self::ExcludeCrease(v) => PyList::new(py, v),
-            Self::ExcludeRidgeValley(v) => PyList::new(py, v),
-            Self::ExcludeSuggestiveContour(v) => PyList::new(py, v),
-            Self::ExcludeMaterialBoundary(v) => PyList::new(py, v),
-            Self::ExcludeContour(v) => PyList::new(py, v),
-            Self::ExcludeExternalContour(v) => PyList::new(py, v),
-            Self::ExcludeEdgeMark(v) => PyList::new(py, v),
-            Self::QiStart(v) => PyList::new(py, v),
-            Self::QiEnd(v) => PyList::new(py, v),
+            Self::ShowRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByVisibility(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByEdgeTypes(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByCollection(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByImageBorder(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByFaceMarks(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectSilhouette(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectBorder(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectCrease(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectRidgeValley(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectSuggestiveContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectMaterialBoundary(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectExternalContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectEdgeMark(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeSilhouette(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeBorder(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeCrease(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeRidgeValley(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeSuggestiveContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeMaterialBoundary(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeExternalContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeEdgeMark(v) => TargetValues::Bool(v.as_slice()),
+            Self::QiStart(v) => TargetValues::I64(v.as_slice()),
+            Self::QiEnd(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ShowRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByVisibility(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectByVisibility: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByEdgeTypes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectByEdgeTypes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByCollection(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectByCollection: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByImageBorder(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectByImageBorder: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByFaceMarks(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectByFaceMarks: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectSilhouette(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectSilhouette: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectBorder(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectBorder: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectCrease(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectCrease: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectRidgeValley(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectRidgeValley: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectSuggestiveContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectSuggestiveContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectMaterialBoundary(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectMaterialBoundary: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectExternalContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectExternalContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectEdgeMark(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::SelectEdgeMark: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeSilhouette(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ExcludeSilhouette: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeBorder(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ExcludeBorder: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeCrease(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ExcludeCrease: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeRidgeValley(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ExcludeRidgeValley: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeSuggestiveContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ExcludeSuggestiveContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeMaterialBoundary(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ExcludeMaterialBoundary: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ExcludeContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeExternalContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ExcludeExternalContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeEdgeMark(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::ExcludeEdgeMark: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::QiStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::QiStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::QiEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineSetTarget::QiEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -274,140 +352,218 @@ impl BpyPropCollectionTarget for SetFreestyleLineSetTarget {
             Self::QiEnd(_) => "qi_end".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowRender(v) => PyList::new(py, v),
-            Self::SelectByVisibility(v) => PyList::new(py, v),
-            Self::SelectByEdgeTypes(v) => PyList::new(py, v),
-            Self::SelectByCollection(v) => PyList::new(py, v),
-            Self::SelectByImageBorder(v) => PyList::new(py, v),
-            Self::SelectByFaceMarks(v) => PyList::new(py, v),
-            Self::SelectSilhouette(v) => PyList::new(py, v),
-            Self::SelectBorder(v) => PyList::new(py, v),
-            Self::SelectCrease(v) => PyList::new(py, v),
-            Self::SelectRidgeValley(v) => PyList::new(py, v),
-            Self::SelectSuggestiveContour(v) => PyList::new(py, v),
-            Self::SelectMaterialBoundary(v) => PyList::new(py, v),
-            Self::SelectContour(v) => PyList::new(py, v),
-            Self::SelectExternalContour(v) => PyList::new(py, v),
-            Self::SelectEdgeMark(v) => PyList::new(py, v),
-            Self::ExcludeSilhouette(v) => PyList::new(py, v),
-            Self::ExcludeBorder(v) => PyList::new(py, v),
-            Self::ExcludeCrease(v) => PyList::new(py, v),
-            Self::ExcludeRidgeValley(v) => PyList::new(py, v),
-            Self::ExcludeSuggestiveContour(v) => PyList::new(py, v),
-            Self::ExcludeMaterialBoundary(v) => PyList::new(py, v),
-            Self::ExcludeContour(v) => PyList::new(py, v),
-            Self::ExcludeExternalContour(v) => PyList::new(py, v),
-            Self::ExcludeEdgeMark(v) => PyList::new(py, v),
-            Self::QiStart(v) => PyList::new(py, v),
-            Self::QiEnd(v) => PyList::new(py, v),
+            Self::ShowRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByVisibility(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByEdgeTypes(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByCollection(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByImageBorder(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectByFaceMarks(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectSilhouette(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectBorder(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectCrease(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectRidgeValley(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectSuggestiveContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectMaterialBoundary(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectExternalContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectEdgeMark(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeSilhouette(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeBorder(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeCrease(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeRidgeValley(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeSuggestiveContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeMaterialBoundary(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeExternalContour(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExcludeEdgeMark(v) => TargetValues::Bool(v.as_slice()),
+            Self::QiStart(v) => TargetValues::I64(v.as_slice()),
+            Self::QiEnd(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ShowRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByVisibility(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectByVisibility: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByEdgeTypes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectByEdgeTypes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByCollection(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectByCollection: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByImageBorder(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectByImageBorder: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectByFaceMarks(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectByFaceMarks: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectSilhouette(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectSilhouette: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectBorder(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectBorder: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectCrease(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectCrease: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectRidgeValley(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectRidgeValley: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectSuggestiveContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectSuggestiveContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectMaterialBoundary(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectMaterialBoundary: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectExternalContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectExternalContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectEdgeMark(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::SelectEdgeMark: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeSilhouette(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ExcludeSilhouette: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeBorder(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ExcludeBorder: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeCrease(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ExcludeCrease: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeRidgeValley(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ExcludeRidgeValley: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeSuggestiveContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ExcludeSuggestiveContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeMaterialBoundary(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ExcludeMaterialBoundary: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ExcludeContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeExternalContour(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ExcludeExternalContour: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExcludeEdgeMark(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::ExcludeEdgeMark: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::QiStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::QiStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::QiEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineSetTarget::QiEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

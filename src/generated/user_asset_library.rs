@@ -29,15 +29,18 @@ impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
             Self::UseRelativePath(_) => "use_relative_path".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseRelativePath(v) => PyList::new(py, v),
+            Self::UseRelativePath(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseRelativePath(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserAssetLibraryTarget::UseRelativePath: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -49,15 +52,18 @@ impl BpyPropCollectionTarget for SetUserAssetLibraryTarget {
             Self::UseRelativePath(_) => "use_relative_path".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseRelativePath(v) => PyList::new(py, v),
+            Self::UseRelativePath(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseRelativePath(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserAssetLibraryTarget::UseRelativePath: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

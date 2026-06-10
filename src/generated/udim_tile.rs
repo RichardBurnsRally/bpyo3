@@ -47,52 +47,74 @@ impl BpyPropCollectionTarget for GetUDIMTileTarget {
             Self::GeneratedColor(_) => "generated_color".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Number(v) => PyList::new(py, v),
-            Self::Size(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::Channels(v) => PyList::new(py, v),
-            Self::GeneratedWidth(v) => PyList::new(py, v),
-            Self::GeneratedHeight(v) => PyList::new(py, v),
-            Self::UseGeneratedFloat(v) => PyList::new(py, v),
-            Self::IsGeneratedTile(v) => PyList::new(py, v),
-            Self::GeneratedColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Number(v) => TargetValues::I64(v.as_slice()),
+            Self::Size(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Channels(v) => TargetValues::I64(v.as_slice()),
+            Self::GeneratedWidth(v) => TargetValues::I64(v.as_slice()),
+            Self::GeneratedHeight(v) => TargetValues::I64(v.as_slice()),
+            Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsGeneratedTile(v) => TargetValues::Bool(v.as_slice()),
+            Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Number(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetUDIMTileTarget::Number: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Size(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetUDIMTileTarget::Size: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Channels(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetUDIMTileTarget::Channels: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetUDIMTileTarget::GeneratedWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedHeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetUDIMTileTarget::GeneratedHeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGeneratedFloat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUDIMTileTarget::UseGeneratedFloat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsGeneratedTile(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUDIMTileTarget::IsGeneratedTile: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetUDIMTileTarget::GeneratedColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
         }
@@ -108,36 +130,50 @@ impl BpyPropCollectionTarget for SetUDIMTileTarget {
             Self::GeneratedColor(_) => "generated_color".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Number(v) => PyList::new(py, v),
-            Self::GeneratedWidth(v) => PyList::new(py, v),
-            Self::GeneratedHeight(v) => PyList::new(py, v),
-            Self::UseGeneratedFloat(v) => PyList::new(py, v),
-            Self::GeneratedColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Number(v) => TargetValues::I64(v.as_slice()),
+            Self::GeneratedWidth(v) => TargetValues::I64(v.as_slice()),
+            Self::GeneratedHeight(v) => TargetValues::I64(v.as_slice()),
+            Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
+            Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Number(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetUDIMTileTarget::Number: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetUDIMTileTarget::GeneratedWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedHeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetUDIMTileTarget::GeneratedHeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGeneratedFloat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUDIMTileTarget::UseGeneratedFloat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetUDIMTileTarget::GeneratedColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
         }

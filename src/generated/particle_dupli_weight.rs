@@ -29,15 +29,18 @@ impl BpyPropCollectionTarget for GetParticleDupliWeightTarget {
             Self::Count(_) => "count".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Count(v) => PyList::new(py, v),
+            Self::Count(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Count(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleDupliWeightTarget::Count: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -49,15 +52,18 @@ impl BpyPropCollectionTarget for SetParticleDupliWeightTarget {
             Self::Count(_) => "count".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Count(v) => PyList::new(py, v),
+            Self::Count(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Count(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleDupliWeightTarget::Count: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -66,86 +66,122 @@ impl BpyPropCollectionTarget for GetGreasePencilLayerTarget {
             Self::MatrixParentInverse(_) => "matrix_parent_inverse".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::LockFrame(v) => PyList::new(py, v),
-            Self::Opacity(v) => PyList::new(py, v),
-            Self::TintColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::TintFactor(v) => PyList::new(py, v),
-            Self::RadiusOffset(v) => PyList::new(py, v),
-            Self::UseLights(v) => PyList::new(py, v),
-            Self::PassIndex(v) => PyList::new(py, v),
-            Self::Translation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Rotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Scale(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseViewlayerMasks(v) => PyList::new(py, v),
-            Self::IgnoreLockedMaterials(v) => PyList::new(py, v),
-            Self::MatrixLocal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixParentInverse(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::LockFrame(v) => TargetValues::Bool(v.as_slice()),
+            Self::Opacity(v) => TargetValues::F32(v.as_slice()),
+            Self::TintColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::TintFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::RadiusOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::UseLights(v) => TargetValues::Bool(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Translation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseViewlayerMasks(v) => TargetValues::Bool(v.as_slice()),
+            Self::IgnoreLockedMaterials(v) => TargetValues::Bool(v.as_slice()),
+            Self::MatrixLocal(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixParentInverse(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::LockFrame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::LockFrame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Opacity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::Opacity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TintColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::TintColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::TintFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::TintFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RadiusOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::RadiusOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLights(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::UseLights: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::PassIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Translation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::Translation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Rotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::Rotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Scale(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::Scale: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseViewlayerMasks(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::UseViewlayerMasks: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IgnoreLockedMaterials(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::IgnoreLockedMaterials: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MatrixLocal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::MatrixLocal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixParentInverse(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilLayerTarget::MatrixParentInverse: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
         }
@@ -168,74 +204,106 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
             Self::IgnoreLockedMaterials(_) => "ignore_locked_materials".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::LockFrame(v) => PyList::new(py, v),
-            Self::Opacity(v) => PyList::new(py, v),
-            Self::TintColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::TintFactor(v) => PyList::new(py, v),
-            Self::RadiusOffset(v) => PyList::new(py, v),
-            Self::UseLights(v) => PyList::new(py, v),
-            Self::PassIndex(v) => PyList::new(py, v),
-            Self::Translation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Rotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Scale(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseViewlayerMasks(v) => PyList::new(py, v),
-            Self::IgnoreLockedMaterials(v) => PyList::new(py, v),
+            Self::LockFrame(v) => TargetValues::Bool(v.as_slice()),
+            Self::Opacity(v) => TargetValues::F32(v.as_slice()),
+            Self::TintColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::TintFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::RadiusOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::UseLights(v) => TargetValues::Bool(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Translation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseViewlayerMasks(v) => TargetValues::Bool(v.as_slice()),
+            Self::IgnoreLockedMaterials(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::LockFrame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::LockFrame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Opacity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::Opacity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TintColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::TintColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::TintFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::TintFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RadiusOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::RadiusOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLights(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::UseLights: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::PassIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Translation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::Translation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Rotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::Rotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Scale(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::Scale: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseViewlayerMasks(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::UseViewlayerMasks: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IgnoreLockedMaterials(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilLayerTarget::IgnoreLockedMaterials: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

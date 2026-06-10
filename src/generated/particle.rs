@@ -66,88 +66,122 @@ impl BpyPropCollectionTarget for GetParticleTarget {
             Self::IsVisible(_) => "is_visible".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Velocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AngularVelocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Rotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PrevLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PrevVelocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PrevAngularVelocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PrevRotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BirthTime(v) => PyList::new(py, v),
-            Self::Lifetime(v) => PyList::new(py, v),
-            Self::DieTime(v) => PyList::new(py, v),
-            Self::Size(v) => PyList::new(py, v),
-            Self::IsExist(v) => PyList::new(py, v),
-            Self::IsVisible(v) => PyList::new(py, v),
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Velocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AngularVelocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PrevLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PrevVelocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PrevAngularVelocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PrevRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BirthTime(v) => TargetValues::F32(v.as_slice()),
+            Self::Lifetime(v) => TargetValues::F32(v.as_slice()),
+            Self::DieTime(v) => TargetValues::F32(v.as_slice()),
+            Self::Size(v) => TargetValues::F32(v.as_slice()),
+            Self::IsExist(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsVisible(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Velocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::Velocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AngularVelocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::AngularVelocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Rotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::Rotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::PrevLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::PrevLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::PrevVelocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::PrevVelocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::PrevAngularVelocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::PrevAngularVelocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::PrevRotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::PrevRotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::BirthTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::BirthTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lifetime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::Lifetime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DieTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::DieTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Size(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::Size: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsExist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::IsExist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsVisible(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTarget::IsVisible: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -170,78 +204,106 @@ impl BpyPropCollectionTarget for SetParticleTarget {
             Self::Size(_) => "size".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Velocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AngularVelocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Rotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PrevLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PrevVelocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PrevAngularVelocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PrevRotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BirthTime(v) => PyList::new(py, v),
-            Self::Lifetime(v) => PyList::new(py, v),
-            Self::DieTime(v) => PyList::new(py, v),
-            Self::Size(v) => PyList::new(py, v),
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Velocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AngularVelocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PrevLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PrevVelocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PrevAngularVelocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PrevRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BirthTime(v) => TargetValues::F32(v.as_slice()),
+            Self::Lifetime(v) => TargetValues::F32(v.as_slice()),
+            Self::DieTime(v) => TargetValues::F32(v.as_slice()),
+            Self::Size(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Velocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::Velocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AngularVelocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::AngularVelocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Rotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::Rotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::PrevLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::PrevLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::PrevVelocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::PrevVelocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::PrevAngularVelocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::PrevAngularVelocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::PrevRotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::PrevRotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::BirthTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::BirthTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lifetime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::Lifetime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DieTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::DieTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Size(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTarget::Size: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

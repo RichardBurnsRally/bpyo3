@@ -110,150 +110,234 @@ impl BpyPropCollectionTarget for GetParticleSettingsTextureSlotTarget {
             Self::TwistFactor(_) => "twist_factor".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseMapTime(v) => PyList::new(py, v),
-            Self::UseMapLife(v) => PyList::new(py, v),
-            Self::UseMapDensity(v) => PyList::new(py, v),
-            Self::UseMapSize(v) => PyList::new(py, v),
-            Self::UseMapVelocity(v) => PyList::new(py, v),
-            Self::UseMapField(v) => PyList::new(py, v),
-            Self::UseMapGravity(v) => PyList::new(py, v),
-            Self::UseMapDamp(v) => PyList::new(py, v),
-            Self::UseMapClump(v) => PyList::new(py, v),
-            Self::UseMapKinkAmp(v) => PyList::new(py, v),
-            Self::UseMapKinkFreq(v) => PyList::new(py, v),
-            Self::UseMapRough(v) => PyList::new(py, v),
-            Self::UseMapLength(v) => PyList::new(py, v),
-            Self::UseMapTwist(v) => PyList::new(py, v),
-            Self::TimeFactor(v) => PyList::new(py, v),
-            Self::LifeFactor(v) => PyList::new(py, v),
-            Self::DensityFactor(v) => PyList::new(py, v),
-            Self::SizeFactor(v) => PyList::new(py, v),
-            Self::VelocityFactor(v) => PyList::new(py, v),
-            Self::FieldFactor(v) => PyList::new(py, v),
-            Self::GravityFactor(v) => PyList::new(py, v),
-            Self::DampFactor(v) => PyList::new(py, v),
-            Self::LengthFactor(v) => PyList::new(py, v),
-            Self::ClumpFactor(v) => PyList::new(py, v),
-            Self::KinkAmpFactor(v) => PyList::new(py, v),
-            Self::KinkFreqFactor(v) => PyList::new(py, v),
-            Self::RoughFactor(v) => PyList::new(py, v),
-            Self::TwistFactor(v) => PyList::new(py, v),
+            Self::UseMapTime(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapLife(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapDensity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapVelocity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapField(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapGravity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapDamp(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapClump(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapKinkAmp(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapKinkFreq(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapRough(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapLength(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapTwist(v) => TargetValues::Bool(v.as_slice()),
+            Self::TimeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::LifeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::DensityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::VelocityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::FieldFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::GravityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::DampFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::LengthFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ClumpFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkAmpFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkFreqFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::RoughFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TwistFactor(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMapTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapLife(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapLife: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapDensity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapDensity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapVelocity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapVelocity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapField(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapField: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapGravity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapGravity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapDamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapDamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapClump(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapClump: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapKinkAmp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapKinkAmp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapKinkFreq(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapKinkFreq: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapRough(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapRough: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapTwist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::UseMapTwist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TimeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::TimeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LifeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::LifeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DensityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::DensityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::SizeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VelocityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::VelocityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FieldFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::FieldFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GravityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::GravityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DampFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::DampFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LengthFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::LengthFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClumpFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::ClumpFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAmpFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::KinkAmpFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkFreqFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::KinkFreqFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RoughFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::RoughFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TwistFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSettingsTextureSlotTarget::TwistFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -292,150 +376,234 @@ impl BpyPropCollectionTarget for SetParticleSettingsTextureSlotTarget {
             Self::TwistFactor(_) => "twist_factor".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseMapTime(v) => PyList::new(py, v),
-            Self::UseMapLife(v) => PyList::new(py, v),
-            Self::UseMapDensity(v) => PyList::new(py, v),
-            Self::UseMapSize(v) => PyList::new(py, v),
-            Self::UseMapVelocity(v) => PyList::new(py, v),
-            Self::UseMapField(v) => PyList::new(py, v),
-            Self::UseMapGravity(v) => PyList::new(py, v),
-            Self::UseMapDamp(v) => PyList::new(py, v),
-            Self::UseMapClump(v) => PyList::new(py, v),
-            Self::UseMapKinkAmp(v) => PyList::new(py, v),
-            Self::UseMapKinkFreq(v) => PyList::new(py, v),
-            Self::UseMapRough(v) => PyList::new(py, v),
-            Self::UseMapLength(v) => PyList::new(py, v),
-            Self::UseMapTwist(v) => PyList::new(py, v),
-            Self::TimeFactor(v) => PyList::new(py, v),
-            Self::LifeFactor(v) => PyList::new(py, v),
-            Self::DensityFactor(v) => PyList::new(py, v),
-            Self::SizeFactor(v) => PyList::new(py, v),
-            Self::VelocityFactor(v) => PyList::new(py, v),
-            Self::FieldFactor(v) => PyList::new(py, v),
-            Self::GravityFactor(v) => PyList::new(py, v),
-            Self::DampFactor(v) => PyList::new(py, v),
-            Self::LengthFactor(v) => PyList::new(py, v),
-            Self::ClumpFactor(v) => PyList::new(py, v),
-            Self::KinkAmpFactor(v) => PyList::new(py, v),
-            Self::KinkFreqFactor(v) => PyList::new(py, v),
-            Self::RoughFactor(v) => PyList::new(py, v),
-            Self::TwistFactor(v) => PyList::new(py, v),
+            Self::UseMapTime(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapLife(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapDensity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapVelocity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapField(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapGravity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapDamp(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapClump(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapKinkAmp(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapKinkFreq(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapRough(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapLength(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapTwist(v) => TargetValues::Bool(v.as_slice()),
+            Self::TimeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::LifeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::DensityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::VelocityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::FieldFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::GravityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::DampFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::LengthFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::ClumpFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkAmpFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::KinkFreqFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::RoughFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TwistFactor(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMapTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapLife(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapLife: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapDensity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapDensity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapVelocity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapVelocity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapField(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapField: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapGravity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapGravity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapDamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapDamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapClump(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapClump: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapKinkAmp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapKinkAmp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapKinkFreq(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapKinkFreq: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapRough(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapRough: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapTwist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::UseMapTwist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TimeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::TimeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LifeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::LifeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DensityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::DensityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::SizeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VelocityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::VelocityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FieldFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::FieldFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GravityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::GravityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DampFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::DampFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LengthFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::LengthFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClumpFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::ClumpFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkAmpFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::KinkAmpFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KinkFreqFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::KinkFreqFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RoughFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::RoughFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TwistFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSettingsTextureSlotTarget::TwistFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

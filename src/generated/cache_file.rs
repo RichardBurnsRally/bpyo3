@@ -44,40 +44,58 @@ impl BpyPropCollectionTarget for GetCacheFileTarget {
             Self::ActiveIndex(_) => "active_index".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsSequence(v) => PyList::new(py, v),
-            Self::OverrideFrame(v) => PyList::new(py, v),
-            Self::Frame(v) => PyList::new(py, v),
-            Self::FrameOffset(v) => PyList::new(py, v),
-            Self::Scale(v) => PyList::new(py, v),
-            Self::ActiveIndex(v) => PyList::new(py, v),
+            Self::IsSequence(v) => TargetValues::Bool(v.as_slice()),
+            Self::OverrideFrame(v) => TargetValues::Bool(v.as_slice()),
+            Self::Frame(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice()),
+            Self::ActiveIndex(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsSequence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCacheFileTarget::IsSequence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OverrideFrame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCacheFileTarget::OverrideFrame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Frame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCacheFileTarget::Frame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCacheFileTarget::FrameOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Scale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCacheFileTarget::Scale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetCacheFileTarget::ActiveIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -94,40 +112,58 @@ impl BpyPropCollectionTarget for SetCacheFileTarget {
             Self::ActiveIndex(_) => "active_index".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsSequence(v) => PyList::new(py, v),
-            Self::OverrideFrame(v) => PyList::new(py, v),
-            Self::Frame(v) => PyList::new(py, v),
-            Self::FrameOffset(v) => PyList::new(py, v),
-            Self::Scale(v) => PyList::new(py, v),
-            Self::ActiveIndex(v) => PyList::new(py, v),
+            Self::IsSequence(v) => TargetValues::Bool(v.as_slice()),
+            Self::OverrideFrame(v) => TargetValues::Bool(v.as_slice()),
+            Self::Frame(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice()),
+            Self::ActiveIndex(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsSequence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCacheFileTarget::IsSequence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OverrideFrame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCacheFileTarget::OverrideFrame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Frame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCacheFileTarget::Frame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCacheFileTarget::FrameOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Scale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCacheFileTarget::Scale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetCacheFileTarget::ActiveIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

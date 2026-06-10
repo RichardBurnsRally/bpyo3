@@ -56,63 +56,90 @@ impl BpyPropCollectionTarget for GetBezierSplinePointTarget {
             Self::Radius(_) => "radius".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SelectLeftHandle(v) => PyList::new(py, v),
-            Self::SelectRightHandle(v) => PyList::new(py, v),
-            Self::SelectControlPoint(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::HandleLeft(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::HandleRight(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Tilt(v) => PyList::new(py, v),
-            Self::WeightSoftbody(v) => PyList::new(py, v),
-            Self::Radius(v) => PyList::new(py, v),
+            Self::SelectLeftHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectRightHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectControlPoint(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::HandleLeft(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::HandleRight(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Tilt(v) => TargetValues::F32(v.as_slice()),
+            Self::WeightSoftbody(v) => TargetValues::F32(v.as_slice()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SelectLeftHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::SelectLeftHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectRightHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::SelectRightHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectControlPoint(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::SelectControlPoint: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HandleLeft(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::HandleLeft: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::HandleRight(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::HandleRight: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Tilt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::Tilt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WeightSoftbody(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::WeightSoftbody: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBezierSplinePointTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -133,63 +160,90 @@ impl BpyPropCollectionTarget for SetBezierSplinePointTarget {
             Self::Radius(_) => "radius".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SelectLeftHandle(v) => PyList::new(py, v),
-            Self::SelectRightHandle(v) => PyList::new(py, v),
-            Self::SelectControlPoint(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::HandleLeft(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::HandleRight(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Tilt(v) => PyList::new(py, v),
-            Self::WeightSoftbody(v) => PyList::new(py, v),
-            Self::Radius(v) => PyList::new(py, v),
+            Self::SelectLeftHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectRightHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectControlPoint(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::HandleLeft(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::HandleRight(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Tilt(v) => TargetValues::F32(v.as_slice()),
+            Self::WeightSoftbody(v) => TargetValues::F32(v.as_slice()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SelectLeftHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::SelectLeftHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectRightHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::SelectRightHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectControlPoint(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::SelectControlPoint: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HandleLeft(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::HandleLeft: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::HandleRight(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::HandleRight: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Tilt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::Tilt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WeightSoftbody(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::WeightSoftbody: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBezierSplinePointTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

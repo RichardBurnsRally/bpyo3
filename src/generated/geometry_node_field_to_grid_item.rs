@@ -30,21 +30,26 @@ impl BpyPropCollectionTarget for GetGeometryNodeFieldToGridItemTarget {
             Self::Identifier(_) => "identifier".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Identifier(v) => PyList::new(py, v),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Identifier(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGeometryNodeFieldToGridItemTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Identifier(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetGeometryNodeFieldToGridItemTarget::Identifier: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -54,10 +59,10 @@ impl BpyPropCollectionTarget for SetGeometryNodeFieldToGridItemTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
 }

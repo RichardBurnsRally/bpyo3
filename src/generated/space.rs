@@ -32,20 +32,26 @@ impl BpyPropCollectionTarget for GetSpaceTarget {
             Self::ShowRegionHeader(_) => "show_region_header".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowLockedTime(v) => PyList::new(py, v),
-            Self::ShowRegionHeader(v) => PyList::new(py, v),
+            Self::ShowLockedTime(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowRegionHeader(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowLockedTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpaceTarget::ShowLockedTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowRegionHeader(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpaceTarget::ShowRegionHeader: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -58,20 +64,26 @@ impl BpyPropCollectionTarget for SetSpaceTarget {
             Self::ShowRegionHeader(_) => "show_region_header".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowLockedTime(v) => PyList::new(py, v),
-            Self::ShowRegionHeader(v) => PyList::new(py, v),
+            Self::ShowLockedTime(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowRegionHeader(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowLockedTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpaceTarget::ShowLockedTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowRegionHeader(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpaceTarget::ShowRegionHeader: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

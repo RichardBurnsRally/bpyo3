@@ -44,40 +44,58 @@ impl BpyPropCollectionTarget for GetKeyingSetPathTarget {
             Self::UseInsertkeyVisual(_) => "use_insertkey_visual".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ArrayIndex(v) => PyList::new(py, v),
-            Self::UseEntireArray(v) => PyList::new(py, v),
-            Self::UseInsertkeyOverrideNeeded(v) => PyList::new(py, v),
-            Self::UseInsertkeyOverrideVisual(v) => PyList::new(py, v),
-            Self::UseInsertkeyNeeded(v) => PyList::new(py, v),
-            Self::UseInsertkeyVisual(v) => PyList::new(py, v),
+            Self::ArrayIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseEntireArray(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInsertkeyOverrideNeeded(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInsertkeyOverrideVisual(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInsertkeyNeeded(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInsertkeyVisual(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ArrayIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyingSetPathTarget::ArrayIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEntireArray(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyingSetPathTarget::UseEntireArray: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInsertkeyOverrideNeeded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyingSetPathTarget::UseInsertkeyOverrideNeeded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInsertkeyOverrideVisual(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyingSetPathTarget::UseInsertkeyOverrideVisual: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInsertkeyNeeded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyingSetPathTarget::UseInsertkeyNeeded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInsertkeyVisual(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyingSetPathTarget::UseInsertkeyVisual: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -94,40 +112,58 @@ impl BpyPropCollectionTarget for SetKeyingSetPathTarget {
             Self::UseInsertkeyVisual(_) => "use_insertkey_visual".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ArrayIndex(v) => PyList::new(py, v),
-            Self::UseEntireArray(v) => PyList::new(py, v),
-            Self::UseInsertkeyOverrideNeeded(v) => PyList::new(py, v),
-            Self::UseInsertkeyOverrideVisual(v) => PyList::new(py, v),
-            Self::UseInsertkeyNeeded(v) => PyList::new(py, v),
-            Self::UseInsertkeyVisual(v) => PyList::new(py, v),
+            Self::ArrayIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseEntireArray(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInsertkeyOverrideNeeded(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInsertkeyOverrideVisual(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInsertkeyNeeded(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInsertkeyVisual(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ArrayIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyingSetPathTarget::ArrayIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEntireArray(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyingSetPathTarget::UseEntireArray: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInsertkeyOverrideNeeded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyingSetPathTarget::UseInsertkeyOverrideNeeded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInsertkeyOverrideVisual(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyingSetPathTarget::UseInsertkeyOverrideVisual: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInsertkeyNeeded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyingSetPathTarget::UseInsertkeyNeeded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInsertkeyVisual(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyingSetPathTarget::UseInsertkeyVisual: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

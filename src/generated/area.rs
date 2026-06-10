@@ -37,35 +37,50 @@ impl BpyPropCollectionTarget for GetAreaTarget {
             Self::Height(_) => "height".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowMenus(v) => PyList::new(py, v),
-            Self::X(v) => PyList::new(py, v),
-            Self::Y(v) => PyList::new(py, v),
-            Self::Width(v) => PyList::new(py, v),
-            Self::Height(v) => PyList::new(py, v),
+            Self::ShowMenus(v) => TargetValues::Bool(v.as_slice()),
+            Self::X(v) => TargetValues::I64(v.as_slice()),
+            Self::Y(v) => TargetValues::I64(v.as_slice()),
+            Self::Width(v) => TargetValues::I64(v.as_slice()),
+            Self::Height(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowMenus(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAreaTarget::ShowMenus: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::X(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetAreaTarget::X: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Y(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetAreaTarget::Y: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Width(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetAreaTarget::Width: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetAreaTarget::Height: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -77,15 +92,18 @@ impl BpyPropCollectionTarget for SetAreaTarget {
             Self::ShowMenus(_) => "show_menus".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowMenus(v) => PyList::new(py, v),
+            Self::ShowMenus(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowMenus(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetAreaTarget::ShowMenus: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

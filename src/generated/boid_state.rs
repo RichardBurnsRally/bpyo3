@@ -38,30 +38,42 @@ impl BpyPropCollectionTarget for GetBoidStateTarget {
             Self::Falloff(_) => "falloff".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveBoidRuleIndex(v) => PyList::new(py, v),
-            Self::RuleFuzzy(v) => PyList::new(py, v),
-            Self::Volume(v) => PyList::new(py, v),
-            Self::Falloff(v) => PyList::new(py, v),
+            Self::ActiveBoidRuleIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::RuleFuzzy(v) => TargetValues::F32(v.as_slice()),
+            Self::Volume(v) => TargetValues::F32(v.as_slice()),
+            Self::Falloff(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveBoidRuleIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoidStateTarget::ActiveBoidRuleIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RuleFuzzy(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoidStateTarget::RuleFuzzy: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Volume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoidStateTarget::Volume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Falloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoidStateTarget::Falloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -76,30 +88,42 @@ impl BpyPropCollectionTarget for SetBoidStateTarget {
             Self::Falloff(_) => "falloff".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveBoidRuleIndex(v) => PyList::new(py, v),
-            Self::RuleFuzzy(v) => PyList::new(py, v),
-            Self::Volume(v) => PyList::new(py, v),
-            Self::Falloff(v) => PyList::new(py, v),
+            Self::ActiveBoidRuleIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::RuleFuzzy(v) => TargetValues::F32(v.as_slice()),
+            Self::Volume(v) => TargetValues::F32(v.as_slice()),
+            Self::Falloff(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveBoidRuleIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoidStateTarget::ActiveBoidRuleIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RuleFuzzy(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoidStateTarget::RuleFuzzy: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Volume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoidStateTarget::Volume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Falloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoidStateTarget::Falloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

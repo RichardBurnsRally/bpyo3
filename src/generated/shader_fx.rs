@@ -38,30 +38,42 @@ impl BpyPropCollectionTarget for GetShaderFxTarget {
             Self::ShowExpanded(_) => "show_expanded".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowViewport(v) => PyList::new(py, v),
-            Self::ShowRender(v) => PyList::new(py, v),
-            Self::ShowInEditmode(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
+            Self::ShowViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInEditmode(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetShaderFxTarget::ShowViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetShaderFxTarget::ShowRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInEditmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetShaderFxTarget::ShowInEditmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetShaderFxTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -76,30 +88,42 @@ impl BpyPropCollectionTarget for SetShaderFxTarget {
             Self::ShowExpanded(_) => "show_expanded".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowViewport(v) => PyList::new(py, v),
-            Self::ShowRender(v) => PyList::new(py, v),
-            Self::ShowInEditmode(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
+            Self::ShowViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInEditmode(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetShaderFxTarget::ShowViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetShaderFxTarget::ShowRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInEditmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetShaderFxTarget::ShowInEditmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetShaderFxTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

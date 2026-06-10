@@ -35,25 +35,34 @@ impl BpyPropCollectionTarget for GetMovieTrackingPlaneTrackTarget {
             Self::ImageOpacity(_) => "image_opacity".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Select(v) => PyList::new(py, v),
-            Self::UseAutoKeying(v) => PyList::new(py, v),
-            Self::ImageOpacity(v) => PyList::new(py, v),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutoKeying(v) => TargetValues::Bool(v.as_slice()),
+            Self::ImageOpacity(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingPlaneTrackTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutoKeying(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingPlaneTrackTarget::UseAutoKeying: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ImageOpacity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingPlaneTrackTarget::ImageOpacity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -67,25 +76,34 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneTrackTarget {
             Self::ImageOpacity(_) => "image_opacity".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Select(v) => PyList::new(py, v),
-            Self::UseAutoKeying(v) => PyList::new(py, v),
-            Self::ImageOpacity(v) => PyList::new(py, v),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutoKeying(v) => TargetValues::Bool(v.as_slice()),
+            Self::ImageOpacity(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingPlaneTrackTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutoKeying(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingPlaneTrackTarget::UseAutoKeying: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ImageOpacity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingPlaneTrackTarget::ImageOpacity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

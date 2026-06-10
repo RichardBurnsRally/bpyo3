@@ -35,27 +35,34 @@ impl BpyPropCollectionTarget for GetXrActionMapBindingTarget {
             Self::PoseRotation(_) => "pose_rotation".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Threshold(v) => PyList::new(py, v),
-            Self::PoseLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PoseRotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Threshold(v) => TargetValues::F32(v.as_slice()),
+            Self::PoseLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PoseRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Threshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapBindingTarget::Threshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapBindingTarget::PoseLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::PoseRotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapBindingTarget::PoseRotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }
@@ -69,27 +76,34 @@ impl BpyPropCollectionTarget for SetXrActionMapBindingTarget {
             Self::PoseRotation(_) => "pose_rotation".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Threshold(v) => PyList::new(py, v),
-            Self::PoseLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PoseRotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Threshold(v) => TargetValues::F32(v.as_slice()),
+            Self::PoseLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PoseRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Threshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapBindingTarget::Threshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapBindingTarget::PoseLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::PoseRotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapBindingTarget::PoseRotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }

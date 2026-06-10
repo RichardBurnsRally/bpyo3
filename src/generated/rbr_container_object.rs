@@ -35,25 +35,34 @@ impl BpyPropCollectionTarget for GetRBRContainerObjectTarget {
             Self::RandomUpperBound(_) => "random_upper_bound".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ContainerId(v) => PyList::new(py, v),
-            Self::Flag(v) => PyList::new(py, v),
-            Self::RandomUpperBound(v) => PyList::new(py, v),
+            Self::ContainerId(v) => TargetValues::I64(v.as_slice()),
+            Self::Flag(v) => TargetValues::I64(v.as_slice()),
+            Self::RandomUpperBound(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ContainerId(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetRBRContainerObjectTarget::ContainerId: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Flag(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetRBRContainerObjectTarget::Flag: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RandomUpperBound(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetRBRContainerObjectTarget::RandomUpperBound: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -67,25 +76,34 @@ impl BpyPropCollectionTarget for SetRBRContainerObjectTarget {
             Self::RandomUpperBound(_) => "random_upper_bound".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ContainerId(v) => PyList::new(py, v),
-            Self::Flag(v) => PyList::new(py, v),
-            Self::RandomUpperBound(v) => PyList::new(py, v),
+            Self::ContainerId(v) => TargetValues::I64(v.as_slice()),
+            Self::Flag(v) => TargetValues::I64(v.as_slice()),
+            Self::RandomUpperBound(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ContainerId(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetRBRContainerObjectTarget::ContainerId: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Flag(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetRBRContainerObjectTarget::Flag: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RandomUpperBound(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetRBRContainerObjectTarget::RandomUpperBound: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

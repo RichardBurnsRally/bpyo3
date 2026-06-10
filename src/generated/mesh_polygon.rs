@@ -54,68 +54,98 @@ impl BpyPropCollectionTarget for GetMeshPolygonTarget {
             Self::Index(_) => "index".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::LoopStart(v) => PyList::new(py, v),
-            Self::LoopTotal(v) => PyList::new(py, v),
-            Self::MaterialIndex(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::UseSmooth(v) => PyList::new(py, v),
-            Self::Normal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Center(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Area(v) => PyList::new(py, v),
-            Self::Index(v) => PyList::new(py, v),
+            Self::Vertices(v) => TargetValues::I64(v.as_slice()),
+            Self::LoopStart(v) => TargetValues::I64(v.as_slice()),
+            Self::LoopTotal(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
+            Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Center(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Area(v) => TargetValues::F32(v.as_slice()),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::Vertices: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LoopStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::LoopStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LoopTotal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::LoopTotal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::MaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSmooth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::UseSmooth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Normal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::Normal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Center(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::Center: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Area(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::Area: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshPolygonTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -132,41 +162,58 @@ impl BpyPropCollectionTarget for SetMeshPolygonTarget {
             Self::UseSmooth(_) => "use_smooth".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::LoopStart(v) => PyList::new(py, v),
-            Self::MaterialIndex(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::UseSmooth(v) => PyList::new(py, v),
+            Self::Vertices(v) => TargetValues::I64(v.as_slice()),
+            Self::LoopStart(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshPolygonTarget::Vertices: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LoopStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshPolygonTarget::LoopStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshPolygonTarget::MaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshPolygonTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshPolygonTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSmooth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshPolygonTarget::UseSmooth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

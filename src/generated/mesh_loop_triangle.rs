@@ -44,59 +44,82 @@ impl BpyPropCollectionTarget for GetMeshLoopTriangleTarget {
             Self::UseSmooth(_) => "use_smooth".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::Loops(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::PolygonIndex(v) => PyList::new(py, v),
-            Self::Normal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SplitNormals(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Area(v) => PyList::new(py, v),
-            Self::Index(v) => PyList::new(py, v),
-            Self::MaterialIndex(v) => PyList::new(py, v),
-            Self::UseSmooth(v) => PyList::new(py, v),
+            Self::Vertices(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Loops(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::PolygonIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SplitNormals(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::Area(v) => TargetValues::F32(v.as_slice()),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Vertices: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Loops(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Loops: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::PolygonIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::PolygonIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Normal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Normal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::SplitNormals(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::SplitNormals: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Area(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Area: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::MaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSmooth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::UseSmooth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -106,10 +129,10 @@ impl BpyPropCollectionTarget for SetMeshLoopTriangleTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
 }

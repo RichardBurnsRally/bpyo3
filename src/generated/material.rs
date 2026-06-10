@@ -103,143 +103,218 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
             Self::IsGreasePencil(_) => "is_grease_pencil".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::AlphaThreshold(v) => PyList::new(py, v),
-            Self::UseTransparencyOverlap(v) => PyList::new(py, v),
-            Self::ShowTransparentBack(v) => PyList::new(py, v),
-            Self::UseBackfaceCulling(v) => PyList::new(py, v),
-            Self::UseBackfaceCullingShadow(v) => PyList::new(py, v),
-            Self::UseBackfaceCullingLightprobeVolume(v) => PyList::new(py, v),
-            Self::UseTransparentShadow(v) => PyList::new(py, v),
-            Self::UseRaytraceRefraction(v) => PyList::new(py, v),
-            Self::UseScreenRefraction(v) => PyList::new(py, v),
-            Self::UseSssTranslucency(v) => PyList::new(py, v),
-            Self::RefractionDepth(v) => PyList::new(py, v),
-            Self::UseThicknessFromShadow(v) => PyList::new(py, v),
-            Self::MaxVertexDisplacement(v) => PyList::new(py, v),
-            Self::UsePreviewWorld(v) => PyList::new(py, v),
-            Self::PassIndex(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
-            Self::PaintActiveSlot(v) => PyList::new(py, v),
-            Self::PaintCloneSlot(v) => PyList::new(py, v),
-            Self::DiffuseColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SpecularColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Roughness(v) => PyList::new(py, v),
-            Self::SpecularIntensity(v) => PyList::new(py, v),
-            Self::Metallic(v) => PyList::new(py, v),
-            Self::LineColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::LinePriority(v) => PyList::new(py, v),
-            Self::IsGreasePencil(v) => PyList::new(py, v),
+            Self::AlphaThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::UseTransparencyOverlap(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowTransparentBack(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBackfaceCulling(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBackfaceCullingShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBackfaceCullingLightprobeVolume(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseTransparentShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRaytraceRefraction(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseScreenRefraction(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSssTranslucency(v) => TargetValues::Bool(v.as_slice()),
+            Self::RefractionDepth(v) => TargetValues::F32(v.as_slice()),
+            Self::UseThicknessFromShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::MaxVertexDisplacement(v) => TargetValues::F32(v.as_slice()),
+            Self::UsePreviewWorld(v) => TargetValues::Bool(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
+            Self::PaintActiveSlot(v) => TargetValues::I64(v.as_slice()),
+            Self::PaintCloneSlot(v) => TargetValues::I64(v.as_slice()),
+            Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SpecularColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Roughness(v) => TargetValues::F32(v.as_slice()),
+            Self::SpecularIntensity(v) => TargetValues::F32(v.as_slice()),
+            Self::Metallic(v) => TargetValues::F32(v.as_slice()),
+            Self::LineColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::LinePriority(v) => TargetValues::I64(v.as_slice()),
+            Self::IsGreasePencil(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::AlphaThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::AlphaThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTransparencyOverlap(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseTransparencyOverlap: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowTransparentBack(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::ShowTransparentBack: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBackfaceCulling(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseBackfaceCulling: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBackfaceCullingShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseBackfaceCullingShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBackfaceCullingLightprobeVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseBackfaceCullingLightprobeVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTransparentShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseTransparentShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRaytraceRefraction(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseRaytraceRefraction: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseScreenRefraction(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseScreenRefraction: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSssTranslucency(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseSssTranslucency: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RefractionDepth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::RefractionDepth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseThicknessFromShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseThicknessFromShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaxVertexDisplacement(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::MaxVertexDisplacement: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePreviewWorld(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UsePreviewWorld: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::PassIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PaintActiveSlot(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::PaintActiveSlot: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PaintCloneSlot(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::PaintCloneSlot: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DiffuseColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::DiffuseColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::SpecularColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::SpecularColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Roughness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::Roughness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SpecularIntensity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::SpecularIntensity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Metallic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::Metallic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::LineColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::LinePriority(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::LinePriority: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsGreasePencil(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaterialTarget::IsGreasePencil: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -275,138 +350,210 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
             Self::LinePriority(_) => "line_priority".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::AlphaThreshold(v) => PyList::new(py, v),
-            Self::UseTransparencyOverlap(v) => PyList::new(py, v),
-            Self::ShowTransparentBack(v) => PyList::new(py, v),
-            Self::UseBackfaceCulling(v) => PyList::new(py, v),
-            Self::UseBackfaceCullingShadow(v) => PyList::new(py, v),
-            Self::UseBackfaceCullingLightprobeVolume(v) => PyList::new(py, v),
-            Self::UseTransparentShadow(v) => PyList::new(py, v),
-            Self::UseRaytraceRefraction(v) => PyList::new(py, v),
-            Self::UseScreenRefraction(v) => PyList::new(py, v),
-            Self::UseSssTranslucency(v) => PyList::new(py, v),
-            Self::RefractionDepth(v) => PyList::new(py, v),
-            Self::UseThicknessFromShadow(v) => PyList::new(py, v),
-            Self::MaxVertexDisplacement(v) => PyList::new(py, v),
-            Self::UsePreviewWorld(v) => PyList::new(py, v),
-            Self::PassIndex(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
-            Self::PaintActiveSlot(v) => PyList::new(py, v),
-            Self::PaintCloneSlot(v) => PyList::new(py, v),
-            Self::DiffuseColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SpecularColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Roughness(v) => PyList::new(py, v),
-            Self::SpecularIntensity(v) => PyList::new(py, v),
-            Self::Metallic(v) => PyList::new(py, v),
-            Self::LineColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::LinePriority(v) => PyList::new(py, v),
+            Self::AlphaThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::UseTransparencyOverlap(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowTransparentBack(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBackfaceCulling(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBackfaceCullingShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBackfaceCullingLightprobeVolume(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseTransparentShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRaytraceRefraction(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseScreenRefraction(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSssTranslucency(v) => TargetValues::Bool(v.as_slice()),
+            Self::RefractionDepth(v) => TargetValues::F32(v.as_slice()),
+            Self::UseThicknessFromShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::MaxVertexDisplacement(v) => TargetValues::F32(v.as_slice()),
+            Self::UsePreviewWorld(v) => TargetValues::Bool(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
+            Self::PaintActiveSlot(v) => TargetValues::I64(v.as_slice()),
+            Self::PaintCloneSlot(v) => TargetValues::I64(v.as_slice()),
+            Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SpecularColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Roughness(v) => TargetValues::F32(v.as_slice()),
+            Self::SpecularIntensity(v) => TargetValues::F32(v.as_slice()),
+            Self::Metallic(v) => TargetValues::F32(v.as_slice()),
+            Self::LineColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::LinePriority(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::AlphaThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::AlphaThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTransparencyOverlap(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseTransparencyOverlap: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowTransparentBack(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::ShowTransparentBack: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBackfaceCulling(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseBackfaceCulling: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBackfaceCullingShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseBackfaceCullingShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBackfaceCullingLightprobeVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseBackfaceCullingLightprobeVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTransparentShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseTransparentShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRaytraceRefraction(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseRaytraceRefraction: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseScreenRefraction(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseScreenRefraction: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSssTranslucency(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseSssTranslucency: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RefractionDepth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::RefractionDepth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseThicknessFromShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseThicknessFromShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaxVertexDisplacement(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::MaxVertexDisplacement: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePreviewWorld(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UsePreviewWorld: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::PassIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PaintActiveSlot(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::PaintActiveSlot: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PaintCloneSlot(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::PaintCloneSlot: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DiffuseColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::DiffuseColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::SpecularColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::SpecularColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Roughness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::Roughness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SpecularIntensity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::SpecularIntensity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Metallic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::Metallic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::LineColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::LinePriority(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaterialTarget::LinePriority: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

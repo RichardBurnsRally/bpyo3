@@ -5,7 +5,7 @@ edition = "2021"
 
 [dependencies]
 pyo3 = { version = "0.27", features = ["abi3-py39"] }
-bytemuck = "1.18"
+bytemuck = { version = "1.18", features = ["extern_crate_alloc"] }
 
 [dev-dependencies]
 libc = "0.2"

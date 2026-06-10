@@ -56,64 +56,90 @@ impl BpyPropCollectionTarget for GetKeyframeTarget {
             Self::HandleRight(_) => "handle_right".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SelectLeftHandle(v) => PyList::new(py, v),
-            Self::SelectRightHandle(v) => PyList::new(py, v),
-            Self::SelectControlPoint(v) => PyList::new(py, v),
-            Self::Back(v) => PyList::new(py, v),
-            Self::Amplitude(v) => PyList::new(py, v),
-            Self::Period(v) => PyList::new(py, v),
-            Self::HandleLeft(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CoUi(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::HandleRight(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::SelectLeftHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectRightHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectControlPoint(v) => TargetValues::Bool(v.as_slice()),
+            Self::Back(v) => TargetValues::F32(v.as_slice()),
+            Self::Amplitude(v) => TargetValues::F32(v.as_slice()),
+            Self::Period(v) => TargetValues::F32(v.as_slice()),
+            Self::HandleLeft(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CoUi(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::HandleRight(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SelectLeftHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::SelectLeftHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectRightHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::SelectRightHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectControlPoint(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::SelectControlPoint: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Back(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::Back: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Amplitude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::Amplitude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Period(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::Period: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HandleLeft(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::HandleLeft: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::CoUi(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::CoUi: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::HandleRight(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyframeTarget::HandleRight: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }
@@ -134,64 +160,90 @@ impl BpyPropCollectionTarget for SetKeyframeTarget {
             Self::HandleRight(_) => "handle_right".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SelectLeftHandle(v) => PyList::new(py, v),
-            Self::SelectRightHandle(v) => PyList::new(py, v),
-            Self::SelectControlPoint(v) => PyList::new(py, v),
-            Self::Back(v) => PyList::new(py, v),
-            Self::Amplitude(v) => PyList::new(py, v),
-            Self::Period(v) => PyList::new(py, v),
-            Self::HandleLeft(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CoUi(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::HandleRight(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::SelectLeftHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectRightHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectControlPoint(v) => TargetValues::Bool(v.as_slice()),
+            Self::Back(v) => TargetValues::F32(v.as_slice()),
+            Self::Amplitude(v) => TargetValues::F32(v.as_slice()),
+            Self::Period(v) => TargetValues::F32(v.as_slice()),
+            Self::HandleLeft(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CoUi(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::HandleRight(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SelectLeftHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::SelectLeftHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectRightHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::SelectRightHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectControlPoint(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::SelectControlPoint: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Back(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::Back: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Amplitude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::Amplitude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Period(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::Period: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HandleLeft(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::HandleLeft: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::CoUi(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::CoUi: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::HandleRight(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyframeTarget::HandleRight: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }

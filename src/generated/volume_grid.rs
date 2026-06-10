@@ -32,26 +32,34 @@ impl BpyPropCollectionTarget for GetVolumeGridTarget {
             Self::IsLoaded(_) => "is_loaded".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Channels(v) => PyList::new(py, v),
-            Self::MatrixObject(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::IsLoaded(v) => PyList::new(py, v),
+            Self::Channels(v) => TargetValues::I64(v.as_slice()),
+            Self::MatrixObject(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::IsLoaded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Channels(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetVolumeGridTarget::Channels: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MatrixObject(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetVolumeGridTarget::MatrixObject: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::IsLoaded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetVolumeGridTarget::IsLoaded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -61,10 +69,10 @@ impl BpyPropCollectionTarget for SetVolumeGridTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
 }

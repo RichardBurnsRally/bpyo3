@@ -40,35 +40,50 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
             Self::ExtensionShowPanelAvailable(_) => "extension_show_panel_available".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ExtensionsUpdates(v) => PyList::new(py, v),
-            Self::ExtensionsBlocked(v) => PyList::new(py, v),
-            Self::IsInterfaceLocked(v) => PyList::new(py, v),
-            Self::ExtensionShowPanelInstalled(v) => PyList::new(py, v),
-            Self::ExtensionShowPanelAvailable(v) => PyList::new(py, v),
+            Self::ExtensionsUpdates(v) => TargetValues::I64(v.as_slice()),
+            Self::ExtensionsBlocked(v) => TargetValues::I64(v.as_slice()),
+            Self::IsInterfaceLocked(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExtensionShowPanelInstalled(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExtensionShowPanelAvailable(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ExtensionsUpdates(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetWindowManagerTarget::ExtensionsUpdates: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExtensionsBlocked(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetWindowManagerTarget::ExtensionsBlocked: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsInterfaceLocked(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWindowManagerTarget::IsInterfaceLocked: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExtensionShowPanelInstalled(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWindowManagerTarget::ExtensionShowPanelInstalled: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExtensionShowPanelAvailable(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWindowManagerTarget::ExtensionShowPanelAvailable: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -83,30 +98,42 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
             Self::ExtensionShowPanelAvailable(_) => "extension_show_panel_available".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ExtensionsUpdates(v) => PyList::new(py, v),
-            Self::ExtensionsBlocked(v) => PyList::new(py, v),
-            Self::ExtensionShowPanelInstalled(v) => PyList::new(py, v),
-            Self::ExtensionShowPanelAvailable(v) => PyList::new(py, v),
+            Self::ExtensionsUpdates(v) => TargetValues::I64(v.as_slice()),
+            Self::ExtensionsBlocked(v) => TargetValues::I64(v.as_slice()),
+            Self::ExtensionShowPanelInstalled(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExtensionShowPanelAvailable(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ExtensionsUpdates(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetWindowManagerTarget::ExtensionsUpdates: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExtensionsBlocked(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetWindowManagerTarget::ExtensionsBlocked: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExtensionShowPanelInstalled(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWindowManagerTarget::ExtensionShowPanelInstalled: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExtensionShowPanelAvailable(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWindowManagerTarget::ExtensionShowPanelAvailable: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

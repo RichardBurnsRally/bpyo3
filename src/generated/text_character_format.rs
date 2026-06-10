@@ -44,40 +44,58 @@ impl BpyPropCollectionTarget for GetTextCharacterFormatTarget {
             Self::Kerning(_) => "kerning".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseBold(v) => PyList::new(py, v),
-            Self::UseItalic(v) => PyList::new(py, v),
-            Self::UseUnderline(v) => PyList::new(py, v),
-            Self::UseSmallCaps(v) => PyList::new(py, v),
-            Self::MaterialIndex(v) => PyList::new(py, v),
-            Self::Kerning(v) => PyList::new(py, v),
+            Self::UseBold(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseItalic(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnderline(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmallCaps(v) => TargetValues::Bool(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Kerning(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseBold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextCharacterFormatTarget::UseBold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseItalic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextCharacterFormatTarget::UseItalic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseUnderline(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextCharacterFormatTarget::UseUnderline: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSmallCaps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextCharacterFormatTarget::UseSmallCaps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextCharacterFormatTarget::MaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Kerning(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextCharacterFormatTarget::Kerning: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -94,40 +112,58 @@ impl BpyPropCollectionTarget for SetTextCharacterFormatTarget {
             Self::Kerning(_) => "kerning".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseBold(v) => PyList::new(py, v),
-            Self::UseItalic(v) => PyList::new(py, v),
-            Self::UseUnderline(v) => PyList::new(py, v),
-            Self::UseSmallCaps(v) => PyList::new(py, v),
-            Self::MaterialIndex(v) => PyList::new(py, v),
-            Self::Kerning(v) => PyList::new(py, v),
+            Self::UseBold(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseItalic(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnderline(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmallCaps(v) => TargetValues::Bool(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Kerning(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseBold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextCharacterFormatTarget::UseBold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseItalic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextCharacterFormatTarget::UseItalic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseUnderline(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextCharacterFormatTarget::UseUnderline: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSmallCaps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextCharacterFormatTarget::UseSmallCaps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextCharacterFormatTarget::MaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Kerning(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextCharacterFormatTarget::Kerning: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

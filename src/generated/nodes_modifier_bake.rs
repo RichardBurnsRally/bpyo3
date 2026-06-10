@@ -40,35 +40,50 @@ impl BpyPropCollectionTarget for GetNodesModifierBakeTarget {
             Self::BakeId(_) => "bake_id".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::UseCustomSimulationFrameRange(v) => PyList::new(py, v),
-            Self::UseCustomPath(v) => PyList::new(py, v),
-            Self::BakeId(v) => PyList::new(py, v),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::UseCustomSimulationFrameRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomPath(v) => TargetValues::Bool(v.as_slice()),
+            Self::BakeId(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodesModifierBakeTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodesModifierBakeTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomSimulationFrameRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodesModifierBakeTarget::UseCustomSimulationFrameRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomPath(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodesModifierBakeTarget::UseCustomPath: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BakeId(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodesModifierBakeTarget::BakeId: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -83,30 +98,42 @@ impl BpyPropCollectionTarget for SetNodesModifierBakeTarget {
             Self::UseCustomPath(_) => "use_custom_path".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::UseCustomSimulationFrameRange(v) => PyList::new(py, v),
-            Self::UseCustomPath(v) => PyList::new(py, v),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::UseCustomSimulationFrameRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomPath(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodesModifierBakeTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodesModifierBakeTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomSimulationFrameRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodesModifierBakeTarget::UseCustomSimulationFrameRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomPath(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodesModifierBakeTarget::UseCustomPath: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

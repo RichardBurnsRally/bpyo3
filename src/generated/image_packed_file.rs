@@ -30,20 +30,26 @@ impl BpyPropCollectionTarget for GetImagePackedFileTarget {
             Self::TileNumber(_) => "tile_number".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::View(v) => PyList::new(py, v),
-            Self::TileNumber(v) => PyList::new(py, v),
+            Self::View(v) => TargetValues::I64(v.as_slice()),
+            Self::TileNumber(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::View(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetImagePackedFileTarget::View: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TileNumber(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetImagePackedFileTarget::TileNumber: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -53,10 +59,10 @@ impl BpyPropCollectionTarget for SetImagePackedFileTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
 }

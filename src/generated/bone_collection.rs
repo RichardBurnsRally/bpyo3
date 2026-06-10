@@ -48,55 +48,82 @@ impl BpyPropCollectionTarget for GetBoneCollectionTarget {
             Self::ChildNumber(_) => "child_number".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsExpanded(v) => PyList::new(py, v),
-            Self::IsVisible(v) => PyList::new(py, v),
-            Self::IsVisibleAncestors(v) => PyList::new(py, v),
-            Self::IsVisibleEffectively(v) => PyList::new(py, v),
-            Self::IsSolo(v) => PyList::new(py, v),
-            Self::IsLocalOverride(v) => PyList::new(py, v),
-            Self::IsEditable(v) => PyList::new(py, v),
-            Self::Index(v) => PyList::new(py, v),
-            Self::ChildNumber(v) => PyList::new(py, v),
+            Self::IsExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsVisible(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsVisibleAncestors(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsVisibleEffectively(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsSolo(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsLocalOverride(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsEditable(v) => TargetValues::Bool(v.as_slice()),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::ChildNumber(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoneCollectionTarget::IsExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsVisible(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoneCollectionTarget::IsVisible: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsVisibleAncestors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoneCollectionTarget::IsVisibleAncestors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsVisibleEffectively(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoneCollectionTarget::IsVisibleEffectively: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsSolo(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoneCollectionTarget::IsSolo: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsLocalOverride(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoneCollectionTarget::IsLocalOverride: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEditable(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoneCollectionTarget::IsEditable: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoneCollectionTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildNumber(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoneCollectionTarget::ChildNumber: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -111,30 +138,42 @@ impl BpyPropCollectionTarget for SetBoneCollectionTarget {
             Self::ChildNumber(_) => "child_number".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsExpanded(v) => PyList::new(py, v),
-            Self::IsVisible(v) => PyList::new(py, v),
-            Self::IsSolo(v) => PyList::new(py, v),
-            Self::ChildNumber(v) => PyList::new(py, v),
+            Self::IsExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsVisible(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsSolo(v) => TargetValues::Bool(v.as_slice()),
+            Self::ChildNumber(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoneCollectionTarget::IsExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsVisible(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoneCollectionTarget::IsVisible: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsSolo(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoneCollectionTarget::IsSolo: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildNumber(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoneCollectionTarget::ChildNumber: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -136,196 +136,306 @@ impl BpyPropCollectionTarget for GetDynamicPaintSurfaceTarget {
             Self::IsCacheUser(_) => "is_cache_user".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsActive(v) => PyList::new(py, v),
-            Self::UseDissolve(v) => PyList::new(py, v),
-            Self::DissolveSpeed(v) => PyList::new(py, v),
-            Self::UseDrying(v) => PyList::new(py, v),
-            Self::DrySpeed(v) => PyList::new(py, v),
-            Self::ImageResolution(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameSubsteps(v) => PyList::new(py, v),
-            Self::UseAntialiasing(v) => PyList::new(py, v),
-            Self::BrushInfluenceScale(v) => PyList::new(py, v),
-            Self::BrushRadiusScale(v) => PyList::new(py, v),
-            Self::InitColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseDryLog(v) => PyList::new(py, v),
-            Self::UseDissolveLog(v) => PyList::new(py, v),
-            Self::UseSpread(v) => PyList::new(py, v),
-            Self::SpreadSpeed(v) => PyList::new(py, v),
-            Self::ColorDryThreshold(v) => PyList::new(py, v),
-            Self::ColorSpreadSpeed(v) => PyList::new(py, v),
-            Self::UseDrip(v) => PyList::new(py, v),
-            Self::UseShrink(v) => PyList::new(py, v),
-            Self::ShrinkSpeed(v) => PyList::new(py, v),
-            Self::DripVelocity(v) => PyList::new(py, v),
-            Self::DripAcceleration(v) => PyList::new(py, v),
-            Self::UsePremultiply(v) => PyList::new(py, v),
-            Self::UseOutputA(v) => PyList::new(py, v),
-            Self::UseOutputB(v) => PyList::new(py, v),
-            Self::DepthClamp(v) => PyList::new(py, v),
-            Self::DisplaceFactor(v) => PyList::new(py, v),
-            Self::UseIncrementalDisplace(v) => PyList::new(py, v),
-            Self::WaveDamping(v) => PyList::new(py, v),
-            Self::WaveSpeed(v) => PyList::new(py, v),
-            Self::WaveTimescale(v) => PyList::new(py, v),
-            Self::WaveSpring(v) => PyList::new(py, v),
-            Self::WaveSmoothness(v) => PyList::new(py, v),
-            Self::UseWaveOpenBorder(v) => PyList::new(py, v),
-            Self::IsCacheUser(v) => PyList::new(py, v),
+            Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDissolve(v) => TargetValues::Bool(v.as_slice()),
+            Self::DissolveSpeed(v) => TargetValues::I64(v.as_slice()),
+            Self::UseDrying(v) => TargetValues::Bool(v.as_slice()),
+            Self::DrySpeed(v) => TargetValues::I64(v.as_slice()),
+            Self::ImageResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameSubsteps(v) => TargetValues::I64(v.as_slice()),
+            Self::UseAntialiasing(v) => TargetValues::Bool(v.as_slice()),
+            Self::BrushInfluenceScale(v) => TargetValues::F32(v.as_slice()),
+            Self::BrushRadiusScale(v) => TargetValues::F32(v.as_slice()),
+            Self::InitColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseDryLog(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDissolveLog(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSpread(v) => TargetValues::Bool(v.as_slice()),
+            Self::SpreadSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::ColorDryThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::ColorSpreadSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::UseDrip(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseShrink(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShrinkSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::DripVelocity(v) => TargetValues::F32(v.as_slice()),
+            Self::DripAcceleration(v) => TargetValues::F32(v.as_slice()),
+            Self::UsePremultiply(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOutputA(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOutputB(v) => TargetValues::Bool(v.as_slice()),
+            Self::DepthClamp(v) => TargetValues::F32(v.as_slice()),
+            Self::DisplaceFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::UseIncrementalDisplace(v) => TargetValues::Bool(v.as_slice()),
+            Self::WaveDamping(v) => TargetValues::F32(v.as_slice()),
+            Self::WaveSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::WaveTimescale(v) => TargetValues::F32(v.as_slice()),
+            Self::WaveSpring(v) => TargetValues::F32(v.as_slice()),
+            Self::WaveSmoothness(v) => TargetValues::F32(v.as_slice()),
+            Self::UseWaveOpenBorder(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsCacheUser(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsActive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::IsActive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDissolve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseDissolve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DissolveSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::DissolveSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrying(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseDrying: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DrySpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::DrySpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ImageResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::ImageResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameSubsteps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::FrameSubsteps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAntialiasing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseAntialiasing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BrushInfluenceScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::BrushInfluenceScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BrushRadiusScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::BrushRadiusScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InitColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::InitColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::UseDryLog(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseDryLog: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDissolveLog(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseDissolveLog: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSpread(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseSpread: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SpreadSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::SpreadSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ColorDryThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::ColorDryThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ColorSpreadSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::ColorSpreadSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseDrip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseShrink(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseShrink: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShrinkSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::ShrinkSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DripVelocity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::DripVelocity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DripAcceleration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::DripAcceleration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePremultiply(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UsePremultiply: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOutputA(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseOutputA: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOutputB(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseOutputB: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DepthClamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::DepthClamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplaceFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::DisplaceFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIncrementalDisplace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseIncrementalDisplace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveDamping(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::WaveDamping: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::WaveSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveTimescale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::WaveTimescale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveSpring(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::WaveSpring: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveSmoothness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::WaveSmoothness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseWaveOpenBorder(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::UseWaveOpenBorder: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsCacheUser(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::IsCacheUser: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -372,191 +482,298 @@ impl BpyPropCollectionTarget for SetDynamicPaintSurfaceTarget {
             Self::UseWaveOpenBorder(_) => "use_wave_open_border".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsActive(v) => PyList::new(py, v),
-            Self::UseDissolve(v) => PyList::new(py, v),
-            Self::DissolveSpeed(v) => PyList::new(py, v),
-            Self::UseDrying(v) => PyList::new(py, v),
-            Self::DrySpeed(v) => PyList::new(py, v),
-            Self::ImageResolution(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameSubsteps(v) => PyList::new(py, v),
-            Self::UseAntialiasing(v) => PyList::new(py, v),
-            Self::BrushInfluenceScale(v) => PyList::new(py, v),
-            Self::BrushRadiusScale(v) => PyList::new(py, v),
-            Self::InitColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseDryLog(v) => PyList::new(py, v),
-            Self::UseDissolveLog(v) => PyList::new(py, v),
-            Self::UseSpread(v) => PyList::new(py, v),
-            Self::SpreadSpeed(v) => PyList::new(py, v),
-            Self::ColorDryThreshold(v) => PyList::new(py, v),
-            Self::ColorSpreadSpeed(v) => PyList::new(py, v),
-            Self::UseDrip(v) => PyList::new(py, v),
-            Self::UseShrink(v) => PyList::new(py, v),
-            Self::ShrinkSpeed(v) => PyList::new(py, v),
-            Self::DripVelocity(v) => PyList::new(py, v),
-            Self::DripAcceleration(v) => PyList::new(py, v),
-            Self::UsePremultiply(v) => PyList::new(py, v),
-            Self::UseOutputA(v) => PyList::new(py, v),
-            Self::UseOutputB(v) => PyList::new(py, v),
-            Self::DepthClamp(v) => PyList::new(py, v),
-            Self::DisplaceFactor(v) => PyList::new(py, v),
-            Self::UseIncrementalDisplace(v) => PyList::new(py, v),
-            Self::WaveDamping(v) => PyList::new(py, v),
-            Self::WaveSpeed(v) => PyList::new(py, v),
-            Self::WaveTimescale(v) => PyList::new(py, v),
-            Self::WaveSpring(v) => PyList::new(py, v),
-            Self::WaveSmoothness(v) => PyList::new(py, v),
-            Self::UseWaveOpenBorder(v) => PyList::new(py, v),
+            Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDissolve(v) => TargetValues::Bool(v.as_slice()),
+            Self::DissolveSpeed(v) => TargetValues::I64(v.as_slice()),
+            Self::UseDrying(v) => TargetValues::Bool(v.as_slice()),
+            Self::DrySpeed(v) => TargetValues::I64(v.as_slice()),
+            Self::ImageResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameSubsteps(v) => TargetValues::I64(v.as_slice()),
+            Self::UseAntialiasing(v) => TargetValues::Bool(v.as_slice()),
+            Self::BrushInfluenceScale(v) => TargetValues::F32(v.as_slice()),
+            Self::BrushRadiusScale(v) => TargetValues::F32(v.as_slice()),
+            Self::InitColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseDryLog(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDissolveLog(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSpread(v) => TargetValues::Bool(v.as_slice()),
+            Self::SpreadSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::ColorDryThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::ColorSpreadSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::UseDrip(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseShrink(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShrinkSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::DripVelocity(v) => TargetValues::F32(v.as_slice()),
+            Self::DripAcceleration(v) => TargetValues::F32(v.as_slice()),
+            Self::UsePremultiply(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOutputA(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOutputB(v) => TargetValues::Bool(v.as_slice()),
+            Self::DepthClamp(v) => TargetValues::F32(v.as_slice()),
+            Self::DisplaceFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::UseIncrementalDisplace(v) => TargetValues::Bool(v.as_slice()),
+            Self::WaveDamping(v) => TargetValues::F32(v.as_slice()),
+            Self::WaveSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::WaveTimescale(v) => TargetValues::F32(v.as_slice()),
+            Self::WaveSpring(v) => TargetValues::F32(v.as_slice()),
+            Self::WaveSmoothness(v) => TargetValues::F32(v.as_slice()),
+            Self::UseWaveOpenBorder(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsActive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::IsActive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDissolve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseDissolve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DissolveSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::DissolveSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrying(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseDrying: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DrySpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::DrySpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ImageResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::ImageResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameSubsteps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::FrameSubsteps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAntialiasing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseAntialiasing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BrushInfluenceScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::BrushInfluenceScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BrushRadiusScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::BrushRadiusScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InitColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::InitColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::UseDryLog(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseDryLog: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDissolveLog(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseDissolveLog: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSpread(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseSpread: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SpreadSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::SpreadSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ColorDryThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::ColorDryThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ColorSpreadSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::ColorSpreadSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseDrip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseShrink(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseShrink: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShrinkSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::ShrinkSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DripVelocity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::DripVelocity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DripAcceleration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::DripAcceleration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePremultiply(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UsePremultiply: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOutputA(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseOutputA: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOutputB(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseOutputB: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DepthClamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::DepthClamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplaceFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::DisplaceFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIncrementalDisplace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseIncrementalDisplace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveDamping(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::WaveDamping: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::WaveSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveTimescale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::WaveTimescale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveSpring(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::WaveSpring: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WaveSmoothness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::WaveSmoothness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseWaveOpenBorder(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::UseWaveOpenBorder: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

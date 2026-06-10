@@ -29,16 +29,18 @@ impl BpyPropCollectionTarget for GetFloat2AttributeValueTarget {
             Self::Vector(_) => "vector".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vector(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Vector(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vector(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFloat2AttributeValueTarget::Vector: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }
@@ -50,16 +52,18 @@ impl BpyPropCollectionTarget for SetFloat2AttributeValueTarget {
             Self::Vector(_) => "vector".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vector(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Vector(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vector(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFloat2AttributeValueTarget::Vector: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }

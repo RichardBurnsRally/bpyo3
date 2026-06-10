@@ -56,65 +56,98 @@ impl BpyPropCollectionTarget for GetSomeModifierTarget {
             Self::PersistentUid(_) => "persistent_uid".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowViewport(v) => PyList::new(py, v),
-            Self::ShowRender(v) => PyList::new(py, v),
-            Self::ShowInEditmode(v) => PyList::new(py, v),
-            Self::ShowOnCage(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::IsActive(v) => PyList::new(py, v),
-            Self::UsePinToLast(v) => PyList::new(py, v),
-            Self::IsOverrideData(v) => PyList::new(py, v),
-            Self::UseApplyOnSpline(v) => PyList::new(py, v),
-            Self::ExecutionTime(v) => PyList::new(py, v),
-            Self::PersistentUid(v) => PyList::new(py, v),
+            Self::ShowViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInEditmode(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowOnCage(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePinToLast(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsOverrideData(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseApplyOnSpline(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExecutionTime(v) => TargetValues::F32(v.as_slice()),
+            Self::PersistentUid(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::ShowViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::ShowRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInEditmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::ShowInEditmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowOnCage(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::ShowOnCage: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsActive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::IsActive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePinToLast(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::UsePinToLast: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsOverrideData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::IsOverrideData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseApplyOnSpline(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::UseApplyOnSpline: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ExecutionTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::ExecutionTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PersistentUid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeModifierTarget::PersistentUid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -133,50 +166,74 @@ impl BpyPropCollectionTarget for SetSomeModifierTarget {
             Self::UseApplyOnSpline(_) => "use_apply_on_spline".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowViewport(v) => PyList::new(py, v),
-            Self::ShowRender(v) => PyList::new(py, v),
-            Self::ShowInEditmode(v) => PyList::new(py, v),
-            Self::ShowOnCage(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::IsActive(v) => PyList::new(py, v),
-            Self::UsePinToLast(v) => PyList::new(py, v),
-            Self::UseApplyOnSpline(v) => PyList::new(py, v),
+            Self::ShowViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInEditmode(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowOnCage(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePinToLast(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseApplyOnSpline(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeModifierTarget::ShowViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeModifierTarget::ShowRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInEditmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeModifierTarget::ShowInEditmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowOnCage(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeModifierTarget::ShowOnCage: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeModifierTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsActive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeModifierTarget::IsActive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePinToLast(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeModifierTarget::UsePinToLast: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseApplyOnSpline(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeModifierTarget::UseApplyOnSpline: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

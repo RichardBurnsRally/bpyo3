@@ -34,26 +34,34 @@ impl BpyPropCollectionTarget for GetPointTarget {
             Self::Index(_) => "index".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Radius(v) => PyList::new(py, v),
-            Self::Index(v) => PyList::new(py, v),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -66,21 +74,26 @@ impl BpyPropCollectionTarget for SetPointTarget {
             Self::Radius(_) => "radius".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Radius(v) => PyList::new(py, v),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPointTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPointTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

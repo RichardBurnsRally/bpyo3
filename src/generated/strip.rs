@@ -79,100 +79,154 @@ impl BpyPropCollectionTarget for GetStripTarget {
             Self::ShowRetimingKeys(_) => "show_retiming_keys".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Select(v) => PyList::new(py, v),
-            Self::SelectLeftHandle(v) => PyList::new(py, v),
-            Self::SelectRightHandle(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::Lock(v) => PyList::new(py, v),
-            Self::FrameFinalDuration(v) => PyList::new(py, v),
-            Self::FrameDuration(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameFinalStart(v) => PyList::new(py, v),
-            Self::FrameFinalEnd(v) => PyList::new(py, v),
-            Self::FrameOffsetStart(v) => PyList::new(py, v),
-            Self::FrameOffsetEnd(v) => PyList::new(py, v),
-            Self::Channel(v) => PyList::new(py, v),
-            Self::UseLinearModifiers(v) => PyList::new(py, v),
-            Self::BlendAlpha(v) => PyList::new(py, v),
-            Self::EffectFader(v) => PyList::new(py, v),
-            Self::UseDefaultFade(v) => PyList::new(py, v),
-            Self::ShowRetimingKeys(v) => PyList::new(py, v),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectLeftHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectRightHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameFinalDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameFinalStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameFinalEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameOffsetStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameOffsetEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::Channel(v) => TargetValues::I64(v.as_slice()),
+            Self::UseLinearModifiers(v) => TargetValues::Bool(v.as_slice()),
+            Self::BlendAlpha(v) => TargetValues::F32(v.as_slice()),
+            Self::EffectFader(v) => TargetValues::F32(v.as_slice()),
+            Self::UseDefaultFade(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowRetimingKeys(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectLeftHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::SelectLeftHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectRightHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::SelectRightHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameFinalDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::FrameFinalDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::FrameDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameFinalStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::FrameFinalStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameFinalEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::FrameFinalEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffsetStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::FrameOffsetStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffsetEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::FrameOffsetEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Channel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::Channel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLinearModifiers(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::UseLinearModifiers: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::BlendAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EffectFader(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::EffectFader: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDefaultFade(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::UseDefaultFade: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowRetimingKeys(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripTarget::ShowRetimingKeys: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -200,95 +254,146 @@ impl BpyPropCollectionTarget for SetStripTarget {
             Self::ShowRetimingKeys(_) => "show_retiming_keys".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Select(v) => PyList::new(py, v),
-            Self::SelectLeftHandle(v) => PyList::new(py, v),
-            Self::SelectRightHandle(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::Lock(v) => PyList::new(py, v),
-            Self::FrameFinalDuration(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameFinalStart(v) => PyList::new(py, v),
-            Self::FrameFinalEnd(v) => PyList::new(py, v),
-            Self::FrameOffsetStart(v) => PyList::new(py, v),
-            Self::FrameOffsetEnd(v) => PyList::new(py, v),
-            Self::Channel(v) => PyList::new(py, v),
-            Self::UseLinearModifiers(v) => PyList::new(py, v),
-            Self::BlendAlpha(v) => PyList::new(py, v),
-            Self::EffectFader(v) => PyList::new(py, v),
-            Self::UseDefaultFade(v) => PyList::new(py, v),
-            Self::ShowRetimingKeys(v) => PyList::new(py, v),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectLeftHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectRightHandle(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameFinalDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameFinalStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameFinalEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameOffsetStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameOffsetEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::Channel(v) => TargetValues::I64(v.as_slice()),
+            Self::UseLinearModifiers(v) => TargetValues::Bool(v.as_slice()),
+            Self::BlendAlpha(v) => TargetValues::F32(v.as_slice()),
+            Self::EffectFader(v) => TargetValues::F32(v.as_slice()),
+            Self::UseDefaultFade(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowRetimingKeys(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectLeftHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::SelectLeftHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectRightHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::SelectRightHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameFinalDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::FrameFinalDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameFinalStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::FrameFinalStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameFinalEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::FrameFinalEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffsetStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::FrameOffsetStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffsetEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::FrameOffsetEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Channel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::Channel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLinearModifiers(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::UseLinearModifiers: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::BlendAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EffectFader(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::EffectFader: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDefaultFade(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::UseDefaultFade: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowRetimingKeys(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripTarget::ShowRetimingKeys: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

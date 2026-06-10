@@ -38,30 +38,42 @@ impl BpyPropCollectionTarget for GetWorkSpaceTarget {
             Self::ActiveAddon(_) => "active_addon".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UsePinScene(v) => PyList::new(py, v),
-            Self::UseFilterByOwner(v) => PyList::new(py, v),
-            Self::UseSceneTimeSync(v) => PyList::new(py, v),
-            Self::ActiveAddon(v) => PyList::new(py, v),
+            Self::UsePinScene(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFilterByOwner(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSceneTimeSync(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveAddon(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UsePinScene(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorkSpaceTarget::UsePinScene: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFilterByOwner(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorkSpaceTarget::UseFilterByOwner: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSceneTimeSync(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorkSpaceTarget::UseSceneTimeSync: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveAddon(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorkSpaceTarget::ActiveAddon: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -76,30 +88,42 @@ impl BpyPropCollectionTarget for SetWorkSpaceTarget {
             Self::ActiveAddon(_) => "active_addon".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UsePinScene(v) => PyList::new(py, v),
-            Self::UseFilterByOwner(v) => PyList::new(py, v),
-            Self::UseSceneTimeSync(v) => PyList::new(py, v),
-            Self::ActiveAddon(v) => PyList::new(py, v),
+            Self::UsePinScene(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFilterByOwner(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSceneTimeSync(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveAddon(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UsePinScene(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorkSpaceTarget::UsePinScene: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFilterByOwner(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorkSpaceTarget::UseFilterByOwner: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSceneTimeSync(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorkSpaceTarget::UseSceneTimeSync: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveAddon(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorkSpaceTarget::ActiveAddon: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

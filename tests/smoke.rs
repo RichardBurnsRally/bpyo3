@@ -103,6 +103,22 @@ fn run(py: Python<'_>) -> PyResult<()> {
     };
     assert!(coords.iter().all(|co| co[2].abs() == 2.0));
 
+    // foreach on int (i32 buffer) and bool (u8 buffer) targets.
+    let mut target = GetMeshVertexTarget::Index(vec![0; n]);
+    vertices.foreach_get(&mut target)?;
+    let GetMeshVertexTarget::Index(indices) = target else {
+        unreachable!()
+    };
+    assert_eq!(indices, (0..8).collect::<Vec<i64>>());
+    let pattern: Vec<bool> = (0..8).map(|i| i % 2 == 0).collect();
+    vertices.foreach_set(SetMeshVertexTarget::Select(pattern.clone()))?;
+    let mut target = GetMeshVertexTarget::Select(vec![false; n]);
+    vertices.foreach_get(&mut target)?;
+    let GetMeshVertexTarget::Select(selected) = target else {
+        unreachable!()
+    };
+    assert_eq!(selected, pattern);
+
     // Type-directed modifier creation; also pins the Surface/SurfaceDeform
     // mapping which was once swapped in the generator.
     let modifiers = cube.get_modifiers()?;

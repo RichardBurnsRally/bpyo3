@@ -35,31 +35,42 @@ impl BpyPropCollectionTarget for GetLibraryTarget {
             Self::IsArchive(_) => "is_archive".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Version(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::NeedsLiboverrideResync(v) => PyList::new(py, v),
-            Self::IsEditable(v) => PyList::new(py, v),
-            Self::IsArchive(v) => PyList::new(py, v),
+            Self::Version(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::NeedsLiboverrideResync(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsEditable(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsArchive(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Version(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetLibraryTarget::Version: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::NeedsLiboverrideResync(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLibraryTarget::NeedsLiboverrideResync: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEditable(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLibraryTarget::IsEditable: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsArchive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLibraryTarget::IsArchive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -71,15 +82,18 @@ impl BpyPropCollectionTarget for SetLibraryTarget {
             Self::NeedsLiboverrideResync(_) => "needs_liboverride_resync".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::NeedsLiboverrideResync(v) => PyList::new(py, v),
+            Self::NeedsLiboverrideResync(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::NeedsLiboverrideResync(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLibraryTarget::NeedsLiboverrideResync: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

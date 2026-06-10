@@ -59,67 +59,98 @@ impl BpyPropCollectionTarget for GetMetaElementTarget {
             Self::Hide(_) => "hide".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Rotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Radius(v) => PyList::new(py, v),
-            Self::SizeX(v) => PyList::new(py, v),
-            Self::SizeY(v) => PyList::new(py, v),
-            Self::SizeZ(v) => PyList::new(py, v),
-            Self::Stiffness(v) => PyList::new(py, v),
-            Self::UseNegative(v) => PyList::new(py, v),
-            Self::UseScaleStiffness(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeX(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeY(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeZ(v) => TargetValues::F32(v.as_slice()),
+            Self::Stiffness(v) => TargetValues::F32(v.as_slice()),
+            Self::UseNegative(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseScaleStiffness(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Rotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::Rotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::SizeX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::SizeY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::SizeZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Stiffness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::Stiffness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNegative(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::UseNegative: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseScaleStiffness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::UseScaleStiffness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaElementTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -141,67 +172,98 @@ impl BpyPropCollectionTarget for SetMetaElementTarget {
             Self::Hide(_) => "hide".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Rotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Radius(v) => PyList::new(py, v),
-            Self::SizeX(v) => PyList::new(py, v),
-            Self::SizeY(v) => PyList::new(py, v),
-            Self::SizeZ(v) => PyList::new(py, v),
-            Self::Stiffness(v) => PyList::new(py, v),
-            Self::UseNegative(v) => PyList::new(py, v),
-            Self::UseScaleStiffness(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeX(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeY(v) => TargetValues::F32(v.as_slice()),
+            Self::SizeZ(v) => TargetValues::F32(v.as_slice()),
+            Self::Stiffness(v) => TargetValues::F32(v.as_slice()),
+            Self::UseNegative(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseScaleStiffness(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Rotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::Rotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::SizeX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::SizeY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SizeZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::SizeZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Stiffness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::Stiffness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNegative(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::UseNegative: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseScaleStiffness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::UseScaleStiffness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaElementTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

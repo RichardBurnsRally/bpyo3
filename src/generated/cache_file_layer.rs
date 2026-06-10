@@ -29,15 +29,18 @@ impl BpyPropCollectionTarget for GetCacheFileLayerTarget {
             Self::HideLayer(_) => "hide_layer".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::HideLayer(v) => PyList::new(py, v),
+            Self::HideLayer(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::HideLayer(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCacheFileLayerTarget::HideLayer: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -49,15 +52,18 @@ impl BpyPropCollectionTarget for SetCacheFileLayerTarget {
             Self::HideLayer(_) => "hide_layer".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::HideLayer(v) => PyList::new(py, v),
+            Self::HideLayer(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::HideLayer(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCacheFileLayerTarget::HideLayer: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

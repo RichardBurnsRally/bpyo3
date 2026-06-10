@@ -164,241 +164,378 @@ impl BpyPropCollectionTarget for GetCameraTarget {
             Self::CentralCylindricalRadius(_) => "central_cylindrical_radius".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PassepartoutAlpha(v) => PyList::new(py, v),
-            Self::AngleX(v) => PyList::new(py, v),
-            Self::AngleY(v) => PyList::new(py, v),
-            Self::Angle(v) => PyList::new(py, v),
-            Self::ClipStart(v) => PyList::new(py, v),
-            Self::ClipEnd(v) => PyList::new(py, v),
-            Self::Lens(v) => PyList::new(py, v),
-            Self::SensorWidth(v) => PyList::new(py, v),
-            Self::SensorHeight(v) => PyList::new(py, v),
-            Self::OrthoScale(v) => PyList::new(py, v),
-            Self::DisplaySize(v) => PyList::new(py, v),
-            Self::ShiftX(v) => PyList::new(py, v),
-            Self::ShiftY(v) => PyList::new(py, v),
-            Self::ShowLimits(v) => PyList::new(py, v),
-            Self::ShowMist(v) => PyList::new(py, v),
-            Self::ShowPassepartout(v) => PyList::new(py, v),
-            Self::ShowSafeAreas(v) => PyList::new(py, v),
-            Self::ShowSafeCenter(v) => PyList::new(py, v),
-            Self::ShowName(v) => PyList::new(py, v),
-            Self::ShowSensor(v) => PyList::new(py, v),
-            Self::ShowBackgroundImages(v) => PyList::new(py, v),
-            Self::CompositionGuideColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ShowCompositionCenter(v) => PyList::new(py, v),
-            Self::ShowCompositionCenterDiagonal(v) => PyList::new(py, v),
-            Self::ShowCompositionThirds(v) => PyList::new(py, v),
-            Self::ShowCompositionGolden(v) => PyList::new(py, v),
-            Self::ShowCompositionGoldenTriaA(v) => PyList::new(py, v),
-            Self::ShowCompositionGoldenTriaB(v) => PyList::new(py, v),
-            Self::ShowCompositionHarmonyTriA(v) => PyList::new(py, v),
-            Self::ShowCompositionHarmonyTriB(v) => PyList::new(py, v),
-            Self::FisheyeFov(v) => PyList::new(py, v),
-            Self::FisheyeLens(v) => PyList::new(py, v),
-            Self::LatitudeMin(v) => PyList::new(py, v),
-            Self::LatitudeMax(v) => PyList::new(py, v),
-            Self::LongitudeMin(v) => PyList::new(py, v),
-            Self::LongitudeMax(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK0(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK1(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK2(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK3(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK4(v) => PyList::new(py, v),
-            Self::CentralCylindricalRangeUMin(v) => PyList::new(py, v),
-            Self::CentralCylindricalRangeUMax(v) => PyList::new(py, v),
-            Self::CentralCylindricalRangeVMin(v) => PyList::new(py, v),
-            Self::CentralCylindricalRangeVMax(v) => PyList::new(py, v),
-            Self::CentralCylindricalRadius(v) => PyList::new(py, v),
+            Self::PassepartoutAlpha(v) => TargetValues::F32(v.as_slice()),
+            Self::AngleX(v) => TargetValues::F32(v.as_slice()),
+            Self::AngleY(v) => TargetValues::F32(v.as_slice()),
+            Self::Angle(v) => TargetValues::F32(v.as_slice()),
+            Self::ClipStart(v) => TargetValues::F32(v.as_slice()),
+            Self::ClipEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::Lens(v) => TargetValues::F32(v.as_slice()),
+            Self::SensorWidth(v) => TargetValues::F32(v.as_slice()),
+            Self::SensorHeight(v) => TargetValues::F32(v.as_slice()),
+            Self::OrthoScale(v) => TargetValues::F32(v.as_slice()),
+            Self::DisplaySize(v) => TargetValues::F32(v.as_slice()),
+            Self::ShiftX(v) => TargetValues::F32(v.as_slice()),
+            Self::ShiftY(v) => TargetValues::F32(v.as_slice()),
+            Self::ShowLimits(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowMist(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowPassepartout(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSafeAreas(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSafeCenter(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowName(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSensor(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowBackgroundImages(v) => TargetValues::Bool(v.as_slice()),
+            Self::CompositionGuideColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ShowCompositionCenter(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionCenterDiagonal(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionThirds(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionGolden(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionGoldenTriaA(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionGoldenTriaB(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionHarmonyTriA(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionHarmonyTriB(v) => TargetValues::Bool(v.as_slice()),
+            Self::FisheyeFov(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyeLens(v) => TargetValues::F32(v.as_slice()),
+            Self::LatitudeMin(v) => TargetValues::F32(v.as_slice()),
+            Self::LatitudeMax(v) => TargetValues::F32(v.as_slice()),
+            Self::LongitudeMin(v) => TargetValues::F32(v.as_slice()),
+            Self::LongitudeMax(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK0(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK1(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK2(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK3(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK4(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRangeUMin(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRangeUMax(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRangeVMin(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRangeVMax(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRadius(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PassepartoutAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::PassepartoutAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AngleX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::AngleX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AngleY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::AngleY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Angle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::Angle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClipStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ClipStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClipEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ClipEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lens(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::Lens: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SensorWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::SensorWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SensorHeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::SensorHeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OrthoScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::OrthoScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplaySize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::DisplaySize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShiftX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShiftX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShiftY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShiftY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowLimits(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowLimits: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowMist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowMist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowPassepartout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowPassepartout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSafeAreas(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowSafeAreas: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSafeCenter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowSafeCenter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowName(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowName: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSensor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowSensor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBackgroundImages(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowBackgroundImages: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CompositionGuideColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::CompositionGuideColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::ShowCompositionCenter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowCompositionCenter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionCenterDiagonal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowCompositionCenterDiagonal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionThirds(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowCompositionThirds: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionGolden(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowCompositionGolden: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionGoldenTriaA(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowCompositionGoldenTriaA: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionGoldenTriaB(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowCompositionGoldenTriaB: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionHarmonyTriA(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowCompositionHarmonyTriA: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionHarmonyTriB(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::ShowCompositionHarmonyTriB: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyeFov(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::FisheyeFov: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyeLens(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::FisheyeLens: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LatitudeMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::LatitudeMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LatitudeMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::LatitudeMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LongitudeMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::LongitudeMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LongitudeMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::LongitudeMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK0(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::FisheyePolynomialK0: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::FisheyePolynomialK1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::FisheyePolynomialK2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::FisheyePolynomialK3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK4(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::FisheyePolynomialK4: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRangeUMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::CentralCylindricalRangeUMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRangeUMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::CentralCylindricalRangeUMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRangeVMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::CentralCylindricalRangeVMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRangeVMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::CentralCylindricalRangeVMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraTarget::CentralCylindricalRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -455,241 +592,378 @@ impl BpyPropCollectionTarget for SetCameraTarget {
             Self::CentralCylindricalRadius(_) => "central_cylindrical_radius".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PassepartoutAlpha(v) => PyList::new(py, v),
-            Self::AngleX(v) => PyList::new(py, v),
-            Self::AngleY(v) => PyList::new(py, v),
-            Self::Angle(v) => PyList::new(py, v),
-            Self::ClipStart(v) => PyList::new(py, v),
-            Self::ClipEnd(v) => PyList::new(py, v),
-            Self::Lens(v) => PyList::new(py, v),
-            Self::SensorWidth(v) => PyList::new(py, v),
-            Self::SensorHeight(v) => PyList::new(py, v),
-            Self::OrthoScale(v) => PyList::new(py, v),
-            Self::DisplaySize(v) => PyList::new(py, v),
-            Self::ShiftX(v) => PyList::new(py, v),
-            Self::ShiftY(v) => PyList::new(py, v),
-            Self::ShowLimits(v) => PyList::new(py, v),
-            Self::ShowMist(v) => PyList::new(py, v),
-            Self::ShowPassepartout(v) => PyList::new(py, v),
-            Self::ShowSafeAreas(v) => PyList::new(py, v),
-            Self::ShowSafeCenter(v) => PyList::new(py, v),
-            Self::ShowName(v) => PyList::new(py, v),
-            Self::ShowSensor(v) => PyList::new(py, v),
-            Self::ShowBackgroundImages(v) => PyList::new(py, v),
-            Self::CompositionGuideColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ShowCompositionCenter(v) => PyList::new(py, v),
-            Self::ShowCompositionCenterDiagonal(v) => PyList::new(py, v),
-            Self::ShowCompositionThirds(v) => PyList::new(py, v),
-            Self::ShowCompositionGolden(v) => PyList::new(py, v),
-            Self::ShowCompositionGoldenTriaA(v) => PyList::new(py, v),
-            Self::ShowCompositionGoldenTriaB(v) => PyList::new(py, v),
-            Self::ShowCompositionHarmonyTriA(v) => PyList::new(py, v),
-            Self::ShowCompositionHarmonyTriB(v) => PyList::new(py, v),
-            Self::FisheyeFov(v) => PyList::new(py, v),
-            Self::FisheyeLens(v) => PyList::new(py, v),
-            Self::LatitudeMin(v) => PyList::new(py, v),
-            Self::LatitudeMax(v) => PyList::new(py, v),
-            Self::LongitudeMin(v) => PyList::new(py, v),
-            Self::LongitudeMax(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK0(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK1(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK2(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK3(v) => PyList::new(py, v),
-            Self::FisheyePolynomialK4(v) => PyList::new(py, v),
-            Self::CentralCylindricalRangeUMin(v) => PyList::new(py, v),
-            Self::CentralCylindricalRangeUMax(v) => PyList::new(py, v),
-            Self::CentralCylindricalRangeVMin(v) => PyList::new(py, v),
-            Self::CentralCylindricalRangeVMax(v) => PyList::new(py, v),
-            Self::CentralCylindricalRadius(v) => PyList::new(py, v),
+            Self::PassepartoutAlpha(v) => TargetValues::F32(v.as_slice()),
+            Self::AngleX(v) => TargetValues::F32(v.as_slice()),
+            Self::AngleY(v) => TargetValues::F32(v.as_slice()),
+            Self::Angle(v) => TargetValues::F32(v.as_slice()),
+            Self::ClipStart(v) => TargetValues::F32(v.as_slice()),
+            Self::ClipEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::Lens(v) => TargetValues::F32(v.as_slice()),
+            Self::SensorWidth(v) => TargetValues::F32(v.as_slice()),
+            Self::SensorHeight(v) => TargetValues::F32(v.as_slice()),
+            Self::OrthoScale(v) => TargetValues::F32(v.as_slice()),
+            Self::DisplaySize(v) => TargetValues::F32(v.as_slice()),
+            Self::ShiftX(v) => TargetValues::F32(v.as_slice()),
+            Self::ShiftY(v) => TargetValues::F32(v.as_slice()),
+            Self::ShowLimits(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowMist(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowPassepartout(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSafeAreas(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSafeCenter(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowName(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSensor(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowBackgroundImages(v) => TargetValues::Bool(v.as_slice()),
+            Self::CompositionGuideColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ShowCompositionCenter(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionCenterDiagonal(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionThirds(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionGolden(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionGoldenTriaA(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionGoldenTriaB(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionHarmonyTriA(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowCompositionHarmonyTriB(v) => TargetValues::Bool(v.as_slice()),
+            Self::FisheyeFov(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyeLens(v) => TargetValues::F32(v.as_slice()),
+            Self::LatitudeMin(v) => TargetValues::F32(v.as_slice()),
+            Self::LatitudeMax(v) => TargetValues::F32(v.as_slice()),
+            Self::LongitudeMin(v) => TargetValues::F32(v.as_slice()),
+            Self::LongitudeMax(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK0(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK1(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK2(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK3(v) => TargetValues::F32(v.as_slice()),
+            Self::FisheyePolynomialK4(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRangeUMin(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRangeUMax(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRangeVMin(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRangeVMax(v) => TargetValues::F32(v.as_slice()),
+            Self::CentralCylindricalRadius(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PassepartoutAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::PassepartoutAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AngleX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::AngleX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AngleY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::AngleY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Angle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::Angle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClipStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ClipStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClipEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ClipEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lens(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::Lens: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SensorWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::SensorWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SensorHeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::SensorHeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OrthoScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::OrthoScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplaySize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::DisplaySize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShiftX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShiftX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShiftY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShiftY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowLimits(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowLimits: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowMist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowMist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowPassepartout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowPassepartout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSafeAreas(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowSafeAreas: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSafeCenter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowSafeCenter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowName(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowName: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSensor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowSensor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBackgroundImages(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowBackgroundImages: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CompositionGuideColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::CompositionGuideColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::ShowCompositionCenter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowCompositionCenter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionCenterDiagonal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowCompositionCenterDiagonal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionThirds(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowCompositionThirds: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionGolden(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowCompositionGolden: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionGoldenTriaA(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowCompositionGoldenTriaA: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionGoldenTriaB(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowCompositionGoldenTriaB: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionHarmonyTriA(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowCompositionHarmonyTriA: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowCompositionHarmonyTriB(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::ShowCompositionHarmonyTriB: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyeFov(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::FisheyeFov: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyeLens(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::FisheyeLens: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LatitudeMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::LatitudeMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LatitudeMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::LatitudeMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LongitudeMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::LongitudeMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LongitudeMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::LongitudeMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK0(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::FisheyePolynomialK0: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::FisheyePolynomialK1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::FisheyePolynomialK2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::FisheyePolynomialK3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FisheyePolynomialK4(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::FisheyePolynomialK4: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRangeUMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::CentralCylindricalRangeUMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRangeUMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::CentralCylindricalRangeUMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRangeVMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::CentralCylindricalRangeVMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRangeVMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::CentralCylindricalRangeVMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CentralCylindricalRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraTarget::CentralCylindricalRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

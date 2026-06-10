@@ -47,52 +47,74 @@ impl BpyPropCollectionTarget for GetMovieClipTarget {
             Self::Fps(_) => "fps".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseProxy(v) => PyList::new(py, v),
-            Self::Size(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::DisplayAspect(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseProxyCustomDirectory(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameOffset(v) => PyList::new(py, v),
-            Self::FrameDuration(v) => PyList::new(py, v),
-            Self::Fps(v) => PyList::new(py, v),
+            Self::UseProxy(v) => TargetValues::Bool(v.as_slice()),
+            Self::Size(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::DisplayAspect(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseProxyCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::Fps(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseProxy(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieClipTarget::UseProxy: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Size(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieClipTarget::Size: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::DisplayAspect(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieClipTarget::DisplayAspect: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::UseProxyCustomDirectory(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieClipTarget::UseProxyCustomDirectory: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieClipTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieClipTarget::FrameOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieClipTarget::FrameDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Fps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieClipTarget::Fps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -108,36 +130,50 @@ impl BpyPropCollectionTarget for SetMovieClipTarget {
             Self::FrameOffset(_) => "frame_offset".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseProxy(v) => PyList::new(py, v),
-            Self::DisplayAspect(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseProxyCustomDirectory(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameOffset(v) => PyList::new(py, v),
+            Self::UseProxy(v) => TargetValues::Bool(v.as_slice()),
+            Self::DisplayAspect(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseProxyCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseProxy(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieClipTarget::UseProxy: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisplayAspect(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieClipTarget::DisplayAspect: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::UseProxyCustomDirectory(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieClipTarget::UseProxyCustomDirectory: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieClipTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieClipTarget::FrameOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

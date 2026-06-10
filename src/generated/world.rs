@@ -56,61 +56,90 @@ impl BpyPropCollectionTarget for GetWorldTarget {
             Self::SunShadowJitterOverblur(_) => "sun_shadow_jitter_overblur".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseEeveeFiniteVolume(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseNodes(v) => PyList::new(py, v),
-            Self::SunThreshold(v) => PyList::new(py, v),
-            Self::SunAngle(v) => PyList::new(py, v),
-            Self::UseSunShadow(v) => PyList::new(py, v),
-            Self::SunShadowMaximumResolution(v) => PyList::new(py, v),
-            Self::SunShadowFilterRadius(v) => PyList::new(py, v),
-            Self::UseSunShadowJitter(v) => PyList::new(py, v),
-            Self::SunShadowJitterOverblur(v) => PyList::new(py, v),
+            Self::UseEeveeFiniteVolume(v) => TargetValues::Bool(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
+            Self::SunThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::SunAngle(v) => TargetValues::F32(v.as_slice()),
+            Self::UseSunShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::SunShadowMaximumResolution(v) => TargetValues::F32(v.as_slice()),
+            Self::SunShadowFilterRadius(v) => TargetValues::F32(v.as_slice()),
+            Self::UseSunShadowJitter(v) => TargetValues::Bool(v.as_slice()),
+            Self::SunShadowJitterOverblur(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseEeveeFiniteVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::UseEeveeFiniteVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::SunThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunAngle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::SunAngle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSunShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::UseSunShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunShadowMaximumResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::SunShadowMaximumResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunShadowFilterRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::SunShadowFilterRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSunShadowJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::UseSunShadowJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunShadowJitterOverblur(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorldTarget::SunShadowJitterOverblur: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -131,61 +160,90 @@ impl BpyPropCollectionTarget for SetWorldTarget {
             Self::SunShadowJitterOverblur(_) => "sun_shadow_jitter_overblur".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseEeveeFiniteVolume(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseNodes(v) => PyList::new(py, v),
-            Self::SunThreshold(v) => PyList::new(py, v),
-            Self::SunAngle(v) => PyList::new(py, v),
-            Self::UseSunShadow(v) => PyList::new(py, v),
-            Self::SunShadowMaximumResolution(v) => PyList::new(py, v),
-            Self::SunShadowFilterRadius(v) => PyList::new(py, v),
-            Self::UseSunShadowJitter(v) => PyList::new(py, v),
-            Self::SunShadowJitterOverblur(v) => PyList::new(py, v),
+            Self::UseEeveeFiniteVolume(v) => TargetValues::Bool(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
+            Self::SunThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::SunAngle(v) => TargetValues::F32(v.as_slice()),
+            Self::UseSunShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::SunShadowMaximumResolution(v) => TargetValues::F32(v.as_slice()),
+            Self::SunShadowFilterRadius(v) => TargetValues::F32(v.as_slice()),
+            Self::UseSunShadowJitter(v) => TargetValues::Bool(v.as_slice()),
+            Self::SunShadowJitterOverblur(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseEeveeFiniteVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::UseEeveeFiniteVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::SunThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunAngle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::SunAngle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSunShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::UseSunShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunShadowMaximumResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::SunShadowMaximumResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunShadowFilterRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::SunShadowFilterRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSunShadowJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::UseSunShadowJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SunShadowJitterOverblur(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetWorldTarget::SunShadowJitterOverblur: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

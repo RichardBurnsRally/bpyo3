@@ -41,39 +41,50 @@ impl BpyPropCollectionTarget for GetParticleKeyTarget {
             Self::Time(_) => "time".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Velocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Rotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AngularVelocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Time(v) => PyList::new(py, v),
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Velocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AngularVelocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Time(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleKeyTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Velocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleKeyTarget::Velocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Rotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleKeyTarget::Rotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::AngularVelocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleKeyTarget::AngularVelocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Time(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleKeyTarget::Time: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -89,39 +100,50 @@ impl BpyPropCollectionTarget for SetParticleKeyTarget {
             Self::Time(_) => "time".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Velocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Rotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AngularVelocity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Time(v) => PyList::new(py, v),
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Velocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AngularVelocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Time(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleKeyTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Velocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleKeyTarget::Velocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Rotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleKeyTarget::Rotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::AngularVelocity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleKeyTarget::AngularVelocity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Time(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleKeyTarget::Time: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

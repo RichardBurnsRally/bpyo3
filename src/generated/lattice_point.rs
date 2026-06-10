@@ -37,32 +37,42 @@ impl BpyPropCollectionTarget for GetLatticePointTarget {
             Self::WeightSoftbody(_) => "weight_softbody".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Select(v) => PyList::new(py, v),
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CoDeform(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::WeightSoftbody(v) => PyList::new(py, v),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CoDeform(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::WeightSoftbody(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLatticePointTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLatticePointTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::CoDeform(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLatticePointTarget::CoDeform: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::WeightSoftbody(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLatticePointTarget::WeightSoftbody: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -76,26 +86,34 @@ impl BpyPropCollectionTarget for SetLatticePointTarget {
             Self::WeightSoftbody(_) => "weight_softbody".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Select(v) => PyList::new(py, v),
-            Self::CoDeform(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::WeightSoftbody(v) => PyList::new(py, v),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::CoDeform(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::WeightSoftbody(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLatticePointTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CoDeform(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLatticePointTarget::CoDeform: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::WeightSoftbody(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLatticePointTarget::WeightSoftbody: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

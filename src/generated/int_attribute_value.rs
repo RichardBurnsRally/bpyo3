@@ -29,15 +29,18 @@ impl BpyPropCollectionTarget for GetIntAttributeValueTarget {
             Self::Value(_) => "value".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Value(v) => PyList::new(py, v),
+            Self::Value(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetIntAttributeValueTarget::Value: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -49,15 +52,18 @@ impl BpyPropCollectionTarget for SetIntAttributeValueTarget {
             Self::Value(_) => "value".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Value(v) => PyList::new(py, v),
+            Self::Value(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetIntAttributeValueTarget::Value: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

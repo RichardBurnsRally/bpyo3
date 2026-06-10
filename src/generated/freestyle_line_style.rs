@@ -143,206 +143,322 @@ impl BpyPropCollectionTarget for GetFreestyleLineStyleTarget {
             Self::UseNodes(_) => "use_nodes".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::Thickness(v) => PyList::new(py, v),
-            Self::ThicknessRatio(v) => PyList::new(py, v),
-            Self::UseChaining(v) => PyList::new(py, v),
-            Self::Rounds(v) => PyList::new(py, v),
-            Self::UseSameObject(v) => PyList::new(py, v),
-            Self::UseSplitLength(v) => PyList::new(py, v),
-            Self::SplitLength(v) => PyList::new(py, v),
-            Self::UseAngleMin(v) => PyList::new(py, v),
-            Self::AngleMin(v) => PyList::new(py, v),
-            Self::UseAngleMax(v) => PyList::new(py, v),
-            Self::AngleMax(v) => PyList::new(py, v),
-            Self::UseLengthMin(v) => PyList::new(py, v),
-            Self::LengthMin(v) => PyList::new(py, v),
-            Self::UseLengthMax(v) => PyList::new(py, v),
-            Self::LengthMax(v) => PyList::new(py, v),
-            Self::UseChainCount(v) => PyList::new(py, v),
-            Self::ChainCount(v) => PyList::new(py, v),
-            Self::UseSplitPattern(v) => PyList::new(py, v),
-            Self::SplitDash1(v) => PyList::new(py, v),
-            Self::SplitGap1(v) => PyList::new(py, v),
-            Self::SplitDash2(v) => PyList::new(py, v),
-            Self::SplitGap2(v) => PyList::new(py, v),
-            Self::SplitDash3(v) => PyList::new(py, v),
-            Self::SplitGap3(v) => PyList::new(py, v),
-            Self::MaterialBoundary(v) => PyList::new(py, v),
-            Self::UseSorting(v) => PyList::new(py, v),
-            Self::UseDashedLine(v) => PyList::new(py, v),
-            Self::Dash1(v) => PyList::new(py, v),
-            Self::Gap1(v) => PyList::new(py, v),
-            Self::Dash2(v) => PyList::new(py, v),
-            Self::Gap2(v) => PyList::new(py, v),
-            Self::Dash3(v) => PyList::new(py, v),
-            Self::Gap3(v) => PyList::new(py, v),
-            Self::UseTexture(v) => PyList::new(py, v),
-            Self::TextureSpacing(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
+            Self::ActiveTextureIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::Thickness(v) => TargetValues::F32(v.as_slice()),
+            Self::ThicknessRatio(v) => TargetValues::F32(v.as_slice()),
+            Self::UseChaining(v) => TargetValues::Bool(v.as_slice()),
+            Self::Rounds(v) => TargetValues::I64(v.as_slice()),
+            Self::UseSameObject(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSplitLength(v) => TargetValues::Bool(v.as_slice()),
+            Self::SplitLength(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAngleMin(v) => TargetValues::Bool(v.as_slice()),
+            Self::AngleMin(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAngleMax(v) => TargetValues::Bool(v.as_slice()),
+            Self::AngleMax(v) => TargetValues::F32(v.as_slice()),
+            Self::UseLengthMin(v) => TargetValues::Bool(v.as_slice()),
+            Self::LengthMin(v) => TargetValues::F32(v.as_slice()),
+            Self::UseLengthMax(v) => TargetValues::Bool(v.as_slice()),
+            Self::LengthMax(v) => TargetValues::F32(v.as_slice()),
+            Self::UseChainCount(v) => TargetValues::Bool(v.as_slice()),
+            Self::ChainCount(v) => TargetValues::I64(v.as_slice()),
+            Self::UseSplitPattern(v) => TargetValues::Bool(v.as_slice()),
+            Self::SplitDash1(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitGap1(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitDash2(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitGap2(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitDash3(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitGap3(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialBoundary(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSorting(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDashedLine(v) => TargetValues::Bool(v.as_slice()),
+            Self::Dash1(v) => TargetValues::I64(v.as_slice()),
+            Self::Gap1(v) => TargetValues::I64(v.as_slice()),
+            Self::Dash2(v) => TargetValues::I64(v.as_slice()),
+            Self::Gap2(v) => TargetValues::I64(v.as_slice()),
+            Self::Dash3(v) => TargetValues::I64(v.as_slice()),
+            Self::Gap3(v) => TargetValues::I64(v.as_slice()),
+            Self::UseTexture(v) => TargetValues::Bool(v.as_slice()),
+            Self::TextureSpacing(v) => TargetValues::F32(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::ActiveTextureIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Thickness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Thickness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ThicknessRatio(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::ThicknessRatio: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseChaining(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseChaining: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Rounds(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Rounds: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSameObject(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseSameObject: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSplitLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseSplitLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAngleMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseAngleMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AngleMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::AngleMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAngleMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseAngleMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AngleMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::AngleMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLengthMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseLengthMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LengthMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::LengthMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLengthMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseLengthMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LengthMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::LengthMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseChainCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseChainCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChainCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::ChainCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSplitPattern(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseSplitPattern: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitDash1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitDash1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitGap1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitGap1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitDash2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitDash2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitGap2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitGap2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitDash3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitDash3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitGap3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitGap3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialBoundary(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::MaterialBoundary: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSorting(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseSorting: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDashedLine(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseDashedLine: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Dash1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Dash1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gap1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Gap1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Dash2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Dash2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gap2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Gap2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Dash3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Dash3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gap3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Gap3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTexture(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseTexture: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TextureSpacing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::TextureSpacing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -392,206 +508,322 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
             Self::UseNodes(_) => "use_nodes".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::Thickness(v) => PyList::new(py, v),
-            Self::ThicknessRatio(v) => PyList::new(py, v),
-            Self::UseChaining(v) => PyList::new(py, v),
-            Self::Rounds(v) => PyList::new(py, v),
-            Self::UseSameObject(v) => PyList::new(py, v),
-            Self::UseSplitLength(v) => PyList::new(py, v),
-            Self::SplitLength(v) => PyList::new(py, v),
-            Self::UseAngleMin(v) => PyList::new(py, v),
-            Self::AngleMin(v) => PyList::new(py, v),
-            Self::UseAngleMax(v) => PyList::new(py, v),
-            Self::AngleMax(v) => PyList::new(py, v),
-            Self::UseLengthMin(v) => PyList::new(py, v),
-            Self::LengthMin(v) => PyList::new(py, v),
-            Self::UseLengthMax(v) => PyList::new(py, v),
-            Self::LengthMax(v) => PyList::new(py, v),
-            Self::UseChainCount(v) => PyList::new(py, v),
-            Self::ChainCount(v) => PyList::new(py, v),
-            Self::UseSplitPattern(v) => PyList::new(py, v),
-            Self::SplitDash1(v) => PyList::new(py, v),
-            Self::SplitGap1(v) => PyList::new(py, v),
-            Self::SplitDash2(v) => PyList::new(py, v),
-            Self::SplitGap2(v) => PyList::new(py, v),
-            Self::SplitDash3(v) => PyList::new(py, v),
-            Self::SplitGap3(v) => PyList::new(py, v),
-            Self::MaterialBoundary(v) => PyList::new(py, v),
-            Self::UseSorting(v) => PyList::new(py, v),
-            Self::UseDashedLine(v) => PyList::new(py, v),
-            Self::Dash1(v) => PyList::new(py, v),
-            Self::Gap1(v) => PyList::new(py, v),
-            Self::Dash2(v) => PyList::new(py, v),
-            Self::Gap2(v) => PyList::new(py, v),
-            Self::Dash3(v) => PyList::new(py, v),
-            Self::Gap3(v) => PyList::new(py, v),
-            Self::UseTexture(v) => PyList::new(py, v),
-            Self::TextureSpacing(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
+            Self::ActiveTextureIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::Thickness(v) => TargetValues::F32(v.as_slice()),
+            Self::ThicknessRatio(v) => TargetValues::F32(v.as_slice()),
+            Self::UseChaining(v) => TargetValues::Bool(v.as_slice()),
+            Self::Rounds(v) => TargetValues::I64(v.as_slice()),
+            Self::UseSameObject(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSplitLength(v) => TargetValues::Bool(v.as_slice()),
+            Self::SplitLength(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAngleMin(v) => TargetValues::Bool(v.as_slice()),
+            Self::AngleMin(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAngleMax(v) => TargetValues::Bool(v.as_slice()),
+            Self::AngleMax(v) => TargetValues::F32(v.as_slice()),
+            Self::UseLengthMin(v) => TargetValues::Bool(v.as_slice()),
+            Self::LengthMin(v) => TargetValues::F32(v.as_slice()),
+            Self::UseLengthMax(v) => TargetValues::Bool(v.as_slice()),
+            Self::LengthMax(v) => TargetValues::F32(v.as_slice()),
+            Self::UseChainCount(v) => TargetValues::Bool(v.as_slice()),
+            Self::ChainCount(v) => TargetValues::I64(v.as_slice()),
+            Self::UseSplitPattern(v) => TargetValues::Bool(v.as_slice()),
+            Self::SplitDash1(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitGap1(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitDash2(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitGap2(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitDash3(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitGap3(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialBoundary(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSorting(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDashedLine(v) => TargetValues::Bool(v.as_slice()),
+            Self::Dash1(v) => TargetValues::I64(v.as_slice()),
+            Self::Gap1(v) => TargetValues::I64(v.as_slice()),
+            Self::Dash2(v) => TargetValues::I64(v.as_slice()),
+            Self::Gap2(v) => TargetValues::I64(v.as_slice()),
+            Self::Dash3(v) => TargetValues::I64(v.as_slice()),
+            Self::Gap3(v) => TargetValues::I64(v.as_slice()),
+            Self::UseTexture(v) => TargetValues::Bool(v.as_slice()),
+            Self::TextureSpacing(v) => TargetValues::F32(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::ActiveTextureIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Thickness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Thickness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ThicknessRatio(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::ThicknessRatio: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseChaining(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseChaining: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Rounds(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Rounds: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSameObject(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseSameObject: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSplitLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseSplitLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAngleMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseAngleMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AngleMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::AngleMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAngleMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseAngleMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AngleMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::AngleMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLengthMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseLengthMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LengthMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::LengthMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLengthMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseLengthMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LengthMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::LengthMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseChainCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseChainCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChainCount(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::ChainCount: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSplitPattern(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseSplitPattern: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitDash1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitDash1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitGap1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitGap1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitDash2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitDash2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitGap2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitGap2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitDash3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitDash3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SplitGap3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitGap3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialBoundary(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::MaterialBoundary: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSorting(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseSorting: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDashedLine(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseDashedLine: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Dash1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Dash1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gap1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Gap1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Dash2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Dash2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gap2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Gap2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Dash3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Dash3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gap3(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Gap3: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTexture(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseTexture: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TextureSpacing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::TextureSpacing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

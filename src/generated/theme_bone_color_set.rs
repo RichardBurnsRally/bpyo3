@@ -38,33 +38,42 @@ impl BpyPropCollectionTarget for GetThemeBoneColorSetTarget {
             Self::ShowColoredConstraints(_) => "show_colored_constraints".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Normal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Select(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Active(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ShowColoredConstraints(v) => PyList::new(py, v),
+            Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Select(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Active(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ShowColoredConstraints(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Normal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetThemeBoneColorSetTarget::Normal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Select(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetThemeBoneColorSetTarget::Select: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Active(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetThemeBoneColorSetTarget::Active: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::ShowColoredConstraints(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetThemeBoneColorSetTarget::ShowColoredConstraints: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -79,33 +88,42 @@ impl BpyPropCollectionTarget for SetThemeBoneColorSetTarget {
             Self::ShowColoredConstraints(_) => "show_colored_constraints".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Normal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Select(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Active(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ShowColoredConstraints(v) => PyList::new(py, v),
+            Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Select(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Active(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ShowColoredConstraints(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Normal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetThemeBoneColorSetTarget::Normal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Select(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetThemeBoneColorSetTarget::Select: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Active(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetThemeBoneColorSetTarget::Active: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::ShowColoredConstraints(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetThemeBoneColorSetTarget::ShowColoredConstraints: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

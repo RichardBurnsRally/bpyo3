@@ -1,7 +1,7 @@
 use std::marker::PhantomData;
 
 use pyo3::prelude::*;
-use pyo3::types::PyList;
+use pyo3::types::{PyBytes, PyList};
 use pyo3::exceptions::{PyIndexError, PyRuntimeError, PyStopIteration};
 
 use crate::NodeSocket;
@@ -49,10 +49,83 @@ pub trait HasBpyPropCollectionTargets {
     type SetTarget: BpyPropCollectionTarget;
 }
 
+/// Flattened borrowed view of a foreach target's storage.
+pub enum TargetValues<'a> {
+    F32(&'a [f32]),
+    I64(&'a [i64]),
+    Bool(&'a [bool]),
+}
+
+/// Flattened owned values to store back into a foreach target.
+pub enum OwnedTargetValues {
+    F32(Vec<f32>),
+    I64(Vec<i64>),
+    Bool(Vec<bool>),
+}
+
 pub trait BpyPropCollectionTarget {
     fn attribute_name(&self) -> String;
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>>;
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()>;
+    fn values(&self) -> TargetValues<'_>;
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()>;
+}
+
+/// Build an array.array matching blender's raw types for the fast
+/// (buffer protocol) foreach path: f32 -> 'f', i32 -> 'i', bool -> 'B'.
+fn foreach_buffer<'py>(py: Python<'py>, values: &TargetValues<'_>) -> PyResult<Bound<'py, PyAny>> {
+    let array_type = py.import("array")?.getattr("array")?;
+    match values {
+        TargetValues::F32(v) => {
+            array_type.call1(("f", PyBytes::new(py, bytemuck::cast_slice(v))))
+        }
+        TargetValues::I64(v) => {
+            let raw: Vec<i32> = v.iter().map(|&x| x as i32).collect();
+            array_type.call1(("i", PyBytes::new(py, bytemuck::cast_slice(&raw))))
+        }
+        TargetValues::Bool(v) => {
+            let raw: Vec<u8> = v.iter().map(|&b| b as u8).collect();
+            array_type.call1(("B", PyBytes::new(py, &raw)))
+        }
+    }
+}
+
+fn foreach_read_buffer(
+    buf: &Bound<'_, PyAny>,
+    kind: &TargetValues<'_>,
+) -> PyResult<OwnedTargetValues> {
+    let bytes: Vec<u8> = buf.call_method0("tobytes")?.extract()?;
+    Ok(match kind {
+        TargetValues::F32(_) => OwnedTargetValues::F32(bytemuck::pod_collect_to_vec(&bytes)),
+        TargetValues::I64(_) => OwnedTargetValues::I64(
+            bytemuck::pod_collect_to_vec::<u8, i32>(&bytes)
+                .into_iter()
+                .map(|x| x as i64)
+                .collect(),
+        ),
+        TargetValues::Bool(_) => {
+            OwnedTargetValues::Bool(bytes.into_iter().map(|b| b != 0).collect())
+        }
+    })
+}
+
+/// Boxed fallback for props whose raw type is not f32/i32/bool (blender
+/// rejects buffers of mismatched item size).
+fn foreach_list<'py>(py: Python<'py>, values: &TargetValues<'_>) -> PyResult<Bound<'py, PyList>> {
+    match values {
+        TargetValues::F32(v) => PyList::new(py, *v),
+        TargetValues::I64(v) => PyList::new(py, *v),
+        TargetValues::Bool(v) => PyList::new(py, *v),
+    }
+}
+
+fn foreach_read_list(
+    list: &Bound<'_, PyList>,
+    kind: &TargetValues<'_>,
+) -> PyResult<OwnedTargetValues> {
+    Ok(match kind {
+        TargetValues::F32(_) => OwnedTargetValues::F32(list.extract()?),
+        TargetValues::I64(_) => OwnedTargetValues::I64(list.extract()?),
+        TargetValues::Bool(_) => OwnedTargetValues::Bool(list.extract()?),
+    })
 }
 
 pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
@@ -84,22 +157,39 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
     }
 
     fn foreach_set(&mut self, target: <Self::Item as HasBpyPropCollectionTargets>::SetTarget) -> PyResult<()> {
+        let py = self.bound().py();
         let attr = target.attribute_name();
-        let arr = target.to_pylist(self.bound().py())?;
-        self.bound().call_method1("foreach_set", (&attr, &arr)).map_err(|e| {
+        let values = target.values();
+        // Fast path: buffer protocol, falling back to a boxed list for
+        // props whose raw type doesn't match the buffer's.
+        let buf = foreach_buffer(py, &values)?;
+        if self.bound().call_method1("foreach_set", (&attr, &buf)).is_ok() {
+            return Ok(());
+        }
+        let list = foreach_list(py, &values)?;
+        self.bound().call_method1("foreach_set", (&attr, &list)).map_err(|e| {
             PyRuntimeError::new_err(format!("BpyPropCollection::foreach_set {attr}: {e}"))
         })?;
         Ok(())
     }
 
     fn foreach_get(&self, target: &mut <Self::Item as HasBpyPropCollectionTargets>::GetTarget) -> PyResult<()> {
+        let py = self.bound().py();
         let attr = target.attribute_name();
-        let arr = target.to_pylist(self.bound().py())?;
-        self.bound().call_method1("foreach_get", (&attr, &arr)).map_err(|e| {
-            PyRuntimeError::new_err(format!("BpyPropCollection::foreach_get {attr}: {e}"))
-        })?;
-        target.set_from_pylist(arr)?;
-        Ok(())
+        // Fast path: buffer protocol, falling back to a boxed list for
+        // props whose raw type doesn't match the buffer's.
+        let buf = foreach_buffer(py, &target.values())?;
+        let values = match self.bound().call_method1("foreach_get", (&attr, &buf)) {
+            Ok(_) => foreach_read_buffer(&buf, &target.values())?,
+            Err(_) => {
+                let list = foreach_list(py, &target.values())?;
+                self.bound().call_method1("foreach_get", (&attr, &list)).map_err(|e| {
+                    PyRuntimeError::new_err(format!("BpyPropCollection::foreach_get {attr}: {e}"))
+                })?;
+                foreach_read_list(&list, &target.values())?
+            }
+        };
+        target.set_values(values)
     }
 }
 

@@ -58,75 +58,114 @@ impl BpyPropCollectionTarget for GetNodeSocketTarget {
             Self::PinGizmo(_) => "pin_gizmo".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsOutput(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Enabled(v) => PyList::new(py, v),
-            Self::LinkLimit(v) => PyList::new(py, v),
-            Self::IsLinked(v) => PyList::new(py, v),
-            Self::IsUnavailable(v) => PyList::new(py, v),
-            Self::IsMultiInput(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::IsInactive(v) => PyList::new(py, v),
-            Self::IsIconVisible(v) => PyList::new(py, v),
-            Self::HideValue(v) => PyList::new(py, v),
-            Self::PinGizmo(v) => PyList::new(py, v),
+            Self::IsOutput(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
+            Self::LinkLimit(v) => TargetValues::I64(v.as_slice()),
+            Self::IsLinked(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsUnavailable(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsMultiInput(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsInactive(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsIconVisible(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideValue(v) => TargetValues::Bool(v.as_slice()),
+            Self::PinGizmo(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsOutput(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::IsOutput: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Enabled(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::Enabled: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LinkLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::LinkLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsLinked(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::IsLinked: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsUnavailable(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::IsUnavailable: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsMultiInput(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::IsMultiInput: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsInactive(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::IsInactive: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsIconVisible(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::IsIconVisible: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideValue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::HideValue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PinGizmo(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeSocketTarget::PinGizmo: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -143,40 +182,58 @@ impl BpyPropCollectionTarget for SetNodeSocketTarget {
             Self::PinGizmo(_) => "pin_gizmo".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Enabled(v) => PyList::new(py, v),
-            Self::LinkLimit(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::HideValue(v) => PyList::new(py, v),
-            Self::PinGizmo(v) => PyList::new(py, v),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
+            Self::LinkLimit(v) => TargetValues::I64(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideValue(v) => TargetValues::Bool(v.as_slice()),
+            Self::PinGizmo(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeSocketTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Enabled(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeSocketTarget::Enabled: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LinkLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeSocketTarget::LinkLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeSocketTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideValue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeSocketTarget::HideValue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PinGizmo(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeSocketTarget::PinGizmo: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

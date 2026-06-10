@@ -102,141 +102,218 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::AudioVolume(_) => "audio_volume".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameCurrent(v) => PyList::new(py, v),
-            Self::FrameSubframe(v) => PyList::new(py, v),
-            Self::FrameFloat(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameStep(v) => PyList::new(py, v),
-            Self::TimeJumpDelta(v) => PyList::new(py, v),
-            Self::FrameCurrentFinal(v) => PyList::new(py, v),
-            Self::LockFrameSelectionToRange(v) => PyList::new(py, v),
-            Self::UsePreviewRange(v) => PyList::new(py, v),
-            Self::FramePreviewStart(v) => PyList::new(py, v),
-            Self::FramePreviewEnd(v) => PyList::new(py, v),
-            Self::ShowSubframe(v) => PyList::new(py, v),
-            Self::ShowKeysFromSelectedOnly(v) => PyList::new(py, v),
-            Self::IsNlaTweakmode(v) => PyList::new(py, v),
-            Self::UseCustomSimulationRange(v) => PyList::new(py, v),
-            Self::SimulationFrameStart(v) => PyList::new(py, v),
-            Self::SimulationFrameEnd(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
-            Self::Gravity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseGravity(v) => PyList::new(py, v),
-            Self::UseAudio(v) => PyList::new(py, v),
-            Self::UseAudioScrub(v) => PyList::new(py, v),
-            Self::AudioDopplerSpeed(v) => PyList::new(py, v),
-            Self::AudioDopplerFactor(v) => PyList::new(py, v),
-            Self::AudioVolume(v) => PyList::new(py, v),
+            Self::FrameCurrent(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameSubframe(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameFloat(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStep(v) => TargetValues::I64(v.as_slice()),
+            Self::TimeJumpDelta(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameCurrentFinal(v) => TargetValues::F32(v.as_slice()),
+            Self::LockFrameSelectionToRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePreviewRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::FramePreviewStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FramePreviewEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::ShowSubframe(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowKeysFromSelectedOnly(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsNlaTweakmode(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomSimulationRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::SimulationFrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::SimulationFrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
+            Self::Gravity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseGravity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAudio(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAudioScrub(v) => TargetValues::Bool(v.as_slice()),
+            Self::AudioDopplerSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::AudioDopplerFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::AudioVolume(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameCurrent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::FrameCurrent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameSubframe(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::FrameSubframe: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameFloat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::FrameFloat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::FrameStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TimeJumpDelta(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::TimeJumpDelta: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameCurrentFinal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::FrameCurrentFinal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockFrameSelectionToRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::LockFrameSelectionToRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePreviewRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::UsePreviewRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FramePreviewStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::FramePreviewStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FramePreviewEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::FramePreviewEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSubframe(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::ShowSubframe: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowKeysFromSelectedOnly(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::ShowKeysFromSelectedOnly: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsNlaTweakmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::IsNlaTweakmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomSimulationRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::UseCustomSimulationRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SimulationFrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::SimulationFrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SimulationFrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::SimulationFrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gravity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::Gravity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseGravity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::UseGravity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAudio(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::UseAudio: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAudioScrub(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::UseAudioScrub: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AudioDopplerSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::AudioDopplerSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AudioDopplerFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::AudioDopplerFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AudioVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::AudioVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -271,131 +348,202 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::AudioVolume(_) => "audio_volume".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameCurrent(v) => PyList::new(py, v),
-            Self::FrameSubframe(v) => PyList::new(py, v),
-            Self::FrameFloat(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameStep(v) => PyList::new(py, v),
-            Self::TimeJumpDelta(v) => PyList::new(py, v),
-            Self::LockFrameSelectionToRange(v) => PyList::new(py, v),
-            Self::UsePreviewRange(v) => PyList::new(py, v),
-            Self::FramePreviewStart(v) => PyList::new(py, v),
-            Self::FramePreviewEnd(v) => PyList::new(py, v),
-            Self::ShowSubframe(v) => PyList::new(py, v),
-            Self::ShowKeysFromSelectedOnly(v) => PyList::new(py, v),
-            Self::UseCustomSimulationRange(v) => PyList::new(py, v),
-            Self::SimulationFrameStart(v) => PyList::new(py, v),
-            Self::SimulationFrameEnd(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
-            Self::Gravity(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseGravity(v) => PyList::new(py, v),
-            Self::UseAudio(v) => PyList::new(py, v),
-            Self::UseAudioScrub(v) => PyList::new(py, v),
-            Self::AudioDopplerSpeed(v) => PyList::new(py, v),
-            Self::AudioDopplerFactor(v) => PyList::new(py, v),
-            Self::AudioVolume(v) => PyList::new(py, v),
+            Self::FrameCurrent(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameSubframe(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameFloat(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStep(v) => TargetValues::I64(v.as_slice()),
+            Self::TimeJumpDelta(v) => TargetValues::F32(v.as_slice()),
+            Self::LockFrameSelectionToRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePreviewRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::FramePreviewStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FramePreviewEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::ShowSubframe(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowKeysFromSelectedOnly(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomSimulationRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::SimulationFrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::SimulationFrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
+            Self::Gravity(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseGravity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAudio(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAudioScrub(v) => TargetValues::Bool(v.as_slice()),
+            Self::AudioDopplerSpeed(v) => TargetValues::F32(v.as_slice()),
+            Self::AudioDopplerFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::AudioVolume(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameCurrent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::FrameCurrent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameSubframe(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::FrameSubframe: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameFloat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::FrameFloat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::FrameStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TimeJumpDelta(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::TimeJumpDelta: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockFrameSelectionToRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::LockFrameSelectionToRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePreviewRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::UsePreviewRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FramePreviewStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::FramePreviewStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FramePreviewEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::FramePreviewEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSubframe(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::ShowSubframe: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowKeysFromSelectedOnly(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::ShowKeysFromSelectedOnly: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomSimulationRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::UseCustomSimulationRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SimulationFrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::SimulationFrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SimulationFrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::SimulationFrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gravity(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::Gravity: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseGravity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::UseGravity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAudio(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::UseAudio: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAudioScrub(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::UseAudioScrub: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AudioDopplerSpeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::AudioDopplerSpeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AudioDopplerFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::AudioDopplerFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AudioVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::AudioVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -50,50 +50,74 @@ impl BpyPropCollectionTarget for GetMaskLayerTarget {
             Self::UseFillOverlap(_) => "use_fill_overlap".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Hide(v) => PyList::new(py, v),
-            Self::HideSelect(v) => PyList::new(py, v),
-            Self::HideRender(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::Invert(v) => PyList::new(py, v),
-            Self::UseFillHoles(v) => PyList::new(py, v),
-            Self::UseFillOverlap(v) => PyList::new(py, v),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::Invert(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFillHoles(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFillOverlap(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskLayerTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSelect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskLayerTarget::HideSelect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskLayerTarget::HideRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskLayerTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskLayerTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Invert(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskLayerTarget::Invert: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFillHoles(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskLayerTarget::UseFillHoles: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFillOverlap(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskLayerTarget::UseFillOverlap: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -112,50 +136,74 @@ impl BpyPropCollectionTarget for SetMaskLayerTarget {
             Self::UseFillOverlap(_) => "use_fill_overlap".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Hide(v) => PyList::new(py, v),
-            Self::HideSelect(v) => PyList::new(py, v),
-            Self::HideRender(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::Invert(v) => PyList::new(py, v),
-            Self::UseFillHoles(v) => PyList::new(py, v),
-            Self::UseFillOverlap(v) => PyList::new(py, v),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::Invert(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFillHoles(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFillOverlap(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskLayerTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSelect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskLayerTarget::HideSelect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskLayerTarget::HideRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskLayerTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskLayerTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Invert(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskLayerTarget::Invert: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFillHoles(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskLayerTarget::UseFillHoles: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFillOverlap(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskLayerTarget::UseFillOverlap: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

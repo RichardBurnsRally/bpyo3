@@ -53,60 +53,82 @@ impl BpyPropCollectionTarget for GetCollectionTarget {
             Self::UseLineartIntersectionPriority(_) => "use_lineart_intersection_priority".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::InstanceOffset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ActiveExporterIndex(v) => PyList::new(py, v),
-            Self::HideSelect(v) => PyList::new(py, v),
-            Self::HideViewport(v) => PyList::new(py, v),
-            Self::HideRender(v) => PyList::new(py, v),
-            Self::LineartUseIntersectionMask(v) => PyList::new(py, v),
-            Self::LineartIntersectionMask(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LineartIntersectionPriority(v) => PyList::new(py, v),
-            Self::UseLineartIntersectionPriority(v) => PyList::new(py, v),
+            Self::InstanceOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ActiveExporterIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::LineartUseIntersectionMask(v) => TargetValues::Bool(v.as_slice()),
+            Self::LineartIntersectionMask(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LineartIntersectionPriority(v) => TargetValues::I64(v.as_slice()),
+            Self::UseLineartIntersectionPriority(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::InstanceOffset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionTarget::InstanceOffset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::ActiveExporterIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionTarget::ActiveExporterIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSelect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionTarget::HideSelect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionTarget::HideViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionTarget::HideRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineartUseIntersectionMask(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionTarget::LineartUseIntersectionMask: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineartIntersectionMask(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionTarget::LineartIntersectionMask: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<8>().collect();
                 Ok(())
             },
             Self::LineartIntersectionPriority(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionTarget::LineartIntersectionPriority: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLineartIntersectionPriority(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionTarget::UseLineartIntersectionPriority: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -126,60 +148,82 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
             Self::UseLineartIntersectionPriority(_) => "use_lineart_intersection_priority".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::InstanceOffset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ActiveExporterIndex(v) => PyList::new(py, v),
-            Self::HideSelect(v) => PyList::new(py, v),
-            Self::HideViewport(v) => PyList::new(py, v),
-            Self::HideRender(v) => PyList::new(py, v),
-            Self::LineartUseIntersectionMask(v) => PyList::new(py, v),
-            Self::LineartIntersectionMask(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LineartIntersectionPriority(v) => PyList::new(py, v),
-            Self::UseLineartIntersectionPriority(v) => PyList::new(py, v),
+            Self::InstanceOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ActiveExporterIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::LineartUseIntersectionMask(v) => TargetValues::Bool(v.as_slice()),
+            Self::LineartIntersectionMask(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LineartIntersectionPriority(v) => TargetValues::I64(v.as_slice()),
+            Self::UseLineartIntersectionPriority(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::InstanceOffset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionTarget::InstanceOffset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::ActiveExporterIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionTarget::ActiveExporterIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSelect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionTarget::HideSelect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionTarget::HideViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionTarget::HideRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineartUseIntersectionMask(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionTarget::LineartUseIntersectionMask: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineartIntersectionMask(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionTarget::LineartIntersectionMask: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<8>().collect();
                 Ok(())
             },
             Self::LineartIntersectionPriority(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionTarget::LineartIntersectionPriority: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLineartIntersectionPriority(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionTarget::UseLineartIntersectionPriority: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

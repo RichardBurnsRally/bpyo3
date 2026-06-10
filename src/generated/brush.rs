@@ -496,803 +496,1266 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::CursorColorSubtract(_) => "cursor_color_subtract".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::HasUnsavedChanges(v) => PyList::new(py, v),
-            Self::Size(v) => PyList::new(py, v),
-            Self::UnprojectedSize(v) => PyList::new(py, v),
-            Self::InputSamples(v) => PyList::new(py, v),
-            Self::Jitter(v) => PyList::new(py, v),
-            Self::JitterAbsolute(v) => PyList::new(py, v),
-            Self::Spacing(v) => PyList::new(py, v),
-            Self::GradSpacing(v) => PyList::new(py, v),
-            Self::UseColorJitter(v) => PyList::new(py, v),
-            Self::HueJitter(v) => PyList::new(py, v),
-            Self::SaturationJitter(v) => PyList::new(py, v),
-            Self::ValueJitter(v) => PyList::new(py, v),
-            Self::UseStrokeRandomHue(v) => PyList::new(py, v),
-            Self::UseStrokeRandomSat(v) => PyList::new(py, v),
-            Self::UseStrokeRandomVal(v) => PyList::new(py, v),
-            Self::UseRandomPressHue(v) => PyList::new(py, v),
-            Self::UseRandomPressSat(v) => PyList::new(py, v),
-            Self::UseRandomPressVal(v) => PyList::new(py, v),
-            Self::SmoothStrokeRadius(v) => PyList::new(py, v),
-            Self::SmoothStrokeFactor(v) => PyList::new(py, v),
-            Self::Rate(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SecondaryColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::Strength(v) => PyList::new(py, v),
-            Self::Flow(v) => PyList::new(py, v),
-            Self::WetMix(v) => PyList::new(py, v),
-            Self::WetPersistence(v) => PyList::new(py, v),
-            Self::Density(v) => PyList::new(py, v),
-            Self::TipScaleX(v) => PyList::new(py, v),
-            Self::UseHardnessPressure(v) => PyList::new(py, v),
-            Self::InvertHardnessPressure(v) => PyList::new(py, v),
-            Self::UseFlowPressure(v) => PyList::new(py, v),
-            Self::InvertFlowPressure(v) => PyList::new(py, v),
-            Self::UseWetMixPressure(v) => PyList::new(py, v),
-            Self::InvertWetMixPressure(v) => PyList::new(py, v),
-            Self::UseWetPersistencePressure(v) => PyList::new(py, v),
-            Self::InvertWetPersistencePressure(v) => PyList::new(py, v),
-            Self::UseDensityPressure(v) => PyList::new(py, v),
-            Self::InvertDensityPressure(v) => PyList::new(py, v),
-            Self::DashRatio(v) => PyList::new(py, v),
-            Self::DashSamples(v) => PyList::new(py, v),
-            Self::PlaneOffset(v) => PyList::new(py, v),
-            Self::PlaneTrim(v) => PyList::new(py, v),
-            Self::Height(v) => PyList::new(py, v),
-            Self::PlaneDepth(v) => PyList::new(py, v),
-            Self::PlaneHeight(v) => PyList::new(py, v),
-            Self::StabilizeNormal(v) => PyList::new(py, v),
-            Self::StabilizePlane(v) => PyList::new(py, v),
-            Self::TextureSampleBias(v) => PyList::new(py, v),
-            Self::UseColorAsDisplacement(v) => PyList::new(py, v),
-            Self::NormalWeight(v) => PyList::new(py, v),
-            Self::ElasticDeformVolumePreservation(v) => PyList::new(py, v),
-            Self::RakeFactor(v) => PyList::new(py, v),
-            Self::CreasePinchFactor(v) => PyList::new(py, v),
-            Self::PoseOffset(v) => PyList::new(py, v),
-            Self::DisconnectedDistanceMax(v) => PyList::new(py, v),
-            Self::BoundaryOffset(v) => PyList::new(py, v),
-            Self::SurfaceSmoothShapePreservation(v) => PyList::new(py, v),
-            Self::SurfaceSmoothCurrentVertex(v) => PyList::new(py, v),
-            Self::SurfaceSmoothIterations(v) => PyList::new(py, v),
-            Self::MultiplaneScrapeAngle(v) => PyList::new(py, v),
-            Self::PoseSmoothIterations(v) => PyList::new(py, v),
-            Self::PoseIkSegments(v) => PyList::new(py, v),
-            Self::TipRoundness(v) => PyList::new(py, v),
-            Self::ClothMass(v) => PyList::new(py, v),
-            Self::ClothDamping(v) => PyList::new(py, v),
-            Self::ClothSimLimit(v) => PyList::new(py, v),
-            Self::ClothSimFalloff(v) => PyList::new(py, v),
-            Self::ClothConstraintSoftbodyStrength(v) => PyList::new(py, v),
-            Self::Hardness(v) => PyList::new(py, v),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => PyList::new(py, v),
-            Self::AutoSmoothFactor(v) => PyList::new(py, v),
-            Self::TopologyRakeFactor(v) => PyList::new(py, v),
-            Self::TiltStrengthFactor(v) => PyList::new(py, v),
-            Self::NormalRadiusFactor(v) => PyList::new(py, v),
-            Self::AreaRadiusFactor(v) => PyList::new(py, v),
-            Self::WetPaintRadiusFactor(v) => PyList::new(py, v),
-            Self::StencilPos(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::StencilDimension(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MaskStencilPos(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MaskStencilDimension(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SharpThreshold(v) => PyList::new(py, v),
-            Self::FillThreshold(v) => PyList::new(py, v),
-            Self::BlurKernelRadius(v) => PyList::new(py, v),
-            Self::FalloffAngle(v) => PyList::new(py, v),
-            Self::UseAirbrush(v) => PyList::new(py, v),
-            Self::UseOriginalNormal(v) => PyList::new(py, v),
-            Self::UseOriginalPlane(v) => PyList::new(py, v),
-            Self::UseAutomaskingTopology(v) => PyList::new(py, v),
-            Self::UseAutomaskingFaceSets(v) => PyList::new(py, v),
-            Self::UseAutomaskingBoundaryEdges(v) => PyList::new(py, v),
-            Self::UseAutomaskingBoundaryFaceSets(v) => PyList::new(py, v),
-            Self::UseAutomaskingCavity(v) => PyList::new(py, v),
-            Self::UseAutomaskingCavityInverted(v) => PyList::new(py, v),
-            Self::UseAutomaskingCustomCavityCurve(v) => PyList::new(py, v),
-            Self::AutomaskingCavityFactor(v) => PyList::new(py, v),
-            Self::AutomaskingCavityBlurSteps(v) => PyList::new(py, v),
-            Self::UseAutomaskingStartNormal(v) => PyList::new(py, v),
-            Self::AutomaskingStartNormalLimit(v) => PyList::new(py, v),
-            Self::AutomaskingStartNormalFalloff(v) => PyList::new(py, v),
-            Self::UseAutomaskingViewNormal(v) => PyList::new(py, v),
-            Self::UseAutomaskingViewOcclusion(v) => PyList::new(py, v),
-            Self::AutomaskingViewNormalLimit(v) => PyList::new(py, v),
-            Self::AutomaskingViewNormalFalloff(v) => PyList::new(py, v),
-            Self::UseGrabActiveVertex(v) => PyList::new(py, v),
-            Self::UseGrabSilhouette(v) => PyList::new(py, v),
-            Self::UsePaintAntialiasing(v) => PyList::new(py, v),
-            Self::UseMultiplaneScrapeDynamic(v) => PyList::new(py, v),
-            Self::ShowMultiplaneScrapePlanesPreview(v) => PyList::new(py, v),
-            Self::UsePoseIkAnchored(v) => PyList::new(py, v),
-            Self::UsePoseLockRotation(v) => PyList::new(py, v),
-            Self::UseConnectedOnly(v) => PyList::new(py, v),
-            Self::UseClothPinSimulationBoundary(v) => PyList::new(py, v),
-            Self::UseClothCollision(v) => PyList::new(py, v),
-            Self::InvertToScrapeFill(v) => PyList::new(py, v),
-            Self::UsePressureStrength(v) => PyList::new(py, v),
-            Self::UseOffsetPressure(v) => PyList::new(py, v),
-            Self::UsePressureAreaRadius(v) => PyList::new(py, v),
-            Self::UsePressureSize(v) => PyList::new(py, v),
-            Self::UsePressureJitter(v) => PyList::new(py, v),
-            Self::UsePressureSpacing(v) => PyList::new(py, v),
-            Self::UseInverseSmoothPressure(v) => PyList::new(py, v),
-            Self::UsePlaneTrim(v) => PyList::new(py, v),
-            Self::UseFrontface(v) => PyList::new(py, v),
-            Self::UseFrontfaceFalloff(v) => PyList::new(py, v),
-            Self::UseAnchor(v) => PyList::new(py, v),
-            Self::UseSpace(v) => PyList::new(py, v),
-            Self::UseLine(v) => PyList::new(py, v),
-            Self::UseCurve(v) => PyList::new(py, v),
-            Self::UseSmoothStroke(v) => PyList::new(py, v),
-            Self::UsePersistent(v) => PyList::new(py, v),
-            Self::UseAccumulate(v) => PyList::new(py, v),
-            Self::UseSpaceAttenuation(v) => PyList::new(py, v),
-            Self::UseAdaptiveSpace(v) => PyList::new(py, v),
-            Self::UseEdgeToEdge(v) => PyList::new(py, v),
-            Self::UseRestoreMesh(v) => PyList::new(py, v),
-            Self::UseAlpha(v) => PyList::new(py, v),
-            Self::UsePrimaryOverlay(v) => PyList::new(py, v),
-            Self::UseSecondaryOverlay(v) => PyList::new(py, v),
-            Self::UseCursorOverlay(v) => PyList::new(py, v),
-            Self::UseCursorOverlayOverride(v) => PyList::new(py, v),
-            Self::UsePrimaryOverlayOverride(v) => PyList::new(py, v),
-            Self::UseSecondaryOverlayOverride(v) => PyList::new(py, v),
-            Self::UsePaintSculpt(v) => PyList::new(py, v),
-            Self::UsePaintUvSculpt(v) => PyList::new(py, v),
-            Self::UsePaintVertex(v) => PyList::new(py, v),
-            Self::UsePaintWeight(v) => PyList::new(py, v),
-            Self::UsePaintImage(v) => PyList::new(py, v),
-            Self::UsePaintGreasePencil(v) => PyList::new(py, v),
-            Self::UseVertexGreasePencil(v) => PyList::new(py, v),
-            Self::UsePaintSculptCurves(v) => PyList::new(py, v),
-            Self::TextureOverlayAlpha(v) => PyList::new(py, v),
-            Self::MaskOverlayAlpha(v) => PyList::new(py, v),
-            Self::CursorOverlayAlpha(v) => PyList::new(py, v),
-            Self::CursorColorAdd(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CursorColorSubtract(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::HasUnsavedChanges(v) => TargetValues::Bool(v.as_slice()),
+            Self::Size(v) => TargetValues::I64(v.as_slice()),
+            Self::UnprojectedSize(v) => TargetValues::F32(v.as_slice()),
+            Self::InputSamples(v) => TargetValues::I64(v.as_slice()),
+            Self::Jitter(v) => TargetValues::F32(v.as_slice()),
+            Self::JitterAbsolute(v) => TargetValues::I64(v.as_slice()),
+            Self::Spacing(v) => TargetValues::I64(v.as_slice()),
+            Self::GradSpacing(v) => TargetValues::I64(v.as_slice()),
+            Self::UseColorJitter(v) => TargetValues::Bool(v.as_slice()),
+            Self::HueJitter(v) => TargetValues::F32(v.as_slice()),
+            Self::SaturationJitter(v) => TargetValues::F32(v.as_slice()),
+            Self::ValueJitter(v) => TargetValues::F32(v.as_slice()),
+            Self::UseStrokeRandomHue(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStrokeRandomSat(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStrokeRandomVal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRandomPressHue(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRandomPressSat(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRandomPressVal(v) => TargetValues::Bool(v.as_slice()),
+            Self::SmoothStrokeRadius(v) => TargetValues::I64(v.as_slice()),
+            Self::SmoothStrokeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::Rate(v) => TargetValues::F32(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SecondaryColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::Strength(v) => TargetValues::F32(v.as_slice()),
+            Self::Flow(v) => TargetValues::F32(v.as_slice()),
+            Self::WetMix(v) => TargetValues::F32(v.as_slice()),
+            Self::WetPersistence(v) => TargetValues::F32(v.as_slice()),
+            Self::Density(v) => TargetValues::F32(v.as_slice()),
+            Self::TipScaleX(v) => TargetValues::F32(v.as_slice()),
+            Self::UseHardnessPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertHardnessPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFlowPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertFlowPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseWetMixPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertWetMixPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseWetPersistencePressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertWetPersistencePressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDensityPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertDensityPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::DashRatio(v) => TargetValues::F32(v.as_slice()),
+            Self::DashSamples(v) => TargetValues::I64(v.as_slice()),
+            Self::PlaneOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::PlaneTrim(v) => TargetValues::F32(v.as_slice()),
+            Self::Height(v) => TargetValues::F32(v.as_slice()),
+            Self::PlaneDepth(v) => TargetValues::F32(v.as_slice()),
+            Self::PlaneHeight(v) => TargetValues::F32(v.as_slice()),
+            Self::StabilizeNormal(v) => TargetValues::F32(v.as_slice()),
+            Self::StabilizePlane(v) => TargetValues::F32(v.as_slice()),
+            Self::TextureSampleBias(v) => TargetValues::F32(v.as_slice()),
+            Self::UseColorAsDisplacement(v) => TargetValues::Bool(v.as_slice()),
+            Self::NormalWeight(v) => TargetValues::F32(v.as_slice()),
+            Self::ElasticDeformVolumePreservation(v) => TargetValues::F32(v.as_slice()),
+            Self::RakeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::CreasePinchFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::PoseOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::DisconnectedDistanceMax(v) => TargetValues::F32(v.as_slice()),
+            Self::BoundaryOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::SurfaceSmoothShapePreservation(v) => TargetValues::F32(v.as_slice()),
+            Self::SurfaceSmoothCurrentVertex(v) => TargetValues::F32(v.as_slice()),
+            Self::SurfaceSmoothIterations(v) => TargetValues::I64(v.as_slice()),
+            Self::MultiplaneScrapeAngle(v) => TargetValues::F32(v.as_slice()),
+            Self::PoseSmoothIterations(v) => TargetValues::I64(v.as_slice()),
+            Self::PoseIkSegments(v) => TargetValues::I64(v.as_slice()),
+            Self::TipRoundness(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothMass(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothDamping(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothSimLimit(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothSimFalloff(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothConstraintSoftbodyStrength(v) => TargetValues::F32(v.as_slice()),
+            Self::Hardness(v) => TargetValues::F32(v.as_slice()),
+            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::AutoSmoothFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TopologyRakeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TiltStrengthFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::NormalRadiusFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::AreaRadiusFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::WetPaintRadiusFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::StencilPos(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::StencilDimension(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::MaskStencilPos(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::MaskStencilDimension(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SharpThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::FillThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::BlurKernelRadius(v) => TargetValues::I64(v.as_slice()),
+            Self::FalloffAngle(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAirbrush(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOriginalNormal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOriginalPlane(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingTopology(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingFaceSets(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingBoundaryEdges(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingBoundaryFaceSets(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingCavity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingCavityInverted(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingCustomCavityCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::AutomaskingCavityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::AutomaskingCavityBlurSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::UseAutomaskingStartNormal(v) => TargetValues::Bool(v.as_slice()),
+            Self::AutomaskingStartNormalLimit(v) => TargetValues::F32(v.as_slice()),
+            Self::AutomaskingStartNormalFalloff(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAutomaskingViewNormal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingViewOcclusion(v) => TargetValues::Bool(v.as_slice()),
+            Self::AutomaskingViewNormalLimit(v) => TargetValues::F32(v.as_slice()),
+            Self::AutomaskingViewNormalFalloff(v) => TargetValues::F32(v.as_slice()),
+            Self::UseGrabActiveVertex(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGrabSilhouette(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintAntialiasing(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMultiplaneScrapeDynamic(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowMultiplaneScrapePlanesPreview(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePoseIkAnchored(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePoseLockRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseConnectedOnly(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseClothPinSimulationBoundary(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseClothCollision(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertToScrapeFill(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureStrength(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOffsetPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureAreaRadius(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureJitter(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureSpacing(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInverseSmoothPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlaneTrim(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFrontface(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFrontfaceFalloff(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAnchor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSpace(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseLine(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmoothStroke(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePersistent(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAccumulate(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSpaceAttenuation(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAdaptiveSpace(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEdgeToEdge(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRestoreMesh(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAlpha(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePrimaryOverlay(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSecondaryOverlay(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCursorOverlay(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCursorOverlayOverride(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePrimaryOverlayOverride(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSecondaryOverlayOverride(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintSculpt(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintUvSculpt(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintVertex(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintWeight(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintImage(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintGreasePencil(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseVertexGreasePencil(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintSculptCurves(v) => TargetValues::Bool(v.as_slice()),
+            Self::TextureOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
+            Self::MaskOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
+            Self::CursorOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
+            Self::CursorColorAdd(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CursorColorSubtract(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::HasUnsavedChanges(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::HasUnsavedChanges: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Size(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Size: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UnprojectedSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UnprojectedSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InputSamples(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::InputSamples: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Jitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Jitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::JitterAbsolute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::JitterAbsolute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Spacing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Spacing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GradSpacing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::GradSpacing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseColorJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseColorJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HueJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::HueJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SaturationJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::SaturationJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ValueJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::ValueJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrokeRandomHue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseStrokeRandomHue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrokeRandomSat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseStrokeRandomSat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrokeRandomVal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseStrokeRandomVal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRandomPressHue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseRandomPressHue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRandomPressSat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseRandomPressSat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRandomPressVal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseRandomPressVal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SmoothStrokeRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::SmoothStrokeRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SmoothStrokeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::SmoothStrokeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Rate(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Rate: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::SecondaryColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::SecondaryColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Strength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Strength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Flow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Flow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WetMix(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::WetMix: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WetPersistence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::WetPersistence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Density(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Density: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TipScaleX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::TipScaleX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseHardnessPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseHardnessPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertHardnessPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::InvertHardnessPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFlowPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseFlowPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertFlowPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::InvertFlowPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseWetMixPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseWetMixPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertWetMixPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::InvertWetMixPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseWetPersistencePressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseWetPersistencePressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertWetPersistencePressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::InvertWetPersistencePressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDensityPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseDensityPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertDensityPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::InvertDensityPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DashRatio(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::DashRatio: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DashSamples(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::DashSamples: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PlaneOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::PlaneOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PlaneTrim(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::PlaneTrim: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Height: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PlaneDepth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::PlaneDepth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PlaneHeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::PlaneHeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::StabilizeNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::StabilizeNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::StabilizePlane(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::StabilizePlane: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TextureSampleBias(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::TextureSampleBias: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseColorAsDisplacement(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseColorAsDisplacement: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::NormalWeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::NormalWeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ElasticDeformVolumePreservation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::ElasticDeformVolumePreservation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RakeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::RakeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CreasePinchFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::CreasePinchFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::PoseOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisconnectedDistanceMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::DisconnectedDistanceMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BoundaryOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::BoundaryOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SurfaceSmoothShapePreservation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::SurfaceSmoothShapePreservation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SurfaceSmoothCurrentVertex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::SurfaceSmoothCurrentVertex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SurfaceSmoothIterations(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::SurfaceSmoothIterations: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MultiplaneScrapeAngle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::MultiplaneScrapeAngle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseSmoothIterations(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::PoseSmoothIterations: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseIkSegments(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::PoseIkSegments: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TipRoundness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::TipRoundness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothMass(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::ClothMass: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothDamping(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::ClothDamping: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothSimLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::ClothSimLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothSimFalloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::ClothSimFalloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothConstraintSoftbodyStrength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::ClothConstraintSoftbodyStrength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hardness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::Hardness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingBoundaryEdgesPropagationSteps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingBoundaryEdgesPropagationSteps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutoSmoothFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::AutoSmoothFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TopologyRakeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::TopologyRakeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TiltStrengthFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::TiltStrengthFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::NormalRadiusFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::NormalRadiusFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AreaRadiusFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::AreaRadiusFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WetPaintRadiusFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::WetPaintRadiusFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::StencilPos(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::StencilPos: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::StencilDimension(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::StencilDimension: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::MaskStencilPos(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::MaskStencilPos: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::MaskStencilDimension(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::MaskStencilDimension: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::SharpThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::SharpThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FillThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::FillThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlurKernelRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::BlurKernelRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FalloffAngle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::FalloffAngle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAirbrush(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAirbrush: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOriginalNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseOriginalNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOriginalPlane(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseOriginalPlane: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingTopology(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingTopology: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingFaceSets(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingFaceSets: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingBoundaryEdges(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingBoundaryEdges: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingBoundaryFaceSets(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingBoundaryFaceSets: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingCavity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingCavity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingCavityInverted(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingCavityInverted: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingCustomCavityCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingCustomCavityCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingCavityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingCavityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingCavityBlurSteps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingCavityBlurSteps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingStartNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingStartNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingStartNormalLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingStartNormalLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingStartNormalFalloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingStartNormalFalloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingViewNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingViewNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingViewOcclusion(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingViewOcclusion: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingViewNormalLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingViewNormalLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingViewNormalFalloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingViewNormalFalloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGrabActiveVertex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseGrabActiveVertex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGrabSilhouette(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseGrabSilhouette: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintAntialiasing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePaintAntialiasing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMultiplaneScrapeDynamic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseMultiplaneScrapeDynamic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowMultiplaneScrapePlanesPreview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::ShowMultiplaneScrapePlanesPreview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePoseIkAnchored(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePoseIkAnchored: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePoseLockRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePoseLockRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseConnectedOnly(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseConnectedOnly: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClothPinSimulationBoundary(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseClothPinSimulationBoundary: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClothCollision(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseClothCollision: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertToScrapeFill(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::InvertToScrapeFill: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureStrength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePressureStrength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOffsetPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseOffsetPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureAreaRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePressureAreaRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePressureSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePressureJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureSpacing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePressureSpacing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInverseSmoothPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseInverseSmoothPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlaneTrim(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePlaneTrim: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFrontface(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseFrontface: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFrontfaceFalloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseFrontfaceFalloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnchor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAnchor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSpace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseSpace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLine(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseLine: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSmoothStroke(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseSmoothStroke: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePersistent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePersistent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAccumulate(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAccumulate: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSpaceAttenuation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseSpaceAttenuation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAdaptiveSpace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAdaptiveSpace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEdgeToEdge(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseEdgeToEdge: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRestoreMesh(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseRestoreMesh: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePrimaryOverlay(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePrimaryOverlay: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSecondaryOverlay(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseSecondaryOverlay: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCursorOverlay(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseCursorOverlay: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCursorOverlayOverride(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseCursorOverlayOverride: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePrimaryOverlayOverride(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePrimaryOverlayOverride: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSecondaryOverlayOverride(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseSecondaryOverlayOverride: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintSculpt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePaintSculpt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintUvSculpt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePaintUvSculpt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintVertex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePaintVertex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintWeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePaintWeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintImage(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePaintImage: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintGreasePencil(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePaintGreasePencil: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseVertexGreasePencil(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseVertexGreasePencil: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintSculptCurves(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UsePaintSculptCurves: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TextureOverlayAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::TextureOverlayAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaskOverlayAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::MaskOverlayAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CursorOverlayAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::CursorOverlayAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CursorColorAdd(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::CursorColorAdd: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::CursorColorSubtract(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::CursorColorSubtract: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
         }
@@ -1459,798 +1922,1258 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::CursorColorSubtract(_) => "cursor_color_subtract".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Size(v) => PyList::new(py, v),
-            Self::UnprojectedSize(v) => PyList::new(py, v),
-            Self::InputSamples(v) => PyList::new(py, v),
-            Self::Jitter(v) => PyList::new(py, v),
-            Self::JitterAbsolute(v) => PyList::new(py, v),
-            Self::Spacing(v) => PyList::new(py, v),
-            Self::GradSpacing(v) => PyList::new(py, v),
-            Self::UseColorJitter(v) => PyList::new(py, v),
-            Self::HueJitter(v) => PyList::new(py, v),
-            Self::SaturationJitter(v) => PyList::new(py, v),
-            Self::ValueJitter(v) => PyList::new(py, v),
-            Self::UseStrokeRandomHue(v) => PyList::new(py, v),
-            Self::UseStrokeRandomSat(v) => PyList::new(py, v),
-            Self::UseStrokeRandomVal(v) => PyList::new(py, v),
-            Self::UseRandomPressHue(v) => PyList::new(py, v),
-            Self::UseRandomPressSat(v) => PyList::new(py, v),
-            Self::UseRandomPressVal(v) => PyList::new(py, v),
-            Self::SmoothStrokeRadius(v) => PyList::new(py, v),
-            Self::SmoothStrokeFactor(v) => PyList::new(py, v),
-            Self::Rate(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SecondaryColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::Strength(v) => PyList::new(py, v),
-            Self::Flow(v) => PyList::new(py, v),
-            Self::WetMix(v) => PyList::new(py, v),
-            Self::WetPersistence(v) => PyList::new(py, v),
-            Self::Density(v) => PyList::new(py, v),
-            Self::TipScaleX(v) => PyList::new(py, v),
-            Self::UseHardnessPressure(v) => PyList::new(py, v),
-            Self::InvertHardnessPressure(v) => PyList::new(py, v),
-            Self::UseFlowPressure(v) => PyList::new(py, v),
-            Self::InvertFlowPressure(v) => PyList::new(py, v),
-            Self::UseWetMixPressure(v) => PyList::new(py, v),
-            Self::InvertWetMixPressure(v) => PyList::new(py, v),
-            Self::UseWetPersistencePressure(v) => PyList::new(py, v),
-            Self::InvertWetPersistencePressure(v) => PyList::new(py, v),
-            Self::UseDensityPressure(v) => PyList::new(py, v),
-            Self::InvertDensityPressure(v) => PyList::new(py, v),
-            Self::DashRatio(v) => PyList::new(py, v),
-            Self::DashSamples(v) => PyList::new(py, v),
-            Self::PlaneOffset(v) => PyList::new(py, v),
-            Self::PlaneTrim(v) => PyList::new(py, v),
-            Self::Height(v) => PyList::new(py, v),
-            Self::PlaneDepth(v) => PyList::new(py, v),
-            Self::PlaneHeight(v) => PyList::new(py, v),
-            Self::StabilizeNormal(v) => PyList::new(py, v),
-            Self::StabilizePlane(v) => PyList::new(py, v),
-            Self::TextureSampleBias(v) => PyList::new(py, v),
-            Self::UseColorAsDisplacement(v) => PyList::new(py, v),
-            Self::NormalWeight(v) => PyList::new(py, v),
-            Self::ElasticDeformVolumePreservation(v) => PyList::new(py, v),
-            Self::RakeFactor(v) => PyList::new(py, v),
-            Self::CreasePinchFactor(v) => PyList::new(py, v),
-            Self::PoseOffset(v) => PyList::new(py, v),
-            Self::DisconnectedDistanceMax(v) => PyList::new(py, v),
-            Self::BoundaryOffset(v) => PyList::new(py, v),
-            Self::SurfaceSmoothShapePreservation(v) => PyList::new(py, v),
-            Self::SurfaceSmoothCurrentVertex(v) => PyList::new(py, v),
-            Self::SurfaceSmoothIterations(v) => PyList::new(py, v),
-            Self::MultiplaneScrapeAngle(v) => PyList::new(py, v),
-            Self::PoseSmoothIterations(v) => PyList::new(py, v),
-            Self::PoseIkSegments(v) => PyList::new(py, v),
-            Self::TipRoundness(v) => PyList::new(py, v),
-            Self::ClothMass(v) => PyList::new(py, v),
-            Self::ClothDamping(v) => PyList::new(py, v),
-            Self::ClothSimLimit(v) => PyList::new(py, v),
-            Self::ClothSimFalloff(v) => PyList::new(py, v),
-            Self::ClothConstraintSoftbodyStrength(v) => PyList::new(py, v),
-            Self::Hardness(v) => PyList::new(py, v),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => PyList::new(py, v),
-            Self::AutoSmoothFactor(v) => PyList::new(py, v),
-            Self::TopologyRakeFactor(v) => PyList::new(py, v),
-            Self::TiltStrengthFactor(v) => PyList::new(py, v),
-            Self::NormalRadiusFactor(v) => PyList::new(py, v),
-            Self::AreaRadiusFactor(v) => PyList::new(py, v),
-            Self::WetPaintRadiusFactor(v) => PyList::new(py, v),
-            Self::StencilPos(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::StencilDimension(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MaskStencilPos(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MaskStencilDimension(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SharpThreshold(v) => PyList::new(py, v),
-            Self::FillThreshold(v) => PyList::new(py, v),
-            Self::BlurKernelRadius(v) => PyList::new(py, v),
-            Self::FalloffAngle(v) => PyList::new(py, v),
-            Self::UseAirbrush(v) => PyList::new(py, v),
-            Self::UseOriginalNormal(v) => PyList::new(py, v),
-            Self::UseOriginalPlane(v) => PyList::new(py, v),
-            Self::UseAutomaskingTopology(v) => PyList::new(py, v),
-            Self::UseAutomaskingFaceSets(v) => PyList::new(py, v),
-            Self::UseAutomaskingBoundaryEdges(v) => PyList::new(py, v),
-            Self::UseAutomaskingBoundaryFaceSets(v) => PyList::new(py, v),
-            Self::UseAutomaskingCavity(v) => PyList::new(py, v),
-            Self::UseAutomaskingCavityInverted(v) => PyList::new(py, v),
-            Self::UseAutomaskingCustomCavityCurve(v) => PyList::new(py, v),
-            Self::AutomaskingCavityFactor(v) => PyList::new(py, v),
-            Self::AutomaskingCavityBlurSteps(v) => PyList::new(py, v),
-            Self::UseAutomaskingStartNormal(v) => PyList::new(py, v),
-            Self::AutomaskingStartNormalLimit(v) => PyList::new(py, v),
-            Self::AutomaskingStartNormalFalloff(v) => PyList::new(py, v),
-            Self::UseAutomaskingViewNormal(v) => PyList::new(py, v),
-            Self::UseAutomaskingViewOcclusion(v) => PyList::new(py, v),
-            Self::AutomaskingViewNormalLimit(v) => PyList::new(py, v),
-            Self::AutomaskingViewNormalFalloff(v) => PyList::new(py, v),
-            Self::UseGrabActiveVertex(v) => PyList::new(py, v),
-            Self::UseGrabSilhouette(v) => PyList::new(py, v),
-            Self::UsePaintAntialiasing(v) => PyList::new(py, v),
-            Self::UseMultiplaneScrapeDynamic(v) => PyList::new(py, v),
-            Self::ShowMultiplaneScrapePlanesPreview(v) => PyList::new(py, v),
-            Self::UsePoseIkAnchored(v) => PyList::new(py, v),
-            Self::UsePoseLockRotation(v) => PyList::new(py, v),
-            Self::UseConnectedOnly(v) => PyList::new(py, v),
-            Self::UseClothPinSimulationBoundary(v) => PyList::new(py, v),
-            Self::UseClothCollision(v) => PyList::new(py, v),
-            Self::InvertToScrapeFill(v) => PyList::new(py, v),
-            Self::UsePressureStrength(v) => PyList::new(py, v),
-            Self::UseOffsetPressure(v) => PyList::new(py, v),
-            Self::UsePressureAreaRadius(v) => PyList::new(py, v),
-            Self::UsePressureSize(v) => PyList::new(py, v),
-            Self::UsePressureJitter(v) => PyList::new(py, v),
-            Self::UsePressureSpacing(v) => PyList::new(py, v),
-            Self::UseInverseSmoothPressure(v) => PyList::new(py, v),
-            Self::UsePlaneTrim(v) => PyList::new(py, v),
-            Self::UseFrontface(v) => PyList::new(py, v),
-            Self::UseFrontfaceFalloff(v) => PyList::new(py, v),
-            Self::UseAnchor(v) => PyList::new(py, v),
-            Self::UseSpace(v) => PyList::new(py, v),
-            Self::UseLine(v) => PyList::new(py, v),
-            Self::UseCurve(v) => PyList::new(py, v),
-            Self::UseSmoothStroke(v) => PyList::new(py, v),
-            Self::UsePersistent(v) => PyList::new(py, v),
-            Self::UseAccumulate(v) => PyList::new(py, v),
-            Self::UseSpaceAttenuation(v) => PyList::new(py, v),
-            Self::UseAdaptiveSpace(v) => PyList::new(py, v),
-            Self::UseEdgeToEdge(v) => PyList::new(py, v),
-            Self::UseRestoreMesh(v) => PyList::new(py, v),
-            Self::UseAlpha(v) => PyList::new(py, v),
-            Self::UsePrimaryOverlay(v) => PyList::new(py, v),
-            Self::UseSecondaryOverlay(v) => PyList::new(py, v),
-            Self::UseCursorOverlay(v) => PyList::new(py, v),
-            Self::UseCursorOverlayOverride(v) => PyList::new(py, v),
-            Self::UsePrimaryOverlayOverride(v) => PyList::new(py, v),
-            Self::UseSecondaryOverlayOverride(v) => PyList::new(py, v),
-            Self::UsePaintSculpt(v) => PyList::new(py, v),
-            Self::UsePaintUvSculpt(v) => PyList::new(py, v),
-            Self::UsePaintVertex(v) => PyList::new(py, v),
-            Self::UsePaintWeight(v) => PyList::new(py, v),
-            Self::UsePaintImage(v) => PyList::new(py, v),
-            Self::UsePaintGreasePencil(v) => PyList::new(py, v),
-            Self::UseVertexGreasePencil(v) => PyList::new(py, v),
-            Self::UsePaintSculptCurves(v) => PyList::new(py, v),
-            Self::TextureOverlayAlpha(v) => PyList::new(py, v),
-            Self::MaskOverlayAlpha(v) => PyList::new(py, v),
-            Self::CursorOverlayAlpha(v) => PyList::new(py, v),
-            Self::CursorColorAdd(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CursorColorSubtract(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Size(v) => TargetValues::I64(v.as_slice()),
+            Self::UnprojectedSize(v) => TargetValues::F32(v.as_slice()),
+            Self::InputSamples(v) => TargetValues::I64(v.as_slice()),
+            Self::Jitter(v) => TargetValues::F32(v.as_slice()),
+            Self::JitterAbsolute(v) => TargetValues::I64(v.as_slice()),
+            Self::Spacing(v) => TargetValues::I64(v.as_slice()),
+            Self::GradSpacing(v) => TargetValues::I64(v.as_slice()),
+            Self::UseColorJitter(v) => TargetValues::Bool(v.as_slice()),
+            Self::HueJitter(v) => TargetValues::F32(v.as_slice()),
+            Self::SaturationJitter(v) => TargetValues::F32(v.as_slice()),
+            Self::ValueJitter(v) => TargetValues::F32(v.as_slice()),
+            Self::UseStrokeRandomHue(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStrokeRandomSat(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStrokeRandomVal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRandomPressHue(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRandomPressSat(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRandomPressVal(v) => TargetValues::Bool(v.as_slice()),
+            Self::SmoothStrokeRadius(v) => TargetValues::I64(v.as_slice()),
+            Self::SmoothStrokeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::Rate(v) => TargetValues::F32(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SecondaryColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::Strength(v) => TargetValues::F32(v.as_slice()),
+            Self::Flow(v) => TargetValues::F32(v.as_slice()),
+            Self::WetMix(v) => TargetValues::F32(v.as_slice()),
+            Self::WetPersistence(v) => TargetValues::F32(v.as_slice()),
+            Self::Density(v) => TargetValues::F32(v.as_slice()),
+            Self::TipScaleX(v) => TargetValues::F32(v.as_slice()),
+            Self::UseHardnessPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertHardnessPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFlowPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertFlowPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseWetMixPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertWetMixPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseWetPersistencePressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertWetPersistencePressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDensityPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertDensityPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::DashRatio(v) => TargetValues::F32(v.as_slice()),
+            Self::DashSamples(v) => TargetValues::I64(v.as_slice()),
+            Self::PlaneOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::PlaneTrim(v) => TargetValues::F32(v.as_slice()),
+            Self::Height(v) => TargetValues::F32(v.as_slice()),
+            Self::PlaneDepth(v) => TargetValues::F32(v.as_slice()),
+            Self::PlaneHeight(v) => TargetValues::F32(v.as_slice()),
+            Self::StabilizeNormal(v) => TargetValues::F32(v.as_slice()),
+            Self::StabilizePlane(v) => TargetValues::F32(v.as_slice()),
+            Self::TextureSampleBias(v) => TargetValues::F32(v.as_slice()),
+            Self::UseColorAsDisplacement(v) => TargetValues::Bool(v.as_slice()),
+            Self::NormalWeight(v) => TargetValues::F32(v.as_slice()),
+            Self::ElasticDeformVolumePreservation(v) => TargetValues::F32(v.as_slice()),
+            Self::RakeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::CreasePinchFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::PoseOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::DisconnectedDistanceMax(v) => TargetValues::F32(v.as_slice()),
+            Self::BoundaryOffset(v) => TargetValues::F32(v.as_slice()),
+            Self::SurfaceSmoothShapePreservation(v) => TargetValues::F32(v.as_slice()),
+            Self::SurfaceSmoothCurrentVertex(v) => TargetValues::F32(v.as_slice()),
+            Self::SurfaceSmoothIterations(v) => TargetValues::I64(v.as_slice()),
+            Self::MultiplaneScrapeAngle(v) => TargetValues::F32(v.as_slice()),
+            Self::PoseSmoothIterations(v) => TargetValues::I64(v.as_slice()),
+            Self::PoseIkSegments(v) => TargetValues::I64(v.as_slice()),
+            Self::TipRoundness(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothMass(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothDamping(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothSimLimit(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothSimFalloff(v) => TargetValues::F32(v.as_slice()),
+            Self::ClothConstraintSoftbodyStrength(v) => TargetValues::F32(v.as_slice()),
+            Self::Hardness(v) => TargetValues::F32(v.as_slice()),
+            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::AutoSmoothFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TopologyRakeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TiltStrengthFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::NormalRadiusFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::AreaRadiusFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::WetPaintRadiusFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::StencilPos(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::StencilDimension(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::MaskStencilPos(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::MaskStencilDimension(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SharpThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::FillThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::BlurKernelRadius(v) => TargetValues::I64(v.as_slice()),
+            Self::FalloffAngle(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAirbrush(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOriginalNormal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOriginalPlane(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingTopology(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingFaceSets(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingBoundaryEdges(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingBoundaryFaceSets(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingCavity(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingCavityInverted(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingCustomCavityCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::AutomaskingCavityFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::AutomaskingCavityBlurSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::UseAutomaskingStartNormal(v) => TargetValues::Bool(v.as_slice()),
+            Self::AutomaskingStartNormalLimit(v) => TargetValues::F32(v.as_slice()),
+            Self::AutomaskingStartNormalFalloff(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAutomaskingViewNormal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutomaskingViewOcclusion(v) => TargetValues::Bool(v.as_slice()),
+            Self::AutomaskingViewNormalLimit(v) => TargetValues::F32(v.as_slice()),
+            Self::AutomaskingViewNormalFalloff(v) => TargetValues::F32(v.as_slice()),
+            Self::UseGrabActiveVertex(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGrabSilhouette(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintAntialiasing(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMultiplaneScrapeDynamic(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowMultiplaneScrapePlanesPreview(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePoseIkAnchored(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePoseLockRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseConnectedOnly(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseClothPinSimulationBoundary(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseClothCollision(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertToScrapeFill(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureStrength(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOffsetPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureAreaRadius(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureJitter(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePressureSpacing(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseInverseSmoothPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlaneTrim(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFrontface(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFrontfaceFalloff(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAnchor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSpace(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseLine(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCurve(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmoothStroke(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePersistent(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAccumulate(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSpaceAttenuation(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAdaptiveSpace(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEdgeToEdge(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRestoreMesh(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAlpha(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePrimaryOverlay(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSecondaryOverlay(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCursorOverlay(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCursorOverlayOverride(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePrimaryOverlayOverride(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSecondaryOverlayOverride(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintSculpt(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintUvSculpt(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintVertex(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintWeight(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintImage(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintGreasePencil(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseVertexGreasePencil(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintSculptCurves(v) => TargetValues::Bool(v.as_slice()),
+            Self::TextureOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
+            Self::MaskOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
+            Self::CursorOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
+            Self::CursorColorAdd(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CursorColorSubtract(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Size(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Size: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UnprojectedSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UnprojectedSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InputSamples(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::InputSamples: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Jitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Jitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::JitterAbsolute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::JitterAbsolute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Spacing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Spacing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GradSpacing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::GradSpacing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseColorJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseColorJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HueJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::HueJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SaturationJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::SaturationJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ValueJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::ValueJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrokeRandomHue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseStrokeRandomHue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrokeRandomSat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseStrokeRandomSat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrokeRandomVal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseStrokeRandomVal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRandomPressHue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseRandomPressHue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRandomPressSat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseRandomPressSat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRandomPressVal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseRandomPressVal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SmoothStrokeRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::SmoothStrokeRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SmoothStrokeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::SmoothStrokeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Rate(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Rate: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::SecondaryColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::SecondaryColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Strength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Strength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Flow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Flow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WetMix(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::WetMix: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WetPersistence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::WetPersistence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Density(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Density: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TipScaleX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::TipScaleX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseHardnessPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseHardnessPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertHardnessPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::InvertHardnessPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFlowPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseFlowPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertFlowPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::InvertFlowPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseWetMixPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseWetMixPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertWetMixPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::InvertWetMixPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseWetPersistencePressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseWetPersistencePressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertWetPersistencePressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::InvertWetPersistencePressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDensityPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseDensityPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertDensityPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::InvertDensityPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DashRatio(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::DashRatio: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DashSamples(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::DashSamples: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PlaneOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::PlaneOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PlaneTrim(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::PlaneTrim: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Height: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PlaneDepth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::PlaneDepth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PlaneHeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::PlaneHeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::StabilizeNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::StabilizeNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::StabilizePlane(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::StabilizePlane: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TextureSampleBias(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::TextureSampleBias: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseColorAsDisplacement(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseColorAsDisplacement: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::NormalWeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::NormalWeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ElasticDeformVolumePreservation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::ElasticDeformVolumePreservation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RakeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::RakeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CreasePinchFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::CreasePinchFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::PoseOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DisconnectedDistanceMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::DisconnectedDistanceMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BoundaryOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::BoundaryOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SurfaceSmoothShapePreservation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::SurfaceSmoothShapePreservation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SurfaceSmoothCurrentVertex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::SurfaceSmoothCurrentVertex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SurfaceSmoothIterations(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::SurfaceSmoothIterations: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MultiplaneScrapeAngle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::MultiplaneScrapeAngle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseSmoothIterations(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::PoseSmoothIterations: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseIkSegments(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::PoseIkSegments: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TipRoundness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::TipRoundness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothMass(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::ClothMass: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothDamping(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::ClothDamping: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothSimLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::ClothSimLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothSimFalloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::ClothSimFalloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClothConstraintSoftbodyStrength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::ClothConstraintSoftbodyStrength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hardness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::Hardness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingBoundaryEdgesPropagationSteps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingBoundaryEdgesPropagationSteps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutoSmoothFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::AutoSmoothFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TopologyRakeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::TopologyRakeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TiltStrengthFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::TiltStrengthFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::NormalRadiusFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::NormalRadiusFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AreaRadiusFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::AreaRadiusFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WetPaintRadiusFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::WetPaintRadiusFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::StencilPos(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::StencilPos: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::StencilDimension(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::StencilDimension: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::MaskStencilPos(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::MaskStencilPos: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::MaskStencilDimension(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::MaskStencilDimension: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::SharpThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::SharpThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FillThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::FillThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlurKernelRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::BlurKernelRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FalloffAngle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::FalloffAngle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAirbrush(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAirbrush: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOriginalNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseOriginalNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOriginalPlane(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseOriginalPlane: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingTopology(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingTopology: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingFaceSets(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingFaceSets: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingBoundaryEdges(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingBoundaryEdges: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingBoundaryFaceSets(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingBoundaryFaceSets: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingCavity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingCavity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingCavityInverted(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingCavityInverted: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingCustomCavityCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingCustomCavityCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingCavityFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingCavityFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingCavityBlurSteps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingCavityBlurSteps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingStartNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingStartNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingStartNormalLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingStartNormalLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingStartNormalFalloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingStartNormalFalloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingViewNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingViewNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutomaskingViewOcclusion(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingViewOcclusion: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingViewNormalLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingViewNormalLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutomaskingViewNormalFalloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingViewNormalFalloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGrabActiveVertex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseGrabActiveVertex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGrabSilhouette(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseGrabSilhouette: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintAntialiasing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePaintAntialiasing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMultiplaneScrapeDynamic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseMultiplaneScrapeDynamic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowMultiplaneScrapePlanesPreview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::ShowMultiplaneScrapePlanesPreview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePoseIkAnchored(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePoseIkAnchored: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePoseLockRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePoseLockRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseConnectedOnly(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseConnectedOnly: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClothPinSimulationBoundary(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseClothPinSimulationBoundary: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClothCollision(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseClothCollision: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertToScrapeFill(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::InvertToScrapeFill: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureStrength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePressureStrength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOffsetPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseOffsetPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureAreaRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePressureAreaRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePressureSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureJitter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePressureJitter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePressureSpacing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePressureSpacing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseInverseSmoothPressure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseInverseSmoothPressure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlaneTrim(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePlaneTrim: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFrontface(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseFrontface: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFrontfaceFalloff(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseFrontfaceFalloff: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnchor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAnchor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSpace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseSpace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLine(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseLine: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCurve(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseCurve: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSmoothStroke(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseSmoothStroke: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePersistent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePersistent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAccumulate(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAccumulate: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSpaceAttenuation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseSpaceAttenuation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAdaptiveSpace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAdaptiveSpace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEdgeToEdge(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseEdgeToEdge: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRestoreMesh(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseRestoreMesh: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePrimaryOverlay(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePrimaryOverlay: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSecondaryOverlay(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseSecondaryOverlay: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCursorOverlay(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseCursorOverlay: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCursorOverlayOverride(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseCursorOverlayOverride: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePrimaryOverlayOverride(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePrimaryOverlayOverride: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSecondaryOverlayOverride(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseSecondaryOverlayOverride: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintSculpt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePaintSculpt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintUvSculpt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePaintUvSculpt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintVertex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePaintVertex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintWeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePaintWeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintImage(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePaintImage: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintGreasePencil(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePaintGreasePencil: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseVertexGreasePencil(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseVertexGreasePencil: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintSculptCurves(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UsePaintSculptCurves: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TextureOverlayAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::TextureOverlayAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaskOverlayAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::MaskOverlayAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CursorOverlayAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::CursorOverlayAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CursorColorAdd(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::CursorColorAdd: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::CursorColorSubtract(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::CursorColorSubtract: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
         }

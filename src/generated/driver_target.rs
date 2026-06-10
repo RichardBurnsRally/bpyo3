@@ -34,25 +34,34 @@ impl BpyPropCollectionTarget for GetDriverTargetTarget {
             Self::IsFallbackUsed(_) => "is_fallback_used".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseFallbackValue(v) => PyList::new(py, v),
-            Self::FallbackValue(v) => PyList::new(py, v),
-            Self::IsFallbackUsed(v) => PyList::new(py, v),
+            Self::UseFallbackValue(v) => TargetValues::Bool(v.as_slice()),
+            Self::FallbackValue(v) => TargetValues::F32(v.as_slice()),
+            Self::IsFallbackUsed(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseFallbackValue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDriverTargetTarget::UseFallbackValue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FallbackValue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDriverTargetTarget::FallbackValue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsFallbackUsed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDriverTargetTarget::IsFallbackUsed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -65,20 +74,26 @@ impl BpyPropCollectionTarget for SetDriverTargetTarget {
             Self::FallbackValue(_) => "fallback_value".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseFallbackValue(v) => PyList::new(py, v),
-            Self::FallbackValue(v) => PyList::new(py, v),
+            Self::UseFallbackValue(v) => TargetValues::Bool(v.as_slice()),
+            Self::FallbackValue(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseFallbackValue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetDriverTargetTarget::UseFallbackValue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FallbackValue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetDriverTargetTarget::FallbackValue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -53,57 +53,82 @@ impl BpyPropCollectionTarget for GetGreasePencilTarget {
             Self::OnionFactor(_) => "onion_factor".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseAutolockLayers(v) => PyList::new(py, v),
-            Self::GhostBeforeRange(v) => PyList::new(py, v),
-            Self::GhostAfterRange(v) => PyList::new(py, v),
-            Self::UseGhostCustomColors(v) => PyList::new(py, v),
-            Self::BeforeColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AfterColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseOnionFade(v) => PyList::new(py, v),
-            Self::UseOnionLoop(v) => PyList::new(py, v),
-            Self::OnionFactor(v) => PyList::new(py, v),
+            Self::UseAutolockLayers(v) => TargetValues::Bool(v.as_slice()),
+            Self::GhostBeforeRange(v) => TargetValues::I64(v.as_slice()),
+            Self::GhostAfterRange(v) => TargetValues::I64(v.as_slice()),
+            Self::UseGhostCustomColors(v) => TargetValues::Bool(v.as_slice()),
+            Self::BeforeColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AfterColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseOnionFade(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOnionLoop(v) => TargetValues::Bool(v.as_slice()),
+            Self::OnionFactor(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseAutolockLayers(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTarget::UseAutolockLayers: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GhostBeforeRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTarget::GhostBeforeRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GhostAfterRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTarget::GhostAfterRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGhostCustomColors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTarget::UseGhostCustomColors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BeforeColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTarget::BeforeColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AfterColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTarget::AfterColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseOnionFade(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTarget::UseOnionFade: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOnionLoop(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTarget::UseOnionLoop: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OnionFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTarget::OnionFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -123,57 +148,82 @@ impl BpyPropCollectionTarget for SetGreasePencilTarget {
             Self::OnionFactor(_) => "onion_factor".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseAutolockLayers(v) => PyList::new(py, v),
-            Self::GhostBeforeRange(v) => PyList::new(py, v),
-            Self::GhostAfterRange(v) => PyList::new(py, v),
-            Self::UseGhostCustomColors(v) => PyList::new(py, v),
-            Self::BeforeColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AfterColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseOnionFade(v) => PyList::new(py, v),
-            Self::UseOnionLoop(v) => PyList::new(py, v),
-            Self::OnionFactor(v) => PyList::new(py, v),
+            Self::UseAutolockLayers(v) => TargetValues::Bool(v.as_slice()),
+            Self::GhostBeforeRange(v) => TargetValues::I64(v.as_slice()),
+            Self::GhostAfterRange(v) => TargetValues::I64(v.as_slice()),
+            Self::UseGhostCustomColors(v) => TargetValues::Bool(v.as_slice()),
+            Self::BeforeColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AfterColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseOnionFade(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOnionLoop(v) => TargetValues::Bool(v.as_slice()),
+            Self::OnionFactor(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseAutolockLayers(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTarget::UseAutolockLayers: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GhostBeforeRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTarget::GhostBeforeRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GhostAfterRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTarget::GhostAfterRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGhostCustomColors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTarget::UseGhostCustomColors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BeforeColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTarget::BeforeColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AfterColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTarget::AfterColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseOnionFade(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTarget::UseOnionFade: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOnionLoop(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTarget::UseOnionLoop: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OnionFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTarget::OnionFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -70,88 +70,130 @@ impl BpyPropCollectionTarget for GetAnnotationLayerTarget {
             Self::ShowInFront(_) => "show_in_front".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::AnnotationOpacity(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Thickness(v) => PyList::new(py, v),
-            Self::UseAnnotationOnionSkinning(v) => PyList::new(py, v),
-            Self::AnnotationOnionBeforeRange(v) => PyList::new(py, v),
-            Self::AnnotationOnionAfterRange(v) => PyList::new(py, v),
-            Self::AnnotationOnionBeforeColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AnnotationOnionAfterColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AnnotationOnionUseCustomColor(v) => PyList::new(py, v),
-            Self::AnnotationHide(v) => PyList::new(py, v),
-            Self::Lock(v) => PyList::new(py, v),
-            Self::LockFrame(v) => PyList::new(py, v),
-            Self::IsRuler(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::ShowInFront(v) => PyList::new(py, v),
+            Self::AnnotationOpacity(v) => TargetValues::F32(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Thickness(v) => TargetValues::I64(v.as_slice()),
+            Self::UseAnnotationOnionSkinning(v) => TargetValues::Bool(v.as_slice()),
+            Self::AnnotationOnionBeforeRange(v) => TargetValues::I64(v.as_slice()),
+            Self::AnnotationOnionAfterRange(v) => TargetValues::I64(v.as_slice()),
+            Self::AnnotationOnionBeforeColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AnnotationOnionAfterColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AnnotationOnionUseCustomColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::AnnotationHide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockFrame(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsRuler(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInFront(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::AnnotationOpacity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOpacity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Thickness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::Thickness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnnotationOnionSkinning(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::UseAnnotationOnionSkinning: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AnnotationOnionBeforeRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOnionBeforeRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AnnotationOnionAfterRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOnionAfterRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AnnotationOnionBeforeColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOnionBeforeColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AnnotationOnionAfterColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOnionAfterColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AnnotationOnionUseCustomColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOnionUseCustomColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AnnotationHide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationHide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockFrame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::LockFrame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsRuler(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::IsRuler: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInFront(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationLayerTarget::ShowInFront: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -176,83 +218,122 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
             Self::ShowInFront(_) => "show_in_front".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::AnnotationOpacity(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Thickness(v) => PyList::new(py, v),
-            Self::UseAnnotationOnionSkinning(v) => PyList::new(py, v),
-            Self::AnnotationOnionBeforeRange(v) => PyList::new(py, v),
-            Self::AnnotationOnionAfterRange(v) => PyList::new(py, v),
-            Self::AnnotationOnionBeforeColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AnnotationOnionAfterColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AnnotationOnionUseCustomColor(v) => PyList::new(py, v),
-            Self::AnnotationHide(v) => PyList::new(py, v),
-            Self::Lock(v) => PyList::new(py, v),
-            Self::LockFrame(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::ShowInFront(v) => PyList::new(py, v),
+            Self::AnnotationOpacity(v) => TargetValues::F32(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Thickness(v) => TargetValues::I64(v.as_slice()),
+            Self::UseAnnotationOnionSkinning(v) => TargetValues::Bool(v.as_slice()),
+            Self::AnnotationOnionBeforeRange(v) => TargetValues::I64(v.as_slice()),
+            Self::AnnotationOnionAfterRange(v) => TargetValues::I64(v.as_slice()),
+            Self::AnnotationOnionBeforeColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AnnotationOnionAfterColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AnnotationOnionUseCustomColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::AnnotationHide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockFrame(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInFront(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::AnnotationOpacity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOpacity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Thickness(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::Thickness: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnnotationOnionSkinning(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::UseAnnotationOnionSkinning: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AnnotationOnionBeforeRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOnionBeforeRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AnnotationOnionAfterRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOnionAfterRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AnnotationOnionBeforeColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOnionBeforeColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AnnotationOnionAfterColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOnionAfterColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AnnotationOnionUseCustomColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOnionUseCustomColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AnnotationHide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationHide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockFrame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::LockFrame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInFront(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationLayerTarget::ShowInFront: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

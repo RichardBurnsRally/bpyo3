@@ -32,25 +32,34 @@ impl BpyPropCollectionTarget for GetCurveSliceTarget {
             Self::Index(_) => "index".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FirstPointIndex(v) => PyList::new(py, v),
-            Self::PointsLength(v) => PyList::new(py, v),
-            Self::Index(v) => PyList::new(py, v),
+            Self::FirstPointIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::PointsLength(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FirstPointIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetCurveSliceTarget::FirstPointIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PointsLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetCurveSliceTarget::PointsLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetCurveSliceTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -60,10 +69,10 @@ impl BpyPropCollectionTarget for SetCurveSliceTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
 }

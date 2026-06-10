@@ -82,109 +82,162 @@ impl BpyPropCollectionTarget for GetNodeTarget {
             Self::BlHeightMax(_) => "bl_height_max".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::LocationAbsolute(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Width(v) => PyList::new(py, v),
-            Self::Height(v) => PyList::new(py, v),
-            Self::Dimensions(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseCustomColor(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Select(v) => PyList::new(py, v),
-            Self::ShowOptions(v) => PyList::new(py, v),
-            Self::ShowPreview(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::ShowTexture(v) => PyList::new(py, v),
-            Self::BlWidthDefault(v) => PyList::new(py, v),
-            Self::BlWidthMin(v) => PyList::new(py, v),
-            Self::BlWidthMax(v) => PyList::new(py, v),
-            Self::BlHeightDefault(v) => PyList::new(py, v),
-            Self::BlHeightMin(v) => PyList::new(py, v),
-            Self::BlHeightMax(v) => PyList::new(py, v),
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::LocationAbsolute(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Width(v) => TargetValues::F32(v.as_slice()),
+            Self::Height(v) => TargetValues::F32(v.as_slice()),
+            Self::Dimensions(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseCustomColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowOptions(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowPreview(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowTexture(v) => TargetValues::Bool(v.as_slice()),
+            Self::BlWidthDefault(v) => TargetValues::F32(v.as_slice()),
+            Self::BlWidthMin(v) => TargetValues::F32(v.as_slice()),
+            Self::BlWidthMax(v) => TargetValues::F32(v.as_slice()),
+            Self::BlHeightDefault(v) => TargetValues::F32(v.as_slice()),
+            Self::BlHeightMin(v) => TargetValues::F32(v.as_slice()),
+            Self::BlHeightMax(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::LocationAbsolute(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::LocationAbsolute: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Width(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::Width: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::Height: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Dimensions(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::Dimensions: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::UseCustomColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::UseCustomColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowOptions(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::ShowOptions: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowPreview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::ShowPreview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowTexture(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::ShowTexture: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlWidthDefault(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::BlWidthDefault: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlWidthMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::BlWidthMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlWidthMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::BlWidthMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlHeightDefault(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::BlHeightDefault: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlHeightMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::BlHeightMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlHeightMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTarget::BlHeightMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -213,103 +266,154 @@ impl BpyPropCollectionTarget for SetNodeTarget {
             Self::BlHeightMax(_) => "bl_height_max".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::LocationAbsolute(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Width(v) => PyList::new(py, v),
-            Self::Height(v) => PyList::new(py, v),
-            Self::UseCustomColor(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Select(v) => PyList::new(py, v),
-            Self::ShowOptions(v) => PyList::new(py, v),
-            Self::ShowPreview(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::ShowTexture(v) => PyList::new(py, v),
-            Self::BlWidthDefault(v) => PyList::new(py, v),
-            Self::BlWidthMin(v) => PyList::new(py, v),
-            Self::BlWidthMax(v) => PyList::new(py, v),
-            Self::BlHeightDefault(v) => PyList::new(py, v),
-            Self::BlHeightMin(v) => PyList::new(py, v),
-            Self::BlHeightMax(v) => PyList::new(py, v),
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::LocationAbsolute(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Width(v) => TargetValues::F32(v.as_slice()),
+            Self::Height(v) => TargetValues::F32(v.as_slice()),
+            Self::UseCustomColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowOptions(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowPreview(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowTexture(v) => TargetValues::Bool(v.as_slice()),
+            Self::BlWidthDefault(v) => TargetValues::F32(v.as_slice()),
+            Self::BlWidthMin(v) => TargetValues::F32(v.as_slice()),
+            Self::BlWidthMax(v) => TargetValues::F32(v.as_slice()),
+            Self::BlHeightDefault(v) => TargetValues::F32(v.as_slice()),
+            Self::BlHeightMin(v) => TargetValues::F32(v.as_slice()),
+            Self::BlHeightMax(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::LocationAbsolute(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::LocationAbsolute: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Width(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::Width: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::Height: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::UseCustomColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowOptions(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::ShowOptions: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowPreview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::ShowPreview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowTexture(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::ShowTexture: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlWidthDefault(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::BlWidthDefault: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlWidthMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::BlWidthMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlWidthMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::BlWidthMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlHeightDefault(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::BlHeightDefault: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlHeightMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::BlHeightMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlHeightMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTarget::BlHeightMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

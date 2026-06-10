@@ -41,38 +41,50 @@ impl BpyPropCollectionTarget for GetUserSolidLightTarget {
             Self::DiffuseColor(_) => "diffuse_color".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Use(v) => PyList::new(py, v),
-            Self::Smooth(v) => PyList::new(py, v),
-            Self::Direction(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SpecularColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DiffuseColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Use(v) => TargetValues::Bool(v.as_slice()),
+            Self::Smooth(v) => TargetValues::F32(v.as_slice()),
+            Self::Direction(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SpecularColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Use(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserSolidLightTarget::Use: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Smooth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserSolidLightTarget::Smooth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Direction(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserSolidLightTarget::Direction: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::SpecularColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserSolidLightTarget::SpecularColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::DiffuseColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserSolidLightTarget::DiffuseColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }
@@ -88,38 +100,50 @@ impl BpyPropCollectionTarget for SetUserSolidLightTarget {
             Self::DiffuseColor(_) => "diffuse_color".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Use(v) => PyList::new(py, v),
-            Self::Smooth(v) => PyList::new(py, v),
-            Self::Direction(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SpecularColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DiffuseColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Use(v) => TargetValues::Bool(v.as_slice()),
+            Self::Smooth(v) => TargetValues::F32(v.as_slice()),
+            Self::Direction(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SpecularColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Use(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserSolidLightTarget::Use: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Smooth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserSolidLightTarget::Smooth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Direction(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserSolidLightTarget::Direction: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::SpecularColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserSolidLightTarget::SpecularColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::DiffuseColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserSolidLightTarget::DiffuseColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }

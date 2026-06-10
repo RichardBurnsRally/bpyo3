@@ -31,21 +31,26 @@ impl BpyPropCollectionTarget for GetNodeGeometryBakeItemTarget {
             Self::IsAttribute(_) => "is_attribute".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::IsAttribute(v) => PyList::new(py, v),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::IsAttribute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeGeometryBakeItemTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::IsAttribute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeGeometryBakeItemTarget::IsAttribute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -57,15 +62,18 @@ impl BpyPropCollectionTarget for SetNodeGeometryBakeItemTarget {
             Self::IsAttribute(_) => "is_attribute".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsAttribute(v) => PyList::new(py, v),
+            Self::IsAttribute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsAttribute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeGeometryBakeItemTarget::IsAttribute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

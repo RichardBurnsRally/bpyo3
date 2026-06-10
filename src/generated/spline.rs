@@ -71,90 +71,138 @@ impl BpyPropCollectionTarget for GetSplineTarget {
             Self::CharacterIndex(_) => "character_index".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PointCountU(v) => PyList::new(py, v),
-            Self::PointCountV(v) => PyList::new(py, v),
-            Self::OrderU(v) => PyList::new(py, v),
-            Self::OrderV(v) => PyList::new(py, v),
-            Self::ResolutionU(v) => PyList::new(py, v),
-            Self::ResolutionV(v) => PyList::new(py, v),
-            Self::UseCyclicU(v) => PyList::new(py, v),
-            Self::UseCyclicV(v) => PyList::new(py, v),
-            Self::UseEndpointU(v) => PyList::new(py, v),
-            Self::UseEndpointV(v) => PyList::new(py, v),
-            Self::UseBezierU(v) => PyList::new(py, v),
-            Self::UseBezierV(v) => PyList::new(py, v),
-            Self::UseSmooth(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::MaterialIndex(v) => PyList::new(py, v),
-            Self::CharacterIndex(v) => PyList::new(py, v),
+            Self::PointCountU(v) => TargetValues::I64(v.as_slice()),
+            Self::PointCountV(v) => TargetValues::I64(v.as_slice()),
+            Self::OrderU(v) => TargetValues::I64(v.as_slice()),
+            Self::OrderV(v) => TargetValues::I64(v.as_slice()),
+            Self::ResolutionU(v) => TargetValues::I64(v.as_slice()),
+            Self::ResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::UseCyclicU(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCyclicV(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEndpointU(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEndpointV(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBezierU(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBezierV(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::CharacterIndex(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PointCountU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::PointCountU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PointCountV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::PointCountV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OrderU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::OrderU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OrderV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::OrderV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ResolutionU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::ResolutionU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ResolutionV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::ResolutionV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCyclicU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::UseCyclicU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCyclicV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::UseCyclicV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEndpointU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::UseEndpointU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEndpointV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::UseEndpointV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBezierU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::UseBezierU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBezierV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::UseBezierV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSmooth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::UseSmooth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::MaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CharacterIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplineTarget::CharacterIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -178,75 +226,114 @@ impl BpyPropCollectionTarget for SetSplineTarget {
             Self::MaterialIndex(_) => "material_index".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::OrderU(v) => PyList::new(py, v),
-            Self::OrderV(v) => PyList::new(py, v),
-            Self::ResolutionU(v) => PyList::new(py, v),
-            Self::ResolutionV(v) => PyList::new(py, v),
-            Self::UseCyclicU(v) => PyList::new(py, v),
-            Self::UseCyclicV(v) => PyList::new(py, v),
-            Self::UseEndpointU(v) => PyList::new(py, v),
-            Self::UseEndpointV(v) => PyList::new(py, v),
-            Self::UseBezierU(v) => PyList::new(py, v),
-            Self::UseBezierV(v) => PyList::new(py, v),
-            Self::UseSmooth(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::MaterialIndex(v) => PyList::new(py, v),
+            Self::OrderU(v) => TargetValues::I64(v.as_slice()),
+            Self::OrderV(v) => TargetValues::I64(v.as_slice()),
+            Self::ResolutionU(v) => TargetValues::I64(v.as_slice()),
+            Self::ResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::UseCyclicU(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCyclicV(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEndpointU(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEndpointV(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBezierU(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBezierV(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::OrderU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::OrderU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OrderV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::OrderV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ResolutionU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::ResolutionU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ResolutionV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::ResolutionV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCyclicU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::UseCyclicU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCyclicV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::UseCyclicV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEndpointU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::UseEndpointU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEndpointV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::UseEndpointV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBezierU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::UseBezierU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBezierV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::UseBezierV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSmooth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::UseSmooth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplineTarget::MaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

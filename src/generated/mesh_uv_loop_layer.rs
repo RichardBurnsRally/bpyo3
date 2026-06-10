@@ -35,25 +35,34 @@ impl BpyPropCollectionTarget for GetMeshUVLoopLayerTarget {
             Self::ActiveClone(_) => "active_clone".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Active(v) => PyList::new(py, v),
-            Self::ActiveRender(v) => PyList::new(py, v),
-            Self::ActiveClone(v) => PyList::new(py, v),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveClone(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshUVLoopLayerTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshUVLoopLayerTarget::ActiveRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveClone(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshUVLoopLayerTarget::ActiveClone: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -67,25 +76,34 @@ impl BpyPropCollectionTarget for SetMeshUVLoopLayerTarget {
             Self::ActiveClone(_) => "active_clone".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Active(v) => PyList::new(py, v),
-            Self::ActiveRender(v) => PyList::new(py, v),
-            Self::ActiveClone(v) => PyList::new(py, v),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveClone(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshUVLoopLayerTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshUVLoopLayerTarget::ActiveRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveClone(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshUVLoopLayerTarget::ActiveClone: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

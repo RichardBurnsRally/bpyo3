@@ -49,57 +49,82 @@ impl BpyPropCollectionTarget for GetActionTarget {
             Self::CurveFrameRange(_) => "curve_frame_range".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsEmpty(v) => PyList::new(py, v),
-            Self::IsActionLegacy(v) => PyList::new(py, v),
-            Self::IsActionLayered(v) => PyList::new(py, v),
-            Self::UseFrameRange(v) => PyList::new(py, v),
-            Self::UseCyclic(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameRange(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CurveFrameRange(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::IsEmpty(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsActionLegacy(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsActionLayered(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFrameRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameRange(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CurveFrameRange(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsEmpty(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionTarget::IsEmpty: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsActionLegacy(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionTarget::IsActionLegacy: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsActionLayered(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionTarget::IsActionLayered: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFrameRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionTarget::UseFrameRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCyclic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionTarget::UseCyclic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameRange(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionTarget::FrameRange: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::CurveFrameRange(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionTarget::CurveFrameRange: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }
@@ -115,36 +140,50 @@ impl BpyPropCollectionTarget for SetActionTarget {
             Self::FrameRange(_) => "frame_range".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseFrameRange(v) => PyList::new(py, v),
-            Self::UseCyclic(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameRange(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::UseFrameRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameRange(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseFrameRange(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetActionTarget::UseFrameRange: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCyclic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetActionTarget::UseCyclic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetActionTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetActionTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameRange(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetActionTarget::FrameRange: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }

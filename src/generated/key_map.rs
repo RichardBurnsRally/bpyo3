@@ -37,30 +37,42 @@ impl BpyPropCollectionTarget for GetKeyMapTarget {
             Self::ShowExpandedChildren(_) => "show_expanded_children".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsUserModified(v) => PyList::new(py, v),
-            Self::IsModal(v) => PyList::new(py, v),
-            Self::ShowExpandedItems(v) => PyList::new(py, v),
-            Self::ShowExpandedChildren(v) => PyList::new(py, v),
+            Self::IsUserModified(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsModal(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpandedItems(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpandedChildren(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsUserModified(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapTarget::IsUserModified: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsModal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapTarget::IsModal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpandedItems(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapTarget::ShowExpandedItems: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpandedChildren(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapTarget::ShowExpandedChildren: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -74,25 +86,34 @@ impl BpyPropCollectionTarget for SetKeyMapTarget {
             Self::ShowExpandedChildren(_) => "show_expanded_children".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsUserModified(v) => PyList::new(py, v),
-            Self::ShowExpandedItems(v) => PyList::new(py, v),
-            Self::ShowExpandedChildren(v) => PyList::new(py, v),
+            Self::IsUserModified(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpandedItems(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpandedChildren(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsUserModified(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapTarget::IsUserModified: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpandedItems(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapTarget::ShowExpandedItems: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpandedChildren(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapTarget::ShowExpandedChildren: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

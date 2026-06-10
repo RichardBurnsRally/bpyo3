@@ -32,20 +32,26 @@ impl BpyPropCollectionTarget for GetKeyTarget {
             Self::EvalTime(_) => "eval_time".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseRelative(v) => PyList::new(py, v),
-            Self::EvalTime(v) => PyList::new(py, v),
+            Self::UseRelative(v) => TargetValues::Bool(v.as_slice()),
+            Self::EvalTime(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseRelative(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyTarget::UseRelative: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EvalTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyTarget::EvalTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -58,20 +64,26 @@ impl BpyPropCollectionTarget for SetKeyTarget {
             Self::EvalTime(_) => "eval_time".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseRelative(v) => PyList::new(py, v),
-            Self::EvalTime(v) => PyList::new(py, v),
+            Self::UseRelative(v) => TargetValues::Bool(v.as_slice()),
+            Self::EvalTime(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseRelative(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyTarget::UseRelative: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EvalTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyTarget::EvalTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

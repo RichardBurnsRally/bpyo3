@@ -49,55 +49,74 @@ impl BpyPropCollectionTarget for GetMovieTrackingMarkerTarget {
             Self::IsKeyed(_) => "is_keyed".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Frame(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::PatternCorners(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PatternBoundBox(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SearchMin(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SearchMax(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::IsKeyed(v) => PyList::new(py, v),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::PatternCorners(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::PatternBoundBox(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::SearchMin(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SearchMax(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::IsKeyed(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Frame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::Frame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PatternCorners(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::PatternCorners: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::PatternBoundBox(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::PatternBoundBox: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::SearchMin(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::SearchMin: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::SearchMax(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::SearchMax: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::IsKeyed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::IsKeyed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -115,49 +134,66 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
             Self::IsKeyed(_) => "is_keyed".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Frame(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::PatternCorners(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SearchMin(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SearchMax(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::IsKeyed(v) => PyList::new(py, v),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::PatternCorners(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::SearchMin(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SearchMax(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::IsKeyed(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Frame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::Frame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PatternCorners(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::PatternCorners: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::SearchMin(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::SearchMin: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::SearchMax(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::SearchMax: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::IsKeyed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::IsKeyed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

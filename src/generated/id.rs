@@ -54,70 +54,106 @@ impl BpyPropCollectionTarget for GetIDTarget {
             Self::IsLibraryIndirect(_) => "is_library_indirect".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SessionUid(v) => PyList::new(py, v),
-            Self::IsEvaluated(v) => PyList::new(py, v),
-            Self::Users(v) => PyList::new(py, v),
-            Self::UseFakeUser(v) => PyList::new(py, v),
-            Self::UseExtraUser(v) => PyList::new(py, v),
-            Self::IsEmbeddedData(v) => PyList::new(py, v),
-            Self::IsLinkedPacked(v) => PyList::new(py, v),
-            Self::IsMissing(v) => PyList::new(py, v),
-            Self::IsRuntimeData(v) => PyList::new(py, v),
-            Self::IsEditable(v) => PyList::new(py, v),
-            Self::Tag(v) => PyList::new(py, v),
-            Self::IsLibraryIndirect(v) => PyList::new(py, v),
+            Self::SessionUid(v) => TargetValues::I64(v.as_slice()),
+            Self::IsEvaluated(v) => TargetValues::Bool(v.as_slice()),
+            Self::Users(v) => TargetValues::I64(v.as_slice()),
+            Self::UseFakeUser(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseExtraUser(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsEmbeddedData(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsLinkedPacked(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsMissing(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsRuntimeData(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsEditable(v) => TargetValues::Bool(v.as_slice()),
+            Self::Tag(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsLibraryIndirect(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SessionUid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::SessionUid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEvaluated(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::IsEvaluated: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Users(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::Users: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFakeUser(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::UseFakeUser: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseExtraUser(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::UseExtraUser: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEmbeddedData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::IsEmbeddedData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsLinkedPacked(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::IsLinkedPacked: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsMissing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::IsMissing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsRuntimeData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::IsRuntimeData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEditable(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::IsEditable: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Tag(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::Tag: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsLibraryIndirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetIDTarget::IsLibraryIndirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -132,30 +168,42 @@ impl BpyPropCollectionTarget for SetIDTarget {
             Self::Tag(_) => "tag".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseFakeUser(v) => PyList::new(py, v),
-            Self::UseExtraUser(v) => PyList::new(py, v),
-            Self::IsRuntimeData(v) => PyList::new(py, v),
-            Self::Tag(v) => PyList::new(py, v),
+            Self::UseFakeUser(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseExtraUser(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsRuntimeData(v) => TargetValues::Bool(v.as_slice()),
+            Self::Tag(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseFakeUser(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetIDTarget::UseFakeUser: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseExtraUser(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetIDTarget::UseExtraUser: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsRuntimeData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetIDTarget::IsRuntimeData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Tag(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetIDTarget::Tag: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

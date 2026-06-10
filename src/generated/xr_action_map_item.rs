@@ -50,50 +50,74 @@ impl BpyPropCollectionTarget for GetXrActionMapItemTarget {
             Self::SelectedBinding(_) => "selected_binding".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Bimanual(v) => PyList::new(py, v),
-            Self::PoseIsControllerGrip(v) => PyList::new(py, v),
-            Self::PoseIsControllerAim(v) => PyList::new(py, v),
-            Self::HapticMatchUserPaths(v) => PyList::new(py, v),
-            Self::HapticDuration(v) => PyList::new(py, v),
-            Self::HapticFrequency(v) => PyList::new(py, v),
-            Self::HapticAmplitude(v) => PyList::new(py, v),
-            Self::SelectedBinding(v) => PyList::new(py, v),
+            Self::Bimanual(v) => TargetValues::Bool(v.as_slice()),
+            Self::PoseIsControllerGrip(v) => TargetValues::Bool(v.as_slice()),
+            Self::PoseIsControllerAim(v) => TargetValues::Bool(v.as_slice()),
+            Self::HapticMatchUserPaths(v) => TargetValues::Bool(v.as_slice()),
+            Self::HapticDuration(v) => TargetValues::F32(v.as_slice()),
+            Self::HapticFrequency(v) => TargetValues::F32(v.as_slice()),
+            Self::HapticAmplitude(v) => TargetValues::F32(v.as_slice()),
+            Self::SelectedBinding(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Bimanual(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapItemTarget::Bimanual: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseIsControllerGrip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapItemTarget::PoseIsControllerGrip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseIsControllerAim(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapItemTarget::PoseIsControllerAim: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HapticMatchUserPaths(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapItemTarget::HapticMatchUserPaths: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HapticDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapItemTarget::HapticDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HapticFrequency(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapItemTarget::HapticFrequency: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HapticAmplitude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapItemTarget::HapticAmplitude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectedBinding(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetXrActionMapItemTarget::SelectedBinding: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -112,50 +136,74 @@ impl BpyPropCollectionTarget for SetXrActionMapItemTarget {
             Self::SelectedBinding(_) => "selected_binding".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Bimanual(v) => PyList::new(py, v),
-            Self::PoseIsControllerGrip(v) => PyList::new(py, v),
-            Self::PoseIsControllerAim(v) => PyList::new(py, v),
-            Self::HapticMatchUserPaths(v) => PyList::new(py, v),
-            Self::HapticDuration(v) => PyList::new(py, v),
-            Self::HapticFrequency(v) => PyList::new(py, v),
-            Self::HapticAmplitude(v) => PyList::new(py, v),
-            Self::SelectedBinding(v) => PyList::new(py, v),
+            Self::Bimanual(v) => TargetValues::Bool(v.as_slice()),
+            Self::PoseIsControllerGrip(v) => TargetValues::Bool(v.as_slice()),
+            Self::PoseIsControllerAim(v) => TargetValues::Bool(v.as_slice()),
+            Self::HapticMatchUserPaths(v) => TargetValues::Bool(v.as_slice()),
+            Self::HapticDuration(v) => TargetValues::F32(v.as_slice()),
+            Self::HapticFrequency(v) => TargetValues::F32(v.as_slice()),
+            Self::HapticAmplitude(v) => TargetValues::F32(v.as_slice()),
+            Self::SelectedBinding(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Bimanual(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapItemTarget::Bimanual: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseIsControllerGrip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapItemTarget::PoseIsControllerGrip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PoseIsControllerAim(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapItemTarget::PoseIsControllerAim: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HapticMatchUserPaths(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapItemTarget::HapticMatchUserPaths: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HapticDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapItemTarget::HapticDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HapticFrequency(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapItemTarget::HapticFrequency: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HapticAmplitude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapItemTarget::HapticAmplitude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectedBinding(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetXrActionMapItemTarget::SelectedBinding: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

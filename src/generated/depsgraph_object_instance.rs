@@ -42,54 +42,74 @@ impl BpyPropCollectionTarget for GetDepsgraphObjectInstanceTarget {
             Self::Uv(_) => "uv".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowSelf(v) => PyList::new(py, v),
-            Self::ShowParticles(v) => PyList::new(py, v),
-            Self::IsInstance(v) => PyList::new(py, v),
-            Self::PersistentId(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::RandomId(v) => PyList::new(py, v),
-            Self::MatrixWorld(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Orco(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Uv(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::ShowSelf(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowParticles(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsInstance(v) => TargetValues::Bool(v.as_slice()),
+            Self::PersistentId(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::RandomId(v) => TargetValues::I64(v.as_slice()),
+            Self::MatrixWorld(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::Orco(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Uv(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowSelf(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::ShowSelf: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowParticles(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::ShowParticles: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsInstance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::IsInstance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PersistentId(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::PersistentId: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<8>().collect();
                 Ok(())
             },
             Self::RandomId(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::RandomId: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MatrixWorld(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::MatrixWorld: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Orco(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::Orco: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Uv(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::Uv: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }
@@ -99,10 +119,10 @@ impl BpyPropCollectionTarget for SetDepsgraphObjectInstanceTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
 }

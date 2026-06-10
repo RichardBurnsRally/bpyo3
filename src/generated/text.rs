@@ -47,50 +47,74 @@ impl BpyPropCollectionTarget for GetTextTarget {
             Self::SelectEndCharacter(_) => "select_end_character".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsDirty(v) => PyList::new(py, v),
-            Self::IsModified(v) => PyList::new(py, v),
-            Self::IsInMemory(v) => PyList::new(py, v),
-            Self::UseModule(v) => PyList::new(py, v),
-            Self::CurrentCharacter(v) => PyList::new(py, v),
-            Self::CurrentLineIndex(v) => PyList::new(py, v),
-            Self::SelectEndLineIndex(v) => PyList::new(py, v),
-            Self::SelectEndCharacter(v) => PyList::new(py, v),
+            Self::IsDirty(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsModified(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsInMemory(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseModule(v) => TargetValues::Bool(v.as_slice()),
+            Self::CurrentCharacter(v) => TargetValues::I64(v.as_slice()),
+            Self::CurrentLineIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::SelectEndLineIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::SelectEndCharacter(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsDirty(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextTarget::IsDirty: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsModified(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextTarget::IsModified: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsInMemory(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextTarget::IsInMemory: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseModule(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextTarget::UseModule: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CurrentCharacter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextTarget::CurrentCharacter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CurrentLineIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextTarget::CurrentLineIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectEndLineIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextTarget::SelectEndLineIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectEndCharacter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextTarget::SelectEndCharacter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -106,35 +130,50 @@ impl BpyPropCollectionTarget for SetTextTarget {
             Self::SelectEndCharacter(_) => "select_end_character".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseModule(v) => PyList::new(py, v),
-            Self::CurrentCharacter(v) => PyList::new(py, v),
-            Self::CurrentLineIndex(v) => PyList::new(py, v),
-            Self::SelectEndLineIndex(v) => PyList::new(py, v),
-            Self::SelectEndCharacter(v) => PyList::new(py, v),
+            Self::UseModule(v) => TargetValues::Bool(v.as_slice()),
+            Self::CurrentCharacter(v) => TargetValues::I64(v.as_slice()),
+            Self::CurrentLineIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::SelectEndLineIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::SelectEndCharacter(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseModule(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextTarget::UseModule: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CurrentCharacter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextTarget::CurrentCharacter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CurrentLineIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextTarget::CurrentLineIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectEndLineIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextTarget::SelectEndLineIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectEndCharacter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextTarget::SelectEndCharacter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

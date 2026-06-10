@@ -34,30 +34,42 @@ impl BpyPropCollectionTarget for GetWorkSpaceToolTarget {
             Self::UseBrushes(_) => "use_brushes".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Index(v) => PyList::new(py, v),
-            Self::UsePaintCanvas(v) => PyList::new(py, v),
-            Self::HasDatablock(v) => PyList::new(py, v),
-            Self::UseBrushes(v) => PyList::new(py, v),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::UsePaintCanvas(v) => TargetValues::Bool(v.as_slice()),
+            Self::HasDatablock(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBrushes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorkSpaceToolTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintCanvas(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorkSpaceToolTarget::UsePaintCanvas: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HasDatablock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorkSpaceToolTarget::HasDatablock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBrushes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWorkSpaceToolTarget::UseBrushes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -67,10 +79,10 @@ impl BpyPropCollectionTarget for SetWorkSpaceToolTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
 }

@@ -59,65 +59,98 @@ impl BpyPropCollectionTarget for GetLightProbeTarget {
             Self::DataDisplaySize(_) => "data_display_size".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ClipStart(v) => PyList::new(py, v),
-            Self::ShowClip(v) => PyList::new(py, v),
-            Self::ShowInfluence(v) => PyList::new(py, v),
-            Self::InfluenceDistance(v) => PyList::new(py, v),
-            Self::VisibilityBufferBias(v) => PyList::new(py, v),
-            Self::VisibilityBleedBias(v) => PyList::new(py, v),
-            Self::VisibilityBlur(v) => PyList::new(py, v),
-            Self::InvertVisibilityCollection(v) => PyList::new(py, v),
-            Self::ShowData(v) => PyList::new(py, v),
-            Self::UseDataDisplay(v) => PyList::new(py, v),
-            Self::DataDisplaySize(v) => PyList::new(py, v),
+            Self::ClipStart(v) => TargetValues::F32(v.as_slice()),
+            Self::ShowClip(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInfluence(v) => TargetValues::Bool(v.as_slice()),
+            Self::InfluenceDistance(v) => TargetValues::F32(v.as_slice()),
+            Self::VisibilityBufferBias(v) => TargetValues::F32(v.as_slice()),
+            Self::VisibilityBleedBias(v) => TargetValues::F32(v.as_slice()),
+            Self::VisibilityBlur(v) => TargetValues::F32(v.as_slice()),
+            Self::InvertVisibilityCollection(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowData(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDataDisplay(v) => TargetValues::Bool(v.as_slice()),
+            Self::DataDisplaySize(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ClipStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::ClipStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowClip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::ShowClip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInfluence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::ShowInfluence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InfluenceDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::InfluenceDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibilityBufferBias(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::VisibilityBufferBias: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibilityBleedBias(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::VisibilityBleedBias: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibilityBlur(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::VisibilityBlur: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVisibilityCollection(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::InvertVisibilityCollection: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::ShowData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDataDisplay(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::UseDataDisplay: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DataDisplaySize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLightProbeTarget::DataDisplaySize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -139,65 +172,98 @@ impl BpyPropCollectionTarget for SetLightProbeTarget {
             Self::DataDisplaySize(_) => "data_display_size".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ClipStart(v) => PyList::new(py, v),
-            Self::ShowClip(v) => PyList::new(py, v),
-            Self::ShowInfluence(v) => PyList::new(py, v),
-            Self::InfluenceDistance(v) => PyList::new(py, v),
-            Self::VisibilityBufferBias(v) => PyList::new(py, v),
-            Self::VisibilityBleedBias(v) => PyList::new(py, v),
-            Self::VisibilityBlur(v) => PyList::new(py, v),
-            Self::InvertVisibilityCollection(v) => PyList::new(py, v),
-            Self::ShowData(v) => PyList::new(py, v),
-            Self::UseDataDisplay(v) => PyList::new(py, v),
-            Self::DataDisplaySize(v) => PyList::new(py, v),
+            Self::ClipStart(v) => TargetValues::F32(v.as_slice()),
+            Self::ShowClip(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowInfluence(v) => TargetValues::Bool(v.as_slice()),
+            Self::InfluenceDistance(v) => TargetValues::F32(v.as_slice()),
+            Self::VisibilityBufferBias(v) => TargetValues::F32(v.as_slice()),
+            Self::VisibilityBleedBias(v) => TargetValues::F32(v.as_slice()),
+            Self::VisibilityBlur(v) => TargetValues::F32(v.as_slice()),
+            Self::InvertVisibilityCollection(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowData(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDataDisplay(v) => TargetValues::Bool(v.as_slice()),
+            Self::DataDisplaySize(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ClipStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::ClipStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowClip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::ShowClip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowInfluence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::ShowInfluence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InfluenceDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::InfluenceDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibilityBufferBias(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::VisibilityBufferBias: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibilityBleedBias(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::VisibilityBleedBias: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VisibilityBlur(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::VisibilityBlur: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVisibilityCollection(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::InvertVisibilityCollection: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::ShowData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDataDisplay(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::UseDataDisplay: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DataDisplaySize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLightProbeTarget::DataDisplaySize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

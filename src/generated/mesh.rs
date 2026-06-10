@@ -96,138 +96,210 @@ impl BpyPropCollectionTarget for GetMeshTarget {
             Self::TexspaceSize(_) => "texspace_size".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UvLayerCloneIndex(v) => PyList::new(py, v),
-            Self::UvLayerStencilIndex(v) => PyList::new(py, v),
-            Self::RemeshVoxelSize(v) => PyList::new(py, v),
-            Self::RemeshVoxelAdaptivity(v) => PyList::new(py, v),
-            Self::UseRemeshFixPoles(v) => PyList::new(py, v),
-            Self::UseRemeshPreserveVolume(v) => PyList::new(py, v),
-            Self::UseRemeshPreserveAttributes(v) => PyList::new(py, v),
-            Self::UseMirrorX(v) => PyList::new(py, v),
-            Self::UseMirrorY(v) => PyList::new(py, v),
-            Self::UseMirrorZ(v) => PyList::new(py, v),
-            Self::UseMirrorVertexGroups(v) => PyList::new(py, v),
-            Self::RadialSymmetry(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::HasCustomNormals(v) => PyList::new(py, v),
-            Self::UseAutoTexspace(v) => PyList::new(py, v),
-            Self::UseMirrorTopology(v) => PyList::new(py, v),
-            Self::UsePaintBoneSelection(v) => PyList::new(py, v),
-            Self::UsePaintMask(v) => PyList::new(py, v),
-            Self::UsePaintMaskVertex(v) => PyList::new(py, v),
-            Self::TotalVertSel(v) => PyList::new(py, v),
-            Self::TotalEdgeSel(v) => PyList::new(py, v),
-            Self::TotalFaceSel(v) => PyList::new(py, v),
-            Self::IsEditmode(v) => PyList::new(py, v),
-            Self::AutoTexspace(v) => PyList::new(py, v),
-            Self::TexspaceLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::TexspaceSize(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::UvLayerCloneIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UvLayerStencilIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::RemeshVoxelSize(v) => TargetValues::F32(v.as_slice()),
+            Self::RemeshVoxelAdaptivity(v) => TargetValues::F32(v.as_slice()),
+            Self::UseRemeshFixPoles(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRemeshPreserveVolume(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRemeshPreserveAttributes(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorY(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorVertexGroups(v) => TargetValues::Bool(v.as_slice()),
+            Self::RadialSymmetry(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::HasCustomNormals(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutoTexspace(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorTopology(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintBoneSelection(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintMask(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintMaskVertex(v) => TargetValues::Bool(v.as_slice()),
+            Self::TotalVertSel(v) => TargetValues::I64(v.as_slice()),
+            Self::TotalEdgeSel(v) => TargetValues::I64(v.as_slice()),
+            Self::TotalFaceSel(v) => TargetValues::I64(v.as_slice()),
+            Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
+            Self::AutoTexspace(v) => TargetValues::Bool(v.as_slice()),
+            Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UvLayerCloneIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UvLayerCloneIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UvLayerStencilIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UvLayerStencilIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RemeshVoxelSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::RemeshVoxelSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RemeshVoxelAdaptivity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::RemeshVoxelAdaptivity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRemeshFixPoles(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UseRemeshFixPoles: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRemeshPreserveVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UseRemeshPreserveVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRemeshPreserveAttributes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UseRemeshPreserveAttributes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UseMirrorX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UseMirrorY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UseMirrorZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorVertexGroups(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UseMirrorVertexGroups: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RadialSymmetry(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::RadialSymmetry: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::HasCustomNormals(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::HasCustomNormals: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutoTexspace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UseAutoTexspace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorTopology(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UseMirrorTopology: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintBoneSelection(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UsePaintBoneSelection: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintMask(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UsePaintMask: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintMaskVertex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::UsePaintMaskVertex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TotalVertSel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::TotalVertSel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TotalEdgeSel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::TotalEdgeSel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TotalFaceSel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::TotalFaceSel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEditmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::IsEditmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutoTexspace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::AutoTexspace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TexspaceLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::TexspaceLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::TexspaceSize(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshTarget::TexspaceSize: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }
@@ -258,113 +330,170 @@ impl BpyPropCollectionTarget for SetMeshTarget {
             Self::TexspaceSize(_) => "texspace_size".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UvLayerCloneIndex(v) => PyList::new(py, v),
-            Self::UvLayerStencilIndex(v) => PyList::new(py, v),
-            Self::RemeshVoxelSize(v) => PyList::new(py, v),
-            Self::RemeshVoxelAdaptivity(v) => PyList::new(py, v),
-            Self::UseRemeshFixPoles(v) => PyList::new(py, v),
-            Self::UseRemeshPreserveVolume(v) => PyList::new(py, v),
-            Self::UseRemeshPreserveAttributes(v) => PyList::new(py, v),
-            Self::UseMirrorX(v) => PyList::new(py, v),
-            Self::UseMirrorY(v) => PyList::new(py, v),
-            Self::UseMirrorZ(v) => PyList::new(py, v),
-            Self::UseMirrorVertexGroups(v) => PyList::new(py, v),
-            Self::RadialSymmetry(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::UseAutoTexspace(v) => PyList::new(py, v),
-            Self::UseMirrorTopology(v) => PyList::new(py, v),
-            Self::UsePaintBoneSelection(v) => PyList::new(py, v),
-            Self::UsePaintMask(v) => PyList::new(py, v),
-            Self::UsePaintMaskVertex(v) => PyList::new(py, v),
-            Self::AutoTexspace(v) => PyList::new(py, v),
-            Self::TexspaceLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::TexspaceSize(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::UvLayerCloneIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UvLayerStencilIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::RemeshVoxelSize(v) => TargetValues::F32(v.as_slice()),
+            Self::RemeshVoxelAdaptivity(v) => TargetValues::F32(v.as_slice()),
+            Self::UseRemeshFixPoles(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRemeshPreserveVolume(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRemeshPreserveAttributes(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorY(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorVertexGroups(v) => TargetValues::Bool(v.as_slice()),
+            Self::RadialSymmetry(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::UseAutoTexspace(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorTopology(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintBoneSelection(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintMask(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePaintMaskVertex(v) => TargetValues::Bool(v.as_slice()),
+            Self::AutoTexspace(v) => TargetValues::Bool(v.as_slice()),
+            Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UvLayerCloneIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UvLayerCloneIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UvLayerStencilIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UvLayerStencilIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RemeshVoxelSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::RemeshVoxelSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RemeshVoxelAdaptivity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::RemeshVoxelAdaptivity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRemeshFixPoles(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UseRemeshFixPoles: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRemeshPreserveVolume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UseRemeshPreserveVolume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRemeshPreserveAttributes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UseRemeshPreserveAttributes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UseMirrorX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UseMirrorY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UseMirrorZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorVertexGroups(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UseMirrorVertexGroups: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RadialSymmetry(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::RadialSymmetry: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseAutoTexspace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UseAutoTexspace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorTopology(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UseMirrorTopology: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintBoneSelection(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UsePaintBoneSelection: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintMask(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UsePaintMask: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePaintMaskVertex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::UsePaintMaskVertex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AutoTexspace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::AutoTexspace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TexspaceLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::TexspaceLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::TexspaceSize(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshTarget::TexspaceSize: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }

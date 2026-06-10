@@ -32,21 +32,26 @@ impl BpyPropCollectionTarget for GetMeshUVLoopTarget {
             Self::PinUv(_) => "pin_uv".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Uv(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PinUv(v) => PyList::new(py, v),
+            Self::Uv(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PinUv(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Uv(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshUVLoopTarget::Uv: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::PinUv(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshUVLoopTarget::PinUv: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -59,21 +64,26 @@ impl BpyPropCollectionTarget for SetMeshUVLoopTarget {
             Self::PinUv(_) => "pin_uv".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Uv(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::PinUv(v) => PyList::new(py, v),
+            Self::Uv(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::PinUv(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Uv(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshUVLoopTarget::Uv: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::PinUv(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshUVLoopTarget::PinUv: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

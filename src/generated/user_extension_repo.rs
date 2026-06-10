@@ -44,40 +44,58 @@ impl BpyPropCollectionTarget for GetUserExtensionRepoTarget {
             Self::UseRemoteUrl(_) => "use_remote_url".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseCache(v) => PyList::new(py, v),
-            Self::Enabled(v) => PyList::new(py, v),
-            Self::UseSyncOnStartup(v) => PyList::new(py, v),
-            Self::UseAccessToken(v) => PyList::new(py, v),
-            Self::UseCustomDirectory(v) => PyList::new(py, v),
-            Self::UseRemoteUrl(v) => PyList::new(py, v),
+            Self::UseCache(v) => TargetValues::Bool(v.as_slice()),
+            Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSyncOnStartup(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAccessToken(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRemoteUrl(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseCache(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserExtensionRepoTarget::UseCache: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Enabled(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserExtensionRepoTarget::Enabled: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSyncOnStartup(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserExtensionRepoTarget::UseSyncOnStartup: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAccessToken(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserExtensionRepoTarget::UseAccessToken: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomDirectory(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserExtensionRepoTarget::UseCustomDirectory: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRemoteUrl(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserExtensionRepoTarget::UseRemoteUrl: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -94,40 +112,58 @@ impl BpyPropCollectionTarget for SetUserExtensionRepoTarget {
             Self::UseRemoteUrl(_) => "use_remote_url".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseCache(v) => PyList::new(py, v),
-            Self::Enabled(v) => PyList::new(py, v),
-            Self::UseSyncOnStartup(v) => PyList::new(py, v),
-            Self::UseAccessToken(v) => PyList::new(py, v),
-            Self::UseCustomDirectory(v) => PyList::new(py, v),
-            Self::UseRemoteUrl(v) => PyList::new(py, v),
+            Self::UseCache(v) => TargetValues::Bool(v.as_slice()),
+            Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSyncOnStartup(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAccessToken(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRemoteUrl(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseCache(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserExtensionRepoTarget::UseCache: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Enabled(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserExtensionRepoTarget::Enabled: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSyncOnStartup(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserExtensionRepoTarget::UseSyncOnStartup: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAccessToken(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserExtensionRepoTarget::UseAccessToken: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomDirectory(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserExtensionRepoTarget::UseCustomDirectory: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRemoteUrl(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserExtensionRepoTarget::UseRemoteUrl: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -56,60 +56,90 @@ impl BpyPropCollectionTarget for GetTextureTarget {
             Self::UseNodes(_) => "use_nodes".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseClamp(v) => PyList::new(py, v),
-            Self::UseColorRamp(v) => PyList::new(py, v),
-            Self::Intensity(v) => PyList::new(py, v),
-            Self::Contrast(v) => PyList::new(py, v),
-            Self::Saturation(v) => PyList::new(py, v),
-            Self::FactorRed(v) => PyList::new(py, v),
-            Self::FactorGreen(v) => PyList::new(py, v),
-            Self::FactorBlue(v) => PyList::new(py, v),
-            Self::UsePreviewAlpha(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
+            Self::UseClamp(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseColorRamp(v) => TargetValues::Bool(v.as_slice()),
+            Self::Intensity(v) => TargetValues::F32(v.as_slice()),
+            Self::Contrast(v) => TargetValues::F32(v.as_slice()),
+            Self::Saturation(v) => TargetValues::F32(v.as_slice()),
+            Self::FactorRed(v) => TargetValues::F32(v.as_slice()),
+            Self::FactorGreen(v) => TargetValues::F32(v.as_slice()),
+            Self::FactorBlue(v) => TargetValues::F32(v.as_slice()),
+            Self::UsePreviewAlpha(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseClamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::UseClamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseColorRamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::UseColorRamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Intensity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::Intensity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Contrast(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::Contrast: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Saturation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::Saturation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FactorRed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::FactorRed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FactorGreen(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::FactorGreen: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FactorBlue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::FactorBlue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePreviewAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::UsePreviewAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextureTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -130,60 +160,90 @@ impl BpyPropCollectionTarget for SetTextureTarget {
             Self::UseNodes(_) => "use_nodes".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseClamp(v) => PyList::new(py, v),
-            Self::UseColorRamp(v) => PyList::new(py, v),
-            Self::Intensity(v) => PyList::new(py, v),
-            Self::Contrast(v) => PyList::new(py, v),
-            Self::Saturation(v) => PyList::new(py, v),
-            Self::FactorRed(v) => PyList::new(py, v),
-            Self::FactorGreen(v) => PyList::new(py, v),
-            Self::FactorBlue(v) => PyList::new(py, v),
-            Self::UsePreviewAlpha(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
+            Self::UseClamp(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseColorRamp(v) => TargetValues::Bool(v.as_slice()),
+            Self::Intensity(v) => TargetValues::F32(v.as_slice()),
+            Self::Contrast(v) => TargetValues::F32(v.as_slice()),
+            Self::Saturation(v) => TargetValues::F32(v.as_slice()),
+            Self::FactorRed(v) => TargetValues::F32(v.as_slice()),
+            Self::FactorGreen(v) => TargetValues::F32(v.as_slice()),
+            Self::FactorBlue(v) => TargetValues::F32(v.as_slice()),
+            Self::UsePreviewAlpha(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseClamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::UseClamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseColorRamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::UseColorRamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Intensity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::Intensity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Contrast(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::Contrast: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Saturation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::Saturation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FactorRed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::FactorRed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FactorGreen(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::FactorGreen: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FactorBlue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::FactorBlue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePreviewAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::UsePreviewAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextureTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

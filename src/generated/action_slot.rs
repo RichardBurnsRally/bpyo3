@@ -38,35 +38,50 @@ impl BpyPropCollectionTarget for GetActionSlotTarget {
             Self::ShowExpanded(_) => "show_expanded".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::TargetIdTypeIcon(v) => PyList::new(py, v),
-            Self::Handle(v) => PyList::new(py, v),
-            Self::Active(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
+            Self::TargetIdTypeIcon(v) => TargetValues::I64(v.as_slice()),
+            Self::Handle(v) => TargetValues::I64(v.as_slice()),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::TargetIdTypeIcon(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionSlotTarget::TargetIdTypeIcon: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Handle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionSlotTarget::Handle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionSlotTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionSlotTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetActionSlotTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -79,20 +94,26 @@ impl BpyPropCollectionTarget for SetActionSlotTarget {
             Self::ShowExpanded(_) => "show_expanded".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Select(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetActionSlotTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetActionSlotTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

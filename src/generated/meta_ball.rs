@@ -46,47 +46,66 @@ impl BpyPropCollectionTarget for GetMetaBallTarget {
             Self::IsEditmode(_) => "is_editmode".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Resolution(v) => PyList::new(py, v),
-            Self::RenderResolution(v) => PyList::new(py, v),
-            Self::Threshold(v) => PyList::new(py, v),
-            Self::UseAutoTexspace(v) => PyList::new(py, v),
-            Self::TexspaceLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::TexspaceSize(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::IsEditmode(v) => PyList::new(py, v),
+            Self::Resolution(v) => TargetValues::F32(v.as_slice()),
+            Self::RenderResolution(v) => TargetValues::F32(v.as_slice()),
+            Self::Threshold(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAutoTexspace(v) => TargetValues::Bool(v.as_slice()),
+            Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Resolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaBallTarget::Resolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaBallTarget::RenderResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Threshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaBallTarget::Threshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutoTexspace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaBallTarget::UseAutoTexspace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TexspaceLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaBallTarget::TexspaceLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::TexspaceSize(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaBallTarget::TexspaceSize: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::IsEditmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMetaBallTarget::IsEditmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -103,42 +122,58 @@ impl BpyPropCollectionTarget for SetMetaBallTarget {
             Self::TexspaceSize(_) => "texspace_size".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Resolution(v) => PyList::new(py, v),
-            Self::RenderResolution(v) => PyList::new(py, v),
-            Self::Threshold(v) => PyList::new(py, v),
-            Self::UseAutoTexspace(v) => PyList::new(py, v),
-            Self::TexspaceLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::TexspaceSize(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Resolution(v) => TargetValues::F32(v.as_slice()),
+            Self::RenderResolution(v) => TargetValues::F32(v.as_slice()),
+            Self::Threshold(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAutoTexspace(v) => TargetValues::Bool(v.as_slice()),
+            Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Resolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaBallTarget::Resolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaBallTarget::RenderResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Threshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaBallTarget::Threshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutoTexspace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaBallTarget::UseAutoTexspace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TexspaceLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaBallTarget::TexspaceLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::TexspaceSize(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMetaBallTarget::TexspaceSize: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }

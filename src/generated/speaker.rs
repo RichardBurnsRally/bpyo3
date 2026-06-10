@@ -59,65 +59,98 @@ impl BpyPropCollectionTarget for GetSpeakerTarget {
             Self::Pitch(_) => "pitch".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Muted(v) => PyList::new(py, v),
-            Self::VolumeMax(v) => PyList::new(py, v),
-            Self::VolumeMin(v) => PyList::new(py, v),
-            Self::DistanceMax(v) => PyList::new(py, v),
-            Self::DistanceReference(v) => PyList::new(py, v),
-            Self::Attenuation(v) => PyList::new(py, v),
-            Self::ConeAngleOuter(v) => PyList::new(py, v),
-            Self::ConeAngleInner(v) => PyList::new(py, v),
-            Self::ConeVolumeOuter(v) => PyList::new(py, v),
-            Self::Volume(v) => PyList::new(py, v),
-            Self::Pitch(v) => PyList::new(py, v),
+            Self::Muted(v) => TargetValues::Bool(v.as_slice()),
+            Self::VolumeMax(v) => TargetValues::F32(v.as_slice()),
+            Self::VolumeMin(v) => TargetValues::F32(v.as_slice()),
+            Self::DistanceMax(v) => TargetValues::F32(v.as_slice()),
+            Self::DistanceReference(v) => TargetValues::F32(v.as_slice()),
+            Self::Attenuation(v) => TargetValues::F32(v.as_slice()),
+            Self::ConeAngleOuter(v) => TargetValues::F32(v.as_slice()),
+            Self::ConeAngleInner(v) => TargetValues::F32(v.as_slice()),
+            Self::ConeVolumeOuter(v) => TargetValues::F32(v.as_slice()),
+            Self::Volume(v) => TargetValues::F32(v.as_slice()),
+            Self::Pitch(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Muted(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::Muted: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VolumeMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::VolumeMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VolumeMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::VolumeMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DistanceMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::DistanceMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DistanceReference(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::DistanceReference: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Attenuation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::Attenuation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ConeAngleOuter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::ConeAngleOuter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ConeAngleInner(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::ConeAngleInner: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ConeVolumeOuter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::ConeVolumeOuter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Volume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::Volume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Pitch(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpeakerTarget::Pitch: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -139,65 +172,98 @@ impl BpyPropCollectionTarget for SetSpeakerTarget {
             Self::Pitch(_) => "pitch".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Muted(v) => PyList::new(py, v),
-            Self::VolumeMax(v) => PyList::new(py, v),
-            Self::VolumeMin(v) => PyList::new(py, v),
-            Self::DistanceMax(v) => PyList::new(py, v),
-            Self::DistanceReference(v) => PyList::new(py, v),
-            Self::Attenuation(v) => PyList::new(py, v),
-            Self::ConeAngleOuter(v) => PyList::new(py, v),
-            Self::ConeAngleInner(v) => PyList::new(py, v),
-            Self::ConeVolumeOuter(v) => PyList::new(py, v),
-            Self::Volume(v) => PyList::new(py, v),
-            Self::Pitch(v) => PyList::new(py, v),
+            Self::Muted(v) => TargetValues::Bool(v.as_slice()),
+            Self::VolumeMax(v) => TargetValues::F32(v.as_slice()),
+            Self::VolumeMin(v) => TargetValues::F32(v.as_slice()),
+            Self::DistanceMax(v) => TargetValues::F32(v.as_slice()),
+            Self::DistanceReference(v) => TargetValues::F32(v.as_slice()),
+            Self::Attenuation(v) => TargetValues::F32(v.as_slice()),
+            Self::ConeAngleOuter(v) => TargetValues::F32(v.as_slice()),
+            Self::ConeAngleInner(v) => TargetValues::F32(v.as_slice()),
+            Self::ConeVolumeOuter(v) => TargetValues::F32(v.as_slice()),
+            Self::Volume(v) => TargetValues::F32(v.as_slice()),
+            Self::Pitch(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Muted(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::Muted: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VolumeMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::VolumeMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VolumeMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::VolumeMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DistanceMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::DistanceMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DistanceReference(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::DistanceReference: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Attenuation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::Attenuation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ConeAngleOuter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::ConeAngleOuter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ConeAngleInner(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::ConeAngleInner: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ConeVolumeOuter(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::ConeVolumeOuter: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Volume(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::Volume: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Pitch(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpeakerTarget::Pitch: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

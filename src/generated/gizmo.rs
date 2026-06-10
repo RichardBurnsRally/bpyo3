@@ -104,151 +104,226 @@ impl BpyPropCollectionTarget for GetGizmoTarget {
             Self::Select(_) => "select".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::ColorHighlight(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AlphaHighlight(v) => PyList::new(py, v),
-            Self::MatrixSpace(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixBasis(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixOffset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixWorld(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ScaleBasis(v) => PyList::new(py, v),
-            Self::LineWidth(v) => PyList::new(py, v),
-            Self::SelectBias(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::HideSelect(v) => PyList::new(py, v),
-            Self::HideKeymap(v) => PyList::new(py, v),
-            Self::UseGrabCursor(v) => PyList::new(py, v),
-            Self::UseDrawHover(v) => PyList::new(py, v),
-            Self::UseDrawModal(v) => PyList::new(py, v),
-            Self::UseDrawValue(v) => PyList::new(py, v),
-            Self::UseDrawOffsetScale(v) => PyList::new(py, v),
-            Self::UseDrawScale(v) => PyList::new(py, v),
-            Self::UseSelectBackground(v) => PyList::new(py, v),
-            Self::UseOperatorToolProperties(v) => PyList::new(py, v),
-            Self::UseEventHandleAll(v) => PyList::new(py, v),
-            Self::UseTooltip(v) => PyList::new(py, v),
-            Self::IsHighlight(v) => PyList::new(py, v),
-            Self::IsModal(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::ColorHighlight(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AlphaHighlight(v) => TargetValues::F32(v.as_slice()),
+            Self::MatrixSpace(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixBasis(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixOffset(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixWorld(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::ScaleBasis(v) => TargetValues::F32(v.as_slice()),
+            Self::LineWidth(v) => TargetValues::F32(v.as_slice()),
+            Self::SelectBias(v) => TargetValues::F32(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideKeymap(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGrabCursor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawHover(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawModal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawValue(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawOffsetScale(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawScale(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSelectBackground(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOperatorToolProperties(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEventHandleAll(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseTooltip(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsHighlight(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsModal(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ColorHighlight(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::ColorHighlight: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AlphaHighlight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::AlphaHighlight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MatrixSpace(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::MatrixSpace: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixBasis(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::MatrixBasis: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixOffset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::MatrixOffset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixWorld(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::MatrixWorld: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::ScaleBasis(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::ScaleBasis: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::LineWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectBias(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::SelectBias: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSelect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::HideSelect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideKeymap(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::HideKeymap: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGrabCursor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseGrabCursor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawHover(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseDrawHover: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawModal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseDrawModal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawValue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseDrawValue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawOffsetScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseDrawOffsetScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseDrawScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSelectBackground(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseSelectBackground: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOperatorToolProperties(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseOperatorToolProperties: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEventHandleAll(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseEventHandleAll: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTooltip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseTooltip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsHighlight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::IsHighlight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsModal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::IsModal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -283,135 +358,202 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
             Self::Select(_) => "select".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::ColorHighlight(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AlphaHighlight(v) => PyList::new(py, v),
-            Self::MatrixSpace(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixBasis(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixOffset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ScaleBasis(v) => PyList::new(py, v),
-            Self::LineWidth(v) => PyList::new(py, v),
-            Self::SelectBias(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::HideSelect(v) => PyList::new(py, v),
-            Self::HideKeymap(v) => PyList::new(py, v),
-            Self::UseGrabCursor(v) => PyList::new(py, v),
-            Self::UseDrawHover(v) => PyList::new(py, v),
-            Self::UseDrawModal(v) => PyList::new(py, v),
-            Self::UseDrawValue(v) => PyList::new(py, v),
-            Self::UseDrawOffsetScale(v) => PyList::new(py, v),
-            Self::UseDrawScale(v) => PyList::new(py, v),
-            Self::UseSelectBackground(v) => PyList::new(py, v),
-            Self::UseOperatorToolProperties(v) => PyList::new(py, v),
-            Self::UseEventHandleAll(v) => PyList::new(py, v),
-            Self::UseTooltip(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::ColorHighlight(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AlphaHighlight(v) => TargetValues::F32(v.as_slice()),
+            Self::MatrixSpace(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixBasis(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixOffset(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::ScaleBasis(v) => TargetValues::F32(v.as_slice()),
+            Self::LineWidth(v) => TargetValues::F32(v.as_slice()),
+            Self::SelectBias(v) => TargetValues::F32(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideKeymap(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGrabCursor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawHover(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawModal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawValue(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawOffsetScale(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDrawScale(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSelectBackground(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOperatorToolProperties(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEventHandleAll(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseTooltip(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ColorHighlight(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::ColorHighlight: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AlphaHighlight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::AlphaHighlight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MatrixSpace(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::MatrixSpace: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixBasis(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::MatrixBasis: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixOffset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::MatrixOffset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::ScaleBasis(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::ScaleBasis: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LineWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::LineWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectBias(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::SelectBias: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideSelect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::HideSelect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideKeymap(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::HideKeymap: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGrabCursor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseGrabCursor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawHover(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseDrawHover: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawModal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseDrawModal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawValue(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseDrawValue: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawOffsetScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseDrawOffsetScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDrawScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseDrawScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSelectBackground(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseSelectBackground: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOperatorToolProperties(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseOperatorToolProperties: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEventHandleAll(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseEventHandleAll: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTooltip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseTooltip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

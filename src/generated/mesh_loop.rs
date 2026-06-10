@@ -42,48 +42,66 @@ impl BpyPropCollectionTarget for GetMeshLoopTarget {
             Self::Bitangent(_) => "bitangent".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VertexIndex(v) => PyList::new(py, v),
-            Self::EdgeIndex(v) => PyList::new(py, v),
-            Self::Index(v) => PyList::new(py, v),
-            Self::Normal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Tangent(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BitangentSign(v) => PyList::new(py, v),
-            Self::Bitangent(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::VertexIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::EdgeIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Tangent(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BitangentSign(v) => TargetValues::F32(v.as_slice()),
+            Self::Bitangent(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VertexIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTarget::VertexIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EdgeIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTarget::EdgeIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Normal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTarget::Normal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Tangent(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTarget::Tangent: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::BitangentSign(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTarget::BitangentSign: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Bitangent(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshLoopTarget::Bitangent: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }
@@ -96,20 +114,26 @@ impl BpyPropCollectionTarget for SetMeshLoopTarget {
             Self::EdgeIndex(_) => "edge_index".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VertexIndex(v) => PyList::new(py, v),
-            Self::EdgeIndex(v) => PyList::new(py, v),
+            Self::VertexIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::EdgeIndex(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VertexIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshLoopTarget::VertexIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EdgeIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshLoopTarget::EdgeIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

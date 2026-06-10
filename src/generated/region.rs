@@ -34,30 +34,42 @@ impl BpyPropCollectionTarget for GetRegionTarget {
             Self::Height(_) => "height".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::X(v) => PyList::new(py, v),
-            Self::Y(v) => PyList::new(py, v),
-            Self::Width(v) => PyList::new(py, v),
-            Self::Height(v) => PyList::new(py, v),
+            Self::X(v) => TargetValues::I64(v.as_slice()),
+            Self::Y(v) => TargetValues::I64(v.as_slice()),
+            Self::Width(v) => TargetValues::I64(v.as_slice()),
+            Self::Height(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::X(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionTarget::X: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Y(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionTarget::Y: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Width(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionTarget::Width: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionTarget::Height: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -67,10 +79,10 @@ impl BpyPropCollectionTarget for SetRegionTarget {
     fn attribute_name(&self) -> String {
         panic!("should be impossible")
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
 }

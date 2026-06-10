@@ -35,26 +35,34 @@ impl BpyPropCollectionTarget for GetMovieTrackingPlaneMarkerTarget {
             Self::Mute(_) => "mute".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Frame(v) => PyList::new(py, v),
-            Self::Corners(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Mute(v) => PyList::new(py, v),
+            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Corners(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingPlaneMarkerTarget::Frame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Corners(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingPlaneMarkerTarget::Corners: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingPlaneMarkerTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -68,26 +76,34 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneMarkerTarget {
             Self::Mute(_) => "mute".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Frame(v) => PyList::new(py, v),
-            Self::Corners(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Mute(v) => PyList::new(py, v),
+            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Corners(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingPlaneMarkerTarget::Frame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Corners(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingPlaneMarkerTarget::Corners: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingPlaneMarkerTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

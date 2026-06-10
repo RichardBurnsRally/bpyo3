@@ -32,20 +32,26 @@ impl BpyPropCollectionTarget for GetBoidRuleTarget {
             Self::UseOnLand(_) => "use_on_land".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseInAir(v) => PyList::new(py, v),
-            Self::UseOnLand(v) => PyList::new(py, v),
+            Self::UseInAir(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOnLand(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseInAir(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoidRuleTarget::UseInAir: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOnLand(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBoidRuleTarget::UseOnLand: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -58,20 +64,26 @@ impl BpyPropCollectionTarget for SetBoidRuleTarget {
             Self::UseOnLand(_) => "use_on_land".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseInAir(v) => PyList::new(py, v),
-            Self::UseOnLand(v) => PyList::new(py, v),
+            Self::UseInAir(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOnLand(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseInAir(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoidRuleTarget::UseInAir: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseOnLand(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBoidRuleTarget::UseOnLand: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

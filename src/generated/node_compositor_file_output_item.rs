@@ -37,31 +37,42 @@ impl BpyPropCollectionTarget for GetNodeCompositorFileOutputItemTarget {
             Self::SaveAsRender(_) => "save_as_render".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VectorSocketDimensions(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::OverrideNodeFormat(v) => PyList::new(py, v),
-            Self::SaveAsRender(v) => PyList::new(py, v),
+            Self::VectorSocketDimensions(v) => TargetValues::I64(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::OverrideNodeFormat(v) => TargetValues::Bool(v.as_slice()),
+            Self::SaveAsRender(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VectorSocketDimensions(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeCompositorFileOutputItemTarget::VectorSocketDimensions: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeCompositorFileOutputItemTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::OverrideNodeFormat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeCompositorFileOutputItemTarget::OverrideNodeFormat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SaveAsRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeCompositorFileOutputItemTarget::SaveAsRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -75,25 +86,34 @@ impl BpyPropCollectionTarget for SetNodeCompositorFileOutputItemTarget {
             Self::SaveAsRender(_) => "save_as_render".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VectorSocketDimensions(v) => PyList::new(py, v),
-            Self::OverrideNodeFormat(v) => PyList::new(py, v),
-            Self::SaveAsRender(v) => PyList::new(py, v),
+            Self::VectorSocketDimensions(v) => TargetValues::I64(v.as_slice()),
+            Self::OverrideNodeFormat(v) => TargetValues::Bool(v.as_slice()),
+            Self::SaveAsRender(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VectorSocketDimensions(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeCompositorFileOutputItemTarget::VectorSocketDimensions: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OverrideNodeFormat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeCompositorFileOutputItemTarget::OverrideNodeFormat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SaveAsRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeCompositorFileOutputItemTarget::SaveAsRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -58,66 +58,98 @@ impl BpyPropCollectionTarget for GetCameraBackgroundImageTarget {
             Self::ShowOnForeground(_) => "show_on_foreground".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsOverrideData(v) => PyList::new(py, v),
-            Self::Offset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Scale(v) => PyList::new(py, v),
-            Self::Rotation(v) => PyList::new(py, v),
-            Self::UseFlipX(v) => PyList::new(py, v),
-            Self::UseFlipY(v) => PyList::new(py, v),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::UseCameraClip(v) => PyList::new(py, v),
-            Self::ShowBackgroundImage(v) => PyList::new(py, v),
-            Self::ShowOnForeground(v) => PyList::new(py, v),
+            Self::IsOverrideData(v) => TargetValues::Bool(v.as_slice()),
+            Self::Offset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice()),
+            Self::UseFlipX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFlipY(v) => TargetValues::Bool(v.as_slice()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCameraClip(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowBackgroundImage(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowOnForeground(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsOverrideData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::IsOverrideData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Offset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::Offset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Scale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::Scale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Rotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::Rotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFlipX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::UseFlipX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFlipY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::UseFlipY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCameraClip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::UseCameraClip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBackgroundImage(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::ShowBackgroundImage: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowOnForeground(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::ShowOnForeground: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -138,61 +170,90 @@ impl BpyPropCollectionTarget for SetCameraBackgroundImageTarget {
             Self::ShowOnForeground(_) => "show_on_foreground".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Offset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Scale(v) => PyList::new(py, v),
-            Self::Rotation(v) => PyList::new(py, v),
-            Self::UseFlipX(v) => PyList::new(py, v),
-            Self::UseFlipY(v) => PyList::new(py, v),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::UseCameraClip(v) => PyList::new(py, v),
-            Self::ShowBackgroundImage(v) => PyList::new(py, v),
-            Self::ShowOnForeground(v) => PyList::new(py, v),
+            Self::Offset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice()),
+            Self::Rotation(v) => TargetValues::F32(v.as_slice()),
+            Self::UseFlipX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFlipY(v) => TargetValues::Bool(v.as_slice()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCameraClip(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowBackgroundImage(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowOnForeground(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Offset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::Offset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Scale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::Scale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Rotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::Rotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFlipX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::UseFlipX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFlipY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::UseFlipY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCameraClip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::UseCameraClip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBackgroundImage(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::ShowBackgroundImage: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowOnForeground(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::ShowOnForeground: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

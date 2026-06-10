@@ -35,25 +35,34 @@ impl BpyPropCollectionTarget for GetMaskSplineTarget {
             Self::UseSelfIntersectionCheck(_) => "use_self_intersection_check".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseCyclic(v) => PyList::new(py, v),
-            Self::UseFill(v) => PyList::new(py, v),
-            Self::UseSelfIntersectionCheck(v) => PyList::new(py, v),
+            Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFill(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSelfIntersectionCheck(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseCyclic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskSplineTarget::UseCyclic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFill(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskSplineTarget::UseFill: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSelfIntersectionCheck(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMaskSplineTarget::UseSelfIntersectionCheck: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -67,25 +76,34 @@ impl BpyPropCollectionTarget for SetMaskSplineTarget {
             Self::UseSelfIntersectionCheck(_) => "use_self_intersection_check".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseCyclic(v) => PyList::new(py, v),
-            Self::UseFill(v) => PyList::new(py, v),
-            Self::UseSelfIntersectionCheck(v) => PyList::new(py, v),
+            Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFill(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSelfIntersectionCheck(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseCyclic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskSplineTarget::UseCyclic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFill(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskSplineTarget::UseFill: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSelfIntersectionCheck(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMaskSplineTarget::UseSelfIntersectionCheck: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

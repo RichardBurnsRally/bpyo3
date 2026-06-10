@@ -98,138 +98,210 @@ impl BpyPropCollectionTarget for GetMovieTrackingTrackTarget {
             Self::Offset(_) => "offset".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FramesLimit(v) => PyList::new(py, v),
-            Self::Margin(v) => PyList::new(py, v),
-            Self::CorrelationMin(v) => PyList::new(py, v),
-            Self::UseBrute(v) => PyList::new(py, v),
-            Self::UseMask(v) => PyList::new(py, v),
-            Self::UseNormalization(v) => PyList::new(py, v),
-            Self::UseRedChannel(v) => PyList::new(py, v),
-            Self::UseGreenChannel(v) => PyList::new(py, v),
-            Self::UseBlueChannel(v) => PyList::new(py, v),
-            Self::UseGrayscalePreview(v) => PyList::new(py, v),
-            Self::UseAlphaPreview(v) => PyList::new(py, v),
-            Self::HasBundle(v) => PyList::new(py, v),
-            Self::Bundle(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::SelectAnchor(v) => PyList::new(py, v),
-            Self::SelectPattern(v) => PyList::new(py, v),
-            Self::SelectSearch(v) => PyList::new(py, v),
-            Self::Lock(v) => PyList::new(py, v),
-            Self::UseCustomColor(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::AverageError(v) => PyList::new(py, v),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::WeightStab(v) => PyList::new(py, v),
-            Self::Offset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::FramesLimit(v) => TargetValues::I64(v.as_slice()),
+            Self::Margin(v) => TargetValues::I64(v.as_slice()),
+            Self::CorrelationMin(v) => TargetValues::F32(v.as_slice()),
+            Self::UseBrute(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMask(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseNormalization(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRedChannel(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGreenChannel(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBlueChannel(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGrayscalePreview(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAlphaPreview(v) => TargetValues::Bool(v.as_slice()),
+            Self::HasBundle(v) => TargetValues::Bool(v.as_slice()),
+            Self::Bundle(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectAnchor(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectPattern(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectSearch(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::AverageError(v) => TargetValues::F32(v.as_slice()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::WeightStab(v) => TargetValues::F32(v.as_slice()),
+            Self::Offset(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FramesLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::FramesLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Margin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Margin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CorrelationMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::CorrelationMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBrute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::UseBrute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMask(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::UseMask: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNormalization(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::UseNormalization: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRedChannel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::UseRedChannel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGreenChannel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::UseGreenChannel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBlueChannel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::UseBlueChannel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGrayscalePreview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::UseGrayscalePreview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAlphaPreview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::UseAlphaPreview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HasBundle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::HasBundle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Bundle(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Bundle: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectAnchor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::SelectAnchor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectPattern(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::SelectPattern: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectSearch(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::SelectSearch: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::UseCustomColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::AverageError(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::AverageError: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WeightStab(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::WeightStab: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Offset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Offset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }
@@ -262,122 +334,186 @@ impl BpyPropCollectionTarget for SetMovieTrackingTrackTarget {
             Self::Offset(_) => "offset".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FramesLimit(v) => PyList::new(py, v),
-            Self::Margin(v) => PyList::new(py, v),
-            Self::CorrelationMin(v) => PyList::new(py, v),
-            Self::UseBrute(v) => PyList::new(py, v),
-            Self::UseMask(v) => PyList::new(py, v),
-            Self::UseNormalization(v) => PyList::new(py, v),
-            Self::UseRedChannel(v) => PyList::new(py, v),
-            Self::UseGreenChannel(v) => PyList::new(py, v),
-            Self::UseBlueChannel(v) => PyList::new(py, v),
-            Self::UseGrayscalePreview(v) => PyList::new(py, v),
-            Self::UseAlphaPreview(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::SelectAnchor(v) => PyList::new(py, v),
-            Self::SelectPattern(v) => PyList::new(py, v),
-            Self::SelectSearch(v) => PyList::new(py, v),
-            Self::Lock(v) => PyList::new(py, v),
-            Self::UseCustomColor(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::WeightStab(v) => PyList::new(py, v),
-            Self::Offset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::FramesLimit(v) => TargetValues::I64(v.as_slice()),
+            Self::Margin(v) => TargetValues::I64(v.as_slice()),
+            Self::CorrelationMin(v) => TargetValues::F32(v.as_slice()),
+            Self::UseBrute(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMask(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseNormalization(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRedChannel(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGreenChannel(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBlueChannel(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGrayscalePreview(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAlphaPreview(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectAnchor(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectPattern(v) => TargetValues::Bool(v.as_slice()),
+            Self::SelectSearch(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::WeightStab(v) => TargetValues::F32(v.as_slice()),
+            Self::Offset(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FramesLimit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::FramesLimit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Margin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Margin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CorrelationMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::CorrelationMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBrute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::UseBrute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMask(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::UseMask: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNormalization(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::UseNormalization: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRedChannel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::UseRedChannel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGreenChannel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::UseGreenChannel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBlueChannel(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::UseBlueChannel: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGrayscalePreview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::UseGrayscalePreview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAlphaPreview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::UseAlphaPreview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectAnchor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::SelectAnchor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectPattern(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::SelectPattern: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SelectSearch(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::SelectSearch: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::UseCustomColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WeightStab(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::WeightStab: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Offset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Offset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }

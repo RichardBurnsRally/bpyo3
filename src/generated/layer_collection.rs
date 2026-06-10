@@ -40,35 +40,50 @@ impl BpyPropCollectionTarget for GetLayerCollectionTarget {
             Self::IsVisible(_) => "is_visible".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Exclude(v) => PyList::new(py, v),
-            Self::Holdout(v) => PyList::new(py, v),
-            Self::IndirectOnly(v) => PyList::new(py, v),
-            Self::HideViewport(v) => PyList::new(py, v),
-            Self::IsVisible(v) => PyList::new(py, v),
+            Self::Exclude(v) => TargetValues::Bool(v.as_slice()),
+            Self::Holdout(v) => TargetValues::Bool(v.as_slice()),
+            Self::IndirectOnly(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsVisible(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Exclude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLayerCollectionTarget::Exclude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Holdout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLayerCollectionTarget::Holdout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IndirectOnly(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLayerCollectionTarget::IndirectOnly: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLayerCollectionTarget::HideViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsVisible(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLayerCollectionTarget::IsVisible: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -83,30 +98,42 @@ impl BpyPropCollectionTarget for SetLayerCollectionTarget {
             Self::HideViewport(_) => "hide_viewport".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Exclude(v) => PyList::new(py, v),
-            Self::Holdout(v) => PyList::new(py, v),
-            Self::IndirectOnly(v) => PyList::new(py, v),
-            Self::HideViewport(v) => PyList::new(py, v),
+            Self::Exclude(v) => TargetValues::Bool(v.as_slice()),
+            Self::Holdout(v) => TargetValues::Bool(v.as_slice()),
+            Self::IndirectOnly(v) => TargetValues::Bool(v.as_slice()),
+            Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Exclude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLayerCollectionTarget::Exclude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Holdout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLayerCollectionTarget::Holdout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IndirectOnly(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLayerCollectionTarget::IndirectOnly: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HideViewport(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLayerCollectionTarget::HideViewport: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

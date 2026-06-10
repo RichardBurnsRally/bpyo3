@@ -37,30 +37,42 @@ impl BpyPropCollectionTarget for GetMovieTrackingObjectTarget {
             Self::KeyframeB(_) => "keyframe_b".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsCamera(v) => PyList::new(py, v),
-            Self::Scale(v) => PyList::new(py, v),
-            Self::KeyframeA(v) => PyList::new(py, v),
-            Self::KeyframeB(v) => PyList::new(py, v),
+            Self::IsCamera(v) => TargetValues::Bool(v.as_slice()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice()),
+            Self::KeyframeA(v) => TargetValues::I64(v.as_slice()),
+            Self::KeyframeB(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsCamera(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingObjectTarget::IsCamera: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Scale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingObjectTarget::Scale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KeyframeA(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingObjectTarget::KeyframeA: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KeyframeB(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMovieTrackingObjectTarget::KeyframeB: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -74,25 +86,34 @@ impl BpyPropCollectionTarget for SetMovieTrackingObjectTarget {
             Self::KeyframeB(_) => "keyframe_b".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Scale(v) => PyList::new(py, v),
-            Self::KeyframeA(v) => PyList::new(py, v),
-            Self::KeyframeB(v) => PyList::new(py, v),
+            Self::Scale(v) => TargetValues::F32(v.as_slice()),
+            Self::KeyframeA(v) => TargetValues::I64(v.as_slice()),
+            Self::KeyframeB(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Scale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingObjectTarget::Scale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KeyframeA(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingObjectTarget::KeyframeA: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::KeyframeB(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMovieTrackingObjectTarget::KeyframeB: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

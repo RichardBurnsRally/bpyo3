@@ -160,235 +160,370 @@ impl BpyPropCollectionTarget for GetViewLayerTarget {
             Self::UsePassGreasePencil(_) => "use_pass_grease_pencil".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Samples(v) => PyList::new(py, v),
-            Self::PassAlphaThreshold(v) => PyList::new(py, v),
-            Self::ActiveAovIndex(v) => PyList::new(py, v),
-            Self::ActiveLightgroupIndex(v) => PyList::new(py, v),
-            Self::UsePassCryptomatteObject(v) => PyList::new(py, v),
-            Self::UsePassCryptomatteMaterial(v) => PyList::new(py, v),
-            Self::UsePassCryptomatteAsset(v) => PyList::new(py, v),
-            Self::PassCryptomatteDepth(v) => PyList::new(py, v),
-            Self::UsePassCryptomatteAccurate(v) => PyList::new(py, v),
-            Self::UseSolid(v) => PyList::new(py, v),
-            Self::UseSky(v) => PyList::new(py, v),
-            Self::UseAo(v) => PyList::new(py, v),
-            Self::UseStrand(v) => PyList::new(py, v),
-            Self::UseVolumes(v) => PyList::new(py, v),
-            Self::UseMotionBlur(v) => PyList::new(py, v),
-            Self::UseGreasePencil(v) => PyList::new(py, v),
-            Self::UsePassCombined(v) => PyList::new(py, v),
-            Self::UsePassZ(v) => PyList::new(py, v),
-            Self::UsePassVector(v) => PyList::new(py, v),
-            Self::UsePassPosition(v) => PyList::new(py, v),
-            Self::UsePassNormal(v) => PyList::new(py, v),
-            Self::UsePassUv(v) => PyList::new(py, v),
-            Self::UsePassMist(v) => PyList::new(py, v),
-            Self::UsePassObjectIndex(v) => PyList::new(py, v),
-            Self::UsePassMaterialIndex(v) => PyList::new(py, v),
-            Self::UsePassShadow(v) => PyList::new(py, v),
-            Self::UsePassAmbientOcclusion(v) => PyList::new(py, v),
-            Self::UsePassEmit(v) => PyList::new(py, v),
-            Self::UsePassEnvironment(v) => PyList::new(py, v),
-            Self::UsePassDiffuseDirect(v) => PyList::new(py, v),
-            Self::UsePassDiffuseIndirect(v) => PyList::new(py, v),
-            Self::UsePassDiffuseColor(v) => PyList::new(py, v),
-            Self::UsePassGlossyDirect(v) => PyList::new(py, v),
-            Self::UsePassGlossyIndirect(v) => PyList::new(py, v),
-            Self::UsePassGlossyColor(v) => PyList::new(py, v),
-            Self::UsePassTransmissionDirect(v) => PyList::new(py, v),
-            Self::UsePassTransmissionIndirect(v) => PyList::new(py, v),
-            Self::UsePassTransmissionColor(v) => PyList::new(py, v),
-            Self::UsePassSubsurfaceDirect(v) => PyList::new(py, v),
-            Self::UsePassSubsurfaceIndirect(v) => PyList::new(py, v),
-            Self::UsePassSubsurfaceColor(v) => PyList::new(py, v),
-            Self::Use(v) => PyList::new(py, v),
-            Self::HasExportCollections(v) => PyList::new(py, v),
-            Self::UseFreestyle(v) => PyList::new(py, v),
-            Self::UsePassGreasePencil(v) => PyList::new(py, v),
+            Self::Samples(v) => TargetValues::I64(v.as_slice()),
+            Self::PassAlphaThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::ActiveAovIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveLightgroupIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UsePassCryptomatteObject(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassCryptomatteMaterial(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassCryptomatteAsset(v) => TargetValues::Bool(v.as_slice()),
+            Self::PassCryptomatteDepth(v) => TargetValues::I64(v.as_slice()),
+            Self::UsePassCryptomatteAccurate(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSolid(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSky(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAo(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStrand(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseVolumes(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMotionBlur(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGreasePencil(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassCombined(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassVector(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassPosition(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassNormal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassUv(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassMist(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassObjectIndex(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassMaterialIndex(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassAmbientOcclusion(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassEmit(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassEnvironment(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassDiffuseDirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassDiffuseIndirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassDiffuseColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassGlossyDirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassGlossyIndirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassGlossyColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassTransmissionDirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassTransmissionIndirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassTransmissionColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassSubsurfaceDirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassSubsurfaceIndirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassSubsurfaceColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::Use(v) => TargetValues::Bool(v.as_slice()),
+            Self::HasExportCollections(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFreestyle(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassGreasePencil(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Samples(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::Samples: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassAlphaThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::PassAlphaThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveAovIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::ActiveAovIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveLightgroupIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::ActiveLightgroupIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCryptomatteObject(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassCryptomatteObject: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCryptomatteMaterial(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassCryptomatteMaterial: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCryptomatteAsset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassCryptomatteAsset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassCryptomatteDepth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::PassCryptomatteDepth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCryptomatteAccurate(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassCryptomatteAccurate: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSolid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UseSolid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSky(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UseSky: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAo(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UseAo: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrand(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UseStrand: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseVolumes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UseVolumes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMotionBlur(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UseMotionBlur: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGreasePencil(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UseGreasePencil: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCombined(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassCombined: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassVector(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassVector: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassPosition(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassPosition: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassUv(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassUv: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassMist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassMist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassObjectIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassObjectIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassMaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassMaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassAmbientOcclusion(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassAmbientOcclusion: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassEmit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassEmit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassEnvironment(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassEnvironment: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassDiffuseDirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassDiffuseDirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassDiffuseIndirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassDiffuseIndirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassDiffuseColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassDiffuseColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassGlossyDirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassGlossyDirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassGlossyIndirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassGlossyIndirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassGlossyColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassGlossyColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassTransmissionDirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassTransmissionDirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassTransmissionIndirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassTransmissionIndirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassTransmissionColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassTransmissionColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassSubsurfaceDirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassSubsurfaceDirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassSubsurfaceIndirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassSubsurfaceIndirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassSubsurfaceColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassSubsurfaceColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Use(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::Use: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HasExportCollections(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::HasExportCollections: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFreestyle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UseFreestyle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassGreasePencil(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetViewLayerTarget::UsePassGreasePencil: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -443,230 +578,362 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
             Self::UsePassGreasePencil(_) => "use_pass_grease_pencil".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Samples(v) => PyList::new(py, v),
-            Self::PassAlphaThreshold(v) => PyList::new(py, v),
-            Self::ActiveAovIndex(v) => PyList::new(py, v),
-            Self::ActiveLightgroupIndex(v) => PyList::new(py, v),
-            Self::UsePassCryptomatteObject(v) => PyList::new(py, v),
-            Self::UsePassCryptomatteMaterial(v) => PyList::new(py, v),
-            Self::UsePassCryptomatteAsset(v) => PyList::new(py, v),
-            Self::PassCryptomatteDepth(v) => PyList::new(py, v),
-            Self::UsePassCryptomatteAccurate(v) => PyList::new(py, v),
-            Self::UseSolid(v) => PyList::new(py, v),
-            Self::UseSky(v) => PyList::new(py, v),
-            Self::UseAo(v) => PyList::new(py, v),
-            Self::UseStrand(v) => PyList::new(py, v),
-            Self::UseVolumes(v) => PyList::new(py, v),
-            Self::UseMotionBlur(v) => PyList::new(py, v),
-            Self::UseGreasePencil(v) => PyList::new(py, v),
-            Self::UsePassCombined(v) => PyList::new(py, v),
-            Self::UsePassZ(v) => PyList::new(py, v),
-            Self::UsePassVector(v) => PyList::new(py, v),
-            Self::UsePassPosition(v) => PyList::new(py, v),
-            Self::UsePassNormal(v) => PyList::new(py, v),
-            Self::UsePassUv(v) => PyList::new(py, v),
-            Self::UsePassMist(v) => PyList::new(py, v),
-            Self::UsePassObjectIndex(v) => PyList::new(py, v),
-            Self::UsePassMaterialIndex(v) => PyList::new(py, v),
-            Self::UsePassShadow(v) => PyList::new(py, v),
-            Self::UsePassAmbientOcclusion(v) => PyList::new(py, v),
-            Self::UsePassEmit(v) => PyList::new(py, v),
-            Self::UsePassEnvironment(v) => PyList::new(py, v),
-            Self::UsePassDiffuseDirect(v) => PyList::new(py, v),
-            Self::UsePassDiffuseIndirect(v) => PyList::new(py, v),
-            Self::UsePassDiffuseColor(v) => PyList::new(py, v),
-            Self::UsePassGlossyDirect(v) => PyList::new(py, v),
-            Self::UsePassGlossyIndirect(v) => PyList::new(py, v),
-            Self::UsePassGlossyColor(v) => PyList::new(py, v),
-            Self::UsePassTransmissionDirect(v) => PyList::new(py, v),
-            Self::UsePassTransmissionIndirect(v) => PyList::new(py, v),
-            Self::UsePassTransmissionColor(v) => PyList::new(py, v),
-            Self::UsePassSubsurfaceDirect(v) => PyList::new(py, v),
-            Self::UsePassSubsurfaceIndirect(v) => PyList::new(py, v),
-            Self::UsePassSubsurfaceColor(v) => PyList::new(py, v),
-            Self::Use(v) => PyList::new(py, v),
-            Self::UseFreestyle(v) => PyList::new(py, v),
-            Self::UsePassGreasePencil(v) => PyList::new(py, v),
+            Self::Samples(v) => TargetValues::I64(v.as_slice()),
+            Self::PassAlphaThreshold(v) => TargetValues::F32(v.as_slice()),
+            Self::ActiveAovIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveLightgroupIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UsePassCryptomatteObject(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassCryptomatteMaterial(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassCryptomatteAsset(v) => TargetValues::Bool(v.as_slice()),
+            Self::PassCryptomatteDepth(v) => TargetValues::I64(v.as_slice()),
+            Self::UsePassCryptomatteAccurate(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSolid(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSky(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAo(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStrand(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseVolumes(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMotionBlur(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseGreasePencil(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassCombined(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassVector(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassPosition(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassNormal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassUv(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassMist(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassObjectIndex(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassMaterialIndex(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassAmbientOcclusion(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassEmit(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassEnvironment(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassDiffuseDirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassDiffuseIndirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassDiffuseColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassGlossyDirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassGlossyIndirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassGlossyColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassTransmissionDirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassTransmissionIndirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassTransmissionColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassSubsurfaceDirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassSubsurfaceIndirect(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassSubsurfaceColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::Use(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFreestyle(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePassGreasePencil(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Samples(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::Samples: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassAlphaThreshold(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::PassAlphaThreshold: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveAovIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::ActiveAovIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveLightgroupIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::ActiveLightgroupIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCryptomatteObject(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassCryptomatteObject: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCryptomatteMaterial(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassCryptomatteMaterial: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCryptomatteAsset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassCryptomatteAsset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PassCryptomatteDepth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::PassCryptomatteDepth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCryptomatteAccurate(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassCryptomatteAccurate: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSolid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UseSolid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSky(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UseSky: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAo(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UseAo: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStrand(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UseStrand: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseVolumes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UseVolumes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMotionBlur(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UseMotionBlur: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGreasePencil(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UseGreasePencil: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassCombined(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassCombined: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassVector(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassVector: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassPosition(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassPosition: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassNormal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassNormal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassUv(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassUv: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassMist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassMist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassObjectIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassObjectIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassMaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassMaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassAmbientOcclusion(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassAmbientOcclusion: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassEmit(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassEmit: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassEnvironment(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassEnvironment: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassDiffuseDirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassDiffuseDirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassDiffuseIndirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassDiffuseIndirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassDiffuseColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassDiffuseColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassGlossyDirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassGlossyDirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassGlossyIndirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassGlossyIndirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassGlossyColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassGlossyColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassTransmissionDirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassTransmissionDirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassTransmissionIndirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassTransmissionIndirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassTransmissionColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassTransmissionColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassSubsurfaceDirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassSubsurfaceDirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassSubsurfaceIndirect(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassSubsurfaceIndirect: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassSubsurfaceColor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassSubsurfaceColor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Use(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::Use: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFreestyle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UseFreestyle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePassGreasePencil(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetViewLayerTarget::UsePassGreasePencil: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

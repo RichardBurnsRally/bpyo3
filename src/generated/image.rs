@@ -80,120 +80,178 @@ impl BpyPropCollectionTarget for GetImageTarget {
             Self::SeamMargin(_) => "seam_margin".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseViewAsRender(v) => PyList::new(py, v),
-            Self::UseDeinterlace(v) => PyList::new(py, v),
-            Self::UseMultiview(v) => PyList::new(py, v),
-            Self::IsStereo3D(v) => PyList::new(py, v),
-            Self::IsMultiview(v) => PyList::new(py, v),
-            Self::IsDirty(v) => PyList::new(py, v),
-            Self::GeneratedWidth(v) => PyList::new(py, v),
-            Self::GeneratedHeight(v) => PyList::new(py, v),
-            Self::UseGeneratedFloat(v) => PyList::new(py, v),
-            Self::GeneratedColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DisplayAspect(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::HasData(v) => PyList::new(py, v),
-            Self::Depth(v) => PyList::new(py, v),
-            Self::Size(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::Resolution(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::FrameDuration(v) => PyList::new(py, v),
-            Self::Pixels(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Channels(v) => PyList::new(py, v),
-            Self::IsFloat(v) => PyList::new(py, v),
-            Self::UseHalfPrecision(v) => PyList::new(py, v),
-            Self::SeamMargin(v) => PyList::new(py, v),
+            Self::UseViewAsRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDeinterlace(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMultiview(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsStereo3D(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsMultiview(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsDirty(v) => TargetValues::Bool(v.as_slice()),
+            Self::GeneratedWidth(v) => TargetValues::I64(v.as_slice()),
+            Self::GeneratedHeight(v) => TargetValues::I64(v.as_slice()),
+            Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
+            Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DisplayAspect(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::HasData(v) => TargetValues::Bool(v.as_slice()),
+            Self::Depth(v) => TargetValues::I64(v.as_slice()),
+            Self::Size(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Resolution(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::Pixels(v) => TargetValues::F32(v.as_slice()),
+            Self::Channels(v) => TargetValues::I64(v.as_slice()),
+            Self::IsFloat(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseHalfPrecision(v) => TargetValues::Bool(v.as_slice()),
+            Self::SeamMargin(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseViewAsRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::UseViewAsRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDeinterlace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::UseDeinterlace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMultiview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::UseMultiview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsStereo3D(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::IsStereo3D: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsMultiview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::IsMultiview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsDirty(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::IsDirty: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::GeneratedWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedHeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::GeneratedHeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGeneratedFloat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::UseGeneratedFloat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::GeneratedColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::DisplayAspect(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::DisplayAspect: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::HasData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::HasData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Depth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::Depth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Size(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::Size: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Resolution(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::Resolution: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::FrameDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Pixels(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::Pixels: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Channels(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::Channels: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsFloat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::IsFloat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseHalfPrecision(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::UseHalfPrecision: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SeamMargin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetImageTarget::SeamMargin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -216,74 +274,106 @@ impl BpyPropCollectionTarget for SetImageTarget {
             Self::SeamMargin(_) => "seam_margin".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseViewAsRender(v) => PyList::new(py, v),
-            Self::UseDeinterlace(v) => PyList::new(py, v),
-            Self::UseMultiview(v) => PyList::new(py, v),
-            Self::GeneratedWidth(v) => PyList::new(py, v),
-            Self::GeneratedHeight(v) => PyList::new(py, v),
-            Self::UseGeneratedFloat(v) => PyList::new(py, v),
-            Self::GeneratedColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::DisplayAspect(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Resolution(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Pixels(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseHalfPrecision(v) => PyList::new(py, v),
-            Self::SeamMargin(v) => PyList::new(py, v),
+            Self::UseViewAsRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDeinterlace(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMultiview(v) => TargetValues::Bool(v.as_slice()),
+            Self::GeneratedWidth(v) => TargetValues::I64(v.as_slice()),
+            Self::GeneratedHeight(v) => TargetValues::I64(v.as_slice()),
+            Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
+            Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::DisplayAspect(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Resolution(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Pixels(v) => TargetValues::F32(v.as_slice()),
+            Self::UseHalfPrecision(v) => TargetValues::Bool(v.as_slice()),
+            Self::SeamMargin(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseViewAsRender(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::UseViewAsRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDeinterlace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::UseDeinterlace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMultiview(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::UseMultiview: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::GeneratedWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedHeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::GeneratedHeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseGeneratedFloat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::UseGeneratedFloat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::GeneratedColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::GeneratedColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::DisplayAspect(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::DisplayAspect: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Resolution(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::Resolution: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Pixels(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::Pixels: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseHalfPrecision(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::UseHalfPrecision: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SeamMargin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetImageTarget::SeamMargin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

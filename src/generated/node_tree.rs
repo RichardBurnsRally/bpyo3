@@ -34,26 +34,34 @@ impl BpyPropCollectionTarget for GetNodeTreeTarget {
             Self::BlUseGroupInterface(_) => "bl_use_group_interface".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::DefaultGroupNodeWidth(v) => PyList::new(py, v),
-            Self::ViewCenter(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BlUseGroupInterface(v) => PyList::new(py, v),
+            Self::DefaultGroupNodeWidth(v) => TargetValues::I64(v.as_slice()),
+            Self::ViewCenter(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BlUseGroupInterface(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::DefaultGroupNodeWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTreeTarget::DefaultGroupNodeWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ViewCenter(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTreeTarget::ViewCenter: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::BlUseGroupInterface(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeTreeTarget::BlUseGroupInterface: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -66,20 +74,26 @@ impl BpyPropCollectionTarget for SetNodeTreeTarget {
             Self::BlUseGroupInterface(_) => "bl_use_group_interface".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::DefaultGroupNodeWidth(v) => PyList::new(py, v),
-            Self::BlUseGroupInterface(v) => PyList::new(py, v),
+            Self::DefaultGroupNodeWidth(v) => TargetValues::I64(v.as_slice()),
+            Self::BlUseGroupInterface(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::DefaultGroupNodeWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTreeTarget::DefaultGroupNodeWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlUseGroupInterface(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeTreeTarget::BlUseGroupInterface: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

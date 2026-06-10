@@ -38,32 +38,42 @@ impl BpyPropCollectionTarget for GetParticleHairKeyTarget {
             Self::CoLocal(_) => "co_local".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Time(v) => PyList::new(py, v),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CoLocal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Time(v) => TargetValues::F32(v.as_slice()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CoLocal(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Time(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleHairKeyTarget::Time: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleHairKeyTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleHairKeyTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::CoLocal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleHairKeyTarget::CoLocal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }
@@ -78,32 +88,42 @@ impl BpyPropCollectionTarget for SetParticleHairKeyTarget {
             Self::CoLocal(_) => "co_local".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Time(v) => PyList::new(py, v),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CoLocal(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::Time(v) => TargetValues::F32(v.as_slice()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CoLocal(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Time(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleHairKeyTarget::Time: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleHairKeyTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleHairKeyTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::CoLocal(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleHairKeyTarget::CoLocal: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
         }

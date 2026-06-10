@@ -32,20 +32,26 @@ impl BpyPropCollectionTarget for GetAnnotationFrameTarget {
             Self::Select(_) => "select".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameNumber(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
+            Self::FrameNumber(v) => TargetValues::I64(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameNumber(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationFrameTarget::FrameNumber: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetAnnotationFrameTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -58,20 +64,26 @@ impl BpyPropCollectionTarget for SetAnnotationFrameTarget {
             Self::Select(_) => "select".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameNumber(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
+            Self::FrameNumber(v) => TargetValues::I64(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameNumber(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationFrameTarget::FrameNumber: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetAnnotationFrameTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

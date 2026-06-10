@@ -38,30 +38,42 @@ impl BpyPropCollectionTarget for GetParticleTargetTarget {
             Self::IsValid(_) => "is_valid".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::System(v) => PyList::new(py, v),
-            Self::Time(v) => PyList::new(py, v),
-            Self::Duration(v) => PyList::new(py, v),
-            Self::IsValid(v) => PyList::new(py, v),
+            Self::System(v) => TargetValues::I64(v.as_slice()),
+            Self::Time(v) => TargetValues::F32(v.as_slice()),
+            Self::Duration(v) => TargetValues::F32(v.as_slice()),
+            Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::System(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTargetTarget::System: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Time(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTargetTarget::Time: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Duration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTargetTarget::Duration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsValid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleTargetTarget::IsValid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -76,30 +88,42 @@ impl BpyPropCollectionTarget for SetParticleTargetTarget {
             Self::IsValid(_) => "is_valid".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::System(v) => PyList::new(py, v),
-            Self::Time(v) => PyList::new(py, v),
-            Self::Duration(v) => PyList::new(py, v),
-            Self::IsValid(v) => PyList::new(py, v),
+            Self::System(v) => TargetValues::I64(v.as_slice()),
+            Self::Time(v) => TargetValues::F32(v.as_slice()),
+            Self::Duration(v) => TargetValues::F32(v.as_slice()),
+            Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::System(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTargetTarget::System: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Time(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTargetTarget::Time: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Duration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTargetTarget::Duration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsValid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleTargetTarget::IsValid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -35,26 +35,34 @@ impl BpyPropCollectionTarget for GetColorRampElementTarget {
             Self::Position(_) => "position".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::Position(v) => PyList::new(py, v),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::Position(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetColorRampElementTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetColorRampElementTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Position(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetColorRampElementTarget::Position: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -68,26 +76,34 @@ impl BpyPropCollectionTarget for SetColorRampElementTarget {
             Self::Position(_) => "position".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Alpha(v) => PyList::new(py, v),
-            Self::Position(v) => PyList::new(py, v),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Alpha(v) => TargetValues::F32(v.as_slice()),
+            Self::Position(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetColorRampElementTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Alpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetColorRampElementTarget::Alpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Position(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetColorRampElementTarget::Position: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

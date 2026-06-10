@@ -100,137 +100,210 @@ impl BpyPropCollectionTarget for GetSomeCurveTarget {
             Self::IsEditmode(_) => "is_editmode".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PathDuration(v) => PyList::new(py, v),
-            Self::UsePath(v) => PyList::new(py, v),
-            Self::UsePathFollow(v) => PyList::new(py, v),
-            Self::UsePathClamp(v) => PyList::new(py, v),
-            Self::UseStretch(v) => PyList::new(py, v),
-            Self::UseDeformBounds(v) => PyList::new(py, v),
-            Self::UseRadius(v) => PyList::new(py, v),
-            Self::BevelResolution(v) => PyList::new(py, v),
-            Self::Offset(v) => PyList::new(py, v),
-            Self::Extrude(v) => PyList::new(py, v),
-            Self::BevelDepth(v) => PyList::new(py, v),
-            Self::ResolutionU(v) => PyList::new(py, v),
-            Self::ResolutionV(v) => PyList::new(py, v),
-            Self::RenderResolutionU(v) => PyList::new(py, v),
-            Self::RenderResolutionV(v) => PyList::new(py, v),
-            Self::EvalTime(v) => PyList::new(py, v),
-            Self::TwistSmooth(v) => PyList::new(py, v),
-            Self::UseFillCaps(v) => PyList::new(py, v),
-            Self::UseMapTaper(v) => PyList::new(py, v),
-            Self::UseAutoTexspace(v) => PyList::new(py, v),
-            Self::TexspaceLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::TexspaceSize(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BevelFactorStart(v) => PyList::new(py, v),
-            Self::BevelFactorEnd(v) => PyList::new(py, v),
-            Self::IsEditmode(v) => PyList::new(py, v),
+            Self::PathDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::UsePath(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePathFollow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePathClamp(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStretch(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDeformBounds(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRadius(v) => TargetValues::Bool(v.as_slice()),
+            Self::BevelResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::Offset(v) => TargetValues::F32(v.as_slice()),
+            Self::Extrude(v) => TargetValues::F32(v.as_slice()),
+            Self::BevelDepth(v) => TargetValues::F32(v.as_slice()),
+            Self::ResolutionU(v) => TargetValues::I64(v.as_slice()),
+            Self::ResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::RenderResolutionU(v) => TargetValues::I64(v.as_slice()),
+            Self::RenderResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::EvalTime(v) => TargetValues::F32(v.as_slice()),
+            Self::TwistSmooth(v) => TargetValues::F32(v.as_slice()),
+            Self::UseFillCaps(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapTaper(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutoTexspace(v) => TargetValues::Bool(v.as_slice()),
+            Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BevelFactorStart(v) => TargetValues::F32(v.as_slice()),
+            Self::BevelFactorEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PathDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::PathDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePath(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::UsePath: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePathFollow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::UsePathFollow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePathClamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::UsePathClamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStretch(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::UseStretch: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDeformBounds(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::UseDeformBounds: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::UseRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BevelResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::BevelResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Offset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::Offset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Extrude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::Extrude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BevelDepth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::BevelDepth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ResolutionU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::ResolutionU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ResolutionV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::ResolutionV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderResolutionU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::RenderResolutionU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderResolutionV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::RenderResolutionV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EvalTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::EvalTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TwistSmooth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::TwistSmooth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFillCaps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::UseFillCaps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapTaper(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::UseMapTaper: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutoTexspace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::UseAutoTexspace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TexspaceLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::TexspaceLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::TexspaceSize(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::TexspaceSize: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::BevelFactorStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::BevelFactorStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BevelFactorEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::BevelFactorEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEditmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeCurveTarget::IsEditmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -265,132 +338,202 @@ impl BpyPropCollectionTarget for SetSomeCurveTarget {
             Self::BevelFactorEnd(_) => "bevel_factor_end".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PathDuration(v) => PyList::new(py, v),
-            Self::UsePath(v) => PyList::new(py, v),
-            Self::UsePathFollow(v) => PyList::new(py, v),
-            Self::UsePathClamp(v) => PyList::new(py, v),
-            Self::UseStretch(v) => PyList::new(py, v),
-            Self::UseDeformBounds(v) => PyList::new(py, v),
-            Self::UseRadius(v) => PyList::new(py, v),
-            Self::BevelResolution(v) => PyList::new(py, v),
-            Self::Offset(v) => PyList::new(py, v),
-            Self::Extrude(v) => PyList::new(py, v),
-            Self::BevelDepth(v) => PyList::new(py, v),
-            Self::ResolutionU(v) => PyList::new(py, v),
-            Self::ResolutionV(v) => PyList::new(py, v),
-            Self::RenderResolutionU(v) => PyList::new(py, v),
-            Self::RenderResolutionV(v) => PyList::new(py, v),
-            Self::EvalTime(v) => PyList::new(py, v),
-            Self::TwistSmooth(v) => PyList::new(py, v),
-            Self::UseFillCaps(v) => PyList::new(py, v),
-            Self::UseMapTaper(v) => PyList::new(py, v),
-            Self::UseAutoTexspace(v) => PyList::new(py, v),
-            Self::TexspaceLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::TexspaceSize(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BevelFactorStart(v) => PyList::new(py, v),
-            Self::BevelFactorEnd(v) => PyList::new(py, v),
+            Self::PathDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::UsePath(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePathFollow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePathClamp(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseStretch(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDeformBounds(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRadius(v) => TargetValues::Bool(v.as_slice()),
+            Self::BevelResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::Offset(v) => TargetValues::F32(v.as_slice()),
+            Self::Extrude(v) => TargetValues::F32(v.as_slice()),
+            Self::BevelDepth(v) => TargetValues::F32(v.as_slice()),
+            Self::ResolutionU(v) => TargetValues::I64(v.as_slice()),
+            Self::ResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::RenderResolutionU(v) => TargetValues::I64(v.as_slice()),
+            Self::RenderResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::EvalTime(v) => TargetValues::F32(v.as_slice()),
+            Self::TwistSmooth(v) => TargetValues::F32(v.as_slice()),
+            Self::UseFillCaps(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapTaper(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAutoTexspace(v) => TargetValues::Bool(v.as_slice()),
+            Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BevelFactorStart(v) => TargetValues::F32(v.as_slice()),
+            Self::BevelFactorEnd(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PathDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::PathDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePath(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::UsePath: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePathFollow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::UsePathFollow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePathClamp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::UsePathClamp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseStretch(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::UseStretch: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDeformBounds(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::UseDeformBounds: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseRadius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::UseRadius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BevelResolution(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::BevelResolution: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Offset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::Offset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Extrude(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::Extrude: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BevelDepth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::BevelDepth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ResolutionU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::ResolutionU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ResolutionV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::ResolutionV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderResolutionU(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::RenderResolutionU: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::RenderResolutionV(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::RenderResolutionV: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::EvalTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::EvalTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TwistSmooth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::TwistSmooth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFillCaps(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::UseFillCaps: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapTaper(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::UseMapTaper: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutoTexspace(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::UseAutoTexspace: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TexspaceLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::TexspaceLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::TexspaceSize(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::TexspaceSize: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::BevelFactorStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::BevelFactorStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BevelFactorEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeCurveTarget::BevelFactorEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

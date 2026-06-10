@@ -55,65 +55,98 @@ impl BpyPropCollectionTarget for GetPointCacheItemTarget {
             Self::UseLibraryPath(_) => "use_library_path".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameStep(v) => PyList::new(py, v),
-            Self::Index(v) => PyList::new(py, v),
-            Self::IsBaked(v) => PyList::new(py, v),
-            Self::IsBaking(v) => PyList::new(py, v),
-            Self::UseDiskCache(v) => PyList::new(py, v),
-            Self::IsOutdated(v) => PyList::new(py, v),
-            Self::IsFrameSkip(v) => PyList::new(py, v),
-            Self::UseExternal(v) => PyList::new(py, v),
-            Self::UseLibraryPath(v) => PyList::new(py, v),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStep(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::IsBaked(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsBaking(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseDiskCache(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsOutdated(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsFrameSkip(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseExternal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseLibraryPath(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::FrameStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsBaked(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::IsBaked: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsBaking(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::IsBaking: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDiskCache(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::UseDiskCache: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsOutdated(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::IsOutdated: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsFrameSkip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::IsFrameSkip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseExternal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::UseExternal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLibraryPath(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPointCacheItemTarget::UseLibraryPath: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -131,45 +164,66 @@ impl BpyPropCollectionTarget for SetPointCacheItemTarget {
             Self::UseLibraryPath(_) => "use_library_path".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameStep(v) => PyList::new(py, v),
-            Self::Index(v) => PyList::new(py, v),
-            Self::UseDiskCache(v) => PyList::new(py, v),
-            Self::UseExternal(v) => PyList::new(py, v),
-            Self::UseLibraryPath(v) => PyList::new(py, v),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStep(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::UseDiskCache(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseExternal(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseLibraryPath(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetPointCacheItemTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetPointCacheItemTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStep(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetPointCacheItemTarget::FrameStep: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetPointCacheItemTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseDiskCache(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPointCacheItemTarget::UseDiskCache: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseExternal(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPointCacheItemTarget::UseExternal: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLibraryPath(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPointCacheItemTarget::UseLibraryPath: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

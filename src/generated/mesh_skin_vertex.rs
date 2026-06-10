@@ -35,26 +35,34 @@ impl BpyPropCollectionTarget for GetMeshSkinVertexTarget {
             Self::UseLoose(_) => "use_loose".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Radius(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseRoot(v) => PyList::new(py, v),
-            Self::UseLoose(v) => PyList::new(py, v),
+            Self::Radius(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseRoot(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseLoose(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Radius(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshSkinVertexTarget::Radius: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::UseRoot(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshSkinVertexTarget::UseRoot: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLoose(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshSkinVertexTarget::UseLoose: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -68,26 +76,34 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexTarget {
             Self::UseLoose(_) => "use_loose".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Radius(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseRoot(v) => PyList::new(py, v),
-            Self::UseLoose(v) => PyList::new(py, v),
+            Self::Radius(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseRoot(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseLoose(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Radius(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshSkinVertexTarget::Radius: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::UseRoot(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshSkinVertexTarget::UseRoot: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseLoose(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshSkinVertexTarget::UseLoose: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

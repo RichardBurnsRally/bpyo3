@@ -32,20 +32,26 @@ impl BpyPropCollectionTarget for GetSequenceTimelineChannelTarget {
             Self::Mute(_) => "mute".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Lock(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSequenceTimelineChannelTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSequenceTimelineChannelTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -58,20 +64,26 @@ impl BpyPropCollectionTarget for SetSequenceTimelineChannelTarget {
             Self::Mute(_) => "mute".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Lock(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Lock(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSequenceTimelineChannelTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSequenceTimelineChannelTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

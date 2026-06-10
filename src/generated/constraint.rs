@@ -49,55 +49,82 @@ impl BpyPropCollectionTarget for GetSomeConstraintTarget {
             Self::ErrorRotation(_) => "error_rotation".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsOverrideData(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::Enabled(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::IsValid(v) => PyList::new(py, v),
-            Self::Active(v) => PyList::new(py, v),
-            Self::Influence(v) => PyList::new(py, v),
-            Self::ErrorLocation(v) => PyList::new(py, v),
-            Self::ErrorRotation(v) => PyList::new(py, v),
+            Self::IsOverrideData(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::Influence(v) => TargetValues::F32(v.as_slice()),
+            Self::ErrorLocation(v) => TargetValues::F32(v.as_slice()),
+            Self::ErrorRotation(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsOverrideData(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeConstraintTarget::IsOverrideData: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeConstraintTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Enabled(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeConstraintTarget::Enabled: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeConstraintTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsValid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeConstraintTarget::IsValid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeConstraintTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Influence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeConstraintTarget::Influence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ErrorLocation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeConstraintTarget::ErrorLocation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ErrorRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeConstraintTarget::ErrorRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -113,35 +140,50 @@ impl BpyPropCollectionTarget for SetSomeConstraintTarget {
             Self::Influence(_) => "influence".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Mute(v) => PyList::new(py, v),
-            Self::Enabled(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::Active(v) => PyList::new(py, v),
-            Self::Influence(v) => PyList::new(py, v),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::Influence(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeConstraintTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Enabled(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeConstraintTarget::Enabled: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeConstraintTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeConstraintTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Influence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeConstraintTarget::Influence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

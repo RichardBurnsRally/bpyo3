@@ -74,95 +74,146 @@ impl BpyPropCollectionTarget for GetKeyMapItemTarget {
             Self::IsUserDefined(_) => "is_user_defined".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Id(v) => PyList::new(py, v),
-            Self::Any(v) => PyList::new(py, v),
-            Self::Shift(v) => PyList::new(py, v),
-            Self::Ctrl(v) => PyList::new(py, v),
-            Self::Alt(v) => PyList::new(py, v),
-            Self::Oskey(v) => PyList::new(py, v),
-            Self::Hyper(v) => PyList::new(py, v),
-            Self::ShiftUi(v) => PyList::new(py, v),
-            Self::CtrlUi(v) => PyList::new(py, v),
-            Self::AltUi(v) => PyList::new(py, v),
-            Self::OskeyUi(v) => PyList::new(py, v),
-            Self::HyperUi(v) => PyList::new(py, v),
-            Self::Repeat(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::Active(v) => PyList::new(py, v),
-            Self::IsUserModified(v) => PyList::new(py, v),
-            Self::IsUserDefined(v) => PyList::new(py, v),
+            Self::Id(v) => TargetValues::I64(v.as_slice()),
+            Self::Any(v) => TargetValues::Bool(v.as_slice()),
+            Self::Shift(v) => TargetValues::I64(v.as_slice()),
+            Self::Ctrl(v) => TargetValues::I64(v.as_slice()),
+            Self::Alt(v) => TargetValues::I64(v.as_slice()),
+            Self::Oskey(v) => TargetValues::I64(v.as_slice()),
+            Self::Hyper(v) => TargetValues::I64(v.as_slice()),
+            Self::ShiftUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::CtrlUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::AltUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::OskeyUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::HyperUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::Repeat(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsUserModified(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsUserDefined(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Id(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::Id: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Any(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::Any: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Shift(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::Shift: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Ctrl(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::Ctrl: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Alt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::Alt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Oskey(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::Oskey: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hyper(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::Hyper: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShiftUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::ShiftUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CtrlUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::CtrlUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AltUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::AltUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OskeyUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::OskeyUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HyperUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::HyperUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Repeat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::Repeat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsUserModified(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::IsUserModified: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsUserDefined(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetKeyMapItemTarget::IsUserDefined: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -187,80 +238,122 @@ impl BpyPropCollectionTarget for SetKeyMapItemTarget {
             Self::Active(_) => "active".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Any(v) => PyList::new(py, v),
-            Self::Shift(v) => PyList::new(py, v),
-            Self::Ctrl(v) => PyList::new(py, v),
-            Self::Alt(v) => PyList::new(py, v),
-            Self::Oskey(v) => PyList::new(py, v),
-            Self::Hyper(v) => PyList::new(py, v),
-            Self::ShiftUi(v) => PyList::new(py, v),
-            Self::CtrlUi(v) => PyList::new(py, v),
-            Self::AltUi(v) => PyList::new(py, v),
-            Self::OskeyUi(v) => PyList::new(py, v),
-            Self::HyperUi(v) => PyList::new(py, v),
-            Self::Repeat(v) => PyList::new(py, v),
-            Self::ShowExpanded(v) => PyList::new(py, v),
-            Self::Active(v) => PyList::new(py, v),
+            Self::Any(v) => TargetValues::Bool(v.as_slice()),
+            Self::Shift(v) => TargetValues::I64(v.as_slice()),
+            Self::Ctrl(v) => TargetValues::I64(v.as_slice()),
+            Self::Alt(v) => TargetValues::I64(v.as_slice()),
+            Self::Oskey(v) => TargetValues::I64(v.as_slice()),
+            Self::Hyper(v) => TargetValues::I64(v.as_slice()),
+            Self::ShiftUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::CtrlUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::AltUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::OskeyUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::HyperUi(v) => TargetValues::Bool(v.as_slice()),
+            Self::Repeat(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Any(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::Any: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Shift(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::Shift: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Ctrl(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::Ctrl: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Alt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::Alt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Oskey(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::Oskey: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hyper(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::Hyper: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShiftUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::ShiftUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CtrlUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::CtrlUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AltUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::AltUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::OskeyUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::OskeyUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HyperUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::HyperUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Repeat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::Repeat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowExpanded(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetKeyMapItemTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

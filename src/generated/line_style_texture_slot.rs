@@ -38,30 +38,42 @@ impl BpyPropCollectionTarget for GetLineStyleTextureSlotTarget {
             Self::DiffuseColorFactor(_) => "diffuse_color_factor".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseMapColorDiffuse(v) => PyList::new(py, v),
-            Self::UseMapAlpha(v) => PyList::new(py, v),
-            Self::AlphaFactor(v) => PyList::new(py, v),
-            Self::DiffuseColorFactor(v) => PyList::new(py, v),
+            Self::UseMapColorDiffuse(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapAlpha(v) => TargetValues::Bool(v.as_slice()),
+            Self::AlphaFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::DiffuseColorFactor(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMapColorDiffuse(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLineStyleTextureSlotTarget::UseMapColorDiffuse: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetLineStyleTextureSlotTarget::UseMapAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AlphaFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLineStyleTextureSlotTarget::AlphaFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DiffuseColorFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetLineStyleTextureSlotTarget::DiffuseColorFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -76,30 +88,42 @@ impl BpyPropCollectionTarget for SetLineStyleTextureSlotTarget {
             Self::DiffuseColorFactor(_) => "diffuse_color_factor".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseMapColorDiffuse(v) => PyList::new(py, v),
-            Self::UseMapAlpha(v) => PyList::new(py, v),
-            Self::AlphaFactor(v) => PyList::new(py, v),
-            Self::DiffuseColorFactor(v) => PyList::new(py, v),
+            Self::UseMapColorDiffuse(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMapAlpha(v) => TargetValues::Bool(v.as_slice()),
+            Self::AlphaFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::DiffuseColorFactor(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMapColorDiffuse(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLineStyleTextureSlotTarget::UseMapColorDiffuse: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMapAlpha(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetLineStyleTextureSlotTarget::UseMapAlpha: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AlphaFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLineStyleTextureSlotTarget::AlphaFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DiffuseColorFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetLineStyleTextureSlotTarget::DiffuseColorFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

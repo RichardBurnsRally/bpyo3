@@ -47,46 +47,66 @@ impl BpyPropCollectionTarget for GetSplinePointTarget {
             Self::Radius(_) => "radius".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Select(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::Tilt(v) => PyList::new(py, v),
-            Self::WeightSoftbody(v) => PyList::new(py, v),
-            Self::Radius(v) => PyList::new(py, v),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::Tilt(v) => TargetValues::F32(v.as_slice()),
+            Self::WeightSoftbody(v) => TargetValues::F32(v.as_slice()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplinePointTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplinePointTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplinePointTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplinePointTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Tilt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplinePointTarget::Tilt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WeightSoftbody(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplinePointTarget::WeightSoftbody: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSplinePointTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -104,46 +124,66 @@ impl BpyPropCollectionTarget for SetSplinePointTarget {
             Self::Radius(_) => "radius".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Select(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Co(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Weight(v) => PyList::new(py, v),
-            Self::Tilt(v) => PyList::new(py, v),
-            Self::WeightSoftbody(v) => PyList::new(py, v),
-            Self::Radius(v) => PyList::new(py, v),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Weight(v) => TargetValues::F32(v.as_slice()),
+            Self::Tilt(v) => TargetValues::F32(v.as_slice()),
+            Self::WeightSoftbody(v) => TargetValues::F32(v.as_slice()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplinePointTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplinePointTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Co(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplinePointTarget::Co: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Weight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplinePointTarget::Weight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Tilt(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplinePointTarget::Tilt: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::WeightSoftbody(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplinePointTarget::WeightSoftbody: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSplinePointTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

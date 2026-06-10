@@ -67,85 +67,130 @@ impl BpyPropCollectionTarget for GetScreenTarget {
             Self::UsePlaySpreadsheetEditors(_) => "use_play_spreadsheet_editors".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsAnimationPlaying(v) => PyList::new(py, v),
-            Self::IsScrubbing(v) => PyList::new(py, v),
-            Self::IsTemporary(v) => PyList::new(py, v),
-            Self::ShowFullscreen(v) => PyList::new(py, v),
-            Self::ShowStatusbar(v) => PyList::new(py, v),
-            Self::UsePlayTopLeft3DEditor(v) => PyList::new(py, v),
-            Self::UsePlay3DEditors(v) => PyList::new(py, v),
-            Self::UseFollow(v) => PyList::new(py, v),
-            Self::UsePlayAnimationEditors(v) => PyList::new(py, v),
-            Self::UsePlayPropertiesEditors(v) => PyList::new(py, v),
-            Self::UsePlayImageEditors(v) => PyList::new(py, v),
-            Self::UsePlaySequenceEditors(v) => PyList::new(py, v),
-            Self::UsePlayNodeEditors(v) => PyList::new(py, v),
-            Self::UsePlayClipEditors(v) => PyList::new(py, v),
-            Self::UsePlaySpreadsheetEditors(v) => PyList::new(py, v),
+            Self::IsAnimationPlaying(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsScrubbing(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsTemporary(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowFullscreen(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowStatusbar(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayTopLeft3DEditor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlay3DEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFollow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayAnimationEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayPropertiesEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayImageEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlaySequenceEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayNodeEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayClipEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlaySpreadsheetEditors(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsAnimationPlaying(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::IsAnimationPlaying: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsScrubbing(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::IsScrubbing: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsTemporary(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::IsTemporary: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowFullscreen(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::ShowFullscreen: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowStatusbar(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::ShowStatusbar: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayTopLeft3DEditor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UsePlayTopLeft3DEditor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlay3DEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UsePlay3DEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFollow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UseFollow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayAnimationEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UsePlayAnimationEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayPropertiesEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UsePlayPropertiesEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayImageEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UsePlayImageEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlaySequenceEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UsePlaySequenceEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayNodeEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UsePlayNodeEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayClipEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UsePlayClipEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlaySpreadsheetEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetScreenTarget::UsePlaySpreadsheetEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -167,65 +212,98 @@ impl BpyPropCollectionTarget for SetScreenTarget {
             Self::UsePlaySpreadsheetEditors(_) => "use_play_spreadsheet_editors".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowStatusbar(v) => PyList::new(py, v),
-            Self::UsePlayTopLeft3DEditor(v) => PyList::new(py, v),
-            Self::UsePlay3DEditors(v) => PyList::new(py, v),
-            Self::UseFollow(v) => PyList::new(py, v),
-            Self::UsePlayAnimationEditors(v) => PyList::new(py, v),
-            Self::UsePlayPropertiesEditors(v) => PyList::new(py, v),
-            Self::UsePlayImageEditors(v) => PyList::new(py, v),
-            Self::UsePlaySequenceEditors(v) => PyList::new(py, v),
-            Self::UsePlayNodeEditors(v) => PyList::new(py, v),
-            Self::UsePlayClipEditors(v) => PyList::new(py, v),
-            Self::UsePlaySpreadsheetEditors(v) => PyList::new(py, v),
+            Self::ShowStatusbar(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayTopLeft3DEditor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlay3DEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseFollow(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayAnimationEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayPropertiesEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayImageEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlaySequenceEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayNodeEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlayClipEditors(v) => TargetValues::Bool(v.as_slice()),
+            Self::UsePlaySpreadsheetEditors(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowStatusbar(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::ShowStatusbar: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayTopLeft3DEditor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UsePlayTopLeft3DEditor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlay3DEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UsePlay3DEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseFollow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UseFollow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayAnimationEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UsePlayAnimationEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayPropertiesEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UsePlayPropertiesEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayImageEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UsePlayImageEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlaySequenceEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UsePlaySequenceEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayNodeEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UsePlayNodeEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlayClipEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UsePlayClipEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UsePlaySpreadsheetEditors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetScreenTarget::UsePlaySpreadsheetEditors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

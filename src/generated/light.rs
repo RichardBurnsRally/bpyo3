@@ -67,82 +67,122 @@ impl BpyPropCollectionTarget for GetSomeLightTarget {
             Self::UseNodes(_) => "use_nodes".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseTemperature(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Temperature(v) => PyList::new(py, v),
-            Self::TemperatureColor(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::SpecularFactor(v) => PyList::new(py, v),
-            Self::DiffuseFactor(v) => PyList::new(py, v),
-            Self::TransmissionFactor(v) => PyList::new(py, v),
-            Self::VolumeFactor(v) => PyList::new(py, v),
-            Self::UseCustomDistance(v) => PyList::new(py, v),
-            Self::CutoffDistance(v) => PyList::new(py, v),
-            Self::UseShadow(v) => PyList::new(py, v),
-            Self::Exposure(v) => PyList::new(py, v),
-            Self::Normalize(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
+            Self::UseTemperature(v) => TargetValues::Bool(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Temperature(v) => TargetValues::F32(v.as_slice()),
+            Self::TemperatureColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::SpecularFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::DiffuseFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TransmissionFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::VolumeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::UseCustomDistance(v) => TargetValues::Bool(v.as_slice()),
+            Self::CutoffDistance(v) => TargetValues::F32(v.as_slice()),
+            Self::UseShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::Exposure(v) => TargetValues::F32(v.as_slice()),
+            Self::Normalize(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseTemperature(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::UseTemperature: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Temperature(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::Temperature: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TemperatureColor(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::TemperatureColor: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::SpecularFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::SpecularFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DiffuseFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::DiffuseFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TransmissionFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::TransmissionFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VolumeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::VolumeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::UseCustomDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CutoffDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::CutoffDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::UseShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Exposure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::Exposure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Normalize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::Normalize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSomeLightTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -166,76 +206,114 @@ impl BpyPropCollectionTarget for SetSomeLightTarget {
             Self::UseNodes(_) => "use_nodes".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseTemperature(v) => PyList::new(py, v),
-            Self::Color(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Temperature(v) => PyList::new(py, v),
-            Self::SpecularFactor(v) => PyList::new(py, v),
-            Self::DiffuseFactor(v) => PyList::new(py, v),
-            Self::TransmissionFactor(v) => PyList::new(py, v),
-            Self::VolumeFactor(v) => PyList::new(py, v),
-            Self::UseCustomDistance(v) => PyList::new(py, v),
-            Self::CutoffDistance(v) => PyList::new(py, v),
-            Self::UseShadow(v) => PyList::new(py, v),
-            Self::Exposure(v) => PyList::new(py, v),
-            Self::Normalize(v) => PyList::new(py, v),
-            Self::UseNodes(v) => PyList::new(py, v),
+            Self::UseTemperature(v) => TargetValues::Bool(v.as_slice()),
+            Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Temperature(v) => TargetValues::F32(v.as_slice()),
+            Self::SpecularFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::DiffuseFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::TransmissionFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::VolumeFactor(v) => TargetValues::F32(v.as_slice()),
+            Self::UseCustomDistance(v) => TargetValues::Bool(v.as_slice()),
+            Self::CutoffDistance(v) => TargetValues::F32(v.as_slice()),
+            Self::UseShadow(v) => TargetValues::Bool(v.as_slice()),
+            Self::Exposure(v) => TargetValues::F32(v.as_slice()),
+            Self::Normalize(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseTemperature(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::UseTemperature: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Color(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::Color: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Temperature(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::Temperature: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SpecularFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::SpecularFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DiffuseFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::DiffuseFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::TransmissionFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::TransmissionFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VolumeFactor(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::VolumeFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::UseCustomDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CutoffDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::CutoffDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseShadow(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::UseShadow: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Exposure(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::Exposure: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Normalize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::Normalize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseNodes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSomeLightTarget::UseNodes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

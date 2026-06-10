@@ -97,130 +97,202 @@ impl BpyPropCollectionTarget for GetNlaStripTarget {
             Self::UseSyncLength(_) => "use_sync_length".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameStartRaw(v) => PyList::new(py, v),
-            Self::FrameEndRaw(v) => PyList::new(py, v),
-            Self::FrameStartUi(v) => PyList::new(py, v),
-            Self::FrameEndUi(v) => PyList::new(py, v),
-            Self::BlendIn(v) => PyList::new(py, v),
-            Self::BlendOut(v) => PyList::new(py, v),
-            Self::UseAutoBlend(v) => PyList::new(py, v),
-            Self::ActionSlotHandle(v) => PyList::new(py, v),
-            Self::ActionFrameStart(v) => PyList::new(py, v),
-            Self::ActionFrameEnd(v) => PyList::new(py, v),
-            Self::Repeat(v) => PyList::new(py, v),
-            Self::Scale(v) => PyList::new(py, v),
-            Self::Influence(v) => PyList::new(py, v),
-            Self::StripTime(v) => PyList::new(py, v),
-            Self::UseAnimatedInfluence(v) => PyList::new(py, v),
-            Self::UseAnimatedTime(v) => PyList::new(py, v),
-            Self::UseAnimatedTimeCyclic(v) => PyList::new(py, v),
-            Self::Active(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::UseReverse(v) => PyList::new(py, v),
-            Self::UseSyncLength(v) => PyList::new(py, v),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameStartRaw(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEndRaw(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameStartUi(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEndUi(v) => TargetValues::F32(v.as_slice()),
+            Self::BlendIn(v) => TargetValues::F32(v.as_slice()),
+            Self::BlendOut(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAutoBlend(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActionSlotHandle(v) => TargetValues::I64(v.as_slice()),
+            Self::ActionFrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::ActionFrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::Repeat(v) => TargetValues::F32(v.as_slice()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice()),
+            Self::Influence(v) => TargetValues::F32(v.as_slice()),
+            Self::StripTime(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAnimatedInfluence(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAnimatedTime(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAnimatedTimeCyclic(v) => TargetValues::Bool(v.as_slice()),
+            Self::Active(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseReverse(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSyncLength(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStartRaw(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::FrameStartRaw: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEndRaw(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::FrameEndRaw: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStartUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::FrameStartUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEndUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::FrameEndUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendIn(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::BlendIn: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendOut(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::BlendOut: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutoBlend(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::UseAutoBlend: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActionSlotHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::ActionSlotHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActionFrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::ActionFrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActionFrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::ActionFrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Repeat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::Repeat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Scale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::Scale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Influence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::Influence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::StripTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::StripTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnimatedInfluence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::UseAnimatedInfluence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnimatedTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::UseAnimatedTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnimatedTimeCyclic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::UseAnimatedTimeCyclic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Active(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::Active: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseReverse(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::UseReverse: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSyncLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNlaStripTarget::UseSyncLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -254,125 +326,194 @@ impl BpyPropCollectionTarget for SetNlaStripTarget {
             Self::UseSyncLength(_) => "use_sync_length".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameEnd(v) => PyList::new(py, v),
-            Self::FrameStartRaw(v) => PyList::new(py, v),
-            Self::FrameEndRaw(v) => PyList::new(py, v),
-            Self::FrameStartUi(v) => PyList::new(py, v),
-            Self::FrameEndUi(v) => PyList::new(py, v),
-            Self::BlendIn(v) => PyList::new(py, v),
-            Self::BlendOut(v) => PyList::new(py, v),
-            Self::UseAutoBlend(v) => PyList::new(py, v),
-            Self::ActionSlotHandle(v) => PyList::new(py, v),
-            Self::ActionFrameStart(v) => PyList::new(py, v),
-            Self::ActionFrameEnd(v) => PyList::new(py, v),
-            Self::Repeat(v) => PyList::new(py, v),
-            Self::Scale(v) => PyList::new(py, v),
-            Self::Influence(v) => PyList::new(py, v),
-            Self::StripTime(v) => PyList::new(py, v),
-            Self::UseAnimatedInfluence(v) => PyList::new(py, v),
-            Self::UseAnimatedTime(v) => PyList::new(py, v),
-            Self::UseAnimatedTimeCyclic(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::UseReverse(v) => PyList::new(py, v),
-            Self::UseSyncLength(v) => PyList::new(py, v),
+            Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameStartRaw(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEndRaw(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameStartUi(v) => TargetValues::F32(v.as_slice()),
+            Self::FrameEndUi(v) => TargetValues::F32(v.as_slice()),
+            Self::BlendIn(v) => TargetValues::F32(v.as_slice()),
+            Self::BlendOut(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAutoBlend(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActionSlotHandle(v) => TargetValues::I64(v.as_slice()),
+            Self::ActionFrameStart(v) => TargetValues::F32(v.as_slice()),
+            Self::ActionFrameEnd(v) => TargetValues::F32(v.as_slice()),
+            Self::Repeat(v) => TargetValues::F32(v.as_slice()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice()),
+            Self::Influence(v) => TargetValues::F32(v.as_slice()),
+            Self::StripTime(v) => TargetValues::F32(v.as_slice()),
+            Self::UseAnimatedInfluence(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAnimatedTime(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAnimatedTimeCyclic(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseReverse(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSyncLength(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::FrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStartRaw(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::FrameStartRaw: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEndRaw(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::FrameEndRaw: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStartUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::FrameStartUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameEndUi(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::FrameEndUi: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendIn(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::BlendIn: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BlendOut(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::BlendOut: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAutoBlend(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::UseAutoBlend: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActionSlotHandle(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::ActionSlotHandle: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActionFrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::ActionFrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActionFrameEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::ActionFrameEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Repeat(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::Repeat: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Scale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::Scale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Influence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::Influence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::StripTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::StripTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnimatedInfluence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::UseAnimatedInfluence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnimatedTime(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::UseAnimatedTime: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseAnimatedTimeCyclic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::UseAnimatedTimeCyclic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseReverse(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::UseReverse: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSyncLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNlaStripTarget::UseSyncLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

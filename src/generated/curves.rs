@@ -41,35 +41,50 @@ impl BpyPropCollectionTarget for GetCurvesTarget {
             Self::SurfaceCollisionDistance(_) => "surface_collision_distance".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseMirrorX(v) => PyList::new(py, v),
-            Self::UseMirrorY(v) => PyList::new(py, v),
-            Self::UseMirrorZ(v) => PyList::new(py, v),
-            Self::UseSculptCollision(v) => PyList::new(py, v),
-            Self::SurfaceCollisionDistance(v) => PyList::new(py, v),
+            Self::UseMirrorX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorY(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSculptCollision(v) => TargetValues::Bool(v.as_slice()),
+            Self::SurfaceCollisionDistance(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMirrorX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCurvesTarget::UseMirrorX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCurvesTarget::UseMirrorY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCurvesTarget::UseMirrorZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSculptCollision(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetCurvesTarget::UseSculptCollision: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SurfaceCollisionDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCurvesTarget::SurfaceCollisionDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -85,35 +100,50 @@ impl BpyPropCollectionTarget for SetCurvesTarget {
             Self::SurfaceCollisionDistance(_) => "surface_collision_distance".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseMirrorX(v) => PyList::new(py, v),
-            Self::UseMirrorY(v) => PyList::new(py, v),
-            Self::UseMirrorZ(v) => PyList::new(py, v),
-            Self::UseSculptCollision(v) => PyList::new(py, v),
-            Self::SurfaceCollisionDistance(v) => PyList::new(py, v),
+            Self::UseMirrorX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorY(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSculptCollision(v) => TargetValues::Bool(v.as_slice()),
+            Self::SurfaceCollisionDistance(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMirrorX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCurvesTarget::UseMirrorX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCurvesTarget::UseMirrorY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCurvesTarget::UseMirrorZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSculptCollision(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetCurvesTarget::UseSculptCollision: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SurfaceCollisionDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCurvesTarget::SurfaceCollisionDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

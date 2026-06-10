@@ -41,35 +41,50 @@ impl BpyPropCollectionTarget for GetVolumeTarget {
             Self::VelocityScale(_) => "velocity_scale".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsSequence(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameDuration(v) => PyList::new(py, v),
-            Self::FrameOffset(v) => PyList::new(py, v),
-            Self::VelocityScale(v) => PyList::new(py, v),
+            Self::IsSequence(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::I64(v.as_slice()),
+            Self::VelocityScale(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsSequence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetVolumeTarget::IsSequence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetVolumeTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetVolumeTarget::FrameDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetVolumeTarget::FrameOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VelocityScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetVolumeTarget::VelocityScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -85,35 +100,50 @@ impl BpyPropCollectionTarget for SetVolumeTarget {
             Self::VelocityScale(_) => "velocity_scale".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsSequence(v) => PyList::new(py, v),
-            Self::FrameStart(v) => PyList::new(py, v),
-            Self::FrameDuration(v) => PyList::new(py, v),
-            Self::FrameOffset(v) => PyList::new(py, v),
-            Self::VelocityScale(v) => PyList::new(py, v),
+            Self::IsSequence(v) => TargetValues::Bool(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::I64(v.as_slice()),
+            Self::VelocityScale(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsSequence(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetVolumeTarget::IsSequence: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetVolumeTarget::FrameStart: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetVolumeTarget::FrameDuration: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetVolumeTarget::FrameOffset: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::VelocityScale(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetVolumeTarget::VelocityScale: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

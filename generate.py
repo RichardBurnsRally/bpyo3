@@ -769,7 +769,7 @@ class Trait:
             writer.write(f"        }}")
         writer.write(f"    }}")
 
-        writer.write(f"    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {{")
+        writer.write(f"    fn values(&self) -> TargetValues<'_> {{")
         if len(props) == 0:
             writer.write(f"        panic!(\"should be impossible\")")
         else:
@@ -778,20 +778,18 @@ class Trait:
                 rs_name = snake_case_to_camel_case(prop.pyid)
                 prim_type = prop.prop_type
                 assert isinstance(prim_type, Prim)
-                (x, _y, _z) = prim_type.array_dimensions
-                if x == 0:
-                    writer.write(f"            Self::{rs_name}(v) => PyList::new(py, v),")
-                elif prim_type.rs_name() == "bool":
-                    writer.write(f"            Self::{rs_name}(v) => {{")
-                    writer.write(f"                let v: Vec<{prim_type.rs_name()}> = v.iter().flat_map(|v| *v).collect();")
-                    writer.write(f"                PyList::new(py, v)")
-                    writer.write(f"            }},")
-                else:
-                    writer.write(f"            Self::{rs_name}(v) => PyList::new(py, bytemuck::cast_slice::<_, {prim_type.rs_name()}>(v)),")
+                kind = Trait._target_values_kind(prim_type)
+                (x, y, _z) = prim_type.array_dimensions
+                expr = "v.as_slice()"
+                if x > 0:
+                    expr += ".as_flattened()"
+                if y > 0:
+                    expr += ".as_flattened()"
+                writer.write(f"            Self::{rs_name}(v) => TargetValues::{kind}({expr}),")
             writer.write(f"        }}")
         writer.write(f"    }}")
 
-        writer.write(f"    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {{")
+        writer.write(f"    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {{")
         if len(props) == 0:
             writer.write(f"        panic!(\"should be impossible\")")
         else:
@@ -800,22 +798,28 @@ class Trait:
                 rs_name = snake_case_to_camel_case(prop.pyid)
                 prim_type = prop.prop_type
                 assert isinstance(prim_type, Prim)
-                assert prim_type is not None
+                kind = Trait._target_values_kind(prim_type)
+                (x, y, _z) = prim_type.array_dimensions
                 writer.write(f"            Self::{rs_name}(v) => {{")
-                (x, _y, _z) = prim_type.array_dimensions
-                if x == 0:
-                    writer.write(f"                *v = py.extract()?;")
-                elif prim_type.rs_name() == "bool":
-                    writer.write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
+                writer.write(f"                let OwnedTargetValues::{kind}(raw) = values else {{")
+                writer.write(f"                    return Err(PyValueError::new_err(\"{prefix}{pyid}Target::{rs_name}: wrong value kind\"));")
+                writer.write(f"                }};")
+                if x <= 0:
+                    writer.write(f"                *v = raw;")
+                elif y == 0:
                     writer.write(f"                *v = raw.into_iter().array_chunks::<{x}>().collect();")
                 else:
-                    writer.write(f"                let raw: Vec<{prim_type.rs_name()}> = py.extract()?;")
-                    writer.write(f"                *v = bytemuck::cast_slice(&raw).to_vec();")
+                    writer.write(f"                *v = raw.into_iter().array_chunks::<{y}>().array_chunks::<{x}>().collect();")
                 writer.write(f"                Ok(())")
                 writer.write(f"            }},")
             writer.write(f"        }}")
         writer.write(f"    }}")
         writer.write(f"}}")
+
+    @staticmethod
+    def _target_values_kind(prim_type: Prim) -> str:
+        """TargetValues/OwnedTargetValues variant for a prim type."""
+        return {"f32": "F32", "i64": "I64", "bool": "Bool"}[prim_type.rs_name()]
 
 @dataclass
 class PrimBool:

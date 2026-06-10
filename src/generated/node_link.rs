@@ -36,30 +36,42 @@ impl BpyPropCollectionTarget for GetNodeLinkTarget {
             Self::MultiInputSortId(_) => "multi_input_sort_id".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsValid(v) => PyList::new(py, v),
-            Self::IsMuted(v) => PyList::new(py, v),
-            Self::IsHidden(v) => PyList::new(py, v),
-            Self::MultiInputSortId(v) => PyList::new(py, v),
+            Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsMuted(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsHidden(v) => TargetValues::Bool(v.as_slice()),
+            Self::MultiInputSortId(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsValid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeLinkTarget::IsValid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsMuted(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeLinkTarget::IsMuted: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsHidden(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeLinkTarget::IsHidden: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MultiInputSortId(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetNodeLinkTarget::MultiInputSortId: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -72,20 +84,26 @@ impl BpyPropCollectionTarget for SetNodeLinkTarget {
             Self::IsMuted(_) => "is_muted".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IsValid(v) => PyList::new(py, v),
-            Self::IsMuted(v) => PyList::new(py, v),
+            Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsMuted(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsValid(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeLinkTarget::IsValid: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsMuted(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetNodeLinkTarget::IsMuted: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

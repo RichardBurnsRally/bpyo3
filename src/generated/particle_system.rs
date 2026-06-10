@@ -93,130 +93,202 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
             Self::DtFrac(_) => "dt_frac".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Seed(v) => PyList::new(py, v),
-            Self::ChildSeed(v) => PyList::new(py, v),
-            Self::IsGlobalHair(v) => PyList::new(py, v),
-            Self::UseHairDynamics(v) => PyList::new(py, v),
-            Self::ReactorTargetParticleSystem(v) => PyList::new(py, v),
-            Self::UseKeyedTiming(v) => PyList::new(py, v),
-            Self::ActiveParticleTargetIndex(v) => PyList::new(py, v),
-            Self::InvertVertexGroupDensity(v) => PyList::new(py, v),
-            Self::InvertVertexGroupVelocity(v) => PyList::new(py, v),
-            Self::InvertVertexGroupLength(v) => PyList::new(py, v),
-            Self::InvertVertexGroupClump(v) => PyList::new(py, v),
-            Self::InvertVertexGroupKink(v) => PyList::new(py, v),
-            Self::InvertVertexGroupRoughness1(v) => PyList::new(py, v),
-            Self::InvertVertexGroupRoughness2(v) => PyList::new(py, v),
-            Self::InvertVertexGroupRoughnessEnd(v) => PyList::new(py, v),
-            Self::InvertVertexGroupSize(v) => PyList::new(py, v),
-            Self::InvertVertexGroupTangent(v) => PyList::new(py, v),
-            Self::InvertVertexGroupRotation(v) => PyList::new(py, v),
-            Self::InvertVertexGroupField(v) => PyList::new(py, v),
-            Self::InvertVertexGroupTwist(v) => PyList::new(py, v),
-            Self::HasMultipleCaches(v) => PyList::new(py, v),
-            Self::IsEditable(v) => PyList::new(py, v),
-            Self::IsEdited(v) => PyList::new(py, v),
-            Self::DtFrac(v) => PyList::new(py, v),
+            Self::Seed(v) => TargetValues::I64(v.as_slice()),
+            Self::ChildSeed(v) => TargetValues::I64(v.as_slice()),
+            Self::IsGlobalHair(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseHairDynamics(v) => TargetValues::Bool(v.as_slice()),
+            Self::ReactorTargetParticleSystem(v) => TargetValues::I64(v.as_slice()),
+            Self::UseKeyedTiming(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveParticleTargetIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::InvertVertexGroupDensity(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupVelocity(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupLength(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupClump(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupKink(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupRoughness1(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupRoughness2(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupRoughnessEnd(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupTangent(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupField(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupTwist(v) => TargetValues::Bool(v.as_slice()),
+            Self::HasMultipleCaches(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsEditable(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsEdited(v) => TargetValues::Bool(v.as_slice()),
+            Self::DtFrac(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Seed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::Seed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildSeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::ChildSeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsGlobalHair(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::IsGlobalHair: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseHairDynamics(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::UseHairDynamics: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ReactorTargetParticleSystem(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::ReactorTargetParticleSystem: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseKeyedTiming(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::UseKeyedTiming: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveParticleTargetIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::ActiveParticleTargetIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupDensity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupDensity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupVelocity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupVelocity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupClump(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupClump: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupKink(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupKink: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupRoughness1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupRoughness1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupRoughness2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupRoughness2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupRoughnessEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupRoughnessEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupTangent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupTangent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupField(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupField: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupTwist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::InvertVertexGroupTwist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::HasMultipleCaches(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::HasMultipleCaches: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEditable(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::IsEditable: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEdited(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::IsEdited: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::DtFrac(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetParticleSystemTarget::DtFrac: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -246,105 +318,162 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
             Self::InvertVertexGroupTwist(_) => "invert_vertex_group_twist".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Seed(v) => PyList::new(py, v),
-            Self::ChildSeed(v) => PyList::new(py, v),
-            Self::UseHairDynamics(v) => PyList::new(py, v),
-            Self::ReactorTargetParticleSystem(v) => PyList::new(py, v),
-            Self::UseKeyedTiming(v) => PyList::new(py, v),
-            Self::ActiveParticleTargetIndex(v) => PyList::new(py, v),
-            Self::InvertVertexGroupDensity(v) => PyList::new(py, v),
-            Self::InvertVertexGroupVelocity(v) => PyList::new(py, v),
-            Self::InvertVertexGroupLength(v) => PyList::new(py, v),
-            Self::InvertVertexGroupClump(v) => PyList::new(py, v),
-            Self::InvertVertexGroupKink(v) => PyList::new(py, v),
-            Self::InvertVertexGroupRoughness1(v) => PyList::new(py, v),
-            Self::InvertVertexGroupRoughness2(v) => PyList::new(py, v),
-            Self::InvertVertexGroupRoughnessEnd(v) => PyList::new(py, v),
-            Self::InvertVertexGroupSize(v) => PyList::new(py, v),
-            Self::InvertVertexGroupTangent(v) => PyList::new(py, v),
-            Self::InvertVertexGroupRotation(v) => PyList::new(py, v),
-            Self::InvertVertexGroupField(v) => PyList::new(py, v),
-            Self::InvertVertexGroupTwist(v) => PyList::new(py, v),
+            Self::Seed(v) => TargetValues::I64(v.as_slice()),
+            Self::ChildSeed(v) => TargetValues::I64(v.as_slice()),
+            Self::UseHairDynamics(v) => TargetValues::Bool(v.as_slice()),
+            Self::ReactorTargetParticleSystem(v) => TargetValues::I64(v.as_slice()),
+            Self::UseKeyedTiming(v) => TargetValues::Bool(v.as_slice()),
+            Self::ActiveParticleTargetIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::InvertVertexGroupDensity(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupVelocity(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupLength(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupClump(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupKink(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupRoughness1(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupRoughness2(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupRoughnessEnd(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupTangent(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupField(v) => TargetValues::Bool(v.as_slice()),
+            Self::InvertVertexGroupTwist(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Seed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::Seed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ChildSeed(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::ChildSeed: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseHairDynamics(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::UseHairDynamics: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ReactorTargetParticleSystem(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::ReactorTargetParticleSystem: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseKeyedTiming(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::UseKeyedTiming: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ActiveParticleTargetIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::ActiveParticleTargetIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupDensity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupDensity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupVelocity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupVelocity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupLength(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupLength: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupClump(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupClump: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupKink(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupKink: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupRoughness1(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupRoughness1: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupRoughness2(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupRoughness2: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupRoughnessEnd(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupRoughnessEnd: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupTangent(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupTangent: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupField(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupField: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::InvertVertexGroupTwist(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetParticleSystemTarget::InvertVertexGroupTwist: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

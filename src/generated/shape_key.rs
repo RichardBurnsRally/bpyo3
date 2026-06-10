@@ -43,40 +43,58 @@ impl BpyPropCollectionTarget for GetShapeKeyTarget {
             Self::SliderMax(_) => "slider_max".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Frame(v) => PyList::new(py, v),
-            Self::Value(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::LockShape(v) => PyList::new(py, v),
-            Self::SliderMin(v) => PyList::new(py, v),
-            Self::SliderMax(v) => PyList::new(py, v),
+            Self::Frame(v) => TargetValues::F32(v.as_slice()),
+            Self::Value(v) => TargetValues::F32(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockShape(v) => TargetValues::Bool(v.as_slice()),
+            Self::SliderMin(v) => TargetValues::F32(v.as_slice()),
+            Self::SliderMax(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetShapeKeyTarget::Frame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Value(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetShapeKeyTarget::Value: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetShapeKeyTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetShapeKeyTarget::LockShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SliderMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetShapeKeyTarget::SliderMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SliderMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetShapeKeyTarget::SliderMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -92,35 +110,50 @@ impl BpyPropCollectionTarget for SetShapeKeyTarget {
             Self::SliderMax(_) => "slider_max".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Value(v) => PyList::new(py, v),
-            Self::Mute(v) => PyList::new(py, v),
-            Self::LockShape(v) => PyList::new(py, v),
-            Self::SliderMin(v) => PyList::new(py, v),
-            Self::SliderMax(v) => PyList::new(py, v),
+            Self::Value(v) => TargetValues::F32(v.as_slice()),
+            Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockShape(v) => TargetValues::Bool(v.as_slice()),
+            Self::SliderMin(v) => TargetValues::F32(v.as_slice()),
+            Self::SliderMax(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetShapeKeyTarget::Value: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Mute(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetShapeKeyTarget::Mute: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetShapeKeyTarget::LockShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SliderMin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetShapeKeyTarget::SliderMin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::SliderMax(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetShapeKeyTarget::SliderMax: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

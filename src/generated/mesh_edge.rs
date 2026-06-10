@@ -45,46 +45,66 @@ impl BpyPropCollectionTarget for GetMeshEdgeTarget {
             Self::Index(_) => "index".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::UseSeam(v) => PyList::new(py, v),
-            Self::UseEdgeSharp(v) => PyList::new(py, v),
-            Self::IsLoose(v) => PyList::new(py, v),
-            Self::Index(v) => PyList::new(py, v),
+            Self::Vertices(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSeam(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEdgeSharp(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsLoose(v) => TargetValues::Bool(v.as_slice()),
+            Self::Index(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshEdgeTarget::Vertices: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshEdgeTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshEdgeTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSeam(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshEdgeTarget::UseSeam: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEdgeSharp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshEdgeTarget::UseEdgeSharp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsLoose(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshEdgeTarget::IsLoose: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetMeshEdgeTarget::Index: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -100,36 +120,50 @@ impl BpyPropCollectionTarget for SetMeshEdgeTarget {
             Self::UseEdgeSharp(_) => "use_edge_sharp".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => PyList::new(py, bytemuck::cast_slice::<_, i64>(v)),
-            Self::Select(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::UseSeam(v) => PyList::new(py, v),
-            Self::UseEdgeSharp(v) => PyList::new(py, v),
+            Self::Vertices(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSeam(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseEdgeSharp(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let raw: Vec<i64> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshEdgeTarget::Vertices: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshEdgeTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshEdgeTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSeam(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshEdgeTarget::UseSeam: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseEdgeSharp(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetMeshEdgeTarget::UseEdgeSharp: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

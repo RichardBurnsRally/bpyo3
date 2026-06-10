@@ -69,92 +69,130 @@ impl BpyPropCollectionTarget for GetRegionView3DTarget {
             Self::ViewCameraOffset(_) => "view_camera_offset".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::LockRotation(v) => PyList::new(py, v),
-            Self::ShowSyncView(v) => PyList::new(py, v),
-            Self::UseBoxClip(v) => PyList::new(py, v),
-            Self::PerspectiveMatrix(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::WindowMatrix(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ViewMatrix(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::IsPerspective(v) => PyList::new(py, v),
-            Self::IsOrthographicSideView(v) => PyList::new(py, v),
-            Self::UseClipPlanes(v) => PyList::new(py, v),
-            Self::ClipPlanes(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ViewLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ViewRotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ViewDistance(v) => PyList::new(py, v),
-            Self::ViewCameraZoom(v) => PyList::new(py, v),
-            Self::ViewCameraOffset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::LockRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSyncView(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBoxClip(v) => TargetValues::Bool(v.as_slice()),
+            Self::PerspectiveMatrix(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::WindowMatrix(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::ViewMatrix(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::IsPerspective(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsOrthographicSideView(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseClipPlanes(v) => TargetValues::Bool(v.as_slice()),
+            Self::ClipPlanes(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::ViewLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ViewRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ViewDistance(v) => TargetValues::F32(v.as_slice()),
+            Self::ViewCameraZoom(v) => TargetValues::F32(v.as_slice()),
+            Self::ViewCameraOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::LockRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::LockRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSyncView(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::ShowSyncView: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBoxClip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::UseBoxClip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PerspectiveMatrix(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::PerspectiveMatrix: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::WindowMatrix(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::WindowMatrix: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::ViewMatrix(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::ViewMatrix: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::IsPerspective(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::IsPerspective: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsOrthographicSideView(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::IsOrthographicSideView: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClipPlanes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::UseClipPlanes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClipPlanes(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::ClipPlanes: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<6>().collect();
                 Ok(())
             },
             Self::ViewLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::ViewLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::ViewRotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::ViewRotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::ViewDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::ViewDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ViewCameraZoom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::ViewCameraZoom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ViewCameraOffset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::ViewCameraOffset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }
@@ -178,80 +216,114 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
             Self::ViewCameraOffset(_) => "view_camera_offset".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::LockRotation(v) => PyList::new(py, v),
-            Self::ShowSyncView(v) => PyList::new(py, v),
-            Self::UseBoxClip(v) => PyList::new(py, v),
-            Self::ViewMatrix(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::IsPerspective(v) => PyList::new(py, v),
-            Self::IsOrthographicSideView(v) => PyList::new(py, v),
-            Self::UseClipPlanes(v) => PyList::new(py, v),
-            Self::ClipPlanes(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ViewLocation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ViewRotation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::ViewDistance(v) => PyList::new(py, v),
-            Self::ViewCameraZoom(v) => PyList::new(py, v),
-            Self::ViewCameraOffset(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
+            Self::LockRotation(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowSyncView(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBoxClip(v) => TargetValues::Bool(v.as_slice()),
+            Self::ViewMatrix(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::IsPerspective(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsOrthographicSideView(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseClipPlanes(v) => TargetValues::Bool(v.as_slice()),
+            Self::ClipPlanes(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::ViewLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ViewRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ViewDistance(v) => TargetValues::F32(v.as_slice()),
+            Self::ViewCameraZoom(v) => TargetValues::F32(v.as_slice()),
+            Self::ViewCameraOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::LockRotation(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::LockRotation: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowSyncView(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::ShowSyncView: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseBoxClip(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::UseBoxClip: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ViewMatrix(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::ViewMatrix: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::IsPerspective(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::IsPerspective: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsOrthographicSideView(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::IsOrthographicSideView: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseClipPlanes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::UseClipPlanes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ClipPlanes(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::ClipPlanes: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<6>().collect();
                 Ok(())
             },
             Self::ViewLocation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::ViewLocation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::ViewRotation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::ViewRotation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::ViewDistance(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::ViewDistance: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ViewCameraZoom(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::ViewCameraZoom: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ViewCameraOffset(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::ViewCameraOffset: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<2>().collect();
                 Ok(())
             },
         }

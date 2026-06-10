@@ -44,40 +44,58 @@ impl BpyPropCollectionTarget for GetGreasePencilDashModifierSegmentTarget {
             Self::UseCyclic(_) => "use_cyclic".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Dash(v) => PyList::new(py, v),
-            Self::Gap(v) => PyList::new(py, v),
-            Self::Radius(v) => PyList::new(py, v),
-            Self::Opacity(v) => PyList::new(py, v),
-            Self::MaterialIndex(v) => PyList::new(py, v),
-            Self::UseCyclic(v) => PyList::new(py, v),
+            Self::Dash(v) => TargetValues::I64(v.as_slice()),
+            Self::Gap(v) => TargetValues::I64(v.as_slice()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
+            Self::Opacity(v) => TargetValues::F32(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Dash(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilDashModifierSegmentTarget::Dash: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gap(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilDashModifierSegmentTarget::Gap: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilDashModifierSegmentTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Opacity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilDashModifierSegmentTarget::Opacity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilDashModifierSegmentTarget::MaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCyclic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilDashModifierSegmentTarget::UseCyclic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -94,40 +112,58 @@ impl BpyPropCollectionTarget for SetGreasePencilDashModifierSegmentTarget {
             Self::UseCyclic(_) => "use_cyclic".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Dash(v) => PyList::new(py, v),
-            Self::Gap(v) => PyList::new(py, v),
-            Self::Radius(v) => PyList::new(py, v),
-            Self::Opacity(v) => PyList::new(py, v),
-            Self::MaterialIndex(v) => PyList::new(py, v),
-            Self::UseCyclic(v) => PyList::new(py, v),
+            Self::Dash(v) => TargetValues::I64(v.as_slice()),
+            Self::Gap(v) => TargetValues::I64(v.as_slice()),
+            Self::Radius(v) => TargetValues::F32(v.as_slice()),
+            Self::Opacity(v) => TargetValues::F32(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Dash(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilDashModifierSegmentTarget::Dash: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Gap(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilDashModifierSegmentTarget::Gap: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Radius(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilDashModifierSegmentTarget::Radius: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Opacity(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilDashModifierSegmentTarget::Opacity: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilDashModifierSegmentTarget::MaterialIndex: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCyclic(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilDashModifierSegmentTarget::UseCyclic: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

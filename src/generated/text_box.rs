@@ -38,30 +38,42 @@ impl BpyPropCollectionTarget for GetTextBoxTarget {
             Self::Height(_) => "height".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::X(v) => PyList::new(py, v),
-            Self::Y(v) => PyList::new(py, v),
-            Self::Width(v) => PyList::new(py, v),
-            Self::Height(v) => PyList::new(py, v),
+            Self::X(v) => TargetValues::F32(v.as_slice()),
+            Self::Y(v) => TargetValues::F32(v.as_slice()),
+            Self::Width(v) => TargetValues::F32(v.as_slice()),
+            Self::Height(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::X(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextBoxTarget::X: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Y(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextBoxTarget::Y: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Width(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextBoxTarget::Width: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetTextBoxTarget::Height: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -76,30 +88,42 @@ impl BpyPropCollectionTarget for SetTextBoxTarget {
             Self::Height(_) => "height".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::X(v) => PyList::new(py, v),
-            Self::Y(v) => PyList::new(py, v),
-            Self::Width(v) => PyList::new(py, v),
-            Self::Height(v) => PyList::new(py, v),
+            Self::X(v) => TargetValues::F32(v.as_slice()),
+            Self::Y(v) => TargetValues::F32(v.as_slice()),
+            Self::Width(v) => TargetValues::F32(v.as_slice()),
+            Self::Height(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::X(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextBoxTarget::X: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Y(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextBoxTarget::Y: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Width(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextBoxTarget::Width: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetTextBoxTarget::Height: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -46,45 +46,66 @@ impl BpyPropCollectionTarget for GetArmatureTarget {
             Self::IsEditmode(_) => "is_editmode".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowAxes(v) => PyList::new(py, v),
-            Self::AxesPosition(v) => PyList::new(py, v),
-            Self::ShowNames(v) => PyList::new(py, v),
-            Self::UseMirrorX(v) => PyList::new(py, v),
-            Self::ShowBoneCustomShapes(v) => PyList::new(py, v),
-            Self::ShowBoneColors(v) => PyList::new(py, v),
-            Self::IsEditmode(v) => PyList::new(py, v),
+            Self::ShowAxes(v) => TargetValues::Bool(v.as_slice()),
+            Self::AxesPosition(v) => TargetValues::F32(v.as_slice()),
+            Self::ShowNames(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorX(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowBoneCustomShapes(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowBoneColors(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowAxes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetArmatureTarget::ShowAxes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AxesPosition(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetArmatureTarget::AxesPosition: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowNames(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetArmatureTarget::ShowNames: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetArmatureTarget::UseMirrorX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBoneCustomShapes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetArmatureTarget::ShowBoneCustomShapes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBoneColors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetArmatureTarget::ShowBoneColors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsEditmode(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetArmatureTarget::IsEditmode: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -101,40 +122,58 @@ impl BpyPropCollectionTarget for SetArmatureTarget {
             Self::ShowBoneColors(_) => "show_bone_colors".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ShowAxes(v) => PyList::new(py, v),
-            Self::AxesPosition(v) => PyList::new(py, v),
-            Self::ShowNames(v) => PyList::new(py, v),
-            Self::UseMirrorX(v) => PyList::new(py, v),
-            Self::ShowBoneCustomShapes(v) => PyList::new(py, v),
-            Self::ShowBoneColors(v) => PyList::new(py, v),
+            Self::ShowAxes(v) => TargetValues::Bool(v.as_slice()),
+            Self::AxesPosition(v) => TargetValues::F32(v.as_slice()),
+            Self::ShowNames(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMirrorX(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowBoneCustomShapes(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowBoneColors(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowAxes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetArmatureTarget::ShowAxes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::AxesPosition(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetArmatureTarget::AxesPosition: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowNames(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetArmatureTarget::ShowNames: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMirrorX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetArmatureTarget::UseMirrorX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBoneCustomShapes(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetArmatureTarget::ShowBoneCustomShapes: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::ShowBoneColors(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetArmatureTarget::ShowBoneColors: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

@@ -31,20 +31,26 @@ impl BpyPropCollectionTarget for GetFileBrowserFSMenuEntryTarget {
             Self::UseSave(_) => "use_save".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Icon(v) => PyList::new(py, v),
-            Self::UseSave(v) => PyList::new(py, v),
+            Self::Icon(v) => TargetValues::I64(v.as_slice()),
+            Self::UseSave(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Icon(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetFileBrowserFSMenuEntryTarget::Icon: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseSave(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetFileBrowserFSMenuEntryTarget::UseSave: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -56,15 +62,18 @@ impl BpyPropCollectionTarget for SetFileBrowserFSMenuEntryTarget {
             Self::Icon(_) => "icon".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Icon(v) => PyList::new(py, v),
+            Self::Icon(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Icon(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetFileBrowserFSMenuEntryTarget::Icon: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

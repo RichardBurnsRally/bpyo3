@@ -35,25 +35,34 @@ impl BpyPropCollectionTarget for GetFModifierEnvelopeControlPointTarget {
             Self::Frame(_) => "frame".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Min(v) => PyList::new(py, v),
-            Self::Max(v) => PyList::new(py, v),
-            Self::Frame(v) => PyList::new(py, v),
+            Self::Min(v) => TargetValues::F32(v.as_slice()),
+            Self::Max(v) => TargetValues::F32(v.as_slice()),
+            Self::Frame(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Min(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierEnvelopeControlPointTarget::Min: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Max(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierEnvelopeControlPointTarget::Max: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Frame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetFModifierEnvelopeControlPointTarget::Frame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -67,25 +76,34 @@ impl BpyPropCollectionTarget for SetFModifierEnvelopeControlPointTarget {
             Self::Frame(_) => "frame".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Min(v) => PyList::new(py, v),
-            Self::Max(v) => PyList::new(py, v),
-            Self::Frame(v) => PyList::new(py, v),
+            Self::Min(v) => TargetValues::F32(v.as_slice()),
+            Self::Max(v) => TargetValues::F32(v.as_slice()),
+            Self::Frame(v) => TargetValues::F32(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Min(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierEnvelopeControlPointTarget::Min: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Max(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierEnvelopeControlPointTarget::Max: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Frame(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetFModifierEnvelopeControlPointTarget::Frame: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

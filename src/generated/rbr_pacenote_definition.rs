@@ -35,25 +35,34 @@ impl BpyPropCollectionTarget for GetRBRPacenoteDefinitionTarget {
             Self::PacenoteId(_) => "pacenote_id".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, v),
-            Self::Flags(v) => PyList::new(py, v),
-            Self::PacenoteId(v) => PyList::new(py, v),
+            Self::Location(v) => TargetValues::F32(v.as_slice()),
+            Self::Flags(v) => TargetValues::I64(v.as_slice()),
+            Self::PacenoteId(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRBRPacenoteDefinitionTarget::Location: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Flags(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetRBRPacenoteDefinitionTarget::Flags: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PacenoteId(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetRBRPacenoteDefinitionTarget::PacenoteId: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -67,25 +76,34 @@ impl BpyPropCollectionTarget for SetRBRPacenoteDefinitionTarget {
             Self::PacenoteId(_) => "pacenote_id".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, v),
-            Self::Flags(v) => PyList::new(py, v),
-            Self::PacenoteId(v) => PyList::new(py, v),
+            Self::Location(v) => TargetValues::F32(v.as_slice()),
+            Self::Flags(v) => TargetValues::I64(v.as_slice()),
+            Self::PacenoteId(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetRBRPacenoteDefinitionTarget::Location: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Flags(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetRBRPacenoteDefinitionTarget::Flags: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::PacenoteId(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("SetRBRPacenoteDefinitionTarget::PacenoteId: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

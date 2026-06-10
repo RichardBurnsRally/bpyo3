@@ -34,25 +34,34 @@ impl BpyPropCollectionTarget for GetSoundTarget {
             Self::Samplerate(_) => "samplerate".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseMemoryCache(v) => PyList::new(py, v),
-            Self::UseMono(v) => PyList::new(py, v),
-            Self::Samplerate(v) => PyList::new(py, v),
+            Self::UseMemoryCache(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMono(v) => TargetValues::Bool(v.as_slice()),
+            Self::Samplerate(v) => TargetValues::I64(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMemoryCache(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSoundTarget::UseMemoryCache: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMono(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSoundTarget::UseMono: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Samplerate(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::I64(raw) = values else {
+                    return Err(PyValueError::new_err("GetSoundTarget::Samplerate: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -65,20 +74,26 @@ impl BpyPropCollectionTarget for SetSoundTarget {
             Self::UseMono(_) => "use_mono".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UseMemoryCache(v) => PyList::new(py, v),
-            Self::UseMono(v) => PyList::new(py, v),
+            Self::UseMemoryCache(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMono(v) => TargetValues::Bool(v.as_slice()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMemoryCache(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSoundTarget::UseMemoryCache: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseMono(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSoundTarget::UseMono: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }

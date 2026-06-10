@@ -189,316 +189,457 @@ impl BpyPropCollectionTarget for GetPoseBoneTarget {
             Self::LockScale(_) => "lock_scale".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Scale(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationQuaternion(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationAxisAngle(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationEuler(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BboneRollin(v) => PyList::new(py, v),
-            Self::BboneRollout(v) => PyList::new(py, v),
-            Self::BboneCurveinx(v) => PyList::new(py, v),
-            Self::BboneCurveinz(v) => PyList::new(py, v),
-            Self::BboneCurveoutx(v) => PyList::new(py, v),
-            Self::BboneCurveoutz(v) => PyList::new(py, v),
-            Self::BboneEasein(v) => PyList::new(py, v),
-            Self::BboneEaseout(v) => PyList::new(py, v),
-            Self::BboneScalein(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BboneScaleout(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixChannel(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixBasis(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Matrix(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Head(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Tail(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Length(v) => PyList::new(py, v),
-            Self::IsInIkChain(v) => PyList::new(py, v),
-            Self::LockIkX(v) => PyList::new(py, v),
-            Self::LockIkY(v) => PyList::new(py, v),
-            Self::LockIkZ(v) => PyList::new(py, v),
-            Self::UseIkLimitX(v) => PyList::new(py, v),
-            Self::UseIkLimitY(v) => PyList::new(py, v),
-            Self::UseIkLimitZ(v) => PyList::new(py, v),
-            Self::UseIkRotationControl(v) => PyList::new(py, v),
-            Self::UseIkLinearControl(v) => PyList::new(py, v),
-            Self::IkMinX(v) => PyList::new(py, v),
-            Self::IkMaxX(v) => PyList::new(py, v),
-            Self::IkMinY(v) => PyList::new(py, v),
-            Self::IkMaxY(v) => PyList::new(py, v),
-            Self::IkMinZ(v) => PyList::new(py, v),
-            Self::IkMaxZ(v) => PyList::new(py, v),
-            Self::IkStiffnessX(v) => PyList::new(py, v),
-            Self::IkStiffnessY(v) => PyList::new(py, v),
-            Self::IkStiffnessZ(v) => PyList::new(py, v),
-            Self::IkStretch(v) => PyList::new(py, v),
-            Self::IkRotationWeight(v) => PyList::new(py, v),
-            Self::IkLinearWeight(v) => PyList::new(py, v),
-            Self::CustomShapeScaleXyz(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CustomShapeTranslation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CustomShapeRotationEuler(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseTransformAtCustomShape(v) => PyList::new(py, v),
-            Self::UseTransformAroundCustomShape(v) => PyList::new(py, v),
-            Self::UseCustomShapeBoneSize(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::CustomShapeWireWidth(v) => PyList::new(py, v),
-            Self::LockLocation(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LockRotation(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LockRotationW(v) => PyList::new(py, v),
-            Self::LockRotations4D(v) => PyList::new(py, v),
-            Self::LockScale(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationAxisAngle(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationEuler(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BboneRollin(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneRollout(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneCurveinx(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneCurveinz(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneCurveoutx(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneCurveoutz(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneEasein(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneEaseout(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneScalein(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BboneScaleout(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::MatrixChannel(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::MatrixBasis(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::Matrix(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::Head(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Tail(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Length(v) => TargetValues::F32(v.as_slice()),
+            Self::IsInIkChain(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockIkX(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockIkY(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockIkZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkLimitX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkLimitY(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkLimitZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkRotationControl(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkLinearControl(v) => TargetValues::Bool(v.as_slice()),
+            Self::IkMinX(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMaxX(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMinY(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMaxY(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMinZ(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMaxZ(v) => TargetValues::F32(v.as_slice()),
+            Self::IkStiffnessX(v) => TargetValues::F32(v.as_slice()),
+            Self::IkStiffnessY(v) => TargetValues::F32(v.as_slice()),
+            Self::IkStiffnessZ(v) => TargetValues::F32(v.as_slice()),
+            Self::IkStretch(v) => TargetValues::F32(v.as_slice()),
+            Self::IkRotationWeight(v) => TargetValues::F32(v.as_slice()),
+            Self::IkLinearWeight(v) => TargetValues::F32(v.as_slice()),
+            Self::CustomShapeScaleXyz(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CustomShapeTranslation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CustomShapeRotationEuler(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseTransformAtCustomShape(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseTransformAroundCustomShape(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomShapeBoneSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::CustomShapeWireWidth(v) => TargetValues::F32(v.as_slice()),
+            Self::LockLocation(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LockRotation(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LockRotationW(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockRotations4D(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockScale(v) => TargetValues::Bool(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Scale(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::Scale: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::RotationQuaternion(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::RotationQuaternion: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::RotationAxisAngle(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::RotationAxisAngle: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::RotationEuler(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::RotationEuler: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::BboneRollin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneRollin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneRollout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneRollout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneCurveinx(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneCurveinx: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneCurveinz(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneCurveinz: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneCurveoutx(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneCurveoutx: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneCurveoutz(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneCurveoutz: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneEasein(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneEasein: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneEaseout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneEaseout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneScalein(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneScalein: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::BboneScaleout(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::BboneScaleout: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::MatrixChannel(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::MatrixChannel: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::MatrixBasis(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::MatrixBasis: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Matrix(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::Matrix: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Head(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::Head: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Tail(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::Tail: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Length(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::Length: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IsInIkChain(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IsInIkChain: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockIkX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::LockIkX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockIkY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::LockIkY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockIkZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::LockIkZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkLimitX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::UseIkLimitX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkLimitY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::UseIkLimitY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkLimitZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::UseIkLimitZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkRotationControl(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::UseIkRotationControl: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkLinearControl(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::UseIkLinearControl: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMinX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkMinX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMaxX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkMaxX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMinY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkMinY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMaxY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkMaxY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMinZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkMinZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMaxZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkMaxZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkStiffnessX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkStiffnessX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkStiffnessY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkStiffnessY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkStiffnessZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkStiffnessZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkStretch(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkStretch: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkRotationWeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkRotationWeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkLinearWeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::IkLinearWeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CustomShapeScaleXyz(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::CustomShapeScaleXyz: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::CustomShapeTranslation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::CustomShapeTranslation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::CustomShapeRotationEuler(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::CustomShapeRotationEuler: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseTransformAtCustomShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::UseTransformAtCustomShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTransformAroundCustomShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::UseTransformAroundCustomShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomShapeBoneSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::UseCustomShapeBoneSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CustomShapeWireWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::CustomShapeWireWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockLocation(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::LockLocation: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockRotation(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::LockRotation: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockRotationW(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::LockRotationW: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockRotations4D(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::LockRotations4D: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockScale(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetPoseBoneTarget::LockScale: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
@@ -561,288 +702,417 @@ impl BpyPropCollectionTarget for SetPoseBoneTarget {
             Self::LockScale(_) => "lock_scale".into(),
         }
     }
-    fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+    fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Location(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Scale(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationQuaternion(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationAxisAngle(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::RotationEuler(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BboneRollin(v) => PyList::new(py, v),
-            Self::BboneRollout(v) => PyList::new(py, v),
-            Self::BboneCurveinx(v) => PyList::new(py, v),
-            Self::BboneCurveinz(v) => PyList::new(py, v),
-            Self::BboneCurveoutx(v) => PyList::new(py, v),
-            Self::BboneCurveoutz(v) => PyList::new(py, v),
-            Self::BboneEasein(v) => PyList::new(py, v),
-            Self::BboneEaseout(v) => PyList::new(py, v),
-            Self::BboneScalein(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::BboneScaleout(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::MatrixBasis(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::Matrix(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::LockIkX(v) => PyList::new(py, v),
-            Self::LockIkY(v) => PyList::new(py, v),
-            Self::LockIkZ(v) => PyList::new(py, v),
-            Self::UseIkLimitX(v) => PyList::new(py, v),
-            Self::UseIkLimitY(v) => PyList::new(py, v),
-            Self::UseIkLimitZ(v) => PyList::new(py, v),
-            Self::UseIkRotationControl(v) => PyList::new(py, v),
-            Self::UseIkLinearControl(v) => PyList::new(py, v),
-            Self::IkMinX(v) => PyList::new(py, v),
-            Self::IkMaxX(v) => PyList::new(py, v),
-            Self::IkMinY(v) => PyList::new(py, v),
-            Self::IkMaxY(v) => PyList::new(py, v),
-            Self::IkMinZ(v) => PyList::new(py, v),
-            Self::IkMaxZ(v) => PyList::new(py, v),
-            Self::IkStiffnessX(v) => PyList::new(py, v),
-            Self::IkStiffnessY(v) => PyList::new(py, v),
-            Self::IkStiffnessZ(v) => PyList::new(py, v),
-            Self::IkStretch(v) => PyList::new(py, v),
-            Self::IkRotationWeight(v) => PyList::new(py, v),
-            Self::IkLinearWeight(v) => PyList::new(py, v),
-            Self::CustomShapeScaleXyz(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CustomShapeTranslation(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::CustomShapeRotationEuler(v) => PyList::new(py, bytemuck::cast_slice::<_, f32>(v)),
-            Self::UseTransformAtCustomShape(v) => PyList::new(py, v),
-            Self::UseTransformAroundCustomShape(v) => PyList::new(py, v),
-            Self::UseCustomShapeBoneSize(v) => PyList::new(py, v),
-            Self::Hide(v) => PyList::new(py, v),
-            Self::Select(v) => PyList::new(py, v),
-            Self::CustomShapeWireWidth(v) => PyList::new(py, v),
-            Self::LockLocation(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LockRotation(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
-            Self::LockRotationW(v) => PyList::new(py, v),
-            Self::LockRotations4D(v) => PyList::new(py, v),
-            Self::LockScale(v) => {
-                let v: Vec<bool> = v.iter().flat_map(|v| *v).collect();
-                PyList::new(py, v)
-            },
+            Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationAxisAngle(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::RotationEuler(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BboneRollin(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneRollout(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneCurveinx(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneCurveinz(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneCurveoutx(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneCurveoutz(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneEasein(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneEaseout(v) => TargetValues::F32(v.as_slice()),
+            Self::BboneScalein(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::BboneScaleout(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::MatrixBasis(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::Matrix(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+            Self::LockIkX(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockIkY(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockIkZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkLimitX(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkLimitY(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkLimitZ(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkRotationControl(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseIkLinearControl(v) => TargetValues::Bool(v.as_slice()),
+            Self::IkMinX(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMaxX(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMinY(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMaxY(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMinZ(v) => TargetValues::F32(v.as_slice()),
+            Self::IkMaxZ(v) => TargetValues::F32(v.as_slice()),
+            Self::IkStiffnessX(v) => TargetValues::F32(v.as_slice()),
+            Self::IkStiffnessY(v) => TargetValues::F32(v.as_slice()),
+            Self::IkStiffnessZ(v) => TargetValues::F32(v.as_slice()),
+            Self::IkStretch(v) => TargetValues::F32(v.as_slice()),
+            Self::IkRotationWeight(v) => TargetValues::F32(v.as_slice()),
+            Self::IkLinearWeight(v) => TargetValues::F32(v.as_slice()),
+            Self::CustomShapeScaleXyz(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CustomShapeTranslation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::CustomShapeRotationEuler(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseTransformAtCustomShape(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseTransformAroundCustomShape(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseCustomShapeBoneSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::CustomShapeWireWidth(v) => TargetValues::F32(v.as_slice()),
+            Self::LockLocation(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LockRotation(v) => TargetValues::Bool(v.as_slice().as_flattened()),
+            Self::LockRotationW(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockRotations4D(v) => TargetValues::Bool(v.as_slice()),
+            Self::LockScale(v) => TargetValues::Bool(v.as_slice().as_flattened()),
         }
     }
-    fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::Location: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::Scale(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::Scale: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::RotationQuaternion(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::RotationQuaternion: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::RotationAxisAngle(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::RotationAxisAngle: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::RotationEuler(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::RotationEuler: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::BboneRollin(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneRollin: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneRollout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneRollout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneCurveinx(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneCurveinx: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneCurveinz(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneCurveinz: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneCurveoutx(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneCurveoutx: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneCurveoutz(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneCurveoutz: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneEasein(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneEasein: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneEaseout(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneEaseout: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::BboneScalein(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneScalein: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::BboneScaleout(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::BboneScaleout: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::MatrixBasis(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::MatrixBasis: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::Matrix(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::Matrix: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
                 Ok(())
             },
             Self::LockIkX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::LockIkX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockIkY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::LockIkY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockIkZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::LockIkZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkLimitX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::UseIkLimitX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkLimitY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::UseIkLimitY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkLimitZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::UseIkLimitZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkRotationControl(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::UseIkRotationControl: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseIkLinearControl(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::UseIkLinearControl: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMinX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkMinX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMaxX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkMaxX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMinY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkMinY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMaxY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkMaxY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMinZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkMinZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkMaxZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkMaxZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkStiffnessX(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkStiffnessX: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkStiffnessY(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkStiffnessY: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkStiffnessZ(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkStiffnessZ: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkStretch(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkStretch: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkRotationWeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkRotationWeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::IkLinearWeight(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::IkLinearWeight: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CustomShapeScaleXyz(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::CustomShapeScaleXyz: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::CustomShapeTranslation(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::CustomShapeTranslation: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::CustomShapeRotationEuler(v) => {
-                let raw: Vec<f32> = py.extract()?;
-                *v = bytemuck::cast_slice(&raw).to_vec();
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::CustomShapeRotationEuler: wrong value kind"));
+                };
+                *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::UseTransformAtCustomShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::UseTransformAtCustomShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseTransformAroundCustomShape(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::UseTransformAroundCustomShape: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseCustomShapeBoneSize(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::UseCustomShapeBoneSize: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Hide(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::Select(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::Select: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::CustomShapeWireWidth(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::CustomShapeWireWidth: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockLocation(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::LockLocation: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockRotation(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::LockRotation: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
             Self::LockRotationW(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::LockRotationW: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockRotations4D(v) => {
-                *v = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::LockRotations4D: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::LockScale(v) => {
-                let raw: Vec<bool> = py.extract()?;
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetPoseBoneTarget::LockScale: wrong value kind"));
+                };
                 *v = raw.into_iter().array_chunks::<3>().collect();
                 Ok(())
             },
