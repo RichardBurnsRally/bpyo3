@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ProportionalFalloffItems {
             "LINEAR" => Ok(Self::Linear),
             "CONSTANT" => Ok(Self::Constant),
             "RANDOM" => Ok(Self::Random),
-            _ => Err(PyValueError::new_err("invalid ProportionalFalloffItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ProportionalFalloffItems: '{}'", &*str))),
         }
     }
 }

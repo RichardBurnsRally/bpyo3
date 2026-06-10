@@ -251,6 +251,11 @@ impl Clone for LightPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LightPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Light<'py> {
+        Light(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Light<'py> {
     const PYTHON_TYPE: &'static str = "Light";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -387,6 +392,9 @@ pub trait IsLight<'py>: IsID<'py> {
     }
     fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_use_nodes(&self) -> PyResult<bool> {
@@ -398,10 +406,16 @@ pub trait IsLight<'py>: IsID<'py> {
     }
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_cycles(&self) -> PyResult<CyclesLightSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn area(
@@ -438,23 +452,38 @@ pub enum SomeLight<'py> {
 }
 impl<'py> IsID<'py> for SomeLight<'py> {}
 impl<'py> IsLight<'py> for SomeLight<'py> {}
+impl<'py> SomeLight<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("AreaLight", |b| Self::AreaLight(AreaLight::unchecked_from_bound(b))),
+            ("PointLight", |b| Self::PointLight(PointLight::unchecked_from_bound(b))),
+            ("SpotLight", |b| Self::SpotLight(SpotLight::unchecked_from_bound(b))),
+            ("SunLight", |b| Self::SunLight(SunLight::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeLight: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeLight<'py> {
     const PYTHON_TYPE: &'static str = "Light";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == AreaLight::PYTHON_TYPE {
-            return Self::AreaLight(AreaLight::unchecked_from_bound(raw));
-        }
-        if typ == PointLight::PYTHON_TYPE {
-            return Self::PointLight(PointLight::unchecked_from_bound(raw));
-        }
-        if typ == SpotLight::PYTHON_TYPE {
-            return Self::SpotLight(SpotLight::unchecked_from_bound(raw));
-        }
-        if typ == SunLight::PYTHON_TYPE {
-            return Self::SunLight(SunLight::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -481,13 +510,6 @@ impl<'py> IntoPyObject<'py> for SomeLight<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeLight<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "AreaLight" => Ok(Self::AreaLight(ob.extract()?)),
-            "PointLight" => Ok(Self::PointLight(ob.extract()?)),
-            "SpotLight" => Ok(Self::SpotLight(ob.extract()?)),
-            "SunLight" => Ok(Self::SunLight(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid Light")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

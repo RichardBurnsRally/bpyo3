@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsVectorField {
             "FLUID_VELOCITY" => Ok(Self::FluidVelocity),
             "GUIDE_VELOCITY" => Ok(Self::GuideVelocity),
             "FORCE" => Ok(Self::Force),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsVectorField")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsVectorField: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsPlaneDepth {
             "SURFACE" => Ok(Self::Surface),
             "CURSOR_PLANE" => Ok(Self::CursorPlane),
             "CURSOR_VIEW" => Ok(Self::CursorView),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsPlaneDepth")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsPlaneDepth: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilSimplifyModifierMode {
             "ADAPTIVE" => Ok(Self::Adaptive),
             "SAMPLE" => Ok(Self::Sample),
             "MERGE" => Ok(Self::Merge),
-            _ => Err(PyValueError::new_err("invalid GreasePencilSimplifyModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilSimplifyModifierMode: '{}'", &*str))),
         }
     }
 }

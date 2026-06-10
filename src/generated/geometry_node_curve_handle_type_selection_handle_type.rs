@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurveHandleTypeSelectionHand
             "AUTO" => Ok(Self::Auto),
             "VECTOR" => Ok(Self::Vector),
             "ALIGN" => Ok(Self::Align),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeCurveHandleTypeSelectionHandleType")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurveHandleTypeSelectionHandleType: '{}'", &*str))),
         }
     }
 }

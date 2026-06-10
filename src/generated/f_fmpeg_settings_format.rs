@@ -57,7 +57,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsFormat {
             "MPEG2" => Ok(Self::Mpeg2),
             "OGG" => Ok(Self::Ogg),
             "QUICKTIME" => Ok(Self::Quicktime),
-            _ => Err(PyValueError::new_err("invalid FFmpegSettingsFormat")),
+            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsFormat: '{}'", &*str))),
         }
     }
 }

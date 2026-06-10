@@ -22,6 +22,11 @@ impl Clone for SurfaceModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SurfaceModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SurfaceModifier<'py> {
+        SurfaceModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SurfaceModifier<'py> {
     const PYTHON_TYPE: &'static str = "SurfaceModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

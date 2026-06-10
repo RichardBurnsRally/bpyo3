@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightMixModifierMixMode {
             "AVG" => Ok(Self::Avg),
             "MIN" => Ok(Self::Min),
             "MAX" => Ok(Self::Max),
-            _ => Err(PyValueError::new_err("invalid VertexWeightMixModifierMixMode")),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightMixModifierMixMode: '{}'", &*str))),
         }
     }
 }

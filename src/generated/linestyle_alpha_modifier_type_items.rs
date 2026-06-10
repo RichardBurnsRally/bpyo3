@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LinestyleAlphaModifierTypeItems {
             "MATERIAL" => Ok(Self::Material),
             "NOISE" => Ok(Self::Noise),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err("invalid LinestyleAlphaModifierTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid LinestyleAlphaModifierTypeItems: '{}'", &*str))),
         }
     }
 }

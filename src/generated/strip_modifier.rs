@@ -115,6 +115,11 @@ impl Clone for StripModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StripModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> StripModifier<'py> {
+        StripModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for StripModifier<'py> {
     const PYTHON_TYPE: &'static str = "StripModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -236,38 +241,43 @@ pub enum SomeStripModifier<'py> {
     WhiteBalanceModifier(WhiteBalanceModifier<'py>),
 }
 impl<'py> IsStripModifier<'py> for SomeStripModifier<'py> {}
+impl<'py> SomeStripModifier<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("BrightContrastModifier", |b| Self::BrightContrastModifier(BrightContrastModifier::unchecked_from_bound(b))),
+            ("ColorBalanceModifier", |b| Self::ColorBalanceModifier(ColorBalanceModifier::unchecked_from_bound(b))),
+            ("CurvesModifier", |b| Self::CurvesModifier(CurvesModifier::unchecked_from_bound(b))),
+            ("HueCorrectModifier", |b| Self::HueCorrectModifier(HueCorrectModifier::unchecked_from_bound(b))),
+            ("MaskStripModifier", |b| Self::MaskStripModifier(MaskStripModifier::unchecked_from_bound(b))),
+            ("SequencerCompositorModifierData", |b| Self::SequencerCompositorModifierData(SequencerCompositorModifierData::unchecked_from_bound(b))),
+            ("SequencerTonemapModifierData", |b| Self::SequencerTonemapModifierData(SequencerTonemapModifierData::unchecked_from_bound(b))),
+            ("SoundEqualizerModifier", |b| Self::SoundEqualizerModifier(SoundEqualizerModifier::unchecked_from_bound(b))),
+            ("WhiteBalanceModifier", |b| Self::WhiteBalanceModifier(WhiteBalanceModifier::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeStripModifier: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeStripModifier<'py> {
     const PYTHON_TYPE: &'static str = "StripModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == BrightContrastModifier::PYTHON_TYPE {
-            return Self::BrightContrastModifier(BrightContrastModifier::unchecked_from_bound(raw));
-        }
-        if typ == ColorBalanceModifier::PYTHON_TYPE {
-            return Self::ColorBalanceModifier(ColorBalanceModifier::unchecked_from_bound(raw));
-        }
-        if typ == CurvesModifier::PYTHON_TYPE {
-            return Self::CurvesModifier(CurvesModifier::unchecked_from_bound(raw));
-        }
-        if typ == HueCorrectModifier::PYTHON_TYPE {
-            return Self::HueCorrectModifier(HueCorrectModifier::unchecked_from_bound(raw));
-        }
-        if typ == MaskStripModifier::PYTHON_TYPE {
-            return Self::MaskStripModifier(MaskStripModifier::unchecked_from_bound(raw));
-        }
-        if typ == SequencerCompositorModifierData::PYTHON_TYPE {
-            return Self::SequencerCompositorModifierData(SequencerCompositorModifierData::unchecked_from_bound(raw));
-        }
-        if typ == SequencerTonemapModifierData::PYTHON_TYPE {
-            return Self::SequencerTonemapModifierData(SequencerTonemapModifierData::unchecked_from_bound(raw));
-        }
-        if typ == SoundEqualizerModifier::PYTHON_TYPE {
-            return Self::SoundEqualizerModifier(SoundEqualizerModifier::unchecked_from_bound(raw));
-        }
-        if typ == WhiteBalanceModifier::PYTHON_TYPE {
-            return Self::WhiteBalanceModifier(WhiteBalanceModifier::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -304,18 +314,6 @@ impl<'py> IntoPyObject<'py> for SomeStripModifier<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeStripModifier<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "BrightContrastModifier" => Ok(Self::BrightContrastModifier(ob.extract()?)),
-            "ColorBalanceModifier" => Ok(Self::ColorBalanceModifier(ob.extract()?)),
-            "CurvesModifier" => Ok(Self::CurvesModifier(ob.extract()?)),
-            "HueCorrectModifier" => Ok(Self::HueCorrectModifier(ob.extract()?)),
-            "MaskStripModifier" => Ok(Self::MaskStripModifier(ob.extract()?)),
-            "SequencerCompositorModifierData" => Ok(Self::SequencerCompositorModifierData(ob.extract()?)),
-            "SequencerTonemapModifierData" => Ok(Self::SequencerTonemapModifierData(ob.extract()?)),
-            "SoundEqualizerModifier" => Ok(Self::SoundEqualizerModifier(ob.extract()?)),
-            "WhiteBalanceModifier" => Ok(Self::WhiteBalanceModifier(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid StripModifier")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

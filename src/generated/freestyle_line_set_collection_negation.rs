@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineSetCollectionNegation {
         match &*str {
             "INCLUSIVE" => Ok(Self::Inclusive),
             "EXCLUSIVE" => Ok(Self::Exclusive),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineSetCollectionNegation")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetCollectionNegation: '{}'", &*str))),
         }
     }
 }

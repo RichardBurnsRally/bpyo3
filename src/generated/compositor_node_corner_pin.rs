@@ -22,6 +22,11 @@ impl Clone for CompositorNodeCornerPinPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeCornerPinPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeCornerPin<'py> {
+        CompositorNodeCornerPin(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeCornerPin<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeCornerPin";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

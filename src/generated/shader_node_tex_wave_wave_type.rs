@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexWaveWaveType {
         match &*str {
             "BANDS" => Ok(Self::Bands),
             "RINGS" => Ok(Self::Rings),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexWaveWaveType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexWaveWaveType: '{}'", &*str))),
         }
     }
 }

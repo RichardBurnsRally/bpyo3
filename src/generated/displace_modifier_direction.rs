@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DisplaceModifierDirection {
             "NORMAL" => Ok(Self::Normal),
             "CUSTOM_NORMAL" => Ok(Self::CustomNormal),
             "RGB_TO_XYZ" => Ok(Self::RgbToXyz),
-            _ => Err(PyValueError::new_err("invalid DisplaceModifierDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid DisplaceModifierDirection: '{}'", &*str))),
         }
     }
 }

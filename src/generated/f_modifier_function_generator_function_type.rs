@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FModifierFunctionGeneratorFunctionType {
             "SQRT" => Ok(Self::Sqrt),
             "LN" => Ok(Self::Ln),
             "SINC" => Ok(Self::Sinc),
-            _ => Err(PyValueError::new_err("invalid FModifierFunctionGeneratorFunctionType")),
+            _ => Err(PyValueError::new_err(format!("invalid FModifierFunctionGeneratorFunctionType: '{}'", &*str))),
         }
     }
 }

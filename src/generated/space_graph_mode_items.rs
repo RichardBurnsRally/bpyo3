@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceGraphModeItems {
         match &*str {
             "FCURVES" => Ok(Self::Fcurves),
             "DRIVERS" => Ok(Self::Drivers),
-            _ => Err(PyValueError::new_err("invalid SpaceGraphModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceGraphModeItems: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BatchRenameActionSetMethod {
             "NEW" => Ok(Self::New),
             "PREFIX" => Ok(Self::Prefix),
             "SUFFIX" => Ok(Self::Suffix),
-            _ => Err(PyValueError::new_err("invalid BatchRenameActionSetMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid BatchRenameActionSetMethod: '{}'", &*str))),
         }
     }
 }

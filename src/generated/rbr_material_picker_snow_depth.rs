@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerSnowDepth {
             "SHALLOW" => Ok(Self::Shallow),
             "MEDIUM" => Ok(Self::Medium),
             "DEEP" => Ok(Self::Deep),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerSnowDepth")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerSnowDepth: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DtLayersSelectSrcItems {
             "ALL" => Ok(Self::All),
             "BONE_SELECT" => Ok(Self::BoneSelect),
             "BONE_DEFORM" => Ok(Self::BoneDeform),
-            _ => Err(PyValueError::new_err("invalid DtLayersSelectSrcItems")),
+            _ => Err(PyValueError::new_err(format!("invalid DtLayersSelectSrcItems: '{}'", &*str))),
         }
     }
 }

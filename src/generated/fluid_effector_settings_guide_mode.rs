@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidEffectorSettingsGuideMode {
             "MINIMUM" => Ok(Self::Minimum),
             "OVERRIDE" => Ok(Self::Override),
             "AVERAGED" => Ok(Self::Averaged),
-            _ => Err(PyValueError::new_err("invalid FluidEffectorSettingsGuideMode")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidEffectorSettingsGuideMode: '{}'", &*str))),
         }
     }
 }

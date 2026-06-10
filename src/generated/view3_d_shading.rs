@@ -22,6 +22,11 @@ impl Clone for View3DShadingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl View3DShadingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> View3DShading<'py> {
+        View3DShading(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for View3DShading<'py> {
     const PYTHON_TYPE: &'static str = "View3DShading";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -143,6 +148,9 @@ impl<'py> View3DShading<'py> {
     }
     pub fn get_selected_studio_light(&self) -> PyResult<StudioLight<'py>> {
         let x = self.bound().getattr("selected_studio_light")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.selected_studio_light: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_studiolight_rotate_z(&self) -> PyResult<f32> {
@@ -329,6 +337,9 @@ impl<'py> View3DShading<'py> {
     }
     pub fn get_cycles(&self) -> PyResult<CyclesView3DShadingSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn bl_system_properties_get(

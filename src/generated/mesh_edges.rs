@@ -22,6 +22,11 @@ impl Clone for MeshEdgesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MeshEdgesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MeshEdges<'py> {
+        MeshEdges(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MeshEdges<'py> {
     const PYTHON_TYPE: &'static str = "MeshEdges";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

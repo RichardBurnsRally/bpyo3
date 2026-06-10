@@ -22,6 +22,11 @@ impl Clone for XrComponentPathsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl XrComponentPathsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> XrComponentPaths<'py> {
+        XrComponentPaths(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for XrComponentPaths<'py> {
     const PYTHON_TYPE: &'static str = "XrComponentPaths";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

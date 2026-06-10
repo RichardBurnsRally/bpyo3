@@ -22,6 +22,11 @@ impl Clone for VertexWeightMixModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl VertexWeightMixModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> VertexWeightMixModifier<'py> {
+        VertexWeightMixModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for VertexWeightMixModifier<'py> {
     const PYTHON_TYPE: &'static str = "VertexWeightMixModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

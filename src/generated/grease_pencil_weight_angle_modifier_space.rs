@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilWeightAngleModifierSpace {
         match &*str {
             "LOCAL" => Ok(Self::Local),
             "WORLD" => Ok(Self::World),
-            _ => Err(PyValueError::new_err("invalid GreasePencilWeightAngleModifierSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilWeightAngleModifierSpace: '{}'", &*str))),
         }
     }
 }

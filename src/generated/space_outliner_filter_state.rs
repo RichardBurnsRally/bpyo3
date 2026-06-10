@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceOutlinerFilterState {
             "SELECTED" => Ok(Self::Selected),
             "ACTIVE" => Ok(Self::Active),
             "SELECTABLE" => Ok(Self::Selectable),
-            _ => Err(PyValueError::new_err("invalid SpaceOutlinerFilterState")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceOutlinerFilterState: '{}'", &*str))),
         }
     }
 }

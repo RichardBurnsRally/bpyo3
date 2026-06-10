@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BakeSaveModeItems {
         match &*str {
             "INTERNAL" => Ok(Self::Internal),
             "EXTERNAL" => Ok(Self::External),
-            _ => Err(PyValueError::new_err("invalid BakeSaveModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BakeSaveModeItems: '{}'", &*str))),
         }
     }
 }

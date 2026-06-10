@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MetaBallUpdateMethod {
             "HALFRES" => Ok(Self::Halfres),
             "FAST" => Ok(Self::Fast),
             "NEVER" => Ok(Self::Never),
-            _ => Err(PyValueError::new_err("invalid MetaBallUpdateMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid MetaBallUpdateMethod: '{}'", &*str))),
         }
     }
 }

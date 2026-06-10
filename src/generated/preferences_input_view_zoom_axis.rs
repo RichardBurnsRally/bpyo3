@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesInputViewZoomAxis {
         match &*str {
             "VERTICAL" => Ok(Self::Vertical),
             "HORIZONTAL" => Ok(Self::Horizontal),
-            _ => Err(PyValueError::new_err("invalid PreferencesInputViewZoomAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputViewZoomAxis: '{}'", &*str))),
         }
     }
 }

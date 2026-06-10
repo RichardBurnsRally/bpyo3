@@ -22,6 +22,11 @@ impl Clone for GeometryAttributeConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryAttributeConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryAttributeConstraint<'py> {
+        GeometryAttributeConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryAttributeConstraint<'py> {
     const PYTHON_TYPE: &'static str = "GeometryAttributeConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

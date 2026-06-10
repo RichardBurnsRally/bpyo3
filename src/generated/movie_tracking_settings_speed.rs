@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingSettingsSpeed {
             "REALTIME" => Ok(Self::Realtime),
             "HALF" => Ok(Self::Half),
             "QUARTER" => Ok(Self::Quarter),
-            _ => Err(PyValueError::new_err("invalid MovieTrackingSettingsSpeed")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingSettingsSpeed: '{}'", &*str))),
         }
     }
 }

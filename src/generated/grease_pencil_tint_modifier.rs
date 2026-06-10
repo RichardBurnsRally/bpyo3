@@ -22,6 +22,11 @@ impl Clone for GreasePencilTintModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilTintModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilTintModifier<'py> {
+        GreasePencilTintModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilTintModifier<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilTintModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -158,6 +163,9 @@ impl<'py> GreasePencilTintModifier<'py> {
     }
     pub fn get_custom_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("custom_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.custom_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_open_influence_panel(&self) -> PyResult<bool> {
@@ -197,6 +205,9 @@ impl<'py> GreasePencilTintModifier<'py> {
     }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {

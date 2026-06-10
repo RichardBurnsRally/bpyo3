@@ -22,6 +22,11 @@ impl Clone for CompositorNodeImageCoordinatesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeImageCoordinatesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeImageCoordinates<'py> {
+        CompositorNodeImageCoordinates(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeImageCoordinates<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeImageCoordinates";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

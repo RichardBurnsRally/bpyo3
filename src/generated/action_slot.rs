@@ -108,6 +108,11 @@ impl Clone for ActionSlotPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ActionSlotPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ActionSlot<'py> {
+        ActionSlot(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ActionSlot<'py> {
     const PYTHON_TYPE: &'static str = "ActionSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

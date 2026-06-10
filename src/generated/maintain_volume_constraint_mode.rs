@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaintainVolumeConstraintMode {
             "STRICT" => Ok(Self::Strict),
             "UNIFORM" => Ok(Self::Uniform),
             "SINGLE_AXIS" => Ok(Self::SingleAxis),
-            _ => Err(PyValueError::new_err("invalid MaintainVolumeConstraintMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MaintainVolumeConstraintMode: '{}'", &*str))),
         }
     }
 }

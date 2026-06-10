@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeCombsepColorItems {
             "RGB" => Ok(Self::Rgb),
             "HSV" => Ok(Self::Hsv),
             "HSL" => Ok(Self::Hsl),
-            _ => Err(PyValueError::new_err("invalid NodeCombsepColorItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeCombsepColorItems: '{}'", &*str))),
         }
     }
 }

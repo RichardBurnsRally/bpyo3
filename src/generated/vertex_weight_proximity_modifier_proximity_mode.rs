@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightProximityModifierProximityMo
         match &*str {
             "OBJECT" => Ok(Self::Object),
             "GEOMETRY" => Ok(Self::Geometry),
-            _ => Err(PyValueError::new_err("invalid VertexWeightProximityModifierProximityMode")),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightProximityModifierProximityMode: '{}'", &*str))),
         }
     }
 }

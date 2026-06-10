@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FModifierCyclesModeBefore {
             "REPEAT" => Ok(Self::Repeat),
             "REPEAT_OFFSET" => Ok(Self::RepeatOffset),
             "MIRROR" => Ok(Self::Mirror),
-            _ => Err(PyValueError::new_err("invalid FModifierCyclesModeBefore")),
+            _ => Err(PyValueError::new_err(format!("invalid FModifierCyclesModeBefore: '{}'", &*str))),
         }
     }
 }

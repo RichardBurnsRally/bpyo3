@@ -22,6 +22,11 @@ impl Clone for ShaderFxShadowPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderFxShadowPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderFxShadow<'py> {
+        ShaderFxShadow(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFxShadow<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFxShadow";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

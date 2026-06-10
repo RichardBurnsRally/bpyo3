@@ -22,6 +22,11 @@ impl Clone for ShaderNodeRGBCurvePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeRGBCurvePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeRGBCurve<'py> {
+        ShaderNodeRGBCurve(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeRGBCurve<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeRGBCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -62,6 +67,9 @@ impl<'py> ShaderNodeRGBCurve<'py> {
   }
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

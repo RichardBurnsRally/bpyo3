@@ -22,6 +22,11 @@ impl Clone for LocRotScalePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LocRotScalePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LocRotScale<'py> {
+        LocRotScale(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LocRotScale<'py> {
     const PYTHON_TYPE: &'static str = "LocRotScale";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

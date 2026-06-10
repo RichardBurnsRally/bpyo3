@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeNormalMapSpace {
             "WORLD" => Ok(Self::World),
             "BLENDER_OBJECT" => Ok(Self::BlenderObject),
             "BLENDER_WORLD" => Ok(Self::BlenderWorld),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeNormalMapSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeNormalMapSpace: '{}'", &*str))),
         }
     }
 }

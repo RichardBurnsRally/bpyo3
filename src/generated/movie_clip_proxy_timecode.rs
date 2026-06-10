@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieClipProxyTimecode {
             "NONE" => Ok(Self::None),
             "RECORD_RUN" => Ok(Self::RecordRun),
             "FREE_RUN_NO_GAPS" => Ok(Self::FreeRunNoGaps),
-            _ => Err(PyValueError::new_err("invalid MovieClipProxyTimecode")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieClipProxyTimecode: '{}'", &*str))),
         }
     }
 }

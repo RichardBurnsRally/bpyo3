@@ -22,6 +22,11 @@ impl Clone for DynamicPaintModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DynamicPaintModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DynamicPaintModifier<'py> {
+        DynamicPaintModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DynamicPaintModifier<'py> {
     const PYTHON_TYPE: &'static str = "DynamicPaintModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,10 +65,16 @@ impl<'py> DynamicPaintModifier<'py> {
   }
     pub fn get_canvas_settings(&self) -> PyResult<DynamicPaintCanvasSettings<'py>> {
         let x = self.bound().getattr("canvas_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.canvas_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_brush_settings(&self) -> PyResult<DynamicPaintBrushSettings<'py>> {
         let x = self.bound().getattr("brush_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.brush_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_ui_type(&self) -> PyResult<PropDynamicpaintTypeItems> {

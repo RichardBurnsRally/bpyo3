@@ -22,6 +22,11 @@ impl Clone for SpreadsheetTablesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpreadsheetTablesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpreadsheetTables<'py> {
+        SpreadsheetTables(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetTables<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetTables";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> SpreadsheetTables<'py> {
   }
     pub fn get_active(&self) -> PyResult<SpreadsheetTable<'py>> {
         let x = self.bound().getattr("active")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DecimateModifierDecimateType {
             "COLLAPSE" => Ok(Self::Collapse),
             "UNSUBDIV" => Ok(Self::Unsubdiv),
             "DISSOLVE" => Ok(Self::Dissolve),
-            _ => Err(PyValueError::new_err("invalid DecimateModifierDecimateType")),
+            _ => Err(PyValueError::new_err(format!("invalid DecimateModifierDecimateType: '{}'", &*str))),
         }
     }
 }

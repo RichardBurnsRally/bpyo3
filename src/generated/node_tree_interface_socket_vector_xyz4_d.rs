@@ -22,6 +22,11 @@ impl Clone for NodeTreeInterfaceSocketVectorXYZ4DPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeTreeInterfaceSocketVectorXYZ4DPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketVectorXYZ4D<'py> {
+        NodeTreeInterfaceSocketVectorXYZ4D(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketVectorXYZ4D<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorXYZ4D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

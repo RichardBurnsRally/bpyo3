@@ -22,6 +22,11 @@ impl Clone for GreasePencilBuildModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilBuildModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilBuildModifier<'py> {
+        GreasePencilBuildModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilBuildModifier<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilBuildModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

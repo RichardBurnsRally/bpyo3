@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GizmoModalTweak {
         match &*str {
             "PRECISE" => Ok(Self::Precise),
             "SNAP" => Ok(Self::Snap),
-            _ => Err(PyValueError::new_err("invalid GizmoModalTweak")),
+            _ => Err(PyValueError::new_err(format!("invalid GizmoModalTweak: '{}'", &*str))),
         }
     }
 }

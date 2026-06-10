@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_CreaseAngleBl
             "DIFFERENCE" => Ok(Self::Difference),
             "MINIMUM" => Ok(Self::Minimum),
             "MAXIMUM" => Ok(Self::Maximum),
-            _ => Err(PyValueError::new_err("invalid LineStyleThicknessModifier_CreaseAngleBlend")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_CreaseAngleBlend: '{}'", &*str))),
         }
     }
 }

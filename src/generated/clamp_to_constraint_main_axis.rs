@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ClampToConstraintMainAxis {
             "CLAMPTO_X" => Ok(Self::ClamptoX),
             "CLAMPTO_Y" => Ok(Self::ClamptoY),
             "CLAMPTO_Z" => Ok(Self::ClamptoZ),
-            _ => Err(PyValueError::new_err("invalid ClampToConstraintMainAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid ClampToConstraintMainAxis: '{}'", &*str))),
         }
     }
 }

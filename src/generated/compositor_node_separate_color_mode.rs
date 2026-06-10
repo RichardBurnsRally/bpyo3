@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeSeparateColorMode {
             "HSL" => Ok(Self::Hsl),
             "YCC" => Ok(Self::Ycc),
             "YUV" => Ok(Self::Yuv),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeSeparateColorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeSeparateColorMode: '{}'", &*str))),
         }
     }
 }

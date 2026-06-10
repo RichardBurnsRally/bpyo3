@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeGeometryCurveHandleSideItems {
         match &*str {
             "LEFT" => Ok(Self::Left),
             "RIGHT" => Ok(Self::Right),
-            _ => Err(PyValueError::new_err("invalid NodeGeometryCurveHandleSideItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeGeometryCurveHandleSideItems: '{}'", &*str))),
         }
     }
 }

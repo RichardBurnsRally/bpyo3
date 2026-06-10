@@ -22,6 +22,11 @@ impl Clone for TextureNodeCheckerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeCheckerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeChecker<'py> {
+        TextureNodeChecker(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeChecker<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeChecker";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

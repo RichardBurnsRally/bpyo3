@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveMappingTone {
         match &*str {
             "STANDARD" => Ok(Self::Standard),
             "FILMLIKE" => Ok(Self::Filmlike),
-            _ => Err(PyValueError::new_err("invalid CurveMappingTone")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveMappingTone: '{}'", &*str))),
         }
     }
 }

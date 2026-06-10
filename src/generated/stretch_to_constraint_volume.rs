@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StretchToConstraintVolume {
             "VOLUME_X" => Ok(Self::VolumeX),
             "VOLUME_Z" => Ok(Self::VolumeZ),
             "NO_VOLUME" => Ok(Self::NoVolume),
-            _ => Err(PyValueError::new_err("invalid StretchToConstraintVolume")),
+            _ => Err(PyValueError::new_err(format!("invalid StretchToConstraintVolume: '{}'", &*str))),
         }
     }
 }

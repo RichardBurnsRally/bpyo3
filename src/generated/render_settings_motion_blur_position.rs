@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsMotionBlurPosition {
             "START" => Ok(Self::Start),
             "CENTER" => Ok(Self::Center),
             "END" => Ok(Self::End),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsMotionBlurPosition")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsMotionBlurPosition: '{}'", &*str))),
         }
     }
 }

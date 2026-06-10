@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DataTransferModifierDataTypesLoops {
             "CUSTOM_NORMAL" => Ok(Self::CustomNormal),
             "COLOR_CORNER" => Ok(Self::ColorCorner),
             "UV" => Ok(Self::Uv),
-            _ => Err(PyValueError::new_err("invalid DataTransferModifierDataTypesLoops")),
+            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesLoops: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for SceneHydraPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SceneHydraPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SceneHydra<'py> {
+        SceneHydra(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SceneHydra<'py> {
     const PYTHON_TYPE: &'static str = "SceneHydra";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

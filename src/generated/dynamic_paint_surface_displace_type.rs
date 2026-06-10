@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceDisplaceType {
         match &*str {
             "DISPLACE" => Ok(Self::Displace),
             "DEPTH" => Ok(Self::Depth),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintSurfaceDisplaceType")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceDisplaceType: '{}'", &*str))),
         }
     }
 }

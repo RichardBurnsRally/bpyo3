@@ -22,6 +22,11 @@ impl Clone for TextureSlotPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureSlotPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureSlot<'py> {
+        TextureSlot(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureSlot<'py> {
     const PYTHON_TYPE: &'static str = "TextureSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -123,20 +128,37 @@ pub enum SomeTextureSlot<'py> {
     ParticleSettingsTextureSlot(ParticleSettingsTextureSlot<'py>),
 }
 impl<'py> IsTextureSlot<'py> for SomeTextureSlot<'py> {}
+impl<'py> SomeTextureSlot<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("BrushTextureSlot", |b| Self::BrushTextureSlot(BrushTextureSlot::unchecked_from_bound(b))),
+            ("LineStyleTextureSlot", |b| Self::LineStyleTextureSlot(LineStyleTextureSlot::unchecked_from_bound(b))),
+            ("ParticleSettingsTextureSlot", |b| Self::ParticleSettingsTextureSlot(ParticleSettingsTextureSlot::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeTextureSlot: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeTextureSlot<'py> {
     const PYTHON_TYPE: &'static str = "TextureSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == BrushTextureSlot::PYTHON_TYPE {
-            return Self::BrushTextureSlot(BrushTextureSlot::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleTextureSlot::PYTHON_TYPE {
-            return Self::LineStyleTextureSlot(LineStyleTextureSlot::unchecked_from_bound(raw));
-        }
-        if typ == ParticleSettingsTextureSlot::PYTHON_TYPE {
-            return Self::ParticleSettingsTextureSlot(ParticleSettingsTextureSlot::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -161,12 +183,6 @@ impl<'py> IntoPyObject<'py> for SomeTextureSlot<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeTextureSlot<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "BrushTextureSlot" => Ok(Self::BrushTextureSlot(ob.extract()?)),
-            "LineStyleTextureSlot" => Ok(Self::LineStyleTextureSlot(ob.extract()?)),
-            "ParticleSettingsTextureSlot" => Ok(Self::ParticleSettingsTextureSlot(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid TextureSlot")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

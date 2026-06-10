@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ArmatureRelationLinePosition {
         match &*str {
             "TAIL" => Ok(Self::Tail),
             "HEAD" => Ok(Self::Head),
-            _ => Err(PyValueError::new_err("invalid ArmatureRelationLinePosition")),
+            _ => Err(PyValueError::new_err(format!("invalid ArmatureRelationLinePosition: '{}'", &*str))),
         }
     }
 }

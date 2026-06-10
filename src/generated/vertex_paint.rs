@@ -22,6 +22,11 @@ impl Clone for VertexPaintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl VertexPaintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> VertexPaint<'py> {
+        VertexPaint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for VertexPaint<'py> {
     const PYTHON_TYPE: &'static str = "VertexPaint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

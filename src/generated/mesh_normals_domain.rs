@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshNormalsDomain {
             "POINT" => Ok(Self::Point),
             "FACE" => Ok(Self::Face),
             "CORNER" => Ok(Self::Corner),
-            _ => Err(PyValueError::new_err("invalid MeshNormalsDomain")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshNormalsDomain: '{}'", &*str))),
         }
     }
 }

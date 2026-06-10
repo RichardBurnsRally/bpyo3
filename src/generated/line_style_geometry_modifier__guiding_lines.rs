@@ -22,6 +22,11 @@ impl Clone for LineStyleGeometryModifier_GuidingLinesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleGeometryModifier_GuidingLinesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_GuidingLines<'py> {
+        LineStyleGeometryModifier_GuidingLines(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_GuidingLines<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_GuidingLines";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for SpaceNodeEditorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceNodeEditorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceNodeEditor<'py> {
+        SpaceNodeEditor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceNodeEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceNodeEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -109,10 +114,16 @@ impl<'py> SpaceNodeEditor<'py> {
     }
     pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_id_from(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id_from")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.id_from: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_path(&self) -> PyResult<SpaceNodeEditorPath<'py>> {
@@ -131,6 +142,9 @@ impl<'py> SpaceNodeEditor<'py> {
     }
     pub fn get_edit_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("edit_tree")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.edit_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_pin(&self) -> PyResult<bool> {
@@ -215,6 +229,9 @@ impl<'py> SpaceNodeEditor<'py> {
     }
     pub fn get_overlay(&self) -> PyResult<SpaceNodeOverlay<'py>> {
         let x = self.bound().getattr("overlay")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_supports_previews(&self) -> PyResult<bool> {

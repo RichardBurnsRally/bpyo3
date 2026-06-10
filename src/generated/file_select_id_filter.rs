@@ -22,6 +22,11 @@ impl Clone for FileSelectIDFilterPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FileSelectIDFilterPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FileSelectIDFilter<'py> {
+        FileSelectIDFilter(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FileSelectIDFilter<'py> {
     const PYTHON_TYPE: &'static str = "FileSelectIDFilter";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

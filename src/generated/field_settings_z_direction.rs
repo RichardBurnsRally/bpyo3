@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsZDirection {
             "POSITIVE" => Ok(Self::Positive),
             "NEGATIVE" => Ok(Self::Negative),
             "BOTH" => Ok(Self::Both),
-            _ => Err(PyValueError::new_err("invalid FieldSettingsZDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsZDirection: '{}'", &*str))),
         }
     }
 }

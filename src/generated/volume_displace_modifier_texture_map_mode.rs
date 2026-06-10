@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeDisplaceModifierTextureMapMode {
             "LOCAL" => Ok(Self::Local),
             "GLOBAL" => Ok(Self::Global),
             "OBJECT" => Ok(Self::Object),
-            _ => Err(PyValueError::new_err("invalid VolumeDisplaceModifierTextureMapMode")),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplaceModifierTextureMapMode: '{}'", &*str))),
         }
     }
 }

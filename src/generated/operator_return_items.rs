@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for OperatorReturnItems {
             "FINISHED" => Ok(Self::Finished),
             "PASS_THROUGH" => Ok(Self::PassThrough),
             "INTERFACE" => Ok(Self::Interface),
-            _ => Err(PyValueError::new_err("invalid OperatorReturnItems")),
+            _ => Err(PyValueError::new_err(format!("invalid OperatorReturnItems: '{}'", &*str))),
         }
     }
 }

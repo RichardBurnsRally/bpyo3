@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesPreferencesKernelOptimizationLevel
             "OFF" => Ok(Self::Off),
             "INTERSECT" => Ok(Self::Intersect),
             "FULL" => Ok(Self::Full),
-            _ => Err(PyValueError::new_err("invalid CyclesPreferencesKernelOptimizationLevel")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesPreferencesKernelOptimizationLevel: '{}'", &*str))),
         }
     }
 }

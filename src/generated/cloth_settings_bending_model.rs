@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ClothSettingsBendingModel {
         match &*str {
             "ANGULAR" => Ok(Self::Angular),
             "LINEAR" => Ok(Self::Linear),
-            _ => Err(PyValueError::new_err("invalid ClothSettingsBendingModel")),
+            _ => Err(PyValueError::new_err(format!("invalid ClothSettingsBendingModel: '{}'", &*str))),
         }
     }
 }

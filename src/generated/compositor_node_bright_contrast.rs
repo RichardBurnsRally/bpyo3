@@ -22,6 +22,11 @@ impl Clone for CompositorNodeBrightContrastPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeBrightContrastPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeBrightContrast<'py> {
+        CompositorNodeBrightContrast(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeBrightContrast<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeBrightContrast";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

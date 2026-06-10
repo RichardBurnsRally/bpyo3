@@ -22,6 +22,11 @@ impl Clone for SoundStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SoundStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SoundStrip<'py> {
+        SoundStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SoundStrip<'py> {
     const PYTHON_TYPE: &'static str = "SoundStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for GreasePencilLayerMasksPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilLayerMasksPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilLayerMasks<'py> {
+        GreasePencilLayerMasks(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilLayerMasks<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilLayerMasks";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

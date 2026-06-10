@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageColorDepthItems {
             "12" => Ok(Self::N12),
             "16" => Ok(Self::N16),
             "32" => Ok(Self::N32),
-            _ => Err(PyValueError::new_err("invalid ImageColorDepthItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageColorDepthItems: '{}'", &*str))),
         }
     }
 }

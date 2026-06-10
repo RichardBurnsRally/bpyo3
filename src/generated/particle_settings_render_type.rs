@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsRenderType {
             "PATH" => Ok(Self::Path),
             "OBJECT" => Ok(Self::Object),
             "COLLECTION" => Ok(Self::Collection),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsRenderType")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsRenderType: '{}'", &*str))),
         }
     }
 }

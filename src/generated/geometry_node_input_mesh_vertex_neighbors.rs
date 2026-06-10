@@ -22,6 +22,11 @@ impl Clone for GeometryNodeInputMeshVertexNeighborsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeInputMeshVertexNeighborsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputMeshVertexNeighbors<'py> {
+        GeometryNodeInputMeshVertexNeighbors(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputMeshVertexNeighbors<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshVertexNeighbors";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

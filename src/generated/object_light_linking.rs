@@ -22,6 +22,11 @@ impl Clone for ObjectLightLinkingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ObjectLightLinkingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ObjectLightLinking<'py> {
+        ObjectLightLinking(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ObjectLightLinking<'py> {
     const PYTHON_TYPE: &'static str = "ObjectLightLinking";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

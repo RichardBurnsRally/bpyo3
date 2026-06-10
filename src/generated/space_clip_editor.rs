@@ -22,6 +22,11 @@ impl Clone for SpaceClipEditorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceClipEditorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceClipEditor<'py> {
+        SpaceClipEditor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceClipEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceClipEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -95,6 +100,9 @@ impl<'py> SpaceClipEditor<'py> {
     }
     pub fn get_clip_user(&self) -> PyResult<MovieClipUser<'py>> {
         let x = self.bound().getattr("clip_user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.clip_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {
@@ -232,6 +240,9 @@ impl<'py> SpaceClipEditor<'py> {
     }
     pub fn get_scopes(&self) -> PyResult<MovieClipScopes<'py>> {
         let x = self.bound().getattr("scopes")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.scopes: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_show_names(&self) -> PyResult<bool> {
@@ -390,6 +401,9 @@ impl<'py> SpaceClipEditor<'py> {
     }
     pub fn get_overlay(&self) -> PyResult<SpaceClipOverlay<'py>> {
         let x = self.bound().getattr("overlay")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

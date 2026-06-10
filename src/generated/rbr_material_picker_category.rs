@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerCategory {
             "ROAD" => Ok(Self::Road),
             "GROUND" => Ok(Self::Ground),
             "PASSTHROUGH" => Ok(Self::Passthrough),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerCategory")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerCategory: '{}'", &*str))),
         }
     }
 }

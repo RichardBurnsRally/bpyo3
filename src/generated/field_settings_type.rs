@@ -69,7 +69,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsType {
             "TURBULENCE" => Ok(Self::Turbulence),
             "VORTEX" => Ok(Self::Vortex),
             "WIND" => Ok(Self::Wind),
-            _ => Err(PyValueError::new_err("invalid FieldSettingsType")),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsType: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DisplaceModifierSpace {
         match &*str {
             "LOCAL" => Ok(Self::Local),
             "GLOBAL" => Ok(Self::Global),
-            _ => Err(PyValueError::new_err("invalid DisplaceModifierSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid DisplaceModifierSpace: '{}'", &*str))),
         }
     }
 }

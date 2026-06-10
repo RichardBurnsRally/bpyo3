@@ -22,6 +22,11 @@ impl Clone for CameraSolverConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CameraSolverConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CameraSolverConstraint<'py> {
+        CameraSolverConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CameraSolverConstraint<'py> {
     const PYTHON_TYPE: &'static str = "CameraSolverConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

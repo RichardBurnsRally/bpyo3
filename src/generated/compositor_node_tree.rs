@@ -22,6 +22,11 @@ impl Clone for CompositorNodeTreePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeTreePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeTree<'py> {
+        CompositorNodeTree(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeTree<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeTree";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -68,6 +73,9 @@ impl<'py> CompositorNodeTree<'py> {
     }
     pub fn get_nodes(&self) -> PyResult<CompositorNodes<'py>> {
         let x = self.bound().getattr("nodes")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.nodes: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

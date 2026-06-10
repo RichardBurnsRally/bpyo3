@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BooleanModifierOperandType {
         match &*str {
             "OBJECT" => Ok(Self::Object),
             "COLLECTION" => Ok(Self::Collection),
-            _ => Err(PyValueError::new_err("invalid BooleanModifierOperandType")),
+            _ => Err(PyValueError::new_err(format!("invalid BooleanModifierOperandType: '{}'", &*str))),
         }
     }
 }

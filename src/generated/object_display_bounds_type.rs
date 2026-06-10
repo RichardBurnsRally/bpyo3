@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectDisplayBoundsType {
             "CYLINDER" => Ok(Self::Cylinder),
             "CONE" => Ok(Self::Cone),
             "CAPSULE" => Ok(Self::Capsule),
-            _ => Err(PyValueError::new_err("invalid ObjectDisplayBoundsType")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectDisplayBoundsType: '{}'", &*str))),
         }
     }
 }

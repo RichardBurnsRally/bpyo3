@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutTemplateNodeAssetMenuItemsOperat
         match &*str {
             "ADD" => Ok(Self::Add),
             "SWAP" => Ok(Self::Swap),
-            _ => Err(PyValueError::new_err("invalid UILayoutTemplateNodeAssetMenuItemsOperator")),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutTemplateNodeAssetMenuItemsOperator: '{}'", &*str))),
         }
     }
 }

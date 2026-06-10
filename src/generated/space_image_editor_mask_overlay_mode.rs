@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceImageEditorMaskOverlayMode {
         match &*str {
             "ALPHACHANNEL" => Ok(Self::Alphachannel),
             "COMBINED" => Ok(Self::Combined),
-            _ => Err(PyValueError::new_err("invalid SpaceImageEditorMaskOverlayMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceImageEditorMaskOverlayMode: '{}'", &*str))),
         }
     }
 }

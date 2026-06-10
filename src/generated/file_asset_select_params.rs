@@ -22,6 +22,11 @@ impl Clone for FileAssetSelectParamsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FileAssetSelectParamsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FileAssetSelectParams<'py> {
+        FileAssetSelectParams(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FileAssetSelectParams<'py> {
     const PYTHON_TYPE: &'static str = "FileAssetSelectParams";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -73,6 +78,9 @@ impl<'py> FileAssetSelectParams<'py> {
     }
     pub fn get_filter_asset_id(&self) -> PyResult<FileAssetSelectIDFilter<'py>> {
         let x = self.bound().getattr("filter_asset_id")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.filter_asset_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_import_method(&self) -> PyResult<FileAssetSelectParamsImportMethod> {

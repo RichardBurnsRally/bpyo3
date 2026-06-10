@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskStripAlphaMode {
         match &*str {
             "STRAIGHT" => Ok(Self::Straight),
             "PREMUL" => Ok(Self::Premul),
-            _ => Err(PyValueError::new_err("invalid MaskStripAlphaMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MaskStripAlphaMode: '{}'", &*str))),
         }
     }
 }

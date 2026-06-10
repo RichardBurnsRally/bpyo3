@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilEnvelopeModifierMode {
             "DEFORM" => Ok(Self::Deform),
             "SEGMENTS" => Ok(Self::Segments),
             "FILLS" => Ok(Self::Fills),
-            _ => Err(PyValueError::new_err("invalid GreasePencilEnvelopeModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilEnvelopeModifierMode: '{}'", &*str))),
         }
     }
 }

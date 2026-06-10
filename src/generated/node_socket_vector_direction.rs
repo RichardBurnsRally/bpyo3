@@ -22,6 +22,11 @@ impl Clone for NodeSocketVectorDirectionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketVectorDirectionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketVectorDirection<'py> {
+        NodeSocketVectorDirection(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketVectorDirection<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorDirection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

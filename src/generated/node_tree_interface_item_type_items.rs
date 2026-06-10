@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeTreeInterfaceItemTypeItems {
         match &*str {
             "SOCKET" => Ok(Self::Socket),
             "PANEL" => Ok(Self::Panel),
-            _ => Err(PyValueError::new_err("invalid NodeTreeInterfaceItemTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeTreeInterfaceItemTypeItems: '{}'", &*str))),
         }
     }
 }

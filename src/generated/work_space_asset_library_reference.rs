@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WorkSpaceAssetLibraryReference {
             "LOCAL" => Ok(Self::Local),
             "ESSENTIALS" => Ok(Self::Essentials),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid WorkSpaceAssetLibraryReference")),
+            _ => Err(PyValueError::new_err(format!("invalid WorkSpaceAssetLibraryReference: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for FunctionNodeSeparateColorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeSeparateColorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeSeparateColor<'py> {
+        FunctionNodeSeparateColor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeSeparateColor<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeSeparateColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

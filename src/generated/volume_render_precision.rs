@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeRenderPrecision {
             "FULL" => Ok(Self::Full),
             "HALF" => Ok(Self::Half),
             "VARIABLE" => Ok(Self::Variable),
-            _ => Err(PyValueError::new_err("invalid VolumeRenderPrecision")),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeRenderPrecision: '{}'", &*str))),
         }
     }
 }

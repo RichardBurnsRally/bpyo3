@@ -53,6 +53,11 @@ impl Clone for ChildParticlePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ChildParticlePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ChildParticle<'py> {
+        ChildParticle(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ChildParticle<'py> {
     const PYTHON_TYPE: &'static str = "ChildParticle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

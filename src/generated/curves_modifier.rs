@@ -22,6 +22,11 @@ impl Clone for CurvesModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CurvesModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CurvesModifier<'py> {
+        CurvesModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CurvesModifier<'py> {
     const PYTHON_TYPE: &'static str = "CurvesModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,6 +65,9 @@ impl<'py> CurvesModifier<'py> {
   }
     pub fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_mapping")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {

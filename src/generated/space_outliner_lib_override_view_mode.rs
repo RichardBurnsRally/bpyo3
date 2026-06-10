@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceOutlinerLibOverrideViewMode {
         match &*str {
             "PROPERTIES" => Ok(Self::Properties),
             "HIERARCHIES" => Ok(Self::Hierarchies),
-            _ => Err(PyValueError::new_err("invalid SpaceOutlinerLibOverrideViewMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceOutlinerLibOverrideViewMode: '{}'", &*str))),
         }
     }
 }

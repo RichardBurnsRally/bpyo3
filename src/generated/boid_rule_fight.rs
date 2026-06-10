@@ -22,6 +22,11 @@ impl Clone for BoidRuleFightPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoidRuleFightPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoidRuleFight<'py> {
+        BoidRuleFight(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoidRuleFight<'py> {
     const PYTHON_TYPE: &'static str = "BoidRuleFight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -63,6 +63,11 @@ impl Clone for MacroPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MacroPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Macro<'py> {
+        Macro(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Macro<'py> {
     const PYTHON_TYPE: &'static str = "Macro";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -104,6 +109,9 @@ impl<'py> Macro<'py> {
     }
     pub fn get_properties(&self) -> PyResult<OperatorProperties<'py>> {
         let x = self.bound().getattr("properties")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_has_reports(&self) -> PyResult<bool> {

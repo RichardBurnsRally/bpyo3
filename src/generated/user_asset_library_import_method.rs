@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UserAssetLibraryImportMethod {
             "APPEND" => Ok(Self::Append),
             "APPEND_REUSE" => Ok(Self::AppendReuse),
             "PACK" => Ok(Self::Pack),
-            _ => Err(PyValueError::new_err("invalid UserAssetLibraryImportMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid UserAssetLibraryImportMethod: '{}'", &*str))),
         }
     }
 }

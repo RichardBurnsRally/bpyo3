@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilLineartModifierShadowRegionF
             "ILLUMINATED" => Ok(Self::Illuminated),
             "SHADED" => Ok(Self::Shaded),
             "ILLUMINATED_ENCLOSED" => Ok(Self::IlluminatedEnclosed),
-            _ => Err(PyValueError::new_err("invalid GreasePencilLineartModifierShadowRegionFiltering")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilLineartModifierShadowRegionFiltering: '{}'", &*str))),
         }
     }
 }

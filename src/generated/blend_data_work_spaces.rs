@@ -22,6 +22,11 @@ impl Clone for BlendDataWorkSpacesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataWorkSpacesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataWorkSpaces<'py> {
+        BlendDataWorkSpaces(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataWorkSpaces<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataWorkSpaces";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

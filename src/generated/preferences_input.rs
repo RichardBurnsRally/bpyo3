@@ -22,6 +22,11 @@ impl Clone for PreferencesInputPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PreferencesInputPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PreferencesInput<'py> {
+        PreferencesInput(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesInput<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesInput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -150,6 +155,9 @@ impl<'py> PreferencesInput<'py> {
     }
     pub fn get_walk_navigation(&self) -> PyResult<WalkNavigation<'py>> {
         let x = self.bound().getattr("walk_navigation")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.walk_navigation: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_view_rotate_sensitivity_turntable(&self) -> PyResult<f32> {
@@ -217,6 +225,9 @@ impl<'py> PreferencesInput<'py> {
     }
     pub fn get_xr_navigation(&self) -> PyResult<XrNavigation<'py>> {
         let x = self.bound().getattr("xr_navigation")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.xr_navigation: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_mouse_double_click_time(&self) -> PyResult<i64> {

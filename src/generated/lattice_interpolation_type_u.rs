@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LatticeInterpolationTypeU {
             "KEY_CARDINAL" => Ok(Self::KeyCardinal),
             "KEY_CATMULL_ROM" => Ok(Self::KeyCatmullRom),
             "KEY_BSPLINE" => Ok(Self::KeyBspline),
-            _ => Err(PyValueError::new_err("invalid LatticeInterpolationTypeU")),
+            _ => Err(PyValueError::new_err(format!("invalid LatticeInterpolationTypeU: '{}'", &*str))),
         }
     }
 }

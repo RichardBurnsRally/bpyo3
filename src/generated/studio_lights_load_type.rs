@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StudioLightsLoadType {
             "STUDIO" => Ok(Self::Studio),
             "WORLD" => Ok(Self::World),
             "MATCAP" => Ok(Self::Matcap),
-            _ => Err(PyValueError::new_err("invalid StudioLightsLoadType")),
+            _ => Err(PyValueError::new_err(format!("invalid StudioLightsLoadType: '{}'", &*str))),
         }
     }
 }

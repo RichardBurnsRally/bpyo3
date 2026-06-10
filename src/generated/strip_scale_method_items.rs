@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripScaleMethodItems {
             "FILL" => Ok(Self::Fill),
             "STRETCH" => Ok(Self::Stretch),
             "ORIGINAL" => Ok(Self::Original),
-            _ => Err(PyValueError::new_err("invalid StripScaleMethodItems")),
+            _ => Err(PyValueError::new_err(format!("invalid StripScaleMethodItems: '{}'", &*str))),
         }
     }
 }

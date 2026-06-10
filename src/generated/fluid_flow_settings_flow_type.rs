@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidFlowSettingsFlowType {
             "BOTH" => Ok(Self::Both),
             "FIRE" => Ok(Self::Fire),
             "LIQUID" => Ok(Self::Liquid),
-            _ => Err(PyValueError::new_err("invalid FluidFlowSettingsFlowType")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidFlowSettingsFlowType: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for SoftBodyModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SoftBodyModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SoftBodyModifier<'py> {
+        SoftBodyModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SoftBodyModifier<'py> {
     const PYTHON_TYPE: &'static str = "SoftBodyModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,10 +65,16 @@ impl<'py> SoftBodyModifier<'py> {
   }
     pub fn get_settings(&self) -> PyResult<SoftBodySettings<'py>> {
         let x = self.bound().getattr("settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.point_cache: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

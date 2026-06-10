@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleChaining {
         match &*str {
             "PLAIN" => Ok(Self::Plain),
             "SKETCHY" => Ok(Self::Sketchy),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineStyleChaining")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleChaining: '{}'", &*str))),
         }
     }
 }

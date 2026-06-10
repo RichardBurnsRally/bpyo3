@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutSeparatorType {
             "AUTO" => Ok(Self::Auto),
             "SPACE" => Ok(Self::Space),
             "LINE" => Ok(Self::Line),
-            _ => Err(PyValueError::new_err("invalid UILayoutSeparatorType")),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutSeparatorType: '{}'", &*str))),
         }
     }
 }

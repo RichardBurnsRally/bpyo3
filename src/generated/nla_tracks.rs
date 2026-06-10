@@ -22,6 +22,11 @@ impl Clone for NlaTracksPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NlaTracksPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NlaTracks<'py> {
+        NlaTracks(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NlaTracks<'py> {
     const PYTHON_TYPE: &'static str = "NlaTracks";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

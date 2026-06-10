@@ -22,6 +22,11 @@ impl Clone for MarbleTexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MarbleTexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MarbleTexture<'py> {
+        MarbleTexture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MarbleTexture<'py> {
     const PYTHON_TYPE: &'static str = "MarbleTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

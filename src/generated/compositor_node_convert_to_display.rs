@@ -22,6 +22,11 @@ impl Clone for CompositorNodeConvertToDisplayPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeConvertToDisplayPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeConvertToDisplay<'py> {
+        CompositorNodeConvertToDisplay(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeConvertToDisplay<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeConvertToDisplay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -62,10 +67,16 @@ impl<'py> CompositorNodeConvertToDisplay<'py> {
   }
     pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
         let x = self.bound().getattr("view_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
         let x = self.bound().getattr("display_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.display_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn update(

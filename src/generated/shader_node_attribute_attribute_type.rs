@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeAttributeAttributeType {
             "OBJECT" => Ok(Self::Object),
             "INSTANCER" => Ok(Self::Instancer),
             "VIEW_LAYER" => Ok(Self::ViewLayer),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeAttributeAttributeType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeAttributeAttributeType: '{}'", &*str))),
         }
     }
 }

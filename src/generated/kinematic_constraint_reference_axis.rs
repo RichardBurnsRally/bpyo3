@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for KinematicConstraintReferenceAxis {
         match &*str {
             "BONE" => Ok(Self::Bone),
             "TARGET" => Ok(Self::Target),
-            _ => Err(PyValueError::new_err("invalid KinematicConstraintReferenceAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid KinematicConstraintReferenceAxis: '{}'", &*str))),
         }
     }
 }

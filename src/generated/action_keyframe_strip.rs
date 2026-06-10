@@ -22,6 +22,11 @@ impl Clone for ActionKeyframeStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ActionKeyframeStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ActionKeyframeStrip<'py> {
+        ActionKeyframeStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ActionKeyframeStrip<'py> {
     const PYTHON_TYPE: &'static str = "ActionKeyframeStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

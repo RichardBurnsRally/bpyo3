@@ -122,6 +122,11 @@ impl Clone for NodesModifierBakePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodesModifierBakePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodesModifierBake<'py> {
+        NodesModifierBake(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierBake<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierBake";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -212,6 +217,9 @@ impl<'py> NodesModifierBake<'py> {
     }
     pub fn get_node(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("node")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_data_blocks(&self) -> PyResult<NodesModifierBakeDataBlocks<'py>> {

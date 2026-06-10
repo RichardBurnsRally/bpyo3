@@ -22,6 +22,11 @@ impl Clone for FluidDomainSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FluidDomainSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FluidDomainSettings<'py> {
+        FluidDomainSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FluidDomainSettings<'py> {
     const PYTHON_TYPE: &'static str = "FluidDomainSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> FluidDomainSettings<'py> {
   }
     pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
         let x = self.bound().getattr("effector_weights")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.effector_weights: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_effector_group(&self) -> PyResult<Option<Collection<'py>>> {
@@ -1100,6 +1108,9 @@ impl<'py> FluidDomainSettings<'py> {
     }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_clipping(&self) -> PyResult<f32> {

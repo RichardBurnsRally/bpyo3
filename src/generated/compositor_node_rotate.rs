@@ -22,6 +22,11 @@ impl Clone for CompositorNodeRotatePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeRotatePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeRotate<'py> {
+        CompositorNodeRotate(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeRotate<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeRotate";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

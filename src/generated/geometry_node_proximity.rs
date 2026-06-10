@@ -22,6 +22,11 @@ impl Clone for GeometryNodeProximityPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeProximityPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeProximity<'py> {
+        GeometryNodeProximity(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeProximity<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeProximity";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

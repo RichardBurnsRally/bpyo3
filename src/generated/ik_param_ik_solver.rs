@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IKParamIkSolver {
         match &*str {
             "LEGACY" => Ok(Self::Legacy),
             "ITASC" => Ok(Self::Itasc),
-            _ => Err(PyValueError::new_err("invalid IKParamIkSolver")),
+            _ => Err(PyValueError::new_err(format!("invalid IKParamIkSolver: '{}'", &*str))),
         }
     }
 }

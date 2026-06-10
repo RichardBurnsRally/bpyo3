@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GPencilSculptGuideType {
             "PARALLEL" => Ok(Self::Parallel),
             "GRID" => Ok(Self::Grid),
             "ISO" => Ok(Self::Iso),
-            _ => Err(PyValueError::new_err("invalid GPencilSculptGuideType")),
+            _ => Err(PyValueError::new_err(format!("invalid GPencilSculptGuideType: '{}'", &*str))),
         }
     }
 }

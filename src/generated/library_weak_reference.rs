@@ -22,6 +22,11 @@ impl Clone for LibraryWeakReferencePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LibraryWeakReferencePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LibraryWeakReference<'py> {
+        LibraryWeakReference(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LibraryWeakReference<'py> {
     const PYTHON_TYPE: &'static str = "LibraryWeakReference";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

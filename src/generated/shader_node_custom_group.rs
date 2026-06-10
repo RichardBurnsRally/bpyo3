@@ -22,6 +22,11 @@ impl Clone for ShaderNodeCustomGroupPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeCustomGroupPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeCustomGroup<'py> {
+        ShaderNodeCustomGroup(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeCustomGroup<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeCustomGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

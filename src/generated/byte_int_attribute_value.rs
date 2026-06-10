@@ -73,6 +73,11 @@ impl Clone for ByteIntAttributeValuePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ByteIntAttributeValuePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ByteIntAttributeValue<'py> {
+        ByteIntAttributeValue(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ByteIntAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "ByteIntAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

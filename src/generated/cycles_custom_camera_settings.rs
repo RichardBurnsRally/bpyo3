@@ -22,6 +22,11 @@ impl Clone for CyclesCustomCameraSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CyclesCustomCameraSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CyclesCustomCameraSettings<'py> {
+        CyclesCustomCameraSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesCustomCameraSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesCustomCameraSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

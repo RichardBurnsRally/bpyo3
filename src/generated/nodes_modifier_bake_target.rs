@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodesModifierBakeTarget {
         match &*str {
             "PACKED" => Ok(Self::Packed),
             "DISK" => Ok(Self::Disk),
-            _ => Err(PyValueError::new_err("invalid NodesModifierBakeTarget")),
+            _ => Err(PyValueError::new_err(format!("invalid NodesModifierBakeTarget: '{}'", &*str))),
         }
     }
 }

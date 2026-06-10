@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialThicknessMode {
         match &*str {
             "SPHERE" => Ok(Self::Sphere),
             "SLAB" => Ok(Self::Slab),
-            _ => Err(PyValueError::new_err("invalid MaterialThicknessMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialThicknessMode: '{}'", &*str))),
         }
     }
 }

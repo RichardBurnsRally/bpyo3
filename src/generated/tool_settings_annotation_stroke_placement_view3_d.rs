@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsAnnotationStrokePlacementVie
             "CURSOR" => Ok(Self::Cursor),
             "VIEW" => Ok(Self::View),
             "SURFACE" => Ok(Self::Surface),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsAnnotationStrokePlacementView3D")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsAnnotationStrokePlacementView3D: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WeldModifierMode {
         match &*str {
             "ALL" => Ok(Self::All),
             "CONNECTED" => Ok(Self::Connected),
-            _ => Err(PyValueError::new_err("invalid WeldModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid WeldModifierMode: '{}'", &*str))),
         }
     }
 }

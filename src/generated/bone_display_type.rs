@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BoneDisplayType {
             "BBONE" => Ok(Self::Bbone),
             "ENVELOPE" => Ok(Self::Envelope),
             "WIRE" => Ok(Self::Wire),
-            _ => Err(PyValueError::new_err("invalid BoneDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid BoneDisplayType: '{}'", &*str))),
         }
     }
 }

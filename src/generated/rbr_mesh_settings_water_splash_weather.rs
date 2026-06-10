@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsWaterSplashWeather {
         match &*str {
             "ALL_WEATHERS" => Ok(Self::AllWeathers),
             "WET_ONLY" => Ok(Self::WetOnly),
-            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsWaterSplashWeather")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsWaterSplashWeather: '{}'", &*str))),
         }
     }
 }

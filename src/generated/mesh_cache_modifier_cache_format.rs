@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshCacheModifierCacheFormat {
         match &*str {
             "MDD" => Ok(Self::Mdd),
             "PC2" => Ok(Self::Pc2),
-            _ => Err(PyValueError::new_err("invalid MeshCacheModifierCacheFormat")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierCacheFormat: '{}'", &*str))),
         }
     }
 }

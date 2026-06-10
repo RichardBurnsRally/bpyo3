@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilDrawingSetVertexWeightsAssig
             "REPLACE" => Ok(Self::Replace),
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
-            _ => Err(PyValueError::new_err("invalid GreasePencilDrawingSetVertexWeightsAssignMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilDrawingSetVertexWeightsAssignMode: '{}'", &*str))),
         }
     }
 }

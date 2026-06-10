@@ -81,7 +81,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingRenderPass {
             "CryptoAsset" => Ok(Self::Cryptoasset),
             "CryptoMaterial" => Ok(Self::Cryptomaterial),
             "AOV" => Ok(Self::Aov),
-            _ => Err(PyValueError::new_err("invalid View3DShadingRenderPass")),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingRenderPass: '{}'", &*str))),
         }
     }
 }

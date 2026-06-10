@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEGiVisibilityResolution {
             "16" => Ok(Self::N16),
             "32" => Ok(Self::N32),
             "64" => Ok(Self::N64),
-            _ => Err(PyValueError::new_err("invalid SceneEEVEEGiVisibilityResolution")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEGiVisibilityResolution: '{}'", &*str))),
         }
     }
 }

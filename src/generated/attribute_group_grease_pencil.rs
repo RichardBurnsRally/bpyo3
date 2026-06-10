@@ -22,6 +22,11 @@ impl Clone for AttributeGroupGreasePencilPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AttributeGroupGreasePencilPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AttributeGroupGreasePencil<'py> {
+        AttributeGroupGreasePencil(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AttributeGroupGreasePencil<'py> {
     const PYTHON_TYPE: &'static str = "AttributeGroupGreasePencil";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

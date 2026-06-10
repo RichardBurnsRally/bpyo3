@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineSetFaceMarkCondition {
         match &*str {
             "ONE" => Ok(Self::One),
             "BOTH" => Ok(Self::Both),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineSetFaceMarkCondition")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetFaceMarkCondition: '{}'", &*str))),
         }
     }
 }

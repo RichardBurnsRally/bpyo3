@@ -117,7 +117,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushSculptBrushTypeItems {
             "DISPLACEMENT_SMEAR" => Ok(Self::DisplacementSmear),
             "PAINT" => Ok(Self::Paint),
             "SMEAR" => Ok(Self::Smear),
-            _ => Err(PyValueError::new_err("invalid BrushSculptBrushTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushSculptBrushTypeItems: '{}'", &*str))),
         }
     }
 }

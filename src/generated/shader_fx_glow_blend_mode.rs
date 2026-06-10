@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderFxGlowBlendMode {
             "SUBTRACT" => Ok(Self::Subtract),
             "MULTIPLY" => Ok(Self::Multiply),
             "DIVIDE" => Ok(Self::Divide),
-            _ => Err(PyValueError::new_err("invalid ShaderFxGlowBlendMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderFxGlowBlendMode: '{}'", &*str))),
         }
     }
 }

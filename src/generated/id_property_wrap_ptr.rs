@@ -22,6 +22,11 @@ impl Clone for IDPropertyWrapPtrPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IDPropertyWrapPtrPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> IDPropertyWrapPtr<'py> {
+        IDPropertyWrapPtr(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for IDPropertyWrapPtr<'py> {
     const PYTHON_TYPE: &'static str = "IDPropertyWrapPtr";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

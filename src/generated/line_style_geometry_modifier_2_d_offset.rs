@@ -22,6 +22,11 @@ impl Clone for LineStyleGeometryModifier_2DOffsetPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleGeometryModifier_2DOffsetPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_2DOffset<'py> {
+        LineStyleGeometryModifier_2DOffset(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_2DOffset<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_2DOffset";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

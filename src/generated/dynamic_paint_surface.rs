@@ -572,6 +572,11 @@ impl Clone for DynamicPaintSurfacePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DynamicPaintSurfacePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DynamicPaintSurface<'py> {
+        DynamicPaintSurface(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DynamicPaintSurface<'py> {
     const PYTHON_TYPE: &'static str = "DynamicPaintSurface";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -829,6 +834,9 @@ impl<'py> DynamicPaintSurface<'py> {
     }
     pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
         let x = self.bound().getattr("effector_weights")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.effector_weights: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_drip_velocity(&self) -> PyResult<f32> {
@@ -966,6 +974,9 @@ impl<'py> DynamicPaintSurface<'py> {
     }
     pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.point_cache: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_is_cache_user(&self) -> PyResult<bool> {

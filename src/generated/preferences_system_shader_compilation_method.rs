@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemShaderCompilationMethod
         match &*str {
             "THREAD" => Ok(Self::Thread),
             "SUBPROCESS" => Ok(Self::Subprocess),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemShaderCompilationMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemShaderCompilationMethod: '{}'", &*str))),
         }
     }
 }

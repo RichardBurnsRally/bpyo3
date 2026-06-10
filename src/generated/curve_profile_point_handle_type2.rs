@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveProfilePointHandleType2 {
             "VECTOR" => Ok(Self::Vector),
             "FREE" => Ok(Self::Free),
             "ALIGN" => Ok(Self::Align),
-            _ => Err(PyValueError::new_err("invalid CurveProfilePointHandleType2")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveProfilePointHandleType2: '{}'", &*str))),
         }
     }
 }

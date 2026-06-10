@@ -63,7 +63,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for OperatorTypeFlagItems {
             "PRESET" => Ok(Self::Preset),
             "INTERNAL" => Ok(Self::Internal),
             "MODAL_PRIORITY" => Ok(Self::ModalPriority),
-            _ => Err(PyValueError::new_err("invalid OperatorTypeFlagItems")),
+            _ => Err(PyValueError::new_err(format!("invalid OperatorTypeFlagItems: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for BlendDataCacheFilesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataCacheFilesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataCacheFiles<'py> {
+        BlendDataCacheFiles(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataCacheFiles<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataCacheFiles";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

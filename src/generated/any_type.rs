@@ -22,6 +22,11 @@ impl Clone for AnyTypePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AnyTypePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AnyType<'py> {
+        AnyType(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AnyType<'py> {
     const PYTHON_TYPE: &'static str = "AnyType";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

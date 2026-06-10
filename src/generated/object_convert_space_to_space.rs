@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectConvertSpaceToSpace {
             "POSE" => Ok(Self::Pose),
             "LOCAL_WITH_PARENT" => Ok(Self::LocalWithParent),
             "LOCAL" => Ok(Self::Local),
-            _ => Err(PyValueError::new_err("invalid ObjectConvertSpaceToSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectConvertSpaceToSpace: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewTextHinting {
             "NONE" => Ok(Self::None),
             "SLIGHT" => Ok(Self::Slight),
             "FULL" => Ok(Self::Full),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewTextHinting")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewTextHinting: '{}'", &*str))),
         }
     }
 }

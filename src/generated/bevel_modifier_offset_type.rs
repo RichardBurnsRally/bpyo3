@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierOffsetType {
             "DEPTH" => Ok(Self::Depth),
             "PERCENT" => Ok(Self::Percent),
             "ABSOLUTE" => Ok(Self::Absolute),
-            _ => Err(PyValueError::new_err("invalid BevelModifierOffsetType")),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierOffsetType: '{}'", &*str))),
         }
     }
 }

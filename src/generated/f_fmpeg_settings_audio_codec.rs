@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsAudioCodec {
             "OPUS" => Ok(Self::Opus),
             "PCM" => Ok(Self::Pcm),
             "VORBIS" => Ok(Self::Vorbis),
-            _ => Err(PyValueError::new_err("invalid FFmpegSettingsAudioCodec")),
+            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsAudioCodec: '{}'", &*str))),
         }
     }
 }

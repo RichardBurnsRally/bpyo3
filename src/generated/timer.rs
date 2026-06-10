@@ -22,6 +22,11 @@ impl Clone for TimerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TimerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Timer<'py> {
+        Timer(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Timer<'py> {
     const PYTHON_TYPE: &'static str = "Timer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

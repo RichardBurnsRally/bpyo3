@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushSculptPlane {
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err("invalid BrushSculptPlane")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushSculptPlane: '{}'", &*str))),
         }
     }
 }

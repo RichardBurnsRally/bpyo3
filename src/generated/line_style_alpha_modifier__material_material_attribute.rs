@@ -72,7 +72,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_MaterialMaterialA
             "SPEC_B" => Ok(Self::SpecB),
             "SPEC_HARD" => Ok(Self::SpecHard),
             "ALPHA" => Ok(Self::Alpha),
-            _ => Err(PyValueError::new_err("invalid LineStyleAlphaModifier_MaterialMaterialAttribute")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_MaterialMaterialAttribute: '{}'", &*str))),
         }
     }
 }

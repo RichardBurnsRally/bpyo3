@@ -22,6 +22,11 @@ impl Clone for LocationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LocationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Location<'py> {
+        Location(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Location<'py> {
     const PYTHON_TYPE: &'static str = "Location";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

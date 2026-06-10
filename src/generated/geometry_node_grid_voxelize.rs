@@ -22,6 +22,11 @@ impl Clone for GeometryNodeGridVoxelizePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeGridVoxelizePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGridVoxelize<'py> {
+        GeometryNodeGridVoxelize(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGridVoxelize<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridVoxelize";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

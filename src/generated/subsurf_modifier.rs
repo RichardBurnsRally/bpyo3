@@ -22,6 +22,11 @@ impl Clone for SubsurfModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SubsurfModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SubsurfModifier<'py> {
+        SubsurfModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SubsurfModifier<'py> {
     const PYTHON_TYPE: &'static str = "SubsurfModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

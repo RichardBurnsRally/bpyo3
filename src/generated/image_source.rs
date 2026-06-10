@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageSource {
             "GENERATED" => Ok(Self::Generated),
             "VIEWER" => Ok(Self::Viewer),
             "TILED" => Ok(Self::Tiled),
-            _ => Err(PyValueError::new_err("invalid ImageSource")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageSource: '{}'", &*str))),
         }
     }
 }

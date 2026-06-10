@@ -22,6 +22,11 @@ impl Clone for ShaderNodeVectorCurvePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeVectorCurvePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeVectorCurve<'py> {
+        ShaderNodeVectorCurve(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVectorCurve<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -62,6 +67,9 @@ impl<'py> ShaderNodeVectorCurve<'py> {
   }
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

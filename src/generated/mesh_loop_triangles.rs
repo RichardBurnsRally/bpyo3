@@ -22,6 +22,11 @@ impl Clone for MeshLoopTrianglesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MeshLoopTrianglesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MeshLoopTriangles<'py> {
+        MeshLoopTriangles(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MeshLoopTriangles<'py> {
     const PYTHON_TYPE: &'static str = "MeshLoopTriangles";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

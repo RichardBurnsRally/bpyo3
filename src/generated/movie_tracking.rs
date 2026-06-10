@@ -22,6 +22,11 @@ impl Clone for MovieTrackingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MovieTrackingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTracking<'py> {
+        MovieTracking(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTracking<'py> {
     const PYTHON_TYPE: &'static str = "MovieTracking";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,10 +64,16 @@ impl<'py> MovieTracking<'py> {
   }
     pub fn get_settings(&self) -> PyResult<MovieTrackingSettings<'py>> {
         let x = self.bound().getattr("settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_camera(&self) -> PyResult<MovieTrackingCamera<'py>> {
         let x = self.bound().getattr("camera")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.camera: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_tracks(&self) -> PyResult<MovieTrackingTracks<'py>> {
@@ -75,10 +86,16 @@ impl<'py> MovieTracking<'py> {
     }
     pub fn get_stabilization(&self) -> PyResult<MovieTrackingStabilization<'py>> {
         let x = self.bound().getattr("stabilization")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.stabilization: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_reconstruction(&self) -> PyResult<MovieTrackingReconstruction<'py>> {
         let x = self.bound().getattr("reconstruction")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.reconstruction: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_objects(&self) -> PyResult<MovieTrackingObjects<'py>> {
@@ -94,6 +111,9 @@ impl<'py> MovieTracking<'py> {
     }
     pub fn get_dopesheet(&self) -> PyResult<MovieTrackingDopesheet<'py>> {
         let x = self.bound().getattr("dopesheet")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.dopesheet: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

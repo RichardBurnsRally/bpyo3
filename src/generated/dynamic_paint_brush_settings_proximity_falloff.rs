@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintBrushSettingsProximityFallof
             "SMOOTH" => Ok(Self::Smooth),
             "CONSTANT" => Ok(Self::Constant),
             "RAMP" => Ok(Self::Ramp),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintBrushSettingsProximityFalloff")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintBrushSettingsProximityFalloff: '{}'", &*str))),
         }
     }
 }

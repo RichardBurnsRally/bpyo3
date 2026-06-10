@@ -22,6 +22,11 @@ impl Clone for NodeSettingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSettingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSetting<'py> {
+        NodeSetting(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSetting<'py> {
     const PYTHON_TYPE: &'static str = "NodeSetting";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

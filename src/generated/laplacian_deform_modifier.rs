@@ -22,6 +22,11 @@ impl Clone for LaplacianDeformModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LaplacianDeformModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LaplacianDeformModifier<'py> {
+        LaplacianDeformModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LaplacianDeformModifier<'py> {
     const PYTHON_TYPE: &'static str = "LaplacianDeformModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

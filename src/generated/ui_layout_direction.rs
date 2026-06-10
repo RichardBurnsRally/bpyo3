@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutDirection {
         match &*str {
             "HORIZONTAL" => Ok(Self::Horizontal),
             "VERTICAL" => Ok(Self::Vertical),
-            _ => Err(PyValueError::new_err("invalid UILayoutDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutDirection: '{}'", &*str))),
         }
     }
 }

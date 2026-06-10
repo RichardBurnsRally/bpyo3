@@ -66,7 +66,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BeztripleInterpolationModeItems {
             "BACK" => Ok(Self::Back),
             "BOUNCE" => Ok(Self::Bounce),
             "ELASTIC" => Ok(Self::Elastic),
-            _ => Err(PyValueError::new_err("invalid BeztripleInterpolationModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BeztripleInterpolationModeItems: '{}'", &*str))),
         }
     }
 }

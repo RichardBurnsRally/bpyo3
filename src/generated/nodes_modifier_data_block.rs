@@ -53,6 +53,11 @@ impl Clone for NodesModifierDataBlockPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodesModifierDataBlockPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodesModifierDataBlock<'py> {
+        NodesModifierDataBlock(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierDataBlock<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierDataBlock";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

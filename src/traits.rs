@@ -34,14 +34,12 @@ pub struct BpyPropCollectionIterator<'py, A> {
 }
 
 impl<'py, A: BpyStruct<'py>> Iterator for BpyPropCollectionIterator<'py, A> {
-    type Item = A;
-    fn next(&mut self) -> Option<A> {
+    type Item = PyResult<A>;
+    fn next(&mut self) -> Option<PyResult<A>> {
         match self.iterator.call_method0("__next__") {
-            // TODO no unwrap
-            Ok(x) => Some(A::unchecked_from_bound(x)),
+            Ok(x) => Some(Ok(A::unchecked_from_bound(x))),
             Err(e) if e.is_instance_of::<PyStopIteration>(self.iterator.py()) => None,
-            // TODO no panic
-            Err(e) => panic!("{e}"),
+            Err(e) => Some(Err(e)),
         }
     }
 }

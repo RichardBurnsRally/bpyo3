@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerMetalType {
         match &*str {
             "METAL_POLE" => Ok(Self::MetalPole),
             "METAL_BARRIER" => Ok(Self::MetalBarrier),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerMetalType")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerMetalType: '{}'", &*str))),
         }
     }
 }

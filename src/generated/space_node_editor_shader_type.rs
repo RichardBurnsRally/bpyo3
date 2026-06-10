@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceNodeEditorShaderType {
             "OBJECT" => Ok(Self::Object),
             "WORLD" => Ok(Self::World),
             "LINESTYLE" => Ok(Self::Linestyle),
-            _ => Err(PyValueError::new_err("invalid SpaceNodeEditorShaderType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceNodeEditorShaderType: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ThemeCommonAnimPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeCommonAnimPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeCommonAnim<'py> {
+        ThemeCommonAnim(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeCommonAnim<'py> {
     const PYTHON_TYPE: &'static str = "ThemeCommonAnim";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

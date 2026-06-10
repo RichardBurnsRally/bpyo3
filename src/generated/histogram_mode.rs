@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for HistogramMode {
             "G" => Ok(Self::G),
             "B" => Ok(Self::B),
             "A" => Ok(Self::A),
-            _ => Err(PyValueError::new_err("invalid HistogramMode")),
+            _ => Err(PyValueError::new_err(format!("invalid HistogramMode: '{}'", &*str))),
         }
     }
 }

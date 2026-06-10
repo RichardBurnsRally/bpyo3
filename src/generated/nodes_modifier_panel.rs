@@ -73,6 +73,11 @@ impl Clone for NodesModifierPanelPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodesModifierPanelPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodesModifierPanel<'py> {
+        NodesModifierPanel(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierPanel<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierPanel";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

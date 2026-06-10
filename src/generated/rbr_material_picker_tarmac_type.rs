@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerTarmacType {
             "MEDIUM" => Ok(Self::Medium),
             "COARSE" => Ok(Self::Coarse),
             "BLACK_ICE" => Ok(Self::BlackIce),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerTarmacType")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerTarmacType: '{}'", &*str))),
         }
     }
 }

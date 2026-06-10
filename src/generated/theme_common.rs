@@ -22,6 +22,11 @@ impl Clone for ThemeCommonPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeCommonPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeCommon<'py> {
+        ThemeCommon(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeCommon<'py> {
     const PYTHON_TYPE: &'static str = "ThemeCommon";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,10 +64,16 @@ impl<'py> ThemeCommon<'py> {
   }
     pub fn get_anim(&self) -> PyResult<ThemeCommonAnim<'py>> {
         let x = self.bound().getattr("anim")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.anim: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curves(&self) -> PyResult<ThemeCommonCurves<'py>> {
         let x = self.bound().getattr("curves")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curves: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

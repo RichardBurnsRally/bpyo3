@@ -101,6 +101,11 @@ impl Clone for MaskPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaskPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Mask<'py> {
+        Mask(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Mask<'py> {
     const PYTHON_TYPE: &'static str = "Mask";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -164,6 +169,9 @@ impl<'py> Mask<'py> {
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingTrackPatternMatch {
         match &*str {
             "KEYFRAME" => Ok(Self::Keyframe),
             "PREV_FRAME" => Ok(Self::PrevFrame),
-            _ => Err(PyValueError::new_err("invalid MovieTrackingTrackPatternMatch")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingTrackPatternMatch: '{}'", &*str))),
         }
     }
 }

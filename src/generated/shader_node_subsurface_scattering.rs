@@ -22,6 +22,11 @@ impl Clone for ShaderNodeSubsurfaceScatteringPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeSubsurfaceScatteringPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeSubsurfaceScattering<'py> {
+        ShaderNodeSubsurfaceScattering(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeSubsurfaceScattering<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeSubsurfaceScattering";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

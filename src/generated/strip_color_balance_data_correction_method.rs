@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripColorBalanceDataCorrectionMethod {
         match &*str {
             "LIFT_GAMMA_GAIN" => Ok(Self::LiftGammaGain),
             "OFFSET_POWER_SLOPE" => Ok(Self::OffsetPowerSlope),
-            _ => Err(PyValueError::new_err("invalid StripColorBalanceDataCorrectionMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid StripColorBalanceDataCorrectionMethod: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for IKParamPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IKParamPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> IKParam<'py> {
+        IKParam(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for IKParam<'py> {
     const PYTHON_TYPE: &'static str = "IKParam";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

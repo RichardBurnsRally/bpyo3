@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerGroundSurface {
             "GRASS" => Ok(Self::Grass),
             "ROUGH" => Ok(Self::Rough),
             "DIRT" => Ok(Self::Dirt),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerGroundSurface")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerGroundSurface: '{}'", &*str))),
         }
     }
 }

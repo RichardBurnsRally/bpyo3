@@ -22,6 +22,11 @@ impl Clone for BrushCapabilitiesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BrushCapabilitiesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BrushCapabilities<'py> {
+        BrushCapabilities(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BrushCapabilities<'py> {
     const PYTHON_TYPE: &'static str = "BrushCapabilities";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

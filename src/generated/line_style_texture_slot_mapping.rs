@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleTextureSlotMapping {
             "CUBE" => Ok(Self::Cube),
             "TUBE" => Ok(Self::Tube),
             "SPHERE" => Ok(Self::Sphere),
-            _ => Err(PyValueError::new_err("invalid LineStyleTextureSlotMapping")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleTextureSlotMapping: '{}'", &*str))),
         }
     }
 }

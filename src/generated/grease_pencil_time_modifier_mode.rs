@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilTimeModifierMode {
             "FIX" => Ok(Self::Fix),
             "PINGPONG" => Ok(Self::Pingpong),
             "CHAIN" => Ok(Self::Chain),
-            _ => Err(PyValueError::new_err("invalid GreasePencilTimeModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTimeModifierMode: '{}'", &*str))),
         }
     }
 }

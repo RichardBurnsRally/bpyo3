@@ -22,6 +22,11 @@ impl Clone for ThemeSpreadsheetPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeSpreadsheetPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeSpreadsheet<'py> {
+        ThemeSpreadsheet(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeSpreadsheet<'py> {
     const PYTHON_TYPE: &'static str = "ThemeSpreadsheet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -66,6 +71,9 @@ impl<'py> ThemeSpreadsheet<'py> {
     }
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

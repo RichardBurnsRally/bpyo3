@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshSelectModeUvItems {
             "VERTEX" => Ok(Self::Vertex),
             "EDGE" => Ok(Self::Edge),
             "FACE" => Ok(Self::Face),
-            _ => Err(PyValueError::new_err("invalid MeshSelectModeUvItems")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshSelectModeUvItems: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewUiLineWidth {
             "THIN" => Ok(Self::Thin),
             "AUTO" => Ok(Self::Auto),
             "THICK" => Ok(Self::Thick),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewUiLineWidth")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewUiLineWidth: '{}'", &*str))),
         }
     }
 }

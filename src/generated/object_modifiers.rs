@@ -22,6 +22,11 @@ impl Clone for ObjectModifiersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ObjectModifiersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ObjectModifiers<'py> {
+        ObjectModifiers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ObjectModifiers<'py> {
     const PYTHON_TYPE: &'static str = "ObjectModifiers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

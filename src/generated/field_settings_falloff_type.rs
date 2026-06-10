@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsFalloffType {
             "CONE" => Ok(Self::Cone),
             "SPHERE" => Ok(Self::Sphere),
             "TUBE" => Ok(Self::Tube),
-            _ => Err(PyValueError::new_err("invalid FieldSettingsFalloffType")),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsFalloffType: '{}'", &*str))),
         }
     }
 }

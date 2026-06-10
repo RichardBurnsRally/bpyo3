@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageFormatSettingsMediaType {
             "IMAGE" => Ok(Self::Image),
             "MULTI_LAYER_IMAGE" => Ok(Self::MultiLayerImage),
             "VIDEO" => Ok(Self::Video),
-            _ => Err(PyValueError::new_err("invalid ImageFormatSettingsMediaType")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageFormatSettingsMediaType: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingBackgroundType {
             "THEME" => Ok(Self::Theme),
             "WORLD" => Ok(Self::World),
             "VIEWPORT" => Ok(Self::Viewport),
-            _ => Err(PyValueError::new_err("invalid View3DShadingBackgroundType")),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingBackgroundType: '{}'", &*str))),
         }
     }
 }

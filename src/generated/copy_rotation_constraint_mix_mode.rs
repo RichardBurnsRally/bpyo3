@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CopyRotationConstraintMixMode {
             "BEFORE" => Ok(Self::Before),
             "AFTER" => Ok(Self::After),
             "OFFSET" => Ok(Self::Offset),
-            _ => Err(PyValueError::new_err("invalid CopyRotationConstraintMixMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CopyRotationConstraintMixMode: '{}'", &*str))),
         }
     }
 }

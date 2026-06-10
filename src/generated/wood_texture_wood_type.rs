@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WoodTextureWoodType {
             "RINGS" => Ok(Self::Rings),
             "BANDNOISE" => Ok(Self::Bandnoise),
             "RINGNOISE" => Ok(Self::Ringnoise),
-            _ => Err(PyValueError::new_err("invalid WoodTextureWoodType")),
+            _ => Err(PyValueError::new_err(format!("invalid WoodTextureWoodType: '{}'", &*str))),
         }
     }
 }

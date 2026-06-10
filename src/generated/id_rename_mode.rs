@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IDRenameMode {
             "NEVER" => Ok(Self::Never),
             "ALWAYS" => Ok(Self::Always),
             "SAME_ROOT" => Ok(Self::SameRoot),
-            _ => Err(PyValueError::new_err("invalid IDRenameMode")),
+            _ => Err(PyValueError::new_err(format!("invalid IDRenameMode: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeSequenceMode {
             "EXTEND" => Ok(Self::Extend),
             "REPEAT" => Ok(Self::Repeat),
             "PING_PONG" => Ok(Self::PingPong),
-            _ => Err(PyValueError::new_err("invalid VolumeSequenceMode")),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeSequenceMode: '{}'", &*str))),
         }
     }
 }

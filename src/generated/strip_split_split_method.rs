@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripSplitSplitMethod {
         match &*str {
             "SOFT" => Ok(Self::Soft),
             "HARD" => Ok(Self::Hard),
-            _ => Err(PyValueError::new_err("invalid StripSplitSplitMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid StripSplitSplitMethod: '{}'", &*str))),
         }
     }
 }

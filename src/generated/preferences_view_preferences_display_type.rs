@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewPreferencesDisplayType {
         match &*str {
             "SCREEN" => Ok(Self::Screen),
             "WINDOW" => Ok(Self::Window),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewPreferencesDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewPreferencesDisplayType: '{}'", &*str))),
         }
     }
 }

@@ -73,6 +73,11 @@ impl Clone for PathComparePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PathComparePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PathCompare<'py> {
+        PathCompare(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PathCompare<'py> {
     const PYTHON_TYPE: &'static str = "PathCompare";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

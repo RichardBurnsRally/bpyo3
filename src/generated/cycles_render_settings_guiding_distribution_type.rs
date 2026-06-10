@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsGuidingDistributionT
             "PARALLAX_AWARE_VMM" => Ok(Self::ParallaxAwareVmm),
             "DIRECTIONAL_QUAD_TREE" => Ok(Self::DirectionalQuadTree),
             "VMM" => Ok(Self::Vmm),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsGuidingDistributionType")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsGuidingDistributionType: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for LightProbePlanePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LightProbePlanePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LightProbePlane<'py> {
+        LightProbePlane(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LightProbePlane<'py> {
     const PYTHON_TYPE: &'static str = "LightProbePlane";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

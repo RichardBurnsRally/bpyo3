@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushTextureSlotMaskMapMode {
             "TILED" => Ok(Self::Tiled),
             "RANDOM" => Ok(Self::Random),
             "STENCIL" => Ok(Self::Stencil),
-            _ => Err(PyValueError::new_err("invalid BrushTextureSlotMaskMapMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushTextureSlotMaskMapMode: '{}'", &*str))),
         }
     }
 }

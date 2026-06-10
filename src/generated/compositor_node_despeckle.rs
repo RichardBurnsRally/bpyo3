@@ -22,6 +22,11 @@ impl Clone for CompositorNodeDespecklePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeDespecklePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeDespeckle<'py> {
+        CompositorNodeDespeckle(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeDespeckle<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeDespeckle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

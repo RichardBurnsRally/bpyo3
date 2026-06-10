@@ -22,6 +22,11 @@ impl Clone for BevelModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BevelModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BevelModifier<'py> {
+        BevelModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BevelModifier<'py> {
     const PYTHON_TYPE: &'static str = "BevelModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -221,6 +226,9 @@ impl<'py> BevelModifier<'py> {
     }
     pub fn get_custom_profile(&self) -> PyResult<CurveProfile<'py>> {
         let x = self.bound().getattr("custom_profile")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.custom_profile: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_vmesh_method(&self) -> PyResult<BevelModifierVmeshMethod> {

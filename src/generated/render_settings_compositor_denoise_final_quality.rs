@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsCompositorDenoiseFinalQual
             "HIGH" => Ok(Self::High),
             "BALANCED" => Ok(Self::Balanced),
             "FAST" => Ok(Self::Fast),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsCompositorDenoiseFinalQuality")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsCompositorDenoiseFinalQuality: '{}'", &*str))),
         }
     }
 }

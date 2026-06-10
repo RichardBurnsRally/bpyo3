@@ -57,7 +57,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsRotationMode {
             "OB_X" => Ok(Self::ObX),
             "OB_Y" => Ok(Self::ObY),
             "OB_Z" => Ok(Self::ObZ),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsRotationMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsRotationMode: '{}'", &*str))),
         }
     }
 }

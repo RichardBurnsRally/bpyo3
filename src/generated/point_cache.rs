@@ -22,6 +22,11 @@ impl Clone for PointCachePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PointCachePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PointCache<'py> {
+        PointCache(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PointCache<'py> {
     const PYTHON_TYPE: &'static str = "PointCache";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

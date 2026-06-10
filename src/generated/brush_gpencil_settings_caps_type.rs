@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsCapsType {
         match &*str {
             "ROUND" => Ok(Self::Round),
             "FLAT" => Ok(Self::Flat),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilSettingsCapsType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsCapsType: '{}'", &*str))),
         }
     }
 }

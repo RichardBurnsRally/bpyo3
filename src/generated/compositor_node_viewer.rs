@@ -22,6 +22,11 @@ impl Clone for CompositorNodeViewerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeViewerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeViewer<'py> {
+        CompositorNodeViewer(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeViewer<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeViewer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

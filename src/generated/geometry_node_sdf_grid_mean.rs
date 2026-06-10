@@ -22,6 +22,11 @@ impl Clone for GeometryNodeSDFGridMeanPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeSDFGridMeanPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSDFGridMean<'py> {
+        GeometryNodeSDFGridMean(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSDFGridMean<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridMean";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingSettingsCleanAction {
             "SELECT" => Ok(Self::Select),
             "DELETE_TRACK" => Ok(Self::DeleteTrack),
             "DELETE_SEGMENTS" => Ok(Self::DeleteSegments),
-            _ => Err(PyValueError::new_err("invalid MovieTrackingSettingsCleanAction")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingSettingsCleanAction: '{}'", &*str))),
         }
     }
 }

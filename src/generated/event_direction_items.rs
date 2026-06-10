@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for EventDirectionItems {
             "SOUTH_WEST" => Ok(Self::SouthWest),
             "WEST" => Ok(Self::West),
             "NORTH_WEST" => Ok(Self::NorthWest),
-            _ => Err(PyValueError::new_err("invalid EventDirectionItems")),
+            _ => Err(PyValueError::new_err(format!("invalid EventDirectionItems: '{}'", &*str))),
         }
     }
 }

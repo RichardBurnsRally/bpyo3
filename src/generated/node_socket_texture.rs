@@ -22,6 +22,11 @@ impl Clone for NodeSocketTexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketTexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketTexture<'py> {
+        NodeSocketTexture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketTexture<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

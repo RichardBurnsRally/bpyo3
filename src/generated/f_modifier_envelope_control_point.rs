@@ -101,6 +101,11 @@ impl Clone for FModifierEnvelopeControlPointPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FModifierEnvelopeControlPointPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FModifierEnvelopeControlPoint<'py> {
+        FModifierEnvelopeControlPoint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierEnvelopeControlPoint<'py> {
     const PYTHON_TYPE: &'static str = "FModifierEnvelopeControlPoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_CalligraphyBl
             "DIFFERENCE" => Ok(Self::Difference),
             "MINIMUM" => Ok(Self::Minimum),
             "MAXIMUM" => Ok(Self::Maximum),
-            _ => Err(PyValueError::new_err("invalid LineStyleThicknessModifier_CalligraphyBlend")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_CalligraphyBlend: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVectorTransformVectorType {
             "POINT" => Ok(Self::Point),
             "VECTOR" => Ok(Self::Vector),
             "NORMAL" => Ok(Self::Normal),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeVectorTransformVectorType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVectorTransformVectorType: '{}'", &*str))),
         }
     }
 }

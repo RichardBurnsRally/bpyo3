@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceOutlinerDisplayMode {
             "DATA_API" => Ok(Self::DataApi),
             "LIBRARY_OVERRIDES" => Ok(Self::LibraryOverrides),
             "ORPHAN_DATA" => Ok(Self::OrphanData),
-            _ => Err(PyValueError::new_err("invalid SpaceOutlinerDisplayMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceOutlinerDisplayMode: '{}'", &*str))),
         }
     }
 }

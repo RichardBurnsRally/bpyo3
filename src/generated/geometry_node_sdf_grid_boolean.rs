@@ -22,6 +22,11 @@ impl Clone for GeometryNodeSDFGridBooleanPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeSDFGridBooleanPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSDFGridBoolean<'py> {
+        GeometryNodeSDFGridBoolean(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSDFGridBoolean<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridBoolean";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for AnimDataPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AnimDataPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AnimData<'py> {
+        AnimData(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AnimData<'py> {
     const PYTHON_TYPE: &'static str = "AnimData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

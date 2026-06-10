@@ -607,6 +607,11 @@ impl Clone for FreestyleLineStylePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FreestyleLineStylePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FreestyleLineStyle<'py> {
+        FreestyleLineStyle(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FreestyleLineStyle<'py> {
     const PYTHON_TYPE: &'static str = "FreestyleLineStyle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -990,10 +995,16 @@ impl<'py> FreestyleLineStyle<'py> {
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_nodes(&self) -> PyResult<bool> {

@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsMeshType {
             "STATIC_SHAPE_COLLISION" => Ok(Self::StaticShapeCollision),
             "FENCE" => Ok(Self::Fence),
             "WATER_SPLASH" => Ok(Self::WaterSplash),
-            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsMeshType")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsMeshType: '{}'", &*str))),
         }
     }
 }

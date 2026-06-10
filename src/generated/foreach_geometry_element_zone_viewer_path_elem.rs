@@ -22,6 +22,11 @@ impl Clone for ForeachGeometryElementZoneViewerPathElemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ForeachGeometryElementZoneViewerPathElemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ForeachGeometryElementZoneViewerPathElem<'py> {
+        ForeachGeometryElementZoneViewerPathElem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ForeachGeometryElementZoneViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "ForeachGeometryElementZoneViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

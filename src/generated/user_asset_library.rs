@@ -73,6 +73,11 @@ impl Clone for UserAssetLibraryPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl UserAssetLibraryPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> UserAssetLibrary<'py> {
+        UserAssetLibrary(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for UserAssetLibrary<'py> {
     const PYTHON_TYPE: &'static str = "UserAssetLibrary";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

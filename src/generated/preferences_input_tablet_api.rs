@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesInputTabletApi {
             "AUTOMATIC" => Ok(Self::Automatic),
             "WINDOWS_INK" => Ok(Self::WindowsInk),
             "WINTAB" => Ok(Self::Wintab),
-            _ => Err(PyValueError::new_err("invalid PreferencesInputTabletApi")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputTabletApi: '{}'", &*str))),
         }
     }
 }

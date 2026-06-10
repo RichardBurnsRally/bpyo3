@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEVolumetricTileSize {
             "4" => Ok(Self::N4),
             "8" => Ok(Self::N8),
             "16" => Ok(Self::N16),
-            _ => Err(PyValueError::new_err("invalid SceneEEVEEVolumetricTileSize")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEVolumetricTileSize: '{}'", &*str))),
         }
     }
 }

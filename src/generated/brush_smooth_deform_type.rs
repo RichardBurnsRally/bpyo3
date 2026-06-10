@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushSmoothDeformType {
         match &*str {
             "LAPLACIAN" => Ok(Self::Laplacian),
             "SURFACE" => Ok(Self::Surface),
-            _ => Err(PyValueError::new_err("invalid BrushSmoothDeformType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushSmoothDeformType: '{}'", &*str))),
         }
     }
 }

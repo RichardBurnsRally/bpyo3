@@ -22,6 +22,11 @@ impl Clone for QuaternionAttributePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl QuaternionAttributePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> QuaternionAttribute<'py> {
+        QuaternionAttribute(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for QuaternionAttribute<'py> {
     const PYTHON_TYPE: &'static str = "QuaternionAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

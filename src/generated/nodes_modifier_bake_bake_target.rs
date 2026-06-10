@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodesModifierBakeBakeTarget {
             "INHERIT" => Ok(Self::Inherit),
             "PACKED" => Ok(Self::Packed),
             "DISK" => Ok(Self::Disk),
-            _ => Err(PyValueError::new_err("invalid NodesModifierBakeBakeTarget")),
+            _ => Err(PyValueError::new_err(format!("invalid NodesModifierBakeBakeTarget: '{}'", &*str))),
         }
     }
 }

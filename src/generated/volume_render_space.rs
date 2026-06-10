@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeRenderSpace {
         match &*str {
             "OBJECT" => Ok(Self::Object),
             "WORLD" => Ok(Self::World),
-            _ => Err(PyValueError::new_err("invalid VolumeRenderSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeRenderSpace: '{}'", &*str))),
         }
     }
 }

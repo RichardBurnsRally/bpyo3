@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageColorModeItems {
             "BW" => Ok(Self::Bw),
             "RGB" => Ok(Self::Rgb),
             "RGBA" => Ok(Self::Rgba),
-            _ => Err(PyValueError::new_err("invalid ImageColorModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageColorModeItems: '{}'", &*str))),
         }
     }
 }

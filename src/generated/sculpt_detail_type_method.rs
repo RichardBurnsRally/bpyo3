@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SculptDetailTypeMethod {
             "CONSTANT" => Ok(Self::Constant),
             "BRUSH" => Ok(Self::Brush),
             "MANUAL" => Ok(Self::Manual),
-            _ => Err(PyValueError::new_err("invalid SculptDetailTypeMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid SculptDetailTypeMethod: '{}'", &*str))),
         }
     }
 }

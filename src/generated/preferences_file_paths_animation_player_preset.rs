@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesFilePathsAnimationPlayerPrese
             "RV" => Ok(Self::Rv),
             "MPLAYER" => Ok(Self::Mplayer),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid PreferencesFilePathsAnimationPlayerPreset")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesFilePathsAnimationPlayerPreset: '{}'", &*str))),
         }
     }
 }

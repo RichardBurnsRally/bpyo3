@@ -22,6 +22,11 @@ impl Clone for CurvePaintSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CurvePaintSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CurvePaintSettings<'py> {
+        CurvePaintSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CurvePaintSettings<'py> {
     const PYTHON_TYPE: &'static str = "CurvePaintSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

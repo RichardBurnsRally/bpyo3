@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorManagedDisplaySettingsEmulation {
         match &*str {
             "OFF" => Ok(Self::Off),
             "AUTO" => Ok(Self::Auto),
-            _ => Err(PyValueError::new_err("invalid ColorManagedDisplaySettingsEmulation")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorManagedDisplaySettingsEmulation: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectIsModifiedSettings {
         match &*str {
             "PREVIEW" => Ok(Self::Preview),
             "RENDER" => Ok(Self::Render),
-            _ => Err(PyValueError::new_err("invalid ObjectIsModifiedSettings")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectIsModifiedSettings: '{}'", &*str))),
         }
     }
 }

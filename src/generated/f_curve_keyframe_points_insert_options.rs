@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FCurveKeyframePointsInsertOptions {
             "REPLACE" => Ok(Self::Replace),
             "NEEDED" => Ok(Self::Needed),
             "FAST" => Ok(Self::Fast),
-            _ => Err(PyValueError::new_err("invalid FCurveKeyframePointsInsertOptions")),
+            _ => Err(PyValueError::new_err(format!("invalid FCurveKeyframePointsInsertOptions: '{}'", &*str))),
         }
     }
 }

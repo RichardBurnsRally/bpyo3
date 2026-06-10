@@ -22,6 +22,11 @@ impl Clone for CompositorNodeScalePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeScalePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeScale<'py> {
+        CompositorNodeScale(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeScale<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeScale";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

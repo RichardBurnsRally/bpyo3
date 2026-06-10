@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_AlongStrokeBlend 
             "DIFFERENCE" => Ok(Self::Difference),
             "MINIMUM" => Ok(Self::Minimum),
             "MAXIMUM" => Ok(Self::Maximum),
-            _ => Err(PyValueError::new_err("invalid LineStyleAlphaModifier_AlongStrokeBlend")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_AlongStrokeBlend: '{}'", &*str))),
         }
     }
 }

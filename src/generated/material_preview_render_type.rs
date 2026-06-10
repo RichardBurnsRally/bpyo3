@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialPreviewRenderType {
             "SHADERBALL" => Ok(Self::Shaderball),
             "CLOTH" => Ok(Self::Cloth),
             "FLUID" => Ok(Self::Fluid),
-            _ => Err(PyValueError::new_err("invalid MaterialPreviewRenderType")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialPreviewRenderType: '{}'", &*str))),
         }
     }
 }

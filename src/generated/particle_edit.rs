@@ -22,6 +22,11 @@ impl Clone for ParticleEditPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ParticleEditPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleEdit<'py> {
+        ParticleEdit(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleEdit<'py> {
     const PYTHON_TYPE: &'static str = "ParticleEdit";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -136,6 +141,9 @@ impl<'py> ParticleEdit<'py> {
     }
     pub fn get_brush(&self) -> PyResult<ParticleBrush<'py>> {
         let x = self.bound().getattr("brush")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.brush: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_display_step(&self) -> PyResult<i64> {
@@ -169,6 +177,9 @@ impl<'py> ParticleEdit<'py> {
     }
     pub fn get_object(&self) -> PyResult<Object<'py>> {
         let x = self.bound().getattr("object")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.object: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_shape_object(&self) -> PyResult<Option<Object<'py>>> {

@@ -22,6 +22,11 @@ impl Clone for CompositorNodeConvolvePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeConvolvePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeConvolve<'py> {
+        CompositorNodeConvolve(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeConvolve<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeConvolve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

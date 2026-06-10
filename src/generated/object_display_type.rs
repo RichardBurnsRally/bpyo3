@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectDisplayType {
             "WIRE" => Ok(Self::Wire),
             "SOLID" => Ok(Self::Solid),
             "TEXTURED" => Ok(Self::Textured),
-            _ => Err(PyValueError::new_err("invalid ObjectDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectDisplayType: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for StripsMetaPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StripsMetaPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> StripsMeta<'py> {
+        StripsMeta(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for StripsMeta<'py> {
     const PYTHON_TYPE: &'static str = "StripsMeta";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SolidifyModifierNonmanifoldThicknessMode
             "FIXED" => Ok(Self::Fixed),
             "EVEN" => Ok(Self::Even),
             "CONSTRAINTS" => Ok(Self::Constraints),
-            _ => Err(PyValueError::new_err("invalid SolidifyModifierNonmanifoldThicknessMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SolidifyModifierNonmanifoldThicknessMode: '{}'", &*str))),
         }
     }
 }

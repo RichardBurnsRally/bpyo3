@@ -22,6 +22,11 @@ impl Clone for LimitScaleConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LimitScaleConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LimitScaleConstraint<'py> {
+        LimitScaleConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LimitScaleConstraint<'py> {
     const PYTHON_TYPE: &'static str = "LimitScaleConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

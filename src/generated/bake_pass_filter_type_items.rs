@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BakePassFilterTypeItems {
             "DIFFUSE" => Ok(Self::Diffuse),
             "GLOSSY" => Ok(Self::Glossy),
             "TRANSMISSION" => Ok(Self::Transmission),
-            _ => Err(PyValueError::new_err("invalid BakePassFilterTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BakePassFilterTypeItems: '{}'", &*str))),
         }
     }
 }

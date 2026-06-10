@@ -22,6 +22,11 @@ impl Clone for MagicTexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MagicTexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MagicTexture<'py> {
+        MagicTexture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MagicTexture<'py> {
     const PYTHON_TYPE: &'static str = "MagicTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

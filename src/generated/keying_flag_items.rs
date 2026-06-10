@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for KeyingFlagItems {
         match &*str {
             "INSERTKEY_NEEDED" => Ok(Self::InsertkeyNeeded),
             "INSERTKEY_VISUAL" => Ok(Self::InsertkeyVisual),
-            _ => Err(PyValueError::new_err("invalid KeyingFlagItems")),
+            _ => Err(PyValueError::new_err(format!("invalid KeyingFlagItems: '{}'", &*str))),
         }
     }
 }

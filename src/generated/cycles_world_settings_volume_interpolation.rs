@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesWorldSettingsVolumeInterpolation {
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "CUBIC" => Ok(Self::Cubic),
-            _ => Err(PyValueError::new_err("invalid CyclesWorldSettingsVolumeInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesWorldSettingsVolumeInterpolation: '{}'", &*str))),
         }
     }
 }

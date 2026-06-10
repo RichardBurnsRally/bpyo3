@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleSortKey {
             "2D_LENGTH" => Ok(Self::N2DLength),
             "PROJECTED_X" => Ok(Self::ProjectedX),
             "PROJECTED_Y" => Ok(Self::ProjectedY),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineStyleSortKey")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleSortKey: '{}'", &*str))),
         }
     }
 }

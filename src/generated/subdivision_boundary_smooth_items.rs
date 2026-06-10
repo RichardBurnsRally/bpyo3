@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SubdivisionBoundarySmoothItems {
         match &*str {
             "PRESERVE_CORNERS" => Ok(Self::PreserveCorners),
             "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err("invalid SubdivisionBoundarySmoothItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SubdivisionBoundarySmoothItems: '{}'", &*str))),
         }
     }
 }

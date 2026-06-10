@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MetaStripAlphaMode {
         match &*str {
             "STRAIGHT" => Ok(Self::Straight),
             "PREMUL" => Ok(Self::Premul),
-            _ => Err(PyValueError::new_err("invalid MetaStripAlphaMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MetaStripAlphaMode: '{}'", &*str))),
         }
     }
 }

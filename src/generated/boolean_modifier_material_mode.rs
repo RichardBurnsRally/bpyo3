@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BooleanModifierMaterialMode {
         match &*str {
             "INDEX" => Ok(Self::Index),
             "TRANSFER" => Ok(Self::Transfer),
-            _ => Err(PyValueError::new_err("invalid BooleanModifierMaterialMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BooleanModifierMaterialMode: '{}'", &*str))),
         }
     }
 }

@@ -69,7 +69,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LinestyleGeometryModifierTypeItems {
             "SINUS_DISPLACEMENT" => Ok(Self::SinusDisplacement),
             "SPATIAL_NOISE" => Ok(Self::SpatialNoise),
             "TIP_REMOVER" => Ok(Self::TipRemover),
-            _ => Err(PyValueError::new_err("invalid LinestyleGeometryModifierTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid LinestyleGeometryModifierTypeItems: '{}'", &*str))),
         }
     }
 }

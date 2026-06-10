@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectParentType {
             "VERTEX" => Ok(Self::Vertex),
             "VERTEX_3" => Ok(Self::Vertex3),
             "BONE" => Ok(Self::Bone),
-            _ => Err(PyValueError::new_err("invalid ObjectParentType")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectParentType: '{}'", &*str))),
         }
     }
 }

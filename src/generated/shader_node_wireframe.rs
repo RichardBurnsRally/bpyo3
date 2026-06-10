@@ -22,6 +22,11 @@ impl Clone for ShaderNodeWireframePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeWireframePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeWireframe<'py> {
+        ShaderNodeWireframe(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeWireframe<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeWireframe";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

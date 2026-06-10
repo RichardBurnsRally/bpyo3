@@ -22,6 +22,11 @@ impl Clone for FunctionNodeMatrixMultiplyPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeMatrixMultiplyPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeMatrixMultiply<'py> {
+        FunctionNodeMatrixMultiply(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeMatrixMultiply<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeMatrixMultiply";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

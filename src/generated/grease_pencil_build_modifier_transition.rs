@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilBuildModifierTransition {
             "GROW" => Ok(Self::Grow),
             "SHRINK" => Ok(Self::Shrink),
             "FADE" => Ok(Self::Fade),
-            _ => Err(PyValueError::new_err("invalid GreasePencilBuildModifierTransition")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilBuildModifierTransition: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for DecimateModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DecimateModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DecimateModifier<'py> {
+        DecimateModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DecimateModifier<'py> {
     const PYTHON_TYPE: &'static str = "DecimateModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

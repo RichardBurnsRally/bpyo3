@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RemeshModifierMode {
             "SMOOTH" => Ok(Self::Smooth),
             "SHARP" => Ok(Self::Sharp),
             "VOXEL" => Ok(Self::Voxel),
-            _ => Err(PyValueError::new_err("invalid RemeshModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid RemeshModifierMode: '{}'", &*str))),
         }
     }
 }

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BeztripleKeyframeTypeItems {
             "EXTREME" => Ok(Self::Extreme),
             "JITTER" => Ok(Self::Jitter),
             "GENERATED" => Ok(Self::Generated),
-            _ => Err(PyValueError::new_err("invalid BeztripleKeyframeTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BeztripleKeyframeTypeItems: '{}'", &*str))),
         }
     }
 }

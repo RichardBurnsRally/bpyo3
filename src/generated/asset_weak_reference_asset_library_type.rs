@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AssetWeakReferenceAssetLibraryType {
             "LOCAL" => Ok(Self::Local),
             "ESSENTIALS" => Ok(Self::Essentials),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid AssetWeakReferenceAssetLibraryType")),
+            _ => Err(PyValueError::new_err(format!("invalid AssetWeakReferenceAssetLibraryType: '{}'", &*str))),
         }
     }
 }

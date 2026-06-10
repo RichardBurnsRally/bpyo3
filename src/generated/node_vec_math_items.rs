@@ -114,7 +114,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeVecMathItems {
             "SINE" => Ok(Self::Sine),
             "COSINE" => Ok(Self::Cosine),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err("invalid NodeVecMathItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeVecMathItems: '{}'", &*str))),
         }
     }
 }

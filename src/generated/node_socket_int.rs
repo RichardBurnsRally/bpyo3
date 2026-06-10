@@ -22,6 +22,11 @@ impl Clone for NodeSocketIntPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketIntPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketInt<'py> {
+        NodeSocketInt(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketInt<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketInt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

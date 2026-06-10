@@ -22,6 +22,11 @@ impl Clone for ShaderNodeHoldoutPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeHoldoutPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeHoldout<'py> {
+        ShaderNodeHoldout(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeHoldout<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeHoldout";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceSequenceEditorDisplayMode {
             "RGB_PARADE" => Ok(Self::RgbParade),
             "VECTOR_SCOPE" => Ok(Self::VectorScope),
             "HISTOGRAM" => Ok(Self::Histogram),
-            _ => Err(PyValueError::new_err("invalid SpaceSequenceEditorDisplayMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceSequenceEditorDisplayMode: '{}'", &*str))),
         }
     }
 }

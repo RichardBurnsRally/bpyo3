@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsMetadataInput {
         match &*str {
             "SCENE" => Ok(Self::Scene),
             "STRIPS" => Ok(Self::Strips),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsMetadataInput")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsMetadataInput: '{}'", &*str))),
         }
     }
 }

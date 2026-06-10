@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewColorPickerType {
             "SQUARE_SV" => Ok(Self::SquareSv),
             "SQUARE_HS" => Ok(Self::SquareHs),
             "SQUARE_HV" => Ok(Self::SquareHv),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewColorPickerType")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewColorPickerType: '{}'", &*str))),
         }
     }
 }

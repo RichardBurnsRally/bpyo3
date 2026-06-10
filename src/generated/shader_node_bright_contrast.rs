@@ -22,6 +22,11 @@ impl Clone for ShaderNodeBrightContrastPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeBrightContrastPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBrightContrast<'py> {
+        ShaderNodeBrightContrast(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeBrightContrast<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeBrightContrast";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

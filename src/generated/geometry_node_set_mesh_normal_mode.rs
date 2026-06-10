@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeSetMeshNormalMode {
             "SHARPNESS" => Ok(Self::Sharpness),
             "FREE" => Ok(Self::Free),
             "TANGENT_SPACE" => Ok(Self::TangentSpace),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeSetMeshNormalMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeSetMeshNormalMode: '{}'", &*str))),
         }
     }
 }

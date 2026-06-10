@@ -22,6 +22,11 @@ impl Clone for MaskModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaskModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MaskModifier<'py> {
+        MaskModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MaskModifier<'py> {
     const PYTHON_TYPE: &'static str = "MaskModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

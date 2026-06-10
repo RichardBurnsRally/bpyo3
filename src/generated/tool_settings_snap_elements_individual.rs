@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsSnapElementsIndividual {
         match &*str {
             "FACE_PROJECT" => Ok(Self::FaceProject),
             "FACE_NEAREST" => Ok(Self::FaceNearest),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsSnapElementsIndividual")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapElementsIndividual: '{}'", &*str))),
         }
     }
 }

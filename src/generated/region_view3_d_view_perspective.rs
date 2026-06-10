@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RegionView3DViewPerspective {
             "PERSP" => Ok(Self::Persp),
             "ORTHO" => Ok(Self::Ortho),
             "CAMERA" => Ok(Self::Camera),
-            _ => Err(PyValueError::new_err("invalid RegionView3DViewPerspective")),
+            _ => Err(PyValueError::new_err(format!("invalid RegionView3DViewPerspective: '{}'", &*str))),
         }
     }
 }

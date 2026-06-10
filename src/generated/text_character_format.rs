@@ -143,6 +143,11 @@ impl Clone for TextCharacterFormatPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextCharacterFormatPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextCharacterFormat<'py> {
+        TextCharacterFormat(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextCharacterFormat<'py> {
     const PYTHON_TYPE: &'static str = "TextCharacterFormat";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

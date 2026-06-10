@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SnapAnimationElementItems {
             "FRAME" => Ok(Self::Frame),
             "SECOND" => Ok(Self::Second),
             "MARKER" => Ok(Self::Marker),
-            _ => Err(PyValueError::new_err("invalid SnapAnimationElementItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SnapAnimationElementItems: '{}'", &*str))),
         }
     }
 }

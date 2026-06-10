@@ -299,6 +299,11 @@ impl Clone for ImagePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ImagePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Image<'py> {
+        Image(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Image<'py> {
     const PYTHON_TYPE: &'static str = "Image";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -369,6 +374,9 @@ impl<'py> Image<'py> {
     }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_packed_files(&self) -> PyResult<BpyPropCollection<'py, ImagePackedFile<'py>>> {
@@ -498,6 +506,9 @@ impl<'py> Image<'py> {
     }
     pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
         let x = self.bound().getattr("colorspace_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_alpha_mode(&self) -> PyResult<ImageAlphaMode> {
@@ -530,6 +541,9 @@ impl<'py> Image<'py> {
     }
     pub fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
         let x = self.bound().getattr("stereo_3d_format")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.stereo_3d_format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn save_render(

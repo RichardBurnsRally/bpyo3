@@ -22,6 +22,11 @@ impl Clone for NodeClosureInputPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeClosureInputPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeClosureInput<'py> {
+        NodeClosureInput(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeClosureInput<'py> {
     const PYTHON_TYPE: &'static str = "NodeClosureInput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -61,6 +66,9 @@ impl<'py> NodeClosureInput<'py> {
   }
     pub fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("paired_output")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.paired_output: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn pair_with_output<T0>(

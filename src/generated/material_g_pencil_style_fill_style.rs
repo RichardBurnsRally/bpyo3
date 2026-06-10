@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialGPencilStyleFillStyle {
             "SOLID" => Ok(Self::Solid),
             "GRADIENT" => Ok(Self::Gradient),
             "TEXTURE" => Ok(Self::Texture),
-            _ => Err(PyValueError::new_err("invalid MaterialGPencilStyleFillStyle")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialGPencilStyleFillStyle: '{}'", &*str))),
         }
     }
 }

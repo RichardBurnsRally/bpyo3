@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeDomainEdgeFaceItems {
         match &*str {
             "EDGE" => Ok(Self::Edge),
             "FACE" => Ok(Self::Face),
-            _ => Err(PyValueError::new_err("invalid AttributeDomainEdgeFaceItems")),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeDomainEdgeFaceItems: '{}'", &*str))),
         }
     }
 }

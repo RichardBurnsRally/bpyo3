@@ -22,6 +22,11 @@ impl Clone for ShaderNodeLightPathPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeLightPathPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeLightPath<'py> {
+        ShaderNodeLightPath(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeLightPath<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeLightPath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

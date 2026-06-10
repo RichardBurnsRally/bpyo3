@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceView3DStereo3DCamera {
             "LEFT" => Ok(Self::Left),
             "RIGHT" => Ok(Self::Right),
             "S3D" => Ok(Self::S3D),
-            _ => Err(PyValueError::new_err("invalid SpaceView3DStereo3DCamera")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceView3DStereo3DCamera: '{}'", &*str))),
         }
     }
 }

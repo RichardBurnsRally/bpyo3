@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeOutputMaterialTarget {
             "ALL" => Ok(Self::All),
             "EEVEE" => Ok(Self::Eevee),
             "CYCLES" => Ok(Self::Cycles),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeOutputMaterialTarget")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeOutputMaterialTarget: '{}'", &*str))),
         }
     }
 }

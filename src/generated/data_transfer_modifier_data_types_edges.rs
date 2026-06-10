@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DataTransferModifierDataTypesEdges {
             "CREASE" => Ok(Self::Crease),
             "BEVEL_WEIGHT_EDGE" => Ok(Self::BevelWeightEdge),
             "FREESTYLE_EDGE" => Ok(Self::FreestyleEdge),
-            _ => Err(PyValueError::new_err("invalid DataTransferModifierDataTypesEdges")),
+            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesEdges: '{}'", &*str))),
         }
     }
 }

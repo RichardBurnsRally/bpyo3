@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEGiCubemapResolution {
             "1024" => Ok(Self::N1024),
             "2048" => Ok(Self::N2048),
             "4096" => Ok(Self::N4096),
-            _ => Err(PyValueError::new_err("invalid SceneEEVEEGiCubemapResolution")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEGiCubemapResolution: '{}'", &*str))),
         }
     }
 }

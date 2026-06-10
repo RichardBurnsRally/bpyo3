@@ -22,6 +22,11 @@ impl Clone for RenderViewsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RenderViewsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RenderViews<'py> {
+        RenderViews(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RenderViews<'py> {
     const PYTHON_TYPE: &'static str = "RenderViews";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -66,6 +71,9 @@ impl<'py> RenderViews<'py> {
     }
     pub fn get_active(&self) -> PyResult<SceneRenderView<'py>> {
         let x = self.bound().getattr("active")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_active(&self, v: &SceneRenderView<'py>) -> PyResult<()> {

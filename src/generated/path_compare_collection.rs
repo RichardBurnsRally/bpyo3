@@ -22,6 +22,11 @@ impl Clone for PathCompareCollectionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PathCompareCollectionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PathCompareCollection<'py> {
+        PathCompareCollection(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PathCompareCollection<'py> {
     const PYTHON_TYPE: &'static str = "PathCompareCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightMixModifierMaskTexUseChannel
             "SAT" => Ok(Self::Sat),
             "VAL" => Ok(Self::Val),
             "ALPHA" => Ok(Self::Alpha),
-            _ => Err(PyValueError::new_err("invalid VertexWeightMixModifierMaskTexUseChannel")),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightMixModifierMaskTexUseChannel: '{}'", &*str))),
         }
     }
 }

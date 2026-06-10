@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageFormatSettingsJpeg2KCodec {
         match &*str {
             "JP2" => Ok(Self::Jp2),
             "J2K" => Ok(Self::J2K),
-            _ => Err(PyValueError::new_err("invalid ImageFormatSettingsJpeg2KCodec")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageFormatSettingsJpeg2KCodec: '{}'", &*str))),
         }
     }
 }

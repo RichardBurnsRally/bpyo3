@@ -22,6 +22,11 @@ impl Clone for ShaderNodeGammaPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeGammaPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeGamma<'py> {
+        ShaderNodeGamma(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeGamma<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeGamma";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

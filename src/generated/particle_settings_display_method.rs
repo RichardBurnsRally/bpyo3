@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsDisplayMethod {
             "CIRC" => Ok(Self::Circ),
             "CROSS" => Ok(Self::Cross),
             "AXIS" => Ok(Self::Axis),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsDisplayMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsDisplayMethod: '{}'", &*str))),
         }
     }
 }

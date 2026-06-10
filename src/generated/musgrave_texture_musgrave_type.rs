@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MusgraveTextureMusgraveType {
             "HYBRID_MULTIFRACTAL" => Ok(Self::HybridMultifractal),
             "FBM" => Ok(Self::Fbm),
             "HETERO_TERRAIN" => Ok(Self::HeteroTerrain),
-            _ => Err(PyValueError::new_err("invalid MusgraveTextureMusgraveType")),
+            _ => Err(PyValueError::new_err(format!("invalid MusgraveTextureMusgraveType: '{}'", &*str))),
         }
     }
 }

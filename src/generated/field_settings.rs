@@ -22,6 +22,11 @@ impl Clone for FieldSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FieldSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FieldSettings<'py> {
+        FieldSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FieldSettings<'py> {
     const PYTHON_TYPE: &'static str = "FieldSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

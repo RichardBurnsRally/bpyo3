@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceUVEditorEdgeDisplayType {
             "DASH" => Ok(Self::Dash),
             "BLACK" => Ok(Self::Black),
             "WHITE" => Ok(Self::White),
-            _ => Err(PyValueError::new_err("invalid SpaceUVEditorEdgeDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceUVEditorEdgeDisplayType: '{}'", &*str))),
         }
     }
 }

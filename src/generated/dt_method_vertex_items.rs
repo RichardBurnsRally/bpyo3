@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DtMethodVertexItems {
             "POLY_NEAREST" => Ok(Self::PolyNearest),
             "POLYINTERP_NEAREST" => Ok(Self::PolyinterpNearest),
             "POLYINTERP_VNORPROJ" => Ok(Self::PolyinterpVnorproj),
-            _ => Err(PyValueError::new_err("invalid DtMethodVertexItems")),
+            _ => Err(PyValueError::new_err(format!("invalid DtMethodVertexItems: '{}'", &*str))),
         }
     }
 }

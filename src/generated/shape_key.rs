@@ -136,6 +136,11 @@ impl Clone for ShapeKeyPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShapeKeyPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShapeKey<'py> {
+        ShapeKey(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShapeKey<'py> {
     const PYTHON_TYPE: &'static str = "ShapeKey";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -205,6 +210,9 @@ impl<'py> ShapeKey<'py> {
     }
     pub fn get_relative_key(&self) -> PyResult<ShapeKey<'py>> {
         let x = self.bound().getattr("relative_key")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.relative_key: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_relative_key(&self, v: &ShapeKey<'py>) -> PyResult<()> {

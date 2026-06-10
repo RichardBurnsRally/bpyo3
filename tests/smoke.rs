@@ -54,12 +54,17 @@ fn run(py: Python<'_>) -> PyResult<()> {
     assert_eq!(cube.get_name()?, "Cube");
     let names: Vec<String> = objects
         .iter()?
-        .map(|o| o.get_name().unwrap())
-        .collect();
+        .map(|o| o.and_then(|o| o.get_name()))
+        .collect::<PyResult<_>>()?;
     assert!(names.contains(&"Cube".to_string()));
     assert!(objects.get("NoSuchObject")?.is_none());
     assert!(objects.get_index(0)?.is_some());
     assert!(objects.get_index(999)?.is_none());
+
+    // unbind/bind roundtrip through a GIL-independent handle.
+    let cube_py: ObjectPy = cube.clone().unbind();
+    let rebound = cube_py.bind(py);
+    assert_eq!(rebound.get_name()?, "Cube");
 
     // Primitive property roundtrip.
     cube.set_location([1.0, 2.0, 3.0])?;

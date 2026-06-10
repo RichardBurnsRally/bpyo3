@@ -241,6 +241,11 @@ impl Clone for ScreenPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ScreenPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Screen<'py> {
+        Screen(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Screen<'py> {
     const PYTHON_TYPE: &'static str = "Screen";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

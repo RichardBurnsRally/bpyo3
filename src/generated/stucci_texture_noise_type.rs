@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StucciTextureNoiseType {
         match &*str {
             "SOFT_NOISE" => Ok(Self::SoftNoise),
             "HARD_NOISE" => Ok(Self::HardNoise),
-            _ => Err(PyValueError::new_err("invalid StucciTextureNoiseType")),
+            _ => Err(PyValueError::new_err(format!("invalid StucciTextureNoiseType: '{}'", &*str))),
         }
     }
 }

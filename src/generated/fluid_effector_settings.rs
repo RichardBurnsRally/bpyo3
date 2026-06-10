@@ -22,6 +22,11 @@ impl Clone for FluidEffectorSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FluidEffectorSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FluidEffectorSettings<'py> {
+        FluidEffectorSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FluidEffectorSettings<'py> {
     const PYTHON_TYPE: &'static str = "FluidEffectorSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

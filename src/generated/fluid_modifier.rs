@@ -22,6 +22,11 @@ impl Clone for FluidModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FluidModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FluidModifier<'py> {
+        FluidModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FluidModifier<'py> {
     const PYTHON_TYPE: &'static str = "FluidModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,14 +65,23 @@ impl<'py> FluidModifier<'py> {
   }
     pub fn get_domain_settings(&self) -> PyResult<FluidDomainSettings<'py>> {
         let x = self.bound().getattr("domain_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.domain_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_flow_settings(&self) -> PyResult<FluidFlowSettings<'py>> {
         let x = self.bound().getattr("flow_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.flow_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_effector_settings(&self) -> PyResult<FluidEffectorSettings<'py>> {
         let x = self.bound().getattr("effector_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.effector_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_fluid_type(&self) -> PyResult<FluidModifierFluidType> {

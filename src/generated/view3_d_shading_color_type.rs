@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingColorType {
             "VERTEX" => Ok(Self::Vertex),
             "TEXTURE" => Ok(Self::Texture),
             "SINGLE" => Ok(Self::Single),
-            _ => Err(PyValueError::new_err("invalid View3DShadingColorType")),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingColorType: '{}'", &*str))),
         }
     }
 }

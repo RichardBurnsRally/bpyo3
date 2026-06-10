@@ -147,7 +147,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ActionSlotTargetIdType {
             "WORKSPACE" => Ok(Self::Workspace),
             "WORLD" => Ok(Self::World),
             "UNSPECIFIED" => Ok(Self::Unspecified),
-            _ => Err(PyValueError::new_err("invalid ActionSlotTargetIdType")),
+            _ => Err(PyValueError::new_err(format!("invalid ActionSlotTargetIdType: '{}'", &*str))),
         }
     }
 }

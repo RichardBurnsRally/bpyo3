@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CastModifierCastType {
             "SPHERE" => Ok(Self::Sphere),
             "CYLINDER" => Ok(Self::Cylinder),
             "CUBOID" => Ok(Self::Cuboid),
-            _ => Err(PyValueError::new_err("invalid CastModifierCastType")),
+            _ => Err(PyValueError::new_err(format!("invalid CastModifierCastType: '{}'", &*str))),
         }
     }
 }

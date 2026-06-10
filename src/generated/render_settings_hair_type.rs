@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsHairType {
             "STRAND" => Ok(Self::Strand),
             "STRIP" => Ok(Self::Strip),
             "CYLINDER" => Ok(Self::Cylinder),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsHairType")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsHairType: '{}'", &*str))),
         }
     }
 }

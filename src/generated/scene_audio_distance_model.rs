@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneAudioDistanceModel {
             "LINEAR_CLAMPED" => Ok(Self::LinearClamped),
             "EXPONENT" => Ok(Self::Exponent),
             "EXPONENT_CLAMPED" => Ok(Self::ExponentClamped),
-            _ => Err(PyValueError::new_err("invalid SceneAudioDistanceModel")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneAudioDistanceModel: '{}'", &*str))),
         }
     }
 }

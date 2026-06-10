@@ -53,6 +53,11 @@ impl Clone for MeshSkinVertexLayerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MeshSkinVertexLayerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MeshSkinVertexLayer<'py> {
+        MeshSkinVertexLayer(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MeshSkinVertexLayer<'py> {
     const PYTHON_TYPE: &'static str = "MeshSkinVertexLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

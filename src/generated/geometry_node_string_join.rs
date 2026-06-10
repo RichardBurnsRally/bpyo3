@@ -22,6 +22,11 @@ impl Clone for GeometryNodeStringJoinPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeStringJoinPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeStringJoin<'py> {
+        GeometryNodeStringJoin(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeStringJoin<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeStringJoin";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

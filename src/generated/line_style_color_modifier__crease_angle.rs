@@ -22,6 +22,11 @@ impl Clone for LineStyleColorModifier_CreaseAnglePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleColorModifier_CreaseAnglePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleColorModifier_CreaseAngle<'py> {
+        LineStyleColorModifier_CreaseAngle(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifier_CreaseAngle<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_CreaseAngle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -93,6 +98,9 @@ impl<'py> LineStyleColorModifier_CreaseAngle<'py> {
     }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_angle_min(&self) -> PyResult<f32> {

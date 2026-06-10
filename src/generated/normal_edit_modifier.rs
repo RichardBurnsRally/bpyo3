@@ -22,6 +22,11 @@ impl Clone for NormalEditModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NormalEditModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NormalEditModifier<'py> {
+        NormalEditModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NormalEditModifier<'py> {
     const PYTHON_TYPE: &'static str = "NormalEditModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

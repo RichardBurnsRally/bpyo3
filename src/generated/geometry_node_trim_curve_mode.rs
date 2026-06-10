@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeTrimCurveMode {
         match &*str {
             "FACTOR" => Ok(Self::Factor),
             "LENGTH" => Ok(Self::Length),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeTrimCurveMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeTrimCurveMode: '{}'", &*str))),
         }
     }
 }

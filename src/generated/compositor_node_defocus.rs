@@ -22,6 +22,11 @@ impl Clone for CompositorNodeDefocusPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeDefocusPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeDefocus<'py> {
+        CompositorNodeDefocus(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeDefocus<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeDefocus";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

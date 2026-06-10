@@ -53,6 +53,11 @@ impl Clone for ActionStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ActionStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ActionStrip<'py> {
+        ActionStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ActionStrip<'py> {
     const PYTHON_TYPE: &'static str = "ActionStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

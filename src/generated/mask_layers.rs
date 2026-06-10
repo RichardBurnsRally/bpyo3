@@ -22,6 +22,11 @@ impl Clone for MaskLayersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaskLayersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MaskLayers<'py> {
+        MaskLayers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MaskLayers<'py> {
     const PYTHON_TYPE: &'static str = "MaskLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

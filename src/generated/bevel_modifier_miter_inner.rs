@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierMiterInner {
         match &*str {
             "MITER_SHARP" => Ok(Self::MiterSharp),
             "MITER_ARC" => Ok(Self::MiterArc),
-            _ => Err(PyValueError::new_err("invalid BevelModifierMiterInner")),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierMiterInner: '{}'", &*str))),
         }
     }
 }

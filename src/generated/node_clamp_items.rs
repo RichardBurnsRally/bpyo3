@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeClampItems {
         match &*str {
             "MINMAX" => Ok(Self::Minmax),
             "RANGE" => Ok(Self::Range),
-            _ => Err(PyValueError::new_err("invalid NodeClampItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeClampItems: '{}'", &*str))),
         }
     }
 }

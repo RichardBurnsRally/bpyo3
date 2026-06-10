@@ -22,6 +22,11 @@ impl Clone for ThemeFontStylePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeFontStylePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeFontStyle<'py> {
+        ThemeFontStyle(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeFontStyle<'py> {
     const PYTHON_TYPE: &'static str = "ThemeFontStyle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

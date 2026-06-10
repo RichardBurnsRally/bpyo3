@@ -22,6 +22,11 @@ impl Clone for ColorBalanceModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ColorBalanceModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ColorBalanceModifier<'py> {
+        ColorBalanceModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ColorBalanceModifier<'py> {
     const PYTHON_TYPE: &'static str = "ColorBalanceModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,6 +65,9 @@ impl<'py> ColorBalanceModifier<'py> {
   }
     pub fn get_color_balance(&self) -> PyResult<StripColorBalanceData<'py>> {
         let x = self.bound().getattr("color_balance")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_balance: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_color_multiply(&self) -> PyResult<f32> {

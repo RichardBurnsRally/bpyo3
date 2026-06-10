@@ -22,6 +22,11 @@ impl Clone for TrackToConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TrackToConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TrackToConstraint<'py> {
+        TrackToConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TrackToConstraint<'py> {
     const PYTHON_TYPE: &'static str = "TrackToConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

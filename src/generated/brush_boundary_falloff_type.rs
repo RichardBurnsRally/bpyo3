@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushBoundaryFalloffType {
             "RADIUS" => Ok(Self::Radius),
             "LOOP" => Ok(Self::Loop),
             "LOOP_INVERT" => Ok(Self::LoopInvert),
-            _ => Err(PyValueError::new_err("invalid BrushBoundaryFalloffType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushBoundaryFalloffType: '{}'", &*str))),
         }
     }
 }

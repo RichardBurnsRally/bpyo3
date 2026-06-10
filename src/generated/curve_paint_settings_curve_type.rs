@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurvePaintSettingsCurveType {
         match &*str {
             "POLY" => Ok(Self::Poly),
             "BEZIER" => Ok(Self::Bezier),
-            _ => Err(PyValueError::new_err("invalid CurvePaintSettingsCurveType")),
+            _ => Err(PyValueError::new_err(format!("invalid CurvePaintSettingsCurveType: '{}'", &*str))),
         }
     }
 }

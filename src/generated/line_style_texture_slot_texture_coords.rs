@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleTextureSlotTextureCoords {
             "GLOBAL" => Ok(Self::Global),
             "ALONG_STROKE" => Ok(Self::AlongStroke),
             "ORCO" => Ok(Self::Orco),
-            _ => Err(PyValueError::new_err("invalid LineStyleTextureSlotTextureCoords")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleTextureSlotTextureCoords: '{}'", &*str))),
         }
     }
 }

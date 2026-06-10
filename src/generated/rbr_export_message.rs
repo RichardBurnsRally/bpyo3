@@ -53,6 +53,11 @@ impl Clone for RBRExportMessagePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRExportMessagePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRExportMessage<'py> {
+        RBRExportMessage(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRExportMessage<'py> {
     const PYTHON_TYPE: &'static str = "RBRExportMessage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

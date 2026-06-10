@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushBoundaryDeformType {
             "GRAB" => Ok(Self::Grab),
             "TWIST" => Ok(Self::Twist),
             "SMOOTH" => Ok(Self::Smooth),
-            _ => Err(PyValueError::new_err("invalid BrushBoundaryDeformType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushBoundaryDeformType: '{}'", &*str))),
         }
     }
 }

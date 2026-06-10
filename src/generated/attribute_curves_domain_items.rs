@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeCurvesDomainItems {
         match &*str {
             "POINT" => Ok(Self::Point),
             "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err("invalid AttributeCurvesDomainItems")),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeCurvesDomainItems: '{}'", &*str))),
         }
     }
 }

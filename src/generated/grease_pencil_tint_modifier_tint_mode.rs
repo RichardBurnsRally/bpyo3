@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilTintModifierTintMode {
         match &*str {
             "UNIFORM" => Ok(Self::Uniform),
             "GRADIENT" => Ok(Self::Gradient),
-            _ => Err(PyValueError::new_err("invalid GreasePencilTintModifierTintMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTintModifierTintMode: '{}'", &*str))),
         }
     }
 }

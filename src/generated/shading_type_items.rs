@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShadingTypeItems {
             "SOLID" => Ok(Self::Solid),
             "MATERIAL" => Ok(Self::Material),
             "RENDERED" => Ok(Self::Rendered),
-            _ => Err(PyValueError::new_err("invalid ShadingTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ShadingTypeItems: '{}'", &*str))),
         }
     }
 }

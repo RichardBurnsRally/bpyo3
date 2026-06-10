@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexVoronoiDistance {
             "MANHATTAN" => Ok(Self::Manhattan),
             "CHEBYCHEV" => Ok(Self::Chebychev),
             "MINKOWSKI" => Ok(Self::Minkowski),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexVoronoiDistance")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexVoronoiDistance: '{}'", &*str))),
         }
     }
 }

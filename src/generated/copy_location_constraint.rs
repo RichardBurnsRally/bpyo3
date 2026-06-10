@@ -22,6 +22,11 @@ impl Clone for CopyLocationConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CopyLocationConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CopyLocationConstraint<'py> {
+        CopyLocationConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CopyLocationConstraint<'py> {
     const PYTHON_TYPE: &'static str = "CopyLocationConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

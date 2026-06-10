@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierFaceStrengthMode {
             "FSTR_NEW" => Ok(Self::FstrNew),
             "FSTR_AFFECTED" => Ok(Self::FstrAffected),
             "FSTR_ALL" => Ok(Self::FstrAll),
-            _ => Err(PyValueError::new_err("invalid BevelModifierFaceStrengthMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierFaceStrengthMode: '{}'", &*str))),
         }
     }
 }

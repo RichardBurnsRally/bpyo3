@@ -22,6 +22,11 @@ impl Clone for NodeGroupInputPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeGroupInputPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeGroupInput<'py> {
+        NodeGroupInput(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeGroupInput<'py> {
     const PYTHON_TYPE: &'static str = "NodeGroupInput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

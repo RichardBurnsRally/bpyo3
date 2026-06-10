@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeAccumulateFieldDataType {
             "INT" => Ok(Self::Int),
             "FLOAT_VECTOR" => Ok(Self::FloatVector),
             "TRANSFORM" => Ok(Self::Transform),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeAccumulateFieldDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeAccumulateFieldDataType: '{}'", &*str))),
         }
     }
 }

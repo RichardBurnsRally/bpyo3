@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeRelativeToPixelReferenceDi
             "Greater" => Ok(Self::Greater),
             "Smaller" => Ok(Self::Smaller),
             "Diagonal" => Ok(Self::Diagonal),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeRelativeToPixelReferenceDimension")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeRelativeToPixelReferenceDimension: '{}'", &*str))),
         }
     }
 }

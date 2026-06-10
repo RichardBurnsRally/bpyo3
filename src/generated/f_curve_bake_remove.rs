@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FCurveBakeRemove {
             "IN_RANGE" => Ok(Self::InRange),
             "OUT_RANGE" => Ok(Self::OutRange),
             "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err("invalid FCurveBakeRemove")),
+            _ => Err(PyValueError::new_err(format!("invalid FCurveBakeRemove: '{}'", &*str))),
         }
     }
 }

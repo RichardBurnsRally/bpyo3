@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialBlendMethod {
             "CLIP" => Ok(Self::Clip),
             "HASHED" => Ok(Self::Hashed),
             "BLEND" => Ok(Self::Blend),
-            _ => Err(PyValueError::new_err("invalid MaterialBlendMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialBlendMethod: '{}'", &*str))),
         }
     }
 }

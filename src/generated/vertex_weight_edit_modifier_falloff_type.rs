@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightEditModifierFalloffType {
             "ICON_SPHERECURVE" => Ok(Self::IconSpherecurve),
             "RANDOM" => Ok(Self::Random),
             "STEP" => Ok(Self::Step),
-            _ => Err(PyValueError::new_err("invalid VertexWeightEditModifierFalloffType")),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightEditModifierFalloffType: '{}'", &*str))),
         }
     }
 }

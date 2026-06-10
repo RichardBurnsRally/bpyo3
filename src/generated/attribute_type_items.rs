@@ -66,7 +66,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeTypeItems {
             "INT32_2D" => Ok(Self::Int322D),
             "FLOAT2" => Ok(Self::Float2),
             "BYTE_COLOR" => Ok(Self::ByteColor),
-            _ => Err(PyValueError::new_err("invalid AttributeTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeTypeItems: '{}'", &*str))),
         }
     }
 }

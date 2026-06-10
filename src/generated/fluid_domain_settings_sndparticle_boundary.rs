@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsSndparticleBoundary {
         match &*str {
             "DELETE" => Ok(Self::Delete),
             "PUSHOUT" => Ok(Self::Pushout),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsSndparticleBoundary")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsSndparticleBoundary: '{}'", &*str))),
         }
     }
 }

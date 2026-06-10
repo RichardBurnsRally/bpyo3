@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialGPencilStyleMode {
             "LINE" => Ok(Self::Line),
             "DOTS" => Ok(Self::Dots),
             "BOX" => Ok(Self::Box),
-            _ => Err(PyValueError::new_err("invalid MaterialGPencilStyleMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialGPencilStyleMode: '{}'", &*str))),
         }
     }
 }

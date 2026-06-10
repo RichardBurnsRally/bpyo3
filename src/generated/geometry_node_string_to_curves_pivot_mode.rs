@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesPivotMode {
             "BOTTOM_LEFT" => Ok(Self::BottomLeft),
             "BOTTOM_CENTER" => Ok(Self::BottomCenter),
             "BOTTOM_RIGHT" => Ok(Self::BottomRight),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeStringToCurvesPivotMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesPivotMode: '{}'", &*str))),
         }
     }
 }

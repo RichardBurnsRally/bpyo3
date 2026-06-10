@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsScmPhysics {
             "METAL_BARRIER" => Ok(Self::MetalBarrier),
             "METAL_POLE" => Ok(Self::MetalPole),
             "ROCK" => Ok(Self::Rock),
-            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsScmPhysics")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsScmPhysics: '{}'", &*str))),
         }
     }
 }

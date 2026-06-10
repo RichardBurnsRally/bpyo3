@@ -115,6 +115,11 @@ impl Clone for BoidStatePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoidStatePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoidState<'py> {
+        BoidState(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoidState<'py> {
     const PYTHON_TYPE: &'static str = "BoidState";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -170,6 +175,9 @@ impl<'py> BoidState<'py> {
     }
     pub fn get_active_boid_rule(&self) -> PyResult<SomeBoidRule<'py>> {
         let x = self.bound().getattr("active_boid_rule")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active_boid_rule: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_boid_rule_index(&self) -> PyResult<i64> {

@@ -22,6 +22,11 @@ impl Clone for TimelineMarkersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TimelineMarkersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TimelineMarkers<'py> {
+        TimelineMarkers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TimelineMarkers<'py> {
     const PYTHON_TYPE: &'static str = "TimelineMarkers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

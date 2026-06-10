@@ -22,6 +22,11 @@ impl Clone for ViewerPathPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ViewerPathPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ViewerPath<'py> {
+        ViewerPath(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ViewerPath<'py> {
     const PYTHON_TYPE: &'static str = "ViewerPath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

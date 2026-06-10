@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeDisplayWireframeType {
             "BOUNDS" => Ok(Self::Bounds),
             "BOXES" => Ok(Self::Boxes),
             "POINTS" => Ok(Self::Points),
-            _ => Err(PyValueError::new_err("invalid VolumeDisplayWireframeType")),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplayWireframeType: '{}'", &*str))),
         }
     }
 }

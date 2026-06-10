@@ -22,6 +22,11 @@ impl Clone for ArrayModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ArrayModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ArrayModifier<'py> {
+        ArrayModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ArrayModifier<'py> {
     const PYTHON_TYPE: &'static str = "ArrayModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

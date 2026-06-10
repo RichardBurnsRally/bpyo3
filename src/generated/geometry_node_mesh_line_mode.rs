@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMeshLineMode {
         match &*str {
             "OFFSET" => Ok(Self::Offset),
             "END_POINTS" => Ok(Self::EndPoints),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeMeshLineMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshLineMode: '{}'", &*str))),
         }
     }
 }

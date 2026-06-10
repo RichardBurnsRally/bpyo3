@@ -143,6 +143,11 @@ impl Clone for GreasePencilDashModifierSegmentPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilDashModifierSegmentPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilDashModifierSegment<'py> {
+        GreasePencilDashModifierSegment(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilDashModifierSegment<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilDashModifierSegment";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

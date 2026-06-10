@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WorldMistSettingsFalloff {
             "QUADRATIC" => Ok(Self::Quadratic),
             "LINEAR" => Ok(Self::Linear),
             "INVERSE_QUADRATIC" => Ok(Self::InverseQuadratic),
-            _ => Err(PyValueError::new_err("invalid WorldMistSettingsFalloff")),
+            _ => Err(PyValueError::new_err(format!("invalid WorldMistSettingsFalloff: '{}'", &*str))),
         }
     }
 }

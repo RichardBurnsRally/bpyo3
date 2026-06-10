@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceImageModeAllItems {
             "UV" => Ok(Self::Uv),
             "PAINT" => Ok(Self::Paint),
             "MASK" => Ok(Self::Mask),
-            _ => Err(PyValueError::new_err("invalid SpaceImageModeAllItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceImageModeAllItems: '{}'", &*str))),
         }
     }
 }

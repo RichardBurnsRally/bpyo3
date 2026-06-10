@@ -22,6 +22,11 @@ impl Clone for GreasePencilTreeNodePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilTreeNodePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilTreeNode<'py> {
+        GreasePencilTreeNode(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilTreeNode<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilTreeNode";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -111,14 +116,23 @@ pub trait IsGreasePencilTreeNode<'py>: BpyStruct<'py> {
     }
     fn get_next_node(&self) -> PyResult<SomeGreasePencilTreeNode<'py>> {
         let x = self.bound().getattr("next_node")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.next_node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_prev_node(&self) -> PyResult<SomeGreasePencilTreeNode<'py>> {
         let x = self.bound().getattr("prev_node")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.prev_node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_parent_group(&self) -> PyResult<GreasePencilLayerGroup<'py>> {
         let x = self.bound().getattr("parent_group")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.parent_group: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }
@@ -127,17 +141,36 @@ pub enum SomeGreasePencilTreeNode<'py> {
     GreasePencilLayerGroup(GreasePencilLayerGroup<'py>),
 }
 impl<'py> IsGreasePencilTreeNode<'py> for SomeGreasePencilTreeNode<'py> {}
+impl<'py> SomeGreasePencilTreeNode<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("GreasePencilLayer", |b| Self::GreasePencilLayer(GreasePencilLayer::unchecked_from_bound(b))),
+            ("GreasePencilLayerGroup", |b| Self::GreasePencilLayerGroup(GreasePencilLayerGroup::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeGreasePencilTreeNode: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeGreasePencilTreeNode<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilTreeNode";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == GreasePencilLayer::PYTHON_TYPE {
-            return Self::GreasePencilLayer(GreasePencilLayer::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilLayerGroup::PYTHON_TYPE {
-            return Self::GreasePencilLayerGroup(GreasePencilLayerGroup::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -160,11 +193,6 @@ impl<'py> IntoPyObject<'py> for SomeGreasePencilTreeNode<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeGreasePencilTreeNode<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "GreasePencilLayer" => Ok(Self::GreasePencilLayer(ob.extract()?)),
-            "GreasePencilLayerGroup" => Ok(Self::GreasePencilLayerGroup(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid GreasePencilTreeNode")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

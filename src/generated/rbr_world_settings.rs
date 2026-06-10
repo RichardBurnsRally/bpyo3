@@ -22,6 +22,11 @@ impl Clone for RBRWorldSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRWorldSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRWorldSettings<'py> {
+        RBRWorldSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRWorldSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRWorldSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

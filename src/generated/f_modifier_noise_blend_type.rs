@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FModifierNoiseBlendType {
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
             "MULTIPLY" => Ok(Self::Multiply),
-            _ => Err(PyValueError::new_err("invalid FModifierNoiseBlendType")),
+            _ => Err(PyValueError::new_err(format!("invalid FModifierNoiseBlendType: '{}'", &*str))),
         }
     }
 }

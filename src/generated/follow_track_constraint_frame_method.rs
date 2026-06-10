@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FollowTrackConstraintFrameMethod {
             "STRETCH" => Ok(Self::Stretch),
             "FIT" => Ok(Self::Fit),
             "CROP" => Ok(Self::Crop),
-            _ => Err(PyValueError::new_err("invalid FollowTrackConstraintFrameMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid FollowTrackConstraintFrameMethod: '{}'", &*str))),
         }
     }
 }

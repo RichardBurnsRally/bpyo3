@@ -22,6 +22,11 @@ impl Clone for GreasePencilv3LayerGroupPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilv3LayerGroupPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilv3LayerGroup<'py> {
+        GreasePencilv3LayerGroup(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilv3LayerGroup<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilv3LayerGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

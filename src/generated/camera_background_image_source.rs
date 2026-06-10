@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraBackgroundImageSource {
         match &*str {
             "IMAGE" => Ok(Self::Image),
             "MOVIE_CLIP" => Ok(Self::MovieClip),
-            _ => Err(PyValueError::new_err("invalid CameraBackgroundImageSource")),
+            _ => Err(PyValueError::new_err(format!("invalid CameraBackgroundImageSource: '{}'", &*str))),
         }
     }
 }

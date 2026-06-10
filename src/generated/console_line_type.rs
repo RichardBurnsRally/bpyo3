@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ConsoleLineType {
             "INPUT" => Ok(Self::Input),
             "INFO" => Ok(Self::Info),
             "ERROR" => Ok(Self::Error),
-            _ => Err(PyValueError::new_err("invalid ConsoleLineType")),
+            _ => Err(PyValueError::new_err(format!("invalid ConsoleLineType: '{}'", &*str))),
         }
     }
 }

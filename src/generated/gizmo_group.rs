@@ -22,6 +22,11 @@ impl Clone for GizmoGroupPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GizmoGroupPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GizmoGroup<'py> {
+        GizmoGroup(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GizmoGroup<'py> {
     const PYTHON_TYPE: &'static str = "GizmoGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

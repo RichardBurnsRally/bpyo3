@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshDelimitModeItems {
             "SEAM" => Ok(Self::Seam),
             "SHARP" => Ok(Self::Sharp),
             "UV" => Ok(Self::Uv),
-            _ => Err(PyValueError::new_err("invalid MeshDelimitModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshDelimitModeItems: '{}'", &*str))),
         }
     }
 }

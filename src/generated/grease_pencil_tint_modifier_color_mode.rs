@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilTintModifierColorMode {
             "BOTH" => Ok(Self::Both),
             "STROKE" => Ok(Self::Stroke),
             "FILL" => Ok(Self::Fill),
-            _ => Err(PyValueError::new_err("invalid GreasePencilTintModifierColorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTintModifierColorMode: '{}'", &*str))),
         }
     }
 }

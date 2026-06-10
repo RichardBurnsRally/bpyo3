@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexWaveRingsDirection {
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
             "SPHERICAL" => Ok(Self::Spherical),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexWaveRingsDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexWaveRingsDirection: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEERayTracingMethod {
         match &*str {
             "PROBE" => Ok(Self::Probe),
             "SCREEN" => Ok(Self::Screen),
-            _ => Err(PyValueError::new_err("invalid SceneEEVEERayTracingMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEERayTracingMethod: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SculptDetailRefineMethod {
             "SUBDIVIDE" => Ok(Self::Subdivide),
             "COLLAPSE" => Ok(Self::Collapse),
             "SUBDIVIDE_COLLAPSE" => Ok(Self::SubdivideCollapse),
-            _ => Err(PyValueError::new_err("invalid SculptDetailRefineMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid SculptDetailRefineMethod: '{}'", &*str))),
         }
     }
 }

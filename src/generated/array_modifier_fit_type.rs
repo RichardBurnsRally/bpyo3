@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ArrayModifierFitType {
             "FIXED_COUNT" => Ok(Self::FixedCount),
             "FIT_LENGTH" => Ok(Self::FitLength),
             "FIT_CURVE" => Ok(Self::FitCurve),
-            _ => Err(PyValueError::new_err("invalid ArrayModifierFitType")),
+            _ => Err(PyValueError::new_err(format!("invalid ArrayModifierFitType: '{}'", &*str))),
         }
     }
 }

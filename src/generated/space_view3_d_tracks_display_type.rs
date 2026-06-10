@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceView3DTracksDisplayType {
             "CUBE" => Ok(Self::Cube),
             "SPHERE" => Ok(Self::Sphere),
             "CONE" => Ok(Self::Cone),
-            _ => Err(PyValueError::new_err("invalid SpaceView3DTracksDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceView3DTracksDisplayType: '{}'", &*str))),
         }
     }
 }

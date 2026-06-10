@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BatchRenameActionCaseMethod {
             "UPPER" => Ok(Self::Upper),
             "LOWER" => Ok(Self::Lower),
             "TITLE" => Ok(Self::Title),
-            _ => Err(PyValueError::new_err("invalid BatchRenameActionCaseMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid BatchRenameActionCaseMethod: '{}'", &*str))),
         }
     }
 }

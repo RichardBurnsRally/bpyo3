@@ -75,7 +75,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripsTopLevelNewEffectType {
             "GAUSSIAN_BLUR" => Ok(Self::GaussianBlur),
             "TEXT" => Ok(Self::Text),
             "COLORMIX" => Ok(Self::Colormix),
-            _ => Err(PyValueError::new_err("invalid StripsTopLevelNewEffectType")),
+            _ => Err(PyValueError::new_err(format!("invalid StripsTopLevelNewEffectType: '{}'", &*str))),
         }
     }
 }

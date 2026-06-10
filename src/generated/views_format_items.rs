@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ViewsFormatItems {
         match &*str {
             "INDIVIDUAL" => Ok(Self::Individual),
             "STEREO_3D" => Ok(Self::Stereo3D),
-            _ => Err(PyValueError::new_err("invalid ViewsFormatItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ViewsFormatItems: '{}'", &*str))),
         }
     }
 }

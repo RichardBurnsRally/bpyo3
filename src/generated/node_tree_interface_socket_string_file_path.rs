@@ -22,6 +22,11 @@ impl Clone for NodeTreeInterfaceSocketStringFilePathPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeTreeInterfaceSocketStringFilePathPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketStringFilePath<'py> {
+        NodeTreeInterfaceSocketStringFilePath(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketStringFilePath<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketStringFilePath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

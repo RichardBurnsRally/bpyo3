@@ -22,6 +22,11 @@ impl Clone for ParticleInstanceModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ParticleInstanceModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleInstanceModifier<'py> {
+        ParticleInstanceModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleInstanceModifier<'py> {
     const PYTHON_TYPE: &'static str = "ParticleInstanceModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsOpenvdbDataDepth {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "NONE" => Ok(Self::None),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsOpenvdbDataDepth")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsOpenvdbDataDepth: '{}'", &*str))),
         }
     }
 }

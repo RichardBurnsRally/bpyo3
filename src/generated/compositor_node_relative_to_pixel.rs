@@ -22,6 +22,11 @@ impl Clone for CompositorNodeRelativeToPixelPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeRelativeToPixelPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeRelativeToPixel<'py> {
+        CompositorNodeRelativeToPixel(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeRelativeToPixel<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeRelativeToPixel";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

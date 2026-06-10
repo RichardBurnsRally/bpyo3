@@ -22,6 +22,11 @@ impl Clone for ShaderFxColorizePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderFxColorizePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderFxColorize<'py> {
+        ShaderFxColorize(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFxColorize<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFxColorize";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

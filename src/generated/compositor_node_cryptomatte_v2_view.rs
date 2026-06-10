@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCryptomatteV2View {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeCryptomatteV2View")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCryptomatteV2View: '{}'", &*str))),
         }
     }
 }

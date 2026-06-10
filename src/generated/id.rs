@@ -171,6 +171,11 @@ impl Clone for IDPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IDPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ID<'py> {
+        ID(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ID<'py> {
     const PYTHON_TYPE: &'static str = "ID";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -234,6 +239,9 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn get_original(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("original")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.original: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_users(&self) -> PyResult<i64> {
@@ -290,10 +298,16 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn get_library(&self) -> PyResult<Library<'py>> {
         let x = self.bound().getattr("library")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.library: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_library_weak_reference(&self) -> PyResult<LibraryWeakReference<'py>> {
         let x = self.bound().getattr("library_weak_reference")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.library_weak_reference: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_asset_data(&self) -> PyResult<Option<AssetMetaData<'py>>> {
@@ -305,10 +319,16 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     fn get_override_library(&self) -> PyResult<IDOverrideLibrary<'py>> {
         let x = self.bound().getattr("override_library")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.override_library: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_preview(&self) -> PyResult<ImagePreview<'py>> {
         let x = self.bound().getattr("preview")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.preview: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn bl_system_properties_get(
@@ -604,188 +624,93 @@ pub enum SomeID<'py> {
     World(World<'py>),
 }
 impl<'py> IsID<'py> for SomeID<'py> {}
+impl<'py> SomeID<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("Action", |b| Self::Action(Action::unchecked_from_bound(b))),
+            ("Annotation", |b| Self::Annotation(Annotation::unchecked_from_bound(b))),
+            ("AreaLight", |b| Self::AreaLight(AreaLight::unchecked_from_bound(b))),
+            ("Armature", |b| Self::Armature(Armature::unchecked_from_bound(b))),
+            ("BlendTexture", |b| Self::BlendTexture(BlendTexture::unchecked_from_bound(b))),
+            ("Brush", |b| Self::Brush(Brush::unchecked_from_bound(b))),
+            ("CacheFile", |b| Self::CacheFile(CacheFile::unchecked_from_bound(b))),
+            ("Camera", |b| Self::Camera(Camera::unchecked_from_bound(b))),
+            ("CloudsTexture", |b| Self::CloudsTexture(CloudsTexture::unchecked_from_bound(b))),
+            ("Collection", |b| Self::Collection(Collection::unchecked_from_bound(b))),
+            ("CompositorNodeTree", |b| Self::CompositorNodeTree(CompositorNodeTree::unchecked_from_bound(b))),
+            ("Curve", |b| Self::Curve(Curve::unchecked_from_bound(b))),
+            ("Curves", |b| Self::Curves(Curves::unchecked_from_bound(b))),
+            ("DistortedNoiseTexture", |b| Self::DistortedNoiseTexture(DistortedNoiseTexture::unchecked_from_bound(b))),
+            ("FreestyleLineStyle", |b| Self::FreestyleLineStyle(FreestyleLineStyle::unchecked_from_bound(b))),
+            ("GeometryNodeTree", |b| Self::GeometryNodeTree(GeometryNodeTree::unchecked_from_bound(b))),
+            ("GreasePencil", |b| Self::GreasePencil(GreasePencil::unchecked_from_bound(b))),
+            ("Image", |b| Self::Image(Image::unchecked_from_bound(b))),
+            ("ImageTexture", |b| Self::ImageTexture(ImageTexture::unchecked_from_bound(b))),
+            ("Key", |b| Self::Key(Key::unchecked_from_bound(b))),
+            ("Lattice", |b| Self::Lattice(Lattice::unchecked_from_bound(b))),
+            ("Library", |b| Self::Library(Library::unchecked_from_bound(b))),
+            ("LightProbePlane", |b| Self::LightProbePlane(LightProbePlane::unchecked_from_bound(b))),
+            ("LightProbeSphere", |b| Self::LightProbeSphere(LightProbeSphere::unchecked_from_bound(b))),
+            ("LightProbeVolume", |b| Self::LightProbeVolume(LightProbeVolume::unchecked_from_bound(b))),
+            ("MagicTexture", |b| Self::MagicTexture(MagicTexture::unchecked_from_bound(b))),
+            ("MarbleTexture", |b| Self::MarbleTexture(MarbleTexture::unchecked_from_bound(b))),
+            ("Mask", |b| Self::Mask(Mask::unchecked_from_bound(b))),
+            ("Material", |b| Self::Material(Material::unchecked_from_bound(b))),
+            ("Mesh", |b| Self::Mesh(Mesh::unchecked_from_bound(b))),
+            ("MetaBall", |b| Self::MetaBall(MetaBall::unchecked_from_bound(b))),
+            ("MovieClip", |b| Self::MovieClip(MovieClip::unchecked_from_bound(b))),
+            ("MusgraveTexture", |b| Self::MusgraveTexture(MusgraveTexture::unchecked_from_bound(b))),
+            ("NoiseTexture", |b| Self::NoiseTexture(NoiseTexture::unchecked_from_bound(b))),
+            ("Object", |b| Self::Object(Object::unchecked_from_bound(b))),
+            ("PaintCurve", |b| Self::PaintCurve(PaintCurve::unchecked_from_bound(b))),
+            ("Palette", |b| Self::Palette(Palette::unchecked_from_bound(b))),
+            ("ParticleSettings", |b| Self::ParticleSettings(ParticleSettings::unchecked_from_bound(b))),
+            ("PointCloud", |b| Self::PointCloud(PointCloud::unchecked_from_bound(b))),
+            ("PointLight", |b| Self::PointLight(PointLight::unchecked_from_bound(b))),
+            ("Scene", |b| Self::Scene(Scene::unchecked_from_bound(b))),
+            ("Screen", |b| Self::Screen(Screen::unchecked_from_bound(b))),
+            ("ShaderNodeTree", |b| Self::ShaderNodeTree(ShaderNodeTree::unchecked_from_bound(b))),
+            ("Sound", |b| Self::Sound(Sound::unchecked_from_bound(b))),
+            ("Speaker", |b| Self::Speaker(Speaker::unchecked_from_bound(b))),
+            ("SpotLight", |b| Self::SpotLight(SpotLight::unchecked_from_bound(b))),
+            ("StucciTexture", |b| Self::StucciTexture(StucciTexture::unchecked_from_bound(b))),
+            ("SunLight", |b| Self::SunLight(SunLight::unchecked_from_bound(b))),
+            ("SurfaceCurve", |b| Self::SurfaceCurve(SurfaceCurve::unchecked_from_bound(b))),
+            ("Text", |b| Self::Text(Text::unchecked_from_bound(b))),
+            ("TextCurve", |b| Self::TextCurve(TextCurve::unchecked_from_bound(b))),
+            ("TextureNodeTree", |b| Self::TextureNodeTree(TextureNodeTree::unchecked_from_bound(b))),
+            ("VectorFont", |b| Self::VectorFont(VectorFont::unchecked_from_bound(b))),
+            ("Volume", |b| Self::Volume(Volume::unchecked_from_bound(b))),
+            ("VoronoiTexture", |b| Self::VoronoiTexture(VoronoiTexture::unchecked_from_bound(b))),
+            ("WindowManager", |b| Self::WindowManager(WindowManager::unchecked_from_bound(b))),
+            ("WoodTexture", |b| Self::WoodTexture(WoodTexture::unchecked_from_bound(b))),
+            ("WorkSpace", |b| Self::WorkSpace(WorkSpace::unchecked_from_bound(b))),
+            ("World", |b| Self::World(World::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeID: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeID<'py> {
     const PYTHON_TYPE: &'static str = "ID";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == Action::PYTHON_TYPE {
-            return Self::Action(Action::unchecked_from_bound(raw));
-        }
-        if typ == Annotation::PYTHON_TYPE {
-            return Self::Annotation(Annotation::unchecked_from_bound(raw));
-        }
-        if typ == AreaLight::PYTHON_TYPE {
-            return Self::AreaLight(AreaLight::unchecked_from_bound(raw));
-        }
-        if typ == Armature::PYTHON_TYPE {
-            return Self::Armature(Armature::unchecked_from_bound(raw));
-        }
-        if typ == BlendTexture::PYTHON_TYPE {
-            return Self::BlendTexture(BlendTexture::unchecked_from_bound(raw));
-        }
-        if typ == Brush::PYTHON_TYPE {
-            return Self::Brush(Brush::unchecked_from_bound(raw));
-        }
-        if typ == CacheFile::PYTHON_TYPE {
-            return Self::CacheFile(CacheFile::unchecked_from_bound(raw));
-        }
-        if typ == Camera::PYTHON_TYPE {
-            return Self::Camera(Camera::unchecked_from_bound(raw));
-        }
-        if typ == CloudsTexture::PYTHON_TYPE {
-            return Self::CloudsTexture(CloudsTexture::unchecked_from_bound(raw));
-        }
-        if typ == Collection::PYTHON_TYPE {
-            return Self::Collection(Collection::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeTree::PYTHON_TYPE {
-            return Self::CompositorNodeTree(CompositorNodeTree::unchecked_from_bound(raw));
-        }
-        if typ == Curve::PYTHON_TYPE {
-            return Self::Curve(Curve::unchecked_from_bound(raw));
-        }
-        if typ == Curves::PYTHON_TYPE {
-            return Self::Curves(Curves::unchecked_from_bound(raw));
-        }
-        if typ == DistortedNoiseTexture::PYTHON_TYPE {
-            return Self::DistortedNoiseTexture(DistortedNoiseTexture::unchecked_from_bound(raw));
-        }
-        if typ == FreestyleLineStyle::PYTHON_TYPE {
-            return Self::FreestyleLineStyle(FreestyleLineStyle::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeTree::PYTHON_TYPE {
-            return Self::GeometryNodeTree(GeometryNodeTree::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencil::PYTHON_TYPE {
-            return Self::GreasePencil(GreasePencil::unchecked_from_bound(raw));
-        }
-        if typ == Image::PYTHON_TYPE {
-            return Self::Image(Image::unchecked_from_bound(raw));
-        }
-        if typ == ImageTexture::PYTHON_TYPE {
-            return Self::ImageTexture(ImageTexture::unchecked_from_bound(raw));
-        }
-        if typ == Key::PYTHON_TYPE {
-            return Self::Key(Key::unchecked_from_bound(raw));
-        }
-        if typ == Lattice::PYTHON_TYPE {
-            return Self::Lattice(Lattice::unchecked_from_bound(raw));
-        }
-        if typ == Library::PYTHON_TYPE {
-            return Self::Library(Library::unchecked_from_bound(raw));
-        }
-        if typ == LightProbePlane::PYTHON_TYPE {
-            return Self::LightProbePlane(LightProbePlane::unchecked_from_bound(raw));
-        }
-        if typ == LightProbeSphere::PYTHON_TYPE {
-            return Self::LightProbeSphere(LightProbeSphere::unchecked_from_bound(raw));
-        }
-        if typ == LightProbeVolume::PYTHON_TYPE {
-            return Self::LightProbeVolume(LightProbeVolume::unchecked_from_bound(raw));
-        }
-        if typ == MagicTexture::PYTHON_TYPE {
-            return Self::MagicTexture(MagicTexture::unchecked_from_bound(raw));
-        }
-        if typ == MarbleTexture::PYTHON_TYPE {
-            return Self::MarbleTexture(MarbleTexture::unchecked_from_bound(raw));
-        }
-        if typ == Mask::PYTHON_TYPE {
-            return Self::Mask(Mask::unchecked_from_bound(raw));
-        }
-        if typ == Material::PYTHON_TYPE {
-            return Self::Material(Material::unchecked_from_bound(raw));
-        }
-        if typ == Mesh::PYTHON_TYPE {
-            return Self::Mesh(Mesh::unchecked_from_bound(raw));
-        }
-        if typ == MetaBall::PYTHON_TYPE {
-            return Self::MetaBall(MetaBall::unchecked_from_bound(raw));
-        }
-        if typ == MovieClip::PYTHON_TYPE {
-            return Self::MovieClip(MovieClip::unchecked_from_bound(raw));
-        }
-        if typ == MusgraveTexture::PYTHON_TYPE {
-            return Self::MusgraveTexture(MusgraveTexture::unchecked_from_bound(raw));
-        }
-        if typ == NoiseTexture::PYTHON_TYPE {
-            return Self::NoiseTexture(NoiseTexture::unchecked_from_bound(raw));
-        }
-        if typ == Object::PYTHON_TYPE {
-            return Self::Object(Object::unchecked_from_bound(raw));
-        }
-        if typ == PaintCurve::PYTHON_TYPE {
-            return Self::PaintCurve(PaintCurve::unchecked_from_bound(raw));
-        }
-        if typ == Palette::PYTHON_TYPE {
-            return Self::Palette(Palette::unchecked_from_bound(raw));
-        }
-        if typ == ParticleSettings::PYTHON_TYPE {
-            return Self::ParticleSettings(ParticleSettings::unchecked_from_bound(raw));
-        }
-        if typ == PointCloud::PYTHON_TYPE {
-            return Self::PointCloud(PointCloud::unchecked_from_bound(raw));
-        }
-        if typ == PointLight::PYTHON_TYPE {
-            return Self::PointLight(PointLight::unchecked_from_bound(raw));
-        }
-        if typ == Scene::PYTHON_TYPE {
-            return Self::Scene(Scene::unchecked_from_bound(raw));
-        }
-        if typ == Screen::PYTHON_TYPE {
-            return Self::Screen(Screen::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTree::PYTHON_TYPE {
-            return Self::ShaderNodeTree(ShaderNodeTree::unchecked_from_bound(raw));
-        }
-        if typ == Sound::PYTHON_TYPE {
-            return Self::Sound(Sound::unchecked_from_bound(raw));
-        }
-        if typ == Speaker::PYTHON_TYPE {
-            return Self::Speaker(Speaker::unchecked_from_bound(raw));
-        }
-        if typ == SpotLight::PYTHON_TYPE {
-            return Self::SpotLight(SpotLight::unchecked_from_bound(raw));
-        }
-        if typ == StucciTexture::PYTHON_TYPE {
-            return Self::StucciTexture(StucciTexture::unchecked_from_bound(raw));
-        }
-        if typ == SunLight::PYTHON_TYPE {
-            return Self::SunLight(SunLight::unchecked_from_bound(raw));
-        }
-        if typ == SurfaceCurve::PYTHON_TYPE {
-            return Self::SurfaceCurve(SurfaceCurve::unchecked_from_bound(raw));
-        }
-        if typ == Text::PYTHON_TYPE {
-            return Self::Text(Text::unchecked_from_bound(raw));
-        }
-        if typ == TextCurve::PYTHON_TYPE {
-            return Self::TextCurve(TextCurve::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTree::PYTHON_TYPE {
-            return Self::TextureNodeTree(TextureNodeTree::unchecked_from_bound(raw));
-        }
-        if typ == VectorFont::PYTHON_TYPE {
-            return Self::VectorFont(VectorFont::unchecked_from_bound(raw));
-        }
-        if typ == Volume::PYTHON_TYPE {
-            return Self::Volume(Volume::unchecked_from_bound(raw));
-        }
-        if typ == VoronoiTexture::PYTHON_TYPE {
-            return Self::VoronoiTexture(VoronoiTexture::unchecked_from_bound(raw));
-        }
-        if typ == WindowManager::PYTHON_TYPE {
-            return Self::WindowManager(WindowManager::unchecked_from_bound(raw));
-        }
-        if typ == WoodTexture::PYTHON_TYPE {
-            return Self::WoodTexture(WoodTexture::unchecked_from_bound(raw));
-        }
-        if typ == WorkSpace::PYTHON_TYPE {
-            return Self::WorkSpace(WorkSpace::unchecked_from_bound(raw));
-        }
-        if typ == World::PYTHON_TYPE {
-            return Self::World(World::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -922,69 +847,7 @@ impl<'py> IntoPyObject<'py> for SomeID<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeID<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "Action" => Ok(Self::Action(ob.extract()?)),
-            "Annotation" => Ok(Self::Annotation(ob.extract()?)),
-            "AreaLight" => Ok(Self::AreaLight(ob.extract()?)),
-            "Armature" => Ok(Self::Armature(ob.extract()?)),
-            "BlendTexture" => Ok(Self::BlendTexture(ob.extract()?)),
-            "Brush" => Ok(Self::Brush(ob.extract()?)),
-            "CacheFile" => Ok(Self::CacheFile(ob.extract()?)),
-            "Camera" => Ok(Self::Camera(ob.extract()?)),
-            "CloudsTexture" => Ok(Self::CloudsTexture(ob.extract()?)),
-            "Collection" => Ok(Self::Collection(ob.extract()?)),
-            "CompositorNodeTree" => Ok(Self::CompositorNodeTree(ob.extract()?)),
-            "Curve" => Ok(Self::Curve(ob.extract()?)),
-            "Curves" => Ok(Self::Curves(ob.extract()?)),
-            "DistortedNoiseTexture" => Ok(Self::DistortedNoiseTexture(ob.extract()?)),
-            "FreestyleLineStyle" => Ok(Self::FreestyleLineStyle(ob.extract()?)),
-            "GeometryNodeTree" => Ok(Self::GeometryNodeTree(ob.extract()?)),
-            "GreasePencil" => Ok(Self::GreasePencil(ob.extract()?)),
-            "Image" => Ok(Self::Image(ob.extract()?)),
-            "ImageTexture" => Ok(Self::ImageTexture(ob.extract()?)),
-            "Key" => Ok(Self::Key(ob.extract()?)),
-            "Lattice" => Ok(Self::Lattice(ob.extract()?)),
-            "Library" => Ok(Self::Library(ob.extract()?)),
-            "LightProbePlane" => Ok(Self::LightProbePlane(ob.extract()?)),
-            "LightProbeSphere" => Ok(Self::LightProbeSphere(ob.extract()?)),
-            "LightProbeVolume" => Ok(Self::LightProbeVolume(ob.extract()?)),
-            "MagicTexture" => Ok(Self::MagicTexture(ob.extract()?)),
-            "MarbleTexture" => Ok(Self::MarbleTexture(ob.extract()?)),
-            "Mask" => Ok(Self::Mask(ob.extract()?)),
-            "Material" => Ok(Self::Material(ob.extract()?)),
-            "Mesh" => Ok(Self::Mesh(ob.extract()?)),
-            "MetaBall" => Ok(Self::MetaBall(ob.extract()?)),
-            "MovieClip" => Ok(Self::MovieClip(ob.extract()?)),
-            "MusgraveTexture" => Ok(Self::MusgraveTexture(ob.extract()?)),
-            "NoiseTexture" => Ok(Self::NoiseTexture(ob.extract()?)),
-            "Object" => Ok(Self::Object(ob.extract()?)),
-            "PaintCurve" => Ok(Self::PaintCurve(ob.extract()?)),
-            "Palette" => Ok(Self::Palette(ob.extract()?)),
-            "ParticleSettings" => Ok(Self::ParticleSettings(ob.extract()?)),
-            "PointCloud" => Ok(Self::PointCloud(ob.extract()?)),
-            "PointLight" => Ok(Self::PointLight(ob.extract()?)),
-            "Scene" => Ok(Self::Scene(ob.extract()?)),
-            "Screen" => Ok(Self::Screen(ob.extract()?)),
-            "ShaderNodeTree" => Ok(Self::ShaderNodeTree(ob.extract()?)),
-            "Sound" => Ok(Self::Sound(ob.extract()?)),
-            "Speaker" => Ok(Self::Speaker(ob.extract()?)),
-            "SpotLight" => Ok(Self::SpotLight(ob.extract()?)),
-            "StucciTexture" => Ok(Self::StucciTexture(ob.extract()?)),
-            "SunLight" => Ok(Self::SunLight(ob.extract()?)),
-            "SurfaceCurve" => Ok(Self::SurfaceCurve(ob.extract()?)),
-            "Text" => Ok(Self::Text(ob.extract()?)),
-            "TextCurve" => Ok(Self::TextCurve(ob.extract()?)),
-            "TextureNodeTree" => Ok(Self::TextureNodeTree(ob.extract()?)),
-            "VectorFont" => Ok(Self::VectorFont(ob.extract()?)),
-            "Volume" => Ok(Self::Volume(ob.extract()?)),
-            "VoronoiTexture" => Ok(Self::VoronoiTexture(ob.extract()?)),
-            "WindowManager" => Ok(Self::WindowManager(ob.extract()?)),
-            "WoodTexture" => Ok(Self::WoodTexture(ob.extract()?)),
-            "WorkSpace" => Ok(Self::WorkSpace(ob.extract()?)),
-            "World" => Ok(Self::World(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid ID")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }
 impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ID<'py>> {

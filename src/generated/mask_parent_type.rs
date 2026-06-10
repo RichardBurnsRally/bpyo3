@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskParentType {
         match &*str {
             "POINT_TRACK" => Ok(Self::PointTrack),
             "PLANE_TRACK" => Ok(Self::PlaneTrack),
-            _ => Err(PyValueError::new_err("invalid MaskParentType")),
+            _ => Err(PyValueError::new_err(format!("invalid MaskParentType: '{}'", &*str))),
         }
     }
 }

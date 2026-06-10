@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushBlurMode {
         match &*str {
             "BOX" => Ok(Self::Box),
             "GAUSSIAN" => Ok(Self::Gaussian),
-            _ => Err(PyValueError::new_err("invalid BrushBlurMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushBlurMode: '{}'", &*str))),
         }
     }
 }

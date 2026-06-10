@@ -150,7 +150,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeMathItems {
             "TANH" => Ok(Self::Tanh),
             "RADIANS" => Ok(Self::Radians),
             "DEGREES" => Ok(Self::Degrees),
-            _ => Err(PyValueError::new_err("invalid NodeMathItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeMathItems: '{}'", &*str))),
         }
     }
 }

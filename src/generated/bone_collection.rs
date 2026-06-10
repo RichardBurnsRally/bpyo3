@@ -150,6 +150,11 @@ impl Clone for BoneCollectionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoneCollectionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoneCollection<'py> {
+        BoneCollection(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoneCollection<'py> {
     const PYTHON_TYPE: &'static str = "BoneCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

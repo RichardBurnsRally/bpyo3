@@ -22,6 +22,11 @@ impl Clone for RBRCurveSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRCurveSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRCurveSettings<'py> {
+        RBRCurveSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRCurveSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRCurveSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -67,6 +72,9 @@ impl<'py> RBRCurveSettings<'py> {
     }
     pub fn get_fence(&self) -> PyResult<RBRFenceSettings<'py>> {
         let x = self.bound().getattr("fence")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.fence: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_render_distance_scale(&self) -> PyResult<f32> {

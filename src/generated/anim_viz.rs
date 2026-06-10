@@ -22,6 +22,11 @@ impl Clone for AnimVizPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AnimVizPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AnimViz<'py> {
+        AnimViz(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AnimViz<'py> {
     const PYTHON_TYPE: &'static str = "AnimViz";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> AnimViz<'py> {
   }
     pub fn get_motion_path(&self) -> PyResult<AnimVizMotionPaths<'py>> {
         let x = self.bound().getattr("motion_path")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.motion_path: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -22,6 +22,11 @@ impl Clone for FunctionNodeInputIntPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeInputIntPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeInputInt<'py> {
+        FunctionNodeInputInt(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeInputInt<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputInt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

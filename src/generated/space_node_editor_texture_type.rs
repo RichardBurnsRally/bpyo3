@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceNodeEditorTextureType {
             "WORLD" => Ok(Self::World),
             "BRUSH" => Ok(Self::Brush),
             "LINESTYLE" => Ok(Self::Linestyle),
-            _ => Err(PyValueError::new_err("invalid SpaceNodeEditorTextureType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceNodeEditorTextureType: '{}'", &*str))),
         }
     }
 }

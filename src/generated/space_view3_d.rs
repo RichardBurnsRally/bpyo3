@@ -22,6 +22,11 @@ impl Clone for SpaceView3DPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceView3DPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceView3D<'py> {
+        SpaceView3D(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceView3D<'py> {
     const PYTHON_TYPE: &'static str = "SpaceView3D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -158,6 +163,9 @@ impl<'py> SpaceView3D<'py> {
     }
     pub fn get_local_view(&self) -> PyResult<SpaceView3D<'py>> {
         let x = self.bound().getattr("local_view")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.local_view: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_lens(&self) -> PyResult<f32> {
@@ -295,6 +303,9 @@ impl<'py> SpaceView3D<'py> {
     }
     pub fn get_region_3d(&self) -> PyResult<RegionView3D<'py>> {
         let x = self.bound().getattr("region_3d")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.region_3d: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_region_quadviews(&self) -> PyResult<BpyPropCollection<'py, RegionView3D<'py>>> {
@@ -633,10 +644,16 @@ impl<'py> SpaceView3D<'py> {
     }
     pub fn get_shading(&self) -> PyResult<View3DShading<'py>> {
         let x = self.bound().getattr("shading")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.shading: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_overlay(&self) -> PyResult<View3DOverlay<'py>> {
         let x = self.bound().getattr("overlay")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

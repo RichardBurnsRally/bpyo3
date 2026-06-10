@@ -60,7 +60,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldSettingsCloudName {
             "PRECIPITATION" => Ok(Self::Precipitation),
             "PRECIPITATION_PC" => Ok(Self::PrecipitationPc),
             "PRECIPITATION02_PC" => Ok(Self::Precipitation02Pc),
-            _ => Err(PyValueError::new_err("invalid RBRWorldSettingsCloudName")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRWorldSettingsCloudName: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilBuildModifierTimeMode {
             "DRAWSPEED" => Ok(Self::Drawspeed),
             "FRAMES" => Ok(Self::Frames),
             "PERCENTAGE" => Ok(Self::Percentage),
-            _ => Err(PyValueError::new_err("invalid GreasePencilBuildModifierTimeMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilBuildModifierTimeMode: '{}'", &*str))),
         }
     }
 }

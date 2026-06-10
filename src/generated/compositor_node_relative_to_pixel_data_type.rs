@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeRelativeToPixelDataType {
         match &*str {
             "FLOAT" => Ok(Self::Float),
             "VECTOR" => Ok(Self::Vector),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeRelativeToPixelDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeRelativeToPixelDataType: '{}'", &*str))),
         }
     }
 }

@@ -72,7 +72,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageTypeAllItems {
             "TIFF" => Ok(Self::Tiff),
             "OPEN_EXR_MULTILAYER" => Ok(Self::OpenExrMultilayer),
             "FFMPEG" => Ok(Self::Ffmpeg),
-            _ => Err(PyValueError::new_err("invalid ImageTypeAllItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageTypeAllItems: '{}'", &*str))),
         }
     }
 }

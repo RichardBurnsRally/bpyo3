@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FileSelectParamsDisplayType {
             "LIST_VERTICAL" => Ok(Self::ListVertical),
             "LIST_HORIZONTAL" => Ok(Self::ListHorizontal),
             "THUMBNAIL" => Ok(Self::Thumbnail),
-            _ => Err(PyValueError::new_err("invalid FileSelectParamsDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid FileSelectParamsDisplayType: '{}'", &*str))),
         }
     }
 }

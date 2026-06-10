@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAnisotropicFilter {
             "FILTER_4" => Ok(Self::Filter4),
             "FILTER_8" => Ok(Self::Filter8),
             "FILTER_16" => Ok(Self::Filter16),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemAnisotropicFilter")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAnisotropicFilter: '{}'", &*str))),
         }
     }
 }

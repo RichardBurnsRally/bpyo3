@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurvePrimitiveLineMode {
         match &*str {
             "POINTS" => Ok(Self::Points),
             "DIRECTION" => Ok(Self::Direction),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeCurvePrimitiveLineMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurvePrimitiveLineMode: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ClothSolverResultStatus {
             "NUMERICAL_ISSUE" => Ok(Self::NumericalIssue),
             "NO_CONVERGENCE" => Ok(Self::NoConvergence),
             "INVALID_INPUT" => Ok(Self::InvalidInput),
-            _ => Err(PyValueError::new_err("invalid ClothSolverResultStatus")),
+            _ => Err(PyValueError::new_err(format!("invalid ClothSolverResultStatus: '{}'", &*str))),
         }
     }
 }

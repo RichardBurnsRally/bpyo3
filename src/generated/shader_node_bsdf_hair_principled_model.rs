@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfHairPrincipledModel {
         match &*str {
             "CHIANG" => Ok(Self::Chiang),
             "HUANG" => Ok(Self::Huang),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfHairPrincipledModel")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfHairPrincipledModel: '{}'", &*str))),
         }
     }
 }

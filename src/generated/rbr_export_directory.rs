@@ -53,6 +53,11 @@ impl Clone for RBRExportDirectoryPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRExportDirectoryPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRExportDirectory<'py> {
+        RBRExportDirectory(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRExportDirectory<'py> {
     const PYTHON_TYPE: &'static str = "RBRExportDirectory";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

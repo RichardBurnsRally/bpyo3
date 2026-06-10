@@ -3054,7 +3054,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IconItems {
             "NODE_SOCKET_MATRIX" => Ok(Self::NodeSocketMatrix),
             "NODE_SOCKET_BUNDLE" => Ok(Self::NodeSocketBundle),
             "NODE_SOCKET_CLOSURE" => Ok(Self::NodeSocketClosure),
-            _ => Err(PyValueError::new_err("invalid IconItems")),
+            _ => Err(PyValueError::new_err(format!("invalid IconItems: '{}'", &*str))),
         }
     }
 }

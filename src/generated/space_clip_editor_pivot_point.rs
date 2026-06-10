@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceClipEditorPivotPoint {
             "CURSOR" => Ok(Self::Cursor),
             "INDIVIDUAL_ORIGINS" => Ok(Self::IndividualOrigins),
             "MEDIAN_POINT" => Ok(Self::MedianPoint),
-            _ => Err(PyValueError::new_err("invalid SpaceClipEditorPivotPoint")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceClipEditorPivotPoint: '{}'", &*str))),
         }
     }
 }

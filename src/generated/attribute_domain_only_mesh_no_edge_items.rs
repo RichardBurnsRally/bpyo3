@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeDomainOnlyMeshNoEdgeItems {
             "POINT" => Ok(Self::Point),
             "FACE" => Ok(Self::Face),
             "CORNER" => Ok(Self::Corner),
-            _ => Err(PyValueError::new_err("invalid AttributeDomainOnlyMeshNoEdgeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeDomainOnlyMeshNoEdgeItems: '{}'", &*str))),
         }
     }
 }

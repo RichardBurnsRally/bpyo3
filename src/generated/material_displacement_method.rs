@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialDisplacementMethod {
             "BUMP" => Ok(Self::Bump),
             "DISPLACEMENT" => Ok(Self::Displacement),
             "BOTH" => Ok(Self::Both),
-            _ => Err(PyValueError::new_err("invalid MaterialDisplacementMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialDisplacementMethod: '{}'", &*str))),
         }
     }
 }

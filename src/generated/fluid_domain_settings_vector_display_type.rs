@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsVectorDisplayType {
             "NEEDLE" => Ok(Self::Needle),
             "STREAMLINE" => Ok(Self::Streamline),
             "MAC" => Ok(Self::Mac),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsVectorDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsVectorDisplayType: '{}'", &*str))),
         }
     }
 }

@@ -96,7 +96,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ThemeThemeArea {
             "TOPBAR" => Ok(Self::Topbar),
             "SEQUENCE_EDITOR" => Ok(Self::SequenceEditor),
             "BONE_COLOR_SETS" => Ok(Self::BoneColorSets),
-            _ => Err(PyValueError::new_err("invalid ThemeThemeArea")),
+            _ => Err(PyValueError::new_err(format!("invalid ThemeThemeArea: '{}'", &*str))),
         }
     }
 }

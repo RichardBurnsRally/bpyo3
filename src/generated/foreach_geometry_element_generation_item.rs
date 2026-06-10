@@ -64,6 +64,11 @@ impl Clone for ForeachGeometryElementGenerationItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ForeachGeometryElementGenerationItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ForeachGeometryElementGenerationItem<'py> {
+        ForeachGeometryElementGenerationItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ForeachGeometryElementGenerationItem<'py> {
     const PYTHON_TYPE: &'static str = "ForeachGeometryElementGenerationItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

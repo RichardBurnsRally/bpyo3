@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DtMethodEdgeItems {
             "NEAREST" => Ok(Self::Nearest),
             "POLY_NEAREST" => Ok(Self::PolyNearest),
             "EDGEINTERP_VNORPROJ" => Ok(Self::EdgeinterpVnorproj),
-            _ => Err(PyValueError::new_err("invalid DtMethodEdgeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid DtMethodEdgeItems: '{}'", &*str))),
         }
     }
 }

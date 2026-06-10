@@ -22,6 +22,11 @@ impl Clone for NodeTreeInterfaceSocketFloatFrequencyPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeTreeInterfaceSocketFloatFrequencyPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketFloatFrequency<'py> {
+        NodeTreeInterfaceSocketFloatFrequency(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketFloatFrequency<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatFrequency";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

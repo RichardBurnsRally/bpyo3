@@ -22,6 +22,11 @@ impl Clone for UVProjectModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl UVProjectModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> UVProjectModifier<'py> {
+        UVProjectModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for UVProjectModifier<'py> {
     const PYTHON_TYPE: &'static str = "UVProjectModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

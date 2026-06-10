@@ -22,6 +22,11 @@ impl Clone for ShaderNodePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNode<'py> {
+        ShaderNode(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNode<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNode";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -169,314 +174,135 @@ pub enum SomeShaderNode<'py> {
 impl<'py> IsNodeInternal<'py> for SomeShaderNode<'py> {}
 impl<'py> IsNode<'py> for SomeShaderNode<'py> {}
 impl<'py> IsShaderNode<'py> for SomeShaderNode<'py> {}
+impl<'py> SomeShaderNode<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("NodeGroupInput", |b| Self::NodeGroupInput(NodeGroupInput::unchecked_from_bound(b))),
+            ("NodeGroupOutput", |b| Self::NodeGroupOutput(NodeGroupOutput::unchecked_from_bound(b))),
+            ("ShaderNodeAddShader", |b| Self::ShaderNodeAddShader(ShaderNodeAddShader::unchecked_from_bound(b))),
+            ("ShaderNodeAmbientOcclusion", |b| Self::ShaderNodeAmbientOcclusion(ShaderNodeAmbientOcclusion::unchecked_from_bound(b))),
+            ("ShaderNodeAttribute", |b| Self::ShaderNodeAttribute(ShaderNodeAttribute::unchecked_from_bound(b))),
+            ("ShaderNodeBackground", |b| Self::ShaderNodeBackground(ShaderNodeBackground::unchecked_from_bound(b))),
+            ("ShaderNodeBevel", |b| Self::ShaderNodeBevel(ShaderNodeBevel::unchecked_from_bound(b))),
+            ("ShaderNodeBlackbody", |b| Self::ShaderNodeBlackbody(ShaderNodeBlackbody::unchecked_from_bound(b))),
+            ("ShaderNodeBrightContrast", |b| Self::ShaderNodeBrightContrast(ShaderNodeBrightContrast::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfAnisotropic", |b| Self::ShaderNodeBsdfAnisotropic(ShaderNodeBsdfAnisotropic::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfDiffuse", |b| Self::ShaderNodeBsdfDiffuse(ShaderNodeBsdfDiffuse::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfGlass", |b| Self::ShaderNodeBsdfGlass(ShaderNodeBsdfGlass::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfHair", |b| Self::ShaderNodeBsdfHair(ShaderNodeBsdfHair::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfHairPrincipled", |b| Self::ShaderNodeBsdfHairPrincipled(ShaderNodeBsdfHairPrincipled::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfMetallic", |b| Self::ShaderNodeBsdfMetallic(ShaderNodeBsdfMetallic::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfPrincipled", |b| Self::ShaderNodeBsdfPrincipled(ShaderNodeBsdfPrincipled::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfRayPortal", |b| Self::ShaderNodeBsdfRayPortal(ShaderNodeBsdfRayPortal::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfRefraction", |b| Self::ShaderNodeBsdfRefraction(ShaderNodeBsdfRefraction::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfSheen", |b| Self::ShaderNodeBsdfSheen(ShaderNodeBsdfSheen::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfToon", |b| Self::ShaderNodeBsdfToon(ShaderNodeBsdfToon::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfTranslucent", |b| Self::ShaderNodeBsdfTranslucent(ShaderNodeBsdfTranslucent::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfTransparent", |b| Self::ShaderNodeBsdfTransparent(ShaderNodeBsdfTransparent::unchecked_from_bound(b))),
+            ("ShaderNodeBump", |b| Self::ShaderNodeBump(ShaderNodeBump::unchecked_from_bound(b))),
+            ("ShaderNodeCameraData", |b| Self::ShaderNodeCameraData(ShaderNodeCameraData::unchecked_from_bound(b))),
+            ("ShaderNodeClamp", |b| Self::ShaderNodeClamp(ShaderNodeClamp::unchecked_from_bound(b))),
+            ("ShaderNodeCombineColor", |b| Self::ShaderNodeCombineColor(ShaderNodeCombineColor::unchecked_from_bound(b))),
+            ("ShaderNodeCombineXYZ", |b| Self::ShaderNodeCombineXYZ(ShaderNodeCombineXYZ::unchecked_from_bound(b))),
+            ("ShaderNodeCustomGroup", |b| Self::ShaderNodeCustomGroup(ShaderNodeCustomGroup::unchecked_from_bound(b))),
+            ("ShaderNodeDisplacement", |b| Self::ShaderNodeDisplacement(ShaderNodeDisplacement::unchecked_from_bound(b))),
+            ("ShaderNodeEeveeSpecular", |b| Self::ShaderNodeEeveeSpecular(ShaderNodeEeveeSpecular::unchecked_from_bound(b))),
+            ("ShaderNodeEmission", |b| Self::ShaderNodeEmission(ShaderNodeEmission::unchecked_from_bound(b))),
+            ("ShaderNodeFloatCurve", |b| Self::ShaderNodeFloatCurve(ShaderNodeFloatCurve::unchecked_from_bound(b))),
+            ("ShaderNodeFresnel", |b| Self::ShaderNodeFresnel(ShaderNodeFresnel::unchecked_from_bound(b))),
+            ("ShaderNodeGamma", |b| Self::ShaderNodeGamma(ShaderNodeGamma::unchecked_from_bound(b))),
+            ("ShaderNodeGroup", |b| Self::ShaderNodeGroup(ShaderNodeGroup::unchecked_from_bound(b))),
+            ("ShaderNodeHairInfo", |b| Self::ShaderNodeHairInfo(ShaderNodeHairInfo::unchecked_from_bound(b))),
+            ("ShaderNodeHoldout", |b| Self::ShaderNodeHoldout(ShaderNodeHoldout::unchecked_from_bound(b))),
+            ("ShaderNodeHueSaturation", |b| Self::ShaderNodeHueSaturation(ShaderNodeHueSaturation::unchecked_from_bound(b))),
+            ("ShaderNodeInvert", |b| Self::ShaderNodeInvert(ShaderNodeInvert::unchecked_from_bound(b))),
+            ("ShaderNodeLayerWeight", |b| Self::ShaderNodeLayerWeight(ShaderNodeLayerWeight::unchecked_from_bound(b))),
+            ("ShaderNodeLightFalloff", |b| Self::ShaderNodeLightFalloff(ShaderNodeLightFalloff::unchecked_from_bound(b))),
+            ("ShaderNodeLightPath", |b| Self::ShaderNodeLightPath(ShaderNodeLightPath::unchecked_from_bound(b))),
+            ("ShaderNodeMapRange", |b| Self::ShaderNodeMapRange(ShaderNodeMapRange::unchecked_from_bound(b))),
+            ("ShaderNodeMapping", |b| Self::ShaderNodeMapping(ShaderNodeMapping::unchecked_from_bound(b))),
+            ("ShaderNodeMath", |b| Self::ShaderNodeMath(ShaderNodeMath::unchecked_from_bound(b))),
+            ("ShaderNodeMix", |b| Self::ShaderNodeMix(ShaderNodeMix::unchecked_from_bound(b))),
+            ("ShaderNodeMixRGB", |b| Self::ShaderNodeMixRGB(ShaderNodeMixRGB::unchecked_from_bound(b))),
+            ("ShaderNodeMixShader", |b| Self::ShaderNodeMixShader(ShaderNodeMixShader::unchecked_from_bound(b))),
+            ("ShaderNodeNewGeometry", |b| Self::ShaderNodeNewGeometry(ShaderNodeNewGeometry::unchecked_from_bound(b))),
+            ("ShaderNodeNormal", |b| Self::ShaderNodeNormal(ShaderNodeNormal::unchecked_from_bound(b))),
+            ("ShaderNodeNormalMap", |b| Self::ShaderNodeNormalMap(ShaderNodeNormalMap::unchecked_from_bound(b))),
+            ("ShaderNodeObjectInfo", |b| Self::ShaderNodeObjectInfo(ShaderNodeObjectInfo::unchecked_from_bound(b))),
+            ("ShaderNodeOutputAOV", |b| Self::ShaderNodeOutputAOV(ShaderNodeOutputAOV::unchecked_from_bound(b))),
+            ("ShaderNodeOutputLight", |b| Self::ShaderNodeOutputLight(ShaderNodeOutputLight::unchecked_from_bound(b))),
+            ("ShaderNodeOutputLineStyle", |b| Self::ShaderNodeOutputLineStyle(ShaderNodeOutputLineStyle::unchecked_from_bound(b))),
+            ("ShaderNodeOutputMaterial", |b| Self::ShaderNodeOutputMaterial(ShaderNodeOutputMaterial::unchecked_from_bound(b))),
+            ("ShaderNodeOutputWorld", |b| Self::ShaderNodeOutputWorld(ShaderNodeOutputWorld::unchecked_from_bound(b))),
+            ("ShaderNodeParticleInfo", |b| Self::ShaderNodeParticleInfo(ShaderNodeParticleInfo::unchecked_from_bound(b))),
+            ("ShaderNodePointInfo", |b| Self::ShaderNodePointInfo(ShaderNodePointInfo::unchecked_from_bound(b))),
+            ("ShaderNodeRGB", |b| Self::ShaderNodeRGB(ShaderNodeRGB::unchecked_from_bound(b))),
+            ("ShaderNodeRGBCurve", |b| Self::ShaderNodeRGBCurve(ShaderNodeRGBCurve::unchecked_from_bound(b))),
+            ("ShaderNodeRGBToBW", |b| Self::ShaderNodeRGBToBW(ShaderNodeRGBToBW::unchecked_from_bound(b))),
+            ("ShaderNodeRadialTiling", |b| Self::ShaderNodeRadialTiling(ShaderNodeRadialTiling::unchecked_from_bound(b))),
+            ("ShaderNodeScript", |b| Self::ShaderNodeScript(ShaderNodeScript::unchecked_from_bound(b))),
+            ("ShaderNodeSeparateColor", |b| Self::ShaderNodeSeparateColor(ShaderNodeSeparateColor::unchecked_from_bound(b))),
+            ("ShaderNodeSeparateXYZ", |b| Self::ShaderNodeSeparateXYZ(ShaderNodeSeparateXYZ::unchecked_from_bound(b))),
+            ("ShaderNodeShaderToRGB", |b| Self::ShaderNodeShaderToRGB(ShaderNodeShaderToRGB::unchecked_from_bound(b))),
+            ("ShaderNodeSqueeze", |b| Self::ShaderNodeSqueeze(ShaderNodeSqueeze::unchecked_from_bound(b))),
+            ("ShaderNodeSubsurfaceScattering", |b| Self::ShaderNodeSubsurfaceScattering(ShaderNodeSubsurfaceScattering::unchecked_from_bound(b))),
+            ("ShaderNodeTangent", |b| Self::ShaderNodeTangent(ShaderNodeTangent::unchecked_from_bound(b))),
+            ("ShaderNodeTexBrick", |b| Self::ShaderNodeTexBrick(ShaderNodeTexBrick::unchecked_from_bound(b))),
+            ("ShaderNodeTexChecker", |b| Self::ShaderNodeTexChecker(ShaderNodeTexChecker::unchecked_from_bound(b))),
+            ("ShaderNodeTexCoord", |b| Self::ShaderNodeTexCoord(ShaderNodeTexCoord::unchecked_from_bound(b))),
+            ("ShaderNodeTexEnvironment", |b| Self::ShaderNodeTexEnvironment(ShaderNodeTexEnvironment::unchecked_from_bound(b))),
+            ("ShaderNodeTexGabor", |b| Self::ShaderNodeTexGabor(ShaderNodeTexGabor::unchecked_from_bound(b))),
+            ("ShaderNodeTexGradient", |b| Self::ShaderNodeTexGradient(ShaderNodeTexGradient::unchecked_from_bound(b))),
+            ("ShaderNodeTexIES", |b| Self::ShaderNodeTexIES(ShaderNodeTexIES::unchecked_from_bound(b))),
+            ("ShaderNodeTexImage", |b| Self::ShaderNodeTexImage(ShaderNodeTexImage::unchecked_from_bound(b))),
+            ("ShaderNodeTexMagic", |b| Self::ShaderNodeTexMagic(ShaderNodeTexMagic::unchecked_from_bound(b))),
+            ("ShaderNodeTexNoise", |b| Self::ShaderNodeTexNoise(ShaderNodeTexNoise::unchecked_from_bound(b))),
+            ("ShaderNodeTexSky", |b| Self::ShaderNodeTexSky(ShaderNodeTexSky::unchecked_from_bound(b))),
+            ("ShaderNodeTexVoronoi", |b| Self::ShaderNodeTexVoronoi(ShaderNodeTexVoronoi::unchecked_from_bound(b))),
+            ("ShaderNodeTexWave", |b| Self::ShaderNodeTexWave(ShaderNodeTexWave::unchecked_from_bound(b))),
+            ("ShaderNodeTexWhiteNoise", |b| Self::ShaderNodeTexWhiteNoise(ShaderNodeTexWhiteNoise::unchecked_from_bound(b))),
+            ("ShaderNodeUVAlongStroke", |b| Self::ShaderNodeUVAlongStroke(ShaderNodeUVAlongStroke::unchecked_from_bound(b))),
+            ("ShaderNodeUVMap", |b| Self::ShaderNodeUVMap(ShaderNodeUVMap::unchecked_from_bound(b))),
+            ("ShaderNodeValToRGB", |b| Self::ShaderNodeValToRGB(ShaderNodeValToRGB::unchecked_from_bound(b))),
+            ("ShaderNodeValue", |b| Self::ShaderNodeValue(ShaderNodeValue::unchecked_from_bound(b))),
+            ("ShaderNodeVectorCurve", |b| Self::ShaderNodeVectorCurve(ShaderNodeVectorCurve::unchecked_from_bound(b))),
+            ("ShaderNodeVectorDisplacement", |b| Self::ShaderNodeVectorDisplacement(ShaderNodeVectorDisplacement::unchecked_from_bound(b))),
+            ("ShaderNodeVectorMath", |b| Self::ShaderNodeVectorMath(ShaderNodeVectorMath::unchecked_from_bound(b))),
+            ("ShaderNodeVectorRotate", |b| Self::ShaderNodeVectorRotate(ShaderNodeVectorRotate::unchecked_from_bound(b))),
+            ("ShaderNodeVectorTransform", |b| Self::ShaderNodeVectorTransform(ShaderNodeVectorTransform::unchecked_from_bound(b))),
+            ("ShaderNodeVertexColor", |b| Self::ShaderNodeVertexColor(ShaderNodeVertexColor::unchecked_from_bound(b))),
+            ("ShaderNodeVolumeAbsorption", |b| Self::ShaderNodeVolumeAbsorption(ShaderNodeVolumeAbsorption::unchecked_from_bound(b))),
+            ("ShaderNodeVolumeCoefficients", |b| Self::ShaderNodeVolumeCoefficients(ShaderNodeVolumeCoefficients::unchecked_from_bound(b))),
+            ("ShaderNodeVolumeInfo", |b| Self::ShaderNodeVolumeInfo(ShaderNodeVolumeInfo::unchecked_from_bound(b))),
+            ("ShaderNodeVolumePrincipled", |b| Self::ShaderNodeVolumePrincipled(ShaderNodeVolumePrincipled::unchecked_from_bound(b))),
+            ("ShaderNodeVolumeScatter", |b| Self::ShaderNodeVolumeScatter(ShaderNodeVolumeScatter::unchecked_from_bound(b))),
+            ("ShaderNodeWavelength", |b| Self::ShaderNodeWavelength(ShaderNodeWavelength::unchecked_from_bound(b))),
+            ("ShaderNodeWireframe", |b| Self::ShaderNodeWireframe(ShaderNodeWireframe::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeShaderNode: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeShaderNode<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNode";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == NodeGroupInput::PYTHON_TYPE {
-            return Self::NodeGroupInput(NodeGroupInput::unchecked_from_bound(raw));
-        }
-        if typ == NodeGroupOutput::PYTHON_TYPE {
-            return Self::NodeGroupOutput(NodeGroupOutput::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeAddShader::PYTHON_TYPE {
-            return Self::ShaderNodeAddShader(ShaderNodeAddShader::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeAmbientOcclusion::PYTHON_TYPE {
-            return Self::ShaderNodeAmbientOcclusion(ShaderNodeAmbientOcclusion::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeAttribute::PYTHON_TYPE {
-            return Self::ShaderNodeAttribute(ShaderNodeAttribute::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBackground::PYTHON_TYPE {
-            return Self::ShaderNodeBackground(ShaderNodeBackground::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBevel::PYTHON_TYPE {
-            return Self::ShaderNodeBevel(ShaderNodeBevel::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBlackbody::PYTHON_TYPE {
-            return Self::ShaderNodeBlackbody(ShaderNodeBlackbody::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBrightContrast::PYTHON_TYPE {
-            return Self::ShaderNodeBrightContrast(ShaderNodeBrightContrast::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfAnisotropic::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfAnisotropic(ShaderNodeBsdfAnisotropic::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfDiffuse::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfDiffuse(ShaderNodeBsdfDiffuse::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfGlass::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfGlass(ShaderNodeBsdfGlass::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfHair::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfHair(ShaderNodeBsdfHair::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfHairPrincipled::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfHairPrincipled(ShaderNodeBsdfHairPrincipled::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfMetallic::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfMetallic(ShaderNodeBsdfMetallic::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfPrincipled::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfPrincipled(ShaderNodeBsdfPrincipled::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfRayPortal::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfRayPortal(ShaderNodeBsdfRayPortal::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfRefraction::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfRefraction(ShaderNodeBsdfRefraction::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfSheen::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfSheen(ShaderNodeBsdfSheen::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfToon::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfToon(ShaderNodeBsdfToon::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfTranslucent::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfTranslucent(ShaderNodeBsdfTranslucent::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfTransparent::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfTransparent(ShaderNodeBsdfTransparent::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBump::PYTHON_TYPE {
-            return Self::ShaderNodeBump(ShaderNodeBump::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeCameraData::PYTHON_TYPE {
-            return Self::ShaderNodeCameraData(ShaderNodeCameraData::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeClamp::PYTHON_TYPE {
-            return Self::ShaderNodeClamp(ShaderNodeClamp::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeCombineColor::PYTHON_TYPE {
-            return Self::ShaderNodeCombineColor(ShaderNodeCombineColor::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeCombineXYZ::PYTHON_TYPE {
-            return Self::ShaderNodeCombineXYZ(ShaderNodeCombineXYZ::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeCustomGroup::PYTHON_TYPE {
-            return Self::ShaderNodeCustomGroup(ShaderNodeCustomGroup::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeDisplacement::PYTHON_TYPE {
-            return Self::ShaderNodeDisplacement(ShaderNodeDisplacement::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeEeveeSpecular::PYTHON_TYPE {
-            return Self::ShaderNodeEeveeSpecular(ShaderNodeEeveeSpecular::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeEmission::PYTHON_TYPE {
-            return Self::ShaderNodeEmission(ShaderNodeEmission::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeFloatCurve::PYTHON_TYPE {
-            return Self::ShaderNodeFloatCurve(ShaderNodeFloatCurve::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeFresnel::PYTHON_TYPE {
-            return Self::ShaderNodeFresnel(ShaderNodeFresnel::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeGamma::PYTHON_TYPE {
-            return Self::ShaderNodeGamma(ShaderNodeGamma::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeGroup::PYTHON_TYPE {
-            return Self::ShaderNodeGroup(ShaderNodeGroup::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeHairInfo::PYTHON_TYPE {
-            return Self::ShaderNodeHairInfo(ShaderNodeHairInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeHoldout::PYTHON_TYPE {
-            return Self::ShaderNodeHoldout(ShaderNodeHoldout::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeHueSaturation::PYTHON_TYPE {
-            return Self::ShaderNodeHueSaturation(ShaderNodeHueSaturation::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeInvert::PYTHON_TYPE {
-            return Self::ShaderNodeInvert(ShaderNodeInvert::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeLayerWeight::PYTHON_TYPE {
-            return Self::ShaderNodeLayerWeight(ShaderNodeLayerWeight::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeLightFalloff::PYTHON_TYPE {
-            return Self::ShaderNodeLightFalloff(ShaderNodeLightFalloff::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeLightPath::PYTHON_TYPE {
-            return Self::ShaderNodeLightPath(ShaderNodeLightPath::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMapRange::PYTHON_TYPE {
-            return Self::ShaderNodeMapRange(ShaderNodeMapRange::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMapping::PYTHON_TYPE {
-            return Self::ShaderNodeMapping(ShaderNodeMapping::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMath::PYTHON_TYPE {
-            return Self::ShaderNodeMath(ShaderNodeMath::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMix::PYTHON_TYPE {
-            return Self::ShaderNodeMix(ShaderNodeMix::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMixRGB::PYTHON_TYPE {
-            return Self::ShaderNodeMixRGB(ShaderNodeMixRGB::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMixShader::PYTHON_TYPE {
-            return Self::ShaderNodeMixShader(ShaderNodeMixShader::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeNewGeometry::PYTHON_TYPE {
-            return Self::ShaderNodeNewGeometry(ShaderNodeNewGeometry::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeNormal::PYTHON_TYPE {
-            return Self::ShaderNodeNormal(ShaderNodeNormal::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeNormalMap::PYTHON_TYPE {
-            return Self::ShaderNodeNormalMap(ShaderNodeNormalMap::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeObjectInfo::PYTHON_TYPE {
-            return Self::ShaderNodeObjectInfo(ShaderNodeObjectInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputAOV::PYTHON_TYPE {
-            return Self::ShaderNodeOutputAOV(ShaderNodeOutputAOV::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputLight::PYTHON_TYPE {
-            return Self::ShaderNodeOutputLight(ShaderNodeOutputLight::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputLineStyle::PYTHON_TYPE {
-            return Self::ShaderNodeOutputLineStyle(ShaderNodeOutputLineStyle::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputMaterial::PYTHON_TYPE {
-            return Self::ShaderNodeOutputMaterial(ShaderNodeOutputMaterial::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputWorld::PYTHON_TYPE {
-            return Self::ShaderNodeOutputWorld(ShaderNodeOutputWorld::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeParticleInfo::PYTHON_TYPE {
-            return Self::ShaderNodeParticleInfo(ShaderNodeParticleInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodePointInfo::PYTHON_TYPE {
-            return Self::ShaderNodePointInfo(ShaderNodePointInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeRGB::PYTHON_TYPE {
-            return Self::ShaderNodeRGB(ShaderNodeRGB::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeRGBCurve::PYTHON_TYPE {
-            return Self::ShaderNodeRGBCurve(ShaderNodeRGBCurve::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeRGBToBW::PYTHON_TYPE {
-            return Self::ShaderNodeRGBToBW(ShaderNodeRGBToBW::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeRadialTiling::PYTHON_TYPE {
-            return Self::ShaderNodeRadialTiling(ShaderNodeRadialTiling::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeScript::PYTHON_TYPE {
-            return Self::ShaderNodeScript(ShaderNodeScript::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeSeparateColor::PYTHON_TYPE {
-            return Self::ShaderNodeSeparateColor(ShaderNodeSeparateColor::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeSeparateXYZ::PYTHON_TYPE {
-            return Self::ShaderNodeSeparateXYZ(ShaderNodeSeparateXYZ::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeShaderToRGB::PYTHON_TYPE {
-            return Self::ShaderNodeShaderToRGB(ShaderNodeShaderToRGB::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeSqueeze::PYTHON_TYPE {
-            return Self::ShaderNodeSqueeze(ShaderNodeSqueeze::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeSubsurfaceScattering::PYTHON_TYPE {
-            return Self::ShaderNodeSubsurfaceScattering(ShaderNodeSubsurfaceScattering::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTangent::PYTHON_TYPE {
-            return Self::ShaderNodeTangent(ShaderNodeTangent::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexBrick::PYTHON_TYPE {
-            return Self::ShaderNodeTexBrick(ShaderNodeTexBrick::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexChecker::PYTHON_TYPE {
-            return Self::ShaderNodeTexChecker(ShaderNodeTexChecker::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexCoord::PYTHON_TYPE {
-            return Self::ShaderNodeTexCoord(ShaderNodeTexCoord::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexEnvironment::PYTHON_TYPE {
-            return Self::ShaderNodeTexEnvironment(ShaderNodeTexEnvironment::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexGabor::PYTHON_TYPE {
-            return Self::ShaderNodeTexGabor(ShaderNodeTexGabor::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexGradient::PYTHON_TYPE {
-            return Self::ShaderNodeTexGradient(ShaderNodeTexGradient::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexIES::PYTHON_TYPE {
-            return Self::ShaderNodeTexIES(ShaderNodeTexIES::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexImage::PYTHON_TYPE {
-            return Self::ShaderNodeTexImage(ShaderNodeTexImage::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexMagic::PYTHON_TYPE {
-            return Self::ShaderNodeTexMagic(ShaderNodeTexMagic::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexNoise::PYTHON_TYPE {
-            return Self::ShaderNodeTexNoise(ShaderNodeTexNoise::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexSky::PYTHON_TYPE {
-            return Self::ShaderNodeTexSky(ShaderNodeTexSky::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexVoronoi::PYTHON_TYPE {
-            return Self::ShaderNodeTexVoronoi(ShaderNodeTexVoronoi::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexWave::PYTHON_TYPE {
-            return Self::ShaderNodeTexWave(ShaderNodeTexWave::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexWhiteNoise::PYTHON_TYPE {
-            return Self::ShaderNodeTexWhiteNoise(ShaderNodeTexWhiteNoise::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeUVAlongStroke::PYTHON_TYPE {
-            return Self::ShaderNodeUVAlongStroke(ShaderNodeUVAlongStroke::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeUVMap::PYTHON_TYPE {
-            return Self::ShaderNodeUVMap(ShaderNodeUVMap::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeValToRGB::PYTHON_TYPE {
-            return Self::ShaderNodeValToRGB(ShaderNodeValToRGB::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeValue::PYTHON_TYPE {
-            return Self::ShaderNodeValue(ShaderNodeValue::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorCurve::PYTHON_TYPE {
-            return Self::ShaderNodeVectorCurve(ShaderNodeVectorCurve::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorDisplacement::PYTHON_TYPE {
-            return Self::ShaderNodeVectorDisplacement(ShaderNodeVectorDisplacement::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorMath::PYTHON_TYPE {
-            return Self::ShaderNodeVectorMath(ShaderNodeVectorMath::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorRotate::PYTHON_TYPE {
-            return Self::ShaderNodeVectorRotate(ShaderNodeVectorRotate::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorTransform::PYTHON_TYPE {
-            return Self::ShaderNodeVectorTransform(ShaderNodeVectorTransform::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVertexColor::PYTHON_TYPE {
-            return Self::ShaderNodeVertexColor(ShaderNodeVertexColor::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumeAbsorption::PYTHON_TYPE {
-            return Self::ShaderNodeVolumeAbsorption(ShaderNodeVolumeAbsorption::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumeCoefficients::PYTHON_TYPE {
-            return Self::ShaderNodeVolumeCoefficients(ShaderNodeVolumeCoefficients::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumeInfo::PYTHON_TYPE {
-            return Self::ShaderNodeVolumeInfo(ShaderNodeVolumeInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumePrincipled::PYTHON_TYPE {
-            return Self::ShaderNodeVolumePrincipled(ShaderNodeVolumePrincipled::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumeScatter::PYTHON_TYPE {
-            return Self::ShaderNodeVolumeScatter(ShaderNodeVolumeScatter::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeWavelength::PYTHON_TYPE {
-            return Self::ShaderNodeWavelength(ShaderNodeWavelength::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeWireframe::PYTHON_TYPE {
-            return Self::ShaderNodeWireframe(ShaderNodeWireframe::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -697,110 +523,6 @@ impl<'py> IntoPyObject<'py> for SomeShaderNode<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeShaderNode<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "NodeGroupInput" => Ok(Self::NodeGroupInput(ob.extract()?)),
-            "NodeGroupOutput" => Ok(Self::NodeGroupOutput(ob.extract()?)),
-            "ShaderNodeAddShader" => Ok(Self::ShaderNodeAddShader(ob.extract()?)),
-            "ShaderNodeAmbientOcclusion" => Ok(Self::ShaderNodeAmbientOcclusion(ob.extract()?)),
-            "ShaderNodeAttribute" => Ok(Self::ShaderNodeAttribute(ob.extract()?)),
-            "ShaderNodeBackground" => Ok(Self::ShaderNodeBackground(ob.extract()?)),
-            "ShaderNodeBevel" => Ok(Self::ShaderNodeBevel(ob.extract()?)),
-            "ShaderNodeBlackbody" => Ok(Self::ShaderNodeBlackbody(ob.extract()?)),
-            "ShaderNodeBrightContrast" => Ok(Self::ShaderNodeBrightContrast(ob.extract()?)),
-            "ShaderNodeBsdfAnisotropic" => Ok(Self::ShaderNodeBsdfAnisotropic(ob.extract()?)),
-            "ShaderNodeBsdfDiffuse" => Ok(Self::ShaderNodeBsdfDiffuse(ob.extract()?)),
-            "ShaderNodeBsdfGlass" => Ok(Self::ShaderNodeBsdfGlass(ob.extract()?)),
-            "ShaderNodeBsdfHair" => Ok(Self::ShaderNodeBsdfHair(ob.extract()?)),
-            "ShaderNodeBsdfHairPrincipled" => Ok(Self::ShaderNodeBsdfHairPrincipled(ob.extract()?)),
-            "ShaderNodeBsdfMetallic" => Ok(Self::ShaderNodeBsdfMetallic(ob.extract()?)),
-            "ShaderNodeBsdfPrincipled" => Ok(Self::ShaderNodeBsdfPrincipled(ob.extract()?)),
-            "ShaderNodeBsdfRayPortal" => Ok(Self::ShaderNodeBsdfRayPortal(ob.extract()?)),
-            "ShaderNodeBsdfRefraction" => Ok(Self::ShaderNodeBsdfRefraction(ob.extract()?)),
-            "ShaderNodeBsdfSheen" => Ok(Self::ShaderNodeBsdfSheen(ob.extract()?)),
-            "ShaderNodeBsdfToon" => Ok(Self::ShaderNodeBsdfToon(ob.extract()?)),
-            "ShaderNodeBsdfTranslucent" => Ok(Self::ShaderNodeBsdfTranslucent(ob.extract()?)),
-            "ShaderNodeBsdfTransparent" => Ok(Self::ShaderNodeBsdfTransparent(ob.extract()?)),
-            "ShaderNodeBump" => Ok(Self::ShaderNodeBump(ob.extract()?)),
-            "ShaderNodeCameraData" => Ok(Self::ShaderNodeCameraData(ob.extract()?)),
-            "ShaderNodeClamp" => Ok(Self::ShaderNodeClamp(ob.extract()?)),
-            "ShaderNodeCombineColor" => Ok(Self::ShaderNodeCombineColor(ob.extract()?)),
-            "ShaderNodeCombineXYZ" => Ok(Self::ShaderNodeCombineXYZ(ob.extract()?)),
-            "ShaderNodeCustomGroup" => Ok(Self::ShaderNodeCustomGroup(ob.extract()?)),
-            "ShaderNodeDisplacement" => Ok(Self::ShaderNodeDisplacement(ob.extract()?)),
-            "ShaderNodeEeveeSpecular" => Ok(Self::ShaderNodeEeveeSpecular(ob.extract()?)),
-            "ShaderNodeEmission" => Ok(Self::ShaderNodeEmission(ob.extract()?)),
-            "ShaderNodeFloatCurve" => Ok(Self::ShaderNodeFloatCurve(ob.extract()?)),
-            "ShaderNodeFresnel" => Ok(Self::ShaderNodeFresnel(ob.extract()?)),
-            "ShaderNodeGamma" => Ok(Self::ShaderNodeGamma(ob.extract()?)),
-            "ShaderNodeGroup" => Ok(Self::ShaderNodeGroup(ob.extract()?)),
-            "ShaderNodeHairInfo" => Ok(Self::ShaderNodeHairInfo(ob.extract()?)),
-            "ShaderNodeHoldout" => Ok(Self::ShaderNodeHoldout(ob.extract()?)),
-            "ShaderNodeHueSaturation" => Ok(Self::ShaderNodeHueSaturation(ob.extract()?)),
-            "ShaderNodeInvert" => Ok(Self::ShaderNodeInvert(ob.extract()?)),
-            "ShaderNodeLayerWeight" => Ok(Self::ShaderNodeLayerWeight(ob.extract()?)),
-            "ShaderNodeLightFalloff" => Ok(Self::ShaderNodeLightFalloff(ob.extract()?)),
-            "ShaderNodeLightPath" => Ok(Self::ShaderNodeLightPath(ob.extract()?)),
-            "ShaderNodeMapRange" => Ok(Self::ShaderNodeMapRange(ob.extract()?)),
-            "ShaderNodeMapping" => Ok(Self::ShaderNodeMapping(ob.extract()?)),
-            "ShaderNodeMath" => Ok(Self::ShaderNodeMath(ob.extract()?)),
-            "ShaderNodeMix" => Ok(Self::ShaderNodeMix(ob.extract()?)),
-            "ShaderNodeMixRGB" => Ok(Self::ShaderNodeMixRGB(ob.extract()?)),
-            "ShaderNodeMixShader" => Ok(Self::ShaderNodeMixShader(ob.extract()?)),
-            "ShaderNodeNewGeometry" => Ok(Self::ShaderNodeNewGeometry(ob.extract()?)),
-            "ShaderNodeNormal" => Ok(Self::ShaderNodeNormal(ob.extract()?)),
-            "ShaderNodeNormalMap" => Ok(Self::ShaderNodeNormalMap(ob.extract()?)),
-            "ShaderNodeObjectInfo" => Ok(Self::ShaderNodeObjectInfo(ob.extract()?)),
-            "ShaderNodeOutputAOV" => Ok(Self::ShaderNodeOutputAOV(ob.extract()?)),
-            "ShaderNodeOutputLight" => Ok(Self::ShaderNodeOutputLight(ob.extract()?)),
-            "ShaderNodeOutputLineStyle" => Ok(Self::ShaderNodeOutputLineStyle(ob.extract()?)),
-            "ShaderNodeOutputMaterial" => Ok(Self::ShaderNodeOutputMaterial(ob.extract()?)),
-            "ShaderNodeOutputWorld" => Ok(Self::ShaderNodeOutputWorld(ob.extract()?)),
-            "ShaderNodeParticleInfo" => Ok(Self::ShaderNodeParticleInfo(ob.extract()?)),
-            "ShaderNodePointInfo" => Ok(Self::ShaderNodePointInfo(ob.extract()?)),
-            "ShaderNodeRGB" => Ok(Self::ShaderNodeRGB(ob.extract()?)),
-            "ShaderNodeRGBCurve" => Ok(Self::ShaderNodeRGBCurve(ob.extract()?)),
-            "ShaderNodeRGBToBW" => Ok(Self::ShaderNodeRGBToBW(ob.extract()?)),
-            "ShaderNodeRadialTiling" => Ok(Self::ShaderNodeRadialTiling(ob.extract()?)),
-            "ShaderNodeScript" => Ok(Self::ShaderNodeScript(ob.extract()?)),
-            "ShaderNodeSeparateColor" => Ok(Self::ShaderNodeSeparateColor(ob.extract()?)),
-            "ShaderNodeSeparateXYZ" => Ok(Self::ShaderNodeSeparateXYZ(ob.extract()?)),
-            "ShaderNodeShaderToRGB" => Ok(Self::ShaderNodeShaderToRGB(ob.extract()?)),
-            "ShaderNodeSqueeze" => Ok(Self::ShaderNodeSqueeze(ob.extract()?)),
-            "ShaderNodeSubsurfaceScattering" => Ok(Self::ShaderNodeSubsurfaceScattering(ob.extract()?)),
-            "ShaderNodeTangent" => Ok(Self::ShaderNodeTangent(ob.extract()?)),
-            "ShaderNodeTexBrick" => Ok(Self::ShaderNodeTexBrick(ob.extract()?)),
-            "ShaderNodeTexChecker" => Ok(Self::ShaderNodeTexChecker(ob.extract()?)),
-            "ShaderNodeTexCoord" => Ok(Self::ShaderNodeTexCoord(ob.extract()?)),
-            "ShaderNodeTexEnvironment" => Ok(Self::ShaderNodeTexEnvironment(ob.extract()?)),
-            "ShaderNodeTexGabor" => Ok(Self::ShaderNodeTexGabor(ob.extract()?)),
-            "ShaderNodeTexGradient" => Ok(Self::ShaderNodeTexGradient(ob.extract()?)),
-            "ShaderNodeTexIES" => Ok(Self::ShaderNodeTexIES(ob.extract()?)),
-            "ShaderNodeTexImage" => Ok(Self::ShaderNodeTexImage(ob.extract()?)),
-            "ShaderNodeTexMagic" => Ok(Self::ShaderNodeTexMagic(ob.extract()?)),
-            "ShaderNodeTexNoise" => Ok(Self::ShaderNodeTexNoise(ob.extract()?)),
-            "ShaderNodeTexSky" => Ok(Self::ShaderNodeTexSky(ob.extract()?)),
-            "ShaderNodeTexVoronoi" => Ok(Self::ShaderNodeTexVoronoi(ob.extract()?)),
-            "ShaderNodeTexWave" => Ok(Self::ShaderNodeTexWave(ob.extract()?)),
-            "ShaderNodeTexWhiteNoise" => Ok(Self::ShaderNodeTexWhiteNoise(ob.extract()?)),
-            "ShaderNodeUVAlongStroke" => Ok(Self::ShaderNodeUVAlongStroke(ob.extract()?)),
-            "ShaderNodeUVMap" => Ok(Self::ShaderNodeUVMap(ob.extract()?)),
-            "ShaderNodeValToRGB" => Ok(Self::ShaderNodeValToRGB(ob.extract()?)),
-            "ShaderNodeValue" => Ok(Self::ShaderNodeValue(ob.extract()?)),
-            "ShaderNodeVectorCurve" => Ok(Self::ShaderNodeVectorCurve(ob.extract()?)),
-            "ShaderNodeVectorDisplacement" => Ok(Self::ShaderNodeVectorDisplacement(ob.extract()?)),
-            "ShaderNodeVectorMath" => Ok(Self::ShaderNodeVectorMath(ob.extract()?)),
-            "ShaderNodeVectorRotate" => Ok(Self::ShaderNodeVectorRotate(ob.extract()?)),
-            "ShaderNodeVectorTransform" => Ok(Self::ShaderNodeVectorTransform(ob.extract()?)),
-            "ShaderNodeVertexColor" => Ok(Self::ShaderNodeVertexColor(ob.extract()?)),
-            "ShaderNodeVolumeAbsorption" => Ok(Self::ShaderNodeVolumeAbsorption(ob.extract()?)),
-            "ShaderNodeVolumeCoefficients" => Ok(Self::ShaderNodeVolumeCoefficients(ob.extract()?)),
-            "ShaderNodeVolumeInfo" => Ok(Self::ShaderNodeVolumeInfo(ob.extract()?)),
-            "ShaderNodeVolumePrincipled" => Ok(Self::ShaderNodeVolumePrincipled(ob.extract()?)),
-            "ShaderNodeVolumeScatter" => Ok(Self::ShaderNodeVolumeScatter(ob.extract()?)),
-            "ShaderNodeWavelength" => Ok(Self::ShaderNodeWavelength(ob.extract()?)),
-            "ShaderNodeWireframe" => Ok(Self::ShaderNodeWireframe(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid ShaderNode")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

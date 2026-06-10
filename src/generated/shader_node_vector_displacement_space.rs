@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVectorDisplacementSpace {
             "TANGENT" => Ok(Self::Tangent),
             "OBJECT" => Ok(Self::Object),
             "WORLD" => Ok(Self::World),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeVectorDisplacementSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVectorDisplacementSpace: '{}'", &*str))),
         }
     }
 }

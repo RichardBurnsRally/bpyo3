@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SplineRadiusInterpolation {
             "CARDINAL" => Ok(Self::Cardinal),
             "BSPLINE" => Ok(Self::Bspline),
             "EASE" => Ok(Self::Ease),
-            _ => Err(PyValueError::new_err("invalid SplineRadiusInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid SplineRadiusInterpolation: '{}'", &*str))),
         }
     }
 }

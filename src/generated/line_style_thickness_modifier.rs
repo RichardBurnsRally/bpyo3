@@ -53,6 +53,11 @@ impl Clone for LineStyleThicknessModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleThicknessModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleThicknessModifier<'py> {
+        LineStyleThicknessModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleThicknessModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -113,38 +118,43 @@ pub enum SomeLineStyleThicknessModifier<'py> {
 }
 impl<'py> IsLineStyleModifier<'py> for SomeLineStyleThicknessModifier<'py> {}
 impl<'py> IsLineStyleThicknessModifier<'py> for SomeLineStyleThicknessModifier<'py> {}
+impl<'py> SomeLineStyleThicknessModifier<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("LineStyleThicknessModifier_AlongStroke", |b| Self::LineStyleThicknessModifier_AlongStroke(LineStyleThicknessModifier_AlongStroke::unchecked_from_bound(b))),
+            ("LineStyleThicknessModifier_Calligraphy", |b| Self::LineStyleThicknessModifier_Calligraphy(LineStyleThicknessModifier_Calligraphy::unchecked_from_bound(b))),
+            ("LineStyleThicknessModifier_CreaseAngle", |b| Self::LineStyleThicknessModifier_CreaseAngle(LineStyleThicknessModifier_CreaseAngle::unchecked_from_bound(b))),
+            ("LineStyleThicknessModifier_Curvature_3D", |b| Self::LineStyleThicknessModifier_Curvature_3D(LineStyleThicknessModifier_Curvature_3D::unchecked_from_bound(b))),
+            ("LineStyleThicknessModifier_DistanceFromCamera", |b| Self::LineStyleThicknessModifier_DistanceFromCamera(LineStyleThicknessModifier_DistanceFromCamera::unchecked_from_bound(b))),
+            ("LineStyleThicknessModifier_DistanceFromObject", |b| Self::LineStyleThicknessModifier_DistanceFromObject(LineStyleThicknessModifier_DistanceFromObject::unchecked_from_bound(b))),
+            ("LineStyleThicknessModifier_Material", |b| Self::LineStyleThicknessModifier_Material(LineStyleThicknessModifier_Material::unchecked_from_bound(b))),
+            ("LineStyleThicknessModifier_Noise", |b| Self::LineStyleThicknessModifier_Noise(LineStyleThicknessModifier_Noise::unchecked_from_bound(b))),
+            ("LineStyleThicknessModifier_Tangent", |b| Self::LineStyleThicknessModifier_Tangent(LineStyleThicknessModifier_Tangent::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeLineStyleThicknessModifier: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeLineStyleThicknessModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == LineStyleThicknessModifier_AlongStroke::PYTHON_TYPE {
-            return Self::LineStyleThicknessModifier_AlongStroke(LineStyleThicknessModifier_AlongStroke::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleThicknessModifier_Calligraphy::PYTHON_TYPE {
-            return Self::LineStyleThicknessModifier_Calligraphy(LineStyleThicknessModifier_Calligraphy::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleThicknessModifier_CreaseAngle::PYTHON_TYPE {
-            return Self::LineStyleThicknessModifier_CreaseAngle(LineStyleThicknessModifier_CreaseAngle::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleThicknessModifier_Curvature_3D::PYTHON_TYPE {
-            return Self::LineStyleThicknessModifier_Curvature_3D(LineStyleThicknessModifier_Curvature_3D::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleThicknessModifier_DistanceFromCamera::PYTHON_TYPE {
-            return Self::LineStyleThicknessModifier_DistanceFromCamera(LineStyleThicknessModifier_DistanceFromCamera::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleThicknessModifier_DistanceFromObject::PYTHON_TYPE {
-            return Self::LineStyleThicknessModifier_DistanceFromObject(LineStyleThicknessModifier_DistanceFromObject::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleThicknessModifier_Material::PYTHON_TYPE {
-            return Self::LineStyleThicknessModifier_Material(LineStyleThicknessModifier_Material::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleThicknessModifier_Noise::PYTHON_TYPE {
-            return Self::LineStyleThicknessModifier_Noise(LineStyleThicknessModifier_Noise::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleThicknessModifier_Tangent::PYTHON_TYPE {
-            return Self::LineStyleThicknessModifier_Tangent(LineStyleThicknessModifier_Tangent::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -181,18 +191,6 @@ impl<'py> IntoPyObject<'py> for SomeLineStyleThicknessModifier<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeLineStyleThicknessModifier<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "LineStyleThicknessModifier_AlongStroke" => Ok(Self::LineStyleThicknessModifier_AlongStroke(ob.extract()?)),
-            "LineStyleThicknessModifier_Calligraphy" => Ok(Self::LineStyleThicknessModifier_Calligraphy(ob.extract()?)),
-            "LineStyleThicknessModifier_CreaseAngle" => Ok(Self::LineStyleThicknessModifier_CreaseAngle(ob.extract()?)),
-            "LineStyleThicknessModifier_Curvature_3D" => Ok(Self::LineStyleThicknessModifier_Curvature_3D(ob.extract()?)),
-            "LineStyleThicknessModifier_DistanceFromCamera" => Ok(Self::LineStyleThicknessModifier_DistanceFromCamera(ob.extract()?)),
-            "LineStyleThicknessModifier_DistanceFromObject" => Ok(Self::LineStyleThicknessModifier_DistanceFromObject(ob.extract()?)),
-            "LineStyleThicknessModifier_Material" => Ok(Self::LineStyleThicknessModifier_Material(ob.extract()?)),
-            "LineStyleThicknessModifier_Noise" => Ok(Self::LineStyleThicknessModifier_Noise(ob.extract()?)),
-            "LineStyleThicknessModifier_Tangent" => Ok(Self::LineStyleThicknessModifier_Tangent(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid LineStyleThicknessModifier")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

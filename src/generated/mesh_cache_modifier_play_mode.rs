@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshCacheModifierPlayMode {
         match &*str {
             "SCENE" => Ok(Self::Scene),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid MeshCacheModifierPlayMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierPlayMode: '{}'", &*str))),
         }
     }
 }

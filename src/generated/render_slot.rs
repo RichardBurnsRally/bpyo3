@@ -53,6 +53,11 @@ impl Clone for RenderSlotPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RenderSlotPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RenderSlot<'py> {
+        RenderSlot(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RenderSlot<'py> {
     const PYTHON_TYPE: &'static str = "RenderSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

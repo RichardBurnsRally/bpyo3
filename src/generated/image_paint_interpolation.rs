@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImagePaintInterpolation {
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "CLOSEST" => Ok(Self::Closest),
-            _ => Err(PyValueError::new_err("invalid ImagePaintInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid ImagePaintInterpolation: '{}'", &*str))),
         }
     }
 }

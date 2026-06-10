@@ -22,6 +22,11 @@ impl Clone for StripColorBalancePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StripColorBalancePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> StripColorBalance<'py> {
+        StripColorBalance(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for StripColorBalance<'py> {
     const PYTHON_TYPE: &'static str = "StripColorBalance";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

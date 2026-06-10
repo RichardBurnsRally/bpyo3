@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_MaterialMapping {
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err("invalid LineStyleAlphaModifier_MaterialMapping")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_MaterialMapping: '{}'", &*str))),
         }
     }
 }

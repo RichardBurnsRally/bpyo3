@@ -22,6 +22,11 @@ impl Clone for NodeTreeInterfaceSocketVectorEuler2DPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeTreeInterfaceSocketVectorEuler2DPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketVectorEuler2D<'py> {
+        NodeTreeInterfaceSocketVectorEuler2D(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketVectorEuler2D<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorEuler2D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_AlongStrokeMa
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err("invalid LineStyleThicknessModifier_AlongStrokeMapping")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_AlongStrokeMapping: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for GeometryNodeTool3DCursorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeTool3DCursorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeTool3DCursor<'py> {
+        GeometryNodeTool3DCursor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeTool3DCursor<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeTool3DCursor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

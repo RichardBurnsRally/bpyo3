@@ -22,6 +22,11 @@ impl Clone for AttributeGroupPointCloudPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AttributeGroupPointCloudPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AttributeGroupPointCloud<'py> {
+        AttributeGroupPointCloud(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AttributeGroupPointCloud<'py> {
     const PYTHON_TYPE: &'static str = "AttributeGroupPointCloud";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

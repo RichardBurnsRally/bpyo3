@@ -22,6 +22,11 @@ impl Clone for ParticleSystemsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ParticleSystemsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleSystems<'py> {
+        ParticleSystems(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleSystems<'py> {
     const PYTHON_TYPE: &'static str = "ParticleSystems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> ParticleSystems<'py> {
   }
     pub fn get_active(&self) -> PyResult<ParticleSystem<'py>> {
         let x = self.bound().getattr("active")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_index(&self) -> PyResult<i64> {

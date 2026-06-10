@@ -22,6 +22,11 @@ impl Clone for ShaderNodeWavelengthPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeWavelengthPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeWavelength<'py> {
+        ShaderNodeWavelength(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeWavelength<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeWavelength";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewRenderDisplayType {
             "SCREEN" => Ok(Self::Screen),
             "AREA" => Ok(Self::Area),
             "WINDOW" => Ok(Self::Window),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewRenderDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewRenderDisplayType: '{}'", &*str))),
         }
     }
 }

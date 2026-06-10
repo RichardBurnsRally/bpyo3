@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetTransformSpace {
             "WORLD_SPACE" => Ok(Self::WorldSpace),
             "TRANSFORM_SPACE" => Ok(Self::TransformSpace),
             "LOCAL_SPACE" => Ok(Self::LocalSpace),
-            _ => Err(PyValueError::new_err("invalid DriverTargetTransformSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid DriverTargetTransformSpace: '{}'", &*str))),
         }
     }
 }

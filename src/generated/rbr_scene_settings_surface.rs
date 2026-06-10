@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRSceneSettingsSurface {
             "TARMAC" => Ok(Self::Tarmac),
             "GRAVEL" => Ok(Self::Gravel),
             "SNOW" => Ok(Self::Snow),
-            _ => Err(PyValueError::new_err("invalid RBRSceneSettingsSurface")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRSceneSettingsSurface: '{}'", &*str))),
         }
     }
 }

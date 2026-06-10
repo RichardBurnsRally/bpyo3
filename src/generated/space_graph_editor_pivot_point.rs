@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceGraphEditorPivotPoint {
             "BOUNDING_BOX_CENTER" => Ok(Self::BoundingBoxCenter),
             "CURSOR" => Ok(Self::Cursor),
             "INDIVIDUAL_ORIGINS" => Ok(Self::IndividualOrigins),
-            _ => Err(PyValueError::new_err("invalid SpaceGraphEditorPivotPoint")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceGraphEditorPivotPoint: '{}'", &*str))),
         }
     }
 }

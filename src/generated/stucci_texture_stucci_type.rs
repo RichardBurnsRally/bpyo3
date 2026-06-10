@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StucciTextureStucciType {
             "PLASTIC" => Ok(Self::Plastic),
             "WALL_IN" => Ok(Self::WallIn),
             "WALL_OUT" => Ok(Self::WallOut),
-            _ => Err(PyValueError::new_err("invalid StucciTextureStucciType")),
+            _ => Err(PyValueError::new_err(format!("invalid StucciTextureStucciType: '{}'", &*str))),
         }
     }
 }

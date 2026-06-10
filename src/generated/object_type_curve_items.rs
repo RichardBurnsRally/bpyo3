@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectTypeCurveItems {
             "CURVE" => Ok(Self::Curve),
             "SURFACE" => Ok(Self::Surface),
             "FONT" => Ok(Self::Font),
-            _ => Err(PyValueError::new_err("invalid ObjectTypeCurveItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectTypeCurveItems: '{}'", &*str))),
         }
     }
 }

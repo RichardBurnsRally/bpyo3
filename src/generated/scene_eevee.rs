@@ -22,6 +22,11 @@ impl Clone for SceneEEVEEPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SceneEEVEEPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SceneEEVEE<'py> {
+        SceneEEVEE(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SceneEEVEE<'py> {
     const PYTHON_TYPE: &'static str = "SceneEEVEE";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -402,6 +407,9 @@ impl<'py> SceneEEVEE<'py> {
     }
     pub fn get_ray_tracing_options(&self) -> PyResult<RaytraceEEVEE<'py>> {
         let x = self.bound().getattr("ray_tracing_options")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.ray_tracing_options: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_raytracing(&self) -> PyResult<bool> {

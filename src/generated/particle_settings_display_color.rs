@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsDisplayColor {
             "MATERIAL" => Ok(Self::Material),
             "VELOCITY" => Ok(Self::Velocity),
             "ACCELERATION" => Ok(Self::Acceleration),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsDisplayColor")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsDisplayColor: '{}'", &*str))),
         }
     }
 }

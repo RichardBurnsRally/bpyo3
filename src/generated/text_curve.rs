@@ -22,6 +22,11 @@ impl Clone for TextCurvePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextCurvePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextCurve<'py> {
+        TextCurve(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextCurve<'py> {
     const PYTHON_TYPE: &'static str = "TextCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -216,6 +221,9 @@ impl<'py> TextCurve<'py> {
     }
     pub fn get_edit_format(&self) -> PyResult<TextCharacterFormat<'py>> {
         let x = self.bound().getattr("edit_format")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.edit_format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_fast_edit(&self) -> PyResult<bool> {

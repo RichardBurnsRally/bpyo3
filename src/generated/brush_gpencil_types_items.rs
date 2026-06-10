@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilTypesItems {
             "FILL" => Ok(Self::Fill),
             "ERASE" => Ok(Self::Erase),
             "TINT" => Ok(Self::Tint),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilTypesItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilTypesItems: '{}'", &*str))),
         }
     }
 }

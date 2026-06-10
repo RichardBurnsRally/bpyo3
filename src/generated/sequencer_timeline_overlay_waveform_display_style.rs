@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SequencerTimelineOverlayWaveformDisplayS
         match &*str {
             "FULL_WAVEFORMS" => Ok(Self::FullWaveforms),
             "HALF_WAVEFORMS" => Ok(Self::HalfWaveforms),
-            _ => Err(PyValueError::new_err("invalid SequencerTimelineOverlayWaveformDisplayStyle")),
+            _ => Err(PyValueError::new_err(format!("invalid SequencerTimelineOverlayWaveformDisplayStyle: '{}'", &*str))),
         }
     }
 }

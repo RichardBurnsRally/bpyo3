@@ -22,6 +22,11 @@ impl Clone for CompositorNodeKeyingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeKeyingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeKeying<'py> {
+        CompositorNodeKeying(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeKeying<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeKeying";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

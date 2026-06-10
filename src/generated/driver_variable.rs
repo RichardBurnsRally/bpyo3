@@ -63,6 +63,11 @@ impl Clone for DriverVariablePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DriverVariablePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DriverVariable<'py> {
+        DriverVariable(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DriverVariable<'py> {
     const PYTHON_TYPE: &'static str = "DriverVariable";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

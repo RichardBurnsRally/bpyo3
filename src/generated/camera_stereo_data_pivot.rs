@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraStereoDataPivot {
             "LEFT" => Ok(Self::Left),
             "RIGHT" => Ok(Self::Right),
             "CENTER" => Ok(Self::Center),
-            _ => Err(PyValueError::new_err("invalid CameraStereoDataPivot")),
+            _ => Err(PyValueError::new_err(format!("invalid CameraStereoDataPivot: '{}'", &*str))),
         }
     }
 }

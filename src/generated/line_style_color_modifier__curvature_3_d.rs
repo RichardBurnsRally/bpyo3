@@ -22,6 +22,11 @@ impl Clone for LineStyleColorModifier_Curvature_3DPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleColorModifier_Curvature_3DPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleColorModifier_Curvature_3D<'py> {
+        LineStyleColorModifier_Curvature_3D(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifier_Curvature_3D<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_Curvature_3D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -93,6 +98,9 @@ impl<'py> LineStyleColorModifier_Curvature_3D<'py> {
     }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curvature_min(&self) -> PyResult<f32> {

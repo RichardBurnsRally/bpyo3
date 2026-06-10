@@ -22,6 +22,11 @@ impl Clone for GeometryNodeForeachGeometryElementInputPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeForeachGeometryElementInputPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeForeachGeometryElementInput<'py> {
+        GeometryNodeForeachGeometryElementInput(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeForeachGeometryElementInput<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeForeachGeometryElementInput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -62,6 +67,9 @@ impl<'py> GeometryNodeForeachGeometryElementInput<'py> {
   }
     pub fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("paired_output")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.paired_output: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn pair_with_output<T0>(

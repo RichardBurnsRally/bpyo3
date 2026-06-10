@@ -22,6 +22,11 @@ impl Clone for ImageTexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ImageTexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ImageTexture<'py> {
+        ImageTexture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ImageTexture<'py> {
     const PYTHON_TYPE: &'static str = "ImageTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -194,6 +199,9 @@ impl<'py> ImageTexture<'py> {
     }
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.image_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_normal_map(&self) -> PyResult<bool> {

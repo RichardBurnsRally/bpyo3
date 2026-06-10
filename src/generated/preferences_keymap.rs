@@ -22,6 +22,11 @@ impl Clone for PreferencesKeymapPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PreferencesKeymapPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PreferencesKeymap<'py> {
+        PreferencesKeymap(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesKeymap<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesKeymap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

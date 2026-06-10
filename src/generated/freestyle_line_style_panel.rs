@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStylePanel {
             "THICKNESS" => Ok(Self::Thickness),
             "GEOMETRY" => Ok(Self::Geometry),
             "TEXTURE" => Ok(Self::Texture),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineStylePanel")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStylePanel: '{}'", &*str))),
         }
     }
 }

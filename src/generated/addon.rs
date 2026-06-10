@@ -53,6 +53,11 @@ impl Clone for AddonPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AddonPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Addon<'py> {
+        Addon(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Addon<'py> {
     const PYTHON_TYPE: &'static str = "Addon";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -97,6 +102,9 @@ impl<'py> Addon<'py> {
     }
     pub fn get_preferences(&self) -> PyResult<SomeAddonPreferences<'py>> {
         let x = self.bound().getattr("preferences")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.preferences: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

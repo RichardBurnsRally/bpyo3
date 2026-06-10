@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpeedControlStripSpeedControl {
             "MULTIPLY" => Ok(Self::Multiply),
             "FRAME_NUMBER" => Ok(Self::FrameNumber),
             "LENGTH" => Ok(Self::Length),
-            _ => Err(PyValueError::new_err("invalid SpeedControlStripSpeedControl")),
+            _ => Err(PyValueError::new_err(format!("invalid SpeedControlStripSpeedControl: '{}'", &*str))),
         }
     }
 }

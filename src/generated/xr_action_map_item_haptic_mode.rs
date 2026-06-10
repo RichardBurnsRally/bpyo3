@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for XrActionMapItemHapticMode {
             "RELEASE" => Ok(Self::Release),
             "PRESS_RELEASE" => Ok(Self::PressRelease),
             "REPEAT" => Ok(Self::Repeat),
-            _ => Err(PyValueError::new_err("invalid XrActionMapItemHapticMode")),
+            _ => Err(PyValueError::new_err(format!("invalid XrActionMapItemHapticMode: '{}'", &*str))),
         }
     }
 }

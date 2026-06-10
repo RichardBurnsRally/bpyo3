@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleSortOrder {
         match &*str {
             "DEFAULT" => Ok(Self::Default),
             "REVERSE" => Ok(Self::Reverse),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineStyleSortOrder")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleSortOrder: '{}'", &*str))),
         }
     }
 }

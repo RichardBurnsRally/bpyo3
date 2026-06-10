@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeMixFactorMode {
         match &*str {
             "UNIFORM" => Ok(Self::Uniform),
             "NON_UNIFORM" => Ok(Self::NonUniform),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeMixFactorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeMixFactorMode: '{}'", &*str))),
         }
     }
 }

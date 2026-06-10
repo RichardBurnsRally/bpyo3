@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ProportionalFalloffCurveOnlyItems {
             "INVERSE_SQUARE" => Ok(Self::InverseSquare),
             "SHARP" => Ok(Self::Sharp),
             "LINEAR" => Ok(Self::Linear),
-            _ => Err(PyValueError::new_err("invalid ProportionalFalloffCurveOnlyItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ProportionalFalloffCurveOnlyItems: '{}'", &*str))),
         }
     }
 }

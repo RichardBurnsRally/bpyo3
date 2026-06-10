@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierVmeshMethod {
         match &*str {
             "ADJ" => Ok(Self::Adj),
             "CUTOFF" => Ok(Self::Cutoff),
-            _ => Err(PyValueError::new_err("invalid BevelModifierVmeshMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierVmeshMethod: '{}'", &*str))),
         }
     }
 }

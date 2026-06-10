@@ -22,6 +22,11 @@ impl Clone for SpacePreferencesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpacePreferencesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpacePreferences<'py> {
+        SpacePreferences(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpacePreferences<'py> {
     const PYTHON_TYPE: &'static str = "SpacePreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleBrushLengthMode {
         match &*str {
             "GROW" => Ok(Self::Grow),
             "SHRINK" => Ok(Self::Shrink),
-            _ => Err(PyValueError::new_err("invalid ParticleBrushLengthMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleBrushLengthMode: '{}'", &*str))),
         }
     }
 }

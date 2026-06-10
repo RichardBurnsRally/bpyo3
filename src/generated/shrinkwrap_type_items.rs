@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShrinkwrapTypeItems {
             "PROJECT" => Ok(Self::Project),
             "NEAREST_VERTEX" => Ok(Self::NearestVertex),
             "TARGET_PROJECT" => Ok(Self::TargetProject),
-            _ => Err(PyValueError::new_err("invalid ShrinkwrapTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ShrinkwrapTypeItems: '{}'", &*str))),
         }
     }
 }

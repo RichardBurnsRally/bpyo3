@@ -22,6 +22,11 @@ impl Clone for UvSculptPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl UvSculptPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> UvSculpt<'py> {
+        UvSculpt(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for UvSculpt<'py> {
     const PYTHON_TYPE: &'static str = "UvSculpt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -73,6 +78,9 @@ impl<'py> UvSculpt<'py> {
     }
     pub fn get_curve_distance_falloff(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_distance_falloff")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_distance_falloff: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curve_distance_falloff_preset(&self) -> PyResult<BrushCurvePresetItems> {

@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PivotConstraintRotationRange {
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err("invalid PivotConstraintRotationRange")),
+            _ => Err(PyValueError::new_err(format!("invalid PivotConstraintRotationRange: '{}'", &*str))),
         }
     }
 }

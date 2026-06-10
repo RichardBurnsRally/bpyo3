@@ -22,6 +22,11 @@ impl Clone for ModifierViewerPathElemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ModifierViewerPathElemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ModifierViewerPathElem<'py> {
+        ModifierViewerPathElem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ModifierViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "ModifierViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

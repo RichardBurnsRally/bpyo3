@@ -53,6 +53,11 @@ impl Clone for UVProjectorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl UVProjectorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> UVProjector<'py> {
+        UVProjector(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for UVProjector<'py> {
     const PYTHON_TYPE: &'static str = "UVProjector";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

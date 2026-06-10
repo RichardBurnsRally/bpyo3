@@ -22,6 +22,11 @@ impl Clone for LineStyleAlphaModifier_Curvature_3DPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleAlphaModifier_Curvature_3DPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleAlphaModifier_Curvature_3D<'py> {
+        LineStyleAlphaModifier_Curvature_3D(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleAlphaModifier_Curvature_3D<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_Curvature_3D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -107,6 +112,9 @@ impl<'py> LineStyleAlphaModifier_Curvature_3D<'py> {
     }
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curvature_min(&self) -> PyResult<f32> {

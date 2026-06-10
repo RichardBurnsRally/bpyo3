@@ -22,6 +22,11 @@ impl Clone for SoftBodySettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SoftBodySettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SoftBodySettings<'py> {
+        SoftBodySettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SoftBodySettings<'py> {
     const PYTHON_TYPE: &'static str = "SoftBodySettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -360,6 +365,9 @@ impl<'py> SoftBodySettings<'py> {
     }
     pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
         let x = self.bound().getattr("effector_weights")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.effector_weights: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

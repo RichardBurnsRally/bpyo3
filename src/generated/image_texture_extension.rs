@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageTextureExtension {
             "CLIP_CUBE" => Ok(Self::ClipCube),
             "REPEAT" => Ok(Self::Repeat),
             "CHECKER" => Ok(Self::Checker),
-            _ => Err(PyValueError::new_err("invalid ImageTextureExtension")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageTextureExtension: '{}'", &*str))),
         }
     }
 }

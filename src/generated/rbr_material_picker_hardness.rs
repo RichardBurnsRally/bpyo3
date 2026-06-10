@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerHardness {
             "HARD" => Ok(Self::Hard),
             "MEDIUM" => Ok(Self::Medium),
             "SOFT" => Ok(Self::Soft),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerHardness")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerHardness: '{}'", &*str))),
         }
     }
 }

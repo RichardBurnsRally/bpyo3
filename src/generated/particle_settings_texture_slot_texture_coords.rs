@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsTextureSlotTextureCoords
             "UV" => Ok(Self::Uv),
             "ORCO" => Ok(Self::Orco),
             "STRAND" => Ok(Self::Strand),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsTextureSlotTextureCoords")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsTextureSlotTextureCoords: '{}'", &*str))),
         }
     }
 }

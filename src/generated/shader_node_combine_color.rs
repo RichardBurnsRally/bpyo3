@@ -22,6 +22,11 @@ impl Clone for ShaderNodeCombineColorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeCombineColorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeCombineColor<'py> {
+        ShaderNodeCombineColor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeCombineColor<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeCombineColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

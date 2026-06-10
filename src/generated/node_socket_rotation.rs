@@ -22,6 +22,11 @@ impl Clone for NodeSocketRotationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketRotationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketRotation<'py> {
+        NodeSocketRotation(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketRotation<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketRotation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

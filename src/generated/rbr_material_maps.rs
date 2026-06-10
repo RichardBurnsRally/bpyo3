@@ -22,6 +22,11 @@ impl Clone for RBRMaterialMapsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRMaterialMapsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRMaterialMaps<'py> {
+        RBRMaterialMaps(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRMaterialMaps<'py> {
     const PYTHON_TYPE: &'static str = "RBRMaterialMaps";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

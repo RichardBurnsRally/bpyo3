@@ -22,6 +22,11 @@ impl Clone for WhiteBalanceModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WhiteBalanceModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> WhiteBalanceModifier<'py> {
+        WhiteBalanceModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for WhiteBalanceModifier<'py> {
     const PYTHON_TYPE: &'static str = "WhiteBalanceModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

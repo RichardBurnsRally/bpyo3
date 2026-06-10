@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BakeMarginTypeItems {
         match &*str {
             "ADJACENT_FACES" => Ok(Self::AdjacentFaces),
             "EXTEND" => Ok(Self::Extend),
-            _ => Err(PyValueError::new_err("invalid BakeMarginTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BakeMarginTypeItems: '{}'", &*str))),
         }
     }
 }

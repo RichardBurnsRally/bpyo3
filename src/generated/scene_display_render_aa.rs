@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneDisplayRenderAa {
             "11" => Ok(Self::N11),
             "16" => Ok(Self::N16),
             "32" => Ok(Self::N32),
-            _ => Err(PyValueError::new_err("invalid SceneDisplayRenderAa")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneDisplayRenderAa: '{}'", &*str))),
         }
     }
 }

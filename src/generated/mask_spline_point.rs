@@ -191,6 +191,11 @@ impl Clone for MaskSplinePointPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaskSplinePointPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MaskSplinePoint<'py> {
+        MaskSplinePoint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MaskSplinePoint<'py> {
     const PYTHON_TYPE: &'static str = "MaskSplinePoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -312,6 +317,9 @@ impl<'py> MaskSplinePoint<'py> {
     }
     pub fn get_parent(&self) -> PyResult<MaskParent<'py>> {
         let x = self.bound().getattr("parent")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_feather_points(&self) -> PyResult<BpyPropCollection<'py, MaskSplinePointUW<'py>>> {

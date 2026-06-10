@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RigidbodyObjectShapeItems {
             "CONVEX_HULL" => Ok(Self::ConvexHull),
             "MESH" => Ok(Self::Mesh),
             "COMPOUND" => Ok(Self::Compound),
-            _ => Err(PyValueError::new_err("invalid RigidbodyObjectShapeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid RigidbodyObjectShapeItems: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MappingTypeItems {
             "TEXTURE" => Ok(Self::Texture),
             "VECTOR" => Ok(Self::Vector),
             "NORMAL" => Ok(Self::Normal),
-            _ => Err(PyValueError::new_err("invalid MappingTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid MappingTypeItems: '{}'", &*str))),
         }
     }
 }

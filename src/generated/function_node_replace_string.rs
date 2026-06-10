@@ -22,6 +22,11 @@ impl Clone for FunctionNodeReplaceStringPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeReplaceStringPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeReplaceString<'py> {
+        FunctionNodeReplaceString(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeReplaceString<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeReplaceString";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

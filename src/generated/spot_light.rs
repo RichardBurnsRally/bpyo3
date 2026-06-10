@@ -22,6 +22,11 @@ impl Clone for SpotLightPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpotLightPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpotLight<'py> {
+        SpotLight(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpotLight<'py> {
     const PYTHON_TYPE: &'static str = "SpotLight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

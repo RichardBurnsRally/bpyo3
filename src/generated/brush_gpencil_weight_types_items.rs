@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilWeightTypesItems {
             "BLUR" => Ok(Self::Blur),
             "AVERAGE" => Ok(Self::Average),
             "SMEAR" => Ok(Self::Smear),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilWeightTypesItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilWeightTypesItems: '{}'", &*str))),
         }
     }
 }

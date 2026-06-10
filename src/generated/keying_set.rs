@@ -122,6 +122,11 @@ impl Clone for KeyingSetPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KeyingSetPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> KeyingSet<'py> {
+        KeyingSet(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for KeyingSet<'py> {
     const PYTHON_TYPE: &'static str = "KeyingSet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -180,6 +185,9 @@ impl<'py> KeyingSet<'py> {
     }
     pub fn get_type_info(&self) -> PyResult<SomeKeyingSetInfo<'py>> {
         let x = self.bound().getattr("type_info")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.type_info: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_paths(&self) -> PyResult<KeyingSetPaths<'py>> {

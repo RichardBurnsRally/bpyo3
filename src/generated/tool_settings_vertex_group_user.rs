@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsVertexGroupUser {
             "NONE" => Ok(Self::None),
             "ACTIVE" => Ok(Self::Active),
             "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsVertexGroupUser")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsVertexGroupUser: '{}'", &*str))),
         }
     }
 }

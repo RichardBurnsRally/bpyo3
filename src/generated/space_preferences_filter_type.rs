@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpacePreferencesFilterType {
         match &*str {
             "NAME" => Ok(Self::Name),
             "KEY" => Ok(Self::Key),
-            _ => Err(PyValueError::new_err("invalid SpacePreferencesFilterType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpacePreferencesFilterType: '{}'", &*str))),
         }
     }
 }

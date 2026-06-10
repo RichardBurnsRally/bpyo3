@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingLight {
             "STUDIO" => Ok(Self::Studio),
             "MATCAP" => Ok(Self::Matcap),
             "FLAT" => Ok(Self::Flat),
-            _ => Err(PyValueError::new_err("invalid View3DShadingLight")),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingLight: '{}'", &*str))),
         }
     }
 }

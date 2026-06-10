@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpreadsheetTableIDGeometryObjectEvalStat
             "EVALUATED" => Ok(Self::Evaluated),
             "ORIGINAL" => Ok(Self::Original),
             "VIEWER_NODE" => Ok(Self::ViewerNode),
-            _ => Err(PyValueError::new_err("invalid SpreadsheetTableIDGeometryObjectEvalState")),
+            _ => Err(PyValueError::new_err(format!("invalid SpreadsheetTableIDGeometryObjectEvalState: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsWorkspaceToolType {
         match &*str {
             "DEFAULT" => Ok(Self::Default),
             "FALLBACK" => Ok(Self::Fallback),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsWorkspaceToolType")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsWorkspaceToolType: '{}'", &*str))),
         }
     }
 }

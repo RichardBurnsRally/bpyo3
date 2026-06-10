@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WipeStripTransitionType {
             "DOUBLE" => Ok(Self::Double),
             "IRIS" => Ok(Self::Iris),
             "CLOCK" => Ok(Self::Clock),
-            _ => Err(PyValueError::new_err("invalid WipeStripTransitionType")),
+            _ => Err(PyValueError::new_err(format!("invalid WipeStripTransitionType: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for Stereo3dFormatDisplayMode {
             "INTERLACE" => Ok(Self::Interlace),
             "SIDEBYSIDE" => Ok(Self::Sidebyside),
             "TOPBOTTOM" => Ok(Self::Topbottom),
-            _ => Err(PyValueError::new_err("invalid Stereo3dFormatDisplayMode")),
+            _ => Err(PyValueError::new_err(format!("invalid Stereo3dFormatDisplayMode: '{}'", &*str))),
         }
     }
 }

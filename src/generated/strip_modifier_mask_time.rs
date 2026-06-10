@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripModifierMaskTime {
         match &*str {
             "RELATIVE" => Ok(Self::Relative),
             "ABSOLUTE" => Ok(Self::Absolute),
-            _ => Err(PyValueError::new_err("invalid StripModifierMaskTime")),
+            _ => Err(PyValueError::new_err(format!("invalid StripModifierMaskTime: '{}'", &*str))),
         }
     }
 }

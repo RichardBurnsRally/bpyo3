@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectIsDeformModifiedSettings {
         match &*str {
             "PREVIEW" => Ok(Self::Preview),
             "RENDER" => Ok(Self::Render),
-            _ => Err(PyValueError::new_err("invalid ObjectIsDeformModifiedSettings")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectIsDeformModifiedSettings: '{}'", &*str))),
         }
     }
 }

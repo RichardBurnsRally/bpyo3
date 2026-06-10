@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceUVEditorGridShapeSource {
             "DYNAMIC" => Ok(Self::Dynamic),
             "FIXED" => Ok(Self::Fixed),
             "PIXEL" => Ok(Self::Pixel),
-            _ => Err(PyValueError::new_err("invalid SpaceUVEditorGridShapeSource")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceUVEditorGridShapeSource: '{}'", &*str))),
         }
     }
 }

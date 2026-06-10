@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorRampInterpolation {
             "LINEAR" => Ok(Self::Linear),
             "B_SPLINE" => Ok(Self::BSpline),
             "CONSTANT" => Ok(Self::Constant),
-            _ => Err(PyValueError::new_err("invalid ColorRampInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorRampInterpolation: '{}'", &*str))),
         }
     }
 }

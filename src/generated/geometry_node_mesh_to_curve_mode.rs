@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMeshToCurveMode {
         match &*str {
             "EDGES" => Ok(Self::Edges),
             "FACES" => Ok(Self::Faces),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeMeshToCurveMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshToCurveMode: '{}'", &*str))),
         }
     }
 }

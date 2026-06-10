@@ -22,6 +22,11 @@ impl Clone for GreasePencilShrinkwrapModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilShrinkwrapModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilShrinkwrapModifier<'py> {
+        GreasePencilShrinkwrapModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilShrinkwrapModifier<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilShrinkwrapModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

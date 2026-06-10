@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WindowManagerAddonSupport {
         match &*str {
             "OFFICIAL" => Ok(Self::Official),
             "COMMUNITY" => Ok(Self::Community),
-            _ => Err(PyValueError::new_err("invalid WindowManagerAddonSupport")),
+            _ => Err(PyValueError::new_err(format!("invalid WindowManagerAddonSupport: '{}'", &*str))),
         }
     }
 }

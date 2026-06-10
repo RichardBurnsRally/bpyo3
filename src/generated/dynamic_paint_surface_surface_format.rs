@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceSurfaceFormat {
         match &*str {
             "VERTEX" => Ok(Self::Vertex),
             "IMAGE" => Ok(Self::Image),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintSurfaceSurfaceFormat")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceSurfaceFormat: '{}'", &*str))),
         }
     }
 }

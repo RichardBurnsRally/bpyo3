@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsEraserMode {
             "SOFT" => Ok(Self::Soft),
             "HARD" => Ok(Self::Hard),
             "STROKE" => Ok(Self::Stroke),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilSettingsEraserMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsEraserMode: '{}'", &*str))),
         }
     }
 }

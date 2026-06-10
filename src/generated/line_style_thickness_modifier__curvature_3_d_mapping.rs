@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_Curvature_3DM
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err("invalid LineStyleThicknessModifier_Curvature_3DMapping")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_Curvature_3DMapping: '{}'", &*str))),
         }
     }
 }

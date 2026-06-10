@@ -22,6 +22,11 @@ impl Clone for MaskSplinePointsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaskSplinePointsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MaskSplinePoints<'py> {
+        MaskSplinePoints(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MaskSplinePoints<'py> {
     const PYTHON_TYPE: &'static str = "MaskSplinePoints";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

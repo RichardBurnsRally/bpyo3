@@ -73,6 +73,11 @@ impl Clone for XrActionMapPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl XrActionMapPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> XrActionMap<'py> {
+        XrActionMap(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for XrActionMap<'py> {
     const PYTHON_TYPE: &'static str = "XrActionMap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

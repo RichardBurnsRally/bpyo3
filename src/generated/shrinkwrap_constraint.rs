@@ -22,6 +22,11 @@ impl Clone for ShrinkwrapConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShrinkwrapConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShrinkwrapConstraint<'py> {
+        ShrinkwrapConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShrinkwrapConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ShrinkwrapConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

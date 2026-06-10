@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SequencerTimelineOverlayWaveformDisplayT
             "ALL_WAVEFORMS" => Ok(Self::AllWaveforms),
             "DEFAULT_WAVEFORMS" => Ok(Self::DefaultWaveforms),
             "NO_WAVEFORMS" => Ok(Self::NoWaveforms),
-            _ => Err(PyValueError::new_err("invalid SequencerTimelineOverlayWaveformDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid SequencerTimelineOverlayWaveformDisplayType: '{}'", &*str))),
         }
     }
 }

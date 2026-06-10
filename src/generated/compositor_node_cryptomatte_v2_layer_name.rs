@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCryptomatteV2LayerName {
             "CryptoObject" => Ok(Self::Cryptoobject),
             "CryptoMaterial" => Ok(Self::Cryptomaterial),
             "CryptoAsset" => Ok(Self::Cryptoasset),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeCryptomatteV2LayerName")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCryptomatteV2LayerName: '{}'", &*str))),
         }
     }
 }

@@ -108,7 +108,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ContextModeItems {
             "SCULPT_GREASE_PENCIL" => Ok(Self::SculptGreasePencil),
             "WEIGHT_GREASE_PENCIL" => Ok(Self::WeightGreasePencil),
             "VERTEX_GREASE_PENCIL" => Ok(Self::VertexGreasePencil),
-            _ => Err(PyValueError::new_err("invalid ContextModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ContextModeItems: '{}'", &*str))),
         }
     }
 }

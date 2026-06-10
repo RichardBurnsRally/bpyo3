@@ -22,6 +22,11 @@ impl Clone for CollectionLightLinkingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CollectionLightLinkingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CollectionLightLinking<'py> {
+        CollectionLightLinking(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CollectionLightLinking<'py> {
     const PYTHON_TYPE: &'static str = "CollectionLightLinking";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

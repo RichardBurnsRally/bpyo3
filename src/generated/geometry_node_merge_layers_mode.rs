@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMergeLayersMode {
         match &*str {
             "MERGE_BY_NAME" => Ok(Self::MergeByName),
             "MERGE_BY_ID" => Ok(Self::MergeById),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeMergeLayersMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMergeLayersMode: '{}'", &*str))),
         }
     }
 }

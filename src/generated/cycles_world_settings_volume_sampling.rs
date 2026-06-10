@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesWorldSettingsVolumeSampling {
             "DISTANCE" => Ok(Self::Distance),
             "EQUIANGULAR" => Ok(Self::Equiangular),
             "MULTIPLE_IMPORTANCE" => Ok(Self::MultipleImportance),
-            _ => Err(PyValueError::new_err("invalid CyclesWorldSettingsVolumeSampling")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesWorldSettingsVolumeSampling: '{}'", &*str))),
         }
     }
 }

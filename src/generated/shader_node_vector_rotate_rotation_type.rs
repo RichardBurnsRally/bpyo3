@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVectorRotateRotationType {
             "Y_AXIS" => Ok(Self::YAxis),
             "Z_AXIS" => Ok(Self::ZAxis),
             "EULER_XYZ" => Ok(Self::EulerXyz),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeVectorRotateRotationType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVectorRotateRotationType: '{}'", &*str))),
         }
     }
 }

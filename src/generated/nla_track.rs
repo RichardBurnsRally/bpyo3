@@ -129,6 +129,11 @@ impl Clone for NlaTrackPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NlaTrackPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NlaTrack<'py> {
+        NlaTrack(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NlaTrack<'py> {
     const PYTHON_TYPE: &'static str = "NlaTrack";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

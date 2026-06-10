@@ -22,6 +22,11 @@ impl Clone for UDIMTilesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl UDIMTilesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> UDIMTiles<'py> {
+        UDIMTiles(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for UDIMTiles<'py> {
     const PYTHON_TYPE: &'static str = "UDIMTiles";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -66,6 +71,9 @@ impl<'py> UDIMTiles<'py> {
     }
     pub fn get_active(&self) -> PyResult<UDIMTile<'py>> {
         let x = self.bound().getattr("active")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_active(&self, v: &UDIMTile<'py>) -> PyResult<()> {

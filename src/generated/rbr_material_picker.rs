@@ -22,6 +22,11 @@ impl Clone for RBRMaterialPickerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRMaterialPickerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRMaterialPicker<'py> {
+        RBRMaterialPicker(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRMaterialPicker<'py> {
     const PYTHON_TYPE: &'static str = "RBRMaterialPicker";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

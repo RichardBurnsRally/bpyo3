@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurveToPointsMode {
             "EVALUATED" => Ok(Self::Evaluated),
             "COUNT" => Ok(Self::Count),
             "LENGTH" => Ok(Self::Length),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeCurveToPointsMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurveToPointsMode: '{}'", &*str))),
         }
     }
 }

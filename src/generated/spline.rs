@@ -262,6 +262,11 @@ impl Clone for SplinePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SplinePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Spline<'py> {
+        Spline(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Spline<'py> {
     const PYTHON_TYPE: &'static str = "Spline";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

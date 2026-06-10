@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PropDynamicpaintTypeItems {
         match &*str {
             "CANVAS" => Ok(Self::Canvas),
             "BRUSH" => Ok(Self::Brush),
-            _ => Err(PyValueError::new_err("invalid PropDynamicpaintTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid PropDynamicpaintTypeItems: '{}'", &*str))),
         }
     }
 }

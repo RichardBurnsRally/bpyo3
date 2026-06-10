@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceImageEditorPivotPoint {
             "INDIVIDUAL_ORIGINS" => Ok(Self::IndividualOrigins),
             "MEDIAN_POINT" => Ok(Self::MedianPoint),
             "ACTIVE_ELEMENT" => Ok(Self::ActiveElement),
-            _ => Err(PyValueError::new_err("invalid SpaceImageEditorPivotPoint")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceImageEditorPivotPoint: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for GeometryNodeMenuSwitchPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeMenuSwitchPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeMenuSwitch<'py> {
+        GeometryNodeMenuSwitch(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeMenuSwitch<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeMenuSwitch";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -80,6 +85,9 @@ impl<'py> GeometryNodeMenuSwitch<'py> {
     }
     pub fn get_enum_definition(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("enum_definition")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.enum_definition: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {

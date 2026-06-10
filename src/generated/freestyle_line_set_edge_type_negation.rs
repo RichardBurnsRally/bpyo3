@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineSetEdgeTypeNegation {
         match &*str {
             "INCLUSIVE" => Ok(Self::Inclusive),
             "EXCLUSIVE" => Ok(Self::Exclusive),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineSetEdgeTypeNegation")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetEdgeTypeNegation: '{}'", &*str))),
         }
     }
 }

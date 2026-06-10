@@ -22,6 +22,11 @@ impl Clone for ThemeWidgetStateColorsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeWidgetStateColorsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeWidgetStateColors<'py> {
+        ThemeWidgetStateColors(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeWidgetStateColors<'py> {
     const PYTHON_TYPE: &'static str = "ThemeWidgetStateColors";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

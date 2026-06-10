@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceNodeOverlayPreviewShape {
         match &*str {
             "FLAT" => Ok(Self::Flat),
             "3D" => Ok(Self::N3D),
-            _ => Err(PyValueError::new_err("invalid SpaceNodeOverlayPreviewShape")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceNodeOverlayPreviewShape: '{}'", &*str))),
         }
     }
 }

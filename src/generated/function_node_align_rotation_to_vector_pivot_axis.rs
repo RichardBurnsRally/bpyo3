@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeAlignRotationToVectorPivotAx
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err("invalid FunctionNodeAlignRotationToVectorPivotAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeAlignRotationToVectorPivotAxis: '{}'", &*str))),
         }
     }
 }

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SubdivisionUvSmoothItems {
             "PRESERVE_CORNERS_JUNCTIONS_AND_CONCAVE" => Ok(Self::PreserveCornersJunctionsAndConcave),
             "PRESERVE_BOUNDARIES" => Ok(Self::PreserveBoundaries),
             "SMOOTH_ALL" => Ok(Self::SmoothAll),
-            _ => Err(PyValueError::new_err("invalid SubdivisionUvSmoothItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SubdivisionUvSmoothItems: '{}'", &*str))),
         }
     }
 }

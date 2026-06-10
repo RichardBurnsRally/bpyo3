@@ -388,6 +388,11 @@ impl Clone for NlaStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NlaStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NlaStrip<'py> {
+        NlaStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NlaStrip<'py> {
     const PYTHON_TYPE: &'static str = "NlaStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

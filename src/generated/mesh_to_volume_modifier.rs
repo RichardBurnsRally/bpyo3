@@ -22,6 +22,11 @@ impl Clone for MeshToVolumeModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MeshToVolumeModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MeshToVolumeModifier<'py> {
+        MeshToVolumeModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MeshToVolumeModifier<'py> {
     const PYTHON_TYPE: &'static str = "MeshToVolumeModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

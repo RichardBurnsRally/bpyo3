@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MarbleTextureMarbleType {
             "SOFT" => Ok(Self::Soft),
             "SHARP" => Ok(Self::Sharp),
             "SHARPER" => Ok(Self::Sharper),
-            _ => Err(PyValueError::new_err("invalid MarbleTextureMarbleType")),
+            _ => Err(PyValueError::new_err(format!("invalid MarbleTextureMarbleType: '{}'", &*str))),
         }
     }
 }

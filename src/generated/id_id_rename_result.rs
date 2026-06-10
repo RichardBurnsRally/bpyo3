@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IDIdRenameResult {
             "RENAMED_NO_COLLISION" => Ok(Self::RenamedNoCollision),
             "RENAMED_COLLISION_ADJUSTED" => Ok(Self::RenamedCollisionAdjusted),
             "RENAMED_COLLISION_FORCED" => Ok(Self::RenamedCollisionForced),
-            _ => Err(PyValueError::new_err("invalid IDIdRenameResult")),
+            _ => Err(PyValueError::new_err(format!("invalid IDIdRenameResult: '{}'", &*str))),
         }
     }
 }

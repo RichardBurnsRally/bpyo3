@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LightprobesTypeItems {
             "SPHERE" => Ok(Self::Sphere),
             "PLANE" => Ok(Self::Plane),
             "VOLUME" => Ok(Self::Volume),
-            _ => Err(PyValueError::new_err("invalid LightprobesTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid LightprobesTypeItems: '{}'", &*str))),
         }
     }
 }

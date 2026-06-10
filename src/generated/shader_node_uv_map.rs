@@ -22,6 +22,11 @@ impl Clone for ShaderNodeUVMapPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeUVMapPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeUVMap<'py> {
+        ShaderNodeUVMap(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeUVMap<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeUVMap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

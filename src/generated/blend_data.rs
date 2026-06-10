@@ -22,6 +22,11 @@ impl Clone for BlendDataPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendData<'py> {
+        BlendData(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendData<'py> {
     const PYTHON_TYPE: &'static str = "BlendData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -238,6 +243,9 @@ impl<'py> BlendData<'py> {
     }
     pub fn get_colorspace(&self) -> PyResult<BlendFileColorspace<'py>> {
         let x = self.bound().getattr("colorspace")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.colorspace: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn pack_linked_ids_hierarchy<T0>(

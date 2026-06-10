@@ -22,6 +22,11 @@ impl Clone for CyclesRenderSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CyclesRenderSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CyclesRenderSettings<'py> {
+        CyclesRenderSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesRenderSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesRenderSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -53,6 +53,11 @@ impl Clone for EQCurveMappingDataPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl EQCurveMappingDataPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> EQCurveMappingData<'py> {
+        EQCurveMappingData(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for EQCurveMappingData<'py> {
     const PYTHON_TYPE: &'static str = "EQCurveMappingData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -90,6 +95,9 @@ impl<'py> EQCurveMappingData<'py> {
   }
     pub fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_mapping")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

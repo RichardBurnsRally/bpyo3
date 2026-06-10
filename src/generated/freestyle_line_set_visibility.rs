@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineSetVisibility {
             "VISIBLE" => Ok(Self::Visible),
             "HIDDEN" => Ok(Self::Hidden),
             "RANGE" => Ok(Self::Range),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineSetVisibility")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetVisibility: '{}'", &*str))),
         }
     }
 }

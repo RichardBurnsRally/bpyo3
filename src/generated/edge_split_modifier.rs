@@ -22,6 +22,11 @@ impl Clone for EdgeSplitModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl EdgeSplitModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> EdgeSplitModifier<'py> {
+        EdgeSplitModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for EdgeSplitModifier<'py> {
     const PYTHON_TYPE: &'static str = "EdgeSplitModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

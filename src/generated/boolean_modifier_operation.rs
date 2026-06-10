@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BooleanModifierOperation {
             "INTERSECT" => Ok(Self::Intersect),
             "UNION" => Ok(Self::Union),
             "DIFFERENCE" => Ok(Self::Difference),
-            _ => Err(PyValueError::new_err("invalid BooleanModifierOperation")),
+            _ => Err(PyValueError::new_err(format!("invalid BooleanModifierOperation: '{}'", &*str))),
         }
     }
 }

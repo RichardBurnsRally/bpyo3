@@ -22,6 +22,11 @@ impl Clone for ParticleSettingsTextureSlotsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ParticleSettingsTextureSlotsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleSettingsTextureSlots<'py> {
+        ParticleSettingsTextureSlots(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleSettingsTextureSlots<'py> {
     const PYTHON_TYPE: &'static str = "ParticleSettingsTextureSlots";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for TransformOrientationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TransformOrientationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TransformOrientation<'py> {
+        TransformOrientation(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TransformOrientation<'py> {
     const PYTHON_TYPE: &'static str = "TransformOrientation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

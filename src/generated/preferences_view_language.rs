@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewLanguage {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "DEFAULT" => Ok(Self::Default),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewLanguage")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewLanguage: '{}'", &*str))),
         }
     }
 }

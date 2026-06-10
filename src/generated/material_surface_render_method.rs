@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialSurfaceRenderMethod {
         match &*str {
             "DITHERED" => Ok(Self::Dithered),
             "BLENDED" => Ok(Self::Blended),
-            _ => Err(PyValueError::new_err("invalid MaterialSurfaceRenderMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialSurfaceRenderMethod: '{}'", &*str))),
         }
     }
 }

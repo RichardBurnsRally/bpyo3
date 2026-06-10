@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsEngine {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "BLENDER_EEVEE" => Ok(Self::BlenderEevee),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsEngine")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsEngine: '{}'", &*str))),
         }
     }
 }

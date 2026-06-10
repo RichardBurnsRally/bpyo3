@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleCaps {
             "BUTT" => Ok(Self::Butt),
             "ROUND" => Ok(Self::Round),
             "SQUARE" => Ok(Self::Square),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineStyleCaps")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleCaps: '{}'", &*str))),
         }
     }
 }

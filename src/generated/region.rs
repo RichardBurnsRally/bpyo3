@@ -84,6 +84,11 @@ impl Clone for RegionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RegionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Region<'py> {
+        Region(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Region<'py> {
     const PYTHON_TYPE: &'static str = "Region";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -141,6 +146,9 @@ impl<'py> Region<'py> {
     }
     pub fn get_view2d(&self) -> PyResult<View2D<'py>> {
         let x = self.bound().getattr("view2d")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view2d: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_alignment(&self) -> PyResult<RegionAlignment> {
@@ -149,6 +157,9 @@ impl<'py> Region<'py> {
     }
     pub fn get_data(&self) -> PyResult<AnyType<'py>> {
         let x = self.bound().getattr("data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_panel_category(&self) -> PyResult<RegionActivePanelCategory> {

@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_TangentBlend {
             "DIFFERENCE" => Ok(Self::Difference),
             "MINIMUM" => Ok(Self::Minimum),
             "MAXIMUM" => Ok(Self::Maximum),
-            _ => Err(PyValueError::new_err("invalid LineStyleAlphaModifier_TangentBlend")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_TangentBlend: '{}'", &*str))),
         }
     }
 }

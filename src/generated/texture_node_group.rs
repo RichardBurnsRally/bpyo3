@@ -22,6 +22,11 @@ impl Clone for TextureNodeGroupPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeGroupPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeGroup<'py> {
+        TextureNodeGroup(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeGroup<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

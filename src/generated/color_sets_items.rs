@@ -93,7 +93,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorSetsItems {
             "THEME19" => Ok(Self::Theme19),
             "THEME20" => Ok(Self::Theme20),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid ColorSetsItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorSetsItems: '{}'", &*str))),
         }
     }
 }

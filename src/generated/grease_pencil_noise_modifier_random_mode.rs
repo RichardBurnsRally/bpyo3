@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilNoiseModifierRandomMode {
         match &*str {
             "STEP" => Ok(Self::Step),
             "KEYFRAME" => Ok(Self::Keyframe),
-            _ => Err(PyValueError::new_err("invalid GreasePencilNoiseModifierRandomMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilNoiseModifierRandomMode: '{}'", &*str))),
         }
     }
 }

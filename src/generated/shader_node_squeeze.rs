@@ -22,6 +22,11 @@ impl Clone for ShaderNodeSqueezePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeSqueezePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeSqueeze<'py> {
+        ShaderNodeSqueeze(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeSqueeze<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeSqueeze";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ModifierTriangulateNgonMethodItems {
         match &*str {
             "BEAUTY" => Ok(Self::Beauty),
             "CLIP" => Ok(Self::Clip),
-            _ => Err(PyValueError::new_err("invalid ModifierTriangulateNgonMethodItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ModifierTriangulateNgonMethodItems: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for GeometryNodeSDFGridLaplacianPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeSDFGridLaplacianPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSDFGridLaplacian<'py> {
+        GeometryNodeSDFGridLaplacian(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSDFGridLaplacian<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridLaplacian";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

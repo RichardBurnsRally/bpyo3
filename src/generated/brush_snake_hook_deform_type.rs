@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushSnakeHookDeformType {
         match &*str {
             "FALLOFF" => Ok(Self::Falloff),
             "ELASTIC" => Ok(Self::Elastic),
-            _ => Err(PyValueError::new_err("invalid BrushSnakeHookDeformType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushSnakeHookDeformType: '{}'", &*str))),
         }
     }
 }

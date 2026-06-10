@@ -22,6 +22,11 @@ impl Clone for PivotConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PivotConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PivotConstraint<'py> {
+        PivotConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PivotConstraint<'py> {
     const PYTHON_TYPE: &'static str = "PivotConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

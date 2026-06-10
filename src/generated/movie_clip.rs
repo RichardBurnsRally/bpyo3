@@ -153,6 +153,11 @@ impl Clone for MovieClipPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MovieClipPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MovieClip<'py> {
+        MovieClip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MovieClip<'py> {
     const PYTHON_TYPE: &'static str = "MovieClip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -198,10 +203,16 @@ impl<'py> MovieClip<'py> {
     }
     pub fn get_tracking(&self) -> PyResult<MovieTracking<'py>> {
         let x = self.bound().getattr("tracking")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.tracking: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_proxy(&self) -> PyResult<MovieClipProxy<'py>> {
         let x = self.bound().getattr("proxy")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.proxy: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_proxy(&self) -> PyResult<bool> {
@@ -264,10 +275,16 @@ impl<'py> MovieClip<'py> {
     }
     pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
         let x = self.bound().getattr("colorspace_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn metadata(

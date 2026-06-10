@@ -22,6 +22,11 @@ impl Clone for DopeSheetPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DopeSheetPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DopeSheet<'py> {
+        DopeSheet(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DopeSheet<'py> {
     const PYTHON_TYPE: &'static str = "DopeSheet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> DopeSheet<'py> {
   }
     pub fn get_source(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("source")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.source: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_show_datablock_filters(&self) -> PyResult<bool> {

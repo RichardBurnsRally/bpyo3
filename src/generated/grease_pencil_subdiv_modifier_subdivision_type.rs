@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilSubdivModifierSubdivisionTyp
         match &*str {
             "CATMULL_CLARK" => Ok(Self::CatmullClark),
             "SIMPLE" => Ok(Self::Simple),
-            _ => Err(PyValueError::new_err("invalid GreasePencilSubdivModifierSubdivisionType")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilSubdivModifierSubdivisionType: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsGuideSource {
         match &*str {
             "DOMAIN" => Ok(Self::Domain),
             "EFFECTOR" => Ok(Self::Effector),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsGuideSource")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsGuideSource: '{}'", &*str))),
         }
     }
 }

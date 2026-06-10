@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleEditTool {
             "PUFF" => Ok(Self::Puff),
             "CUT" => Ok(Self::Cut),
             "WEIGHT" => Ok(Self::Weight),
-            _ => Err(PyValueError::new_err("invalid ParticleEditTool")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleEditTool: '{}'", &*str))),
         }
     }
 }

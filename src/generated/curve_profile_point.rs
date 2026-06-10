@@ -89,6 +89,11 @@ impl Clone for CurveProfilePointPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CurveProfilePointPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CurveProfilePoint<'py> {
+        CurveProfilePoint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CurveProfilePoint<'py> {
     const PYTHON_TYPE: &'static str = "CurveProfilePoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

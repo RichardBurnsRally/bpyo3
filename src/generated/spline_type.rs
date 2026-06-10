@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SplineType {
             "POLY" => Ok(Self::Poly),
             "BEZIER" => Ok(Self::Bezier),
             "NURBS" => Ok(Self::Nurbs),
-            _ => Err(PyValueError::new_err("invalid SplineType")),
+            _ => Err(PyValueError::new_err(format!("invalid SplineType: '{}'", &*str))),
         }
     }
 }

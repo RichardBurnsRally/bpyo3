@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioSampleFormat {
             "S32" => Ok(Self::S32),
             "FLOAT" => Ok(Self::Float),
             "DOUBLE" => Ok(Self::Double),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemAudioSampleFormat")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAudioSampleFormat: '{}'", &*str))),
         }
     }
 }

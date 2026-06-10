@@ -22,6 +22,11 @@ impl Clone for GeometryNodeCurvesToGreasePencilPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeCurvesToGreasePencilPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurvesToGreasePencil<'py> {
+        GeometryNodeCurvesToGreasePencil(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCurvesToGreasePencil<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurvesToGreasePencil";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

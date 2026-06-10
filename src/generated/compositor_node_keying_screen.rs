@@ -22,6 +22,11 @@ impl Clone for CompositorNodeKeyingScreenPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeKeyingScreenPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeKeyingScreen<'py> {
+        CompositorNodeKeyingScreen(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeKeyingScreen<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeKeyingScreen";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

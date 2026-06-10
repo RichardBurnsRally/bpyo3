@@ -75,6 +75,11 @@ impl Clone for ThemeCollectionColorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeCollectionColorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeCollectionColor<'py> {
+        ThemeCollectionColor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeCollectionColor<'py> {
     const PYTHON_TYPE: &'static str = "ThemeCollectionColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

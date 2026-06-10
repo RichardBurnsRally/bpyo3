@@ -75,6 +75,11 @@ impl Clone for QuaternionAttributeValuePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl QuaternionAttributeValuePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> QuaternionAttributeValue<'py> {
+        QuaternionAttributeValue(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for QuaternionAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "QuaternionAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

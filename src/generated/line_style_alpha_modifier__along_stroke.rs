@@ -22,6 +22,11 @@ impl Clone for LineStyleAlphaModifier_AlongStrokePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleAlphaModifier_AlongStrokePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleAlphaModifier_AlongStroke<'py> {
+        LineStyleAlphaModifier_AlongStroke(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleAlphaModifier_AlongStroke<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_AlongStroke";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -107,6 +112,9 @@ impl<'py> LineStyleAlphaModifier_AlongStroke<'py> {
     }
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

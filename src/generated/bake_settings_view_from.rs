@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BakeSettingsViewFrom {
         match &*str {
             "ABOVE_SURFACE" => Ok(Self::AboveSurface),
             "ACTIVE_CAMERA" => Ok(Self::ActiveCamera),
-            _ => Err(PyValueError::new_err("invalid BakeSettingsViewFrom")),
+            _ => Err(PyValueError::new_err(format!("invalid BakeSettingsViewFrom: '{}'", &*str))),
         }
     }
 }

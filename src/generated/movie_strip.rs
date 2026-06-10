@@ -22,6 +22,11 @@ impl Clone for MovieStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MovieStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MovieStrip<'py> {
+        MovieStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MovieStrip<'py> {
     const PYTHON_TYPE: &'static str = "MovieStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -96,6 +101,9 @@ impl<'py> MovieStrip<'py> {
     }
     pub fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
         let x = self.bound().getattr("stereo_3d_format")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.stereo_3d_format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_deinterlace(&self) -> PyResult<bool> {
@@ -170,10 +178,16 @@ impl<'py> MovieStrip<'py> {
     }
     pub fn get_transform(&self) -> PyResult<StripTransform<'py>> {
         let x = self.bound().getattr("transform")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.transform: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_crop(&self) -> PyResult<StripCrop<'py>> {
         let x = self.bound().getattr("crop")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.crop: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_proxy(&self) -> PyResult<bool> {
@@ -185,6 +199,9 @@ impl<'py> MovieStrip<'py> {
     }
     pub fn get_proxy(&self) -> PyResult<StripProxy<'py>> {
         let x = self.bound().getattr("proxy")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.proxy: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_animation_offset_start(&self) -> PyResult<i64> {
@@ -203,6 +220,9 @@ impl<'py> MovieStrip<'py> {
     }
     pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
         let x = self.bound().getattr("colorspace_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_fps(&self) -> PyResult<f32> {

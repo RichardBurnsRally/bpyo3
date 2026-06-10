@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageStripAlphaMode {
         match &*str {
             "STRAIGHT" => Ok(Self::Straight),
             "PREMUL" => Ok(Self::Premul),
-            _ => Err(PyValueError::new_err("invalid ImageStripAlphaMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageStripAlphaMode: '{}'", &*str))),
         }
     }
 }

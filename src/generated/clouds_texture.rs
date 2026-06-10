@@ -22,6 +22,11 @@ impl Clone for CloudsTexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CloudsTexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CloudsTexture<'py> {
+        CloudsTexture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CloudsTexture<'py> {
     const PYTHON_TYPE: &'static str = "CloudsTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

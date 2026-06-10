@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DriverType {
             "SCRIPTED" => Ok(Self::Scripted),
             "MIN" => Ok(Self::Min),
             "MAX" => Ok(Self::Max),
-            _ => Err(PyValueError::new_err("invalid DriverType")),
+            _ => Err(PyValueError::new_err(format!("invalid DriverType: '{}'", &*str))),
         }
     }
 }

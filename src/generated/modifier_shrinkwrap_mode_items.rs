@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ModifierShrinkwrapModeItems {
             "OUTSIDE" => Ok(Self::Outside),
             "OUTSIDE_SURFACE" => Ok(Self::OutsideSurface),
             "ABOVE_SURFACE" => Ok(Self::AboveSurface),
-            _ => Err(PyValueError::new_err("invalid ModifierShrinkwrapModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ModifierShrinkwrapModeItems: '{}'", &*str))),
         }
     }
 }

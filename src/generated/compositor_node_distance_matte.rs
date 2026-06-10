@@ -22,6 +22,11 @@ impl Clone for CompositorNodeDistanceMattePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeDistanceMattePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeDistanceMatte<'py> {
+        CompositorNodeDistanceMatte(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeDistanceMatte<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeDistanceMatte";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

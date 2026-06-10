@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesWorldSettingsSamplingMethod {
             "NONE" => Ok(Self::None),
             "AUTOMATIC" => Ok(Self::Automatic),
             "MANUAL" => Ok(Self::Manual),
-            _ => Err(PyValueError::new_err("invalid CyclesWorldSettingsSamplingMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesWorldSettingsSamplingMethod: '{}'", &*str))),
         }
     }
 }

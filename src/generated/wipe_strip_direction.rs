@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WipeStripDirection {
         match &*str {
             "OUT" => Ok(Self::Out),
             "IN" => Ok(Self::In),
-            _ => Err(PyValueError::new_err("invalid WipeStripDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid WipeStripDirection: '{}'", &*str))),
         }
     }
 }

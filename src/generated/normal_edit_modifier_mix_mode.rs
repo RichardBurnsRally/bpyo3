@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NormalEditModifierMixMode {
             "ADD" => Ok(Self::Add),
             "SUB" => Ok(Self::Sub),
             "MUL" => Ok(Self::Mul),
-            _ => Err(PyValueError::new_err("invalid NormalEditModifierMixMode")),
+            _ => Err(PyValueError::new_err(format!("invalid NormalEditModifierMixMode: '{}'", &*str))),
         }
     }
 }

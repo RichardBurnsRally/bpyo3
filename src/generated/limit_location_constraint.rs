@@ -22,6 +22,11 @@ impl Clone for LimitLocationConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LimitLocationConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LimitLocationConstraint<'py> {
+        LimitLocationConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LimitLocationConstraint<'py> {
     const PYTHON_TYPE: &'static str = "LimitLocationConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

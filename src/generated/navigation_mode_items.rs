@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NavigationModeItems {
         match &*str {
             "WALK" => Ok(Self::Walk),
             "FLY" => Ok(Self::Fly),
-            _ => Err(PyValueError::new_err("invalid NavigationModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NavigationModeItems: '{}'", &*str))),
         }
     }
 }

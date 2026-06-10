@@ -75,7 +75,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RegionTypeItems {
             "FOOTER" => Ok(Self::Footer),
             "TOOL_HEADER" => Ok(Self::ToolHeader),
             "XR" => Ok(Self::Xr),
-            _ => Err(PyValueError::new_err("invalid RegionTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid RegionTypeItems: '{}'", &*str))),
         }
     }
 }

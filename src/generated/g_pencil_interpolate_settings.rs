@@ -22,6 +22,11 @@ impl Clone for GPencilInterpolateSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GPencilInterpolateSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GPencilInterpolateSettings<'py> {
+        GPencilInterpolateSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GPencilInterpolateSettings<'py> {
     const PYTHON_TYPE: &'static str = "GPencilInterpolateSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> GPencilInterpolateSettings<'py> {
   }
     pub fn get_interpolation_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("interpolation_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.interpolation_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

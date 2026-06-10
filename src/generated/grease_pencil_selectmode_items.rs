@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilSelectmodeItems {
             "POINT" => Ok(Self::Point),
             "STROKE" => Ok(Self::Stroke),
             "SEGMENT" => Ok(Self::Segment),
-            _ => Err(PyValueError::new_err("invalid GreasePencilSelectmodeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilSelectmodeItems: '{}'", &*str))),
         }
     }
 }

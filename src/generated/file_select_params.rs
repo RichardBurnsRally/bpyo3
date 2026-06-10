@@ -22,6 +22,11 @@ impl Clone for FileSelectParamsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FileSelectParamsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FileSelectParams<'py> {
+        FileSelectParams(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FileSelectParams<'py> {
     const PYTHON_TYPE: &'static str = "FileSelectParams";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -221,6 +226,9 @@ impl<'py> FileSelectParams<'py> {
     }
     pub fn get_filter_id(&self) -> PyResult<FileSelectIDFilter<'py>> {
         let x = self.bound().getattr("filter_id")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.filter_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_filter_glob(&self) -> PyResult<String> {

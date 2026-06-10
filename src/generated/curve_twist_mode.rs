@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveTwistMode {
             "Z_UP" => Ok(Self::ZUp),
             "MINIMUM" => Ok(Self::Minimum),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err("invalid CurveTwistMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveTwistMode: '{}'", &*str))),
         }
     }
 }

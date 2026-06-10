@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ViewerPathElemType {
             "REPEAT_ZONE" => Ok(Self::RepeatZone),
             "FOREACH_GEOMETRY_ELEMENT_ZONE" => Ok(Self::ForeachGeometryElementZone),
             "EVALUATE_CLOSURE" => Ok(Self::EvaluateClosure),
-            _ => Err(PyValueError::new_err("invalid ViewerPathElemType")),
+            _ => Err(PyValueError::new_err(format!("invalid ViewerPathElemType: '{}'", &*str))),
         }
     }
 }

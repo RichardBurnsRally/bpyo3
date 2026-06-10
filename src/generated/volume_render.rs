@@ -22,6 +22,11 @@ impl Clone for VolumeRenderPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl VolumeRenderPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> VolumeRender<'py> {
+        VolumeRender(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for VolumeRender<'py> {
     const PYTHON_TYPE: &'static str = "VolumeRender";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

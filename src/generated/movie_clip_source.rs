@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieClipSource {
         match &*str {
             "SEQUENCE" => Ok(Self::Sequence),
             "MOVIE" => Ok(Self::Movie),
-            _ => Err(PyValueError::new_err("invalid MovieClipSource")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieClipSource: '{}'", &*str))),
         }
     }
 }

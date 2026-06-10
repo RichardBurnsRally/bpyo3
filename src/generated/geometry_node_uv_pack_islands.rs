@@ -22,6 +22,11 @@ impl Clone for GeometryNodeUVPackIslandsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeUVPackIslandsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeUVPackIslands<'py> {
+        GeometryNodeUVPackIslands(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeUVPackIslands<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeUVPackIslands";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

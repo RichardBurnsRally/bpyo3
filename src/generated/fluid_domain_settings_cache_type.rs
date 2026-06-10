@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsCacheType {
             "REPLAY" => Ok(Self::Replay),
             "MODULAR" => Ok(Self::Modular),
             "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsCacheType")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsCacheType: '{}'", &*str))),
         }
     }
 }

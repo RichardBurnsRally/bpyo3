@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GpPaintColorMode {
         match &*str {
             "MATERIAL" => Ok(Self::Material),
             "VERTEXCOLOR" => Ok(Self::Vertexcolor),
-            _ => Err(PyValueError::new_err("invalid GpPaintColorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GpPaintColorMode: '{}'", &*str))),
         }
     }
 }

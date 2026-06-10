@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsPixelFilterType {
             "BOX" => Ok(Self::Box),
             "GAUSSIAN" => Ok(Self::Gaussian),
             "BLACKMAN_HARRIS" => Ok(Self::BlackmanHarris),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsPixelFilterType")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsPixelFilterType: '{}'", &*str))),
         }
     }
 }

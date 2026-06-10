@@ -101,6 +101,11 @@ impl Clone for NodeLinkPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeLinkPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeLink<'py> {
+        NodeLink(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeLink<'py> {
     const PYTHON_TYPE: &'static str = "NodeLink";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -152,18 +157,30 @@ impl<'py> NodeLink<'py> {
     }
     pub fn get_from_node(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("from_node")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.from_node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_to_node(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("to_node")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.to_node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_from_socket(&self) -> PyResult<SomeNodeSocket<'py>> {
         let x = self.bound().getattr("from_socket")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.from_socket: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_to_socket(&self) -> PyResult<SomeNodeSocket<'py>> {
         let x = self.bound().getattr("to_socket")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.to_socket: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_is_hidden(&self) -> PyResult<bool> {

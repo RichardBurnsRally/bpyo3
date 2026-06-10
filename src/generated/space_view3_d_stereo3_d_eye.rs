@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceView3DStereo3DEye {
         match &*str {
             "LEFT_EYE" => Ok(Self::LeftEye),
             "RIGHT_EYE" => Ok(Self::RightEye),
-            _ => Err(PyValueError::new_err("invalid SpaceView3DStereo3DEye")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceView3DStereo3DEye: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleInstanceModifierSpace {
         match &*str {
             "LOCAL" => Ok(Self::Local),
             "WORLD" => Ok(Self::World),
-            _ => Err(PyValueError::new_err("invalid ParticleInstanceModifierSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleInstanceModifierSpace: '{}'", &*str))),
         }
     }
 }

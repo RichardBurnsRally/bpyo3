@@ -22,6 +22,11 @@ impl Clone for ImageUserPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ImageUserPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ImageUser<'py> {
+        ImageUser(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ImageUser<'py> {
     const PYTHON_TYPE: &'static str = "ImageUser";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

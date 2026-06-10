@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeRotateEulerRotationType {
         match &*str {
             "AXIS_ANGLE" => Ok(Self::AxisAngle),
             "EULER" => Ok(Self::Euler),
-            _ => Err(PyValueError::new_err("invalid FunctionNodeRotateEulerRotationType")),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeRotateEulerRotationType: '{}'", &*str))),
         }
     }
 }

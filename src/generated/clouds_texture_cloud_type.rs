@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CloudsTextureCloudType {
         match &*str {
             "GRAYSCALE" => Ok(Self::Grayscale),
             "COLOR" => Ok(Self::Color),
-            _ => Err(PyValueError::new_err("invalid CloudsTextureCloudType")),
+            _ => Err(PyValueError::new_err(format!("invalid CloudsTextureCloudType: '{}'", &*str))),
         }
     }
 }

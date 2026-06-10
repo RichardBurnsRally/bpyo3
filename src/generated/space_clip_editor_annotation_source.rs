@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceClipEditorAnnotationSource {
         match &*str {
             "CLIP" => Ok(Self::Clip),
             "TRACK" => Ok(Self::Track),
-            _ => Err(PyValueError::new_err("invalid SpaceClipEditorAnnotationSource")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceClipEditorAnnotationSource: '{}'", &*str))),
         }
     }
 }

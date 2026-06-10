@@ -22,6 +22,11 @@ impl Clone for ChildOfConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ChildOfConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ChildOfConstraint<'py> {
+        ChildOfConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ChildOfConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ChildOfConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

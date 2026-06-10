@@ -22,6 +22,11 @@ impl Clone for View3DCursorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl View3DCursorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> View3DCursor<'py> {
+        View3DCursor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for View3DCursor<'py> {
     const PYTHON_TYPE: &'static str = "View3DCursor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -53,6 +53,11 @@ impl Clone for NodeTreePathPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeTreePathPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreePath<'py> {
+        NodeTreePath(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreePath<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreePath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -90,6 +95,9 @@ impl<'py> NodeTreePath<'py> {
   }
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

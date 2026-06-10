@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DataTransferModifierDataTypesPolys {
         match &*str {
             "SMOOTH" => Ok(Self::Smooth),
             "FREESTYLE_FACE" => Ok(Self::FreestyleFace),
-            _ => Err(PyValueError::new_err("invalid DataTransferModifierDataTypesPolys")),
+            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesPolys: '{}'", &*str))),
         }
     }
 }

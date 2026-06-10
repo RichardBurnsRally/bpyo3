@@ -22,6 +22,11 @@ impl Clone for GpSculptPaintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GpSculptPaintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GpSculptPaint<'py> {
+        GpSculptPaint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GpSculptPaint<'py> {
     const PYTHON_TYPE: &'static str = "GpSculptPaint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

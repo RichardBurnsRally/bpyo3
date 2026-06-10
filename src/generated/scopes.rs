@@ -22,6 +22,11 @@ impl Clone for ScopesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ScopesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Scopes<'py> {
+        Scopes(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Scopes<'py> {
     const PYTHON_TYPE: &'static str = "Scopes";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -73,6 +78,9 @@ impl<'py> Scopes<'py> {
     }
     pub fn get_histogram(&self) -> PyResult<Histogram<'py>> {
         let x = self.bound().getattr("histogram")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.histogram: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_waveform_mode(&self) -> PyResult<ScopesWaveformMode> {

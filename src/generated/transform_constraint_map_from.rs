@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TransformConstraintMapFrom {
             "LOCATION" => Ok(Self::Location),
             "ROTATION" => Ok(Self::Rotation),
             "SCALE" => Ok(Self::Scale),
-            _ => Err(PyValueError::new_err("invalid TransformConstraintMapFrom")),
+            _ => Err(PyValueError::new_err(format!("invalid TransformConstraintMapFrom: '{}'", &*str))),
         }
     }
 }

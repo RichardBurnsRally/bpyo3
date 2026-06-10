@@ -22,6 +22,11 @@ impl Clone for MaterialLineArtPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaterialLineArtPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MaterialLineArt<'py> {
+        MaterialLineArt(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MaterialLineArt<'py> {
     const PYTHON_TYPE: &'static str = "MaterialLineArt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

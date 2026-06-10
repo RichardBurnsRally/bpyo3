@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeDisplayWireframeDetail {
         match &*str {
             "COARSE" => Ok(Self::Coarse),
             "FINE" => Ok(Self::Fine),
-            _ => Err(PyValueError::new_err("invalid VolumeDisplayWireframeDetail")),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplayWireframeDetail: '{}'", &*str))),
         }
     }
 }

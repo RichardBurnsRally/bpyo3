@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleIntegrationType {
             "MAX" => Ok(Self::Max),
             "FIRST" => Ok(Self::First),
             "LAST" => Ok(Self::Last),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineStyleIntegrationType")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleIntegrationType: '{}'", &*str))),
         }
     }
 }

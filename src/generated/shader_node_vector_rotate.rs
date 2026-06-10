@@ -22,6 +22,11 @@ impl Clone for ShaderNodeVectorRotatePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeVectorRotatePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeVectorRotate<'py> {
+        ShaderNodeVectorRotate(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVectorRotate<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorRotate";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

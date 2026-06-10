@@ -192,6 +192,11 @@ impl Clone for NodeSocketPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocket<'py> {
+        NodeSocket(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocket<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocket";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -324,6 +329,9 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
     }
     fn get_node(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("node")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_type(&self) -> PyResult<NodeSocketTypeItems> {
@@ -479,188 +487,93 @@ pub enum SomeNodeSocket<'py> {
     NodeSocketVirtual(NodeSocketVirtual<'py>),
 }
 impl<'py> IsNodeSocket<'py> for SomeNodeSocket<'py> {}
+impl<'py> SomeNodeSocket<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("NodeSocketBool", |b| Self::NodeSocketBool(NodeSocketBool::unchecked_from_bound(b))),
+            ("NodeSocketBundle", |b| Self::NodeSocketBundle(NodeSocketBundle::unchecked_from_bound(b))),
+            ("NodeSocketClosure", |b| Self::NodeSocketClosure(NodeSocketClosure::unchecked_from_bound(b))),
+            ("NodeSocketCollection", |b| Self::NodeSocketCollection(NodeSocketCollection::unchecked_from_bound(b))),
+            ("NodeSocketColor", |b| Self::NodeSocketColor(NodeSocketColor::unchecked_from_bound(b))),
+            ("NodeSocketFloat", |b| Self::NodeSocketFloat(NodeSocketFloat::unchecked_from_bound(b))),
+            ("NodeSocketFloatAngle", |b| Self::NodeSocketFloatAngle(NodeSocketFloatAngle::unchecked_from_bound(b))),
+            ("NodeSocketFloatColorTemperature", |b| Self::NodeSocketFloatColorTemperature(NodeSocketFloatColorTemperature::unchecked_from_bound(b))),
+            ("NodeSocketFloatDistance", |b| Self::NodeSocketFloatDistance(NodeSocketFloatDistance::unchecked_from_bound(b))),
+            ("NodeSocketFloatFactor", |b| Self::NodeSocketFloatFactor(NodeSocketFloatFactor::unchecked_from_bound(b))),
+            ("NodeSocketFloatFrequency", |b| Self::NodeSocketFloatFrequency(NodeSocketFloatFrequency::unchecked_from_bound(b))),
+            ("NodeSocketFloatPercentage", |b| Self::NodeSocketFloatPercentage(NodeSocketFloatPercentage::unchecked_from_bound(b))),
+            ("NodeSocketFloatTime", |b| Self::NodeSocketFloatTime(NodeSocketFloatTime::unchecked_from_bound(b))),
+            ("NodeSocketFloatTimeAbsolute", |b| Self::NodeSocketFloatTimeAbsolute(NodeSocketFloatTimeAbsolute::unchecked_from_bound(b))),
+            ("NodeSocketFloatUnsigned", |b| Self::NodeSocketFloatUnsigned(NodeSocketFloatUnsigned::unchecked_from_bound(b))),
+            ("NodeSocketFloatWavelength", |b| Self::NodeSocketFloatWavelength(NodeSocketFloatWavelength::unchecked_from_bound(b))),
+            ("NodeSocketGeometry", |b| Self::NodeSocketGeometry(NodeSocketGeometry::unchecked_from_bound(b))),
+            ("NodeSocketImage", |b| Self::NodeSocketImage(NodeSocketImage::unchecked_from_bound(b))),
+            ("NodeSocketInt", |b| Self::NodeSocketInt(NodeSocketInt::unchecked_from_bound(b))),
+            ("NodeSocketIntFactor", |b| Self::NodeSocketIntFactor(NodeSocketIntFactor::unchecked_from_bound(b))),
+            ("NodeSocketIntPercentage", |b| Self::NodeSocketIntPercentage(NodeSocketIntPercentage::unchecked_from_bound(b))),
+            ("NodeSocketIntUnsigned", |b| Self::NodeSocketIntUnsigned(NodeSocketIntUnsigned::unchecked_from_bound(b))),
+            ("NodeSocketMaterial", |b| Self::NodeSocketMaterial(NodeSocketMaterial::unchecked_from_bound(b))),
+            ("NodeSocketMatrix", |b| Self::NodeSocketMatrix(NodeSocketMatrix::unchecked_from_bound(b))),
+            ("NodeSocketMenu", |b| Self::NodeSocketMenu(NodeSocketMenu::unchecked_from_bound(b))),
+            ("NodeSocketObject", |b| Self::NodeSocketObject(NodeSocketObject::unchecked_from_bound(b))),
+            ("NodeSocketRotation", |b| Self::NodeSocketRotation(NodeSocketRotation::unchecked_from_bound(b))),
+            ("NodeSocketShader", |b| Self::NodeSocketShader(NodeSocketShader::unchecked_from_bound(b))),
+            ("NodeSocketString", |b| Self::NodeSocketString(NodeSocketString::unchecked_from_bound(b))),
+            ("NodeSocketStringFilePath", |b| Self::NodeSocketStringFilePath(NodeSocketStringFilePath::unchecked_from_bound(b))),
+            ("NodeSocketTexture", |b| Self::NodeSocketTexture(NodeSocketTexture::unchecked_from_bound(b))),
+            ("NodeSocketVector", |b| Self::NodeSocketVector(NodeSocketVector::unchecked_from_bound(b))),
+            ("NodeSocketVector2D", |b| Self::NodeSocketVector2D(NodeSocketVector2D::unchecked_from_bound(b))),
+            ("NodeSocketVector4D", |b| Self::NodeSocketVector4D(NodeSocketVector4D::unchecked_from_bound(b))),
+            ("NodeSocketVectorAcceleration", |b| Self::NodeSocketVectorAcceleration(NodeSocketVectorAcceleration::unchecked_from_bound(b))),
+            ("NodeSocketVectorAcceleration2D", |b| Self::NodeSocketVectorAcceleration2D(NodeSocketVectorAcceleration2D::unchecked_from_bound(b))),
+            ("NodeSocketVectorAcceleration4D", |b| Self::NodeSocketVectorAcceleration4D(NodeSocketVectorAcceleration4D::unchecked_from_bound(b))),
+            ("NodeSocketVectorDirection", |b| Self::NodeSocketVectorDirection(NodeSocketVectorDirection::unchecked_from_bound(b))),
+            ("NodeSocketVectorDirection2D", |b| Self::NodeSocketVectorDirection2D(NodeSocketVectorDirection2D::unchecked_from_bound(b))),
+            ("NodeSocketVectorDirection4D", |b| Self::NodeSocketVectorDirection4D(NodeSocketVectorDirection4D::unchecked_from_bound(b))),
+            ("NodeSocketVectorEuler", |b| Self::NodeSocketVectorEuler(NodeSocketVectorEuler::unchecked_from_bound(b))),
+            ("NodeSocketVectorEuler2D", |b| Self::NodeSocketVectorEuler2D(NodeSocketVectorEuler2D::unchecked_from_bound(b))),
+            ("NodeSocketVectorEuler4D", |b| Self::NodeSocketVectorEuler4D(NodeSocketVectorEuler4D::unchecked_from_bound(b))),
+            ("NodeSocketVectorFactor", |b| Self::NodeSocketVectorFactor(NodeSocketVectorFactor::unchecked_from_bound(b))),
+            ("NodeSocketVectorFactor2D", |b| Self::NodeSocketVectorFactor2D(NodeSocketVectorFactor2D::unchecked_from_bound(b))),
+            ("NodeSocketVectorFactor4D", |b| Self::NodeSocketVectorFactor4D(NodeSocketVectorFactor4D::unchecked_from_bound(b))),
+            ("NodeSocketVectorPercentage", |b| Self::NodeSocketVectorPercentage(NodeSocketVectorPercentage::unchecked_from_bound(b))),
+            ("NodeSocketVectorPercentage2D", |b| Self::NodeSocketVectorPercentage2D(NodeSocketVectorPercentage2D::unchecked_from_bound(b))),
+            ("NodeSocketVectorPercentage4D", |b| Self::NodeSocketVectorPercentage4D(NodeSocketVectorPercentage4D::unchecked_from_bound(b))),
+            ("NodeSocketVectorTranslation", |b| Self::NodeSocketVectorTranslation(NodeSocketVectorTranslation::unchecked_from_bound(b))),
+            ("NodeSocketVectorTranslation2D", |b| Self::NodeSocketVectorTranslation2D(NodeSocketVectorTranslation2D::unchecked_from_bound(b))),
+            ("NodeSocketVectorTranslation4D", |b| Self::NodeSocketVectorTranslation4D(NodeSocketVectorTranslation4D::unchecked_from_bound(b))),
+            ("NodeSocketVectorVelocity", |b| Self::NodeSocketVectorVelocity(NodeSocketVectorVelocity::unchecked_from_bound(b))),
+            ("NodeSocketVectorVelocity2D", |b| Self::NodeSocketVectorVelocity2D(NodeSocketVectorVelocity2D::unchecked_from_bound(b))),
+            ("NodeSocketVectorVelocity4D", |b| Self::NodeSocketVectorVelocity4D(NodeSocketVectorVelocity4D::unchecked_from_bound(b))),
+            ("NodeSocketVectorXYZ", |b| Self::NodeSocketVectorXYZ(NodeSocketVectorXYZ::unchecked_from_bound(b))),
+            ("NodeSocketVectorXYZ2D", |b| Self::NodeSocketVectorXYZ2D(NodeSocketVectorXYZ2D::unchecked_from_bound(b))),
+            ("NodeSocketVectorXYZ4D", |b| Self::NodeSocketVectorXYZ4D(NodeSocketVectorXYZ4D::unchecked_from_bound(b))),
+            ("NodeSocketVirtual", |b| Self::NodeSocketVirtual(NodeSocketVirtual::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeNodeSocket: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeNodeSocket<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocket";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == NodeSocketBool::PYTHON_TYPE {
-            return Self::NodeSocketBool(NodeSocketBool::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketBundle::PYTHON_TYPE {
-            return Self::NodeSocketBundle(NodeSocketBundle::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketClosure::PYTHON_TYPE {
-            return Self::NodeSocketClosure(NodeSocketClosure::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketCollection::PYTHON_TYPE {
-            return Self::NodeSocketCollection(NodeSocketCollection::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketColor::PYTHON_TYPE {
-            return Self::NodeSocketColor(NodeSocketColor::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloat::PYTHON_TYPE {
-            return Self::NodeSocketFloat(NodeSocketFloat::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatAngle::PYTHON_TYPE {
-            return Self::NodeSocketFloatAngle(NodeSocketFloatAngle::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatColorTemperature::PYTHON_TYPE {
-            return Self::NodeSocketFloatColorTemperature(NodeSocketFloatColorTemperature::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatDistance::PYTHON_TYPE {
-            return Self::NodeSocketFloatDistance(NodeSocketFloatDistance::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatFactor::PYTHON_TYPE {
-            return Self::NodeSocketFloatFactor(NodeSocketFloatFactor::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatFrequency::PYTHON_TYPE {
-            return Self::NodeSocketFloatFrequency(NodeSocketFloatFrequency::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatPercentage::PYTHON_TYPE {
-            return Self::NodeSocketFloatPercentage(NodeSocketFloatPercentage::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatTime::PYTHON_TYPE {
-            return Self::NodeSocketFloatTime(NodeSocketFloatTime::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatTimeAbsolute::PYTHON_TYPE {
-            return Self::NodeSocketFloatTimeAbsolute(NodeSocketFloatTimeAbsolute::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatUnsigned::PYTHON_TYPE {
-            return Self::NodeSocketFloatUnsigned(NodeSocketFloatUnsigned::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketFloatWavelength::PYTHON_TYPE {
-            return Self::NodeSocketFloatWavelength(NodeSocketFloatWavelength::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketGeometry::PYTHON_TYPE {
-            return Self::NodeSocketGeometry(NodeSocketGeometry::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketImage::PYTHON_TYPE {
-            return Self::NodeSocketImage(NodeSocketImage::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketInt::PYTHON_TYPE {
-            return Self::NodeSocketInt(NodeSocketInt::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketIntFactor::PYTHON_TYPE {
-            return Self::NodeSocketIntFactor(NodeSocketIntFactor::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketIntPercentage::PYTHON_TYPE {
-            return Self::NodeSocketIntPercentage(NodeSocketIntPercentage::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketIntUnsigned::PYTHON_TYPE {
-            return Self::NodeSocketIntUnsigned(NodeSocketIntUnsigned::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketMaterial::PYTHON_TYPE {
-            return Self::NodeSocketMaterial(NodeSocketMaterial::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketMatrix::PYTHON_TYPE {
-            return Self::NodeSocketMatrix(NodeSocketMatrix::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketMenu::PYTHON_TYPE {
-            return Self::NodeSocketMenu(NodeSocketMenu::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketObject::PYTHON_TYPE {
-            return Self::NodeSocketObject(NodeSocketObject::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketRotation::PYTHON_TYPE {
-            return Self::NodeSocketRotation(NodeSocketRotation::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketShader::PYTHON_TYPE {
-            return Self::NodeSocketShader(NodeSocketShader::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketString::PYTHON_TYPE {
-            return Self::NodeSocketString(NodeSocketString::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketStringFilePath::PYTHON_TYPE {
-            return Self::NodeSocketStringFilePath(NodeSocketStringFilePath::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketTexture::PYTHON_TYPE {
-            return Self::NodeSocketTexture(NodeSocketTexture::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVector::PYTHON_TYPE {
-            return Self::NodeSocketVector(NodeSocketVector::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVector2D::PYTHON_TYPE {
-            return Self::NodeSocketVector2D(NodeSocketVector2D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVector4D::PYTHON_TYPE {
-            return Self::NodeSocketVector4D(NodeSocketVector4D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorAcceleration::PYTHON_TYPE {
-            return Self::NodeSocketVectorAcceleration(NodeSocketVectorAcceleration::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorAcceleration2D::PYTHON_TYPE {
-            return Self::NodeSocketVectorAcceleration2D(NodeSocketVectorAcceleration2D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorAcceleration4D::PYTHON_TYPE {
-            return Self::NodeSocketVectorAcceleration4D(NodeSocketVectorAcceleration4D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorDirection::PYTHON_TYPE {
-            return Self::NodeSocketVectorDirection(NodeSocketVectorDirection::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorDirection2D::PYTHON_TYPE {
-            return Self::NodeSocketVectorDirection2D(NodeSocketVectorDirection2D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorDirection4D::PYTHON_TYPE {
-            return Self::NodeSocketVectorDirection4D(NodeSocketVectorDirection4D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorEuler::PYTHON_TYPE {
-            return Self::NodeSocketVectorEuler(NodeSocketVectorEuler::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorEuler2D::PYTHON_TYPE {
-            return Self::NodeSocketVectorEuler2D(NodeSocketVectorEuler2D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorEuler4D::PYTHON_TYPE {
-            return Self::NodeSocketVectorEuler4D(NodeSocketVectorEuler4D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorFactor::PYTHON_TYPE {
-            return Self::NodeSocketVectorFactor(NodeSocketVectorFactor::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorFactor2D::PYTHON_TYPE {
-            return Self::NodeSocketVectorFactor2D(NodeSocketVectorFactor2D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorFactor4D::PYTHON_TYPE {
-            return Self::NodeSocketVectorFactor4D(NodeSocketVectorFactor4D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorPercentage::PYTHON_TYPE {
-            return Self::NodeSocketVectorPercentage(NodeSocketVectorPercentage::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorPercentage2D::PYTHON_TYPE {
-            return Self::NodeSocketVectorPercentage2D(NodeSocketVectorPercentage2D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorPercentage4D::PYTHON_TYPE {
-            return Self::NodeSocketVectorPercentage4D(NodeSocketVectorPercentage4D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorTranslation::PYTHON_TYPE {
-            return Self::NodeSocketVectorTranslation(NodeSocketVectorTranslation::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorTranslation2D::PYTHON_TYPE {
-            return Self::NodeSocketVectorTranslation2D(NodeSocketVectorTranslation2D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorTranslation4D::PYTHON_TYPE {
-            return Self::NodeSocketVectorTranslation4D(NodeSocketVectorTranslation4D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorVelocity::PYTHON_TYPE {
-            return Self::NodeSocketVectorVelocity(NodeSocketVectorVelocity::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorVelocity2D::PYTHON_TYPE {
-            return Self::NodeSocketVectorVelocity2D(NodeSocketVectorVelocity2D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorVelocity4D::PYTHON_TYPE {
-            return Self::NodeSocketVectorVelocity4D(NodeSocketVectorVelocity4D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorXYZ::PYTHON_TYPE {
-            return Self::NodeSocketVectorXYZ(NodeSocketVectorXYZ::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorXYZ2D::PYTHON_TYPE {
-            return Self::NodeSocketVectorXYZ2D(NodeSocketVectorXYZ2D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVectorXYZ4D::PYTHON_TYPE {
-            return Self::NodeSocketVectorXYZ4D(NodeSocketVectorXYZ4D::unchecked_from_bound(raw));
-        }
-        if typ == NodeSocketVirtual::PYTHON_TYPE {
-            return Self::NodeSocketVirtual(NodeSocketVirtual::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -797,68 +710,6 @@ impl<'py> IntoPyObject<'py> for SomeNodeSocket<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeNodeSocket<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "NodeSocketBool" => Ok(Self::NodeSocketBool(ob.extract()?)),
-            "NodeSocketBundle" => Ok(Self::NodeSocketBundle(ob.extract()?)),
-            "NodeSocketClosure" => Ok(Self::NodeSocketClosure(ob.extract()?)),
-            "NodeSocketCollection" => Ok(Self::NodeSocketCollection(ob.extract()?)),
-            "NodeSocketColor" => Ok(Self::NodeSocketColor(ob.extract()?)),
-            "NodeSocketFloat" => Ok(Self::NodeSocketFloat(ob.extract()?)),
-            "NodeSocketFloatAngle" => Ok(Self::NodeSocketFloatAngle(ob.extract()?)),
-            "NodeSocketFloatColorTemperature" => Ok(Self::NodeSocketFloatColorTemperature(ob.extract()?)),
-            "NodeSocketFloatDistance" => Ok(Self::NodeSocketFloatDistance(ob.extract()?)),
-            "NodeSocketFloatFactor" => Ok(Self::NodeSocketFloatFactor(ob.extract()?)),
-            "NodeSocketFloatFrequency" => Ok(Self::NodeSocketFloatFrequency(ob.extract()?)),
-            "NodeSocketFloatPercentage" => Ok(Self::NodeSocketFloatPercentage(ob.extract()?)),
-            "NodeSocketFloatTime" => Ok(Self::NodeSocketFloatTime(ob.extract()?)),
-            "NodeSocketFloatTimeAbsolute" => Ok(Self::NodeSocketFloatTimeAbsolute(ob.extract()?)),
-            "NodeSocketFloatUnsigned" => Ok(Self::NodeSocketFloatUnsigned(ob.extract()?)),
-            "NodeSocketFloatWavelength" => Ok(Self::NodeSocketFloatWavelength(ob.extract()?)),
-            "NodeSocketGeometry" => Ok(Self::NodeSocketGeometry(ob.extract()?)),
-            "NodeSocketImage" => Ok(Self::NodeSocketImage(ob.extract()?)),
-            "NodeSocketInt" => Ok(Self::NodeSocketInt(ob.extract()?)),
-            "NodeSocketIntFactor" => Ok(Self::NodeSocketIntFactor(ob.extract()?)),
-            "NodeSocketIntPercentage" => Ok(Self::NodeSocketIntPercentage(ob.extract()?)),
-            "NodeSocketIntUnsigned" => Ok(Self::NodeSocketIntUnsigned(ob.extract()?)),
-            "NodeSocketMaterial" => Ok(Self::NodeSocketMaterial(ob.extract()?)),
-            "NodeSocketMatrix" => Ok(Self::NodeSocketMatrix(ob.extract()?)),
-            "NodeSocketMenu" => Ok(Self::NodeSocketMenu(ob.extract()?)),
-            "NodeSocketObject" => Ok(Self::NodeSocketObject(ob.extract()?)),
-            "NodeSocketRotation" => Ok(Self::NodeSocketRotation(ob.extract()?)),
-            "NodeSocketShader" => Ok(Self::NodeSocketShader(ob.extract()?)),
-            "NodeSocketString" => Ok(Self::NodeSocketString(ob.extract()?)),
-            "NodeSocketStringFilePath" => Ok(Self::NodeSocketStringFilePath(ob.extract()?)),
-            "NodeSocketTexture" => Ok(Self::NodeSocketTexture(ob.extract()?)),
-            "NodeSocketVector" => Ok(Self::NodeSocketVector(ob.extract()?)),
-            "NodeSocketVector2D" => Ok(Self::NodeSocketVector2D(ob.extract()?)),
-            "NodeSocketVector4D" => Ok(Self::NodeSocketVector4D(ob.extract()?)),
-            "NodeSocketVectorAcceleration" => Ok(Self::NodeSocketVectorAcceleration(ob.extract()?)),
-            "NodeSocketVectorAcceleration2D" => Ok(Self::NodeSocketVectorAcceleration2D(ob.extract()?)),
-            "NodeSocketVectorAcceleration4D" => Ok(Self::NodeSocketVectorAcceleration4D(ob.extract()?)),
-            "NodeSocketVectorDirection" => Ok(Self::NodeSocketVectorDirection(ob.extract()?)),
-            "NodeSocketVectorDirection2D" => Ok(Self::NodeSocketVectorDirection2D(ob.extract()?)),
-            "NodeSocketVectorDirection4D" => Ok(Self::NodeSocketVectorDirection4D(ob.extract()?)),
-            "NodeSocketVectorEuler" => Ok(Self::NodeSocketVectorEuler(ob.extract()?)),
-            "NodeSocketVectorEuler2D" => Ok(Self::NodeSocketVectorEuler2D(ob.extract()?)),
-            "NodeSocketVectorEuler4D" => Ok(Self::NodeSocketVectorEuler4D(ob.extract()?)),
-            "NodeSocketVectorFactor" => Ok(Self::NodeSocketVectorFactor(ob.extract()?)),
-            "NodeSocketVectorFactor2D" => Ok(Self::NodeSocketVectorFactor2D(ob.extract()?)),
-            "NodeSocketVectorFactor4D" => Ok(Self::NodeSocketVectorFactor4D(ob.extract()?)),
-            "NodeSocketVectorPercentage" => Ok(Self::NodeSocketVectorPercentage(ob.extract()?)),
-            "NodeSocketVectorPercentage2D" => Ok(Self::NodeSocketVectorPercentage2D(ob.extract()?)),
-            "NodeSocketVectorPercentage4D" => Ok(Self::NodeSocketVectorPercentage4D(ob.extract()?)),
-            "NodeSocketVectorTranslation" => Ok(Self::NodeSocketVectorTranslation(ob.extract()?)),
-            "NodeSocketVectorTranslation2D" => Ok(Self::NodeSocketVectorTranslation2D(ob.extract()?)),
-            "NodeSocketVectorTranslation4D" => Ok(Self::NodeSocketVectorTranslation4D(ob.extract()?)),
-            "NodeSocketVectorVelocity" => Ok(Self::NodeSocketVectorVelocity(ob.extract()?)),
-            "NodeSocketVectorVelocity2D" => Ok(Self::NodeSocketVectorVelocity2D(ob.extract()?)),
-            "NodeSocketVectorVelocity4D" => Ok(Self::NodeSocketVectorVelocity4D(ob.extract()?)),
-            "NodeSocketVectorXYZ" => Ok(Self::NodeSocketVectorXYZ(ob.extract()?)),
-            "NodeSocketVectorXYZ2D" => Ok(Self::NodeSocketVectorXYZ2D(ob.extract()?)),
-            "NodeSocketVectorXYZ4D" => Ok(Self::NodeSocketVectorXYZ4D(ob.extract()?)),
-            "NodeSocketVirtual" => Ok(Self::NodeSocketVirtual(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid NodeSocket")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

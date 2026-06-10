@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SculptTransformMode {
         match &*str {
             "ALL_VERTICES" => Ok(Self::AllVertices),
             "RADIUS_ELASTIC" => Ok(Self::RadiusElastic),
-            _ => Err(PyValueError::new_err("invalid SculptTransformMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SculptTransformMode: '{}'", &*str))),
         }
     }
 }

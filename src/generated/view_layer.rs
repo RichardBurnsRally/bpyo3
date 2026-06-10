@@ -682,6 +682,11 @@ impl Clone for ViewLayerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ViewLayerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ViewLayer<'py> {
+        ViewLayer(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ViewLayer<'py> {
     const PYTHON_TYPE: &'static str = "ViewLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -754,6 +759,9 @@ impl<'py> ViewLayer<'py> {
     }
     pub fn get_eevee(&self) -> PyResult<ViewLayerEEVEE<'py>> {
         let x = self.bound().getattr("eevee")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.eevee: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_aovs(&self) -> PyResult<AOVs<'py>> {
@@ -762,6 +770,9 @@ impl<'py> ViewLayer<'py> {
     }
     pub fn get_active_aov(&self) -> PyResult<AOV<'py>> {
         let x = self.bound().getattr("active_aov")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active_aov: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_aov_index(&self) -> PyResult<i64> {
@@ -777,6 +788,9 @@ impl<'py> ViewLayer<'py> {
     }
     pub fn get_active_lightgroup(&self) -> PyResult<Lightgroup<'py>> {
         let x = self.bound().getattr("active_lightgroup")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active_lightgroup: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_lightgroup_index(&self) -> PyResult<i64> {
@@ -1047,10 +1061,16 @@ impl<'py> ViewLayer<'py> {
     }
     pub fn get_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
         let x = self.bound().getattr("layer_collection")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.layer_collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
         let x = self.bound().getattr("active_layer_collection")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active_layer_collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_active_layer_collection(&self, v: &LayerCollection<'py>) -> PyResult<()> {
@@ -1080,6 +1100,9 @@ impl<'py> ViewLayer<'py> {
     }
     pub fn get_freestyle_settings(&self) -> PyResult<FreestyleSettings<'py>> {
         let x = self.bound().getattr("freestyle_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.freestyle_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_pass_grease_pencil(&self) -> PyResult<bool> {
@@ -1091,10 +1114,16 @@ impl<'py> ViewLayer<'py> {
     }
     pub fn get_depsgraph(&self) -> PyResult<Depsgraph<'py>> {
         let x = self.bound().getattr("depsgraph")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.depsgraph: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_cycles(&self) -> PyResult<CyclesRenderLayerSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn bl_system_properties_get(

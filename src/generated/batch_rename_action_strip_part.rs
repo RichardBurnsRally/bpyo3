@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BatchRenameActionStripPart {
         match &*str {
             "START" => Ok(Self::Start),
             "END" => Ok(Self::End),
-            _ => Err(PyValueError::new_err("invalid BatchRenameActionStripPart")),
+            _ => Err(PyValueError::new_err(format!("invalid BatchRenameActionStripPart: '{}'", &*str))),
         }
     }
 }

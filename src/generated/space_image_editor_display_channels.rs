@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceImageEditorDisplayChannels {
             "RED" => Ok(Self::Red),
             "GREEN" => Ok(Self::Green),
             "BLUE" => Ok(Self::Blue),
-            _ => Err(PyValueError::new_err("invalid SpaceImageEditorDisplayChannels")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceImageEditorDisplayChannels: '{}'", &*str))),
         }
     }
 }

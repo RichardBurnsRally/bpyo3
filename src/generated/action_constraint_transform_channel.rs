@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ActionConstraintTransformChannel {
             "SCALE_X" => Ok(Self::ScaleX),
             "SCALE_Y" => Ok(Self::ScaleY),
             "SCALE_Z" => Ok(Self::ScaleZ),
-            _ => Err(PyValueError::new_err("invalid ActionConstraintTransformChannel")),
+            _ => Err(PyValueError::new_err(format!("invalid ActionConstraintTransformChannel: '{}'", &*str))),
         }
     }
 }

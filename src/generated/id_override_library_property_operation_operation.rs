@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IDOverrideLibraryPropertyOperationOperat
             "FACT_MULTIPLY" => Ok(Self::FactMultiply),
             "INSERT_AFTER" => Ok(Self::InsertAfter),
             "INSERT_BEFORE" => Ok(Self::InsertBefore),
-            _ => Err(PyValueError::new_err("invalid IDOverrideLibraryPropertyOperationOperation")),
+            _ => Err(PyValueError::new_err(format!("invalid IDOverrideLibraryPropertyOperationOperation: '{}'", &*str))),
         }
     }
 }

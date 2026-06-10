@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodesLinearGizmoDrawStyleItems {
             "ARROW" => Ok(Self::Arrow),
             "CROSS" => Ok(Self::Cross),
             "BOX" => Ok(Self::Box),
-            _ => Err(PyValueError::new_err("invalid GeometryNodesLinearGizmoDrawStyleItems")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodesLinearGizmoDrawStyleItems: '{}'", &*str))),
         }
     }
 }

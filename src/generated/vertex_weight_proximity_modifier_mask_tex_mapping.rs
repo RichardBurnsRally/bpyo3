@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightProximityModifierMaskTexMapp
             "GLOBAL" => Ok(Self::Global),
             "OBJECT" => Ok(Self::Object),
             "UV" => Ok(Self::Uv),
-            _ => Err(PyValueError::new_err("invalid VertexWeightProximityModifierMaskTexMapping")),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightProximityModifierMaskTexMapping: '{}'", &*str))),
         }
     }
 }

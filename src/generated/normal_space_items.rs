@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NormalSpaceItems {
         match &*str {
             "OBJECT" => Ok(Self::Object),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err("invalid NormalSpaceItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NormalSpaceItems: '{}'", &*str))),
         }
     }
 }

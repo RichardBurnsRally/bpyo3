@@ -22,6 +22,11 @@ impl Clone for TextureNodeCurveRGBPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeCurveRGBPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeCurveRGB<'py> {
+        TextureNodeCurveRGB(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeCurveRGB<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeCurveRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -62,6 +67,9 @@ impl<'py> TextureNodeCurveRGB<'py> {
   }
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

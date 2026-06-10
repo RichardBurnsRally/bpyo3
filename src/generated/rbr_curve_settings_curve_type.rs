@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRCurveSettingsCurveType {
         match &*str {
             "NONE" => Ok(Self::None),
             "FENCE" => Ok(Self::Fence),
-            _ => Err(PyValueError::new_err("invalid RBRCurveSettingsCurveType")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRCurveSettingsCurveType: '{}'", &*str))),
         }
     }
 }

@@ -60,7 +60,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetRotationModeItems {
             "SWING_TWIST_X" => Ok(Self::SwingTwistX),
             "SWING_TWIST_Y" => Ok(Self::SwingTwistY),
             "SWING_TWIST_Z" => Ok(Self::SwingTwistZ),
-            _ => Err(PyValueError::new_err("invalid DriverTargetRotationModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid DriverTargetRotationModeItems: '{}'", &*str))),
         }
     }
 }

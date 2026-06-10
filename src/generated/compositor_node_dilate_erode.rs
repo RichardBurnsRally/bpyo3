@@ -22,6 +22,11 @@ impl Clone for CompositorNodeDilateErodePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeDilateErodePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeDilateErode<'py> {
+        CompositorNodeDilateErode(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeDilateErode<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeDilateErode";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

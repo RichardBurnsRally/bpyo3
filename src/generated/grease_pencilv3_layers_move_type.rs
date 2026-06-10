@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilv3LayersMoveType {
         match &*str {
             "DOWN" => Ok(Self::Down),
             "UP" => Ok(Self::Up),
-            _ => Err(PyValueError::new_err("invalid GreasePencilv3LayersMoveType")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilv3LayersMoveType: '{}'", &*str))),
         }
     }
 }

@@ -95,6 +95,11 @@ impl Clone for NodeTreePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeTreePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTree<'py> {
+        NodeTree(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTree<'py> {
     const PYTHON_TYPE: &'static str = "NodeTree";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -161,6 +166,9 @@ pub trait IsNodeTree<'py>: IsID<'py> {
     }
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_links(&self) -> PyResult<NodeLinks<'py>> {
@@ -180,6 +188,9 @@ pub trait IsNodeTree<'py>: IsID<'py> {
     }
     fn get_interface(&self) -> PyResult<NodeTreeInterface<'py>> {
         let x = self.bound().getattr("interface")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.interface: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_bl_idname(&self) -> PyResult<String> {
@@ -272,23 +283,38 @@ pub enum SomeNodeTree<'py> {
 }
 impl<'py> IsID<'py> for SomeNodeTree<'py> {}
 impl<'py> IsNodeTree<'py> for SomeNodeTree<'py> {}
+impl<'py> SomeNodeTree<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("CompositorNodeTree", |b| Self::CompositorNodeTree(CompositorNodeTree::unchecked_from_bound(b))),
+            ("GeometryNodeTree", |b| Self::GeometryNodeTree(GeometryNodeTree::unchecked_from_bound(b))),
+            ("ShaderNodeTree", |b| Self::ShaderNodeTree(ShaderNodeTree::unchecked_from_bound(b))),
+            ("TextureNodeTree", |b| Self::TextureNodeTree(TextureNodeTree::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeNodeTree: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeNodeTree<'py> {
     const PYTHON_TYPE: &'static str = "NodeTree";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == CompositorNodeTree::PYTHON_TYPE {
-            return Self::CompositorNodeTree(CompositorNodeTree::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeTree::PYTHON_TYPE {
-            return Self::GeometryNodeTree(GeometryNodeTree::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTree::PYTHON_TYPE {
-            return Self::ShaderNodeTree(ShaderNodeTree::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTree::PYTHON_TYPE {
-            return Self::TextureNodeTree(TextureNodeTree::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -315,13 +341,6 @@ impl<'py> IntoPyObject<'py> for SomeNodeTree<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeNodeTree<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "CompositorNodeTree" => Ok(Self::CompositorNodeTree(ob.extract()?)),
-            "GeometryNodeTree" => Ok(Self::GeometryNodeTree(ob.extract()?)),
-            "ShaderNodeTree" => Ok(Self::ShaderNodeTree(ob.extract()?)),
-            "TextureNodeTree" => Ok(Self::TextureNodeTree(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid NodeTree")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

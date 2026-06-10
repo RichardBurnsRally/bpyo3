@@ -22,6 +22,11 @@ impl Clone for NodeReroutePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeReroutePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeReroute<'py> {
+        NodeReroute(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeReroute<'py> {
     const PYTHON_TYPE: &'static str = "NodeReroute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

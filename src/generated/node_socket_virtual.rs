@@ -22,6 +22,11 @@ impl Clone for NodeSocketVirtualPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketVirtualPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketVirtual<'py> {
+        NodeSocketVirtual(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketVirtual<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketVirtual";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

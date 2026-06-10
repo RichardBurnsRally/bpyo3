@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesMaterialSettingsVolumeInterpolatio
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "CUBIC" => Ok(Self::Cubic),
-            _ => Err(PyValueError::new_err("invalid CyclesMaterialSettingsVolumeInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesMaterialSettingsVolumeInterpolation: '{}'", &*str))),
         }
     }
 }

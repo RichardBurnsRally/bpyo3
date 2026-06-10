@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FileAssetSelectParamsAssetLibraryReferen
             "LOCAL" => Ok(Self::Local),
             "ESSENTIALS" => Ok(Self::Essentials),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid FileAssetSelectParamsAssetLibraryReference")),
+            _ => Err(PyValueError::new_err(format!("invalid FileAssetSelectParamsAssetLibraryReference: '{}'", &*str))),
         }
     }
 }

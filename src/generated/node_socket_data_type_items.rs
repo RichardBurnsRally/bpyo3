@@ -81,7 +81,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketDataTypeItems {
             "MATERIAL" => Ok(Self::Material),
             "BUNDLE" => Ok(Self::Bundle),
             "CLOSURE" => Ok(Self::Closure),
-            _ => Err(PyValueError::new_err("invalid NodeSocketDataTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeSocketDataTypeItems: '{}'", &*str))),
         }
     }
 }

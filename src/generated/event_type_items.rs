@@ -612,7 +612,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for EventTypeItems {
             "ACTIONZONE_REGION" => Ok(Self::ActionzoneRegion),
             "ACTIONZONE_FULLSCREEN" => Ok(Self::ActionzoneFullscreen),
             "XR_ACTION" => Ok(Self::XrAction),
-            _ => Err(PyValueError::new_err("invalid EventTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid EventTypeItems: '{}'", &*str))),
         }
     }
 }

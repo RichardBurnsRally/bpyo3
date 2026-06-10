@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeBooleanMathItems {
             "XOR" => Ok(Self::Xor),
             "IMPLY" => Ok(Self::Imply),
             "NIMPLY" => Ok(Self::Nimply),
-            _ => Err(PyValueError::new_err("invalid NodeBooleanMathItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeBooleanMathItems: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for TextureNodeTexDistNoisePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeTexDistNoisePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeTexDistNoise<'py> {
+        TextureNodeTexDistNoise(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeTexDistNoise<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeTexDistNoise";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

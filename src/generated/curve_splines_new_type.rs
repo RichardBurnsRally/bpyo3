@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveSplinesNewType {
             "POLY" => Ok(Self::Poly),
             "BEZIER" => Ok(Self::Bezier),
             "NURBS" => Ok(Self::Nurbs),
-            _ => Err(PyValueError::new_err("invalid CurveSplinesNewType")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveSplinesNewType: '{}'", &*str))),
         }
     }
 }

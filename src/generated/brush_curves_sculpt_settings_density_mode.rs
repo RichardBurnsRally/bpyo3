@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushCurvesSculptSettingsDensityMode {
             "AUTO" => Ok(Self::Auto),
             "ADD" => Ok(Self::Add),
             "REMOVE" => Ok(Self::Remove),
-            _ => Err(PyValueError::new_err("invalid BrushCurvesSculptSettingsDensityMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushCurvesSculptSettingsDensityMode: '{}'", &*str))),
         }
     }
 }

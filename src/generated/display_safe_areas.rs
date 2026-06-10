@@ -22,6 +22,11 @@ impl Clone for DisplaySafeAreasPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DisplaySafeAreasPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DisplaySafeAreas<'py> {
+        DisplaySafeAreas(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DisplaySafeAreas<'py> {
     const PYTHON_TYPE: &'static str = "DisplaySafeAreas";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

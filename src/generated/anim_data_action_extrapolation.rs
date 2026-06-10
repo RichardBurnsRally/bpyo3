@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AnimDataActionExtrapolation {
             "NOTHING" => Ok(Self::Nothing),
             "HOLD" => Ok(Self::Hold),
             "HOLD_FORWARD" => Ok(Self::HoldForward),
-            _ => Err(PyValueError::new_err("invalid AnimDataActionExtrapolation")),
+            _ => Err(PyValueError::new_err(format!("invalid AnimDataActionExtrapolation: '{}'", &*str))),
         }
     }
 }

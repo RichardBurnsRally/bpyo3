@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeTreeInterfaceSocketDefaultInput {
             "INSTANCE_TRANSFORM" => Ok(Self::InstanceTransform),
             "HANDLE_LEFT" => Ok(Self::HandleLeft),
             "HANDLE_RIGHT" => Ok(Self::HandleRight),
-            _ => Err(PyValueError::new_err("invalid NodeTreeInterfaceSocketDefaultInput")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeTreeInterfaceSocketDefaultInput: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushPoseDeformType {
             "ROTATE_TWIST" => Ok(Self::RotateTwist),
             "SCALE_TRANSLATE" => Ok(Self::ScaleTranslate),
             "SQUASH_STRETCH" => Ok(Self::SquashStretch),
-            _ => Err(PyValueError::new_err("invalid BrushPoseDeformType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushPoseDeformType: '{}'", &*str))),
         }
     }
 }

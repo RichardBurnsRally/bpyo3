@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingStudioLight {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "DEFAULT" => Ok(Self::Default),
-            _ => Err(PyValueError::new_err("invalid View3DShadingStudioLight")),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingStudioLight: '{}'", &*str))),
         }
     }
 }

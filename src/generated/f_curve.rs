@@ -166,6 +166,11 @@ impl Clone for FCurvePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FCurvePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FCurve<'py> {
+        FCurve(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FCurve<'py> {
     const PYTHON_TYPE: &'static str = "FCurve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -210,6 +215,9 @@ impl<'py> FCurve<'py> {
     }
     pub fn get_driver(&self) -> PyResult<Driver<'py>> {
         let x = self.bound().getattr("driver")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.driver: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_group(&self) -> PyResult<Option<ActionGroup<'py>>> {

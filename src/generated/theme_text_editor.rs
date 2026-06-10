@@ -22,6 +22,11 @@ impl Clone for ThemeTextEditorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeTextEditorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeTextEditor<'py> {
+        ThemeTextEditor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeTextEditor<'py> {
     const PYTHON_TYPE: &'static str = "ThemeTextEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> ThemeTextEditor<'py> {
   }
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_line_numbers(&self) -> PyResult<[f32; 3]> {

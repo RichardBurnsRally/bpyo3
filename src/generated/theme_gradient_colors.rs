@@ -22,6 +22,11 @@ impl Clone for ThemeGradientColorsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeGradientColorsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeGradientColors<'py> {
+        ThemeGradientColors(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeGradientColors<'py> {
     const PYTHON_TYPE: &'static str = "ThemeGradientColors";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

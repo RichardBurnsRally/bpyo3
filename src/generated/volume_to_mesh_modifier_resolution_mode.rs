@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeToMeshModifierResolutionMode {
             "GRID" => Ok(Self::Grid),
             "VOXEL_AMOUNT" => Ok(Self::VoxelAmount),
             "VOXEL_SIZE" => Ok(Self::VoxelSize),
-            _ => Err(PyValueError::new_err("invalid VolumeToMeshModifierResolutionMode")),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeToMeshModifierResolutionMode: '{}'", &*str))),
         }
     }
 }

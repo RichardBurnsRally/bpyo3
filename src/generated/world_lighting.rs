@@ -22,6 +22,11 @@ impl Clone for WorldLightingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WorldLightingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> WorldLighting<'py> {
+        WorldLighting(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for WorldLighting<'py> {
     const PYTHON_TYPE: &'static str = "WorldLighting";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for XrEventDataType {
             "VECTOR2D" => Ok(Self::Vector2D),
             "POSE" => Ok(Self::Pose),
             "VIBRATION" => Ok(Self::Vibration),
-            _ => Err(PyValueError::new_err("invalid XrEventDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid XrEventDataType: '{}'", &*str))),
         }
     }
 }

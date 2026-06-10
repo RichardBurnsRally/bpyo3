@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushClothForceFalloffType {
         match &*str {
             "RADIAL" => Ok(Self::Radial),
             "PLANE" => Ok(Self::Plane),
-            _ => Err(PyValueError::new_err("invalid BrushClothForceFalloffType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushClothForceFalloffType: '{}'", &*str))),
         }
     }
 }

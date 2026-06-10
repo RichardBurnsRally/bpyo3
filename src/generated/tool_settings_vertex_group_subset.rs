@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsVertexGroupSubset {
             "ALL" => Ok(Self::All),
             "BONE_DEFORM" => Ok(Self::BoneDeform),
             "OTHER_DEFORM" => Ok(Self::OtherDeform),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsVertexGroupSubset")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsVertexGroupSubset: '{}'", &*str))),
         }
     }
 }

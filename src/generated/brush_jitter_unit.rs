@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushJitterUnit {
         match &*str {
             "VIEW" => Ok(Self::View),
             "BRUSH" => Ok(Self::Brush),
-            _ => Err(PyValueError::new_err("invalid BrushJitterUnit")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushJitterUnit: '{}'", &*str))),
         }
     }
 }

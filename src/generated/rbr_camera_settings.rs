@@ -22,6 +22,11 @@ impl Clone for RBRCameraSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRCameraSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRCameraSettings<'py> {
+        RBRCameraSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRCameraSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRCameraSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

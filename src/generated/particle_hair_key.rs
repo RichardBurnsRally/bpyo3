@@ -119,6 +119,11 @@ impl Clone for ParticleHairKeyPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ParticleHairKeyPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleHairKey<'py> {
+        ParticleHairKey(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleHairKey<'py> {
     const PYTHON_TYPE: &'static str = "ParticleHairKey";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

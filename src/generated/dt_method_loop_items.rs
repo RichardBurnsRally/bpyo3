@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DtMethodLoopItems {
             "NEAREST_POLY" => Ok(Self::NearestPoly),
             "POLYINTERP_NEAREST" => Ok(Self::PolyinterpNearest),
             "POLYINTERP_LNORPROJ" => Ok(Self::PolyinterpLnorproj),
-            _ => Err(PyValueError::new_err("invalid DtMethodLoopItems")),
+            _ => Err(PyValueError::new_err(format!("invalid DtMethodLoopItems: '{}'", &*str))),
         }
     }
 }

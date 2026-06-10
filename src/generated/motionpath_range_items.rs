@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MotionpathRangeItems {
             "KEYS_SELECTED" => Ok(Self::KeysSelected),
             "SCENE" => Ok(Self::Scene),
             "MANUAL" => Ok(Self::Manual),
-            _ => Err(PyValueError::new_err("invalid MotionpathRangeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid MotionpathRangeItems: '{}'", &*str))),
         }
     }
 }

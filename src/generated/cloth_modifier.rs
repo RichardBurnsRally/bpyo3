@@ -22,6 +22,11 @@ impl Clone for ClothModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ClothModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ClothModifier<'py> {
+        ClothModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ClothModifier<'py> {
     const PYTHON_TYPE: &'static str = "ClothModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,18 +65,30 @@ impl<'py> ClothModifier<'py> {
   }
     pub fn get_settings(&self) -> PyResult<ClothSettings<'py>> {
         let x = self.bound().getattr("settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_collision_settings(&self) -> PyResult<ClothCollisionSettings<'py>> {
         let x = self.bound().getattr("collision_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.collision_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_solver_result(&self) -> PyResult<ClothSolverResult<'py>> {
         let x = self.bound().getattr("solver_result")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.solver_result: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.point_cache: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_hair_grid_min(&self) -> PyResult<[f32; 3]> {

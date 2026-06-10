@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UnifiedPaintSettingsUseLockedSize {
         match &*str {
             "VIEW" => Ok(Self::View),
             "SCENE" => Ok(Self::Scene),
-            _ => Err(PyValueError::new_err("invalid UnifiedPaintSettingsUseLockedSize")),
+            _ => Err(PyValueError::new_err(format!("invalid UnifiedPaintSettingsUseLockedSize: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesPreferencesMetalrt {
             "OFF" => Ok(Self::Off),
             "ON" => Ok(Self::On),
             "AUTO" => Ok(Self::Auto),
-            _ => Err(PyValueError::new_err("invalid CyclesPreferencesMetalrt")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesPreferencesMetalrt: '{}'", &*str))),
         }
     }
 }

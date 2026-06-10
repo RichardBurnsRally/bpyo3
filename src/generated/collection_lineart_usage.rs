@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CollectionLineartUsage {
             "INTERSECTION_ONLY" => Ok(Self::IntersectionOnly),
             "NO_INTERSECTION" => Ok(Self::NoIntersection),
             "FORCE_INTERSECTION" => Ok(Self::ForceIntersection),
-            _ => Err(PyValueError::new_err("invalid CollectionLineartUsage")),
+            _ => Err(PyValueError::new_err(format!("invalid CollectionLineartUsage: '{}'", &*str))),
         }
     }
 }

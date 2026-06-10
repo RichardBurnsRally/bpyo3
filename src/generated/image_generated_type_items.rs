@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageGeneratedTypeItems {
             "BLANK" => Ok(Self::Blank),
             "UV_GRID" => Ok(Self::UvGrid),
             "COLOR_GRID" => Ok(Self::ColorGrid),
-            _ => Err(PyValueError::new_err("invalid ImageGeneratedTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageGeneratedTypeItems: '{}'", &*str))),
         }
     }
 }

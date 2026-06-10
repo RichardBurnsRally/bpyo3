@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurvePaintSettingsSurfacePlane {
             "NORMAL_VIEW" => Ok(Self::NormalView),
             "NORMAL_SURFACE" => Ok(Self::NormalSurface),
             "VIEW" => Ok(Self::View),
-            _ => Err(PyValueError::new_err("invalid CurvePaintSettingsSurfacePlane")),
+            _ => Err(PyValueError::new_err(format!("invalid CurvePaintSettingsSurfacePlane: '{}'", &*str))),
         }
     }
 }

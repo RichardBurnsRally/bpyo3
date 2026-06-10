@@ -57,7 +57,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DistortedNoiseTextureNoiseBasis {
             "VORONOI_F2_F1" => Ok(Self::VoronoiF2F1),
             "VORONOI_CRACKLE" => Ok(Self::VoronoiCrackle),
             "CELL_NOISE" => Ok(Self::CellNoise),
-            _ => Err(PyValueError::new_err("invalid DistortedNoiseTextureNoiseBasis")),
+            _ => Err(PyValueError::new_err(format!("invalid DistortedNoiseTextureNoiseBasis: '{}'", &*str))),
         }
     }
 }

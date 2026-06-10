@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BooleanModifierSolver {
             "FLOAT" => Ok(Self::Float),
             "EXACT" => Ok(Self::Exact),
             "MANIFOLD" => Ok(Self::Manifold),
-            _ => Err(PyValueError::new_err("invalid BooleanModifierSolver")),
+            _ => Err(PyValueError::new_err(format!("invalid BooleanModifierSolver: '{}'", &*str))),
         }
     }
 }

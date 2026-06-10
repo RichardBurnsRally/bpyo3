@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskSplineOffsetMode {
         match &*str {
             "EVEN" => Ok(Self::Even),
             "SMOOTH" => Ok(Self::Smooth),
-            _ => Err(PyValueError::new_err("invalid MaskSplineOffsetMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MaskSplineOffsetMode: '{}'", &*str))),
         }
     }
 }

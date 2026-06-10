@@ -22,6 +22,11 @@ impl Clone for ClothSolverResultPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ClothSolverResultPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ClothSolverResult<'py> {
+        ClothSolverResult(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ClothSolverResult<'py> {
     const PYTHON_TYPE: &'static str = "ClothSolverResult";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

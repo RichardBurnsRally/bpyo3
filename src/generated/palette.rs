@@ -53,6 +53,11 @@ impl Clone for PalettePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PalettePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Palette<'py> {
+        Palette(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Palette<'py> {
     const PYTHON_TYPE: &'static str = "Palette";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

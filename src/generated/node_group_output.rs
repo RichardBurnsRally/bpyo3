@@ -22,6 +22,11 @@ impl Clone for NodeGroupOutputPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeGroupOutputPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeGroupOutput<'py> {
+        NodeGroupOutput(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeGroupOutput<'py> {
     const PYTHON_TYPE: &'static str = "NodeGroupOutput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

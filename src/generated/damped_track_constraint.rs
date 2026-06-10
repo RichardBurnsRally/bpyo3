@@ -22,6 +22,11 @@ impl Clone for DampedTrackConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DampedTrackConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DampedTrackConstraint<'py> {
+        DampedTrackConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DampedTrackConstraint<'py> {
     const PYTHON_TYPE: &'static str = "DampedTrackConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

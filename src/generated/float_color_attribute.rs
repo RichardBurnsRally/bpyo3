@@ -22,6 +22,11 @@ impl Clone for FloatColorAttributePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FloatColorAttributePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FloatColorAttribute<'py> {
+        FloatColorAttribute(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FloatColorAttribute<'py> {
     const PYTHON_TYPE: &'static str = "FloatColorAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

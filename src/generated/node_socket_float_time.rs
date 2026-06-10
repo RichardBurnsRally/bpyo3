@@ -22,6 +22,11 @@ impl Clone for NodeSocketFloatTimePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketFloatTimePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketFloatTime<'py> {
+        NodeSocketFloatTime(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketFloatTime<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatTime";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

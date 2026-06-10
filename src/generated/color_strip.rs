@@ -22,6 +22,11 @@ impl Clone for ColorStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ColorStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ColorStrip<'py> {
+        ColorStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ColorStrip<'py> {
     const PYTHON_TYPE: &'static str = "ColorStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

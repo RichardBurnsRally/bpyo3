@@ -22,6 +22,11 @@ impl Clone for MusgraveTexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MusgraveTexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MusgraveTexture<'py> {
+        MusgraveTexture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MusgraveTexture<'py> {
     const PYTHON_TYPE: &'static str = "MusgraveTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -64,6 +64,11 @@ impl Clone for RepeatItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RepeatItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RepeatItem<'py> {
+        RepeatItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RepeatItem<'py> {
     const PYTHON_TYPE: &'static str = "RepeatItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

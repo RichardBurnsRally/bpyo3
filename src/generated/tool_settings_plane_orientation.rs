@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsPlaneOrientation {
         match &*str {
             "SURFACE" => Ok(Self::Surface),
             "DEFAULT" => Ok(Self::Default),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsPlaneOrientation")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsPlaneOrientation: '{}'", &*str))),
         }
     }
 }

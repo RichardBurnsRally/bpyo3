@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for EventTypeMaskItems {
             "MOUSE" => Ok(Self::Mouse),
             "NDOF" => Ok(Self::Ndof),
             "ACTIONZONE" => Ok(Self::Actionzone),
-            _ => Err(PyValueError::new_err("invalid EventTypeMaskItems")),
+            _ => Err(PyValueError::new_err(format!("invalid EventTypeMaskItems: '{}'", &*str))),
         }
     }
 }

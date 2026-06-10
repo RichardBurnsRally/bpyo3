@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsGpencilStrokeSnapMode {
             "NONE" => Ok(Self::None),
             "ENDS" => Ok(Self::Ends),
             "FIRST" => Ok(Self::First),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsGpencilStrokeSnapMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsGpencilStrokeSnapMode: '{}'", &*str))),
         }
     }
 }

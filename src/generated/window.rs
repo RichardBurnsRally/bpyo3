@@ -91,6 +91,11 @@ impl Clone for WindowPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WindowPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Window<'py> {
+        Window(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Window<'py> {
     const PYTHON_TYPE: &'static str = "Window";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -128,10 +133,16 @@ impl<'py> Window<'py> {
   }
     pub fn get_parent(&self) -> PyResult<Window<'py>> {
         let x = self.bound().getattr("parent")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_scene(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.scene: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_scene(&self, v: &Scene<'py>) -> PyResult<()> {
@@ -139,6 +150,9 @@ impl<'py> Window<'py> {
     }
     pub fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
         let x = self.bound().getattr("workspace")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.workspace: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_workspace(&self, v: &WorkSpace<'py>) -> PyResult<()> {
@@ -146,6 +160,9 @@ impl<'py> Window<'py> {
     }
     pub fn get_screen(&self) -> PyResult<Screen<'py>> {
         let x = self.bound().getattr("screen")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.screen: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_screen(&self, v: &Screen<'py>) -> PyResult<()> {
@@ -153,6 +170,9 @@ impl<'py> Window<'py> {
     }
     pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view_layer: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_view_layer(&self, v: &ViewLayer<'py>) -> PyResult<()> {
@@ -176,6 +196,9 @@ impl<'py> Window<'py> {
     }
     pub fn get_stereo_3d_display(&self) -> PyResult<Stereo3dDisplay<'py>> {
         let x = self.bound().getattr("stereo_3d_display")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.stereo_3d_display: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_support_hdr_color(&self) -> PyResult<bool> {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsDisplayInterpolation 
             "LINEAR" => Ok(Self::Linear),
             "CUBIC" => Ok(Self::Cubic),
             "CLOSEST" => Ok(Self::Closest),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsDisplayInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsDisplayInterpolation: '{}'", &*str))),
         }
     }
 }

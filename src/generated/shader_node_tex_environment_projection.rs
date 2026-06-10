@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexEnvironmentProjection {
         match &*str {
             "EQUIRECTANGULAR" => Ok(Self::Equirectangular),
             "MIRROR_BALL" => Ok(Self::MirrorBall),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexEnvironmentProjection")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexEnvironmentProjection: '{}'", &*str))),
         }
     }
 }

@@ -73,6 +73,11 @@ impl Clone for CyclesDeviceSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CyclesDeviceSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CyclesDeviceSettings<'py> {
+        CyclesDeviceSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesDeviceSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesDeviceSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

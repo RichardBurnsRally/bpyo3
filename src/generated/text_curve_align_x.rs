@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextCurveAlignX {
             "RIGHT" => Ok(Self::Right),
             "JUSTIFY" => Ok(Self::Justify),
             "FLUSH" => Ok(Self::Flush),
-            _ => Err(PyValueError::new_err("invalid TextCurveAlignX")),
+            _ => Err(PyValueError::new_err(format!("invalid TextCurveAlignX: '{}'", &*str))),
         }
     }
 }

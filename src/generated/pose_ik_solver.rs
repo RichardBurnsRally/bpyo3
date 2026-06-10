@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PoseIkSolver {
         match &*str {
             "LEGACY" => Ok(Self::Legacy),
             "ITASC" => Ok(Self::Itasc),
-            _ => Err(PyValueError::new_err("invalid PoseIkSolver")),
+            _ => Err(PyValueError::new_err(format!("invalid PoseIkSolver: '{}'", &*str))),
         }
     }
 }

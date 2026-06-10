@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsFillExtendMode {
         match &*str {
             "EXTEND" => Ok(Self::Extend),
             "RADIUS" => Ok(Self::Radius),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilSettingsFillExtendMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsFillExtendMode: '{}'", &*str))),
         }
     }
 }

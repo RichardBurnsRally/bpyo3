@@ -22,6 +22,11 @@ impl Clone for SceneObjectsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SceneObjectsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SceneObjects<'py> {
+        SceneObjects(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SceneObjects<'py> {
     const PYTHON_TYPE: &'static str = "SceneObjects";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

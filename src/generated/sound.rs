@@ -94,6 +94,11 @@ impl Clone for SoundPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SoundPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Sound<'py> {
+        Sound(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Sound<'py> {
     const PYTHON_TYPE: &'static str = "Sound";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -139,6 +144,9 @@ impl<'py> Sound<'py> {
     }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_memory_cache(&self) -> PyResult<bool> {

@@ -22,6 +22,11 @@ impl Clone for BoneColorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoneColorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoneColor<'py> {
+        BoneColor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoneColor<'py> {
     const PYTHON_TYPE: &'static str = "BoneColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -70,6 +75,9 @@ impl<'py> BoneColor<'py> {
     }
     pub fn get_custom(&self) -> PyResult<ThemeBoneColorSet<'py>> {
         let x = self.bound().getattr("custom")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.custom: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

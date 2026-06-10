@@ -63,6 +63,11 @@ impl Clone for MaterialSlotPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaterialSlotPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MaterialSlot<'py> {
+        MaterialSlot(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MaterialSlot<'py> {
     const PYTHON_TYPE: &'static str = "MaterialSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

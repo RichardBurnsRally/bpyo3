@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MotionpathDisplayTypeItems {
         match &*str {
             "CURRENT_FRAME" => Ok(Self::CurrentFrame),
             "RANGE" => Ok(Self::Range),
-            _ => Err(PyValueError::new_err("invalid MotionpathDisplayTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid MotionpathDisplayTypeItems: '{}'", &*str))),
         }
     }
 }

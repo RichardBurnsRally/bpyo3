@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexImageProjection {
             "BOX" => Ok(Self::Box),
             "SPHERE" => Ok(Self::Sphere),
             "TUBE" => Ok(Self::Tube),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexImageProjection")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexImageProjection: '{}'", &*str))),
         }
     }
 }

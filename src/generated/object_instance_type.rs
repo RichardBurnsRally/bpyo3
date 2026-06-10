@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectInstanceType {
             "VERTS" => Ok(Self::Verts),
             "FACES" => Ok(Self::Faces),
             "COLLECTION" => Ok(Self::Collection),
-            _ => Err(PyValueError::new_err("invalid ObjectInstanceType")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectInstanceType: '{}'", &*str))),
         }
     }
 }

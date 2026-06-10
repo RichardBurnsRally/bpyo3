@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsOpenvdbCacheCompressT
         match &*str {
             "ZIP" => Ok(Self::Zip),
             "NONE" => Ok(Self::None),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsOpenvdbCacheCompressType")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsOpenvdbCacheCompressType: '{}'", &*str))),
         }
     }
 }

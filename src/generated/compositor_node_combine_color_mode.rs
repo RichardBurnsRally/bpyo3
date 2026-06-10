@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCombineColorMode {
             "HSL" => Ok(Self::Hsl),
             "YCC" => Ok(Self::Ycc),
             "YUV" => Ok(Self::Yuv),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeCombineColorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCombineColorMode: '{}'", &*str))),
         }
     }
 }

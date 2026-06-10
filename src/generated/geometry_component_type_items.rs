@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryComponentTypeItems {
             "CURVE" => Ok(Self::Curve),
             "INSTANCES" => Ok(Self::Instances),
             "GREASEPENCIL" => Ok(Self::Greasepencil),
-            _ => Err(PyValueError::new_err("invalid GeometryComponentTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryComponentTypeItems: '{}'", &*str))),
         }
     }
 }

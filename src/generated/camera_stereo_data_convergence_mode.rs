@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraStereoDataConvergenceMode {
             "OFFAXIS" => Ok(Self::Offaxis),
             "PARALLEL" => Ok(Self::Parallel),
             "TOE" => Ok(Self::Toe),
-            _ => Err(PyValueError::new_err("invalid CameraStereoDataConvergenceMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CameraStereoDataConvergenceMode: '{}'", &*str))),
         }
     }
 }

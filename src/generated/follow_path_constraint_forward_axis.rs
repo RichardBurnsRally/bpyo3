@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FollowPathConstraintForwardAxis {
             "TRACK_NEGATIVE_X" => Ok(Self::TrackNegativeX),
             "TRACK_NEGATIVE_Y" => Ok(Self::TrackNegativeY),
             "TRACK_NEGATIVE_Z" => Ok(Self::TrackNegativeZ),
-            _ => Err(PyValueError::new_err("invalid FollowPathConstraintForwardAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid FollowPathConstraintForwardAxis: '{}'", &*str))),
         }
     }
 }

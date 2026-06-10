@@ -84,7 +84,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceTypeItems {
             "FILE_BROWSER" => Ok(Self::FileBrowser),
             "SPREADSHEET" => Ok(Self::Spreadsheet),
             "PREFERENCES" => Ok(Self::Preferences),
-            _ => Err(PyValueError::new_err("invalid SpaceTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceTypeItems: '{}'", &*str))),
         }
     }
 }

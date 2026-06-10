@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerRoughType {
         match &*str {
             "ROUGH" => Ok(Self::Rough),
             "VERYROUGH" => Ok(Self::Veryrough),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerRoughType")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerRoughType: '{}'", &*str))),
         }
     }
 }

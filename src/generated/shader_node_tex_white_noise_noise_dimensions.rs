@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexWhiteNoiseNoiseDimensions {
             "2D" => Ok(Self::N2D),
             "3D" => Ok(Self::N3D),
             "4D" => Ok(Self::N4D),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexWhiteNoiseNoiseDimensions")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexWhiteNoiseNoiseDimensions: '{}'", &*str))),
         }
     }
 }

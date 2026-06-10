@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilTimeModifierSegmentSegmentMo
             "NORMAL" => Ok(Self::Normal),
             "REVERSE" => Ok(Self::Reverse),
             "PINGPONG" => Ok(Self::Pingpong),
-            _ => Err(PyValueError::new_err("invalid GreasePencilTimeModifierSegmentSegmentMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTimeModifierSegmentSegmentMode: '{}'", &*str))),
         }
     }
 }

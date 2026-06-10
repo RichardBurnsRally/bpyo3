@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVectorTransformConvertFrom {
             "WORLD" => Ok(Self::World),
             "OBJECT" => Ok(Self::Object),
             "CAMERA" => Ok(Self::Camera),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeVectorTransformConvertFrom")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVectorTransformConvertFrom: '{}'", &*str))),
         }
     }
 }

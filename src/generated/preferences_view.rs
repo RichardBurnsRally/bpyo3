@@ -22,6 +22,11 @@ impl Clone for PreferencesViewPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PreferencesViewPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PreferencesView<'py> {
+        PreferencesView(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesView<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesView";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -178,6 +183,9 @@ impl<'py> PreferencesView<'py> {
     }
     pub fn get_weight_color_range(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("weight_color_range")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.weight_color_range: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_show_navigate_ui(&self) -> PyResult<bool> {

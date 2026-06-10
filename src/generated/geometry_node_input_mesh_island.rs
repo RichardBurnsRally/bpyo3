@@ -22,6 +22,11 @@ impl Clone for GeometryNodeInputMeshIslandPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeInputMeshIslandPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputMeshIsland<'py> {
+        GeometryNodeInputMeshIsland(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputMeshIsland<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshIsland";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WindowManagerExtensionType {
             "ALL" => Ok(Self::All),
             "ADDON" => Ok(Self::Addon),
             "THEME" => Ok(Self::Theme),
-            _ => Err(PyValueError::new_err("invalid WindowManagerExtensionType")),
+            _ => Err(PyValueError::new_err(format!("invalid WindowManagerExtensionType: '{}'", &*str))),
         }
     }
 }

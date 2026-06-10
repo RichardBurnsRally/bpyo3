@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpacePropertiesOutlinerSync {
             "ALWAYS" => Ok(Self::Always),
             "NEVER" => Ok(Self::Never),
             "AUTO" => Ok(Self::Auto),
-            _ => Err(PyValueError::new_err("invalid SpacePropertiesOutlinerSync")),
+            _ => Err(PyValueError::new_err(format!("invalid SpacePropertiesOutlinerSync: '{}'", &*str))),
         }
     }
 }

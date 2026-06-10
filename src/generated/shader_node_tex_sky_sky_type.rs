@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexSkySkyType {
             "MULTIPLE_SCATTERING" => Ok(Self::MultipleScattering),
             "PREETHAM" => Ok(Self::Preetham),
             "HOSEK_WILKIE" => Ok(Self::HosekWilkie),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexSkySkyType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexSkySkyType: '{}'", &*str))),
         }
     }
 }

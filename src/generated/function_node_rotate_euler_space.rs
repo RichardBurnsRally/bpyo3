@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeRotateEulerSpace {
         match &*str {
             "OBJECT" => Ok(Self::Object),
             "LOCAL" => Ok(Self::Local),
-            _ => Err(PyValueError::new_err("invalid FunctionNodeRotateEulerSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeRotateEulerSpace: '{}'", &*str))),
         }
     }
 }

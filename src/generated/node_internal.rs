@@ -22,6 +22,11 @@ impl Clone for NodeInternalPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeInternalPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeInternal<'py> {
+        NodeInternal(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeInternal<'py> {
     const PYTHON_TYPE: &'static str = "NodeInternal";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -636,1565 +641,552 @@ pub enum SomeNodeInternal<'py> {
 }
 impl<'py> IsNode<'py> for SomeNodeInternal<'py> {}
 impl<'py> IsNodeInternal<'py> for SomeNodeInternal<'py> {}
+impl<'py> SomeNodeInternal<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("CompositorNodeAlphaOver", |b| Self::CompositorNodeAlphaOver(CompositorNodeAlphaOver::unchecked_from_bound(b))),
+            ("CompositorNodeAntiAliasing", |b| Self::CompositorNodeAntiAliasing(CompositorNodeAntiAliasing::unchecked_from_bound(b))),
+            ("CompositorNodeBilateralblur", |b| Self::CompositorNodeBilateralblur(CompositorNodeBilateralblur::unchecked_from_bound(b))),
+            ("CompositorNodeBlur", |b| Self::CompositorNodeBlur(CompositorNodeBlur::unchecked_from_bound(b))),
+            ("CompositorNodeBokehBlur", |b| Self::CompositorNodeBokehBlur(CompositorNodeBokehBlur::unchecked_from_bound(b))),
+            ("CompositorNodeBokehImage", |b| Self::CompositorNodeBokehImage(CompositorNodeBokehImage::unchecked_from_bound(b))),
+            ("CompositorNodeBoxMask", |b| Self::CompositorNodeBoxMask(CompositorNodeBoxMask::unchecked_from_bound(b))),
+            ("CompositorNodeBrightContrast", |b| Self::CompositorNodeBrightContrast(CompositorNodeBrightContrast::unchecked_from_bound(b))),
+            ("CompositorNodeChannelMatte", |b| Self::CompositorNodeChannelMatte(CompositorNodeChannelMatte::unchecked_from_bound(b))),
+            ("CompositorNodeChromaMatte", |b| Self::CompositorNodeChromaMatte(CompositorNodeChromaMatte::unchecked_from_bound(b))),
+            ("CompositorNodeColorBalance", |b| Self::CompositorNodeColorBalance(CompositorNodeColorBalance::unchecked_from_bound(b))),
+            ("CompositorNodeColorCorrection", |b| Self::CompositorNodeColorCorrection(CompositorNodeColorCorrection::unchecked_from_bound(b))),
+            ("CompositorNodeColorMatte", |b| Self::CompositorNodeColorMatte(CompositorNodeColorMatte::unchecked_from_bound(b))),
+            ("CompositorNodeColorSpill", |b| Self::CompositorNodeColorSpill(CompositorNodeColorSpill::unchecked_from_bound(b))),
+            ("CompositorNodeCombineColor", |b| Self::CompositorNodeCombineColor(CompositorNodeCombineColor::unchecked_from_bound(b))),
+            ("CompositorNodeConvertColorSpace", |b| Self::CompositorNodeConvertColorSpace(CompositorNodeConvertColorSpace::unchecked_from_bound(b))),
+            ("CompositorNodeConvertToDisplay", |b| Self::CompositorNodeConvertToDisplay(CompositorNodeConvertToDisplay::unchecked_from_bound(b))),
+            ("CompositorNodeConvolve", |b| Self::CompositorNodeConvolve(CompositorNodeConvolve::unchecked_from_bound(b))),
+            ("CompositorNodeCornerPin", |b| Self::CompositorNodeCornerPin(CompositorNodeCornerPin::unchecked_from_bound(b))),
+            ("CompositorNodeCrop", |b| Self::CompositorNodeCrop(CompositorNodeCrop::unchecked_from_bound(b))),
+            ("CompositorNodeCryptomatte", |b| Self::CompositorNodeCryptomatte(CompositorNodeCryptomatte::unchecked_from_bound(b))),
+            ("CompositorNodeCryptomatteV2", |b| Self::CompositorNodeCryptomatteV2(CompositorNodeCryptomatteV2::unchecked_from_bound(b))),
+            ("CompositorNodeCurveRGB", |b| Self::CompositorNodeCurveRGB(CompositorNodeCurveRGB::unchecked_from_bound(b))),
+            ("CompositorNodeCustomGroup", |b| Self::CompositorNodeCustomGroup(CompositorNodeCustomGroup::unchecked_from_bound(b))),
+            ("CompositorNodeDBlur", |b| Self::CompositorNodeDBlur(CompositorNodeDBlur::unchecked_from_bound(b))),
+            ("CompositorNodeDefocus", |b| Self::CompositorNodeDefocus(CompositorNodeDefocus::unchecked_from_bound(b))),
+            ("CompositorNodeDenoise", |b| Self::CompositorNodeDenoise(CompositorNodeDenoise::unchecked_from_bound(b))),
+            ("CompositorNodeDespeckle", |b| Self::CompositorNodeDespeckle(CompositorNodeDespeckle::unchecked_from_bound(b))),
+            ("CompositorNodeDiffMatte", |b| Self::CompositorNodeDiffMatte(CompositorNodeDiffMatte::unchecked_from_bound(b))),
+            ("CompositorNodeDilateErode", |b| Self::CompositorNodeDilateErode(CompositorNodeDilateErode::unchecked_from_bound(b))),
+            ("CompositorNodeDisplace", |b| Self::CompositorNodeDisplace(CompositorNodeDisplace::unchecked_from_bound(b))),
+            ("CompositorNodeDistanceMatte", |b| Self::CompositorNodeDistanceMatte(CompositorNodeDistanceMatte::unchecked_from_bound(b))),
+            ("CompositorNodeDoubleEdgeMask", |b| Self::CompositorNodeDoubleEdgeMask(CompositorNodeDoubleEdgeMask::unchecked_from_bound(b))),
+            ("CompositorNodeEllipseMask", |b| Self::CompositorNodeEllipseMask(CompositorNodeEllipseMask::unchecked_from_bound(b))),
+            ("CompositorNodeExposure", |b| Self::CompositorNodeExposure(CompositorNodeExposure::unchecked_from_bound(b))),
+            ("CompositorNodeFilter", |b| Self::CompositorNodeFilter(CompositorNodeFilter::unchecked_from_bound(b))),
+            ("CompositorNodeFlip", |b| Self::CompositorNodeFlip(CompositorNodeFlip::unchecked_from_bound(b))),
+            ("CompositorNodeGamma", |b| Self::CompositorNodeGamma(CompositorNodeGamma::unchecked_from_bound(b))),
+            ("CompositorNodeGlare", |b| Self::CompositorNodeGlare(CompositorNodeGlare::unchecked_from_bound(b))),
+            ("CompositorNodeGroup", |b| Self::CompositorNodeGroup(CompositorNodeGroup::unchecked_from_bound(b))),
+            ("CompositorNodeHueCorrect", |b| Self::CompositorNodeHueCorrect(CompositorNodeHueCorrect::unchecked_from_bound(b))),
+            ("CompositorNodeHueSat", |b| Self::CompositorNodeHueSat(CompositorNodeHueSat::unchecked_from_bound(b))),
+            ("CompositorNodeIDMask", |b| Self::CompositorNodeIDMask(CompositorNodeIDMask::unchecked_from_bound(b))),
+            ("CompositorNodeImage", |b| Self::CompositorNodeImage(CompositorNodeImage::unchecked_from_bound(b))),
+            ("CompositorNodeImageCoordinates", |b| Self::CompositorNodeImageCoordinates(CompositorNodeImageCoordinates::unchecked_from_bound(b))),
+            ("CompositorNodeImageInfo", |b| Self::CompositorNodeImageInfo(CompositorNodeImageInfo::unchecked_from_bound(b))),
+            ("CompositorNodeInpaint", |b| Self::CompositorNodeInpaint(CompositorNodeInpaint::unchecked_from_bound(b))),
+            ("CompositorNodeInvert", |b| Self::CompositorNodeInvert(CompositorNodeInvert::unchecked_from_bound(b))),
+            ("CompositorNodeKeying", |b| Self::CompositorNodeKeying(CompositorNodeKeying::unchecked_from_bound(b))),
+            ("CompositorNodeKeyingScreen", |b| Self::CompositorNodeKeyingScreen(CompositorNodeKeyingScreen::unchecked_from_bound(b))),
+            ("CompositorNodeKuwahara", |b| Self::CompositorNodeKuwahara(CompositorNodeKuwahara::unchecked_from_bound(b))),
+            ("CompositorNodeLensdist", |b| Self::CompositorNodeLensdist(CompositorNodeLensdist::unchecked_from_bound(b))),
+            ("CompositorNodeLevels", |b| Self::CompositorNodeLevels(CompositorNodeLevels::unchecked_from_bound(b))),
+            ("CompositorNodeLumaMatte", |b| Self::CompositorNodeLumaMatte(CompositorNodeLumaMatte::unchecked_from_bound(b))),
+            ("CompositorNodeMapUV", |b| Self::CompositorNodeMapUV(CompositorNodeMapUV::unchecked_from_bound(b))),
+            ("CompositorNodeMask", |b| Self::CompositorNodeMask(CompositorNodeMask::unchecked_from_bound(b))),
+            ("CompositorNodeMovieClip", |b| Self::CompositorNodeMovieClip(CompositorNodeMovieClip::unchecked_from_bound(b))),
+            ("CompositorNodeMovieDistortion", |b| Self::CompositorNodeMovieDistortion(CompositorNodeMovieDistortion::unchecked_from_bound(b))),
+            ("CompositorNodeNormal", |b| Self::CompositorNodeNormal(CompositorNodeNormal::unchecked_from_bound(b))),
+            ("CompositorNodeNormalize", |b| Self::CompositorNodeNormalize(CompositorNodeNormalize::unchecked_from_bound(b))),
+            ("CompositorNodeOutputFile", |b| Self::CompositorNodeOutputFile(CompositorNodeOutputFile::unchecked_from_bound(b))),
+            ("CompositorNodePixelate", |b| Self::CompositorNodePixelate(CompositorNodePixelate::unchecked_from_bound(b))),
+            ("CompositorNodePlaneTrackDeform", |b| Self::CompositorNodePlaneTrackDeform(CompositorNodePlaneTrackDeform::unchecked_from_bound(b))),
+            ("CompositorNodePosterize", |b| Self::CompositorNodePosterize(CompositorNodePosterize::unchecked_from_bound(b))),
+            ("CompositorNodePremulKey", |b| Self::CompositorNodePremulKey(CompositorNodePremulKey::unchecked_from_bound(b))),
+            ("CompositorNodeRGB", |b| Self::CompositorNodeRGB(CompositorNodeRGB::unchecked_from_bound(b))),
+            ("CompositorNodeRGBToBW", |b| Self::CompositorNodeRGBToBW(CompositorNodeRGBToBW::unchecked_from_bound(b))),
+            ("CompositorNodeRLayers", |b| Self::CompositorNodeRLayers(CompositorNodeRLayers::unchecked_from_bound(b))),
+            ("CompositorNodeRelativeToPixel", |b| Self::CompositorNodeRelativeToPixel(CompositorNodeRelativeToPixel::unchecked_from_bound(b))),
+            ("CompositorNodeRotate", |b| Self::CompositorNodeRotate(CompositorNodeRotate::unchecked_from_bound(b))),
+            ("CompositorNodeScale", |b| Self::CompositorNodeScale(CompositorNodeScale::unchecked_from_bound(b))),
+            ("CompositorNodeSceneTime", |b| Self::CompositorNodeSceneTime(CompositorNodeSceneTime::unchecked_from_bound(b))),
+            ("CompositorNodeSeparateColor", |b| Self::CompositorNodeSeparateColor(CompositorNodeSeparateColor::unchecked_from_bound(b))),
+            ("CompositorNodeSetAlpha", |b| Self::CompositorNodeSetAlpha(CompositorNodeSetAlpha::unchecked_from_bound(b))),
+            ("CompositorNodeSplit", |b| Self::CompositorNodeSplit(CompositorNodeSplit::unchecked_from_bound(b))),
+            ("CompositorNodeStabilize", |b| Self::CompositorNodeStabilize(CompositorNodeStabilize::unchecked_from_bound(b))),
+            ("CompositorNodeSwitch", |b| Self::CompositorNodeSwitch(CompositorNodeSwitch::unchecked_from_bound(b))),
+            ("CompositorNodeSwitchView", |b| Self::CompositorNodeSwitchView(CompositorNodeSwitchView::unchecked_from_bound(b))),
+            ("CompositorNodeTime", |b| Self::CompositorNodeTime(CompositorNodeTime::unchecked_from_bound(b))),
+            ("CompositorNodeTonemap", |b| Self::CompositorNodeTonemap(CompositorNodeTonemap::unchecked_from_bound(b))),
+            ("CompositorNodeTrackPos", |b| Self::CompositorNodeTrackPos(CompositorNodeTrackPos::unchecked_from_bound(b))),
+            ("CompositorNodeTransform", |b| Self::CompositorNodeTransform(CompositorNodeTransform::unchecked_from_bound(b))),
+            ("CompositorNodeTranslate", |b| Self::CompositorNodeTranslate(CompositorNodeTranslate::unchecked_from_bound(b))),
+            ("CompositorNodeVecBlur", |b| Self::CompositorNodeVecBlur(CompositorNodeVecBlur::unchecked_from_bound(b))),
+            ("CompositorNodeViewer", |b| Self::CompositorNodeViewer(CompositorNodeViewer::unchecked_from_bound(b))),
+            ("CompositorNodeZcombine", |b| Self::CompositorNodeZcombine(CompositorNodeZcombine::unchecked_from_bound(b))),
+            ("FunctionNodeAlignEulerToVector", |b| Self::FunctionNodeAlignEulerToVector(FunctionNodeAlignEulerToVector::unchecked_from_bound(b))),
+            ("FunctionNodeAlignRotationToVector", |b| Self::FunctionNodeAlignRotationToVector(FunctionNodeAlignRotationToVector::unchecked_from_bound(b))),
+            ("FunctionNodeAxesToRotation", |b| Self::FunctionNodeAxesToRotation(FunctionNodeAxesToRotation::unchecked_from_bound(b))),
+            ("FunctionNodeAxisAngleToRotation", |b| Self::FunctionNodeAxisAngleToRotation(FunctionNodeAxisAngleToRotation::unchecked_from_bound(b))),
+            ("FunctionNodeBitMath", |b| Self::FunctionNodeBitMath(FunctionNodeBitMath::unchecked_from_bound(b))),
+            ("FunctionNodeBooleanMath", |b| Self::FunctionNodeBooleanMath(FunctionNodeBooleanMath::unchecked_from_bound(b))),
+            ("FunctionNodeCombineColor", |b| Self::FunctionNodeCombineColor(FunctionNodeCombineColor::unchecked_from_bound(b))),
+            ("FunctionNodeCombineMatrix", |b| Self::FunctionNodeCombineMatrix(FunctionNodeCombineMatrix::unchecked_from_bound(b))),
+            ("FunctionNodeCombineTransform", |b| Self::FunctionNodeCombineTransform(FunctionNodeCombineTransform::unchecked_from_bound(b))),
+            ("FunctionNodeCompare", |b| Self::FunctionNodeCompare(FunctionNodeCompare::unchecked_from_bound(b))),
+            ("FunctionNodeEulerToRotation", |b| Self::FunctionNodeEulerToRotation(FunctionNodeEulerToRotation::unchecked_from_bound(b))),
+            ("FunctionNodeFindInString", |b| Self::FunctionNodeFindInString(FunctionNodeFindInString::unchecked_from_bound(b))),
+            ("FunctionNodeFloatToInt", |b| Self::FunctionNodeFloatToInt(FunctionNodeFloatToInt::unchecked_from_bound(b))),
+            ("FunctionNodeFormatString", |b| Self::FunctionNodeFormatString(FunctionNodeFormatString::unchecked_from_bound(b))),
+            ("FunctionNodeHashValue", |b| Self::FunctionNodeHashValue(FunctionNodeHashValue::unchecked_from_bound(b))),
+            ("FunctionNodeInputBool", |b| Self::FunctionNodeInputBool(FunctionNodeInputBool::unchecked_from_bound(b))),
+            ("FunctionNodeInputColor", |b| Self::FunctionNodeInputColor(FunctionNodeInputColor::unchecked_from_bound(b))),
+            ("FunctionNodeInputInt", |b| Self::FunctionNodeInputInt(FunctionNodeInputInt::unchecked_from_bound(b))),
+            ("FunctionNodeInputRotation", |b| Self::FunctionNodeInputRotation(FunctionNodeInputRotation::unchecked_from_bound(b))),
+            ("FunctionNodeInputSpecialCharacters", |b| Self::FunctionNodeInputSpecialCharacters(FunctionNodeInputSpecialCharacters::unchecked_from_bound(b))),
+            ("FunctionNodeInputString", |b| Self::FunctionNodeInputString(FunctionNodeInputString::unchecked_from_bound(b))),
+            ("FunctionNodeInputVector", |b| Self::FunctionNodeInputVector(FunctionNodeInputVector::unchecked_from_bound(b))),
+            ("FunctionNodeIntegerMath", |b| Self::FunctionNodeIntegerMath(FunctionNodeIntegerMath::unchecked_from_bound(b))),
+            ("FunctionNodeInvertMatrix", |b| Self::FunctionNodeInvertMatrix(FunctionNodeInvertMatrix::unchecked_from_bound(b))),
+            ("FunctionNodeInvertRotation", |b| Self::FunctionNodeInvertRotation(FunctionNodeInvertRotation::unchecked_from_bound(b))),
+            ("FunctionNodeMatchString", |b| Self::FunctionNodeMatchString(FunctionNodeMatchString::unchecked_from_bound(b))),
+            ("FunctionNodeMatrixDeterminant", |b| Self::FunctionNodeMatrixDeterminant(FunctionNodeMatrixDeterminant::unchecked_from_bound(b))),
+            ("FunctionNodeMatrixMultiply", |b| Self::FunctionNodeMatrixMultiply(FunctionNodeMatrixMultiply::unchecked_from_bound(b))),
+            ("FunctionNodeProjectPoint", |b| Self::FunctionNodeProjectPoint(FunctionNodeProjectPoint::unchecked_from_bound(b))),
+            ("FunctionNodeQuaternionToRotation", |b| Self::FunctionNodeQuaternionToRotation(FunctionNodeQuaternionToRotation::unchecked_from_bound(b))),
+            ("FunctionNodeRandomValue", |b| Self::FunctionNodeRandomValue(FunctionNodeRandomValue::unchecked_from_bound(b))),
+            ("FunctionNodeReplaceString", |b| Self::FunctionNodeReplaceString(FunctionNodeReplaceString::unchecked_from_bound(b))),
+            ("FunctionNodeRotateEuler", |b| Self::FunctionNodeRotateEuler(FunctionNodeRotateEuler::unchecked_from_bound(b))),
+            ("FunctionNodeRotateRotation", |b| Self::FunctionNodeRotateRotation(FunctionNodeRotateRotation::unchecked_from_bound(b))),
+            ("FunctionNodeRotateVector", |b| Self::FunctionNodeRotateVector(FunctionNodeRotateVector::unchecked_from_bound(b))),
+            ("FunctionNodeRotationToAxisAngle", |b| Self::FunctionNodeRotationToAxisAngle(FunctionNodeRotationToAxisAngle::unchecked_from_bound(b))),
+            ("FunctionNodeRotationToEuler", |b| Self::FunctionNodeRotationToEuler(FunctionNodeRotationToEuler::unchecked_from_bound(b))),
+            ("FunctionNodeRotationToQuaternion", |b| Self::FunctionNodeRotationToQuaternion(FunctionNodeRotationToQuaternion::unchecked_from_bound(b))),
+            ("FunctionNodeSeparateColor", |b| Self::FunctionNodeSeparateColor(FunctionNodeSeparateColor::unchecked_from_bound(b))),
+            ("FunctionNodeSeparateMatrix", |b| Self::FunctionNodeSeparateMatrix(FunctionNodeSeparateMatrix::unchecked_from_bound(b))),
+            ("FunctionNodeSeparateTransform", |b| Self::FunctionNodeSeparateTransform(FunctionNodeSeparateTransform::unchecked_from_bound(b))),
+            ("FunctionNodeSliceString", |b| Self::FunctionNodeSliceString(FunctionNodeSliceString::unchecked_from_bound(b))),
+            ("FunctionNodeStringLength", |b| Self::FunctionNodeStringLength(FunctionNodeStringLength::unchecked_from_bound(b))),
+            ("FunctionNodeStringToValue", |b| Self::FunctionNodeStringToValue(FunctionNodeStringToValue::unchecked_from_bound(b))),
+            ("FunctionNodeTransformDirection", |b| Self::FunctionNodeTransformDirection(FunctionNodeTransformDirection::unchecked_from_bound(b))),
+            ("FunctionNodeTransformPoint", |b| Self::FunctionNodeTransformPoint(FunctionNodeTransformPoint::unchecked_from_bound(b))),
+            ("FunctionNodeTransposeMatrix", |b| Self::FunctionNodeTransposeMatrix(FunctionNodeTransposeMatrix::unchecked_from_bound(b))),
+            ("FunctionNodeValueToString", |b| Self::FunctionNodeValueToString(FunctionNodeValueToString::unchecked_from_bound(b))),
+            ("GeometryNodeAccumulateField", |b| Self::GeometryNodeAccumulateField(GeometryNodeAccumulateField::unchecked_from_bound(b))),
+            ("GeometryNodeAttributeDomainSize", |b| Self::GeometryNodeAttributeDomainSize(GeometryNodeAttributeDomainSize::unchecked_from_bound(b))),
+            ("GeometryNodeAttributeStatistic", |b| Self::GeometryNodeAttributeStatistic(GeometryNodeAttributeStatistic::unchecked_from_bound(b))),
+            ("GeometryNodeBake", |b| Self::GeometryNodeBake(GeometryNodeBake::unchecked_from_bound(b))),
+            ("GeometryNodeBlurAttribute", |b| Self::GeometryNodeBlurAttribute(GeometryNodeBlurAttribute::unchecked_from_bound(b))),
+            ("GeometryNodeBoundBox", |b| Self::GeometryNodeBoundBox(GeometryNodeBoundBox::unchecked_from_bound(b))),
+            ("GeometryNodeCameraInfo", |b| Self::GeometryNodeCameraInfo(GeometryNodeCameraInfo::unchecked_from_bound(b))),
+            ("GeometryNodeCaptureAttribute", |b| Self::GeometryNodeCaptureAttribute(GeometryNodeCaptureAttribute::unchecked_from_bound(b))),
+            ("GeometryNodeCollectionInfo", |b| Self::GeometryNodeCollectionInfo(GeometryNodeCollectionInfo::unchecked_from_bound(b))),
+            ("GeometryNodeConvexHull", |b| Self::GeometryNodeConvexHull(GeometryNodeConvexHull::unchecked_from_bound(b))),
+            ("GeometryNodeCornersOfEdge", |b| Self::GeometryNodeCornersOfEdge(GeometryNodeCornersOfEdge::unchecked_from_bound(b))),
+            ("GeometryNodeCornersOfFace", |b| Self::GeometryNodeCornersOfFace(GeometryNodeCornersOfFace::unchecked_from_bound(b))),
+            ("GeometryNodeCornersOfVertex", |b| Self::GeometryNodeCornersOfVertex(GeometryNodeCornersOfVertex::unchecked_from_bound(b))),
+            ("GeometryNodeCurveArc", |b| Self::GeometryNodeCurveArc(GeometryNodeCurveArc::unchecked_from_bound(b))),
+            ("GeometryNodeCurveEndpointSelection", |b| Self::GeometryNodeCurveEndpointSelection(GeometryNodeCurveEndpointSelection::unchecked_from_bound(b))),
+            ("GeometryNodeCurveHandleTypeSelection", |b| Self::GeometryNodeCurveHandleTypeSelection(GeometryNodeCurveHandleTypeSelection::unchecked_from_bound(b))),
+            ("GeometryNodeCurveLength", |b| Self::GeometryNodeCurveLength(GeometryNodeCurveLength::unchecked_from_bound(b))),
+            ("GeometryNodeCurveOfPoint", |b| Self::GeometryNodeCurveOfPoint(GeometryNodeCurveOfPoint::unchecked_from_bound(b))),
+            ("GeometryNodeCurvePrimitiveBezierSegment", |b| Self::GeometryNodeCurvePrimitiveBezierSegment(GeometryNodeCurvePrimitiveBezierSegment::unchecked_from_bound(b))),
+            ("GeometryNodeCurvePrimitiveCircle", |b| Self::GeometryNodeCurvePrimitiveCircle(GeometryNodeCurvePrimitiveCircle::unchecked_from_bound(b))),
+            ("GeometryNodeCurvePrimitiveLine", |b| Self::GeometryNodeCurvePrimitiveLine(GeometryNodeCurvePrimitiveLine::unchecked_from_bound(b))),
+            ("GeometryNodeCurvePrimitiveQuadrilateral", |b| Self::GeometryNodeCurvePrimitiveQuadrilateral(GeometryNodeCurvePrimitiveQuadrilateral::unchecked_from_bound(b))),
+            ("GeometryNodeCurveQuadraticBezier", |b| Self::GeometryNodeCurveQuadraticBezier(GeometryNodeCurveQuadraticBezier::unchecked_from_bound(b))),
+            ("GeometryNodeCurveSetHandles", |b| Self::GeometryNodeCurveSetHandles(GeometryNodeCurveSetHandles::unchecked_from_bound(b))),
+            ("GeometryNodeCurveSpiral", |b| Self::GeometryNodeCurveSpiral(GeometryNodeCurveSpiral::unchecked_from_bound(b))),
+            ("GeometryNodeCurveSplineType", |b| Self::GeometryNodeCurveSplineType(GeometryNodeCurveSplineType::unchecked_from_bound(b))),
+            ("GeometryNodeCurveStar", |b| Self::GeometryNodeCurveStar(GeometryNodeCurveStar::unchecked_from_bound(b))),
+            ("GeometryNodeCurveToMesh", |b| Self::GeometryNodeCurveToMesh(GeometryNodeCurveToMesh::unchecked_from_bound(b))),
+            ("GeometryNodeCurveToPoints", |b| Self::GeometryNodeCurveToPoints(GeometryNodeCurveToPoints::unchecked_from_bound(b))),
+            ("GeometryNodeCurvesToGreasePencil", |b| Self::GeometryNodeCurvesToGreasePencil(GeometryNodeCurvesToGreasePencil::unchecked_from_bound(b))),
+            ("GeometryNodeCustomGroup", |b| Self::GeometryNodeCustomGroup(GeometryNodeCustomGroup::unchecked_from_bound(b))),
+            ("GeometryNodeDeformCurvesOnSurface", |b| Self::GeometryNodeDeformCurvesOnSurface(GeometryNodeDeformCurvesOnSurface::unchecked_from_bound(b))),
+            ("GeometryNodeDeleteGeometry", |b| Self::GeometryNodeDeleteGeometry(GeometryNodeDeleteGeometry::unchecked_from_bound(b))),
+            ("GeometryNodeDistributePointsInGrid", |b| Self::GeometryNodeDistributePointsInGrid(GeometryNodeDistributePointsInGrid::unchecked_from_bound(b))),
+            ("GeometryNodeDistributePointsInVolume", |b| Self::GeometryNodeDistributePointsInVolume(GeometryNodeDistributePointsInVolume::unchecked_from_bound(b))),
+            ("GeometryNodeDistributePointsOnFaces", |b| Self::GeometryNodeDistributePointsOnFaces(GeometryNodeDistributePointsOnFaces::unchecked_from_bound(b))),
+            ("GeometryNodeDualMesh", |b| Self::GeometryNodeDualMesh(GeometryNodeDualMesh::unchecked_from_bound(b))),
+            ("GeometryNodeDuplicateElements", |b| Self::GeometryNodeDuplicateElements(GeometryNodeDuplicateElements::unchecked_from_bound(b))),
+            ("GeometryNodeEdgePathsToCurves", |b| Self::GeometryNodeEdgePathsToCurves(GeometryNodeEdgePathsToCurves::unchecked_from_bound(b))),
+            ("GeometryNodeEdgePathsToSelection", |b| Self::GeometryNodeEdgePathsToSelection(GeometryNodeEdgePathsToSelection::unchecked_from_bound(b))),
+            ("GeometryNodeEdgesOfCorner", |b| Self::GeometryNodeEdgesOfCorner(GeometryNodeEdgesOfCorner::unchecked_from_bound(b))),
+            ("GeometryNodeEdgesOfVertex", |b| Self::GeometryNodeEdgesOfVertex(GeometryNodeEdgesOfVertex::unchecked_from_bound(b))),
+            ("GeometryNodeEdgesToFaceGroups", |b| Self::GeometryNodeEdgesToFaceGroups(GeometryNodeEdgesToFaceGroups::unchecked_from_bound(b))),
+            ("GeometryNodeExtrudeMesh", |b| Self::GeometryNodeExtrudeMesh(GeometryNodeExtrudeMesh::unchecked_from_bound(b))),
+            ("GeometryNodeFaceOfCorner", |b| Self::GeometryNodeFaceOfCorner(GeometryNodeFaceOfCorner::unchecked_from_bound(b))),
+            ("GeometryNodeFieldAtIndex", |b| Self::GeometryNodeFieldAtIndex(GeometryNodeFieldAtIndex::unchecked_from_bound(b))),
+            ("GeometryNodeFieldAverage", |b| Self::GeometryNodeFieldAverage(GeometryNodeFieldAverage::unchecked_from_bound(b))),
+            ("GeometryNodeFieldMinAndMax", |b| Self::GeometryNodeFieldMinAndMax(GeometryNodeFieldMinAndMax::unchecked_from_bound(b))),
+            ("GeometryNodeFieldOnDomain", |b| Self::GeometryNodeFieldOnDomain(GeometryNodeFieldOnDomain::unchecked_from_bound(b))),
+            ("GeometryNodeFieldToGrid", |b| Self::GeometryNodeFieldToGrid(GeometryNodeFieldToGrid::unchecked_from_bound(b))),
+            ("GeometryNodeFieldVariance", |b| Self::GeometryNodeFieldVariance(GeometryNodeFieldVariance::unchecked_from_bound(b))),
+            ("GeometryNodeFillCurve", |b| Self::GeometryNodeFillCurve(GeometryNodeFillCurve::unchecked_from_bound(b))),
+            ("GeometryNodeFilletCurve", |b| Self::GeometryNodeFilletCurve(GeometryNodeFilletCurve::unchecked_from_bound(b))),
+            ("GeometryNodeFlipFaces", |b| Self::GeometryNodeFlipFaces(GeometryNodeFlipFaces::unchecked_from_bound(b))),
+            ("GeometryNodeForeachGeometryElementInput", |b| Self::GeometryNodeForeachGeometryElementInput(GeometryNodeForeachGeometryElementInput::unchecked_from_bound(b))),
+            ("GeometryNodeForeachGeometryElementOutput", |b| Self::GeometryNodeForeachGeometryElementOutput(GeometryNodeForeachGeometryElementOutput::unchecked_from_bound(b))),
+            ("GeometryNodeGeometryToInstance", |b| Self::GeometryNodeGeometryToInstance(GeometryNodeGeometryToInstance::unchecked_from_bound(b))),
+            ("GeometryNodeGetNamedGrid", |b| Self::GeometryNodeGetNamedGrid(GeometryNodeGetNamedGrid::unchecked_from_bound(b))),
+            ("GeometryNodeGizmoDial", |b| Self::GeometryNodeGizmoDial(GeometryNodeGizmoDial::unchecked_from_bound(b))),
+            ("GeometryNodeGizmoLinear", |b| Self::GeometryNodeGizmoLinear(GeometryNodeGizmoLinear::unchecked_from_bound(b))),
+            ("GeometryNodeGizmoTransform", |b| Self::GeometryNodeGizmoTransform(GeometryNodeGizmoTransform::unchecked_from_bound(b))),
+            ("GeometryNodeGreasePencilToCurves", |b| Self::GeometryNodeGreasePencilToCurves(GeometryNodeGreasePencilToCurves::unchecked_from_bound(b))),
+            ("GeometryNodeGridAdvect", |b| Self::GeometryNodeGridAdvect(GeometryNodeGridAdvect::unchecked_from_bound(b))),
+            ("GeometryNodeGridCurl", |b| Self::GeometryNodeGridCurl(GeometryNodeGridCurl::unchecked_from_bound(b))),
+            ("GeometryNodeGridDivergence", |b| Self::GeometryNodeGridDivergence(GeometryNodeGridDivergence::unchecked_from_bound(b))),
+            ("GeometryNodeGridGradient", |b| Self::GeometryNodeGridGradient(GeometryNodeGridGradient::unchecked_from_bound(b))),
+            ("GeometryNodeGridInfo", |b| Self::GeometryNodeGridInfo(GeometryNodeGridInfo::unchecked_from_bound(b))),
+            ("GeometryNodeGridLaplacian", |b| Self::GeometryNodeGridLaplacian(GeometryNodeGridLaplacian::unchecked_from_bound(b))),
+            ("GeometryNodeGridPrune", |b| Self::GeometryNodeGridPrune(GeometryNodeGridPrune::unchecked_from_bound(b))),
+            ("GeometryNodeGridToMesh", |b| Self::GeometryNodeGridToMesh(GeometryNodeGridToMesh::unchecked_from_bound(b))),
+            ("GeometryNodeGridVoxelize", |b| Self::GeometryNodeGridVoxelize(GeometryNodeGridVoxelize::unchecked_from_bound(b))),
+            ("GeometryNodeGroup", |b| Self::GeometryNodeGroup(GeometryNodeGroup::unchecked_from_bound(b))),
+            ("GeometryNodeImageInfo", |b| Self::GeometryNodeImageInfo(GeometryNodeImageInfo::unchecked_from_bound(b))),
+            ("GeometryNodeImageTexture", |b| Self::GeometryNodeImageTexture(GeometryNodeImageTexture::unchecked_from_bound(b))),
+            ("GeometryNodeImportCSV", |b| Self::GeometryNodeImportCSV(GeometryNodeImportCSV::unchecked_from_bound(b))),
+            ("GeometryNodeImportOBJ", |b| Self::GeometryNodeImportOBJ(GeometryNodeImportOBJ::unchecked_from_bound(b))),
+            ("GeometryNodeImportPLY", |b| Self::GeometryNodeImportPLY(GeometryNodeImportPLY::unchecked_from_bound(b))),
+            ("GeometryNodeImportSTL", |b| Self::GeometryNodeImportSTL(GeometryNodeImportSTL::unchecked_from_bound(b))),
+            ("GeometryNodeImportText", |b| Self::GeometryNodeImportText(GeometryNodeImportText::unchecked_from_bound(b))),
+            ("GeometryNodeImportVDB", |b| Self::GeometryNodeImportVDB(GeometryNodeImportVDB::unchecked_from_bound(b))),
+            ("GeometryNodeIndexOfNearest", |b| Self::GeometryNodeIndexOfNearest(GeometryNodeIndexOfNearest::unchecked_from_bound(b))),
+            ("GeometryNodeIndexSwitch", |b| Self::GeometryNodeIndexSwitch(GeometryNodeIndexSwitch::unchecked_from_bound(b))),
+            ("GeometryNodeInputActiveCamera", |b| Self::GeometryNodeInputActiveCamera(GeometryNodeInputActiveCamera::unchecked_from_bound(b))),
+            ("GeometryNodeInputCollection", |b| Self::GeometryNodeInputCollection(GeometryNodeInputCollection::unchecked_from_bound(b))),
+            ("GeometryNodeInputCurveHandlePositions", |b| Self::GeometryNodeInputCurveHandlePositions(GeometryNodeInputCurveHandlePositions::unchecked_from_bound(b))),
+            ("GeometryNodeInputCurveTilt", |b| Self::GeometryNodeInputCurveTilt(GeometryNodeInputCurveTilt::unchecked_from_bound(b))),
+            ("GeometryNodeInputEdgeSmooth", |b| Self::GeometryNodeInputEdgeSmooth(GeometryNodeInputEdgeSmooth::unchecked_from_bound(b))),
+            ("GeometryNodeInputID", |b| Self::GeometryNodeInputID(GeometryNodeInputID::unchecked_from_bound(b))),
+            ("GeometryNodeInputImage", |b| Self::GeometryNodeInputImage(GeometryNodeInputImage::unchecked_from_bound(b))),
+            ("GeometryNodeInputIndex", |b| Self::GeometryNodeInputIndex(GeometryNodeInputIndex::unchecked_from_bound(b))),
+            ("GeometryNodeInputInstanceBounds", |b| Self::GeometryNodeInputInstanceBounds(GeometryNodeInputInstanceBounds::unchecked_from_bound(b))),
+            ("GeometryNodeInputInstanceRotation", |b| Self::GeometryNodeInputInstanceRotation(GeometryNodeInputInstanceRotation::unchecked_from_bound(b))),
+            ("GeometryNodeInputInstanceScale", |b| Self::GeometryNodeInputInstanceScale(GeometryNodeInputInstanceScale::unchecked_from_bound(b))),
+            ("GeometryNodeInputMaterial", |b| Self::GeometryNodeInputMaterial(GeometryNodeInputMaterial::unchecked_from_bound(b))),
+            ("GeometryNodeInputMaterialIndex", |b| Self::GeometryNodeInputMaterialIndex(GeometryNodeInputMaterialIndex::unchecked_from_bound(b))),
+            ("GeometryNodeInputMeshEdgeAngle", |b| Self::GeometryNodeInputMeshEdgeAngle(GeometryNodeInputMeshEdgeAngle::unchecked_from_bound(b))),
+            ("GeometryNodeInputMeshEdgeNeighbors", |b| Self::GeometryNodeInputMeshEdgeNeighbors(GeometryNodeInputMeshEdgeNeighbors::unchecked_from_bound(b))),
+            ("GeometryNodeInputMeshEdgeVertices", |b| Self::GeometryNodeInputMeshEdgeVertices(GeometryNodeInputMeshEdgeVertices::unchecked_from_bound(b))),
+            ("GeometryNodeInputMeshFaceArea", |b| Self::GeometryNodeInputMeshFaceArea(GeometryNodeInputMeshFaceArea::unchecked_from_bound(b))),
+            ("GeometryNodeInputMeshFaceIsPlanar", |b| Self::GeometryNodeInputMeshFaceIsPlanar(GeometryNodeInputMeshFaceIsPlanar::unchecked_from_bound(b))),
+            ("GeometryNodeInputMeshFaceNeighbors", |b| Self::GeometryNodeInputMeshFaceNeighbors(GeometryNodeInputMeshFaceNeighbors::unchecked_from_bound(b))),
+            ("GeometryNodeInputMeshIsland", |b| Self::GeometryNodeInputMeshIsland(GeometryNodeInputMeshIsland::unchecked_from_bound(b))),
+            ("GeometryNodeInputMeshVertexNeighbors", |b| Self::GeometryNodeInputMeshVertexNeighbors(GeometryNodeInputMeshVertexNeighbors::unchecked_from_bound(b))),
+            ("GeometryNodeInputNamedAttribute", |b| Self::GeometryNodeInputNamedAttribute(GeometryNodeInputNamedAttribute::unchecked_from_bound(b))),
+            ("GeometryNodeInputNamedLayerSelection", |b| Self::GeometryNodeInputNamedLayerSelection(GeometryNodeInputNamedLayerSelection::unchecked_from_bound(b))),
+            ("GeometryNodeInputNormal", |b| Self::GeometryNodeInputNormal(GeometryNodeInputNormal::unchecked_from_bound(b))),
+            ("GeometryNodeInputObject", |b| Self::GeometryNodeInputObject(GeometryNodeInputObject::unchecked_from_bound(b))),
+            ("GeometryNodeInputPosition", |b| Self::GeometryNodeInputPosition(GeometryNodeInputPosition::unchecked_from_bound(b))),
+            ("GeometryNodeInputRadius", |b| Self::GeometryNodeInputRadius(GeometryNodeInputRadius::unchecked_from_bound(b))),
+            ("GeometryNodeInputSceneTime", |b| Self::GeometryNodeInputSceneTime(GeometryNodeInputSceneTime::unchecked_from_bound(b))),
+            ("GeometryNodeInputShadeSmooth", |b| Self::GeometryNodeInputShadeSmooth(GeometryNodeInputShadeSmooth::unchecked_from_bound(b))),
+            ("GeometryNodeInputShortestEdgePaths", |b| Self::GeometryNodeInputShortestEdgePaths(GeometryNodeInputShortestEdgePaths::unchecked_from_bound(b))),
+            ("GeometryNodeInputSplineCyclic", |b| Self::GeometryNodeInputSplineCyclic(GeometryNodeInputSplineCyclic::unchecked_from_bound(b))),
+            ("GeometryNodeInputSplineResolution", |b| Self::GeometryNodeInputSplineResolution(GeometryNodeInputSplineResolution::unchecked_from_bound(b))),
+            ("GeometryNodeInputTangent", |b| Self::GeometryNodeInputTangent(GeometryNodeInputTangent::unchecked_from_bound(b))),
+            ("GeometryNodeInputVoxelIndex", |b| Self::GeometryNodeInputVoxelIndex(GeometryNodeInputVoxelIndex::unchecked_from_bound(b))),
+            ("GeometryNodeInstanceOnPoints", |b| Self::GeometryNodeInstanceOnPoints(GeometryNodeInstanceOnPoints::unchecked_from_bound(b))),
+            ("GeometryNodeInstanceTransform", |b| Self::GeometryNodeInstanceTransform(GeometryNodeInstanceTransform::unchecked_from_bound(b))),
+            ("GeometryNodeInstancesToPoints", |b| Self::GeometryNodeInstancesToPoints(GeometryNodeInstancesToPoints::unchecked_from_bound(b))),
+            ("GeometryNodeInterpolateCurves", |b| Self::GeometryNodeInterpolateCurves(GeometryNodeInterpolateCurves::unchecked_from_bound(b))),
+            ("GeometryNodeIsViewport", |b| Self::GeometryNodeIsViewport(GeometryNodeIsViewport::unchecked_from_bound(b))),
+            ("GeometryNodeJoinGeometry", |b| Self::GeometryNodeJoinGeometry(GeometryNodeJoinGeometry::unchecked_from_bound(b))),
+            ("GeometryNodeList", |b| Self::GeometryNodeList(GeometryNodeList::unchecked_from_bound(b))),
+            ("GeometryNodeListGetItem", |b| Self::GeometryNodeListGetItem(GeometryNodeListGetItem::unchecked_from_bound(b))),
+            ("GeometryNodeListLength", |b| Self::GeometryNodeListLength(GeometryNodeListLength::unchecked_from_bound(b))),
+            ("GeometryNodeMaterialSelection", |b| Self::GeometryNodeMaterialSelection(GeometryNodeMaterialSelection::unchecked_from_bound(b))),
+            ("GeometryNodeMenuSwitch", |b| Self::GeometryNodeMenuSwitch(GeometryNodeMenuSwitch::unchecked_from_bound(b))),
+            ("GeometryNodeMergeByDistance", |b| Self::GeometryNodeMergeByDistance(GeometryNodeMergeByDistance::unchecked_from_bound(b))),
+            ("GeometryNodeMergeLayers", |b| Self::GeometryNodeMergeLayers(GeometryNodeMergeLayers::unchecked_from_bound(b))),
+            ("GeometryNodeMeshBoolean", |b| Self::GeometryNodeMeshBoolean(GeometryNodeMeshBoolean::unchecked_from_bound(b))),
+            ("GeometryNodeMeshCircle", |b| Self::GeometryNodeMeshCircle(GeometryNodeMeshCircle::unchecked_from_bound(b))),
+            ("GeometryNodeMeshCone", |b| Self::GeometryNodeMeshCone(GeometryNodeMeshCone::unchecked_from_bound(b))),
+            ("GeometryNodeMeshCube", |b| Self::GeometryNodeMeshCube(GeometryNodeMeshCube::unchecked_from_bound(b))),
+            ("GeometryNodeMeshCylinder", |b| Self::GeometryNodeMeshCylinder(GeometryNodeMeshCylinder::unchecked_from_bound(b))),
+            ("GeometryNodeMeshFaceSetBoundaries", |b| Self::GeometryNodeMeshFaceSetBoundaries(GeometryNodeMeshFaceSetBoundaries::unchecked_from_bound(b))),
+            ("GeometryNodeMeshGrid", |b| Self::GeometryNodeMeshGrid(GeometryNodeMeshGrid::unchecked_from_bound(b))),
+            ("GeometryNodeMeshIcoSphere", |b| Self::GeometryNodeMeshIcoSphere(GeometryNodeMeshIcoSphere::unchecked_from_bound(b))),
+            ("GeometryNodeMeshLine", |b| Self::GeometryNodeMeshLine(GeometryNodeMeshLine::unchecked_from_bound(b))),
+            ("GeometryNodeMeshToCurve", |b| Self::GeometryNodeMeshToCurve(GeometryNodeMeshToCurve::unchecked_from_bound(b))),
+            ("GeometryNodeMeshToDensityGrid", |b| Self::GeometryNodeMeshToDensityGrid(GeometryNodeMeshToDensityGrid::unchecked_from_bound(b))),
+            ("GeometryNodeMeshToPoints", |b| Self::GeometryNodeMeshToPoints(GeometryNodeMeshToPoints::unchecked_from_bound(b))),
+            ("GeometryNodeMeshToSDFGrid", |b| Self::GeometryNodeMeshToSDFGrid(GeometryNodeMeshToSDFGrid::unchecked_from_bound(b))),
+            ("GeometryNodeMeshToVolume", |b| Self::GeometryNodeMeshToVolume(GeometryNodeMeshToVolume::unchecked_from_bound(b))),
+            ("GeometryNodeMeshUVSphere", |b| Self::GeometryNodeMeshUVSphere(GeometryNodeMeshUVSphere::unchecked_from_bound(b))),
+            ("GeometryNodeObjectInfo", |b| Self::GeometryNodeObjectInfo(GeometryNodeObjectInfo::unchecked_from_bound(b))),
+            ("GeometryNodeOffsetCornerInFace", |b| Self::GeometryNodeOffsetCornerInFace(GeometryNodeOffsetCornerInFace::unchecked_from_bound(b))),
+            ("GeometryNodeOffsetPointInCurve", |b| Self::GeometryNodeOffsetPointInCurve(GeometryNodeOffsetPointInCurve::unchecked_from_bound(b))),
+            ("GeometryNodePoints", |b| Self::GeometryNodePoints(GeometryNodePoints::unchecked_from_bound(b))),
+            ("GeometryNodePointsOfCurve", |b| Self::GeometryNodePointsOfCurve(GeometryNodePointsOfCurve::unchecked_from_bound(b))),
+            ("GeometryNodePointsToCurves", |b| Self::GeometryNodePointsToCurves(GeometryNodePointsToCurves::unchecked_from_bound(b))),
+            ("GeometryNodePointsToSDFGrid", |b| Self::GeometryNodePointsToSDFGrid(GeometryNodePointsToSDFGrid::unchecked_from_bound(b))),
+            ("GeometryNodePointsToVertices", |b| Self::GeometryNodePointsToVertices(GeometryNodePointsToVertices::unchecked_from_bound(b))),
+            ("GeometryNodePointsToVolume", |b| Self::GeometryNodePointsToVolume(GeometryNodePointsToVolume::unchecked_from_bound(b))),
+            ("GeometryNodeProximity", |b| Self::GeometryNodeProximity(GeometryNodeProximity::unchecked_from_bound(b))),
+            ("GeometryNodeRaycast", |b| Self::GeometryNodeRaycast(GeometryNodeRaycast::unchecked_from_bound(b))),
+            ("GeometryNodeRealizeInstances", |b| Self::GeometryNodeRealizeInstances(GeometryNodeRealizeInstances::unchecked_from_bound(b))),
+            ("GeometryNodeRemoveAttribute", |b| Self::GeometryNodeRemoveAttribute(GeometryNodeRemoveAttribute::unchecked_from_bound(b))),
+            ("GeometryNodeRepeatInput", |b| Self::GeometryNodeRepeatInput(GeometryNodeRepeatInput::unchecked_from_bound(b))),
+            ("GeometryNodeRepeatOutput", |b| Self::GeometryNodeRepeatOutput(GeometryNodeRepeatOutput::unchecked_from_bound(b))),
+            ("GeometryNodeReplaceMaterial", |b| Self::GeometryNodeReplaceMaterial(GeometryNodeReplaceMaterial::unchecked_from_bound(b))),
+            ("GeometryNodeResampleCurve", |b| Self::GeometryNodeResampleCurve(GeometryNodeResampleCurve::unchecked_from_bound(b))),
+            ("GeometryNodeReverseCurve", |b| Self::GeometryNodeReverseCurve(GeometryNodeReverseCurve::unchecked_from_bound(b))),
+            ("GeometryNodeRotateInstances", |b| Self::GeometryNodeRotateInstances(GeometryNodeRotateInstances::unchecked_from_bound(b))),
+            ("GeometryNodeSDFGridBoolean", |b| Self::GeometryNodeSDFGridBoolean(GeometryNodeSDFGridBoolean::unchecked_from_bound(b))),
+            ("GeometryNodeSDFGridFillet", |b| Self::GeometryNodeSDFGridFillet(GeometryNodeSDFGridFillet::unchecked_from_bound(b))),
+            ("GeometryNodeSDFGridLaplacian", |b| Self::GeometryNodeSDFGridLaplacian(GeometryNodeSDFGridLaplacian::unchecked_from_bound(b))),
+            ("GeometryNodeSDFGridMean", |b| Self::GeometryNodeSDFGridMean(GeometryNodeSDFGridMean::unchecked_from_bound(b))),
+            ("GeometryNodeSDFGridMeanCurvature", |b| Self::GeometryNodeSDFGridMeanCurvature(GeometryNodeSDFGridMeanCurvature::unchecked_from_bound(b))),
+            ("GeometryNodeSDFGridMedian", |b| Self::GeometryNodeSDFGridMedian(GeometryNodeSDFGridMedian::unchecked_from_bound(b))),
+            ("GeometryNodeSDFGridOffset", |b| Self::GeometryNodeSDFGridOffset(GeometryNodeSDFGridOffset::unchecked_from_bound(b))),
+            ("GeometryNodeSampleCurve", |b| Self::GeometryNodeSampleCurve(GeometryNodeSampleCurve::unchecked_from_bound(b))),
+            ("GeometryNodeSampleGrid", |b| Self::GeometryNodeSampleGrid(GeometryNodeSampleGrid::unchecked_from_bound(b))),
+            ("GeometryNodeSampleGridIndex", |b| Self::GeometryNodeSampleGridIndex(GeometryNodeSampleGridIndex::unchecked_from_bound(b))),
+            ("GeometryNodeSampleIndex", |b| Self::GeometryNodeSampleIndex(GeometryNodeSampleIndex::unchecked_from_bound(b))),
+            ("GeometryNodeSampleNearest", |b| Self::GeometryNodeSampleNearest(GeometryNodeSampleNearest::unchecked_from_bound(b))),
+            ("GeometryNodeSampleNearestSurface", |b| Self::GeometryNodeSampleNearestSurface(GeometryNodeSampleNearestSurface::unchecked_from_bound(b))),
+            ("GeometryNodeSampleUVSurface", |b| Self::GeometryNodeSampleUVSurface(GeometryNodeSampleUVSurface::unchecked_from_bound(b))),
+            ("GeometryNodeScaleElements", |b| Self::GeometryNodeScaleElements(GeometryNodeScaleElements::unchecked_from_bound(b))),
+            ("GeometryNodeScaleInstances", |b| Self::GeometryNodeScaleInstances(GeometryNodeScaleInstances::unchecked_from_bound(b))),
+            ("GeometryNodeSelfObject", |b| Self::GeometryNodeSelfObject(GeometryNodeSelfObject::unchecked_from_bound(b))),
+            ("GeometryNodeSeparateComponents", |b| Self::GeometryNodeSeparateComponents(GeometryNodeSeparateComponents::unchecked_from_bound(b))),
+            ("GeometryNodeSeparateGeometry", |b| Self::GeometryNodeSeparateGeometry(GeometryNodeSeparateGeometry::unchecked_from_bound(b))),
+            ("GeometryNodeSetCurveHandlePositions", |b| Self::GeometryNodeSetCurveHandlePositions(GeometryNodeSetCurveHandlePositions::unchecked_from_bound(b))),
+            ("GeometryNodeSetCurveNormal", |b| Self::GeometryNodeSetCurveNormal(GeometryNodeSetCurveNormal::unchecked_from_bound(b))),
+            ("GeometryNodeSetCurveRadius", |b| Self::GeometryNodeSetCurveRadius(GeometryNodeSetCurveRadius::unchecked_from_bound(b))),
+            ("GeometryNodeSetCurveTilt", |b| Self::GeometryNodeSetCurveTilt(GeometryNodeSetCurveTilt::unchecked_from_bound(b))),
+            ("GeometryNodeSetGeometryName", |b| Self::GeometryNodeSetGeometryName(GeometryNodeSetGeometryName::unchecked_from_bound(b))),
+            ("GeometryNodeSetGreasePencilColor", |b| Self::GeometryNodeSetGreasePencilColor(GeometryNodeSetGreasePencilColor::unchecked_from_bound(b))),
+            ("GeometryNodeSetGreasePencilDepth", |b| Self::GeometryNodeSetGreasePencilDepth(GeometryNodeSetGreasePencilDepth::unchecked_from_bound(b))),
+            ("GeometryNodeSetGreasePencilSoftness", |b| Self::GeometryNodeSetGreasePencilSoftness(GeometryNodeSetGreasePencilSoftness::unchecked_from_bound(b))),
+            ("GeometryNodeSetGridBackground", |b| Self::GeometryNodeSetGridBackground(GeometryNodeSetGridBackground::unchecked_from_bound(b))),
+            ("GeometryNodeSetGridTransform", |b| Self::GeometryNodeSetGridTransform(GeometryNodeSetGridTransform::unchecked_from_bound(b))),
+            ("GeometryNodeSetID", |b| Self::GeometryNodeSetID(GeometryNodeSetID::unchecked_from_bound(b))),
+            ("GeometryNodeSetInstanceTransform", |b| Self::GeometryNodeSetInstanceTransform(GeometryNodeSetInstanceTransform::unchecked_from_bound(b))),
+            ("GeometryNodeSetMaterial", |b| Self::GeometryNodeSetMaterial(GeometryNodeSetMaterial::unchecked_from_bound(b))),
+            ("GeometryNodeSetMaterialIndex", |b| Self::GeometryNodeSetMaterialIndex(GeometryNodeSetMaterialIndex::unchecked_from_bound(b))),
+            ("GeometryNodeSetMeshNormal", |b| Self::GeometryNodeSetMeshNormal(GeometryNodeSetMeshNormal::unchecked_from_bound(b))),
+            ("GeometryNodeSetPointRadius", |b| Self::GeometryNodeSetPointRadius(GeometryNodeSetPointRadius::unchecked_from_bound(b))),
+            ("GeometryNodeSetPosition", |b| Self::GeometryNodeSetPosition(GeometryNodeSetPosition::unchecked_from_bound(b))),
+            ("GeometryNodeSetShadeSmooth", |b| Self::GeometryNodeSetShadeSmooth(GeometryNodeSetShadeSmooth::unchecked_from_bound(b))),
+            ("GeometryNodeSetSplineCyclic", |b| Self::GeometryNodeSetSplineCyclic(GeometryNodeSetSplineCyclic::unchecked_from_bound(b))),
+            ("GeometryNodeSetSplineResolution", |b| Self::GeometryNodeSetSplineResolution(GeometryNodeSetSplineResolution::unchecked_from_bound(b))),
+            ("GeometryNodeSimulationInput", |b| Self::GeometryNodeSimulationInput(GeometryNodeSimulationInput::unchecked_from_bound(b))),
+            ("GeometryNodeSimulationOutput", |b| Self::GeometryNodeSimulationOutput(GeometryNodeSimulationOutput::unchecked_from_bound(b))),
+            ("GeometryNodeSortElements", |b| Self::GeometryNodeSortElements(GeometryNodeSortElements::unchecked_from_bound(b))),
+            ("GeometryNodeSplineLength", |b| Self::GeometryNodeSplineLength(GeometryNodeSplineLength::unchecked_from_bound(b))),
+            ("GeometryNodeSplineParameter", |b| Self::GeometryNodeSplineParameter(GeometryNodeSplineParameter::unchecked_from_bound(b))),
+            ("GeometryNodeSplitEdges", |b| Self::GeometryNodeSplitEdges(GeometryNodeSplitEdges::unchecked_from_bound(b))),
+            ("GeometryNodeSplitToInstances", |b| Self::GeometryNodeSplitToInstances(GeometryNodeSplitToInstances::unchecked_from_bound(b))),
+            ("GeometryNodeStoreNamedAttribute", |b| Self::GeometryNodeStoreNamedAttribute(GeometryNodeStoreNamedAttribute::unchecked_from_bound(b))),
+            ("GeometryNodeStoreNamedGrid", |b| Self::GeometryNodeStoreNamedGrid(GeometryNodeStoreNamedGrid::unchecked_from_bound(b))),
+            ("GeometryNodeStringJoin", |b| Self::GeometryNodeStringJoin(GeometryNodeStringJoin::unchecked_from_bound(b))),
+            ("GeometryNodeStringToCurves", |b| Self::GeometryNodeStringToCurves(GeometryNodeStringToCurves::unchecked_from_bound(b))),
+            ("GeometryNodeSubdivideCurve", |b| Self::GeometryNodeSubdivideCurve(GeometryNodeSubdivideCurve::unchecked_from_bound(b))),
+            ("GeometryNodeSubdivideMesh", |b| Self::GeometryNodeSubdivideMesh(GeometryNodeSubdivideMesh::unchecked_from_bound(b))),
+            ("GeometryNodeSubdivisionSurface", |b| Self::GeometryNodeSubdivisionSurface(GeometryNodeSubdivisionSurface::unchecked_from_bound(b))),
+            ("GeometryNodeSwitch", |b| Self::GeometryNodeSwitch(GeometryNodeSwitch::unchecked_from_bound(b))),
+            ("GeometryNodeTool3DCursor", |b| Self::GeometryNodeTool3DCursor(GeometryNodeTool3DCursor::unchecked_from_bound(b))),
+            ("GeometryNodeToolActiveElement", |b| Self::GeometryNodeToolActiveElement(GeometryNodeToolActiveElement::unchecked_from_bound(b))),
+            ("GeometryNodeToolFaceSet", |b| Self::GeometryNodeToolFaceSet(GeometryNodeToolFaceSet::unchecked_from_bound(b))),
+            ("GeometryNodeToolMousePosition", |b| Self::GeometryNodeToolMousePosition(GeometryNodeToolMousePosition::unchecked_from_bound(b))),
+            ("GeometryNodeToolSelection", |b| Self::GeometryNodeToolSelection(GeometryNodeToolSelection::unchecked_from_bound(b))),
+            ("GeometryNodeToolSetFaceSet", |b| Self::GeometryNodeToolSetFaceSet(GeometryNodeToolSetFaceSet::unchecked_from_bound(b))),
+            ("GeometryNodeToolSetSelection", |b| Self::GeometryNodeToolSetSelection(GeometryNodeToolSetSelection::unchecked_from_bound(b))),
+            ("GeometryNodeTransform", |b| Self::GeometryNodeTransform(GeometryNodeTransform::unchecked_from_bound(b))),
+            ("GeometryNodeTranslateInstances", |b| Self::GeometryNodeTranslateInstances(GeometryNodeTranslateInstances::unchecked_from_bound(b))),
+            ("GeometryNodeTriangulate", |b| Self::GeometryNodeTriangulate(GeometryNodeTriangulate::unchecked_from_bound(b))),
+            ("GeometryNodeTrimCurve", |b| Self::GeometryNodeTrimCurve(GeometryNodeTrimCurve::unchecked_from_bound(b))),
+            ("GeometryNodeUVPackIslands", |b| Self::GeometryNodeUVPackIslands(GeometryNodeUVPackIslands::unchecked_from_bound(b))),
+            ("GeometryNodeUVTangent", |b| Self::GeometryNodeUVTangent(GeometryNodeUVTangent::unchecked_from_bound(b))),
+            ("GeometryNodeUVUnwrap", |b| Self::GeometryNodeUVUnwrap(GeometryNodeUVUnwrap::unchecked_from_bound(b))),
+            ("GeometryNodeVertexOfCorner", |b| Self::GeometryNodeVertexOfCorner(GeometryNodeVertexOfCorner::unchecked_from_bound(b))),
+            ("GeometryNodeViewer", |b| Self::GeometryNodeViewer(GeometryNodeViewer::unchecked_from_bound(b))),
+            ("GeometryNodeViewportTransform", |b| Self::GeometryNodeViewportTransform(GeometryNodeViewportTransform::unchecked_from_bound(b))),
+            ("GeometryNodeVolumeCube", |b| Self::GeometryNodeVolumeCube(GeometryNodeVolumeCube::unchecked_from_bound(b))),
+            ("GeometryNodeVolumeToMesh", |b| Self::GeometryNodeVolumeToMesh(GeometryNodeVolumeToMesh::unchecked_from_bound(b))),
+            ("GeometryNodeWarning", |b| Self::GeometryNodeWarning(GeometryNodeWarning::unchecked_from_bound(b))),
+            ("NodeClosureInput", |b| Self::NodeClosureInput(NodeClosureInput::unchecked_from_bound(b))),
+            ("NodeClosureOutput", |b| Self::NodeClosureOutput(NodeClosureOutput::unchecked_from_bound(b))),
+            ("NodeCombineBundle", |b| Self::NodeCombineBundle(NodeCombineBundle::unchecked_from_bound(b))),
+            ("NodeEnableOutput", |b| Self::NodeEnableOutput(NodeEnableOutput::unchecked_from_bound(b))),
+            ("NodeEvaluateClosure", |b| Self::NodeEvaluateClosure(NodeEvaluateClosure::unchecked_from_bound(b))),
+            ("NodeFrame", |b| Self::NodeFrame(NodeFrame::unchecked_from_bound(b))),
+            ("NodeGroup", |b| Self::NodeGroup(NodeGroup::unchecked_from_bound(b))),
+            ("NodeGroupInput", |b| Self::NodeGroupInput(NodeGroupInput::unchecked_from_bound(b))),
+            ("NodeGroupOutput", |b| Self::NodeGroupOutput(NodeGroupOutput::unchecked_from_bound(b))),
+            ("NodeJoinBundle", |b| Self::NodeJoinBundle(NodeJoinBundle::unchecked_from_bound(b))),
+            ("NodeReroute", |b| Self::NodeReroute(NodeReroute::unchecked_from_bound(b))),
+            ("NodeSeparateBundle", |b| Self::NodeSeparateBundle(NodeSeparateBundle::unchecked_from_bound(b))),
+            ("ShaderNodeAddShader", |b| Self::ShaderNodeAddShader(ShaderNodeAddShader::unchecked_from_bound(b))),
+            ("ShaderNodeAmbientOcclusion", |b| Self::ShaderNodeAmbientOcclusion(ShaderNodeAmbientOcclusion::unchecked_from_bound(b))),
+            ("ShaderNodeAttribute", |b| Self::ShaderNodeAttribute(ShaderNodeAttribute::unchecked_from_bound(b))),
+            ("ShaderNodeBackground", |b| Self::ShaderNodeBackground(ShaderNodeBackground::unchecked_from_bound(b))),
+            ("ShaderNodeBevel", |b| Self::ShaderNodeBevel(ShaderNodeBevel::unchecked_from_bound(b))),
+            ("ShaderNodeBlackbody", |b| Self::ShaderNodeBlackbody(ShaderNodeBlackbody::unchecked_from_bound(b))),
+            ("ShaderNodeBrightContrast", |b| Self::ShaderNodeBrightContrast(ShaderNodeBrightContrast::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfAnisotropic", |b| Self::ShaderNodeBsdfAnisotropic(ShaderNodeBsdfAnisotropic::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfDiffuse", |b| Self::ShaderNodeBsdfDiffuse(ShaderNodeBsdfDiffuse::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfGlass", |b| Self::ShaderNodeBsdfGlass(ShaderNodeBsdfGlass::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfHair", |b| Self::ShaderNodeBsdfHair(ShaderNodeBsdfHair::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfHairPrincipled", |b| Self::ShaderNodeBsdfHairPrincipled(ShaderNodeBsdfHairPrincipled::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfMetallic", |b| Self::ShaderNodeBsdfMetallic(ShaderNodeBsdfMetallic::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfPrincipled", |b| Self::ShaderNodeBsdfPrincipled(ShaderNodeBsdfPrincipled::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfRayPortal", |b| Self::ShaderNodeBsdfRayPortal(ShaderNodeBsdfRayPortal::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfRefraction", |b| Self::ShaderNodeBsdfRefraction(ShaderNodeBsdfRefraction::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfSheen", |b| Self::ShaderNodeBsdfSheen(ShaderNodeBsdfSheen::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfToon", |b| Self::ShaderNodeBsdfToon(ShaderNodeBsdfToon::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfTranslucent", |b| Self::ShaderNodeBsdfTranslucent(ShaderNodeBsdfTranslucent::unchecked_from_bound(b))),
+            ("ShaderNodeBsdfTransparent", |b| Self::ShaderNodeBsdfTransparent(ShaderNodeBsdfTransparent::unchecked_from_bound(b))),
+            ("ShaderNodeBump", |b| Self::ShaderNodeBump(ShaderNodeBump::unchecked_from_bound(b))),
+            ("ShaderNodeCameraData", |b| Self::ShaderNodeCameraData(ShaderNodeCameraData::unchecked_from_bound(b))),
+            ("ShaderNodeClamp", |b| Self::ShaderNodeClamp(ShaderNodeClamp::unchecked_from_bound(b))),
+            ("ShaderNodeCombineColor", |b| Self::ShaderNodeCombineColor(ShaderNodeCombineColor::unchecked_from_bound(b))),
+            ("ShaderNodeCombineXYZ", |b| Self::ShaderNodeCombineXYZ(ShaderNodeCombineXYZ::unchecked_from_bound(b))),
+            ("ShaderNodeCustomGroup", |b| Self::ShaderNodeCustomGroup(ShaderNodeCustomGroup::unchecked_from_bound(b))),
+            ("ShaderNodeDisplacement", |b| Self::ShaderNodeDisplacement(ShaderNodeDisplacement::unchecked_from_bound(b))),
+            ("ShaderNodeEeveeSpecular", |b| Self::ShaderNodeEeveeSpecular(ShaderNodeEeveeSpecular::unchecked_from_bound(b))),
+            ("ShaderNodeEmission", |b| Self::ShaderNodeEmission(ShaderNodeEmission::unchecked_from_bound(b))),
+            ("ShaderNodeFloatCurve", |b| Self::ShaderNodeFloatCurve(ShaderNodeFloatCurve::unchecked_from_bound(b))),
+            ("ShaderNodeFresnel", |b| Self::ShaderNodeFresnel(ShaderNodeFresnel::unchecked_from_bound(b))),
+            ("ShaderNodeGamma", |b| Self::ShaderNodeGamma(ShaderNodeGamma::unchecked_from_bound(b))),
+            ("ShaderNodeGroup", |b| Self::ShaderNodeGroup(ShaderNodeGroup::unchecked_from_bound(b))),
+            ("ShaderNodeHairInfo", |b| Self::ShaderNodeHairInfo(ShaderNodeHairInfo::unchecked_from_bound(b))),
+            ("ShaderNodeHoldout", |b| Self::ShaderNodeHoldout(ShaderNodeHoldout::unchecked_from_bound(b))),
+            ("ShaderNodeHueSaturation", |b| Self::ShaderNodeHueSaturation(ShaderNodeHueSaturation::unchecked_from_bound(b))),
+            ("ShaderNodeInvert", |b| Self::ShaderNodeInvert(ShaderNodeInvert::unchecked_from_bound(b))),
+            ("ShaderNodeLayerWeight", |b| Self::ShaderNodeLayerWeight(ShaderNodeLayerWeight::unchecked_from_bound(b))),
+            ("ShaderNodeLightFalloff", |b| Self::ShaderNodeLightFalloff(ShaderNodeLightFalloff::unchecked_from_bound(b))),
+            ("ShaderNodeLightPath", |b| Self::ShaderNodeLightPath(ShaderNodeLightPath::unchecked_from_bound(b))),
+            ("ShaderNodeMapRange", |b| Self::ShaderNodeMapRange(ShaderNodeMapRange::unchecked_from_bound(b))),
+            ("ShaderNodeMapping", |b| Self::ShaderNodeMapping(ShaderNodeMapping::unchecked_from_bound(b))),
+            ("ShaderNodeMath", |b| Self::ShaderNodeMath(ShaderNodeMath::unchecked_from_bound(b))),
+            ("ShaderNodeMix", |b| Self::ShaderNodeMix(ShaderNodeMix::unchecked_from_bound(b))),
+            ("ShaderNodeMixRGB", |b| Self::ShaderNodeMixRGB(ShaderNodeMixRGB::unchecked_from_bound(b))),
+            ("ShaderNodeMixShader", |b| Self::ShaderNodeMixShader(ShaderNodeMixShader::unchecked_from_bound(b))),
+            ("ShaderNodeNewGeometry", |b| Self::ShaderNodeNewGeometry(ShaderNodeNewGeometry::unchecked_from_bound(b))),
+            ("ShaderNodeNormal", |b| Self::ShaderNodeNormal(ShaderNodeNormal::unchecked_from_bound(b))),
+            ("ShaderNodeNormalMap", |b| Self::ShaderNodeNormalMap(ShaderNodeNormalMap::unchecked_from_bound(b))),
+            ("ShaderNodeObjectInfo", |b| Self::ShaderNodeObjectInfo(ShaderNodeObjectInfo::unchecked_from_bound(b))),
+            ("ShaderNodeOutputAOV", |b| Self::ShaderNodeOutputAOV(ShaderNodeOutputAOV::unchecked_from_bound(b))),
+            ("ShaderNodeOutputLight", |b| Self::ShaderNodeOutputLight(ShaderNodeOutputLight::unchecked_from_bound(b))),
+            ("ShaderNodeOutputLineStyle", |b| Self::ShaderNodeOutputLineStyle(ShaderNodeOutputLineStyle::unchecked_from_bound(b))),
+            ("ShaderNodeOutputMaterial", |b| Self::ShaderNodeOutputMaterial(ShaderNodeOutputMaterial::unchecked_from_bound(b))),
+            ("ShaderNodeOutputWorld", |b| Self::ShaderNodeOutputWorld(ShaderNodeOutputWorld::unchecked_from_bound(b))),
+            ("ShaderNodeParticleInfo", |b| Self::ShaderNodeParticleInfo(ShaderNodeParticleInfo::unchecked_from_bound(b))),
+            ("ShaderNodePointInfo", |b| Self::ShaderNodePointInfo(ShaderNodePointInfo::unchecked_from_bound(b))),
+            ("ShaderNodeRGB", |b| Self::ShaderNodeRGB(ShaderNodeRGB::unchecked_from_bound(b))),
+            ("ShaderNodeRGBCurve", |b| Self::ShaderNodeRGBCurve(ShaderNodeRGBCurve::unchecked_from_bound(b))),
+            ("ShaderNodeRGBToBW", |b| Self::ShaderNodeRGBToBW(ShaderNodeRGBToBW::unchecked_from_bound(b))),
+            ("ShaderNodeRadialTiling", |b| Self::ShaderNodeRadialTiling(ShaderNodeRadialTiling::unchecked_from_bound(b))),
+            ("ShaderNodeScript", |b| Self::ShaderNodeScript(ShaderNodeScript::unchecked_from_bound(b))),
+            ("ShaderNodeSeparateColor", |b| Self::ShaderNodeSeparateColor(ShaderNodeSeparateColor::unchecked_from_bound(b))),
+            ("ShaderNodeSeparateXYZ", |b| Self::ShaderNodeSeparateXYZ(ShaderNodeSeparateXYZ::unchecked_from_bound(b))),
+            ("ShaderNodeShaderToRGB", |b| Self::ShaderNodeShaderToRGB(ShaderNodeShaderToRGB::unchecked_from_bound(b))),
+            ("ShaderNodeSqueeze", |b| Self::ShaderNodeSqueeze(ShaderNodeSqueeze::unchecked_from_bound(b))),
+            ("ShaderNodeSubsurfaceScattering", |b| Self::ShaderNodeSubsurfaceScattering(ShaderNodeSubsurfaceScattering::unchecked_from_bound(b))),
+            ("ShaderNodeTangent", |b| Self::ShaderNodeTangent(ShaderNodeTangent::unchecked_from_bound(b))),
+            ("ShaderNodeTexBrick", |b| Self::ShaderNodeTexBrick(ShaderNodeTexBrick::unchecked_from_bound(b))),
+            ("ShaderNodeTexChecker", |b| Self::ShaderNodeTexChecker(ShaderNodeTexChecker::unchecked_from_bound(b))),
+            ("ShaderNodeTexCoord", |b| Self::ShaderNodeTexCoord(ShaderNodeTexCoord::unchecked_from_bound(b))),
+            ("ShaderNodeTexEnvironment", |b| Self::ShaderNodeTexEnvironment(ShaderNodeTexEnvironment::unchecked_from_bound(b))),
+            ("ShaderNodeTexGabor", |b| Self::ShaderNodeTexGabor(ShaderNodeTexGabor::unchecked_from_bound(b))),
+            ("ShaderNodeTexGradient", |b| Self::ShaderNodeTexGradient(ShaderNodeTexGradient::unchecked_from_bound(b))),
+            ("ShaderNodeTexIES", |b| Self::ShaderNodeTexIES(ShaderNodeTexIES::unchecked_from_bound(b))),
+            ("ShaderNodeTexImage", |b| Self::ShaderNodeTexImage(ShaderNodeTexImage::unchecked_from_bound(b))),
+            ("ShaderNodeTexMagic", |b| Self::ShaderNodeTexMagic(ShaderNodeTexMagic::unchecked_from_bound(b))),
+            ("ShaderNodeTexNoise", |b| Self::ShaderNodeTexNoise(ShaderNodeTexNoise::unchecked_from_bound(b))),
+            ("ShaderNodeTexSky", |b| Self::ShaderNodeTexSky(ShaderNodeTexSky::unchecked_from_bound(b))),
+            ("ShaderNodeTexVoronoi", |b| Self::ShaderNodeTexVoronoi(ShaderNodeTexVoronoi::unchecked_from_bound(b))),
+            ("ShaderNodeTexWave", |b| Self::ShaderNodeTexWave(ShaderNodeTexWave::unchecked_from_bound(b))),
+            ("ShaderNodeTexWhiteNoise", |b| Self::ShaderNodeTexWhiteNoise(ShaderNodeTexWhiteNoise::unchecked_from_bound(b))),
+            ("ShaderNodeUVAlongStroke", |b| Self::ShaderNodeUVAlongStroke(ShaderNodeUVAlongStroke::unchecked_from_bound(b))),
+            ("ShaderNodeUVMap", |b| Self::ShaderNodeUVMap(ShaderNodeUVMap::unchecked_from_bound(b))),
+            ("ShaderNodeValToRGB", |b| Self::ShaderNodeValToRGB(ShaderNodeValToRGB::unchecked_from_bound(b))),
+            ("ShaderNodeValue", |b| Self::ShaderNodeValue(ShaderNodeValue::unchecked_from_bound(b))),
+            ("ShaderNodeVectorCurve", |b| Self::ShaderNodeVectorCurve(ShaderNodeVectorCurve::unchecked_from_bound(b))),
+            ("ShaderNodeVectorDisplacement", |b| Self::ShaderNodeVectorDisplacement(ShaderNodeVectorDisplacement::unchecked_from_bound(b))),
+            ("ShaderNodeVectorMath", |b| Self::ShaderNodeVectorMath(ShaderNodeVectorMath::unchecked_from_bound(b))),
+            ("ShaderNodeVectorRotate", |b| Self::ShaderNodeVectorRotate(ShaderNodeVectorRotate::unchecked_from_bound(b))),
+            ("ShaderNodeVectorTransform", |b| Self::ShaderNodeVectorTransform(ShaderNodeVectorTransform::unchecked_from_bound(b))),
+            ("ShaderNodeVertexColor", |b| Self::ShaderNodeVertexColor(ShaderNodeVertexColor::unchecked_from_bound(b))),
+            ("ShaderNodeVolumeAbsorption", |b| Self::ShaderNodeVolumeAbsorption(ShaderNodeVolumeAbsorption::unchecked_from_bound(b))),
+            ("ShaderNodeVolumeCoefficients", |b| Self::ShaderNodeVolumeCoefficients(ShaderNodeVolumeCoefficients::unchecked_from_bound(b))),
+            ("ShaderNodeVolumeInfo", |b| Self::ShaderNodeVolumeInfo(ShaderNodeVolumeInfo::unchecked_from_bound(b))),
+            ("ShaderNodeVolumePrincipled", |b| Self::ShaderNodeVolumePrincipled(ShaderNodeVolumePrincipled::unchecked_from_bound(b))),
+            ("ShaderNodeVolumeScatter", |b| Self::ShaderNodeVolumeScatter(ShaderNodeVolumeScatter::unchecked_from_bound(b))),
+            ("ShaderNodeWavelength", |b| Self::ShaderNodeWavelength(ShaderNodeWavelength::unchecked_from_bound(b))),
+            ("ShaderNodeWireframe", |b| Self::ShaderNodeWireframe(ShaderNodeWireframe::unchecked_from_bound(b))),
+            ("TextureNodeAt", |b| Self::TextureNodeAt(TextureNodeAt::unchecked_from_bound(b))),
+            ("TextureNodeBricks", |b| Self::TextureNodeBricks(TextureNodeBricks::unchecked_from_bound(b))),
+            ("TextureNodeChecker", |b| Self::TextureNodeChecker(TextureNodeChecker::unchecked_from_bound(b))),
+            ("TextureNodeCombineColor", |b| Self::TextureNodeCombineColor(TextureNodeCombineColor::unchecked_from_bound(b))),
+            ("TextureNodeCompose", |b| Self::TextureNodeCompose(TextureNodeCompose::unchecked_from_bound(b))),
+            ("TextureNodeCoordinates", |b| Self::TextureNodeCoordinates(TextureNodeCoordinates::unchecked_from_bound(b))),
+            ("TextureNodeCurveRGB", |b| Self::TextureNodeCurveRGB(TextureNodeCurveRGB::unchecked_from_bound(b))),
+            ("TextureNodeCurveTime", |b| Self::TextureNodeCurveTime(TextureNodeCurveTime::unchecked_from_bound(b))),
+            ("TextureNodeDecompose", |b| Self::TextureNodeDecompose(TextureNodeDecompose::unchecked_from_bound(b))),
+            ("TextureNodeDistance", |b| Self::TextureNodeDistance(TextureNodeDistance::unchecked_from_bound(b))),
+            ("TextureNodeGroup", |b| Self::TextureNodeGroup(TextureNodeGroup::unchecked_from_bound(b))),
+            ("TextureNodeHueSaturation", |b| Self::TextureNodeHueSaturation(TextureNodeHueSaturation::unchecked_from_bound(b))),
+            ("TextureNodeImage", |b| Self::TextureNodeImage(TextureNodeImage::unchecked_from_bound(b))),
+            ("TextureNodeInvert", |b| Self::TextureNodeInvert(TextureNodeInvert::unchecked_from_bound(b))),
+            ("TextureNodeMath", |b| Self::TextureNodeMath(TextureNodeMath::unchecked_from_bound(b))),
+            ("TextureNodeMixRGB", |b| Self::TextureNodeMixRGB(TextureNodeMixRGB::unchecked_from_bound(b))),
+            ("TextureNodeOutput", |b| Self::TextureNodeOutput(TextureNodeOutput::unchecked_from_bound(b))),
+            ("TextureNodeRGBToBW", |b| Self::TextureNodeRGBToBW(TextureNodeRGBToBW::unchecked_from_bound(b))),
+            ("TextureNodeRotate", |b| Self::TextureNodeRotate(TextureNodeRotate::unchecked_from_bound(b))),
+            ("TextureNodeScale", |b| Self::TextureNodeScale(TextureNodeScale::unchecked_from_bound(b))),
+            ("TextureNodeSeparateColor", |b| Self::TextureNodeSeparateColor(TextureNodeSeparateColor::unchecked_from_bound(b))),
+            ("TextureNodeTexBlend", |b| Self::TextureNodeTexBlend(TextureNodeTexBlend::unchecked_from_bound(b))),
+            ("TextureNodeTexClouds", |b| Self::TextureNodeTexClouds(TextureNodeTexClouds::unchecked_from_bound(b))),
+            ("TextureNodeTexDistNoise", |b| Self::TextureNodeTexDistNoise(TextureNodeTexDistNoise::unchecked_from_bound(b))),
+            ("TextureNodeTexMagic", |b| Self::TextureNodeTexMagic(TextureNodeTexMagic::unchecked_from_bound(b))),
+            ("TextureNodeTexMarble", |b| Self::TextureNodeTexMarble(TextureNodeTexMarble::unchecked_from_bound(b))),
+            ("TextureNodeTexMusgrave", |b| Self::TextureNodeTexMusgrave(TextureNodeTexMusgrave::unchecked_from_bound(b))),
+            ("TextureNodeTexNoise", |b| Self::TextureNodeTexNoise(TextureNodeTexNoise::unchecked_from_bound(b))),
+            ("TextureNodeTexStucci", |b| Self::TextureNodeTexStucci(TextureNodeTexStucci::unchecked_from_bound(b))),
+            ("TextureNodeTexVoronoi", |b| Self::TextureNodeTexVoronoi(TextureNodeTexVoronoi::unchecked_from_bound(b))),
+            ("TextureNodeTexWood", |b| Self::TextureNodeTexWood(TextureNodeTexWood::unchecked_from_bound(b))),
+            ("TextureNodeTexture", |b| Self::TextureNodeTexture(TextureNodeTexture::unchecked_from_bound(b))),
+            ("TextureNodeTranslate", |b| Self::TextureNodeTranslate(TextureNodeTranslate::unchecked_from_bound(b))),
+            ("TextureNodeValToNor", |b| Self::TextureNodeValToNor(TextureNodeValToNor::unchecked_from_bound(b))),
+            ("TextureNodeValToRGB", |b| Self::TextureNodeValToRGB(TextureNodeValToRGB::unchecked_from_bound(b))),
+            ("TextureNodeViewer", |b| Self::TextureNodeViewer(TextureNodeViewer::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeNodeInternal: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeNodeInternal<'py> {
     const PYTHON_TYPE: &'static str = "NodeInternal";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == CompositorNodeAlphaOver::PYTHON_TYPE {
-            return Self::CompositorNodeAlphaOver(CompositorNodeAlphaOver::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeAntiAliasing::PYTHON_TYPE {
-            return Self::CompositorNodeAntiAliasing(CompositorNodeAntiAliasing::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeBilateralblur::PYTHON_TYPE {
-            return Self::CompositorNodeBilateralblur(CompositorNodeBilateralblur::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeBlur::PYTHON_TYPE {
-            return Self::CompositorNodeBlur(CompositorNodeBlur::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeBokehBlur::PYTHON_TYPE {
-            return Self::CompositorNodeBokehBlur(CompositorNodeBokehBlur::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeBokehImage::PYTHON_TYPE {
-            return Self::CompositorNodeBokehImage(CompositorNodeBokehImage::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeBoxMask::PYTHON_TYPE {
-            return Self::CompositorNodeBoxMask(CompositorNodeBoxMask::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeBrightContrast::PYTHON_TYPE {
-            return Self::CompositorNodeBrightContrast(CompositorNodeBrightContrast::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeChannelMatte::PYTHON_TYPE {
-            return Self::CompositorNodeChannelMatte(CompositorNodeChannelMatte::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeChromaMatte::PYTHON_TYPE {
-            return Self::CompositorNodeChromaMatte(CompositorNodeChromaMatte::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeColorBalance::PYTHON_TYPE {
-            return Self::CompositorNodeColorBalance(CompositorNodeColorBalance::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeColorCorrection::PYTHON_TYPE {
-            return Self::CompositorNodeColorCorrection(CompositorNodeColorCorrection::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeColorMatte::PYTHON_TYPE {
-            return Self::CompositorNodeColorMatte(CompositorNodeColorMatte::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeColorSpill::PYTHON_TYPE {
-            return Self::CompositorNodeColorSpill(CompositorNodeColorSpill::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeCombineColor::PYTHON_TYPE {
-            return Self::CompositorNodeCombineColor(CompositorNodeCombineColor::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeConvertColorSpace::PYTHON_TYPE {
-            return Self::CompositorNodeConvertColorSpace(CompositorNodeConvertColorSpace::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeConvertToDisplay::PYTHON_TYPE {
-            return Self::CompositorNodeConvertToDisplay(CompositorNodeConvertToDisplay::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeConvolve::PYTHON_TYPE {
-            return Self::CompositorNodeConvolve(CompositorNodeConvolve::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeCornerPin::PYTHON_TYPE {
-            return Self::CompositorNodeCornerPin(CompositorNodeCornerPin::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeCrop::PYTHON_TYPE {
-            return Self::CompositorNodeCrop(CompositorNodeCrop::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeCryptomatte::PYTHON_TYPE {
-            return Self::CompositorNodeCryptomatte(CompositorNodeCryptomatte::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeCryptomatteV2::PYTHON_TYPE {
-            return Self::CompositorNodeCryptomatteV2(CompositorNodeCryptomatteV2::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeCurveRGB::PYTHON_TYPE {
-            return Self::CompositorNodeCurveRGB(CompositorNodeCurveRGB::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeCustomGroup::PYTHON_TYPE {
-            return Self::CompositorNodeCustomGroup(CompositorNodeCustomGroup::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeDBlur::PYTHON_TYPE {
-            return Self::CompositorNodeDBlur(CompositorNodeDBlur::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeDefocus::PYTHON_TYPE {
-            return Self::CompositorNodeDefocus(CompositorNodeDefocus::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeDenoise::PYTHON_TYPE {
-            return Self::CompositorNodeDenoise(CompositorNodeDenoise::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeDespeckle::PYTHON_TYPE {
-            return Self::CompositorNodeDespeckle(CompositorNodeDespeckle::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeDiffMatte::PYTHON_TYPE {
-            return Self::CompositorNodeDiffMatte(CompositorNodeDiffMatte::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeDilateErode::PYTHON_TYPE {
-            return Self::CompositorNodeDilateErode(CompositorNodeDilateErode::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeDisplace::PYTHON_TYPE {
-            return Self::CompositorNodeDisplace(CompositorNodeDisplace::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeDistanceMatte::PYTHON_TYPE {
-            return Self::CompositorNodeDistanceMatte(CompositorNodeDistanceMatte::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeDoubleEdgeMask::PYTHON_TYPE {
-            return Self::CompositorNodeDoubleEdgeMask(CompositorNodeDoubleEdgeMask::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeEllipseMask::PYTHON_TYPE {
-            return Self::CompositorNodeEllipseMask(CompositorNodeEllipseMask::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeExposure::PYTHON_TYPE {
-            return Self::CompositorNodeExposure(CompositorNodeExposure::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeFilter::PYTHON_TYPE {
-            return Self::CompositorNodeFilter(CompositorNodeFilter::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeFlip::PYTHON_TYPE {
-            return Self::CompositorNodeFlip(CompositorNodeFlip::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeGamma::PYTHON_TYPE {
-            return Self::CompositorNodeGamma(CompositorNodeGamma::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeGlare::PYTHON_TYPE {
-            return Self::CompositorNodeGlare(CompositorNodeGlare::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeGroup::PYTHON_TYPE {
-            return Self::CompositorNodeGroup(CompositorNodeGroup::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeHueCorrect::PYTHON_TYPE {
-            return Self::CompositorNodeHueCorrect(CompositorNodeHueCorrect::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeHueSat::PYTHON_TYPE {
-            return Self::CompositorNodeHueSat(CompositorNodeHueSat::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeIDMask::PYTHON_TYPE {
-            return Self::CompositorNodeIDMask(CompositorNodeIDMask::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeImage::PYTHON_TYPE {
-            return Self::CompositorNodeImage(CompositorNodeImage::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeImageCoordinates::PYTHON_TYPE {
-            return Self::CompositorNodeImageCoordinates(CompositorNodeImageCoordinates::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeImageInfo::PYTHON_TYPE {
-            return Self::CompositorNodeImageInfo(CompositorNodeImageInfo::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeInpaint::PYTHON_TYPE {
-            return Self::CompositorNodeInpaint(CompositorNodeInpaint::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeInvert::PYTHON_TYPE {
-            return Self::CompositorNodeInvert(CompositorNodeInvert::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeKeying::PYTHON_TYPE {
-            return Self::CompositorNodeKeying(CompositorNodeKeying::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeKeyingScreen::PYTHON_TYPE {
-            return Self::CompositorNodeKeyingScreen(CompositorNodeKeyingScreen::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeKuwahara::PYTHON_TYPE {
-            return Self::CompositorNodeKuwahara(CompositorNodeKuwahara::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeLensdist::PYTHON_TYPE {
-            return Self::CompositorNodeLensdist(CompositorNodeLensdist::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeLevels::PYTHON_TYPE {
-            return Self::CompositorNodeLevels(CompositorNodeLevels::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeLumaMatte::PYTHON_TYPE {
-            return Self::CompositorNodeLumaMatte(CompositorNodeLumaMatte::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeMapUV::PYTHON_TYPE {
-            return Self::CompositorNodeMapUV(CompositorNodeMapUV::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeMask::PYTHON_TYPE {
-            return Self::CompositorNodeMask(CompositorNodeMask::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeMovieClip::PYTHON_TYPE {
-            return Self::CompositorNodeMovieClip(CompositorNodeMovieClip::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeMovieDistortion::PYTHON_TYPE {
-            return Self::CompositorNodeMovieDistortion(CompositorNodeMovieDistortion::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeNormal::PYTHON_TYPE {
-            return Self::CompositorNodeNormal(CompositorNodeNormal::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeNormalize::PYTHON_TYPE {
-            return Self::CompositorNodeNormalize(CompositorNodeNormalize::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeOutputFile::PYTHON_TYPE {
-            return Self::CompositorNodeOutputFile(CompositorNodeOutputFile::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodePixelate::PYTHON_TYPE {
-            return Self::CompositorNodePixelate(CompositorNodePixelate::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodePlaneTrackDeform::PYTHON_TYPE {
-            return Self::CompositorNodePlaneTrackDeform(CompositorNodePlaneTrackDeform::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodePosterize::PYTHON_TYPE {
-            return Self::CompositorNodePosterize(CompositorNodePosterize::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodePremulKey::PYTHON_TYPE {
-            return Self::CompositorNodePremulKey(CompositorNodePremulKey::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeRGB::PYTHON_TYPE {
-            return Self::CompositorNodeRGB(CompositorNodeRGB::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeRGBToBW::PYTHON_TYPE {
-            return Self::CompositorNodeRGBToBW(CompositorNodeRGBToBW::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeRLayers::PYTHON_TYPE {
-            return Self::CompositorNodeRLayers(CompositorNodeRLayers::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeRelativeToPixel::PYTHON_TYPE {
-            return Self::CompositorNodeRelativeToPixel(CompositorNodeRelativeToPixel::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeRotate::PYTHON_TYPE {
-            return Self::CompositorNodeRotate(CompositorNodeRotate::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeScale::PYTHON_TYPE {
-            return Self::CompositorNodeScale(CompositorNodeScale::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeSceneTime::PYTHON_TYPE {
-            return Self::CompositorNodeSceneTime(CompositorNodeSceneTime::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeSeparateColor::PYTHON_TYPE {
-            return Self::CompositorNodeSeparateColor(CompositorNodeSeparateColor::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeSetAlpha::PYTHON_TYPE {
-            return Self::CompositorNodeSetAlpha(CompositorNodeSetAlpha::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeSplit::PYTHON_TYPE {
-            return Self::CompositorNodeSplit(CompositorNodeSplit::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeStabilize::PYTHON_TYPE {
-            return Self::CompositorNodeStabilize(CompositorNodeStabilize::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeSwitch::PYTHON_TYPE {
-            return Self::CompositorNodeSwitch(CompositorNodeSwitch::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeSwitchView::PYTHON_TYPE {
-            return Self::CompositorNodeSwitchView(CompositorNodeSwitchView::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeTime::PYTHON_TYPE {
-            return Self::CompositorNodeTime(CompositorNodeTime::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeTonemap::PYTHON_TYPE {
-            return Self::CompositorNodeTonemap(CompositorNodeTonemap::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeTrackPos::PYTHON_TYPE {
-            return Self::CompositorNodeTrackPos(CompositorNodeTrackPos::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeTransform::PYTHON_TYPE {
-            return Self::CompositorNodeTransform(CompositorNodeTransform::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeTranslate::PYTHON_TYPE {
-            return Self::CompositorNodeTranslate(CompositorNodeTranslate::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeVecBlur::PYTHON_TYPE {
-            return Self::CompositorNodeVecBlur(CompositorNodeVecBlur::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeViewer::PYTHON_TYPE {
-            return Self::CompositorNodeViewer(CompositorNodeViewer::unchecked_from_bound(raw));
-        }
-        if typ == CompositorNodeZcombine::PYTHON_TYPE {
-            return Self::CompositorNodeZcombine(CompositorNodeZcombine::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeAlignEulerToVector::PYTHON_TYPE {
-            return Self::FunctionNodeAlignEulerToVector(FunctionNodeAlignEulerToVector::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeAlignRotationToVector::PYTHON_TYPE {
-            return Self::FunctionNodeAlignRotationToVector(FunctionNodeAlignRotationToVector::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeAxesToRotation::PYTHON_TYPE {
-            return Self::FunctionNodeAxesToRotation(FunctionNodeAxesToRotation::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeAxisAngleToRotation::PYTHON_TYPE {
-            return Self::FunctionNodeAxisAngleToRotation(FunctionNodeAxisAngleToRotation::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeBitMath::PYTHON_TYPE {
-            return Self::FunctionNodeBitMath(FunctionNodeBitMath::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeBooleanMath::PYTHON_TYPE {
-            return Self::FunctionNodeBooleanMath(FunctionNodeBooleanMath::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeCombineColor::PYTHON_TYPE {
-            return Self::FunctionNodeCombineColor(FunctionNodeCombineColor::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeCombineMatrix::PYTHON_TYPE {
-            return Self::FunctionNodeCombineMatrix(FunctionNodeCombineMatrix::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeCombineTransform::PYTHON_TYPE {
-            return Self::FunctionNodeCombineTransform(FunctionNodeCombineTransform::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeCompare::PYTHON_TYPE {
-            return Self::FunctionNodeCompare(FunctionNodeCompare::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeEulerToRotation::PYTHON_TYPE {
-            return Self::FunctionNodeEulerToRotation(FunctionNodeEulerToRotation::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeFindInString::PYTHON_TYPE {
-            return Self::FunctionNodeFindInString(FunctionNodeFindInString::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeFloatToInt::PYTHON_TYPE {
-            return Self::FunctionNodeFloatToInt(FunctionNodeFloatToInt::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeFormatString::PYTHON_TYPE {
-            return Self::FunctionNodeFormatString(FunctionNodeFormatString::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeHashValue::PYTHON_TYPE {
-            return Self::FunctionNodeHashValue(FunctionNodeHashValue::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeInputBool::PYTHON_TYPE {
-            return Self::FunctionNodeInputBool(FunctionNodeInputBool::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeInputColor::PYTHON_TYPE {
-            return Self::FunctionNodeInputColor(FunctionNodeInputColor::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeInputInt::PYTHON_TYPE {
-            return Self::FunctionNodeInputInt(FunctionNodeInputInt::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeInputRotation::PYTHON_TYPE {
-            return Self::FunctionNodeInputRotation(FunctionNodeInputRotation::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeInputSpecialCharacters::PYTHON_TYPE {
-            return Self::FunctionNodeInputSpecialCharacters(FunctionNodeInputSpecialCharacters::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeInputString::PYTHON_TYPE {
-            return Self::FunctionNodeInputString(FunctionNodeInputString::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeInputVector::PYTHON_TYPE {
-            return Self::FunctionNodeInputVector(FunctionNodeInputVector::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeIntegerMath::PYTHON_TYPE {
-            return Self::FunctionNodeIntegerMath(FunctionNodeIntegerMath::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeInvertMatrix::PYTHON_TYPE {
-            return Self::FunctionNodeInvertMatrix(FunctionNodeInvertMatrix::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeInvertRotation::PYTHON_TYPE {
-            return Self::FunctionNodeInvertRotation(FunctionNodeInvertRotation::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeMatchString::PYTHON_TYPE {
-            return Self::FunctionNodeMatchString(FunctionNodeMatchString::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeMatrixDeterminant::PYTHON_TYPE {
-            return Self::FunctionNodeMatrixDeterminant(FunctionNodeMatrixDeterminant::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeMatrixMultiply::PYTHON_TYPE {
-            return Self::FunctionNodeMatrixMultiply(FunctionNodeMatrixMultiply::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeProjectPoint::PYTHON_TYPE {
-            return Self::FunctionNodeProjectPoint(FunctionNodeProjectPoint::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeQuaternionToRotation::PYTHON_TYPE {
-            return Self::FunctionNodeQuaternionToRotation(FunctionNodeQuaternionToRotation::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeRandomValue::PYTHON_TYPE {
-            return Self::FunctionNodeRandomValue(FunctionNodeRandomValue::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeReplaceString::PYTHON_TYPE {
-            return Self::FunctionNodeReplaceString(FunctionNodeReplaceString::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeRotateEuler::PYTHON_TYPE {
-            return Self::FunctionNodeRotateEuler(FunctionNodeRotateEuler::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeRotateRotation::PYTHON_TYPE {
-            return Self::FunctionNodeRotateRotation(FunctionNodeRotateRotation::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeRotateVector::PYTHON_TYPE {
-            return Self::FunctionNodeRotateVector(FunctionNodeRotateVector::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeRotationToAxisAngle::PYTHON_TYPE {
-            return Self::FunctionNodeRotationToAxisAngle(FunctionNodeRotationToAxisAngle::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeRotationToEuler::PYTHON_TYPE {
-            return Self::FunctionNodeRotationToEuler(FunctionNodeRotationToEuler::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeRotationToQuaternion::PYTHON_TYPE {
-            return Self::FunctionNodeRotationToQuaternion(FunctionNodeRotationToQuaternion::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeSeparateColor::PYTHON_TYPE {
-            return Self::FunctionNodeSeparateColor(FunctionNodeSeparateColor::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeSeparateMatrix::PYTHON_TYPE {
-            return Self::FunctionNodeSeparateMatrix(FunctionNodeSeparateMatrix::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeSeparateTransform::PYTHON_TYPE {
-            return Self::FunctionNodeSeparateTransform(FunctionNodeSeparateTransform::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeSliceString::PYTHON_TYPE {
-            return Self::FunctionNodeSliceString(FunctionNodeSliceString::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeStringLength::PYTHON_TYPE {
-            return Self::FunctionNodeStringLength(FunctionNodeStringLength::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeStringToValue::PYTHON_TYPE {
-            return Self::FunctionNodeStringToValue(FunctionNodeStringToValue::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeTransformDirection::PYTHON_TYPE {
-            return Self::FunctionNodeTransformDirection(FunctionNodeTransformDirection::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeTransformPoint::PYTHON_TYPE {
-            return Self::FunctionNodeTransformPoint(FunctionNodeTransformPoint::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeTransposeMatrix::PYTHON_TYPE {
-            return Self::FunctionNodeTransposeMatrix(FunctionNodeTransposeMatrix::unchecked_from_bound(raw));
-        }
-        if typ == FunctionNodeValueToString::PYTHON_TYPE {
-            return Self::FunctionNodeValueToString(FunctionNodeValueToString::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeAccumulateField::PYTHON_TYPE {
-            return Self::GeometryNodeAccumulateField(GeometryNodeAccumulateField::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeAttributeDomainSize::PYTHON_TYPE {
-            return Self::GeometryNodeAttributeDomainSize(GeometryNodeAttributeDomainSize::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeAttributeStatistic::PYTHON_TYPE {
-            return Self::GeometryNodeAttributeStatistic(GeometryNodeAttributeStatistic::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeBake::PYTHON_TYPE {
-            return Self::GeometryNodeBake(GeometryNodeBake::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeBlurAttribute::PYTHON_TYPE {
-            return Self::GeometryNodeBlurAttribute(GeometryNodeBlurAttribute::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeBoundBox::PYTHON_TYPE {
-            return Self::GeometryNodeBoundBox(GeometryNodeBoundBox::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCameraInfo::PYTHON_TYPE {
-            return Self::GeometryNodeCameraInfo(GeometryNodeCameraInfo::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCaptureAttribute::PYTHON_TYPE {
-            return Self::GeometryNodeCaptureAttribute(GeometryNodeCaptureAttribute::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCollectionInfo::PYTHON_TYPE {
-            return Self::GeometryNodeCollectionInfo(GeometryNodeCollectionInfo::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeConvexHull::PYTHON_TYPE {
-            return Self::GeometryNodeConvexHull(GeometryNodeConvexHull::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCornersOfEdge::PYTHON_TYPE {
-            return Self::GeometryNodeCornersOfEdge(GeometryNodeCornersOfEdge::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCornersOfFace::PYTHON_TYPE {
-            return Self::GeometryNodeCornersOfFace(GeometryNodeCornersOfFace::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCornersOfVertex::PYTHON_TYPE {
-            return Self::GeometryNodeCornersOfVertex(GeometryNodeCornersOfVertex::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveArc::PYTHON_TYPE {
-            return Self::GeometryNodeCurveArc(GeometryNodeCurveArc::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveEndpointSelection::PYTHON_TYPE {
-            return Self::GeometryNodeCurveEndpointSelection(GeometryNodeCurveEndpointSelection::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveHandleTypeSelection::PYTHON_TYPE {
-            return Self::GeometryNodeCurveHandleTypeSelection(GeometryNodeCurveHandleTypeSelection::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveLength::PYTHON_TYPE {
-            return Self::GeometryNodeCurveLength(GeometryNodeCurveLength::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveOfPoint::PYTHON_TYPE {
-            return Self::GeometryNodeCurveOfPoint(GeometryNodeCurveOfPoint::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurvePrimitiveBezierSegment::PYTHON_TYPE {
-            return Self::GeometryNodeCurvePrimitiveBezierSegment(GeometryNodeCurvePrimitiveBezierSegment::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurvePrimitiveCircle::PYTHON_TYPE {
-            return Self::GeometryNodeCurvePrimitiveCircle(GeometryNodeCurvePrimitiveCircle::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurvePrimitiveLine::PYTHON_TYPE {
-            return Self::GeometryNodeCurvePrimitiveLine(GeometryNodeCurvePrimitiveLine::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurvePrimitiveQuadrilateral::PYTHON_TYPE {
-            return Self::GeometryNodeCurvePrimitiveQuadrilateral(GeometryNodeCurvePrimitiveQuadrilateral::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveQuadraticBezier::PYTHON_TYPE {
-            return Self::GeometryNodeCurveQuadraticBezier(GeometryNodeCurveQuadraticBezier::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveSetHandles::PYTHON_TYPE {
-            return Self::GeometryNodeCurveSetHandles(GeometryNodeCurveSetHandles::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveSpiral::PYTHON_TYPE {
-            return Self::GeometryNodeCurveSpiral(GeometryNodeCurveSpiral::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveSplineType::PYTHON_TYPE {
-            return Self::GeometryNodeCurveSplineType(GeometryNodeCurveSplineType::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveStar::PYTHON_TYPE {
-            return Self::GeometryNodeCurveStar(GeometryNodeCurveStar::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveToMesh::PYTHON_TYPE {
-            return Self::GeometryNodeCurveToMesh(GeometryNodeCurveToMesh::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurveToPoints::PYTHON_TYPE {
-            return Self::GeometryNodeCurveToPoints(GeometryNodeCurveToPoints::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCurvesToGreasePencil::PYTHON_TYPE {
-            return Self::GeometryNodeCurvesToGreasePencil(GeometryNodeCurvesToGreasePencil::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeCustomGroup::PYTHON_TYPE {
-            return Self::GeometryNodeCustomGroup(GeometryNodeCustomGroup::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeDeformCurvesOnSurface::PYTHON_TYPE {
-            return Self::GeometryNodeDeformCurvesOnSurface(GeometryNodeDeformCurvesOnSurface::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeDeleteGeometry::PYTHON_TYPE {
-            return Self::GeometryNodeDeleteGeometry(GeometryNodeDeleteGeometry::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeDistributePointsInGrid::PYTHON_TYPE {
-            return Self::GeometryNodeDistributePointsInGrid(GeometryNodeDistributePointsInGrid::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeDistributePointsInVolume::PYTHON_TYPE {
-            return Self::GeometryNodeDistributePointsInVolume(GeometryNodeDistributePointsInVolume::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeDistributePointsOnFaces::PYTHON_TYPE {
-            return Self::GeometryNodeDistributePointsOnFaces(GeometryNodeDistributePointsOnFaces::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeDualMesh::PYTHON_TYPE {
-            return Self::GeometryNodeDualMesh(GeometryNodeDualMesh::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeDuplicateElements::PYTHON_TYPE {
-            return Self::GeometryNodeDuplicateElements(GeometryNodeDuplicateElements::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeEdgePathsToCurves::PYTHON_TYPE {
-            return Self::GeometryNodeEdgePathsToCurves(GeometryNodeEdgePathsToCurves::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeEdgePathsToSelection::PYTHON_TYPE {
-            return Self::GeometryNodeEdgePathsToSelection(GeometryNodeEdgePathsToSelection::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeEdgesOfCorner::PYTHON_TYPE {
-            return Self::GeometryNodeEdgesOfCorner(GeometryNodeEdgesOfCorner::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeEdgesOfVertex::PYTHON_TYPE {
-            return Self::GeometryNodeEdgesOfVertex(GeometryNodeEdgesOfVertex::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeEdgesToFaceGroups::PYTHON_TYPE {
-            return Self::GeometryNodeEdgesToFaceGroups(GeometryNodeEdgesToFaceGroups::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeExtrudeMesh::PYTHON_TYPE {
-            return Self::GeometryNodeExtrudeMesh(GeometryNodeExtrudeMesh::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFaceOfCorner::PYTHON_TYPE {
-            return Self::GeometryNodeFaceOfCorner(GeometryNodeFaceOfCorner::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFieldAtIndex::PYTHON_TYPE {
-            return Self::GeometryNodeFieldAtIndex(GeometryNodeFieldAtIndex::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFieldAverage::PYTHON_TYPE {
-            return Self::GeometryNodeFieldAverage(GeometryNodeFieldAverage::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFieldMinAndMax::PYTHON_TYPE {
-            return Self::GeometryNodeFieldMinAndMax(GeometryNodeFieldMinAndMax::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFieldOnDomain::PYTHON_TYPE {
-            return Self::GeometryNodeFieldOnDomain(GeometryNodeFieldOnDomain::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFieldToGrid::PYTHON_TYPE {
-            return Self::GeometryNodeFieldToGrid(GeometryNodeFieldToGrid::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFieldVariance::PYTHON_TYPE {
-            return Self::GeometryNodeFieldVariance(GeometryNodeFieldVariance::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFillCurve::PYTHON_TYPE {
-            return Self::GeometryNodeFillCurve(GeometryNodeFillCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFilletCurve::PYTHON_TYPE {
-            return Self::GeometryNodeFilletCurve(GeometryNodeFilletCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeFlipFaces::PYTHON_TYPE {
-            return Self::GeometryNodeFlipFaces(GeometryNodeFlipFaces::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeForeachGeometryElementInput::PYTHON_TYPE {
-            return Self::GeometryNodeForeachGeometryElementInput(GeometryNodeForeachGeometryElementInput::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeForeachGeometryElementOutput::PYTHON_TYPE {
-            return Self::GeometryNodeForeachGeometryElementOutput(GeometryNodeForeachGeometryElementOutput::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGeometryToInstance::PYTHON_TYPE {
-            return Self::GeometryNodeGeometryToInstance(GeometryNodeGeometryToInstance::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGetNamedGrid::PYTHON_TYPE {
-            return Self::GeometryNodeGetNamedGrid(GeometryNodeGetNamedGrid::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGizmoDial::PYTHON_TYPE {
-            return Self::GeometryNodeGizmoDial(GeometryNodeGizmoDial::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGizmoLinear::PYTHON_TYPE {
-            return Self::GeometryNodeGizmoLinear(GeometryNodeGizmoLinear::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGizmoTransform::PYTHON_TYPE {
-            return Self::GeometryNodeGizmoTransform(GeometryNodeGizmoTransform::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGreasePencilToCurves::PYTHON_TYPE {
-            return Self::GeometryNodeGreasePencilToCurves(GeometryNodeGreasePencilToCurves::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGridAdvect::PYTHON_TYPE {
-            return Self::GeometryNodeGridAdvect(GeometryNodeGridAdvect::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGridCurl::PYTHON_TYPE {
-            return Self::GeometryNodeGridCurl(GeometryNodeGridCurl::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGridDivergence::PYTHON_TYPE {
-            return Self::GeometryNodeGridDivergence(GeometryNodeGridDivergence::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGridGradient::PYTHON_TYPE {
-            return Self::GeometryNodeGridGradient(GeometryNodeGridGradient::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGridInfo::PYTHON_TYPE {
-            return Self::GeometryNodeGridInfo(GeometryNodeGridInfo::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGridLaplacian::PYTHON_TYPE {
-            return Self::GeometryNodeGridLaplacian(GeometryNodeGridLaplacian::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGridPrune::PYTHON_TYPE {
-            return Self::GeometryNodeGridPrune(GeometryNodeGridPrune::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGridToMesh::PYTHON_TYPE {
-            return Self::GeometryNodeGridToMesh(GeometryNodeGridToMesh::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGridVoxelize::PYTHON_TYPE {
-            return Self::GeometryNodeGridVoxelize(GeometryNodeGridVoxelize::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeGroup::PYTHON_TYPE {
-            return Self::GeometryNodeGroup(GeometryNodeGroup::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeImageInfo::PYTHON_TYPE {
-            return Self::GeometryNodeImageInfo(GeometryNodeImageInfo::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeImageTexture::PYTHON_TYPE {
-            return Self::GeometryNodeImageTexture(GeometryNodeImageTexture::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeImportCSV::PYTHON_TYPE {
-            return Self::GeometryNodeImportCSV(GeometryNodeImportCSV::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeImportOBJ::PYTHON_TYPE {
-            return Self::GeometryNodeImportOBJ(GeometryNodeImportOBJ::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeImportPLY::PYTHON_TYPE {
-            return Self::GeometryNodeImportPLY(GeometryNodeImportPLY::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeImportSTL::PYTHON_TYPE {
-            return Self::GeometryNodeImportSTL(GeometryNodeImportSTL::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeImportText::PYTHON_TYPE {
-            return Self::GeometryNodeImportText(GeometryNodeImportText::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeImportVDB::PYTHON_TYPE {
-            return Self::GeometryNodeImportVDB(GeometryNodeImportVDB::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeIndexOfNearest::PYTHON_TYPE {
-            return Self::GeometryNodeIndexOfNearest(GeometryNodeIndexOfNearest::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeIndexSwitch::PYTHON_TYPE {
-            return Self::GeometryNodeIndexSwitch(GeometryNodeIndexSwitch::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputActiveCamera::PYTHON_TYPE {
-            return Self::GeometryNodeInputActiveCamera(GeometryNodeInputActiveCamera::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputCollection::PYTHON_TYPE {
-            return Self::GeometryNodeInputCollection(GeometryNodeInputCollection::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputCurveHandlePositions::PYTHON_TYPE {
-            return Self::GeometryNodeInputCurveHandlePositions(GeometryNodeInputCurveHandlePositions::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputCurveTilt::PYTHON_TYPE {
-            return Self::GeometryNodeInputCurveTilt(GeometryNodeInputCurveTilt::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputEdgeSmooth::PYTHON_TYPE {
-            return Self::GeometryNodeInputEdgeSmooth(GeometryNodeInputEdgeSmooth::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputID::PYTHON_TYPE {
-            return Self::GeometryNodeInputID(GeometryNodeInputID::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputImage::PYTHON_TYPE {
-            return Self::GeometryNodeInputImage(GeometryNodeInputImage::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputIndex::PYTHON_TYPE {
-            return Self::GeometryNodeInputIndex(GeometryNodeInputIndex::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputInstanceBounds::PYTHON_TYPE {
-            return Self::GeometryNodeInputInstanceBounds(GeometryNodeInputInstanceBounds::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputInstanceRotation::PYTHON_TYPE {
-            return Self::GeometryNodeInputInstanceRotation(GeometryNodeInputInstanceRotation::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputInstanceScale::PYTHON_TYPE {
-            return Self::GeometryNodeInputInstanceScale(GeometryNodeInputInstanceScale::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMaterial::PYTHON_TYPE {
-            return Self::GeometryNodeInputMaterial(GeometryNodeInputMaterial::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMaterialIndex::PYTHON_TYPE {
-            return Self::GeometryNodeInputMaterialIndex(GeometryNodeInputMaterialIndex::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMeshEdgeAngle::PYTHON_TYPE {
-            return Self::GeometryNodeInputMeshEdgeAngle(GeometryNodeInputMeshEdgeAngle::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMeshEdgeNeighbors::PYTHON_TYPE {
-            return Self::GeometryNodeInputMeshEdgeNeighbors(GeometryNodeInputMeshEdgeNeighbors::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMeshEdgeVertices::PYTHON_TYPE {
-            return Self::GeometryNodeInputMeshEdgeVertices(GeometryNodeInputMeshEdgeVertices::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMeshFaceArea::PYTHON_TYPE {
-            return Self::GeometryNodeInputMeshFaceArea(GeometryNodeInputMeshFaceArea::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMeshFaceIsPlanar::PYTHON_TYPE {
-            return Self::GeometryNodeInputMeshFaceIsPlanar(GeometryNodeInputMeshFaceIsPlanar::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMeshFaceNeighbors::PYTHON_TYPE {
-            return Self::GeometryNodeInputMeshFaceNeighbors(GeometryNodeInputMeshFaceNeighbors::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMeshIsland::PYTHON_TYPE {
-            return Self::GeometryNodeInputMeshIsland(GeometryNodeInputMeshIsland::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputMeshVertexNeighbors::PYTHON_TYPE {
-            return Self::GeometryNodeInputMeshVertexNeighbors(GeometryNodeInputMeshVertexNeighbors::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputNamedAttribute::PYTHON_TYPE {
-            return Self::GeometryNodeInputNamedAttribute(GeometryNodeInputNamedAttribute::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputNamedLayerSelection::PYTHON_TYPE {
-            return Self::GeometryNodeInputNamedLayerSelection(GeometryNodeInputNamedLayerSelection::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputNormal::PYTHON_TYPE {
-            return Self::GeometryNodeInputNormal(GeometryNodeInputNormal::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputObject::PYTHON_TYPE {
-            return Self::GeometryNodeInputObject(GeometryNodeInputObject::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputPosition::PYTHON_TYPE {
-            return Self::GeometryNodeInputPosition(GeometryNodeInputPosition::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputRadius::PYTHON_TYPE {
-            return Self::GeometryNodeInputRadius(GeometryNodeInputRadius::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputSceneTime::PYTHON_TYPE {
-            return Self::GeometryNodeInputSceneTime(GeometryNodeInputSceneTime::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputShadeSmooth::PYTHON_TYPE {
-            return Self::GeometryNodeInputShadeSmooth(GeometryNodeInputShadeSmooth::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputShortestEdgePaths::PYTHON_TYPE {
-            return Self::GeometryNodeInputShortestEdgePaths(GeometryNodeInputShortestEdgePaths::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputSplineCyclic::PYTHON_TYPE {
-            return Self::GeometryNodeInputSplineCyclic(GeometryNodeInputSplineCyclic::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputSplineResolution::PYTHON_TYPE {
-            return Self::GeometryNodeInputSplineResolution(GeometryNodeInputSplineResolution::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputTangent::PYTHON_TYPE {
-            return Self::GeometryNodeInputTangent(GeometryNodeInputTangent::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInputVoxelIndex::PYTHON_TYPE {
-            return Self::GeometryNodeInputVoxelIndex(GeometryNodeInputVoxelIndex::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInstanceOnPoints::PYTHON_TYPE {
-            return Self::GeometryNodeInstanceOnPoints(GeometryNodeInstanceOnPoints::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInstanceTransform::PYTHON_TYPE {
-            return Self::GeometryNodeInstanceTransform(GeometryNodeInstanceTransform::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInstancesToPoints::PYTHON_TYPE {
-            return Self::GeometryNodeInstancesToPoints(GeometryNodeInstancesToPoints::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeInterpolateCurves::PYTHON_TYPE {
-            return Self::GeometryNodeInterpolateCurves(GeometryNodeInterpolateCurves::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeIsViewport::PYTHON_TYPE {
-            return Self::GeometryNodeIsViewport(GeometryNodeIsViewport::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeJoinGeometry::PYTHON_TYPE {
-            return Self::GeometryNodeJoinGeometry(GeometryNodeJoinGeometry::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeList::PYTHON_TYPE {
-            return Self::GeometryNodeList(GeometryNodeList::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeListGetItem::PYTHON_TYPE {
-            return Self::GeometryNodeListGetItem(GeometryNodeListGetItem::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeListLength::PYTHON_TYPE {
-            return Self::GeometryNodeListLength(GeometryNodeListLength::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMaterialSelection::PYTHON_TYPE {
-            return Self::GeometryNodeMaterialSelection(GeometryNodeMaterialSelection::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMenuSwitch::PYTHON_TYPE {
-            return Self::GeometryNodeMenuSwitch(GeometryNodeMenuSwitch::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMergeByDistance::PYTHON_TYPE {
-            return Self::GeometryNodeMergeByDistance(GeometryNodeMergeByDistance::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMergeLayers::PYTHON_TYPE {
-            return Self::GeometryNodeMergeLayers(GeometryNodeMergeLayers::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshBoolean::PYTHON_TYPE {
-            return Self::GeometryNodeMeshBoolean(GeometryNodeMeshBoolean::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshCircle::PYTHON_TYPE {
-            return Self::GeometryNodeMeshCircle(GeometryNodeMeshCircle::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshCone::PYTHON_TYPE {
-            return Self::GeometryNodeMeshCone(GeometryNodeMeshCone::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshCube::PYTHON_TYPE {
-            return Self::GeometryNodeMeshCube(GeometryNodeMeshCube::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshCylinder::PYTHON_TYPE {
-            return Self::GeometryNodeMeshCylinder(GeometryNodeMeshCylinder::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshFaceSetBoundaries::PYTHON_TYPE {
-            return Self::GeometryNodeMeshFaceSetBoundaries(GeometryNodeMeshFaceSetBoundaries::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshGrid::PYTHON_TYPE {
-            return Self::GeometryNodeMeshGrid(GeometryNodeMeshGrid::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshIcoSphere::PYTHON_TYPE {
-            return Self::GeometryNodeMeshIcoSphere(GeometryNodeMeshIcoSphere::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshLine::PYTHON_TYPE {
-            return Self::GeometryNodeMeshLine(GeometryNodeMeshLine::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshToCurve::PYTHON_TYPE {
-            return Self::GeometryNodeMeshToCurve(GeometryNodeMeshToCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshToDensityGrid::PYTHON_TYPE {
-            return Self::GeometryNodeMeshToDensityGrid(GeometryNodeMeshToDensityGrid::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshToPoints::PYTHON_TYPE {
-            return Self::GeometryNodeMeshToPoints(GeometryNodeMeshToPoints::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshToSDFGrid::PYTHON_TYPE {
-            return Self::GeometryNodeMeshToSDFGrid(GeometryNodeMeshToSDFGrid::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshToVolume::PYTHON_TYPE {
-            return Self::GeometryNodeMeshToVolume(GeometryNodeMeshToVolume::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeMeshUVSphere::PYTHON_TYPE {
-            return Self::GeometryNodeMeshUVSphere(GeometryNodeMeshUVSphere::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeObjectInfo::PYTHON_TYPE {
-            return Self::GeometryNodeObjectInfo(GeometryNodeObjectInfo::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeOffsetCornerInFace::PYTHON_TYPE {
-            return Self::GeometryNodeOffsetCornerInFace(GeometryNodeOffsetCornerInFace::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeOffsetPointInCurve::PYTHON_TYPE {
-            return Self::GeometryNodeOffsetPointInCurve(GeometryNodeOffsetPointInCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodePoints::PYTHON_TYPE {
-            return Self::GeometryNodePoints(GeometryNodePoints::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodePointsOfCurve::PYTHON_TYPE {
-            return Self::GeometryNodePointsOfCurve(GeometryNodePointsOfCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodePointsToCurves::PYTHON_TYPE {
-            return Self::GeometryNodePointsToCurves(GeometryNodePointsToCurves::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodePointsToSDFGrid::PYTHON_TYPE {
-            return Self::GeometryNodePointsToSDFGrid(GeometryNodePointsToSDFGrid::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodePointsToVertices::PYTHON_TYPE {
-            return Self::GeometryNodePointsToVertices(GeometryNodePointsToVertices::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodePointsToVolume::PYTHON_TYPE {
-            return Self::GeometryNodePointsToVolume(GeometryNodePointsToVolume::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeProximity::PYTHON_TYPE {
-            return Self::GeometryNodeProximity(GeometryNodeProximity::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeRaycast::PYTHON_TYPE {
-            return Self::GeometryNodeRaycast(GeometryNodeRaycast::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeRealizeInstances::PYTHON_TYPE {
-            return Self::GeometryNodeRealizeInstances(GeometryNodeRealizeInstances::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeRemoveAttribute::PYTHON_TYPE {
-            return Self::GeometryNodeRemoveAttribute(GeometryNodeRemoveAttribute::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeRepeatInput::PYTHON_TYPE {
-            return Self::GeometryNodeRepeatInput(GeometryNodeRepeatInput::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeRepeatOutput::PYTHON_TYPE {
-            return Self::GeometryNodeRepeatOutput(GeometryNodeRepeatOutput::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeReplaceMaterial::PYTHON_TYPE {
-            return Self::GeometryNodeReplaceMaterial(GeometryNodeReplaceMaterial::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeResampleCurve::PYTHON_TYPE {
-            return Self::GeometryNodeResampleCurve(GeometryNodeResampleCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeReverseCurve::PYTHON_TYPE {
-            return Self::GeometryNodeReverseCurve(GeometryNodeReverseCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeRotateInstances::PYTHON_TYPE {
-            return Self::GeometryNodeRotateInstances(GeometryNodeRotateInstances::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSDFGridBoolean::PYTHON_TYPE {
-            return Self::GeometryNodeSDFGridBoolean(GeometryNodeSDFGridBoolean::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSDFGridFillet::PYTHON_TYPE {
-            return Self::GeometryNodeSDFGridFillet(GeometryNodeSDFGridFillet::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSDFGridLaplacian::PYTHON_TYPE {
-            return Self::GeometryNodeSDFGridLaplacian(GeometryNodeSDFGridLaplacian::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSDFGridMean::PYTHON_TYPE {
-            return Self::GeometryNodeSDFGridMean(GeometryNodeSDFGridMean::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSDFGridMeanCurvature::PYTHON_TYPE {
-            return Self::GeometryNodeSDFGridMeanCurvature(GeometryNodeSDFGridMeanCurvature::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSDFGridMedian::PYTHON_TYPE {
-            return Self::GeometryNodeSDFGridMedian(GeometryNodeSDFGridMedian::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSDFGridOffset::PYTHON_TYPE {
-            return Self::GeometryNodeSDFGridOffset(GeometryNodeSDFGridOffset::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSampleCurve::PYTHON_TYPE {
-            return Self::GeometryNodeSampleCurve(GeometryNodeSampleCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSampleGrid::PYTHON_TYPE {
-            return Self::GeometryNodeSampleGrid(GeometryNodeSampleGrid::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSampleGridIndex::PYTHON_TYPE {
-            return Self::GeometryNodeSampleGridIndex(GeometryNodeSampleGridIndex::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSampleIndex::PYTHON_TYPE {
-            return Self::GeometryNodeSampleIndex(GeometryNodeSampleIndex::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSampleNearest::PYTHON_TYPE {
-            return Self::GeometryNodeSampleNearest(GeometryNodeSampleNearest::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSampleNearestSurface::PYTHON_TYPE {
-            return Self::GeometryNodeSampleNearestSurface(GeometryNodeSampleNearestSurface::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSampleUVSurface::PYTHON_TYPE {
-            return Self::GeometryNodeSampleUVSurface(GeometryNodeSampleUVSurface::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeScaleElements::PYTHON_TYPE {
-            return Self::GeometryNodeScaleElements(GeometryNodeScaleElements::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeScaleInstances::PYTHON_TYPE {
-            return Self::GeometryNodeScaleInstances(GeometryNodeScaleInstances::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSelfObject::PYTHON_TYPE {
-            return Self::GeometryNodeSelfObject(GeometryNodeSelfObject::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSeparateComponents::PYTHON_TYPE {
-            return Self::GeometryNodeSeparateComponents(GeometryNodeSeparateComponents::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSeparateGeometry::PYTHON_TYPE {
-            return Self::GeometryNodeSeparateGeometry(GeometryNodeSeparateGeometry::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetCurveHandlePositions::PYTHON_TYPE {
-            return Self::GeometryNodeSetCurveHandlePositions(GeometryNodeSetCurveHandlePositions::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetCurveNormal::PYTHON_TYPE {
-            return Self::GeometryNodeSetCurveNormal(GeometryNodeSetCurveNormal::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetCurveRadius::PYTHON_TYPE {
-            return Self::GeometryNodeSetCurveRadius(GeometryNodeSetCurveRadius::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetCurveTilt::PYTHON_TYPE {
-            return Self::GeometryNodeSetCurveTilt(GeometryNodeSetCurveTilt::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetGeometryName::PYTHON_TYPE {
-            return Self::GeometryNodeSetGeometryName(GeometryNodeSetGeometryName::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetGreasePencilColor::PYTHON_TYPE {
-            return Self::GeometryNodeSetGreasePencilColor(GeometryNodeSetGreasePencilColor::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetGreasePencilDepth::PYTHON_TYPE {
-            return Self::GeometryNodeSetGreasePencilDepth(GeometryNodeSetGreasePencilDepth::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetGreasePencilSoftness::PYTHON_TYPE {
-            return Self::GeometryNodeSetGreasePencilSoftness(GeometryNodeSetGreasePencilSoftness::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetGridBackground::PYTHON_TYPE {
-            return Self::GeometryNodeSetGridBackground(GeometryNodeSetGridBackground::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetGridTransform::PYTHON_TYPE {
-            return Self::GeometryNodeSetGridTransform(GeometryNodeSetGridTransform::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetID::PYTHON_TYPE {
-            return Self::GeometryNodeSetID(GeometryNodeSetID::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetInstanceTransform::PYTHON_TYPE {
-            return Self::GeometryNodeSetInstanceTransform(GeometryNodeSetInstanceTransform::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetMaterial::PYTHON_TYPE {
-            return Self::GeometryNodeSetMaterial(GeometryNodeSetMaterial::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetMaterialIndex::PYTHON_TYPE {
-            return Self::GeometryNodeSetMaterialIndex(GeometryNodeSetMaterialIndex::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetMeshNormal::PYTHON_TYPE {
-            return Self::GeometryNodeSetMeshNormal(GeometryNodeSetMeshNormal::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetPointRadius::PYTHON_TYPE {
-            return Self::GeometryNodeSetPointRadius(GeometryNodeSetPointRadius::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetPosition::PYTHON_TYPE {
-            return Self::GeometryNodeSetPosition(GeometryNodeSetPosition::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetShadeSmooth::PYTHON_TYPE {
-            return Self::GeometryNodeSetShadeSmooth(GeometryNodeSetShadeSmooth::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetSplineCyclic::PYTHON_TYPE {
-            return Self::GeometryNodeSetSplineCyclic(GeometryNodeSetSplineCyclic::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSetSplineResolution::PYTHON_TYPE {
-            return Self::GeometryNodeSetSplineResolution(GeometryNodeSetSplineResolution::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSimulationInput::PYTHON_TYPE {
-            return Self::GeometryNodeSimulationInput(GeometryNodeSimulationInput::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSimulationOutput::PYTHON_TYPE {
-            return Self::GeometryNodeSimulationOutput(GeometryNodeSimulationOutput::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSortElements::PYTHON_TYPE {
-            return Self::GeometryNodeSortElements(GeometryNodeSortElements::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSplineLength::PYTHON_TYPE {
-            return Self::GeometryNodeSplineLength(GeometryNodeSplineLength::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSplineParameter::PYTHON_TYPE {
-            return Self::GeometryNodeSplineParameter(GeometryNodeSplineParameter::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSplitEdges::PYTHON_TYPE {
-            return Self::GeometryNodeSplitEdges(GeometryNodeSplitEdges::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSplitToInstances::PYTHON_TYPE {
-            return Self::GeometryNodeSplitToInstances(GeometryNodeSplitToInstances::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeStoreNamedAttribute::PYTHON_TYPE {
-            return Self::GeometryNodeStoreNamedAttribute(GeometryNodeStoreNamedAttribute::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeStoreNamedGrid::PYTHON_TYPE {
-            return Self::GeometryNodeStoreNamedGrid(GeometryNodeStoreNamedGrid::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeStringJoin::PYTHON_TYPE {
-            return Self::GeometryNodeStringJoin(GeometryNodeStringJoin::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeStringToCurves::PYTHON_TYPE {
-            return Self::GeometryNodeStringToCurves(GeometryNodeStringToCurves::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSubdivideCurve::PYTHON_TYPE {
-            return Self::GeometryNodeSubdivideCurve(GeometryNodeSubdivideCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSubdivideMesh::PYTHON_TYPE {
-            return Self::GeometryNodeSubdivideMesh(GeometryNodeSubdivideMesh::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSubdivisionSurface::PYTHON_TYPE {
-            return Self::GeometryNodeSubdivisionSurface(GeometryNodeSubdivisionSurface::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeSwitch::PYTHON_TYPE {
-            return Self::GeometryNodeSwitch(GeometryNodeSwitch::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeTool3DCursor::PYTHON_TYPE {
-            return Self::GeometryNodeTool3DCursor(GeometryNodeTool3DCursor::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeToolActiveElement::PYTHON_TYPE {
-            return Self::GeometryNodeToolActiveElement(GeometryNodeToolActiveElement::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeToolFaceSet::PYTHON_TYPE {
-            return Self::GeometryNodeToolFaceSet(GeometryNodeToolFaceSet::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeToolMousePosition::PYTHON_TYPE {
-            return Self::GeometryNodeToolMousePosition(GeometryNodeToolMousePosition::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeToolSelection::PYTHON_TYPE {
-            return Self::GeometryNodeToolSelection(GeometryNodeToolSelection::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeToolSetFaceSet::PYTHON_TYPE {
-            return Self::GeometryNodeToolSetFaceSet(GeometryNodeToolSetFaceSet::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeToolSetSelection::PYTHON_TYPE {
-            return Self::GeometryNodeToolSetSelection(GeometryNodeToolSetSelection::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeTransform::PYTHON_TYPE {
-            return Self::GeometryNodeTransform(GeometryNodeTransform::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeTranslateInstances::PYTHON_TYPE {
-            return Self::GeometryNodeTranslateInstances(GeometryNodeTranslateInstances::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeTriangulate::PYTHON_TYPE {
-            return Self::GeometryNodeTriangulate(GeometryNodeTriangulate::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeTrimCurve::PYTHON_TYPE {
-            return Self::GeometryNodeTrimCurve(GeometryNodeTrimCurve::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeUVPackIslands::PYTHON_TYPE {
-            return Self::GeometryNodeUVPackIslands(GeometryNodeUVPackIslands::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeUVTangent::PYTHON_TYPE {
-            return Self::GeometryNodeUVTangent(GeometryNodeUVTangent::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeUVUnwrap::PYTHON_TYPE {
-            return Self::GeometryNodeUVUnwrap(GeometryNodeUVUnwrap::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeVertexOfCorner::PYTHON_TYPE {
-            return Self::GeometryNodeVertexOfCorner(GeometryNodeVertexOfCorner::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeViewer::PYTHON_TYPE {
-            return Self::GeometryNodeViewer(GeometryNodeViewer::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeViewportTransform::PYTHON_TYPE {
-            return Self::GeometryNodeViewportTransform(GeometryNodeViewportTransform::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeVolumeCube::PYTHON_TYPE {
-            return Self::GeometryNodeVolumeCube(GeometryNodeVolumeCube::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeVolumeToMesh::PYTHON_TYPE {
-            return Self::GeometryNodeVolumeToMesh(GeometryNodeVolumeToMesh::unchecked_from_bound(raw));
-        }
-        if typ == GeometryNodeWarning::PYTHON_TYPE {
-            return Self::GeometryNodeWarning(GeometryNodeWarning::unchecked_from_bound(raw));
-        }
-        if typ == NodeClosureInput::PYTHON_TYPE {
-            return Self::NodeClosureInput(NodeClosureInput::unchecked_from_bound(raw));
-        }
-        if typ == NodeClosureOutput::PYTHON_TYPE {
-            return Self::NodeClosureOutput(NodeClosureOutput::unchecked_from_bound(raw));
-        }
-        if typ == NodeCombineBundle::PYTHON_TYPE {
-            return Self::NodeCombineBundle(NodeCombineBundle::unchecked_from_bound(raw));
-        }
-        if typ == NodeEnableOutput::PYTHON_TYPE {
-            return Self::NodeEnableOutput(NodeEnableOutput::unchecked_from_bound(raw));
-        }
-        if typ == NodeEvaluateClosure::PYTHON_TYPE {
-            return Self::NodeEvaluateClosure(NodeEvaluateClosure::unchecked_from_bound(raw));
-        }
-        if typ == NodeFrame::PYTHON_TYPE {
-            return Self::NodeFrame(NodeFrame::unchecked_from_bound(raw));
-        }
-        if typ == NodeGroup::PYTHON_TYPE {
-            return Self::NodeGroup(NodeGroup::unchecked_from_bound(raw));
-        }
-        if typ == NodeGroupInput::PYTHON_TYPE {
-            return Self::NodeGroupInput(NodeGroupInput::unchecked_from_bound(raw));
-        }
-        if typ == NodeGroupOutput::PYTHON_TYPE {
-            return Self::NodeGroupOutput(NodeGroupOutput::unchecked_from_bound(raw));
-        }
-        if typ == NodeJoinBundle::PYTHON_TYPE {
-            return Self::NodeJoinBundle(NodeJoinBundle::unchecked_from_bound(raw));
-        }
-        if typ == NodeReroute::PYTHON_TYPE {
-            return Self::NodeReroute(NodeReroute::unchecked_from_bound(raw));
-        }
-        if typ == NodeSeparateBundle::PYTHON_TYPE {
-            return Self::NodeSeparateBundle(NodeSeparateBundle::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeAddShader::PYTHON_TYPE {
-            return Self::ShaderNodeAddShader(ShaderNodeAddShader::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeAmbientOcclusion::PYTHON_TYPE {
-            return Self::ShaderNodeAmbientOcclusion(ShaderNodeAmbientOcclusion::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeAttribute::PYTHON_TYPE {
-            return Self::ShaderNodeAttribute(ShaderNodeAttribute::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBackground::PYTHON_TYPE {
-            return Self::ShaderNodeBackground(ShaderNodeBackground::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBevel::PYTHON_TYPE {
-            return Self::ShaderNodeBevel(ShaderNodeBevel::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBlackbody::PYTHON_TYPE {
-            return Self::ShaderNodeBlackbody(ShaderNodeBlackbody::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBrightContrast::PYTHON_TYPE {
-            return Self::ShaderNodeBrightContrast(ShaderNodeBrightContrast::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfAnisotropic::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfAnisotropic(ShaderNodeBsdfAnisotropic::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfDiffuse::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfDiffuse(ShaderNodeBsdfDiffuse::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfGlass::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfGlass(ShaderNodeBsdfGlass::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfHair::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfHair(ShaderNodeBsdfHair::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfHairPrincipled::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfHairPrincipled(ShaderNodeBsdfHairPrincipled::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfMetallic::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfMetallic(ShaderNodeBsdfMetallic::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfPrincipled::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfPrincipled(ShaderNodeBsdfPrincipled::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfRayPortal::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfRayPortal(ShaderNodeBsdfRayPortal::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfRefraction::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfRefraction(ShaderNodeBsdfRefraction::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfSheen::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfSheen(ShaderNodeBsdfSheen::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfToon::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfToon(ShaderNodeBsdfToon::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfTranslucent::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfTranslucent(ShaderNodeBsdfTranslucent::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBsdfTransparent::PYTHON_TYPE {
-            return Self::ShaderNodeBsdfTransparent(ShaderNodeBsdfTransparent::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeBump::PYTHON_TYPE {
-            return Self::ShaderNodeBump(ShaderNodeBump::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeCameraData::PYTHON_TYPE {
-            return Self::ShaderNodeCameraData(ShaderNodeCameraData::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeClamp::PYTHON_TYPE {
-            return Self::ShaderNodeClamp(ShaderNodeClamp::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeCombineColor::PYTHON_TYPE {
-            return Self::ShaderNodeCombineColor(ShaderNodeCombineColor::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeCombineXYZ::PYTHON_TYPE {
-            return Self::ShaderNodeCombineXYZ(ShaderNodeCombineXYZ::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeCustomGroup::PYTHON_TYPE {
-            return Self::ShaderNodeCustomGroup(ShaderNodeCustomGroup::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeDisplacement::PYTHON_TYPE {
-            return Self::ShaderNodeDisplacement(ShaderNodeDisplacement::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeEeveeSpecular::PYTHON_TYPE {
-            return Self::ShaderNodeEeveeSpecular(ShaderNodeEeveeSpecular::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeEmission::PYTHON_TYPE {
-            return Self::ShaderNodeEmission(ShaderNodeEmission::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeFloatCurve::PYTHON_TYPE {
-            return Self::ShaderNodeFloatCurve(ShaderNodeFloatCurve::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeFresnel::PYTHON_TYPE {
-            return Self::ShaderNodeFresnel(ShaderNodeFresnel::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeGamma::PYTHON_TYPE {
-            return Self::ShaderNodeGamma(ShaderNodeGamma::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeGroup::PYTHON_TYPE {
-            return Self::ShaderNodeGroup(ShaderNodeGroup::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeHairInfo::PYTHON_TYPE {
-            return Self::ShaderNodeHairInfo(ShaderNodeHairInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeHoldout::PYTHON_TYPE {
-            return Self::ShaderNodeHoldout(ShaderNodeHoldout::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeHueSaturation::PYTHON_TYPE {
-            return Self::ShaderNodeHueSaturation(ShaderNodeHueSaturation::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeInvert::PYTHON_TYPE {
-            return Self::ShaderNodeInvert(ShaderNodeInvert::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeLayerWeight::PYTHON_TYPE {
-            return Self::ShaderNodeLayerWeight(ShaderNodeLayerWeight::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeLightFalloff::PYTHON_TYPE {
-            return Self::ShaderNodeLightFalloff(ShaderNodeLightFalloff::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeLightPath::PYTHON_TYPE {
-            return Self::ShaderNodeLightPath(ShaderNodeLightPath::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMapRange::PYTHON_TYPE {
-            return Self::ShaderNodeMapRange(ShaderNodeMapRange::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMapping::PYTHON_TYPE {
-            return Self::ShaderNodeMapping(ShaderNodeMapping::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMath::PYTHON_TYPE {
-            return Self::ShaderNodeMath(ShaderNodeMath::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMix::PYTHON_TYPE {
-            return Self::ShaderNodeMix(ShaderNodeMix::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMixRGB::PYTHON_TYPE {
-            return Self::ShaderNodeMixRGB(ShaderNodeMixRGB::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeMixShader::PYTHON_TYPE {
-            return Self::ShaderNodeMixShader(ShaderNodeMixShader::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeNewGeometry::PYTHON_TYPE {
-            return Self::ShaderNodeNewGeometry(ShaderNodeNewGeometry::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeNormal::PYTHON_TYPE {
-            return Self::ShaderNodeNormal(ShaderNodeNormal::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeNormalMap::PYTHON_TYPE {
-            return Self::ShaderNodeNormalMap(ShaderNodeNormalMap::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeObjectInfo::PYTHON_TYPE {
-            return Self::ShaderNodeObjectInfo(ShaderNodeObjectInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputAOV::PYTHON_TYPE {
-            return Self::ShaderNodeOutputAOV(ShaderNodeOutputAOV::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputLight::PYTHON_TYPE {
-            return Self::ShaderNodeOutputLight(ShaderNodeOutputLight::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputLineStyle::PYTHON_TYPE {
-            return Self::ShaderNodeOutputLineStyle(ShaderNodeOutputLineStyle::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputMaterial::PYTHON_TYPE {
-            return Self::ShaderNodeOutputMaterial(ShaderNodeOutputMaterial::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeOutputWorld::PYTHON_TYPE {
-            return Self::ShaderNodeOutputWorld(ShaderNodeOutputWorld::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeParticleInfo::PYTHON_TYPE {
-            return Self::ShaderNodeParticleInfo(ShaderNodeParticleInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodePointInfo::PYTHON_TYPE {
-            return Self::ShaderNodePointInfo(ShaderNodePointInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeRGB::PYTHON_TYPE {
-            return Self::ShaderNodeRGB(ShaderNodeRGB::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeRGBCurve::PYTHON_TYPE {
-            return Self::ShaderNodeRGBCurve(ShaderNodeRGBCurve::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeRGBToBW::PYTHON_TYPE {
-            return Self::ShaderNodeRGBToBW(ShaderNodeRGBToBW::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeRadialTiling::PYTHON_TYPE {
-            return Self::ShaderNodeRadialTiling(ShaderNodeRadialTiling::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeScript::PYTHON_TYPE {
-            return Self::ShaderNodeScript(ShaderNodeScript::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeSeparateColor::PYTHON_TYPE {
-            return Self::ShaderNodeSeparateColor(ShaderNodeSeparateColor::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeSeparateXYZ::PYTHON_TYPE {
-            return Self::ShaderNodeSeparateXYZ(ShaderNodeSeparateXYZ::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeShaderToRGB::PYTHON_TYPE {
-            return Self::ShaderNodeShaderToRGB(ShaderNodeShaderToRGB::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeSqueeze::PYTHON_TYPE {
-            return Self::ShaderNodeSqueeze(ShaderNodeSqueeze::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeSubsurfaceScattering::PYTHON_TYPE {
-            return Self::ShaderNodeSubsurfaceScattering(ShaderNodeSubsurfaceScattering::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTangent::PYTHON_TYPE {
-            return Self::ShaderNodeTangent(ShaderNodeTangent::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexBrick::PYTHON_TYPE {
-            return Self::ShaderNodeTexBrick(ShaderNodeTexBrick::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexChecker::PYTHON_TYPE {
-            return Self::ShaderNodeTexChecker(ShaderNodeTexChecker::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexCoord::PYTHON_TYPE {
-            return Self::ShaderNodeTexCoord(ShaderNodeTexCoord::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexEnvironment::PYTHON_TYPE {
-            return Self::ShaderNodeTexEnvironment(ShaderNodeTexEnvironment::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexGabor::PYTHON_TYPE {
-            return Self::ShaderNodeTexGabor(ShaderNodeTexGabor::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexGradient::PYTHON_TYPE {
-            return Self::ShaderNodeTexGradient(ShaderNodeTexGradient::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexIES::PYTHON_TYPE {
-            return Self::ShaderNodeTexIES(ShaderNodeTexIES::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexImage::PYTHON_TYPE {
-            return Self::ShaderNodeTexImage(ShaderNodeTexImage::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexMagic::PYTHON_TYPE {
-            return Self::ShaderNodeTexMagic(ShaderNodeTexMagic::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexNoise::PYTHON_TYPE {
-            return Self::ShaderNodeTexNoise(ShaderNodeTexNoise::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexSky::PYTHON_TYPE {
-            return Self::ShaderNodeTexSky(ShaderNodeTexSky::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexVoronoi::PYTHON_TYPE {
-            return Self::ShaderNodeTexVoronoi(ShaderNodeTexVoronoi::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexWave::PYTHON_TYPE {
-            return Self::ShaderNodeTexWave(ShaderNodeTexWave::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeTexWhiteNoise::PYTHON_TYPE {
-            return Self::ShaderNodeTexWhiteNoise(ShaderNodeTexWhiteNoise::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeUVAlongStroke::PYTHON_TYPE {
-            return Self::ShaderNodeUVAlongStroke(ShaderNodeUVAlongStroke::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeUVMap::PYTHON_TYPE {
-            return Self::ShaderNodeUVMap(ShaderNodeUVMap::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeValToRGB::PYTHON_TYPE {
-            return Self::ShaderNodeValToRGB(ShaderNodeValToRGB::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeValue::PYTHON_TYPE {
-            return Self::ShaderNodeValue(ShaderNodeValue::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorCurve::PYTHON_TYPE {
-            return Self::ShaderNodeVectorCurve(ShaderNodeVectorCurve::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorDisplacement::PYTHON_TYPE {
-            return Self::ShaderNodeVectorDisplacement(ShaderNodeVectorDisplacement::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorMath::PYTHON_TYPE {
-            return Self::ShaderNodeVectorMath(ShaderNodeVectorMath::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorRotate::PYTHON_TYPE {
-            return Self::ShaderNodeVectorRotate(ShaderNodeVectorRotate::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVectorTransform::PYTHON_TYPE {
-            return Self::ShaderNodeVectorTransform(ShaderNodeVectorTransform::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVertexColor::PYTHON_TYPE {
-            return Self::ShaderNodeVertexColor(ShaderNodeVertexColor::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumeAbsorption::PYTHON_TYPE {
-            return Self::ShaderNodeVolumeAbsorption(ShaderNodeVolumeAbsorption::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumeCoefficients::PYTHON_TYPE {
-            return Self::ShaderNodeVolumeCoefficients(ShaderNodeVolumeCoefficients::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumeInfo::PYTHON_TYPE {
-            return Self::ShaderNodeVolumeInfo(ShaderNodeVolumeInfo::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumePrincipled::PYTHON_TYPE {
-            return Self::ShaderNodeVolumePrincipled(ShaderNodeVolumePrincipled::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeVolumeScatter::PYTHON_TYPE {
-            return Self::ShaderNodeVolumeScatter(ShaderNodeVolumeScatter::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeWavelength::PYTHON_TYPE {
-            return Self::ShaderNodeWavelength(ShaderNodeWavelength::unchecked_from_bound(raw));
-        }
-        if typ == ShaderNodeWireframe::PYTHON_TYPE {
-            return Self::ShaderNodeWireframe(ShaderNodeWireframe::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeAt::PYTHON_TYPE {
-            return Self::TextureNodeAt(TextureNodeAt::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeBricks::PYTHON_TYPE {
-            return Self::TextureNodeBricks(TextureNodeBricks::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeChecker::PYTHON_TYPE {
-            return Self::TextureNodeChecker(TextureNodeChecker::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeCombineColor::PYTHON_TYPE {
-            return Self::TextureNodeCombineColor(TextureNodeCombineColor::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeCompose::PYTHON_TYPE {
-            return Self::TextureNodeCompose(TextureNodeCompose::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeCoordinates::PYTHON_TYPE {
-            return Self::TextureNodeCoordinates(TextureNodeCoordinates::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeCurveRGB::PYTHON_TYPE {
-            return Self::TextureNodeCurveRGB(TextureNodeCurveRGB::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeCurveTime::PYTHON_TYPE {
-            return Self::TextureNodeCurveTime(TextureNodeCurveTime::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeDecompose::PYTHON_TYPE {
-            return Self::TextureNodeDecompose(TextureNodeDecompose::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeDistance::PYTHON_TYPE {
-            return Self::TextureNodeDistance(TextureNodeDistance::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeGroup::PYTHON_TYPE {
-            return Self::TextureNodeGroup(TextureNodeGroup::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeHueSaturation::PYTHON_TYPE {
-            return Self::TextureNodeHueSaturation(TextureNodeHueSaturation::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeImage::PYTHON_TYPE {
-            return Self::TextureNodeImage(TextureNodeImage::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeInvert::PYTHON_TYPE {
-            return Self::TextureNodeInvert(TextureNodeInvert::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeMath::PYTHON_TYPE {
-            return Self::TextureNodeMath(TextureNodeMath::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeMixRGB::PYTHON_TYPE {
-            return Self::TextureNodeMixRGB(TextureNodeMixRGB::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeOutput::PYTHON_TYPE {
-            return Self::TextureNodeOutput(TextureNodeOutput::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeRGBToBW::PYTHON_TYPE {
-            return Self::TextureNodeRGBToBW(TextureNodeRGBToBW::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeRotate::PYTHON_TYPE {
-            return Self::TextureNodeRotate(TextureNodeRotate::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeScale::PYTHON_TYPE {
-            return Self::TextureNodeScale(TextureNodeScale::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeSeparateColor::PYTHON_TYPE {
-            return Self::TextureNodeSeparateColor(TextureNodeSeparateColor::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexBlend::PYTHON_TYPE {
-            return Self::TextureNodeTexBlend(TextureNodeTexBlend::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexClouds::PYTHON_TYPE {
-            return Self::TextureNodeTexClouds(TextureNodeTexClouds::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexDistNoise::PYTHON_TYPE {
-            return Self::TextureNodeTexDistNoise(TextureNodeTexDistNoise::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexMagic::PYTHON_TYPE {
-            return Self::TextureNodeTexMagic(TextureNodeTexMagic::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexMarble::PYTHON_TYPE {
-            return Self::TextureNodeTexMarble(TextureNodeTexMarble::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexMusgrave::PYTHON_TYPE {
-            return Self::TextureNodeTexMusgrave(TextureNodeTexMusgrave::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexNoise::PYTHON_TYPE {
-            return Self::TextureNodeTexNoise(TextureNodeTexNoise::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexStucci::PYTHON_TYPE {
-            return Self::TextureNodeTexStucci(TextureNodeTexStucci::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexVoronoi::PYTHON_TYPE {
-            return Self::TextureNodeTexVoronoi(TextureNodeTexVoronoi::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexWood::PYTHON_TYPE {
-            return Self::TextureNodeTexWood(TextureNodeTexWood::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTexture::PYTHON_TYPE {
-            return Self::TextureNodeTexture(TextureNodeTexture::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeTranslate::PYTHON_TYPE {
-            return Self::TextureNodeTranslate(TextureNodeTranslate::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeValToNor::PYTHON_TYPE {
-            return Self::TextureNodeValToNor(TextureNodeValToNor::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeValToRGB::PYTHON_TYPE {
-            return Self::TextureNodeValToRGB(TextureNodeValToRGB::unchecked_from_bound(raw));
-        }
-        if typ == TextureNodeViewer::PYTHON_TYPE {
-            return Self::TextureNodeViewer(TextureNodeViewer::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -3249,527 +2241,6 @@ impl<'py> IntoPyObject<'py> for SomeNodeInternal<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeNodeInternal<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "CompositorNodeAlphaOver" => Ok(Self::CompositorNodeAlphaOver(ob.extract()?)),
-            "CompositorNodeAntiAliasing" => Ok(Self::CompositorNodeAntiAliasing(ob.extract()?)),
-            "CompositorNodeBilateralblur" => Ok(Self::CompositorNodeBilateralblur(ob.extract()?)),
-            "CompositorNodeBlur" => Ok(Self::CompositorNodeBlur(ob.extract()?)),
-            "CompositorNodeBokehBlur" => Ok(Self::CompositorNodeBokehBlur(ob.extract()?)),
-            "CompositorNodeBokehImage" => Ok(Self::CompositorNodeBokehImage(ob.extract()?)),
-            "CompositorNodeBoxMask" => Ok(Self::CompositorNodeBoxMask(ob.extract()?)),
-            "CompositorNodeBrightContrast" => Ok(Self::CompositorNodeBrightContrast(ob.extract()?)),
-            "CompositorNodeChannelMatte" => Ok(Self::CompositorNodeChannelMatte(ob.extract()?)),
-            "CompositorNodeChromaMatte" => Ok(Self::CompositorNodeChromaMatte(ob.extract()?)),
-            "CompositorNodeColorBalance" => Ok(Self::CompositorNodeColorBalance(ob.extract()?)),
-            "CompositorNodeColorCorrection" => Ok(Self::CompositorNodeColorCorrection(ob.extract()?)),
-            "CompositorNodeColorMatte" => Ok(Self::CompositorNodeColorMatte(ob.extract()?)),
-            "CompositorNodeColorSpill" => Ok(Self::CompositorNodeColorSpill(ob.extract()?)),
-            "CompositorNodeCombineColor" => Ok(Self::CompositorNodeCombineColor(ob.extract()?)),
-            "CompositorNodeConvertColorSpace" => Ok(Self::CompositorNodeConvertColorSpace(ob.extract()?)),
-            "CompositorNodeConvertToDisplay" => Ok(Self::CompositorNodeConvertToDisplay(ob.extract()?)),
-            "CompositorNodeConvolve" => Ok(Self::CompositorNodeConvolve(ob.extract()?)),
-            "CompositorNodeCornerPin" => Ok(Self::CompositorNodeCornerPin(ob.extract()?)),
-            "CompositorNodeCrop" => Ok(Self::CompositorNodeCrop(ob.extract()?)),
-            "CompositorNodeCryptomatte" => Ok(Self::CompositorNodeCryptomatte(ob.extract()?)),
-            "CompositorNodeCryptomatteV2" => Ok(Self::CompositorNodeCryptomatteV2(ob.extract()?)),
-            "CompositorNodeCurveRGB" => Ok(Self::CompositorNodeCurveRGB(ob.extract()?)),
-            "CompositorNodeCustomGroup" => Ok(Self::CompositorNodeCustomGroup(ob.extract()?)),
-            "CompositorNodeDBlur" => Ok(Self::CompositorNodeDBlur(ob.extract()?)),
-            "CompositorNodeDefocus" => Ok(Self::CompositorNodeDefocus(ob.extract()?)),
-            "CompositorNodeDenoise" => Ok(Self::CompositorNodeDenoise(ob.extract()?)),
-            "CompositorNodeDespeckle" => Ok(Self::CompositorNodeDespeckle(ob.extract()?)),
-            "CompositorNodeDiffMatte" => Ok(Self::CompositorNodeDiffMatte(ob.extract()?)),
-            "CompositorNodeDilateErode" => Ok(Self::CompositorNodeDilateErode(ob.extract()?)),
-            "CompositorNodeDisplace" => Ok(Self::CompositorNodeDisplace(ob.extract()?)),
-            "CompositorNodeDistanceMatte" => Ok(Self::CompositorNodeDistanceMatte(ob.extract()?)),
-            "CompositorNodeDoubleEdgeMask" => Ok(Self::CompositorNodeDoubleEdgeMask(ob.extract()?)),
-            "CompositorNodeEllipseMask" => Ok(Self::CompositorNodeEllipseMask(ob.extract()?)),
-            "CompositorNodeExposure" => Ok(Self::CompositorNodeExposure(ob.extract()?)),
-            "CompositorNodeFilter" => Ok(Self::CompositorNodeFilter(ob.extract()?)),
-            "CompositorNodeFlip" => Ok(Self::CompositorNodeFlip(ob.extract()?)),
-            "CompositorNodeGamma" => Ok(Self::CompositorNodeGamma(ob.extract()?)),
-            "CompositorNodeGlare" => Ok(Self::CompositorNodeGlare(ob.extract()?)),
-            "CompositorNodeGroup" => Ok(Self::CompositorNodeGroup(ob.extract()?)),
-            "CompositorNodeHueCorrect" => Ok(Self::CompositorNodeHueCorrect(ob.extract()?)),
-            "CompositorNodeHueSat" => Ok(Self::CompositorNodeHueSat(ob.extract()?)),
-            "CompositorNodeIDMask" => Ok(Self::CompositorNodeIDMask(ob.extract()?)),
-            "CompositorNodeImage" => Ok(Self::CompositorNodeImage(ob.extract()?)),
-            "CompositorNodeImageCoordinates" => Ok(Self::CompositorNodeImageCoordinates(ob.extract()?)),
-            "CompositorNodeImageInfo" => Ok(Self::CompositorNodeImageInfo(ob.extract()?)),
-            "CompositorNodeInpaint" => Ok(Self::CompositorNodeInpaint(ob.extract()?)),
-            "CompositorNodeInvert" => Ok(Self::CompositorNodeInvert(ob.extract()?)),
-            "CompositorNodeKeying" => Ok(Self::CompositorNodeKeying(ob.extract()?)),
-            "CompositorNodeKeyingScreen" => Ok(Self::CompositorNodeKeyingScreen(ob.extract()?)),
-            "CompositorNodeKuwahara" => Ok(Self::CompositorNodeKuwahara(ob.extract()?)),
-            "CompositorNodeLensdist" => Ok(Self::CompositorNodeLensdist(ob.extract()?)),
-            "CompositorNodeLevels" => Ok(Self::CompositorNodeLevels(ob.extract()?)),
-            "CompositorNodeLumaMatte" => Ok(Self::CompositorNodeLumaMatte(ob.extract()?)),
-            "CompositorNodeMapUV" => Ok(Self::CompositorNodeMapUV(ob.extract()?)),
-            "CompositorNodeMask" => Ok(Self::CompositorNodeMask(ob.extract()?)),
-            "CompositorNodeMovieClip" => Ok(Self::CompositorNodeMovieClip(ob.extract()?)),
-            "CompositorNodeMovieDistortion" => Ok(Self::CompositorNodeMovieDistortion(ob.extract()?)),
-            "CompositorNodeNormal" => Ok(Self::CompositorNodeNormal(ob.extract()?)),
-            "CompositorNodeNormalize" => Ok(Self::CompositorNodeNormalize(ob.extract()?)),
-            "CompositorNodeOutputFile" => Ok(Self::CompositorNodeOutputFile(ob.extract()?)),
-            "CompositorNodePixelate" => Ok(Self::CompositorNodePixelate(ob.extract()?)),
-            "CompositorNodePlaneTrackDeform" => Ok(Self::CompositorNodePlaneTrackDeform(ob.extract()?)),
-            "CompositorNodePosterize" => Ok(Self::CompositorNodePosterize(ob.extract()?)),
-            "CompositorNodePremulKey" => Ok(Self::CompositorNodePremulKey(ob.extract()?)),
-            "CompositorNodeRGB" => Ok(Self::CompositorNodeRGB(ob.extract()?)),
-            "CompositorNodeRGBToBW" => Ok(Self::CompositorNodeRGBToBW(ob.extract()?)),
-            "CompositorNodeRLayers" => Ok(Self::CompositorNodeRLayers(ob.extract()?)),
-            "CompositorNodeRelativeToPixel" => Ok(Self::CompositorNodeRelativeToPixel(ob.extract()?)),
-            "CompositorNodeRotate" => Ok(Self::CompositorNodeRotate(ob.extract()?)),
-            "CompositorNodeScale" => Ok(Self::CompositorNodeScale(ob.extract()?)),
-            "CompositorNodeSceneTime" => Ok(Self::CompositorNodeSceneTime(ob.extract()?)),
-            "CompositorNodeSeparateColor" => Ok(Self::CompositorNodeSeparateColor(ob.extract()?)),
-            "CompositorNodeSetAlpha" => Ok(Self::CompositorNodeSetAlpha(ob.extract()?)),
-            "CompositorNodeSplit" => Ok(Self::CompositorNodeSplit(ob.extract()?)),
-            "CompositorNodeStabilize" => Ok(Self::CompositorNodeStabilize(ob.extract()?)),
-            "CompositorNodeSwitch" => Ok(Self::CompositorNodeSwitch(ob.extract()?)),
-            "CompositorNodeSwitchView" => Ok(Self::CompositorNodeSwitchView(ob.extract()?)),
-            "CompositorNodeTime" => Ok(Self::CompositorNodeTime(ob.extract()?)),
-            "CompositorNodeTonemap" => Ok(Self::CompositorNodeTonemap(ob.extract()?)),
-            "CompositorNodeTrackPos" => Ok(Self::CompositorNodeTrackPos(ob.extract()?)),
-            "CompositorNodeTransform" => Ok(Self::CompositorNodeTransform(ob.extract()?)),
-            "CompositorNodeTranslate" => Ok(Self::CompositorNodeTranslate(ob.extract()?)),
-            "CompositorNodeVecBlur" => Ok(Self::CompositorNodeVecBlur(ob.extract()?)),
-            "CompositorNodeViewer" => Ok(Self::CompositorNodeViewer(ob.extract()?)),
-            "CompositorNodeZcombine" => Ok(Self::CompositorNodeZcombine(ob.extract()?)),
-            "FunctionNodeAlignEulerToVector" => Ok(Self::FunctionNodeAlignEulerToVector(ob.extract()?)),
-            "FunctionNodeAlignRotationToVector" => Ok(Self::FunctionNodeAlignRotationToVector(ob.extract()?)),
-            "FunctionNodeAxesToRotation" => Ok(Self::FunctionNodeAxesToRotation(ob.extract()?)),
-            "FunctionNodeAxisAngleToRotation" => Ok(Self::FunctionNodeAxisAngleToRotation(ob.extract()?)),
-            "FunctionNodeBitMath" => Ok(Self::FunctionNodeBitMath(ob.extract()?)),
-            "FunctionNodeBooleanMath" => Ok(Self::FunctionNodeBooleanMath(ob.extract()?)),
-            "FunctionNodeCombineColor" => Ok(Self::FunctionNodeCombineColor(ob.extract()?)),
-            "FunctionNodeCombineMatrix" => Ok(Self::FunctionNodeCombineMatrix(ob.extract()?)),
-            "FunctionNodeCombineTransform" => Ok(Self::FunctionNodeCombineTransform(ob.extract()?)),
-            "FunctionNodeCompare" => Ok(Self::FunctionNodeCompare(ob.extract()?)),
-            "FunctionNodeEulerToRotation" => Ok(Self::FunctionNodeEulerToRotation(ob.extract()?)),
-            "FunctionNodeFindInString" => Ok(Self::FunctionNodeFindInString(ob.extract()?)),
-            "FunctionNodeFloatToInt" => Ok(Self::FunctionNodeFloatToInt(ob.extract()?)),
-            "FunctionNodeFormatString" => Ok(Self::FunctionNodeFormatString(ob.extract()?)),
-            "FunctionNodeHashValue" => Ok(Self::FunctionNodeHashValue(ob.extract()?)),
-            "FunctionNodeInputBool" => Ok(Self::FunctionNodeInputBool(ob.extract()?)),
-            "FunctionNodeInputColor" => Ok(Self::FunctionNodeInputColor(ob.extract()?)),
-            "FunctionNodeInputInt" => Ok(Self::FunctionNodeInputInt(ob.extract()?)),
-            "FunctionNodeInputRotation" => Ok(Self::FunctionNodeInputRotation(ob.extract()?)),
-            "FunctionNodeInputSpecialCharacters" => Ok(Self::FunctionNodeInputSpecialCharacters(ob.extract()?)),
-            "FunctionNodeInputString" => Ok(Self::FunctionNodeInputString(ob.extract()?)),
-            "FunctionNodeInputVector" => Ok(Self::FunctionNodeInputVector(ob.extract()?)),
-            "FunctionNodeIntegerMath" => Ok(Self::FunctionNodeIntegerMath(ob.extract()?)),
-            "FunctionNodeInvertMatrix" => Ok(Self::FunctionNodeInvertMatrix(ob.extract()?)),
-            "FunctionNodeInvertRotation" => Ok(Self::FunctionNodeInvertRotation(ob.extract()?)),
-            "FunctionNodeMatchString" => Ok(Self::FunctionNodeMatchString(ob.extract()?)),
-            "FunctionNodeMatrixDeterminant" => Ok(Self::FunctionNodeMatrixDeterminant(ob.extract()?)),
-            "FunctionNodeMatrixMultiply" => Ok(Self::FunctionNodeMatrixMultiply(ob.extract()?)),
-            "FunctionNodeProjectPoint" => Ok(Self::FunctionNodeProjectPoint(ob.extract()?)),
-            "FunctionNodeQuaternionToRotation" => Ok(Self::FunctionNodeQuaternionToRotation(ob.extract()?)),
-            "FunctionNodeRandomValue" => Ok(Self::FunctionNodeRandomValue(ob.extract()?)),
-            "FunctionNodeReplaceString" => Ok(Self::FunctionNodeReplaceString(ob.extract()?)),
-            "FunctionNodeRotateEuler" => Ok(Self::FunctionNodeRotateEuler(ob.extract()?)),
-            "FunctionNodeRotateRotation" => Ok(Self::FunctionNodeRotateRotation(ob.extract()?)),
-            "FunctionNodeRotateVector" => Ok(Self::FunctionNodeRotateVector(ob.extract()?)),
-            "FunctionNodeRotationToAxisAngle" => Ok(Self::FunctionNodeRotationToAxisAngle(ob.extract()?)),
-            "FunctionNodeRotationToEuler" => Ok(Self::FunctionNodeRotationToEuler(ob.extract()?)),
-            "FunctionNodeRotationToQuaternion" => Ok(Self::FunctionNodeRotationToQuaternion(ob.extract()?)),
-            "FunctionNodeSeparateColor" => Ok(Self::FunctionNodeSeparateColor(ob.extract()?)),
-            "FunctionNodeSeparateMatrix" => Ok(Self::FunctionNodeSeparateMatrix(ob.extract()?)),
-            "FunctionNodeSeparateTransform" => Ok(Self::FunctionNodeSeparateTransform(ob.extract()?)),
-            "FunctionNodeSliceString" => Ok(Self::FunctionNodeSliceString(ob.extract()?)),
-            "FunctionNodeStringLength" => Ok(Self::FunctionNodeStringLength(ob.extract()?)),
-            "FunctionNodeStringToValue" => Ok(Self::FunctionNodeStringToValue(ob.extract()?)),
-            "FunctionNodeTransformDirection" => Ok(Self::FunctionNodeTransformDirection(ob.extract()?)),
-            "FunctionNodeTransformPoint" => Ok(Self::FunctionNodeTransformPoint(ob.extract()?)),
-            "FunctionNodeTransposeMatrix" => Ok(Self::FunctionNodeTransposeMatrix(ob.extract()?)),
-            "FunctionNodeValueToString" => Ok(Self::FunctionNodeValueToString(ob.extract()?)),
-            "GeometryNodeAccumulateField" => Ok(Self::GeometryNodeAccumulateField(ob.extract()?)),
-            "GeometryNodeAttributeDomainSize" => Ok(Self::GeometryNodeAttributeDomainSize(ob.extract()?)),
-            "GeometryNodeAttributeStatistic" => Ok(Self::GeometryNodeAttributeStatistic(ob.extract()?)),
-            "GeometryNodeBake" => Ok(Self::GeometryNodeBake(ob.extract()?)),
-            "GeometryNodeBlurAttribute" => Ok(Self::GeometryNodeBlurAttribute(ob.extract()?)),
-            "GeometryNodeBoundBox" => Ok(Self::GeometryNodeBoundBox(ob.extract()?)),
-            "GeometryNodeCameraInfo" => Ok(Self::GeometryNodeCameraInfo(ob.extract()?)),
-            "GeometryNodeCaptureAttribute" => Ok(Self::GeometryNodeCaptureAttribute(ob.extract()?)),
-            "GeometryNodeCollectionInfo" => Ok(Self::GeometryNodeCollectionInfo(ob.extract()?)),
-            "GeometryNodeConvexHull" => Ok(Self::GeometryNodeConvexHull(ob.extract()?)),
-            "GeometryNodeCornersOfEdge" => Ok(Self::GeometryNodeCornersOfEdge(ob.extract()?)),
-            "GeometryNodeCornersOfFace" => Ok(Self::GeometryNodeCornersOfFace(ob.extract()?)),
-            "GeometryNodeCornersOfVertex" => Ok(Self::GeometryNodeCornersOfVertex(ob.extract()?)),
-            "GeometryNodeCurveArc" => Ok(Self::GeometryNodeCurveArc(ob.extract()?)),
-            "GeometryNodeCurveEndpointSelection" => Ok(Self::GeometryNodeCurveEndpointSelection(ob.extract()?)),
-            "GeometryNodeCurveHandleTypeSelection" => Ok(Self::GeometryNodeCurveHandleTypeSelection(ob.extract()?)),
-            "GeometryNodeCurveLength" => Ok(Self::GeometryNodeCurveLength(ob.extract()?)),
-            "GeometryNodeCurveOfPoint" => Ok(Self::GeometryNodeCurveOfPoint(ob.extract()?)),
-            "GeometryNodeCurvePrimitiveBezierSegment" => Ok(Self::GeometryNodeCurvePrimitiveBezierSegment(ob.extract()?)),
-            "GeometryNodeCurvePrimitiveCircle" => Ok(Self::GeometryNodeCurvePrimitiveCircle(ob.extract()?)),
-            "GeometryNodeCurvePrimitiveLine" => Ok(Self::GeometryNodeCurvePrimitiveLine(ob.extract()?)),
-            "GeometryNodeCurvePrimitiveQuadrilateral" => Ok(Self::GeometryNodeCurvePrimitiveQuadrilateral(ob.extract()?)),
-            "GeometryNodeCurveQuadraticBezier" => Ok(Self::GeometryNodeCurveQuadraticBezier(ob.extract()?)),
-            "GeometryNodeCurveSetHandles" => Ok(Self::GeometryNodeCurveSetHandles(ob.extract()?)),
-            "GeometryNodeCurveSpiral" => Ok(Self::GeometryNodeCurveSpiral(ob.extract()?)),
-            "GeometryNodeCurveSplineType" => Ok(Self::GeometryNodeCurveSplineType(ob.extract()?)),
-            "GeometryNodeCurveStar" => Ok(Self::GeometryNodeCurveStar(ob.extract()?)),
-            "GeometryNodeCurveToMesh" => Ok(Self::GeometryNodeCurveToMesh(ob.extract()?)),
-            "GeometryNodeCurveToPoints" => Ok(Self::GeometryNodeCurveToPoints(ob.extract()?)),
-            "GeometryNodeCurvesToGreasePencil" => Ok(Self::GeometryNodeCurvesToGreasePencil(ob.extract()?)),
-            "GeometryNodeCustomGroup" => Ok(Self::GeometryNodeCustomGroup(ob.extract()?)),
-            "GeometryNodeDeformCurvesOnSurface" => Ok(Self::GeometryNodeDeformCurvesOnSurface(ob.extract()?)),
-            "GeometryNodeDeleteGeometry" => Ok(Self::GeometryNodeDeleteGeometry(ob.extract()?)),
-            "GeometryNodeDistributePointsInGrid" => Ok(Self::GeometryNodeDistributePointsInGrid(ob.extract()?)),
-            "GeometryNodeDistributePointsInVolume" => Ok(Self::GeometryNodeDistributePointsInVolume(ob.extract()?)),
-            "GeometryNodeDistributePointsOnFaces" => Ok(Self::GeometryNodeDistributePointsOnFaces(ob.extract()?)),
-            "GeometryNodeDualMesh" => Ok(Self::GeometryNodeDualMesh(ob.extract()?)),
-            "GeometryNodeDuplicateElements" => Ok(Self::GeometryNodeDuplicateElements(ob.extract()?)),
-            "GeometryNodeEdgePathsToCurves" => Ok(Self::GeometryNodeEdgePathsToCurves(ob.extract()?)),
-            "GeometryNodeEdgePathsToSelection" => Ok(Self::GeometryNodeEdgePathsToSelection(ob.extract()?)),
-            "GeometryNodeEdgesOfCorner" => Ok(Self::GeometryNodeEdgesOfCorner(ob.extract()?)),
-            "GeometryNodeEdgesOfVertex" => Ok(Self::GeometryNodeEdgesOfVertex(ob.extract()?)),
-            "GeometryNodeEdgesToFaceGroups" => Ok(Self::GeometryNodeEdgesToFaceGroups(ob.extract()?)),
-            "GeometryNodeExtrudeMesh" => Ok(Self::GeometryNodeExtrudeMesh(ob.extract()?)),
-            "GeometryNodeFaceOfCorner" => Ok(Self::GeometryNodeFaceOfCorner(ob.extract()?)),
-            "GeometryNodeFieldAtIndex" => Ok(Self::GeometryNodeFieldAtIndex(ob.extract()?)),
-            "GeometryNodeFieldAverage" => Ok(Self::GeometryNodeFieldAverage(ob.extract()?)),
-            "GeometryNodeFieldMinAndMax" => Ok(Self::GeometryNodeFieldMinAndMax(ob.extract()?)),
-            "GeometryNodeFieldOnDomain" => Ok(Self::GeometryNodeFieldOnDomain(ob.extract()?)),
-            "GeometryNodeFieldToGrid" => Ok(Self::GeometryNodeFieldToGrid(ob.extract()?)),
-            "GeometryNodeFieldVariance" => Ok(Self::GeometryNodeFieldVariance(ob.extract()?)),
-            "GeometryNodeFillCurve" => Ok(Self::GeometryNodeFillCurve(ob.extract()?)),
-            "GeometryNodeFilletCurve" => Ok(Self::GeometryNodeFilletCurve(ob.extract()?)),
-            "GeometryNodeFlipFaces" => Ok(Self::GeometryNodeFlipFaces(ob.extract()?)),
-            "GeometryNodeForeachGeometryElementInput" => Ok(Self::GeometryNodeForeachGeometryElementInput(ob.extract()?)),
-            "GeometryNodeForeachGeometryElementOutput" => Ok(Self::GeometryNodeForeachGeometryElementOutput(ob.extract()?)),
-            "GeometryNodeGeometryToInstance" => Ok(Self::GeometryNodeGeometryToInstance(ob.extract()?)),
-            "GeometryNodeGetNamedGrid" => Ok(Self::GeometryNodeGetNamedGrid(ob.extract()?)),
-            "GeometryNodeGizmoDial" => Ok(Self::GeometryNodeGizmoDial(ob.extract()?)),
-            "GeometryNodeGizmoLinear" => Ok(Self::GeometryNodeGizmoLinear(ob.extract()?)),
-            "GeometryNodeGizmoTransform" => Ok(Self::GeometryNodeGizmoTransform(ob.extract()?)),
-            "GeometryNodeGreasePencilToCurves" => Ok(Self::GeometryNodeGreasePencilToCurves(ob.extract()?)),
-            "GeometryNodeGridAdvect" => Ok(Self::GeometryNodeGridAdvect(ob.extract()?)),
-            "GeometryNodeGridCurl" => Ok(Self::GeometryNodeGridCurl(ob.extract()?)),
-            "GeometryNodeGridDivergence" => Ok(Self::GeometryNodeGridDivergence(ob.extract()?)),
-            "GeometryNodeGridGradient" => Ok(Self::GeometryNodeGridGradient(ob.extract()?)),
-            "GeometryNodeGridInfo" => Ok(Self::GeometryNodeGridInfo(ob.extract()?)),
-            "GeometryNodeGridLaplacian" => Ok(Self::GeometryNodeGridLaplacian(ob.extract()?)),
-            "GeometryNodeGridPrune" => Ok(Self::GeometryNodeGridPrune(ob.extract()?)),
-            "GeometryNodeGridToMesh" => Ok(Self::GeometryNodeGridToMesh(ob.extract()?)),
-            "GeometryNodeGridVoxelize" => Ok(Self::GeometryNodeGridVoxelize(ob.extract()?)),
-            "GeometryNodeGroup" => Ok(Self::GeometryNodeGroup(ob.extract()?)),
-            "GeometryNodeImageInfo" => Ok(Self::GeometryNodeImageInfo(ob.extract()?)),
-            "GeometryNodeImageTexture" => Ok(Self::GeometryNodeImageTexture(ob.extract()?)),
-            "GeometryNodeImportCSV" => Ok(Self::GeometryNodeImportCSV(ob.extract()?)),
-            "GeometryNodeImportOBJ" => Ok(Self::GeometryNodeImportOBJ(ob.extract()?)),
-            "GeometryNodeImportPLY" => Ok(Self::GeometryNodeImportPLY(ob.extract()?)),
-            "GeometryNodeImportSTL" => Ok(Self::GeometryNodeImportSTL(ob.extract()?)),
-            "GeometryNodeImportText" => Ok(Self::GeometryNodeImportText(ob.extract()?)),
-            "GeometryNodeImportVDB" => Ok(Self::GeometryNodeImportVDB(ob.extract()?)),
-            "GeometryNodeIndexOfNearest" => Ok(Self::GeometryNodeIndexOfNearest(ob.extract()?)),
-            "GeometryNodeIndexSwitch" => Ok(Self::GeometryNodeIndexSwitch(ob.extract()?)),
-            "GeometryNodeInputActiveCamera" => Ok(Self::GeometryNodeInputActiveCamera(ob.extract()?)),
-            "GeometryNodeInputCollection" => Ok(Self::GeometryNodeInputCollection(ob.extract()?)),
-            "GeometryNodeInputCurveHandlePositions" => Ok(Self::GeometryNodeInputCurveHandlePositions(ob.extract()?)),
-            "GeometryNodeInputCurveTilt" => Ok(Self::GeometryNodeInputCurveTilt(ob.extract()?)),
-            "GeometryNodeInputEdgeSmooth" => Ok(Self::GeometryNodeInputEdgeSmooth(ob.extract()?)),
-            "GeometryNodeInputID" => Ok(Self::GeometryNodeInputID(ob.extract()?)),
-            "GeometryNodeInputImage" => Ok(Self::GeometryNodeInputImage(ob.extract()?)),
-            "GeometryNodeInputIndex" => Ok(Self::GeometryNodeInputIndex(ob.extract()?)),
-            "GeometryNodeInputInstanceBounds" => Ok(Self::GeometryNodeInputInstanceBounds(ob.extract()?)),
-            "GeometryNodeInputInstanceRotation" => Ok(Self::GeometryNodeInputInstanceRotation(ob.extract()?)),
-            "GeometryNodeInputInstanceScale" => Ok(Self::GeometryNodeInputInstanceScale(ob.extract()?)),
-            "GeometryNodeInputMaterial" => Ok(Self::GeometryNodeInputMaterial(ob.extract()?)),
-            "GeometryNodeInputMaterialIndex" => Ok(Self::GeometryNodeInputMaterialIndex(ob.extract()?)),
-            "GeometryNodeInputMeshEdgeAngle" => Ok(Self::GeometryNodeInputMeshEdgeAngle(ob.extract()?)),
-            "GeometryNodeInputMeshEdgeNeighbors" => Ok(Self::GeometryNodeInputMeshEdgeNeighbors(ob.extract()?)),
-            "GeometryNodeInputMeshEdgeVertices" => Ok(Self::GeometryNodeInputMeshEdgeVertices(ob.extract()?)),
-            "GeometryNodeInputMeshFaceArea" => Ok(Self::GeometryNodeInputMeshFaceArea(ob.extract()?)),
-            "GeometryNodeInputMeshFaceIsPlanar" => Ok(Self::GeometryNodeInputMeshFaceIsPlanar(ob.extract()?)),
-            "GeometryNodeInputMeshFaceNeighbors" => Ok(Self::GeometryNodeInputMeshFaceNeighbors(ob.extract()?)),
-            "GeometryNodeInputMeshIsland" => Ok(Self::GeometryNodeInputMeshIsland(ob.extract()?)),
-            "GeometryNodeInputMeshVertexNeighbors" => Ok(Self::GeometryNodeInputMeshVertexNeighbors(ob.extract()?)),
-            "GeometryNodeInputNamedAttribute" => Ok(Self::GeometryNodeInputNamedAttribute(ob.extract()?)),
-            "GeometryNodeInputNamedLayerSelection" => Ok(Self::GeometryNodeInputNamedLayerSelection(ob.extract()?)),
-            "GeometryNodeInputNormal" => Ok(Self::GeometryNodeInputNormal(ob.extract()?)),
-            "GeometryNodeInputObject" => Ok(Self::GeometryNodeInputObject(ob.extract()?)),
-            "GeometryNodeInputPosition" => Ok(Self::GeometryNodeInputPosition(ob.extract()?)),
-            "GeometryNodeInputRadius" => Ok(Self::GeometryNodeInputRadius(ob.extract()?)),
-            "GeometryNodeInputSceneTime" => Ok(Self::GeometryNodeInputSceneTime(ob.extract()?)),
-            "GeometryNodeInputShadeSmooth" => Ok(Self::GeometryNodeInputShadeSmooth(ob.extract()?)),
-            "GeometryNodeInputShortestEdgePaths" => Ok(Self::GeometryNodeInputShortestEdgePaths(ob.extract()?)),
-            "GeometryNodeInputSplineCyclic" => Ok(Self::GeometryNodeInputSplineCyclic(ob.extract()?)),
-            "GeometryNodeInputSplineResolution" => Ok(Self::GeometryNodeInputSplineResolution(ob.extract()?)),
-            "GeometryNodeInputTangent" => Ok(Self::GeometryNodeInputTangent(ob.extract()?)),
-            "GeometryNodeInputVoxelIndex" => Ok(Self::GeometryNodeInputVoxelIndex(ob.extract()?)),
-            "GeometryNodeInstanceOnPoints" => Ok(Self::GeometryNodeInstanceOnPoints(ob.extract()?)),
-            "GeometryNodeInstanceTransform" => Ok(Self::GeometryNodeInstanceTransform(ob.extract()?)),
-            "GeometryNodeInstancesToPoints" => Ok(Self::GeometryNodeInstancesToPoints(ob.extract()?)),
-            "GeometryNodeInterpolateCurves" => Ok(Self::GeometryNodeInterpolateCurves(ob.extract()?)),
-            "GeometryNodeIsViewport" => Ok(Self::GeometryNodeIsViewport(ob.extract()?)),
-            "GeometryNodeJoinGeometry" => Ok(Self::GeometryNodeJoinGeometry(ob.extract()?)),
-            "GeometryNodeList" => Ok(Self::GeometryNodeList(ob.extract()?)),
-            "GeometryNodeListGetItem" => Ok(Self::GeometryNodeListGetItem(ob.extract()?)),
-            "GeometryNodeListLength" => Ok(Self::GeometryNodeListLength(ob.extract()?)),
-            "GeometryNodeMaterialSelection" => Ok(Self::GeometryNodeMaterialSelection(ob.extract()?)),
-            "GeometryNodeMenuSwitch" => Ok(Self::GeometryNodeMenuSwitch(ob.extract()?)),
-            "GeometryNodeMergeByDistance" => Ok(Self::GeometryNodeMergeByDistance(ob.extract()?)),
-            "GeometryNodeMergeLayers" => Ok(Self::GeometryNodeMergeLayers(ob.extract()?)),
-            "GeometryNodeMeshBoolean" => Ok(Self::GeometryNodeMeshBoolean(ob.extract()?)),
-            "GeometryNodeMeshCircle" => Ok(Self::GeometryNodeMeshCircle(ob.extract()?)),
-            "GeometryNodeMeshCone" => Ok(Self::GeometryNodeMeshCone(ob.extract()?)),
-            "GeometryNodeMeshCube" => Ok(Self::GeometryNodeMeshCube(ob.extract()?)),
-            "GeometryNodeMeshCylinder" => Ok(Self::GeometryNodeMeshCylinder(ob.extract()?)),
-            "GeometryNodeMeshFaceSetBoundaries" => Ok(Self::GeometryNodeMeshFaceSetBoundaries(ob.extract()?)),
-            "GeometryNodeMeshGrid" => Ok(Self::GeometryNodeMeshGrid(ob.extract()?)),
-            "GeometryNodeMeshIcoSphere" => Ok(Self::GeometryNodeMeshIcoSphere(ob.extract()?)),
-            "GeometryNodeMeshLine" => Ok(Self::GeometryNodeMeshLine(ob.extract()?)),
-            "GeometryNodeMeshToCurve" => Ok(Self::GeometryNodeMeshToCurve(ob.extract()?)),
-            "GeometryNodeMeshToDensityGrid" => Ok(Self::GeometryNodeMeshToDensityGrid(ob.extract()?)),
-            "GeometryNodeMeshToPoints" => Ok(Self::GeometryNodeMeshToPoints(ob.extract()?)),
-            "GeometryNodeMeshToSDFGrid" => Ok(Self::GeometryNodeMeshToSDFGrid(ob.extract()?)),
-            "GeometryNodeMeshToVolume" => Ok(Self::GeometryNodeMeshToVolume(ob.extract()?)),
-            "GeometryNodeMeshUVSphere" => Ok(Self::GeometryNodeMeshUVSphere(ob.extract()?)),
-            "GeometryNodeObjectInfo" => Ok(Self::GeometryNodeObjectInfo(ob.extract()?)),
-            "GeometryNodeOffsetCornerInFace" => Ok(Self::GeometryNodeOffsetCornerInFace(ob.extract()?)),
-            "GeometryNodeOffsetPointInCurve" => Ok(Self::GeometryNodeOffsetPointInCurve(ob.extract()?)),
-            "GeometryNodePoints" => Ok(Self::GeometryNodePoints(ob.extract()?)),
-            "GeometryNodePointsOfCurve" => Ok(Self::GeometryNodePointsOfCurve(ob.extract()?)),
-            "GeometryNodePointsToCurves" => Ok(Self::GeometryNodePointsToCurves(ob.extract()?)),
-            "GeometryNodePointsToSDFGrid" => Ok(Self::GeometryNodePointsToSDFGrid(ob.extract()?)),
-            "GeometryNodePointsToVertices" => Ok(Self::GeometryNodePointsToVertices(ob.extract()?)),
-            "GeometryNodePointsToVolume" => Ok(Self::GeometryNodePointsToVolume(ob.extract()?)),
-            "GeometryNodeProximity" => Ok(Self::GeometryNodeProximity(ob.extract()?)),
-            "GeometryNodeRaycast" => Ok(Self::GeometryNodeRaycast(ob.extract()?)),
-            "GeometryNodeRealizeInstances" => Ok(Self::GeometryNodeRealizeInstances(ob.extract()?)),
-            "GeometryNodeRemoveAttribute" => Ok(Self::GeometryNodeRemoveAttribute(ob.extract()?)),
-            "GeometryNodeRepeatInput" => Ok(Self::GeometryNodeRepeatInput(ob.extract()?)),
-            "GeometryNodeRepeatOutput" => Ok(Self::GeometryNodeRepeatOutput(ob.extract()?)),
-            "GeometryNodeReplaceMaterial" => Ok(Self::GeometryNodeReplaceMaterial(ob.extract()?)),
-            "GeometryNodeResampleCurve" => Ok(Self::GeometryNodeResampleCurve(ob.extract()?)),
-            "GeometryNodeReverseCurve" => Ok(Self::GeometryNodeReverseCurve(ob.extract()?)),
-            "GeometryNodeRotateInstances" => Ok(Self::GeometryNodeRotateInstances(ob.extract()?)),
-            "GeometryNodeSDFGridBoolean" => Ok(Self::GeometryNodeSDFGridBoolean(ob.extract()?)),
-            "GeometryNodeSDFGridFillet" => Ok(Self::GeometryNodeSDFGridFillet(ob.extract()?)),
-            "GeometryNodeSDFGridLaplacian" => Ok(Self::GeometryNodeSDFGridLaplacian(ob.extract()?)),
-            "GeometryNodeSDFGridMean" => Ok(Self::GeometryNodeSDFGridMean(ob.extract()?)),
-            "GeometryNodeSDFGridMeanCurvature" => Ok(Self::GeometryNodeSDFGridMeanCurvature(ob.extract()?)),
-            "GeometryNodeSDFGridMedian" => Ok(Self::GeometryNodeSDFGridMedian(ob.extract()?)),
-            "GeometryNodeSDFGridOffset" => Ok(Self::GeometryNodeSDFGridOffset(ob.extract()?)),
-            "GeometryNodeSampleCurve" => Ok(Self::GeometryNodeSampleCurve(ob.extract()?)),
-            "GeometryNodeSampleGrid" => Ok(Self::GeometryNodeSampleGrid(ob.extract()?)),
-            "GeometryNodeSampleGridIndex" => Ok(Self::GeometryNodeSampleGridIndex(ob.extract()?)),
-            "GeometryNodeSampleIndex" => Ok(Self::GeometryNodeSampleIndex(ob.extract()?)),
-            "GeometryNodeSampleNearest" => Ok(Self::GeometryNodeSampleNearest(ob.extract()?)),
-            "GeometryNodeSampleNearestSurface" => Ok(Self::GeometryNodeSampleNearestSurface(ob.extract()?)),
-            "GeometryNodeSampleUVSurface" => Ok(Self::GeometryNodeSampleUVSurface(ob.extract()?)),
-            "GeometryNodeScaleElements" => Ok(Self::GeometryNodeScaleElements(ob.extract()?)),
-            "GeometryNodeScaleInstances" => Ok(Self::GeometryNodeScaleInstances(ob.extract()?)),
-            "GeometryNodeSelfObject" => Ok(Self::GeometryNodeSelfObject(ob.extract()?)),
-            "GeometryNodeSeparateComponents" => Ok(Self::GeometryNodeSeparateComponents(ob.extract()?)),
-            "GeometryNodeSeparateGeometry" => Ok(Self::GeometryNodeSeparateGeometry(ob.extract()?)),
-            "GeometryNodeSetCurveHandlePositions" => Ok(Self::GeometryNodeSetCurveHandlePositions(ob.extract()?)),
-            "GeometryNodeSetCurveNormal" => Ok(Self::GeometryNodeSetCurveNormal(ob.extract()?)),
-            "GeometryNodeSetCurveRadius" => Ok(Self::GeometryNodeSetCurveRadius(ob.extract()?)),
-            "GeometryNodeSetCurveTilt" => Ok(Self::GeometryNodeSetCurveTilt(ob.extract()?)),
-            "GeometryNodeSetGeometryName" => Ok(Self::GeometryNodeSetGeometryName(ob.extract()?)),
-            "GeometryNodeSetGreasePencilColor" => Ok(Self::GeometryNodeSetGreasePencilColor(ob.extract()?)),
-            "GeometryNodeSetGreasePencilDepth" => Ok(Self::GeometryNodeSetGreasePencilDepth(ob.extract()?)),
-            "GeometryNodeSetGreasePencilSoftness" => Ok(Self::GeometryNodeSetGreasePencilSoftness(ob.extract()?)),
-            "GeometryNodeSetGridBackground" => Ok(Self::GeometryNodeSetGridBackground(ob.extract()?)),
-            "GeometryNodeSetGridTransform" => Ok(Self::GeometryNodeSetGridTransform(ob.extract()?)),
-            "GeometryNodeSetID" => Ok(Self::GeometryNodeSetID(ob.extract()?)),
-            "GeometryNodeSetInstanceTransform" => Ok(Self::GeometryNodeSetInstanceTransform(ob.extract()?)),
-            "GeometryNodeSetMaterial" => Ok(Self::GeometryNodeSetMaterial(ob.extract()?)),
-            "GeometryNodeSetMaterialIndex" => Ok(Self::GeometryNodeSetMaterialIndex(ob.extract()?)),
-            "GeometryNodeSetMeshNormal" => Ok(Self::GeometryNodeSetMeshNormal(ob.extract()?)),
-            "GeometryNodeSetPointRadius" => Ok(Self::GeometryNodeSetPointRadius(ob.extract()?)),
-            "GeometryNodeSetPosition" => Ok(Self::GeometryNodeSetPosition(ob.extract()?)),
-            "GeometryNodeSetShadeSmooth" => Ok(Self::GeometryNodeSetShadeSmooth(ob.extract()?)),
-            "GeometryNodeSetSplineCyclic" => Ok(Self::GeometryNodeSetSplineCyclic(ob.extract()?)),
-            "GeometryNodeSetSplineResolution" => Ok(Self::GeometryNodeSetSplineResolution(ob.extract()?)),
-            "GeometryNodeSimulationInput" => Ok(Self::GeometryNodeSimulationInput(ob.extract()?)),
-            "GeometryNodeSimulationOutput" => Ok(Self::GeometryNodeSimulationOutput(ob.extract()?)),
-            "GeometryNodeSortElements" => Ok(Self::GeometryNodeSortElements(ob.extract()?)),
-            "GeometryNodeSplineLength" => Ok(Self::GeometryNodeSplineLength(ob.extract()?)),
-            "GeometryNodeSplineParameter" => Ok(Self::GeometryNodeSplineParameter(ob.extract()?)),
-            "GeometryNodeSplitEdges" => Ok(Self::GeometryNodeSplitEdges(ob.extract()?)),
-            "GeometryNodeSplitToInstances" => Ok(Self::GeometryNodeSplitToInstances(ob.extract()?)),
-            "GeometryNodeStoreNamedAttribute" => Ok(Self::GeometryNodeStoreNamedAttribute(ob.extract()?)),
-            "GeometryNodeStoreNamedGrid" => Ok(Self::GeometryNodeStoreNamedGrid(ob.extract()?)),
-            "GeometryNodeStringJoin" => Ok(Self::GeometryNodeStringJoin(ob.extract()?)),
-            "GeometryNodeStringToCurves" => Ok(Self::GeometryNodeStringToCurves(ob.extract()?)),
-            "GeometryNodeSubdivideCurve" => Ok(Self::GeometryNodeSubdivideCurve(ob.extract()?)),
-            "GeometryNodeSubdivideMesh" => Ok(Self::GeometryNodeSubdivideMesh(ob.extract()?)),
-            "GeometryNodeSubdivisionSurface" => Ok(Self::GeometryNodeSubdivisionSurface(ob.extract()?)),
-            "GeometryNodeSwitch" => Ok(Self::GeometryNodeSwitch(ob.extract()?)),
-            "GeometryNodeTool3DCursor" => Ok(Self::GeometryNodeTool3DCursor(ob.extract()?)),
-            "GeometryNodeToolActiveElement" => Ok(Self::GeometryNodeToolActiveElement(ob.extract()?)),
-            "GeometryNodeToolFaceSet" => Ok(Self::GeometryNodeToolFaceSet(ob.extract()?)),
-            "GeometryNodeToolMousePosition" => Ok(Self::GeometryNodeToolMousePosition(ob.extract()?)),
-            "GeometryNodeToolSelection" => Ok(Self::GeometryNodeToolSelection(ob.extract()?)),
-            "GeometryNodeToolSetFaceSet" => Ok(Self::GeometryNodeToolSetFaceSet(ob.extract()?)),
-            "GeometryNodeToolSetSelection" => Ok(Self::GeometryNodeToolSetSelection(ob.extract()?)),
-            "GeometryNodeTransform" => Ok(Self::GeometryNodeTransform(ob.extract()?)),
-            "GeometryNodeTranslateInstances" => Ok(Self::GeometryNodeTranslateInstances(ob.extract()?)),
-            "GeometryNodeTriangulate" => Ok(Self::GeometryNodeTriangulate(ob.extract()?)),
-            "GeometryNodeTrimCurve" => Ok(Self::GeometryNodeTrimCurve(ob.extract()?)),
-            "GeometryNodeUVPackIslands" => Ok(Self::GeometryNodeUVPackIslands(ob.extract()?)),
-            "GeometryNodeUVTangent" => Ok(Self::GeometryNodeUVTangent(ob.extract()?)),
-            "GeometryNodeUVUnwrap" => Ok(Self::GeometryNodeUVUnwrap(ob.extract()?)),
-            "GeometryNodeVertexOfCorner" => Ok(Self::GeometryNodeVertexOfCorner(ob.extract()?)),
-            "GeometryNodeViewer" => Ok(Self::GeometryNodeViewer(ob.extract()?)),
-            "GeometryNodeViewportTransform" => Ok(Self::GeometryNodeViewportTransform(ob.extract()?)),
-            "GeometryNodeVolumeCube" => Ok(Self::GeometryNodeVolumeCube(ob.extract()?)),
-            "GeometryNodeVolumeToMesh" => Ok(Self::GeometryNodeVolumeToMesh(ob.extract()?)),
-            "GeometryNodeWarning" => Ok(Self::GeometryNodeWarning(ob.extract()?)),
-            "NodeClosureInput" => Ok(Self::NodeClosureInput(ob.extract()?)),
-            "NodeClosureOutput" => Ok(Self::NodeClosureOutput(ob.extract()?)),
-            "NodeCombineBundle" => Ok(Self::NodeCombineBundle(ob.extract()?)),
-            "NodeEnableOutput" => Ok(Self::NodeEnableOutput(ob.extract()?)),
-            "NodeEvaluateClosure" => Ok(Self::NodeEvaluateClosure(ob.extract()?)),
-            "NodeFrame" => Ok(Self::NodeFrame(ob.extract()?)),
-            "NodeGroup" => Ok(Self::NodeGroup(ob.extract()?)),
-            "NodeGroupInput" => Ok(Self::NodeGroupInput(ob.extract()?)),
-            "NodeGroupOutput" => Ok(Self::NodeGroupOutput(ob.extract()?)),
-            "NodeJoinBundle" => Ok(Self::NodeJoinBundle(ob.extract()?)),
-            "NodeReroute" => Ok(Self::NodeReroute(ob.extract()?)),
-            "NodeSeparateBundle" => Ok(Self::NodeSeparateBundle(ob.extract()?)),
-            "ShaderNodeAddShader" => Ok(Self::ShaderNodeAddShader(ob.extract()?)),
-            "ShaderNodeAmbientOcclusion" => Ok(Self::ShaderNodeAmbientOcclusion(ob.extract()?)),
-            "ShaderNodeAttribute" => Ok(Self::ShaderNodeAttribute(ob.extract()?)),
-            "ShaderNodeBackground" => Ok(Self::ShaderNodeBackground(ob.extract()?)),
-            "ShaderNodeBevel" => Ok(Self::ShaderNodeBevel(ob.extract()?)),
-            "ShaderNodeBlackbody" => Ok(Self::ShaderNodeBlackbody(ob.extract()?)),
-            "ShaderNodeBrightContrast" => Ok(Self::ShaderNodeBrightContrast(ob.extract()?)),
-            "ShaderNodeBsdfAnisotropic" => Ok(Self::ShaderNodeBsdfAnisotropic(ob.extract()?)),
-            "ShaderNodeBsdfDiffuse" => Ok(Self::ShaderNodeBsdfDiffuse(ob.extract()?)),
-            "ShaderNodeBsdfGlass" => Ok(Self::ShaderNodeBsdfGlass(ob.extract()?)),
-            "ShaderNodeBsdfHair" => Ok(Self::ShaderNodeBsdfHair(ob.extract()?)),
-            "ShaderNodeBsdfHairPrincipled" => Ok(Self::ShaderNodeBsdfHairPrincipled(ob.extract()?)),
-            "ShaderNodeBsdfMetallic" => Ok(Self::ShaderNodeBsdfMetallic(ob.extract()?)),
-            "ShaderNodeBsdfPrincipled" => Ok(Self::ShaderNodeBsdfPrincipled(ob.extract()?)),
-            "ShaderNodeBsdfRayPortal" => Ok(Self::ShaderNodeBsdfRayPortal(ob.extract()?)),
-            "ShaderNodeBsdfRefraction" => Ok(Self::ShaderNodeBsdfRefraction(ob.extract()?)),
-            "ShaderNodeBsdfSheen" => Ok(Self::ShaderNodeBsdfSheen(ob.extract()?)),
-            "ShaderNodeBsdfToon" => Ok(Self::ShaderNodeBsdfToon(ob.extract()?)),
-            "ShaderNodeBsdfTranslucent" => Ok(Self::ShaderNodeBsdfTranslucent(ob.extract()?)),
-            "ShaderNodeBsdfTransparent" => Ok(Self::ShaderNodeBsdfTransparent(ob.extract()?)),
-            "ShaderNodeBump" => Ok(Self::ShaderNodeBump(ob.extract()?)),
-            "ShaderNodeCameraData" => Ok(Self::ShaderNodeCameraData(ob.extract()?)),
-            "ShaderNodeClamp" => Ok(Self::ShaderNodeClamp(ob.extract()?)),
-            "ShaderNodeCombineColor" => Ok(Self::ShaderNodeCombineColor(ob.extract()?)),
-            "ShaderNodeCombineXYZ" => Ok(Self::ShaderNodeCombineXYZ(ob.extract()?)),
-            "ShaderNodeCustomGroup" => Ok(Self::ShaderNodeCustomGroup(ob.extract()?)),
-            "ShaderNodeDisplacement" => Ok(Self::ShaderNodeDisplacement(ob.extract()?)),
-            "ShaderNodeEeveeSpecular" => Ok(Self::ShaderNodeEeveeSpecular(ob.extract()?)),
-            "ShaderNodeEmission" => Ok(Self::ShaderNodeEmission(ob.extract()?)),
-            "ShaderNodeFloatCurve" => Ok(Self::ShaderNodeFloatCurve(ob.extract()?)),
-            "ShaderNodeFresnel" => Ok(Self::ShaderNodeFresnel(ob.extract()?)),
-            "ShaderNodeGamma" => Ok(Self::ShaderNodeGamma(ob.extract()?)),
-            "ShaderNodeGroup" => Ok(Self::ShaderNodeGroup(ob.extract()?)),
-            "ShaderNodeHairInfo" => Ok(Self::ShaderNodeHairInfo(ob.extract()?)),
-            "ShaderNodeHoldout" => Ok(Self::ShaderNodeHoldout(ob.extract()?)),
-            "ShaderNodeHueSaturation" => Ok(Self::ShaderNodeHueSaturation(ob.extract()?)),
-            "ShaderNodeInvert" => Ok(Self::ShaderNodeInvert(ob.extract()?)),
-            "ShaderNodeLayerWeight" => Ok(Self::ShaderNodeLayerWeight(ob.extract()?)),
-            "ShaderNodeLightFalloff" => Ok(Self::ShaderNodeLightFalloff(ob.extract()?)),
-            "ShaderNodeLightPath" => Ok(Self::ShaderNodeLightPath(ob.extract()?)),
-            "ShaderNodeMapRange" => Ok(Self::ShaderNodeMapRange(ob.extract()?)),
-            "ShaderNodeMapping" => Ok(Self::ShaderNodeMapping(ob.extract()?)),
-            "ShaderNodeMath" => Ok(Self::ShaderNodeMath(ob.extract()?)),
-            "ShaderNodeMix" => Ok(Self::ShaderNodeMix(ob.extract()?)),
-            "ShaderNodeMixRGB" => Ok(Self::ShaderNodeMixRGB(ob.extract()?)),
-            "ShaderNodeMixShader" => Ok(Self::ShaderNodeMixShader(ob.extract()?)),
-            "ShaderNodeNewGeometry" => Ok(Self::ShaderNodeNewGeometry(ob.extract()?)),
-            "ShaderNodeNormal" => Ok(Self::ShaderNodeNormal(ob.extract()?)),
-            "ShaderNodeNormalMap" => Ok(Self::ShaderNodeNormalMap(ob.extract()?)),
-            "ShaderNodeObjectInfo" => Ok(Self::ShaderNodeObjectInfo(ob.extract()?)),
-            "ShaderNodeOutputAOV" => Ok(Self::ShaderNodeOutputAOV(ob.extract()?)),
-            "ShaderNodeOutputLight" => Ok(Self::ShaderNodeOutputLight(ob.extract()?)),
-            "ShaderNodeOutputLineStyle" => Ok(Self::ShaderNodeOutputLineStyle(ob.extract()?)),
-            "ShaderNodeOutputMaterial" => Ok(Self::ShaderNodeOutputMaterial(ob.extract()?)),
-            "ShaderNodeOutputWorld" => Ok(Self::ShaderNodeOutputWorld(ob.extract()?)),
-            "ShaderNodeParticleInfo" => Ok(Self::ShaderNodeParticleInfo(ob.extract()?)),
-            "ShaderNodePointInfo" => Ok(Self::ShaderNodePointInfo(ob.extract()?)),
-            "ShaderNodeRGB" => Ok(Self::ShaderNodeRGB(ob.extract()?)),
-            "ShaderNodeRGBCurve" => Ok(Self::ShaderNodeRGBCurve(ob.extract()?)),
-            "ShaderNodeRGBToBW" => Ok(Self::ShaderNodeRGBToBW(ob.extract()?)),
-            "ShaderNodeRadialTiling" => Ok(Self::ShaderNodeRadialTiling(ob.extract()?)),
-            "ShaderNodeScript" => Ok(Self::ShaderNodeScript(ob.extract()?)),
-            "ShaderNodeSeparateColor" => Ok(Self::ShaderNodeSeparateColor(ob.extract()?)),
-            "ShaderNodeSeparateXYZ" => Ok(Self::ShaderNodeSeparateXYZ(ob.extract()?)),
-            "ShaderNodeShaderToRGB" => Ok(Self::ShaderNodeShaderToRGB(ob.extract()?)),
-            "ShaderNodeSqueeze" => Ok(Self::ShaderNodeSqueeze(ob.extract()?)),
-            "ShaderNodeSubsurfaceScattering" => Ok(Self::ShaderNodeSubsurfaceScattering(ob.extract()?)),
-            "ShaderNodeTangent" => Ok(Self::ShaderNodeTangent(ob.extract()?)),
-            "ShaderNodeTexBrick" => Ok(Self::ShaderNodeTexBrick(ob.extract()?)),
-            "ShaderNodeTexChecker" => Ok(Self::ShaderNodeTexChecker(ob.extract()?)),
-            "ShaderNodeTexCoord" => Ok(Self::ShaderNodeTexCoord(ob.extract()?)),
-            "ShaderNodeTexEnvironment" => Ok(Self::ShaderNodeTexEnvironment(ob.extract()?)),
-            "ShaderNodeTexGabor" => Ok(Self::ShaderNodeTexGabor(ob.extract()?)),
-            "ShaderNodeTexGradient" => Ok(Self::ShaderNodeTexGradient(ob.extract()?)),
-            "ShaderNodeTexIES" => Ok(Self::ShaderNodeTexIES(ob.extract()?)),
-            "ShaderNodeTexImage" => Ok(Self::ShaderNodeTexImage(ob.extract()?)),
-            "ShaderNodeTexMagic" => Ok(Self::ShaderNodeTexMagic(ob.extract()?)),
-            "ShaderNodeTexNoise" => Ok(Self::ShaderNodeTexNoise(ob.extract()?)),
-            "ShaderNodeTexSky" => Ok(Self::ShaderNodeTexSky(ob.extract()?)),
-            "ShaderNodeTexVoronoi" => Ok(Self::ShaderNodeTexVoronoi(ob.extract()?)),
-            "ShaderNodeTexWave" => Ok(Self::ShaderNodeTexWave(ob.extract()?)),
-            "ShaderNodeTexWhiteNoise" => Ok(Self::ShaderNodeTexWhiteNoise(ob.extract()?)),
-            "ShaderNodeUVAlongStroke" => Ok(Self::ShaderNodeUVAlongStroke(ob.extract()?)),
-            "ShaderNodeUVMap" => Ok(Self::ShaderNodeUVMap(ob.extract()?)),
-            "ShaderNodeValToRGB" => Ok(Self::ShaderNodeValToRGB(ob.extract()?)),
-            "ShaderNodeValue" => Ok(Self::ShaderNodeValue(ob.extract()?)),
-            "ShaderNodeVectorCurve" => Ok(Self::ShaderNodeVectorCurve(ob.extract()?)),
-            "ShaderNodeVectorDisplacement" => Ok(Self::ShaderNodeVectorDisplacement(ob.extract()?)),
-            "ShaderNodeVectorMath" => Ok(Self::ShaderNodeVectorMath(ob.extract()?)),
-            "ShaderNodeVectorRotate" => Ok(Self::ShaderNodeVectorRotate(ob.extract()?)),
-            "ShaderNodeVectorTransform" => Ok(Self::ShaderNodeVectorTransform(ob.extract()?)),
-            "ShaderNodeVertexColor" => Ok(Self::ShaderNodeVertexColor(ob.extract()?)),
-            "ShaderNodeVolumeAbsorption" => Ok(Self::ShaderNodeVolumeAbsorption(ob.extract()?)),
-            "ShaderNodeVolumeCoefficients" => Ok(Self::ShaderNodeVolumeCoefficients(ob.extract()?)),
-            "ShaderNodeVolumeInfo" => Ok(Self::ShaderNodeVolumeInfo(ob.extract()?)),
-            "ShaderNodeVolumePrincipled" => Ok(Self::ShaderNodeVolumePrincipled(ob.extract()?)),
-            "ShaderNodeVolumeScatter" => Ok(Self::ShaderNodeVolumeScatter(ob.extract()?)),
-            "ShaderNodeWavelength" => Ok(Self::ShaderNodeWavelength(ob.extract()?)),
-            "ShaderNodeWireframe" => Ok(Self::ShaderNodeWireframe(ob.extract()?)),
-            "TextureNodeAt" => Ok(Self::TextureNodeAt(ob.extract()?)),
-            "TextureNodeBricks" => Ok(Self::TextureNodeBricks(ob.extract()?)),
-            "TextureNodeChecker" => Ok(Self::TextureNodeChecker(ob.extract()?)),
-            "TextureNodeCombineColor" => Ok(Self::TextureNodeCombineColor(ob.extract()?)),
-            "TextureNodeCompose" => Ok(Self::TextureNodeCompose(ob.extract()?)),
-            "TextureNodeCoordinates" => Ok(Self::TextureNodeCoordinates(ob.extract()?)),
-            "TextureNodeCurveRGB" => Ok(Self::TextureNodeCurveRGB(ob.extract()?)),
-            "TextureNodeCurveTime" => Ok(Self::TextureNodeCurveTime(ob.extract()?)),
-            "TextureNodeDecompose" => Ok(Self::TextureNodeDecompose(ob.extract()?)),
-            "TextureNodeDistance" => Ok(Self::TextureNodeDistance(ob.extract()?)),
-            "TextureNodeGroup" => Ok(Self::TextureNodeGroup(ob.extract()?)),
-            "TextureNodeHueSaturation" => Ok(Self::TextureNodeHueSaturation(ob.extract()?)),
-            "TextureNodeImage" => Ok(Self::TextureNodeImage(ob.extract()?)),
-            "TextureNodeInvert" => Ok(Self::TextureNodeInvert(ob.extract()?)),
-            "TextureNodeMath" => Ok(Self::TextureNodeMath(ob.extract()?)),
-            "TextureNodeMixRGB" => Ok(Self::TextureNodeMixRGB(ob.extract()?)),
-            "TextureNodeOutput" => Ok(Self::TextureNodeOutput(ob.extract()?)),
-            "TextureNodeRGBToBW" => Ok(Self::TextureNodeRGBToBW(ob.extract()?)),
-            "TextureNodeRotate" => Ok(Self::TextureNodeRotate(ob.extract()?)),
-            "TextureNodeScale" => Ok(Self::TextureNodeScale(ob.extract()?)),
-            "TextureNodeSeparateColor" => Ok(Self::TextureNodeSeparateColor(ob.extract()?)),
-            "TextureNodeTexBlend" => Ok(Self::TextureNodeTexBlend(ob.extract()?)),
-            "TextureNodeTexClouds" => Ok(Self::TextureNodeTexClouds(ob.extract()?)),
-            "TextureNodeTexDistNoise" => Ok(Self::TextureNodeTexDistNoise(ob.extract()?)),
-            "TextureNodeTexMagic" => Ok(Self::TextureNodeTexMagic(ob.extract()?)),
-            "TextureNodeTexMarble" => Ok(Self::TextureNodeTexMarble(ob.extract()?)),
-            "TextureNodeTexMusgrave" => Ok(Self::TextureNodeTexMusgrave(ob.extract()?)),
-            "TextureNodeTexNoise" => Ok(Self::TextureNodeTexNoise(ob.extract()?)),
-            "TextureNodeTexStucci" => Ok(Self::TextureNodeTexStucci(ob.extract()?)),
-            "TextureNodeTexVoronoi" => Ok(Self::TextureNodeTexVoronoi(ob.extract()?)),
-            "TextureNodeTexWood" => Ok(Self::TextureNodeTexWood(ob.extract()?)),
-            "TextureNodeTexture" => Ok(Self::TextureNodeTexture(ob.extract()?)),
-            "TextureNodeTranslate" => Ok(Self::TextureNodeTranslate(ob.extract()?)),
-            "TextureNodeValToNor" => Ok(Self::TextureNodeValToNor(ob.extract()?)),
-            "TextureNodeValToRGB" => Ok(Self::TextureNodeValToRGB(ob.extract()?)),
-            "TextureNodeViewer" => Ok(Self::TextureNodeViewer(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid NodeInternal")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

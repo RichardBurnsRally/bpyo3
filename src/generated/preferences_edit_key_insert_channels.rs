@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesEditKeyInsertChannels {
             "SCALE" => Ok(Self::Scale),
             "ROTATE_MODE" => Ok(Self::RotateMode),
             "CUSTOM_PROPS" => Ok(Self::CustomProps),
-            _ => Err(PyValueError::new_err("invalid PreferencesEditKeyInsertChannels")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesEditKeyInsertChannels: '{}'", &*str))),
         }
     }
 }

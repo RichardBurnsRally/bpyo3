@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMeshToPointsMode {
             "EDGES" => Ok(Self::Edges),
             "FACES" => Ok(Self::Faces),
             "CORNERS" => Ok(Self::Corners),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeMeshToPointsMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshToPointsMode: '{}'", &*str))),
         }
     }
 }

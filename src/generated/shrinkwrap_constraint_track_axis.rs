@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShrinkwrapConstraintTrackAxis {
             "TRACK_NEGATIVE_X" => Ok(Self::TrackNegativeX),
             "TRACK_NEGATIVE_Y" => Ok(Self::TrackNegativeY),
             "TRACK_NEGATIVE_Z" => Ok(Self::TrackNegativeZ),
-            _ => Err(PyValueError::new_err("invalid ShrinkwrapConstraintTrackAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid ShrinkwrapConstraintTrackAxis: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ClampToConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ClampToConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ClampToConstraint<'py> {
+        ClampToConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ClampToConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ClampToConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

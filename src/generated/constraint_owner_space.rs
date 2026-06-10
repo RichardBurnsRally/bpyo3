@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ConstraintOwnerSpace {
             "POSE" => Ok(Self::Pose),
             "LOCAL_WITH_PARENT" => Ok(Self::LocalWithParent),
             "LOCAL" => Ok(Self::Local),
-            _ => Err(PyValueError::new_err("invalid ConstraintOwnerSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid ConstraintOwnerSpace: '{}'", &*str))),
         }
     }
 }

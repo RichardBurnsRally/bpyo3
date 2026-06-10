@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioMixingBuffer {
             "SAMPLES_8192" => Ok(Self::Samples8192),
             "SAMPLES_16384" => Ok(Self::Samples16384),
             "SAMPLES_32768" => Ok(Self::Samples32768),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemAudioMixingBuffer")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAudioMixingBuffer: '{}'", &*str))),
         }
     }
 }

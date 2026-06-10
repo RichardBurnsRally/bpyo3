@@ -87,6 +87,11 @@ impl Clone for SpacePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpacePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Space<'py> {
+        Space(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Space<'py> {
     const PYTHON_TYPE: &'static str = "Space";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -163,59 +168,50 @@ pub enum SomeSpace<'py> {
     SpaceView3D(SpaceView3D<'py>),
 }
 impl<'py> IsSpace<'py> for SomeSpace<'py> {}
+impl<'py> SomeSpace<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("SpaceClipEditor", |b| Self::SpaceClipEditor(SpaceClipEditor::unchecked_from_bound(b))),
+            ("SpaceConsole", |b| Self::SpaceConsole(SpaceConsole::unchecked_from_bound(b))),
+            ("SpaceDopeSheetEditor", |b| Self::SpaceDopeSheetEditor(SpaceDopeSheetEditor::unchecked_from_bound(b))),
+            ("SpaceFileBrowser", |b| Self::SpaceFileBrowser(SpaceFileBrowser::unchecked_from_bound(b))),
+            ("SpaceGraphEditor", |b| Self::SpaceGraphEditor(SpaceGraphEditor::unchecked_from_bound(b))),
+            ("SpaceImageEditor", |b| Self::SpaceImageEditor(SpaceImageEditor::unchecked_from_bound(b))),
+            ("SpaceInfo", |b| Self::SpaceInfo(SpaceInfo::unchecked_from_bound(b))),
+            ("SpaceNLA", |b| Self::SpaceNLA(SpaceNLA::unchecked_from_bound(b))),
+            ("SpaceNodeEditor", |b| Self::SpaceNodeEditor(SpaceNodeEditor::unchecked_from_bound(b))),
+            ("SpaceOutliner", |b| Self::SpaceOutliner(SpaceOutliner::unchecked_from_bound(b))),
+            ("SpacePreferences", |b| Self::SpacePreferences(SpacePreferences::unchecked_from_bound(b))),
+            ("SpaceProperties", |b| Self::SpaceProperties(SpaceProperties::unchecked_from_bound(b))),
+            ("SpaceSequenceEditor", |b| Self::SpaceSequenceEditor(SpaceSequenceEditor::unchecked_from_bound(b))),
+            ("SpaceSpreadsheet", |b| Self::SpaceSpreadsheet(SpaceSpreadsheet::unchecked_from_bound(b))),
+            ("SpaceTextEditor", |b| Self::SpaceTextEditor(SpaceTextEditor::unchecked_from_bound(b))),
+            ("SpaceView3D", |b| Self::SpaceView3D(SpaceView3D::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeSpace: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeSpace<'py> {
     const PYTHON_TYPE: &'static str = "Space";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == SpaceClipEditor::PYTHON_TYPE {
-            return Self::SpaceClipEditor(SpaceClipEditor::unchecked_from_bound(raw));
-        }
-        if typ == SpaceConsole::PYTHON_TYPE {
-            return Self::SpaceConsole(SpaceConsole::unchecked_from_bound(raw));
-        }
-        if typ == SpaceDopeSheetEditor::PYTHON_TYPE {
-            return Self::SpaceDopeSheetEditor(SpaceDopeSheetEditor::unchecked_from_bound(raw));
-        }
-        if typ == SpaceFileBrowser::PYTHON_TYPE {
-            return Self::SpaceFileBrowser(SpaceFileBrowser::unchecked_from_bound(raw));
-        }
-        if typ == SpaceGraphEditor::PYTHON_TYPE {
-            return Self::SpaceGraphEditor(SpaceGraphEditor::unchecked_from_bound(raw));
-        }
-        if typ == SpaceImageEditor::PYTHON_TYPE {
-            return Self::SpaceImageEditor(SpaceImageEditor::unchecked_from_bound(raw));
-        }
-        if typ == SpaceInfo::PYTHON_TYPE {
-            return Self::SpaceInfo(SpaceInfo::unchecked_from_bound(raw));
-        }
-        if typ == SpaceNLA::PYTHON_TYPE {
-            return Self::SpaceNLA(SpaceNLA::unchecked_from_bound(raw));
-        }
-        if typ == SpaceNodeEditor::PYTHON_TYPE {
-            return Self::SpaceNodeEditor(SpaceNodeEditor::unchecked_from_bound(raw));
-        }
-        if typ == SpaceOutliner::PYTHON_TYPE {
-            return Self::SpaceOutliner(SpaceOutliner::unchecked_from_bound(raw));
-        }
-        if typ == SpacePreferences::PYTHON_TYPE {
-            return Self::SpacePreferences(SpacePreferences::unchecked_from_bound(raw));
-        }
-        if typ == SpaceProperties::PYTHON_TYPE {
-            return Self::SpaceProperties(SpaceProperties::unchecked_from_bound(raw));
-        }
-        if typ == SpaceSequenceEditor::PYTHON_TYPE {
-            return Self::SpaceSequenceEditor(SpaceSequenceEditor::unchecked_from_bound(raw));
-        }
-        if typ == SpaceSpreadsheet::PYTHON_TYPE {
-            return Self::SpaceSpreadsheet(SpaceSpreadsheet::unchecked_from_bound(raw));
-        }
-        if typ == SpaceTextEditor::PYTHON_TYPE {
-            return Self::SpaceTextEditor(SpaceTextEditor::unchecked_from_bound(raw));
-        }
-        if typ == SpaceView3D::PYTHON_TYPE {
-            return Self::SpaceView3D(SpaceView3D::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -266,25 +262,6 @@ impl<'py> IntoPyObject<'py> for SomeSpace<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeSpace<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "SpaceClipEditor" => Ok(Self::SpaceClipEditor(ob.extract()?)),
-            "SpaceConsole" => Ok(Self::SpaceConsole(ob.extract()?)),
-            "SpaceDopeSheetEditor" => Ok(Self::SpaceDopeSheetEditor(ob.extract()?)),
-            "SpaceFileBrowser" => Ok(Self::SpaceFileBrowser(ob.extract()?)),
-            "SpaceGraphEditor" => Ok(Self::SpaceGraphEditor(ob.extract()?)),
-            "SpaceImageEditor" => Ok(Self::SpaceImageEditor(ob.extract()?)),
-            "SpaceInfo" => Ok(Self::SpaceInfo(ob.extract()?)),
-            "SpaceNLA" => Ok(Self::SpaceNLA(ob.extract()?)),
-            "SpaceNodeEditor" => Ok(Self::SpaceNodeEditor(ob.extract()?)),
-            "SpaceOutliner" => Ok(Self::SpaceOutliner(ob.extract()?)),
-            "SpacePreferences" => Ok(Self::SpacePreferences(ob.extract()?)),
-            "SpaceProperties" => Ok(Self::SpaceProperties(ob.extract()?)),
-            "SpaceSequenceEditor" => Ok(Self::SpaceSequenceEditor(ob.extract()?)),
-            "SpaceSpreadsheet" => Ok(Self::SpaceSpreadsheet(ob.extract()?)),
-            "SpaceTextEditor" => Ok(Self::SpaceTextEditor(ob.extract()?)),
-            "SpaceView3D" => Ok(Self::SpaceView3D(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid Space")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

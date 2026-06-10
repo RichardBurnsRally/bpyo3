@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImagePaintMode {
         match &*str {
             "MATERIAL" => Ok(Self::Material),
             "IMAGE" => Ok(Self::Image),
-            _ => Err(PyValueError::new_err("invalid ImagePaintMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ImagePaintMode: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerRockSize {
             "SMALL" => Ok(Self::Small),
             "MEDIUM" => Ok(Self::Medium),
             "LARGE" => Ok(Self::Large),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerRockSize")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerRockSize: '{}'", &*str))),
         }
     }
 }

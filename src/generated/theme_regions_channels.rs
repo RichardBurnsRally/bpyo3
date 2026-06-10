@@ -22,6 +22,11 @@ impl Clone for ThemeRegionsChannelsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeRegionsChannelsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeRegionsChannels<'py> {
+        ThemeRegionsChannels(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeRegionsChannels<'py> {
     const PYTHON_TYPE: &'static str = "ThemeRegionsChannels";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

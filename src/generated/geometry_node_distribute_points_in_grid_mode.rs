@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeDistributePointsInGridMode {
         match &*str {
             "DENSITY_RANDOM" => Ok(Self::DensityRandom),
             "DENSITY_GRID" => Ok(Self::DensityGrid),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeDistributePointsInGridMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDistributePointsInGridMode: '{}'", &*str))),
         }
     }
 }

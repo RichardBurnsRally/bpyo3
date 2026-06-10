@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskParentIdType {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "MOVIECLIP" => Ok(Self::Movieclip),
-            _ => Err(PyValueError::new_err("invalid MaskParentIdType")),
+            _ => Err(PyValueError::new_err(format!("invalid MaskParentIdType: '{}'", &*str))),
         }
     }
 }

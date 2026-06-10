@@ -81,6 +81,11 @@ impl Clone for NodeGeometryViewerItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeGeometryViewerItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeGeometryViewerItem<'py> {
+        NodeGeometryViewerItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeGeometryViewerItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeGeometryViewerItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

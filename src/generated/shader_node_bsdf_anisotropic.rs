@@ -22,6 +22,11 @@ impl Clone for ShaderNodeBsdfAnisotropicPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeBsdfAnisotropicPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBsdfAnisotropic<'py> {
+        ShaderNodeBsdfAnisotropic(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeBsdfAnisotropic<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeBsdfAnisotropic";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

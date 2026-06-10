@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TexMappingMapping {
             "CUBE" => Ok(Self::Cube),
             "TUBE" => Ok(Self::Tube),
             "SPHERE" => Ok(Self::Sphere),
-            _ => Err(PyValueError::new_err("invalid TexMappingMapping")),
+            _ => Err(PyValueError::new_err(format!("invalid TexMappingMapping: '{}'", &*str))),
         }
     }
 }

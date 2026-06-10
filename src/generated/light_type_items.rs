@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LightTypeItems {
             "SUN" => Ok(Self::Sun),
             "SPOT" => Ok(Self::Spot),
             "AREA" => Ok(Self::Area),
-            _ => Err(PyValueError::new_err("invalid LightTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid LightTypeItems: '{}'", &*str))),
         }
     }
 }

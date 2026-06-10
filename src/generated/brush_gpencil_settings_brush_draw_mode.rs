@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsBrushDrawMode {
             "ACTIVE" => Ok(Self::Active),
             "MATERIAL" => Ok(Self::Material),
             "VERTEXCOLOR" => Ok(Self::Vertexcolor),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilSettingsBrushDrawMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsBrushDrawMode: '{}'", &*str))),
         }
     }
 }

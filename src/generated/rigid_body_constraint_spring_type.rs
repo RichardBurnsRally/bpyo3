@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RigidBodyConstraintSpringType {
         match &*str {
             "SPRING1" => Ok(Self::Spring1),
             "SPRING2" => Ok(Self::Spring2),
-            _ => Err(PyValueError::new_err("invalid RigidBodyConstraintSpringType")),
+            _ => Err(PyValueError::new_err(format!("invalid RigidBodyConstraintSpringType: '{}'", &*str))),
         }
     }
 }

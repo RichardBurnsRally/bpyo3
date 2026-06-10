@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for XrSessionSettingsBasePoseType {
             "SCENE_CAMERA" => Ok(Self::SceneCamera),
             "OBJECT" => Ok(Self::Object),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid XrSessionSettingsBasePoseType")),
+            _ => Err(PyValueError::new_err(format!("invalid XrSessionSettingsBasePoseType: '{}'", &*str))),
         }
     }
 }

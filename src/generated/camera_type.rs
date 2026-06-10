@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraType {
             "ORTHO" => Ok(Self::Ortho),
             "PANO" => Ok(Self::Pano),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid CameraType")),
+            _ => Err(PyValueError::new_err(format!("invalid CameraType: '{}'", &*str))),
         }
     }
 }

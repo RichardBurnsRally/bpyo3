@@ -73,6 +73,11 @@ impl Clone for SelectionSetPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SelectionSetPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SelectionSet<'py> {
+        SelectionSet(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SelectionSet<'py> {
     const PYTHON_TYPE: &'static str = "SelectionSet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

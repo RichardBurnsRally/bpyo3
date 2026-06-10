@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BoneBboneHandleTypeStart {
             "ABSOLUTE" => Ok(Self::Absolute),
             "RELATIVE" => Ok(Self::Relative),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err("invalid BoneBboneHandleTypeStart")),
+            _ => Err(PyValueError::new_err(format!("invalid BoneBboneHandleTypeStart: '{}'", &*str))),
         }
     }
 }

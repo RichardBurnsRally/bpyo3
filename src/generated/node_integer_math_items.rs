@@ -81,7 +81,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeIntegerMathItems {
             "MODULO" => Ok(Self::Modulo),
             "GCD" => Ok(Self::Gcd),
             "LCM" => Ok(Self::Lcm),
-            _ => Err(PyValueError::new_err("invalid NodeIntegerMathItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeIntegerMathItems: '{}'", &*str))),
         }
     }
 }

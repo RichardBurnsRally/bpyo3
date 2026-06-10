@@ -22,6 +22,11 @@ impl Clone for LightgroupsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LightgroupsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Lightgroups<'py> {
+        Lightgroups(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Lightgroups<'py> {
     const PYTHON_TYPE: &'static str = "Lightgroups";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

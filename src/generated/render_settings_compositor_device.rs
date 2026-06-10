@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsCompositorDevice {
         match &*str {
             "CPU" => Ok(Self::Cpu),
             "GPU" => Ok(Self::Gpu),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsCompositorDevice")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsCompositorDevice: '{}'", &*str))),
         }
     }
 }

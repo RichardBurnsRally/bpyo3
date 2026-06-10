@@ -22,6 +22,11 @@ impl Clone for FunctionNodeRandomValuePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeRandomValuePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeRandomValue<'py> {
+        FunctionNodeRandomValue(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeRandomValue<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeRandomValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

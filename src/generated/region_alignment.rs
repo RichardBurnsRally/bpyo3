@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RegionAlignment {
             "VERTICAL_SPLIT" => Ok(Self::VerticalSplit),
             "FLOAT" => Ok(Self::Float),
             "QUAD_SPLIT" => Ok(Self::QuadSplit),
-            _ => Err(PyValueError::new_err("invalid RegionAlignment")),
+            _ => Err(PyValueError::new_err(format!("invalid RegionAlignment: '{}'", &*str))),
         }
     }
 }

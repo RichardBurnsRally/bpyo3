@@ -22,6 +22,11 @@ impl Clone for SpaceConsolePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceConsolePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceConsole<'py> {
+        SpaceConsole(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceConsole<'py> {
     const PYTHON_TYPE: &'static str = "SpaceConsole";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

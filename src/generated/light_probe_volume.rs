@@ -22,6 +22,11 @@ impl Clone for LightProbeVolumePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LightProbeVolumePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LightProbeVolume<'py> {
+        LightProbeVolume(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LightProbeVolume<'py> {
     const PYTHON_TYPE: &'static str = "LightProbeVolume";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

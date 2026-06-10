@@ -73,6 +73,11 @@ impl Clone for IntAttributeValuePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IntAttributeValuePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> IntAttributeValue<'py> {
+        IntAttributeValue(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for IntAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "IntAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

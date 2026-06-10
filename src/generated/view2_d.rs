@@ -22,6 +22,11 @@ impl Clone for View2DPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl View2DPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> View2D<'py> {
+        View2D(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for View2D<'py> {
     const PYTHON_TYPE: &'static str = "View2D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SoundChannels {
             "SURROUND_51" => Ok(Self::Surround51),
             "SURROUND_61" => Ok(Self::Surround61),
             "SURROUND_71" => Ok(Self::Surround71),
-            _ => Err(PyValueError::new_err("invalid SoundChannels")),
+            _ => Err(PyValueError::new_err(format!("invalid SoundChannels: '{}'", &*str))),
         }
     }
 }

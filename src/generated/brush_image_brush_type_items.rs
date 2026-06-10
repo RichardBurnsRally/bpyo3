@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushImageBrushTypeItems {
             "CLONE" => Ok(Self::Clone),
             "FILL" => Ok(Self::Fill),
             "MASK" => Ok(Self::Mask),
-            _ => Err(PyValueError::new_err("invalid BrushImageBrushTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushImageBrushTypeItems: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for OceanModifierSpectrum {
             "PIERSON_MOSKOWITZ" => Ok(Self::PiersonMoskowitz),
             "JONSWAP" => Ok(Self::Jonswap),
             "TEXEL_MARSEN_ARSLOE" => Ok(Self::TexelMarsenArsloe),
-            _ => Err(PyValueError::new_err("invalid OceanModifierSpectrum")),
+            _ => Err(PyValueError::new_err(format!("invalid OceanModifierSpectrum: '{}'", &*str))),
         }
     }
 }

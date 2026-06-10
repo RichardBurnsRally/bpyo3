@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTangentDirectionType {
         match &*str {
             "RADIAL" => Ok(Self::Radial),
             "UV_MAP" => Ok(Self::UvMap),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTangentDirectionType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTangentDirectionType: '{}'", &*str))),
         }
     }
 }

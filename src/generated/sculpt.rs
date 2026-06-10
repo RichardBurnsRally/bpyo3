@@ -22,6 +22,11 @@ impl Clone for SculptPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SculptPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Sculpt<'py> {
+        Sculpt(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Sculpt<'py> {
     const PYTHON_TYPE: &'static str = "Sculpt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -179,10 +184,16 @@ impl<'py> Sculpt<'py> {
     }
     pub fn get_automasking_cavity_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("automasking_cavity_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.automasking_cavity_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_automasking_cavity_curve_op(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("automasking_cavity_curve_op")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.automasking_cavity_curve_op: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_automasking_start_normal(&self) -> PyResult<bool> {

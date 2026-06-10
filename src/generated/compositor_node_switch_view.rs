@@ -22,6 +22,11 @@ impl Clone for CompositorNodeSwitchViewPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeSwitchViewPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeSwitchView<'py> {
+        CompositorNodeSwitchView(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeSwitchView<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeSwitchView";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for SpaceGraphEditorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceGraphEditorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceGraphEditor<'py> {
+        SpaceGraphEditor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceGraphEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceGraphEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -186,6 +191,9 @@ impl<'py> SpaceGraphEditor<'py> {
     }
     pub fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
         let x = self.bound().getattr("dopesheet")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.dopesheet: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_has_ghost_curves(&self) -> PyResult<bool> {

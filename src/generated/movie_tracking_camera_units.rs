@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingCameraUnits {
         match &*str {
             "PIXELS" => Ok(Self::Pixels),
             "MILLIMETERS" => Ok(Self::Millimeters),
-            _ => Err(PyValueError::new_err("invalid MovieTrackingCameraUnits")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingCameraUnits: '{}'", &*str))),
         }
     }
 }

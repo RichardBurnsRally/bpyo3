@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceSurfaceType {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "PAINT" => Ok(Self::Paint),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintSurfaceSurfaceType")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceSurfaceType: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilTextureModifierFitMethod {
         match &*str {
             "CONSTANT_LENGTH" => Ok(Self::ConstantLength),
             "FIT_STROKE" => Ok(Self::FitStroke),
-            _ => Err(PyValueError::new_err("invalid GreasePencilTextureModifierFitMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTextureModifierFitMethod: '{}'", &*str))),
         }
     }
 }

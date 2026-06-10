@@ -64,6 +64,11 @@ impl Clone for SimulationStateItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SimulationStateItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SimulationStateItem<'py> {
+        SimulationStateItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SimulationStateItem<'py> {
     const PYTHON_TYPE: &'static str = "SimulationStateItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

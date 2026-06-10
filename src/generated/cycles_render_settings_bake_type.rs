@@ -63,7 +63,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsBakeType {
             "DIFFUSE" => Ok(Self::Diffuse),
             "GLOSSY" => Ok(Self::Glossy),
             "TRANSMISSION" => Ok(Self::Transmission),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsBakeType")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsBakeType: '{}'", &*str))),
         }
     }
 }

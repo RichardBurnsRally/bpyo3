@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeSortElementsDomain {
             "FACE" => Ok(Self::Face),
             "CURVE" => Ok(Self::Curve),
             "INSTANCE" => Ok(Self::Instance),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeSortElementsDomain")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeSortElementsDomain: '{}'", &*str))),
         }
     }
 }

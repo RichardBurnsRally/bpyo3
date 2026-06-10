@@ -859,6 +859,11 @@ impl Clone for PoseBonePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PoseBonePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PoseBone<'py> {
+        PoseBone(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PoseBone<'py> {
     const PYTHON_TYPE: &'static str = "PoseBone";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -907,18 +912,30 @@ impl<'py> PoseBone<'py> {
     }
     pub fn get_motion_path(&self) -> PyResult<MotionPath<'py>> {
         let x = self.bound().getattr("motion_path")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.motion_path: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_bone(&self) -> PyResult<Bone<'py>> {
         let x = self.bound().getattr("bone")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.bone: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_parent(&self) -> PyResult<PoseBone<'py>> {
         let x = self.bound().getattr("parent")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_child(&self) -> PyResult<PoseBone<'py>> {
         let x = self.bound().getattr("child")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.child: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
@@ -1035,10 +1052,16 @@ impl<'py> PoseBone<'py> {
     }
     pub fn get_bbone_custom_handle_start(&self) -> PyResult<PoseBone<'py>> {
         let x = self.bound().getattr("bbone_custom_handle_start")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.bbone_custom_handle_start: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_bbone_custom_handle_end(&self) -> PyResult<PoseBone<'py>> {
         let x = self.bound().getattr("bbone_custom_handle_end")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.bbone_custom_handle_end: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_matrix_channel(&self) -> PyResult<[[f32; 4]; 4]> {
@@ -1294,6 +1317,9 @@ impl<'py> PoseBone<'py> {
     }
     pub fn get_color(&self) -> PyResult<BoneColor<'py>> {
         let x = self.bound().getattr("color")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_lock_location(&self) -> PyResult<[bool; 3]> {

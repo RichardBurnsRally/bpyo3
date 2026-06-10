@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleAliveState {
             "UNBORN" => Ok(Self::Unborn),
             "ALIVE" => Ok(Self::Alive),
             "DYING" => Ok(Self::Dying),
-            _ => Err(PyValueError::new_err("invalid ParticleAliveState")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleAliveState: '{}'", &*str))),
         }
     }
 }

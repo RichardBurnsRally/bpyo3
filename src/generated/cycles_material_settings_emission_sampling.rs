@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesMaterialSettingsEmissionSampling {
             "FRONT" => Ok(Self::Front),
             "BACK" => Ok(Self::Back),
             "FRONT_BACK" => Ok(Self::FrontBack),
-            _ => Err(PyValueError::new_err("invalid CyclesMaterialSettingsEmissionSampling")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesMaterialSettingsEmissionSampling: '{}'", &*str))),
         }
     }
 }

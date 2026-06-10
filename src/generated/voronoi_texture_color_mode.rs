@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VoronoiTextureColorMode {
             "POSITION" => Ok(Self::Position),
             "POSITION_OUTLINE" => Ok(Self::PositionOutline),
             "POSITION_OUTLINE_INTENSITY" => Ok(Self::PositionOutlineIntensity),
-            _ => Err(PyValueError::new_err("invalid VoronoiTextureColorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid VoronoiTextureColorMode: '{}'", &*str))),
         }
     }
 }

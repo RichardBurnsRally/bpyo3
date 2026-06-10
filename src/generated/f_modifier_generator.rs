@@ -22,6 +22,11 @@ impl Clone for FModifierGeneratorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FModifierGeneratorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FModifierGenerator<'py> {
+        FModifierGenerator(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierGenerator<'py> {
     const PYTHON_TYPE: &'static str = "FModifierGenerator";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

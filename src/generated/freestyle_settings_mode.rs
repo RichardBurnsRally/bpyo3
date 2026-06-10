@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleSettingsMode {
         match &*str {
             "SCRIPT" => Ok(Self::Script),
             "EDITOR" => Ok(Self::Editor),
-            _ => Err(PyValueError::new_err("invalid FreestyleSettingsMode")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleSettingsMode: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfGlassDistribution {
             "BECKMANN" => Ok(Self::Beckmann),
             "GGX" => Ok(Self::Ggx),
             "MULTI_GGX" => Ok(Self::MultiGgx),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfGlassDistribution")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfGlassDistribution: '{}'", &*str))),
         }
     }
 }

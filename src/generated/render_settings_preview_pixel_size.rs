@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsPreviewPixelSize {
             "2" => Ok(Self::N2),
             "4" => Ok(Self::N4),
             "8" => Ok(Self::N8),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsPreviewPixelSize")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsPreviewPixelSize: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for DistortedNoiseTexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DistortedNoiseTexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DistortedNoiseTexture<'py> {
+        DistortedNoiseTexture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DistortedNoiseTexture<'py> {
     const PYTHON_TYPE: &'static str = "DistortedNoiseTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

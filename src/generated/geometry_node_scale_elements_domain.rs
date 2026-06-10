@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeScaleElementsDomain {
         match &*str {
             "FACE" => Ok(Self::Face),
             "EDGE" => Ok(Self::Edge),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeScaleElementsDomain")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeScaleElementsDomain: '{}'", &*str))),
         }
     }
 }

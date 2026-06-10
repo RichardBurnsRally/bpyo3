@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveTaperRadiusMode {
             "OVERRIDE" => Ok(Self::Override),
             "MULTIPLY" => Ok(Self::Multiply),
             "ADD" => Ok(Self::Add),
-            _ => Err(PyValueError::new_err("invalid CurveTaperRadiusMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveTaperRadiusMode: '{}'", &*str))),
         }
     }
 }

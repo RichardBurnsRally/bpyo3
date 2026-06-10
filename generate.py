@@ -343,7 +343,7 @@ class Enum:
         writer.write(f"        match &*str {{")
         for item in self.items:
             writer.write(f"            \"{item.pyid}\" => Ok(Self::{item.rs_name()}),")
-        writer.write(f"            _ => Err(PyValueError::new_err(\"invalid {self.rs_name}\")),")
+        writer.write(f"            _ => Err(PyValueError::new_err(format!(\"invalid {self.rs_name}: '{{}}'\", &*str))),")
         writer.write(f"        }}")
         writer.write(f"    }}")
         writer.write(f"}}")
@@ -396,6 +396,12 @@ class Prop:
         pub = "pub " if visibility else ""
         writer.write(f"    {pub}fn get_{self.pyid}(&self) -> PyResult<{self.result_type()}> {{")
         writer.write(f"        let x = self.bound().getattr(\"{self.pyid}\")?;")
+        if not self.nullable and isinstance(self.prop_type, Trait):
+            # Extraction of pointer props can't detect None (the wrapper would
+            # silently hold it); fail loudly here instead.
+            writer.write(f"        if x.is_none() {{")
+            writer.write(f"            return Err(PyValueError::new_err(format!(\"{{}}.{self.pyid}: unexpected None for non-nullable property\", Self::PYTHON_TYPE)));")
+            writer.write(f"        }}")
         writer.write(f"        x.extract()")
         writer.write(f"    }}")
         if not self.read_only:
@@ -655,6 +661,11 @@ class Trait:
         writer.write(f"impl Clone for {self.pyid}Py {{")
         writer.write(f"    fn clone(&self) -> Self {{")
         writer.write(f"        Python::attach(|py| Self(self.0.clone_ref(py)))")
+        writer.write(f"    }}")
+        writer.write(f"}}")
+        writer.write(f"impl {self.pyid}Py {{")
+        writer.write(f"    pub fn bind<'py>(&self, py: Python<'py>) -> {self.pyid}<'py> {{")
+        writer.write(f"        {self.pyid}(self.0.bind(py).clone())")
         writer.write(f"    }}")
         writer.write(f"}}")
         self.write_struct_impl(writer)
@@ -1659,16 +1670,36 @@ def generate(output_dir: str) -> None:
                         # Only impl IsX trait if other has multiple concrete implementations
                         if len(other.concrete_impl_pyids) > 1:
                             writer.write(f"impl<'py> Is{other.pyid}<'py> for Some{trait.pyid}<'py> {{}}")
+                    writer.write(f"impl<'py> Some{trait.pyid}<'py> {{")
+                    writer.write(f"    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {{")
+                    writer.write(f"        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[")
+                    for impl_pyid in sorted(trait.concrete_impl_pyids):
+                        writer.write(f"            (\"{impl_pyid}\", |b| Self::{impl_pyid}({impl_pyid}::unchecked_from_bound(b))),")
+                    writer.write(f"        ];")
+                    writer.write(f"        let typ: String = raw.get_type().name()?.extract()?;")
+                    writer.write(f"        for (name, ctor) in variants {{")
+                    writer.write(f"            if typ == *name {{")
+                    writer.write(f"                return Ok(ctor(raw));")
+                    writer.write(f"            }}")
+                    writer.write(f"        }}")
+                    writer.write(f"        // Python-defined subclasses (e.g. addon types) don't match by")
+                    writer.write(f"        // exact name; fall back to isinstance against bpy.types.")
+                    writer.write(f"        if let Ok(types) = raw.py().import(\"bpy\").and_then(|m| m.getattr(\"types\")) {{")
+                    writer.write(f"            for (name, ctor) in variants {{")
+                    writer.write(f"                if let Ok(cls) = types.getattr(*name) {{")
+                    writer.write(f"                    if raw.is_instance(&cls).unwrap_or(false) {{")
+                    writer.write(f"                        return Ok(ctor(raw));")
+                    writer.write(f"                    }}")
+                    writer.write(f"                }}")
+                    writer.write(f"            }}")
+                    writer.write(f"        }}")
+                    writer.write(f"        Err(PyValueError::new_err(format!(\"Some{trait.pyid}: unhandled python type '{{typ}}'\")))")
+                    writer.write(f"    }}")
+                    writer.write(f"}}")
                     writer.write(f"impl<'py> BpyStruct<'py> for Some{trait.pyid}<'py> {{")
                     writer.write(f"    const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
                     writer.write(f"    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {{")
-                    # TODO unwraps
-                    writer.write(f"        let typ: String = raw.get_type().name().unwrap().extract().unwrap();")
-                    for impl_pyid in sorted(trait.concrete_impl_pyids):
-                        writer.write(f"        if typ == {impl_pyid}::PYTHON_TYPE {{")
-                        writer.write(f"            return Self::{impl_pyid}({impl_pyid}::unchecked_from_bound(raw));")
-                        writer.write(f"        }}")
-                    writer.write(f"        panic!();")
+                    writer.write(f"        Self::from_bound_checked(raw).unwrap()")
                     writer.write(f"    }}")
                     writer.write(f"    fn bound(&self) -> &Bound<'py, PyAny> {{")
                     writer.write(f"        match self {{")
@@ -1691,12 +1722,7 @@ def generate(output_dir: str) -> None:
                     writer.write(f"impl<'py> FromPyObject<'_, 'py> for Some{trait.pyid}<'py> {{")
                     writer.write(f"    type Error = PyErr;")
                     writer.write(f"    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {{")
-                    writer.write(f"        let ty = ob.get_type();")
-                    writer.write(f"        match ty.name()?.extract::<String>()?.as_ref() {{")
-                    for impl_pyid in sorted(trait.concrete_impl_pyids):
-                        writer.write(f"            \"{impl_pyid}\" => Ok(Self::{impl_pyid}(ob.extract()?)),")
-                    writer.write(f"            _ => Err(PyValueError::new_err(\"invalid {trait.pyid}\")),")
-                    writer.write(f"        }}")
+                    writer.write(f"        Self::from_bound_checked(ob.to_owned())")
                     writer.write(f"    }}")
                     writer.write(f"}}")
 

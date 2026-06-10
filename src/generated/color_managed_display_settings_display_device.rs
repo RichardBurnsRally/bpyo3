@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorManagedDisplaySettingsDisplayDevice
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "NONE" => Ok(Self::None),
-            _ => Err(PyValueError::new_err("invalid ColorManagedDisplaySettingsDisplayDevice")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorManagedDisplaySettingsDisplayDevice: '{}'", &*str))),
         }
     }
 }

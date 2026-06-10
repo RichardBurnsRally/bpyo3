@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WoodTextureNoiseType {
         match &*str {
             "SOFT_NOISE" => Ok(Self::SoftNoise),
             "HARD_NOISE" => Ok(Self::HardNoise),
-            _ => Err(PyValueError::new_err("invalid WoodTextureNoiseType")),
+            _ => Err(PyValueError::new_err(format!("invalid WoodTextureNoiseType: '{}'", &*str))),
         }
     }
 }

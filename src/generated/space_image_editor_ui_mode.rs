@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceImageEditorUiMode {
             "VIEW" => Ok(Self::View),
             "PAINT" => Ok(Self::Paint),
             "MASK" => Ok(Self::Mask),
-            _ => Err(PyValueError::new_err("invalid SpaceImageEditorUiMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceImageEditorUiMode: '{}'", &*str))),
         }
     }
 }

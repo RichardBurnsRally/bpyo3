@@ -22,6 +22,11 @@ impl Clone for GeometryNodeConvexHullPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeConvexHullPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeConvexHull<'py> {
+        GeometryNodeConvexHull(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeConvexHull<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeConvexHull";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

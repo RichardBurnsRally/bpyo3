@@ -195,6 +195,11 @@ impl Clone for CollectionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CollectionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Collection<'py> {
+        Collection(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Collection<'py> {
     const PYTHON_TYPE: &'static str = "Collection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

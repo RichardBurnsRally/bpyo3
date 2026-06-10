@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BoneBboneHandleTypeEnd {
             "ABSOLUTE" => Ok(Self::Absolute),
             "RELATIVE" => Ok(Self::Relative),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err("invalid BoneBboneHandleTypeEnd")),
+            _ => Err(PyValueError::new_err(format!("invalid BoneBboneHandleTypeEnd: '{}'", &*str))),
         }
     }
 }

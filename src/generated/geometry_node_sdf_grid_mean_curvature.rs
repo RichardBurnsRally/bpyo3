@@ -22,6 +22,11 @@ impl Clone for GeometryNodeSDFGridMeanCurvaturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeSDFGridMeanCurvaturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSDFGridMeanCurvature<'py> {
+        GeometryNodeSDFGridMeanCurvature(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSDFGridMeanCurvature<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridMeanCurvature";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

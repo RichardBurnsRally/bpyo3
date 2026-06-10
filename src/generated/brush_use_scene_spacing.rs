@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushUseSceneSpacing {
         match &*str {
             "VIEW" => Ok(Self::View),
             "SCENE" => Ok(Self::Scene),
-            _ => Err(PyValueError::new_err("invalid BrushUseSceneSpacing")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushUseSceneSpacing: '{}'", &*str))),
         }
     }
 }

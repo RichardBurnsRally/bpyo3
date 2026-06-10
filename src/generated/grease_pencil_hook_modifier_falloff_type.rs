@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilHookModifierFalloffType {
             "SHARP" => Ok(Self::Sharp),
             "LINEAR" => Ok(Self::Linear),
             "CONSTANT" => Ok(Self::Constant),
-            _ => Err(PyValueError::new_err("invalid GreasePencilHookModifierFalloffType")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilHookModifierFalloffType: '{}'", &*str))),
         }
     }
 }

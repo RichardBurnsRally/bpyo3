@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsIntegrator {
             "VERLET" => Ok(Self::Verlet),
             "MIDPOINT" => Ok(Self::Midpoint),
             "RK4" => Ok(Self::Rk4),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsIntegrator")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsIntegrator: '{}'", &*str))),
         }
     }
 }

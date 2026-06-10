@@ -22,6 +22,11 @@ impl Clone for AssetRepresentationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AssetRepresentationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AssetRepresentation<'py> {
+        AssetRepresentation(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AssetRepresentation<'py> {
     const PYTHON_TYPE: &'static str = "AssetRepresentation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -63,6 +68,9 @@ impl<'py> AssetRepresentation<'py> {
     }
     pub fn get_metadata(&self) -> PyResult<AssetMetaData<'py>> {
         let x = self.bound().getattr("metadata")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.metadata: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
@@ -71,6 +79,9 @@ impl<'py> AssetRepresentation<'py> {
     }
     pub fn get_local_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("local_id")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.local_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_full_library_path(&self) -> PyResult<String> {

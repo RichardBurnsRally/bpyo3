@@ -22,6 +22,11 @@ impl Clone for FunctionNodeCombineTransformPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeCombineTransformPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeCombineTransform<'py> {
+        FunctionNodeCombineTransform(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeCombineTransform<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeCombineTransform";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsSnapElementsBase {
             "VOLUME" => Ok(Self::Volume),
             "EDGE_MIDPOINT" => Ok(Self::EdgeMidpoint),
             "EDGE_PERPENDICULAR" => Ok(Self::EdgePerpendicular),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsSnapElementsBase")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapElementsBase: '{}'", &*str))),
         }
     }
 }

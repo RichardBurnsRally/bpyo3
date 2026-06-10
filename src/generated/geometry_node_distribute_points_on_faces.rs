@@ -22,6 +22,11 @@ impl Clone for GeometryNodeDistributePointsOnFacesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeDistributePointsOnFacesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeDistributePointsOnFaces<'py> {
+        GeometryNodeDistributePointsOnFaces(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeDistributePointsOnFaces<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeDistributePointsOnFaces";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

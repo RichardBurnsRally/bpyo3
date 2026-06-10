@@ -53,6 +53,11 @@ impl Clone for ViewerPathElemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ViewerPathElemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ViewerPathElem<'py> {
+        ViewerPathElem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "ViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -111,35 +116,42 @@ pub enum SomeViewerPathElem<'py> {
     ViewerNodeViewerPathElem(ViewerNodeViewerPathElem<'py>),
 }
 impl<'py> IsViewerPathElem<'py> for SomeViewerPathElem<'py> {}
+impl<'py> SomeViewerPathElem<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("EvaluateClosureNodeViewerPathElem", |b| Self::EvaluateClosureNodeViewerPathElem(EvaluateClosureNodeViewerPathElem::unchecked_from_bound(b))),
+            ("ForeachGeometryElementZoneViewerPathElem", |b| Self::ForeachGeometryElementZoneViewerPathElem(ForeachGeometryElementZoneViewerPathElem::unchecked_from_bound(b))),
+            ("GroupNodeViewerPathElem", |b| Self::GroupNodeViewerPathElem(GroupNodeViewerPathElem::unchecked_from_bound(b))),
+            ("IDViewerPathElem", |b| Self::IDViewerPathElem(IDViewerPathElem::unchecked_from_bound(b))),
+            ("ModifierViewerPathElem", |b| Self::ModifierViewerPathElem(ModifierViewerPathElem::unchecked_from_bound(b))),
+            ("RepeatZoneViewerPathElem", |b| Self::RepeatZoneViewerPathElem(RepeatZoneViewerPathElem::unchecked_from_bound(b))),
+            ("SimulationZoneViewerPathElem", |b| Self::SimulationZoneViewerPathElem(SimulationZoneViewerPathElem::unchecked_from_bound(b))),
+            ("ViewerNodeViewerPathElem", |b| Self::ViewerNodeViewerPathElem(ViewerNodeViewerPathElem::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeViewerPathElem: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "ViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == EvaluateClosureNodeViewerPathElem::PYTHON_TYPE {
-            return Self::EvaluateClosureNodeViewerPathElem(EvaluateClosureNodeViewerPathElem::unchecked_from_bound(raw));
-        }
-        if typ == ForeachGeometryElementZoneViewerPathElem::PYTHON_TYPE {
-            return Self::ForeachGeometryElementZoneViewerPathElem(ForeachGeometryElementZoneViewerPathElem::unchecked_from_bound(raw));
-        }
-        if typ == GroupNodeViewerPathElem::PYTHON_TYPE {
-            return Self::GroupNodeViewerPathElem(GroupNodeViewerPathElem::unchecked_from_bound(raw));
-        }
-        if typ == IDViewerPathElem::PYTHON_TYPE {
-            return Self::IDViewerPathElem(IDViewerPathElem::unchecked_from_bound(raw));
-        }
-        if typ == ModifierViewerPathElem::PYTHON_TYPE {
-            return Self::ModifierViewerPathElem(ModifierViewerPathElem::unchecked_from_bound(raw));
-        }
-        if typ == RepeatZoneViewerPathElem::PYTHON_TYPE {
-            return Self::RepeatZoneViewerPathElem(RepeatZoneViewerPathElem::unchecked_from_bound(raw));
-        }
-        if typ == SimulationZoneViewerPathElem::PYTHON_TYPE {
-            return Self::SimulationZoneViewerPathElem(SimulationZoneViewerPathElem::unchecked_from_bound(raw));
-        }
-        if typ == ViewerNodeViewerPathElem::PYTHON_TYPE {
-            return Self::ViewerNodeViewerPathElem(ViewerNodeViewerPathElem::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -174,18 +186,7 @@ impl<'py> IntoPyObject<'py> for SomeViewerPathElem<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeViewerPathElem<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "EvaluateClosureNodeViewerPathElem" => Ok(Self::EvaluateClosureNodeViewerPathElem(ob.extract()?)),
-            "ForeachGeometryElementZoneViewerPathElem" => Ok(Self::ForeachGeometryElementZoneViewerPathElem(ob.extract()?)),
-            "GroupNodeViewerPathElem" => Ok(Self::GroupNodeViewerPathElem(ob.extract()?)),
-            "IDViewerPathElem" => Ok(Self::IDViewerPathElem(ob.extract()?)),
-            "ModifierViewerPathElem" => Ok(Self::ModifierViewerPathElem(ob.extract()?)),
-            "RepeatZoneViewerPathElem" => Ok(Self::RepeatZoneViewerPathElem(ob.extract()?)),
-            "SimulationZoneViewerPathElem" => Ok(Self::SimulationZoneViewerPathElem(ob.extract()?)),
-            "ViewerNodeViewerPathElem" => Ok(Self::ViewerNodeViewerPathElem(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid ViewerPathElem")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }
 impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ViewerPathElem<'py>> {

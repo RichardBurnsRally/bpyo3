@@ -22,6 +22,11 @@ impl Clone for CompositorNodeCryptomatteV2Py {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeCryptomatteV2Py {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeCryptomatteV2<'py> {
+        CompositorNodeCryptomatteV2(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeCryptomatteV2<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeCryptomatteV2";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

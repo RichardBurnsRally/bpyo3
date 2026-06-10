@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ClipEditorModeItems {
         match &*str {
             "TRACKING" => Ok(Self::Tracking),
             "MASK" => Ok(Self::Mask),
-            _ => Err(PyValueError::new_err("invalid ClipEditorModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ClipEditorModeItems: '{}'", &*str))),
         }
     }
 }

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilFrameKeyframeType {
             "EXTREME" => Ok(Self::Extreme),
             "JITTER" => Ok(Self::Jitter),
             "GENERATED" => Ok(Self::Generated),
-            _ => Err(PyValueError::new_err("invalid GreasePencilFrameKeyframeType")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilFrameKeyframeType: '{}'", &*str))),
         }
     }
 }

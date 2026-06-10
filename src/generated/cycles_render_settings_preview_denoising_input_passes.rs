@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsPreviewDenoisingInpu
             "RGB" => Ok(Self::Rgb),
             "RGB_ALBEDO" => Ok(Self::RgbAlbedo),
             "RGB_ALBEDO_NORMAL" => Ok(Self::RgbAlbedoNormal),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsPreviewDenoisingInputPasses")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsPreviewDenoisingInputPasses: '{}'", &*str))),
         }
     }
 }

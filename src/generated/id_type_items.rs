@@ -144,7 +144,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IdTypeItems {
             "WINDOWMANAGER" => Ok(Self::Windowmanager),
             "WORKSPACE" => Ok(Self::Workspace),
             "WORLD" => Ok(Self::World),
-            _ => Err(PyValueError::new_err("invalid IdTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid IdTypeItems: '{}'", &*str))),
         }
     }
 }

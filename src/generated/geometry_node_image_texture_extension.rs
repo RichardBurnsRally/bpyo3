@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeImageTextureExtension {
             "EXTEND" => Ok(Self::Extend),
             "CLIP" => Ok(Self::Clip),
             "MIRROR" => Ok(Self::Mirror),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeImageTextureExtension")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeImageTextureExtension: '{}'", &*str))),
         }
     }
 }

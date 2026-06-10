@@ -57,7 +57,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldSettingsWeather {
             "NO_SNOW" => Ok(Self::NoSnow),
             "LIGHT_SNOW" => Ok(Self::LightSnow),
             "HEAVY_SNOW" => Ok(Self::HeavySnow),
-            _ => Err(PyValueError::new_err("invalid RBRWorldSettingsWeather")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRWorldSettingsWeather: '{}'", &*str))),
         }
     }
 }

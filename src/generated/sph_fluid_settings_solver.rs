@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SPHFluidSettingsSolver {
         match &*str {
             "DDR" => Ok(Self::Ddr),
             "CLASSICAL" => Ok(Self::Classical),
-            _ => Err(PyValueError::new_err("invalid SPHFluidSettingsSolver")),
+            _ => Err(PyValueError::new_err(format!("invalid SPHFluidSettingsSolver: '{}'", &*str))),
         }
     }
 }

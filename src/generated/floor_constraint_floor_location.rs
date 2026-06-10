@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FloorConstraintFloorLocation {
             "FLOOR_NEGATIVE_X" => Ok(Self::FloorNegativeX),
             "FLOOR_NEGATIVE_Y" => Ok(Self::FloorNegativeY),
             "FLOOR_NEGATIVE_Z" => Ok(Self::FloorNegativeZ),
-            _ => Err(PyValueError::new_err("invalid FloorConstraintFloorLocation")),
+            _ => Err(PyValueError::new_err(format!("invalid FloorConstraintFloorLocation: '{}'", &*str))),
         }
     }
 }

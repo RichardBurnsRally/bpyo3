@@ -22,6 +22,11 @@ impl Clone for SpaceInfoPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceInfoPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceInfo<'py> {
+        SpaceInfo(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceInfo<'py> {
     const PYTHON_TYPE: &'static str = "SpaceInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

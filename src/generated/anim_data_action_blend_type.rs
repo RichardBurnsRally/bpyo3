@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AnimDataActionBlendType {
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
             "MULTIPLY" => Ok(Self::Multiply),
-            _ => Err(PyValueError::new_err("invalid AnimDataActionBlendType")),
+            _ => Err(PyValueError::new_err(format!("invalid AnimDataActionBlendType: '{}'", &*str))),
         }
     }
 }

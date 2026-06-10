@@ -22,6 +22,11 @@ impl Clone for SpaceSequenceEditorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceSequenceEditorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceSequenceEditor<'py> {
+        SpaceSequenceEditor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceSequenceEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceSequenceEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -249,14 +254,23 @@ impl<'py> SpaceSequenceEditor<'py> {
     }
     pub fn get_preview_overlay(&self) -> PyResult<SequencerPreviewOverlay<'py>> {
         let x = self.bound().getattr("preview_overlay")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.preview_overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_timeline_overlay(&self) -> PyResult<SequencerTimelineOverlay<'py>> {
         let x = self.bound().getattr("timeline_overlay")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.timeline_overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_cache_overlay(&self) -> PyResult<SequencerCacheOverlay<'py>> {
         let x = self.bound().getattr("cache_overlay")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cache_overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_cursor_location(&self) -> PyResult<[f32; 2]> {

@@ -53,6 +53,11 @@ impl Clone for PointCloudPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PointCloudPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PointCloud<'py> {
+        PointCloud(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PointCloud<'py> {
     const PYTHON_TYPE: &'static str = "PointCloud";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -107,6 +112,9 @@ impl<'py> PointCloud<'py> {
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

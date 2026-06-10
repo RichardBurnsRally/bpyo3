@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VelocityUnitItems {
         match &*str {
             "SECOND" => Ok(Self::Second),
             "FRAME" => Ok(Self::Frame),
-            _ => Err(PyValueError::new_err("invalid VelocityUnitItems")),
+            _ => Err(PyValueError::new_err(format!("invalid VelocityUnitItems: '{}'", &*str))),
         }
     }
 }

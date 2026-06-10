@@ -22,6 +22,11 @@ impl Clone for CyclesObjectSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CyclesObjectSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CyclesObjectSettings<'py> {
+        CyclesObjectSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesObjectSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesObjectSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

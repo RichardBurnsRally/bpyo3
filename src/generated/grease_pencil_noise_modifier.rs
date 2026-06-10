@@ -22,6 +22,11 @@ impl Clone for GreasePencilNoiseModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilNoiseModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilNoiseModifier<'py> {
+        GreasePencilNoiseModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilNoiseModifier<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilNoiseModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -158,6 +163,9 @@ impl<'py> GreasePencilNoiseModifier<'py> {
     }
     pub fn get_custom_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("custom_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.custom_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_open_influence_panel(&self) -> PyResult<bool> {

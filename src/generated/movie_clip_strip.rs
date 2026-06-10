@@ -22,6 +22,11 @@ impl Clone for MovieClipStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MovieClipStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MovieClipStrip<'py> {
+        MovieClipStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MovieClipStrip<'py> {
     const PYTHON_TYPE: &'static str = "MovieClipStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -151,10 +156,16 @@ impl<'py> MovieClipStrip<'py> {
     }
     pub fn get_transform(&self) -> PyResult<StripTransform<'py>> {
         let x = self.bound().getattr("transform")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.transform: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_crop(&self) -> PyResult<StripCrop<'py>> {
         let x = self.bound().getattr("crop")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.crop: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_animation_offset_start(&self) -> PyResult<i64> {

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LightProbeSphereParallaxType {
         match &*str {
             "ELIPSOID" => Ok(Self::Elipsoid),
             "BOX" => Ok(Self::Box),
-            _ => Err(PyValueError::new_err("invalid LightProbeSphereParallaxType")),
+            _ => Err(PyValueError::new_err(format!("invalid LightProbeSphereParallaxType: '{}'", &*str))),
         }
     }
 }

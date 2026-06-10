@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsVertexMode {
             "STROKE" => Ok(Self::Stroke),
             "FILL" => Ok(Self::Fill),
             "BOTH" => Ok(Self::Both),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilSettingsVertexMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsVertexMode: '{}'", &*str))),
         }
     }
 }

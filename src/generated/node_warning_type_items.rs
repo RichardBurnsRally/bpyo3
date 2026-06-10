@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeWarningTypeItems {
             "ERROR" => Ok(Self::Error),
             "WARNING" => Ok(Self::Warning),
             "INFO" => Ok(Self::Info),
-            _ => Err(PyValueError::new_err("invalid NodeWarningTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeWarningTypeItems: '{}'", &*str))),
         }
     }
 }

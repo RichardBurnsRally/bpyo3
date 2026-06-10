@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveModifierDeformAxis {
             "NEG_X" => Ok(Self::NegX),
             "NEG_Y" => Ok(Self::NegY),
             "NEG_Z" => Ok(Self::NegZ),
-            _ => Err(PyValueError::new_err("invalid CurveModifierDeformAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveModifierDeformAxis: '{}'", &*str))),
         }
     }
 }

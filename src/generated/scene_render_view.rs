@@ -73,6 +73,11 @@ impl Clone for SceneRenderViewPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SceneRenderViewPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SceneRenderView<'py> {
+        SceneRenderView(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SceneRenderView<'py> {
     const PYTHON_TYPE: &'static str = "SceneRenderView";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

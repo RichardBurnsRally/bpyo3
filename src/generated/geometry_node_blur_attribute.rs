@@ -22,6 +22,11 @@ impl Clone for GeometryNodeBlurAttributePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeBlurAttributePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeBlurAttribute<'py> {
+        GeometryNodeBlurAttribute(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeBlurAttribute<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeBlurAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

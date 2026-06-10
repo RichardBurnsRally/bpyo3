@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemGpuPreferredDevice {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "AUTO" => Ok(Self::Auto),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemGpuPreferredDevice")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemGpuPreferredDevice: '{}'", &*str))),
         }
     }
 }

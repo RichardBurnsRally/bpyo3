@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeToolActiveElementDomain {
             "EDGE" => Ok(Self::Edge),
             "FACE" => Ok(Self::Face),
             "LAYER" => Ok(Self::Layer),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeToolActiveElementDomain")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeToolActiveElementDomain: '{}'", &*str))),
         }
     }
 }

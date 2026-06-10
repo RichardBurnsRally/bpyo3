@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCombineColorYccMode {
             "ITUBT601" => Ok(Self::Itubt601),
             "ITUBT709" => Ok(Self::Itubt709),
             "JFIF" => Ok(Self::Jfif),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeCombineColorYccMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCombineColorYccMode: '{}'", &*str))),
         }
     }
 }

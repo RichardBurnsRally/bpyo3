@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerTarmacCleanliness {
             "CLEAN" => Ok(Self::Clean),
             "SPRINKLED" => Ok(Self::Sprinkled),
             "COVERED" => Ok(Self::Covered),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerTarmacCleanliness")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerTarmacCleanliness: '{}'", &*str))),
         }
     }
 }

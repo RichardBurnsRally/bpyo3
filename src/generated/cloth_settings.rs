@@ -22,6 +22,11 @@ impl Clone for ClothSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ClothSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ClothSettings<'py> {
+        ClothSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ClothSettings<'py> {
     const PYTHON_TYPE: &'static str = "ClothSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -318,6 +323,9 @@ impl<'py> ClothSettings<'py> {
     }
     pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
         let x = self.bound().getattr("effector_weights")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.effector_weights: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_rest_shape_key(&self) -> PyResult<Option<ShapeKey<'py>>> {

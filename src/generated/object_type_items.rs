@@ -75,7 +75,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectTypeItems {
             "LIGHT_PROBE" => Ok(Self::LightProbe),
             "CAMERA" => Ok(Self::Camera),
             "SPEAKER" => Ok(Self::Speaker),
-            _ => Err(PyValueError::new_err("invalid ObjectTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectTypeItems: '{}'", &*str))),
         }
     }
 }

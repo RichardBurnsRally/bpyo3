@@ -22,6 +22,11 @@ impl Clone for WholeCharacterSelectedPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WholeCharacterSelectedPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> WholeCharacterSelected<'py> {
+        WholeCharacterSelected(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for WholeCharacterSelected<'py> {
     const PYTHON_TYPE: &'static str = "WholeCharacterSelected";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

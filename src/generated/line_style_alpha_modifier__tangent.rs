@@ -22,6 +22,11 @@ impl Clone for LineStyleAlphaModifier_TangentPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleAlphaModifier_TangentPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleAlphaModifier_Tangent<'py> {
+        LineStyleAlphaModifier_Tangent(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleAlphaModifier_Tangent<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_Tangent";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -107,6 +112,9 @@ impl<'py> LineStyleAlphaModifier_Tangent<'py> {
     }
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

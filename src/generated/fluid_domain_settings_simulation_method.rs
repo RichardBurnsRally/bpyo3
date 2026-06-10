@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsSimulationMethod {
         match &*str {
             "FLIP" => Ok(Self::Flip),
             "APIC" => Ok(Self::Apic),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsSimulationMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsSimulationMethod: '{}'", &*str))),
         }
     }
 }

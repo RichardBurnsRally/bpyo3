@@ -22,6 +22,11 @@ impl Clone for GpVertexPaintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GpVertexPaintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GpVertexPaint<'py> {
+        GpVertexPaint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GpVertexPaint<'py> {
     const PYTHON_TYPE: &'static str = "GpVertexPaint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

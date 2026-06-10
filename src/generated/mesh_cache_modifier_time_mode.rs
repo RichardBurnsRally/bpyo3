@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshCacheModifierTimeMode {
             "FRAME" => Ok(Self::Frame),
             "TIME" => Ok(Self::Time),
             "FACTOR" => Ok(Self::Factor),
-            _ => Err(PyValueError::new_err("invalid MeshCacheModifierTimeMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierTimeMode: '{}'", &*str))),
         }
     }
 }

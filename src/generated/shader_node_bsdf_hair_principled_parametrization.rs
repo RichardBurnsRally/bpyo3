@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfHairPrincipledParametrizat
             "ABSORPTION" => Ok(Self::Absorption),
             "MELANIN" => Ok(Self::Melanin),
             "COLOR" => Ok(Self::Color),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfHairPrincipledParametrization")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfHairPrincipledParametrization: '{}'", &*str))),
         }
     }
 }

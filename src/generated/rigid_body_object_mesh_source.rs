@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RigidBodyObjectMeshSource {
             "BASE" => Ok(Self::Base),
             "DEFORM" => Ok(Self::Deform),
             "FINAL" => Ok(Self::Final),
-            _ => Err(PyValueError::new_err("invalid RigidBodyObjectMeshSource")),
+            _ => Err(PyValueError::new_err(format!("invalid RigidBodyObjectMeshSource: '{}'", &*str))),
         }
     }
 }

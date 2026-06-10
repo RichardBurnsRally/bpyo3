@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneSyncMode {
             "NONE" => Ok(Self::None),
             "FRAME_DROP" => Ok(Self::FrameDrop),
             "AUDIO_SYNC" => Ok(Self::AudioSync),
-            _ => Err(PyValueError::new_err("invalid SceneSyncMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneSyncMode: '{}'", &*str))),
         }
     }
 }

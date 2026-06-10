@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneTimeJumpUnit {
         match &*str {
             "FRAME" => Ok(Self::Frame),
             "SECOND" => Ok(Self::Second),
-            _ => Err(PyValueError::new_err("invalid SceneTimeJumpUnit")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneTimeJumpUnit: '{}'", &*str))),
         }
     }
 }

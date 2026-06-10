@@ -73,6 +73,11 @@ impl Clone for FreestyleModuleSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FreestyleModuleSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FreestyleModuleSettings<'py> {
+        FreestyleModuleSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FreestyleModuleSettings<'py> {
     const PYTHON_TYPE: &'static str = "FreestyleModuleSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

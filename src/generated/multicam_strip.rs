@@ -22,6 +22,11 @@ impl Clone for MulticamStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MulticamStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MulticamStrip<'py> {
+        MulticamStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MulticamStrip<'py> {
     const PYTHON_TYPE: &'static str = "MulticamStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

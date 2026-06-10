@@ -22,6 +22,11 @@ impl Clone for LayerObjectsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LayerObjectsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LayerObjects<'py> {
+        LayerObjects(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LayerObjects<'py> {
     const PYTHON_TYPE: &'static str = "LayerObjects";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

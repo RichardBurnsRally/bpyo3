@@ -22,6 +22,11 @@ impl Clone for GPencilSculptSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GPencilSculptSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GPencilSculptSettings<'py> {
+        GPencilSculptSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GPencilSculptSettings<'py> {
     const PYTHON_TYPE: &'static str = "GPencilSculptSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> GPencilSculptSettings<'py> {
   }
     pub fn get_guide(&self) -> PyResult<GPencilSculptGuide<'py>> {
         let x = self.bound().getattr("guide")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.guide: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_multiframe_falloff(&self) -> PyResult<bool> {
@@ -119,10 +127,16 @@ impl<'py> GPencilSculptSettings<'py> {
     }
     pub fn get_multiframe_falloff_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("multiframe_falloff_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.multiframe_falloff_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_thickness_primitive_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("thickness_primitive_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.thickness_primitive_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_lock_axis(&self) -> PyResult<GPencilSculptSettingsLockAxis> {

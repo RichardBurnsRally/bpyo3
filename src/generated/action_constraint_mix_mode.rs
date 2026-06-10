@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ActionConstraintMixMode {
             "AFTER_FULL" => Ok(Self::AfterFull),
             "AFTER" => Ok(Self::After),
             "AFTER_SPLIT" => Ok(Self::AfterSplit),
-            _ => Err(PyValueError::new_err("invalid ActionConstraintMixMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ActionConstraintMixMode: '{}'", &*str))),
         }
     }
 }

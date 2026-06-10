@@ -22,6 +22,11 @@ impl Clone for FunctionNodeRotationToEulerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeRotationToEulerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeRotationToEuler<'py> {
+        FunctionNodeRotationToEuler(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeRotationToEuler<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotationToEuler";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

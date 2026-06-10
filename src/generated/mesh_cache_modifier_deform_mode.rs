@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshCacheModifierDeformMode {
         match &*str {
             "OVERWRITE" => Ok(Self::Overwrite),
             "INTEGRATE" => Ok(Self::Integrate),
-            _ => Err(PyValueError::new_err("invalid MeshCacheModifierDeformMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierDeformMode: '{}'", &*str))),
         }
     }
 }

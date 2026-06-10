@@ -150,6 +150,11 @@ impl Clone for ActionGroupPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ActionGroupPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ActionGroup<'py> {
+        ActionGroup(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ActionGroup<'py> {
     const PYTHON_TYPE: &'static str = "ActionGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -251,6 +256,9 @@ impl<'py> ActionGroup<'py> {
     }
     pub fn get_colors(&self) -> PyResult<ThemeBoneColorSet<'py>> {
         let x = self.bound().getattr("colors")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.colors: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

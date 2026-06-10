@@ -22,6 +22,11 @@ impl Clone for ViewLayersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ViewLayersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ViewLayers<'py> {
+        ViewLayers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ViewLayers<'py> {
     const PYTHON_TYPE: &'static str = "ViewLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

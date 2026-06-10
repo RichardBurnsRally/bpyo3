@@ -63,6 +63,11 @@ impl Clone for KeyConfigPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KeyConfigPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> KeyConfig<'py> {
+        KeyConfig(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for KeyConfig<'py> {
     const PYTHON_TYPE: &'static str = "KeyConfig";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -115,6 +120,9 @@ impl<'py> KeyConfig<'py> {
     }
     pub fn get_preferences(&self) -> PyResult<KeyConfigPreferences<'py>> {
         let x = self.bound().getattr("preferences")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.preferences: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -22,6 +22,11 @@ impl Clone for BlendDataGreasePencilsV3Py {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataGreasePencilsV3Py {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataGreasePencilsV3<'py> {
+        BlendDataGreasePencilsV3(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataGreasePencilsV3<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataGreasePencilsV3";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

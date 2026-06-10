@@ -53,6 +53,11 @@ impl Clone for ThemePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Theme<'py> {
+        Theme(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Theme<'py> {
     const PYTHON_TYPE: &'static str = "Theme";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -111,86 +116,149 @@ impl<'py> Theme<'py> {
     }
     pub fn get_user_interface(&self) -> PyResult<ThemeUserInterface<'py>> {
         let x = self.bound().getattr("user_interface")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.user_interface: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_regions(&self) -> PyResult<ThemeRegions<'py>> {
         let x = self.bound().getattr("regions")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.regions: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_common(&self) -> PyResult<ThemeCommon<'py>> {
         let x = self.bound().getattr("common")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.common: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_view_3d(&self) -> PyResult<ThemeView3D<'py>> {
         let x = self.bound().getattr("view_3d")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view_3d: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_graph_editor(&self) -> PyResult<ThemeGraphEditor<'py>> {
         let x = self.bound().getattr("graph_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.graph_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_file_browser(&self) -> PyResult<ThemeFileBrowser<'py>> {
         let x = self.bound().getattr("file_browser")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.file_browser: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_nla_editor(&self) -> PyResult<ThemeNLAEditor<'py>> {
         let x = self.bound().getattr("nla_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.nla_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_dopesheet_editor(&self) -> PyResult<ThemeDopeSheet<'py>> {
         let x = self.bound().getattr("dopesheet_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.dopesheet_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_image_editor(&self) -> PyResult<ThemeImageEditor<'py>> {
         let x = self.bound().getattr("image_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.image_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_sequence_editor(&self) -> PyResult<ThemeSequenceEditor<'py>> {
         let x = self.bound().getattr("sequence_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.sequence_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_properties(&self) -> PyResult<ThemeProperties<'py>> {
         let x = self.bound().getattr("properties")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_text_editor(&self) -> PyResult<ThemeTextEditor<'py>> {
         let x = self.bound().getattr("text_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.text_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_node_editor(&self) -> PyResult<ThemeNodeEditor<'py>> {
         let x = self.bound().getattr("node_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_outliner(&self) -> PyResult<ThemeOutliner<'py>> {
         let x = self.bound().getattr("outliner")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.outliner: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_info(&self) -> PyResult<ThemeInfo<'py>> {
         let x = self.bound().getattr("info")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.info: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_preferences(&self) -> PyResult<ThemePreferences<'py>> {
         let x = self.bound().getattr("preferences")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.preferences: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_console(&self) -> PyResult<ThemeConsole<'py>> {
         let x = self.bound().getattr("console")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.console: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_clip_editor(&self) -> PyResult<ThemeClipEditor<'py>> {
         let x = self.bound().getattr("clip_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.clip_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_topbar(&self) -> PyResult<ThemeTopBar<'py>> {
         let x = self.bound().getattr("topbar")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.topbar: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_statusbar(&self) -> PyResult<ThemeStatusBar<'py>> {
         let x = self.bound().getattr("statusbar")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.statusbar: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_spreadsheet(&self) -> PyResult<ThemeSpreadsheet<'py>> {
         let x = self.bound().getattr("spreadsheet")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.spreadsheet: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_bone_color_sets(&self) -> PyResult<BpyPropCollection<'py, ThemeBoneColorSet<'py>>> {

@@ -91,6 +91,11 @@ impl Clone for ByteColorAttributeValuePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ByteColorAttributeValuePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ByteColorAttributeValue<'py> {
+        ByteColorAttributeValue(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ByteColorAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "ByteColorAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

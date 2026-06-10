@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfSheenDistribution {
         match &*str {
             "ASHIKHMIN" => Ok(Self::Ashikhmin),
             "MICROFIBER" => Ok(Self::Microfiber),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfSheenDistribution")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfSheenDistribution: '{}'", &*str))),
         }
     }
 }

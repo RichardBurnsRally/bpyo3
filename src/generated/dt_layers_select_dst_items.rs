@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DtLayersSelectDstItems {
             "ACTIVE" => Ok(Self::Active),
             "NAME" => Ok(Self::Name),
             "INDEX" => Ok(Self::Index),
-            _ => Err(PyValueError::new_err("invalid DtLayersSelectDstItems")),
+            _ => Err(PyValueError::new_err(format!("invalid DtLayersSelectDstItems: '{}'", &*str))),
         }
     }
 }

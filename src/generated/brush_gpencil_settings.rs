@@ -22,6 +22,11 @@ impl Clone for BrushGpencilSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BrushGpencilSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BrushGpencilSettings<'py> {
+        BrushGpencilSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BrushGpencilSettings<'py> {
     const PYTHON_TYPE: &'static str = "BrushGpencilSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -136,38 +141,65 @@ impl<'py> BrushGpencilSettings<'py> {
     }
     pub fn get_curve_sensitivity(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_sensitivity")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_sensitivity: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curve_strength(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_strength")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_strength: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curve_jitter(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_jitter")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_jitter: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curve_random_pressure(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_pressure")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_random_pressure: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curve_random_strength(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_strength")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_random_strength: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curve_random_uv(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_uv")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_random_uv: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curve_random_hue(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_hue")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_random_hue: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curve_random_saturation(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_saturation")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_random_saturation: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_curve_random_value(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_value")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_random_value: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_fill_threshold(&self) -> PyResult<f32> {

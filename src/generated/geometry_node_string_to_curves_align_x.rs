@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesAlignX {
             "RIGHT" => Ok(Self::Right),
             "JUSTIFY" => Ok(Self::Justify),
             "FLUSH" => Ok(Self::Flush),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeStringToCurvesAlignX")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesAlignX: '{}'", &*str))),
         }
     }
 }

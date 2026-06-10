@@ -80,6 +80,11 @@ impl Clone for GreasePencilFramePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilFramePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilFrame<'py> {
+        GreasePencilFrame(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilFrame<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilFrame";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

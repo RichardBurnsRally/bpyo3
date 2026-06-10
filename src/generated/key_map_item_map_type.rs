@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for KeyMapItemMapType {
             "NDOF" => Ok(Self::Ndof),
             "TEXTINPUT" => Ok(Self::Textinput),
             "TIMER" => Ok(Self::Timer),
-            _ => Err(PyValueError::new_err("invalid KeyMapItemMapType")),
+            _ => Err(PyValueError::new_err(format!("invalid KeyMapItemMapType: '{}'", &*str))),
         }
     }
 }

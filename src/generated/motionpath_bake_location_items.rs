@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MotionpathBakeLocationItems {
         match &*str {
             "HEADS" => Ok(Self::Heads),
             "TAILS" => Ok(Self::Tails),
-            _ => Err(PyValueError::new_err("invalid MotionpathBakeLocationItems")),
+            _ => Err(PyValueError::new_err(format!("invalid MotionpathBakeLocationItems: '{}'", &*str))),
         }
     }
 }

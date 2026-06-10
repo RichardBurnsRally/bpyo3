@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveMapPointHandleType {
             "AUTO" => Ok(Self::Auto),
             "AUTO_CLAMPED" => Ok(Self::AutoClamped),
             "VECTOR" => Ok(Self::Vector),
-            _ => Err(PyValueError::new_err("invalid CurveMapPointHandleType")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveMapPointHandleType: '{}'", &*str))),
         }
     }
 }

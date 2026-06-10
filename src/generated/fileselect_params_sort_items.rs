@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FileselectParamsSortItems {
             "FILE_SORT_TIME" => Ok(Self::FileSortTime),
             "FILE_SORT_SIZE" => Ok(Self::FileSortSize),
             "ASSET_CATALOG" => Ok(Self::AssetCatalog),
-            _ => Err(PyValueError::new_err("invalid FileselectParamsSortItems")),
+            _ => Err(PyValueError::new_err(format!("invalid FileselectParamsSortItems: '{}'", &*str))),
         }
     }
 }

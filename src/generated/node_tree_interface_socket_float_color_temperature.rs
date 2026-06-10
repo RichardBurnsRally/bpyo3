@@ -22,6 +22,11 @@ impl Clone for NodeTreeInterfaceSocketFloatColorTemperaturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeTreeInterfaceSocketFloatColorTemperaturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketFloatColorTemperature<'py> {
+        NodeTreeInterfaceSocketFloatColorTemperature(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketFloatColorTemperature<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatColorTemperature";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

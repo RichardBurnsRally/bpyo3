@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ActionStripType {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "KEYFRAME" => Ok(Self::Keyframe),
-            _ => Err(PyValueError::new_err("invalid ActionStripType")),
+            _ => Err(PyValueError::new_err(format!("invalid ActionStripType: '{}'", &*str))),
         }
     }
 }

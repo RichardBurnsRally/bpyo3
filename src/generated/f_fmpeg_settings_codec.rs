@@ -78,7 +78,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsCodec {
             "PRORES" => Ok(Self::Prores),
             "QTRLE" => Ok(Self::Qtrle),
             "THEORA" => Ok(Self::Theora),
-            _ => Err(PyValueError::new_err("invalid FFmpegSettingsCodec")),
+            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsCodec: '{}'", &*str))),
         }
     }
 }

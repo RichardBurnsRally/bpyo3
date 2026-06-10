@@ -673,6 +673,11 @@ impl Clone for EditBonePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl EditBonePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> EditBone<'py> {
+        EditBone(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for EditBone<'py> {
     const PYTHON_TYPE: &'static str = "EditBone";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -756,6 +761,9 @@ impl<'py> EditBone<'py> {
     }
     pub fn get_color(&self) -> PyResult<BoneColor<'py>> {
         let x = self.bound().getattr("color")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_display_type(&self) -> PyResult<EditBoneDisplayType> {

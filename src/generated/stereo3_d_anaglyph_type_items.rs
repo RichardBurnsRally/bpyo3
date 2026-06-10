@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for Stereo3DAnaglyphTypeItems {
             "RED_CYAN" => Ok(Self::RedCyan),
             "GREEN_MAGENTA" => Ok(Self::GreenMagenta),
             "YELLOW_BLUE" => Ok(Self::YellowBlue),
-            _ => Err(PyValueError::new_err("invalid Stereo3DAnaglyphTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid Stereo3DAnaglyphTypeItems: '{}'", &*str))),
         }
     }
 }

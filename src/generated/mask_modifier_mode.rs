@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskModifierMode {
         match &*str {
             "VERTEX_GROUP" => Ok(Self::VertexGroup),
             "ARMATURE" => Ok(Self::Armature),
-            _ => Err(PyValueError::new_err("invalid MaskModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MaskModifierMode: '{}'", &*str))),
         }
     }
 }

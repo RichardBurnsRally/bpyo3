@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NlaStripType {
             "TRANSITION" => Ok(Self::Transition),
             "META" => Ok(Self::Meta),
             "SOUND" => Ok(Self::Sound),
-            _ => Err(PyValueError::new_err("invalid NlaStripType")),
+            _ => Err(PyValueError::new_err(format!("invalid NlaStripType: '{}'", &*str))),
         }
     }
 }

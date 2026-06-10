@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketDisplayShape {
             "LINE" => Ok(Self::Line),
             "VOLUME_GRID" => Ok(Self::VolumeGrid),
             "LIST" => Ok(Self::List),
-            _ => Err(PyValueError::new_err("invalid NodeSocketDisplayShape")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeSocketDisplayShape: '{}'", &*str))),
         }
     }
 }

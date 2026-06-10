@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesInputTouchpadScrollDirection 
         match &*str {
             "TRADITIONAL" => Ok(Self::Traditional),
             "NATURAL" => Ok(Self::Natural),
-            _ => Err(PyValueError::new_err("invalid PreferencesInputTouchpadScrollDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputTouchpadScrollDirection: '{}'", &*str))),
         }
     }
 }

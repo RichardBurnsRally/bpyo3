@@ -423,6 +423,11 @@ impl Clone for FreestyleLineSetPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FreestyleLineSetPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FreestyleLineSet<'py> {
+        FreestyleLineSet(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FreestyleLineSet<'py> {
     const PYTHON_TYPE: &'static str = "FreestyleLineSet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -460,6 +465,9 @@ impl<'py> FreestyleLineSet<'py> {
   }
     pub fn get_linestyle(&self) -> PyResult<FreestyleLineStyle<'py>> {
         let x = self.bound().getattr("linestyle")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.linestyle: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_linestyle(&self, v: &FreestyleLineStyle<'py>) -> PyResult<()> {

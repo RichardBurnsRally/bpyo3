@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextCurveAlignY {
             "CENTER" => Ok(Self::Center),
             "BOTTOM_BASELINE" => Ok(Self::BottomBaseline),
             "BOTTOM" => Ok(Self::Bottom),
-            _ => Err(PyValueError::new_err("invalid TextCurveAlignY")),
+            _ => Err(PyValueError::new_err(format!("invalid TextCurveAlignY: '{}'", &*str))),
         }
     }
 }

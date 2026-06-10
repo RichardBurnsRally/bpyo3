@@ -69,7 +69,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectModeItems {
             "WEIGHT_GREASE_PENCIL" => Ok(Self::WeightGreasePencil),
             "VERTEX_GREASE_PENCIL" => Ok(Self::VertexGreasePencil),
             "SCULPT_CURVES" => Ok(Self::SculptCurves),
-            _ => Err(PyValueError::new_err("invalid ObjectModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectModeItems: '{}'", &*str))),
         }
     }
 }

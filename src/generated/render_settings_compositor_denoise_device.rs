@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsCompositorDenoiseDevice {
             "AUTO" => Ok(Self::Auto),
             "CPU" => Ok(Self::Cpu),
             "GPU" => Ok(Self::Gpu),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsCompositorDenoiseDevice")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsCompositorDenoiseDevice: '{}'", &*str))),
         }
     }
 }

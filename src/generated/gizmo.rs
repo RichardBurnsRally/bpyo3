@@ -427,6 +427,11 @@ impl Clone for GizmoPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GizmoPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Gizmo<'py> {
+        Gizmo(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Gizmo<'py> {
     const PYTHON_TYPE: &'static str = "Gizmo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -464,6 +469,9 @@ impl<'py> Gizmo<'py> {
   }
     pub fn get_properties(&self) -> PyResult<GizmoProperties<'py>> {
         let x = self.bound().getattr("properties")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_bl_idname(&self) -> PyResult<String> {
@@ -475,6 +483,9 @@ impl<'py> Gizmo<'py> {
     }
     pub fn get_group(&self) -> PyResult<GizmoGroup<'py>> {
         let x = self.bound().getattr("group")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.group: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_color(&self) -> PyResult<[f32; 3]> {

@@ -22,6 +22,11 @@ impl Clone for TransformCacheConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TransformCacheConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TransformCacheConstraint<'py> {
+        TransformCacheConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TransformCacheConstraint<'py> {
     const PYTHON_TYPE: &'static str = "TransformCacheConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

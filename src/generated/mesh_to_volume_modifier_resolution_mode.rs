@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshToVolumeModifierResolutionMode {
         match &*str {
             "VOXEL_AMOUNT" => Ok(Self::VoxelAmount),
             "VOXEL_SIZE" => Ok(Self::VoxelSize),
-            _ => Err(PyValueError::new_err("invalid MeshToVolumeModifierResolutionMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshToVolumeModifierResolutionMode: '{}'", &*str))),
         }
     }
 }

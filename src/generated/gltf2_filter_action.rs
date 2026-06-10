@@ -22,6 +22,11 @@ impl Clone for GLTF2_filter_actionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GLTF2_filter_actionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GLTF2_filter_action<'py> {
+        GLTF2_filter_action(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GLTF2_filter_action<'py> {
     const PYTHON_TYPE: &'static str = "GLTF2_filter_action";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

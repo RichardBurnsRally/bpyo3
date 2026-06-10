@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesMaterialSettingsVolumeSampling {
             "DISTANCE" => Ok(Self::Distance),
             "EQUIANGULAR" => Ok(Self::Equiangular),
             "MULTIPLE_IMPORTANCE" => Ok(Self::MultipleImportance),
-            _ => Err(PyValueError::new_err("invalid CyclesMaterialSettingsVolumeSampling")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesMaterialSettingsVolumeSampling: '{}'", &*str))),
         }
     }
 }

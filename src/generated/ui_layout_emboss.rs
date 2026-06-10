@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutEmboss {
             "PULLDOWN_MENU" => Ok(Self::PulldownMenu),
             "PIE_MENU" => Ok(Self::PieMenu),
             "NONE_OR_STATUS" => Ok(Self::NoneOrStatus),
-            _ => Err(PyValueError::new_err("invalid UILayoutEmboss")),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutEmboss: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ExplodeModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ExplodeModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ExplodeModifier<'py> {
+        ExplodeModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ExplodeModifier<'py> {
     const PYTHON_TYPE: &'static str = "ExplodeModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

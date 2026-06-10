@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SimpleDeformModifierDeformMethod {
             "BEND" => Ok(Self::Bend),
             "TAPER" => Ok(Self::Taper),
             "STRETCH" => Ok(Self::Stretch),
-            _ => Err(PyValueError::new_err("invalid SimpleDeformModifierDeformMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid SimpleDeformModifierDeformMethod: '{}'", &*str))),
         }
     }
 }

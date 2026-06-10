@@ -22,6 +22,11 @@ impl Clone for GeometryNodeInputShortestEdgePathsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeInputShortestEdgePathsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputShortestEdgePaths<'py> {
+        GeometryNodeInputShortestEdgePaths(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputShortestEdgePaths<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputShortestEdgePaths";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsGuideKinkType {
             "ROLL" => Ok(Self::Roll),
             "ROTATION" => Ok(Self::Rotation),
             "WAVE" => Ok(Self::Wave),
-            _ => Err(PyValueError::new_err("invalid FieldSettingsGuideKinkType")),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsGuideKinkType: '{}'", &*str))),
         }
     }
 }

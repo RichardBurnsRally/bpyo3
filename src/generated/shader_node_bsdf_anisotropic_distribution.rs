@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfAnisotropicDistribution {
             "GGX" => Ok(Self::Ggx),
             "ASHIKHMIN_SHIRLEY" => Ok(Self::AshikhminShirley),
             "MULTI_GGX" => Ok(Self::MultiGgx),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfAnisotropicDistribution")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfAnisotropicDistribution: '{}'", &*str))),
         }
     }
 }

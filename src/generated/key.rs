@@ -87,6 +87,11 @@ impl Clone for KeyPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KeyPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Key<'py> {
+        Key(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Key<'py> {
     const PYTHON_TYPE: &'static str = "Key";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -125,6 +130,9 @@ impl<'py> Key<'py> {
   }
     pub fn get_reference_key(&self) -> PyResult<ShapeKey<'py>> {
         let x = self.bound().getattr("reference_key")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.reference_key: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_key_blocks(&self) -> PyResult<BpyPropCollection<'py, ShapeKey<'py>>> {
@@ -133,10 +141,16 @@ impl<'py> Key<'py> {
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_user(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_relative(&self) -> PyResult<bool> {

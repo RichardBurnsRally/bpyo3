@@ -22,6 +22,11 @@ impl Clone for RenderSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RenderSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RenderSettings<'py> {
+        RenderSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RenderSettings<'py> {
     const PYTHON_TYPE: &'static str = "RenderSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> RenderSettings<'py> {
   }
     pub fn get_image_settings(&self) -> PyResult<ImageFormatSettings<'py>> {
         let x = self.bound().getattr("image_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.image_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_resolution_x(&self) -> PyResult<i64> {
@@ -119,6 +127,9 @@ impl<'py> RenderSettings<'py> {
     }
     pub fn get_ffmpeg(&self) -> PyResult<FFmpegSettings<'py>> {
         let x = self.bound().getattr("ffmpeg")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.ffmpeg: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_fps(&self) -> PyResult<i64> {
@@ -214,6 +225,9 @@ impl<'py> RenderSettings<'py> {
     }
     pub fn get_motion_blur_shutter_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("motion_blur_shutter_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.motion_blur_shutter_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_hair_type(&self) -> PyResult<RenderSettingsHairType> {
@@ -669,6 +683,9 @@ impl<'py> RenderSettings<'py> {
     }
     pub fn get_bake(&self) -> PyResult<BakeSettings<'py>> {
         let x = self.bound().getattr("bake")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.bake: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_compositor_device(&self) -> PyResult<RenderSettingsCompositorDevice> {

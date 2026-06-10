@@ -22,6 +22,11 @@ impl Clone for CompositorNodeAntiAliasingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeAntiAliasingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeAntiAliasing<'py> {
+        CompositorNodeAntiAliasing(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeAntiAliasing<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeAntiAliasing";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

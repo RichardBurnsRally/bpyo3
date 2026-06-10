@@ -22,6 +22,11 @@ impl Clone for BlendDataPaintCurvesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataPaintCurvesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataPaintCurves<'py> {
+        BlendDataPaintCurves(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataPaintCurves<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataPaintCurves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraLensUnit {
         match &*str {
             "MILLIMETERS" => Ok(Self::Millimeters),
             "FOV" => Ok(Self::Fov),
-            _ => Err(PyValueError::new_err("invalid CameraLensUnit")),
+            _ => Err(PyValueError::new_err(format!("invalid CameraLensUnit: '{}'", &*str))),
         }
     }
 }

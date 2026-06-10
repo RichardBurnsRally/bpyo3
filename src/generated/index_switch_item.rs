@@ -63,6 +63,11 @@ impl Clone for IndexSwitchItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IndexSwitchItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> IndexSwitchItem<'py> {
+        IndexSwitchItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for IndexSwitchItem<'py> {
     const PYTHON_TYPE: &'static str = "IndexSwitchItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

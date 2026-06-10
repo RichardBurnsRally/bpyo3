@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsMeshGenerator {
         match &*str {
             "IMPROVED" => Ok(Self::Improved),
             "UNION" => Ok(Self::Union),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsMeshGenerator")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsMeshGenerator: '{}'", &*str))),
         }
     }
 }

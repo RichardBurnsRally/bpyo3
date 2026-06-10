@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaintainVolumeConstraintFreeAxis {
             "SAMEVOL_X" => Ok(Self::SamevolX),
             "SAMEVOL_Y" => Ok(Self::SamevolY),
             "SAMEVOL_Z" => Ok(Self::SamevolZ),
-            _ => Err(PyValueError::new_err("invalid MaintainVolumeConstraintFreeAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid MaintainVolumeConstraintFreeAxis: '{}'", &*str))),
         }
     }
 }

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceDopeSheetEditorUiMode {
             "GPENCIL" => Ok(Self::Gpencil),
             "MASK" => Ok(Self::Mask),
             "CACHEFILE" => Ok(Self::Cachefile),
-            _ => Err(PyValueError::new_err("invalid SpaceDopeSheetEditorUiMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceDopeSheetEditorUiMode: '{}'", &*str))),
         }
     }
 }

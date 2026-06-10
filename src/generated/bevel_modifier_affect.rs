@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierAffect {
         match &*str {
             "VERTICES" => Ok(Self::Vertices),
             "EDGES" => Ok(Self::Edges),
-            _ => Err(PyValueError::new_err("invalid BevelModifierAffect")),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierAffect: '{}'", &*str))),
         }
     }
 }

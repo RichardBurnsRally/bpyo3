@@ -22,6 +22,11 @@ impl Clone for GeometryNodeGridDivergencePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeGridDivergencePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGridDivergence<'py> {
+        GeometryNodeGridDivergence(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGridDivergence<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridDivergence";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

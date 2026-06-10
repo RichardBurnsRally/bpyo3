@@ -22,6 +22,11 @@ impl Clone for GeometryNodeInputActiveCameraPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeInputActiveCameraPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputActiveCamera<'py> {
+        GeometryNodeInputActiveCamera(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputActiveCamera<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputActiveCamera";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

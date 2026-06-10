@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialSlotLink {
         match &*str {
             "OBJECT" => Ok(Self::Object),
             "DATA" => Ok(Self::Data),
-            _ => Err(PyValueError::new_err("invalid MaterialSlotLink")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialSlotLink: '{}'", &*str))),
         }
     }
 }

@@ -75,7 +75,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorMappingBlendType {
             "SATURATION" => Ok(Self::Saturation),
             "COLOR" => Ok(Self::Color),
             "VALUE" => Ok(Self::Value),
-            _ => Err(PyValueError::new_err("invalid ColorMappingBlendType")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorMappingBlendType: '{}'", &*str))),
         }
     }
 }

@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderFxColorizeMode {
             "DUOTONE" => Ok(Self::Duotone),
             "TRANSPARENT" => Ok(Self::Transparent),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid ShaderFxColorizeMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderFxColorizeMode: '{}'", &*str))),
         }
     }
 }

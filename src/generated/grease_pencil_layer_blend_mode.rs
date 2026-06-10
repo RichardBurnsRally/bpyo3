@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilLayerBlendMode {
             "SUBTRACT" => Ok(Self::Subtract),
             "MULTIPLY" => Ok(Self::Multiply),
             "DIVIDE" => Ok(Self::Divide),
-            _ => Err(PyValueError::new_err("invalid GreasePencilLayerBlendMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilLayerBlendMode: '{}'", &*str))),
         }
     }
 }

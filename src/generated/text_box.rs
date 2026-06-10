@@ -115,6 +115,11 @@ impl Clone for TextBoxPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextBoxPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextBox<'py> {
+        TextBox(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextBox<'py> {
     const PYTHON_TYPE: &'static str = "TextBox";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

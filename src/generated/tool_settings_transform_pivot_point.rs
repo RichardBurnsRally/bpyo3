@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsTransformPivotPoint {
             "INDIVIDUAL_ORIGINS" => Ok(Self::IndividualOrigins),
             "MEDIAN_POINT" => Ok(Self::MedianPoint),
             "ACTIVE_ELEMENT" => Ok(Self::ActiveElement),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsTransformPivotPoint")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsTransformPivotPoint: '{}'", &*str))),
         }
     }
 }

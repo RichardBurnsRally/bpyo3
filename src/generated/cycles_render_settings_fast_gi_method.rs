@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsFastGiMethod {
         match &*str {
             "REPLACE" => Ok(Self::Replace),
             "ADD" => Ok(Self::Add),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsFastGiMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsFastGiMethod: '{}'", &*str))),
         }
     }
 }

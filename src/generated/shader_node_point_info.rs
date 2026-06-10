@@ -22,6 +22,11 @@ impl Clone for ShaderNodePointInfoPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodePointInfoPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodePointInfo<'py> {
+        ShaderNodePointInfo(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodePointInfo<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodePointInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

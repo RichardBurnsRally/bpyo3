@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeDisplacementSpace {
         match &*str {
             "OBJECT" => Ok(Self::Object),
             "WORLD" => Ok(Self::World),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeDisplacementSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeDisplacementSpace: '{}'", &*str))),
         }
     }
 }

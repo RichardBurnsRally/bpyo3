@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfMetallicFresnelType {
         match &*str {
             "PHYSICAL_CONDUCTOR" => Ok(Self::PhysicalConductor),
             "F82" => Ok(Self::F82),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfMetallicFresnelType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfMetallicFresnelType: '{}'", &*str))),
         }
     }
 }

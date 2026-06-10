@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleGeometryModifier_BlueprintShape
             "CIRCLES" => Ok(Self::Circles),
             "ELLIPSES" => Ok(Self::Ellipses),
             "SQUARES" => Ok(Self::Squares),
-            _ => Err(PyValueError::new_err("invalid LineStyleGeometryModifier_BlueprintShape")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleGeometryModifier_BlueprintShape: '{}'", &*str))),
         }
     }
 }

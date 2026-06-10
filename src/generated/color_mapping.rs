@@ -22,6 +22,11 @@ impl Clone for ColorMappingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ColorMappingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ColorMapping<'py> {
+        ColorMapping(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ColorMapping<'py> {
     const PYTHON_TYPE: &'static str = "ColorMapping";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -66,6 +71,9 @@ impl<'py> ColorMapping<'py> {
     }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_brightness(&self) -> PyResult<f32> {

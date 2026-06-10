@@ -22,6 +22,11 @@ impl Clone for AssetWeakReferencePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AssetWeakReferencePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AssetWeakReference<'py> {
+        AssetWeakReference(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AssetWeakReference<'py> {
     const PYTHON_TYPE: &'static str = "AssetWeakReference";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

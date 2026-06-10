@@ -276,7 +276,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectModifierTypeItems {
             "PARTICLE_SYSTEM" => Ok(Self::ParticleSystem),
             "SOFT_BODY" => Ok(Self::SoftBody),
             "SURFACE" => Ok(Self::Surface),
-            _ => Err(PyValueError::new_err("invalid ObjectModifierTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectModifierTypeItems: '{}'", &*str))),
         }
     }
 }

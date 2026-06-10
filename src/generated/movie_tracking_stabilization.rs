@@ -22,6 +22,11 @@ impl Clone for MovieTrackingStabilizationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MovieTrackingStabilizationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingStabilization<'py> {
+        MovieTrackingStabilization(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingStabilization<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingStabilization";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

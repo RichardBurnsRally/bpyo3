@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilLineartModifierSourceType {
             "COLLECTION" => Ok(Self::Collection),
             "OBJECT" => Ok(Self::Object),
             "SCENE" => Ok(Self::Scene),
-            _ => Err(PyValueError::new_err("invalid GreasePencilLineartModifierSourceType")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilLineartModifierSourceType: '{}'", &*str))),
         }
     }
 }

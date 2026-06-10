@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BakeTargetItems {
         match &*str {
             "IMAGE_TEXTURES" => Ok(Self::ImageTextures),
             "VERTEX_COLORS" => Ok(Self::VertexColors),
-            _ => Err(PyValueError::new_err("invalid BakeTargetItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BakeTargetItems: '{}'", &*str))),
         }
     }
 }

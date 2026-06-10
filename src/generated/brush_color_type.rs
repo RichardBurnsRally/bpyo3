@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushColorType {
         match &*str {
             "COLOR" => Ok(Self::Color),
             "GRADIENT" => Ok(Self::Gradient),
-            _ => Err(PyValueError::new_err("invalid BrushColorType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushColorType: '{}'", &*str))),
         }
     }
 }

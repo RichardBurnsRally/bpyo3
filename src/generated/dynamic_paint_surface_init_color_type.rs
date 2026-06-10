@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceInitColorType {
             "COLOR" => Ok(Self::Color),
             "TEXTURE" => Ok(Self::Texture),
             "VERTEX_COLOR" => Ok(Self::VertexColor),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintSurfaceInitColorType")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceInitColorType: '{}'", &*str))),
         }
     }
 }

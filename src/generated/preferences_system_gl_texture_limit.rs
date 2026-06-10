@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemGlTextureLimit {
             "CLAMP_512" => Ok(Self::Clamp512),
             "CLAMP_256" => Ok(Self::Clamp256),
             "CLAMP_128" => Ok(Self::Clamp128),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemGlTextureLimit")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemGlTextureLimit: '{}'", &*str))),
         }
     }
 }

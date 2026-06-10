@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BoidruleTypeItems {
             "FOLLOW_LEADER" => Ok(Self::FollowLeader),
             "AVERAGE_SPEED" => Ok(Self::AverageSpeed),
             "FIGHT" => Ok(Self::Fight),
-            _ => Err(PyValueError::new_err("invalid BoidruleTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BoidruleTypeItems: '{}'", &*str))),
         }
     }
 }

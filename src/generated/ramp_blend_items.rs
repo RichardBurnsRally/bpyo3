@@ -84,7 +84,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RampBlendItems {
             "SATURATION" => Ok(Self::Saturation),
             "COLOR" => Ok(Self::Color),
             "VALUE" => Ok(Self::Value),
-            _ => Err(PyValueError::new_err("invalid RampBlendItems")),
+            _ => Err(PyValueError::new_err(format!("invalid RampBlendItems: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshRemeshMode {
         match &*str {
             "VOXEL" => Ok(Self::Voxel),
             "QUAD" => Ok(Self::Quad),
-            _ => Err(PyValueError::new_err("invalid MeshRemeshMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshRemeshMode: '{}'", &*str))),
         }
     }
 }

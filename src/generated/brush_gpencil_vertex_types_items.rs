@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilVertexTypesItems {
             "AVERAGE" => Ok(Self::Average),
             "SMEAR" => Ok(Self::Smear),
             "REPLACE" => Ok(Self::Replace),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilVertexTypesItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilVertexTypesItems: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushDeformTarget {
         match &*str {
             "GEOMETRY" => Ok(Self::Geometry),
             "CLOTH_SIM" => Ok(Self::ClothSim),
-            _ => Err(PyValueError::new_err("invalid BrushDeformTarget")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushDeformTarget: '{}'", &*str))),
         }
     }
 }

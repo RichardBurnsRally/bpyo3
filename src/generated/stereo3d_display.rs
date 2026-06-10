@@ -22,6 +22,11 @@ impl Clone for Stereo3dDisplayPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl Stereo3dDisplayPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Stereo3dDisplay<'py> {
+        Stereo3dDisplay(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Stereo3dDisplay<'py> {
     const PYTHON_TYPE: &'static str = "Stereo3dDisplay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for NodeClosureInputItemsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeClosureInputItemsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeClosureInputItems<'py> {
+        NodeClosureInputItems(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeClosureInputItems<'py> {
     const PYTHON_TYPE: &'static str = "NodeClosureInputItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

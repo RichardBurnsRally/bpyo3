@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeWarningPropagation {
             "NONE" => Ok(Self::None),
             "ERRORS" => Ok(Self::Errors),
             "ERRORS_AND_WARNINGS" => Ok(Self::ErrorsAndWarnings),
-            _ => Err(PyValueError::new_err("invalid NodeWarningPropagation")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeWarningPropagation: '{}'", &*str))),
         }
     }
 }

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeDuplicateElementsDomain {
             "SPLINE" => Ok(Self::Spline),
             "LAYER" => Ok(Self::Layer),
             "INSTANCE" => Ok(Self::Instance),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeDuplicateElementsDomain")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDuplicateElementsDomain: '{}'", &*str))),
         }
     }
 }

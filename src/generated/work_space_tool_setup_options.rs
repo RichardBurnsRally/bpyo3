@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WorkSpaceToolSetupOptions {
         match &*str {
             "KEYMAP_FALLBACK" => Ok(Self::KeymapFallback),
             "USE_BRUSHES" => Ok(Self::UseBrushes),
-            _ => Err(PyValueError::new_err("invalid WorkSpaceToolSetupOptions")),
+            _ => Err(PyValueError::new_err(format!("invalid WorkSpaceToolSetupOptions: '{}'", &*str))),
         }
     }
 }

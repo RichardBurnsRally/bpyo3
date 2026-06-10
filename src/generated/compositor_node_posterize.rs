@@ -22,6 +22,11 @@ impl Clone for CompositorNodePosterizePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodePosterizePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodePosterize<'py> {
+        CompositorNodePosterize(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodePosterize<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodePosterize";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

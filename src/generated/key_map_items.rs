@@ -22,6 +22,11 @@ impl Clone for KeyMapItemsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KeyMapItemsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> KeyMapItems<'py> {
+        KeyMapItems(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for KeyMapItems<'py> {
     const PYTHON_TYPE: &'static str = "KeyMapItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

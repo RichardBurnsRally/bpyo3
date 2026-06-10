@@ -22,6 +22,11 @@ impl Clone for AttributeGroupCurvesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AttributeGroupCurvesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AttributeGroupCurves<'py> {
+        AttributeGroupCurves(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AttributeGroupCurves<'py> {
     const PYTHON_TYPE: &'static str = "AttributeGroupCurves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

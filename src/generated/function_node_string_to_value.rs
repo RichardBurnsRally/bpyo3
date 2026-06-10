@@ -22,6 +22,11 @@ impl Clone for FunctionNodeStringToValuePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeStringToValuePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeStringToValue<'py> {
+        FunctionNodeStringToValue(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeStringToValue<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeStringToValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

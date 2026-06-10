@@ -77,6 +77,11 @@ impl Clone for DepsgraphUpdatePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DepsgraphUpdatePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DepsgraphUpdate<'py> {
+        DepsgraphUpdate(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DepsgraphUpdate<'py> {
     const PYTHON_TYPE: &'static str = "DepsgraphUpdate";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -114,6 +119,9 @@ impl<'py> DepsgraphUpdate<'py> {
   }
     pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_is_updated_transform(&self) -> PyResult<bool> {

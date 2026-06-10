@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectEmptyImageSide {
             "DOUBLE_SIDED" => Ok(Self::DoubleSided),
             "FRONT" => Ok(Self::Front),
             "BACK" => Ok(Self::Back),
-            _ => Err(PyValueError::new_err("invalid ObjectEmptyImageSide")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectEmptyImageSide: '{}'", &*str))),
         }
     }
 }

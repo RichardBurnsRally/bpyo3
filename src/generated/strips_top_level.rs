@@ -22,6 +22,11 @@ impl Clone for StripsTopLevelPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StripsTopLevelPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> StripsTopLevel<'py> {
+        StripsTopLevel(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for StripsTopLevel<'py> {
     const PYTHON_TYPE: &'static str = "StripsTopLevel";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceEffectUi {
             "SPREAD" => Ok(Self::Spread),
             "DRIP" => Ok(Self::Drip),
             "SHRINK" => Ok(Self::Shrink),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintSurfaceEffectUi")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceEffectUi: '{}'", &*str))),
         }
     }
 }

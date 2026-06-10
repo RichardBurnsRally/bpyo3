@@ -22,6 +22,11 @@ impl Clone for BlendDataMovieClipsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataMovieClipsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataMovieClips<'py> {
+        BlendDataMovieClips(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataMovieClips<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataMovieClips";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

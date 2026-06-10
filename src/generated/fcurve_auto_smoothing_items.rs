@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FcurveAutoSmoothingItems {
         match &*str {
             "NONE" => Ok(Self::None),
             "CONT_ACCEL" => Ok(Self::ContAccel),
-            _ => Err(PyValueError::new_err("invalid FcurveAutoSmoothingItems")),
+            _ => Err(PyValueError::new_err(format!("invalid FcurveAutoSmoothingItems: '{}'", &*str))),
         }
     }
 }

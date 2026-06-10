@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintBrushSettingsWaveType {
             "DEPTH" => Ok(Self::Depth),
             "FORCE" => Ok(Self::Force),
             "REFLECT" => Ok(Self::Reflect),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintBrushSettingsWaveType")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintBrushSettingsWaveType: '{}'", &*str))),
         }
     }
 }

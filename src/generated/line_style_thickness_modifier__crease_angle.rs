@@ -22,6 +22,11 @@ impl Clone for LineStyleThicknessModifier_CreaseAnglePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleThicknessModifier_CreaseAnglePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleThicknessModifier_CreaseAngle<'py> {
+        LineStyleThicknessModifier_CreaseAngle(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleThicknessModifier_CreaseAngle<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_CreaseAngle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -107,6 +112,9 @@ impl<'py> LineStyleThicknessModifier_CreaseAngle<'py> {
     }
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_angle_min(&self) -> PyResult<f32> {

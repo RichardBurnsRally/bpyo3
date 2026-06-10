@@ -116,6 +116,11 @@ impl Clone for DepsgraphObjectInstancePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DepsgraphObjectInstancePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DepsgraphObjectInstance<'py> {
+        DepsgraphObjectInstance(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DepsgraphObjectInstance<'py> {
     const PYTHON_TYPE: &'static str = "DepsgraphObjectInstance";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -153,6 +158,9 @@ impl<'py> DepsgraphObjectInstance<'py> {
   }
     pub fn get_object(&self) -> PyResult<Object<'py>> {
         let x = self.bound().getattr("object")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.object: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_show_self(&self) -> PyResult<bool> {
@@ -173,10 +181,16 @@ impl<'py> DepsgraphObjectInstance<'py> {
     }
     pub fn get_parent(&self) -> PyResult<Object<'py>> {
         let x = self.bound().getattr("parent")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_particle_system(&self) -> PyResult<ParticleSystem<'py>> {
         let x = self.bound().getattr("particle_system")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.particle_system: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_persistent_id(&self) -> PyResult<[i64; 8]> {

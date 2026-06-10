@@ -22,6 +22,11 @@ impl Clone for UVLoopLayersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl UVLoopLayersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> UVLoopLayers<'py> {
+        UVLoopLayers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for UVLoopLayers<'py> {
     const PYTHON_TYPE: &'static str = "UVLoopLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

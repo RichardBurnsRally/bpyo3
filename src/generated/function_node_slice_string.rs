@@ -22,6 +22,11 @@ impl Clone for FunctionNodeSliceStringPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeSliceStringPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeSliceString<'py> {
+        FunctionNodeSliceString(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeSliceString<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeSliceString";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

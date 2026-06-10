@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesInputViewZoomMethod {
             "CONTINUE" => Ok(Self::Continue),
             "DOLLY" => Ok(Self::Dolly),
             "SCALE" => Ok(Self::Scale),
-            _ => Err(PyValueError::new_err("invalid PreferencesInputViewZoomMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputViewZoomMethod: '{}'", &*str))),
         }
     }
 }

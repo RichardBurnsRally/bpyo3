@@ -22,6 +22,11 @@ impl Clone for EffectorWeightsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl EffectorWeightsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> EffectorWeights<'py> {
+        EffectorWeights(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for EffectorWeights<'py> {
     const PYTHON_TYPE: &'static str = "EffectorWeights";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

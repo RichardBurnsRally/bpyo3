@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidEffectorSettingsEffectorType {
         match &*str {
             "COLLISION" => Ok(Self::Collision),
             "GUIDE" => Ok(Self::Guide),
-            _ => Err(PyValueError::new_err("invalid FluidEffectorSettingsEffectorType")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidEffectorSettingsEffectorType: '{}'", &*str))),
         }
     }
 }

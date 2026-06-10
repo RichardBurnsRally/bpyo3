@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VoronoiTextureDistanceMetric {
             "MINKOVSKY_HALF" => Ok(Self::MinkovskyHalf),
             "MINKOVSKY_FOUR" => Ok(Self::MinkovskyFour),
             "MINKOVSKY" => Ok(Self::Minkovsky),
-            _ => Err(PyValueError::new_err("invalid VoronoiTextureDistanceMetric")),
+            _ => Err(PyValueError::new_err(format!("invalid VoronoiTextureDistanceMetric: '{}'", &*str))),
         }
     }
 }

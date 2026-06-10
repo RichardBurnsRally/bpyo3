@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SequencerToolSettingsPivotPoint {
             "MEDIAN" => Ok(Self::Median),
             "CURSOR" => Ok(Self::Cursor),
             "INDIVIDUAL_ORIGINS" => Ok(Self::IndividualOrigins),
-            _ => Err(PyValueError::new_err("invalid SequencerToolSettingsPivotPoint")),
+            _ => Err(PyValueError::new_err(format!("invalid SequencerToolSettingsPivotPoint: '{}'", &*str))),
         }
     }
 }

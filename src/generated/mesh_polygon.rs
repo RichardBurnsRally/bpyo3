@@ -182,6 +182,11 @@ impl Clone for MeshPolygonPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MeshPolygonPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MeshPolygon<'py> {
+        MeshPolygon(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MeshPolygon<'py> {
     const PYTHON_TYPE: &'static str = "MeshPolygon";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

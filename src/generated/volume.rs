@@ -129,6 +129,11 @@ impl Clone for VolumePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl VolumePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Volume<'py> {
+        Volume(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Volume<'py> {
     const PYTHON_TYPE: &'static str = "Volume";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -174,6 +179,9 @@ impl<'py> Volume<'py> {
     }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_is_sequence(&self) -> PyResult<bool> {
@@ -221,10 +229,16 @@ impl<'py> Volume<'py> {
     }
     pub fn get_display(&self) -> PyResult<VolumeDisplay<'py>> {
         let x = self.bound().getattr("display")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.display: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_render(&self) -> PyResult<VolumeRender<'py>> {
         let x = self.bound().getattr("render")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.render: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_velocity_grid(&self) -> PyResult<String> {
@@ -262,6 +276,9 @@ impl<'py> Volume<'py> {
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

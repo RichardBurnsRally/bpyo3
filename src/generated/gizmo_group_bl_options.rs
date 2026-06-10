@@ -57,7 +57,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GizmoGroupBlOptions {
             "TOOL_INIT" => Ok(Self::ToolInit),
             "TOOL_FALLBACK_KEYMAP" => Ok(Self::ToolFallbackKeymap),
             "VR_REDRAWS" => Ok(Self::VrRedraws),
-            _ => Err(PyValueError::new_err("invalid GizmoGroupBlOptions")),
+            _ => Err(PyValueError::new_err(format!("invalid GizmoGroupBlOptions: '{}'", &*str))),
         }
     }
 }

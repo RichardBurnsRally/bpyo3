@@ -22,6 +22,11 @@ impl Clone for LatticeModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LatticeModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LatticeModifier<'py> {
+        LatticeModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LatticeModifier<'py> {
     const PYTHON_TYPE: &'static str = "LatticeModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

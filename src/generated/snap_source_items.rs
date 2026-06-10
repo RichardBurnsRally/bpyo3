@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SnapSourceItems {
             "CENTER" => Ok(Self::Center),
             "MEDIAN" => Ok(Self::Median),
             "ACTIVE" => Ok(Self::Active),
-            _ => Err(PyValueError::new_err("invalid SnapSourceItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SnapSourceItems: '{}'", &*str))),
         }
     }
 }

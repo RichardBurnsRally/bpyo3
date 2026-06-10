@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsSnapElementsTool {
         match &*str {
             "GEOMETRY" => Ok(Self::Geometry),
             "DEFAULT" => Ok(Self::Default),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsSnapElementsTool")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapElementsTool: '{}'", &*str))),
         }
     }
 }

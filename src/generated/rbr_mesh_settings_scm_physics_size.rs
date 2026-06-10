@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsScmPhysicsSize {
             "SMALL" => Ok(Self::Small),
             "MEDIUM" => Ok(Self::Medium),
             "LARGE" => Ok(Self::Large),
-            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsScmPhysicsSize")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsScmPhysicsSize: '{}'", &*str))),
         }
     }
 }

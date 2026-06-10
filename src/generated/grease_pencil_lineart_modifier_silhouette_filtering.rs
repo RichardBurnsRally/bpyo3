@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilLineartModifierSilhouetteFil
             "NONE" => Ok(Self::None),
             "GROUP" => Ok(Self::Group),
             "INDIVIDUAL" => Ok(Self::Individual),
-            _ => Err(PyValueError::new_err("invalid GreasePencilLineartModifierSilhouetteFiltering")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilLineartModifierSilhouetteFiltering: '{}'", &*str))),
         }
     }
 }

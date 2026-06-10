@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingCavityType {
             "WORLD" => Ok(Self::World),
             "SCREEN" => Ok(Self::Screen),
             "BOTH" => Ok(Self::Both),
-            _ => Err(PyValueError::new_err("invalid View3DShadingCavityType")),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingCavityType: '{}'", &*str))),
         }
     }
 }

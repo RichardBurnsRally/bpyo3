@@ -75,7 +75,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferenceSectionItems {
             "FILE_PATHS" => Ok(Self::FilePaths),
             "DEVELOPER_TOOLS" => Ok(Self::DeveloperTools),
             "EXPERIMENTAL" => Ok(Self::Experimental),
-            _ => Err(PyValueError::new_err("invalid PreferenceSectionItems")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferenceSectionItems: '{}'", &*str))),
         }
     }
 }

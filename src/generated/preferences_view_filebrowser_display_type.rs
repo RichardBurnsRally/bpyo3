@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewFilebrowserDisplayType {
         match &*str {
             "SCREEN" => Ok(Self::Screen),
             "WINDOW" => Ok(Self::Window),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewFilebrowserDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewFilebrowserDisplayType: '{}'", &*str))),
         }
     }
 }

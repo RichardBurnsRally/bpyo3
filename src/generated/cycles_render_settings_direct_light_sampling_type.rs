@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsDirectLightSamplingT
             "MULTIPLE_IMPORTANCE_SAMPLING" => Ok(Self::MultipleImportanceSampling),
             "FORWARD_PATH_TRACING" => Ok(Self::ForwardPathTracing),
             "NEXT_EVENT_ESTIMATION" => Ok(Self::NextEventEstimation),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsDirectLightSamplingType")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDirectLightSamplingType: '{}'", &*str))),
         }
     }
 }

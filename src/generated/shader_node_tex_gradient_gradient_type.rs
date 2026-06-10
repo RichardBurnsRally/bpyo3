@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexGradientGradientType {
             "SPHERICAL" => Ok(Self::Spherical),
             "QUADRATIC_SPHERE" => Ok(Self::QuadraticSphere),
             "RADIAL" => Ok(Self::Radial),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexGradientGradientType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexGradientGradientType: '{}'", &*str))),
         }
     }
 }

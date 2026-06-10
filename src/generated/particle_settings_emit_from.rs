@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsEmitFrom {
             "VERT" => Ok(Self::Vert),
             "FACE" => Ok(Self::Face),
             "VOLUME" => Ok(Self::Volume),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsEmitFrom")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsEmitFrom: '{}'", &*str))),
         }
     }
 }

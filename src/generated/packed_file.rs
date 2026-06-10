@@ -22,6 +22,11 @@ impl Clone for PackedFilePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PackedFilePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PackedFile<'py> {
+        PackedFile(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PackedFile<'py> {
     const PYTHON_TYPE: &'static str = "PackedFile";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

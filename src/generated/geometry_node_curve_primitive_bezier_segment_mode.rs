@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurvePrimitiveBezierSegmentM
         match &*str {
             "POSITION" => Ok(Self::Position),
             "OFFSET" => Ok(Self::Offset),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeCurvePrimitiveBezierSegmentMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurvePrimitiveBezierSegmentMode: '{}'", &*str))),
         }
     }
 }

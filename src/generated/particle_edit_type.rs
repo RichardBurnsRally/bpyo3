@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleEditType {
             "PARTICLES" => Ok(Self::Particles),
             "SOFT_BODY" => Ok(Self::SoftBody),
             "CLOTH" => Ok(Self::Cloth),
-            _ => Err(PyValueError::new_err("invalid ParticleEditType")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleEditType: '{}'", &*str))),
         }
     }
 }

@@ -53,6 +53,11 @@ impl Clone for ThemeStylePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeStylePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeStyle<'py> {
+        ThemeStyle(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeStyle<'py> {
     const PYTHON_TYPE: &'static str = "ThemeStyle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -90,14 +95,23 @@ impl<'py> ThemeStyle<'py> {
   }
     pub fn get_panel_title(&self) -> PyResult<ThemeFontStyle<'py>> {
         let x = self.bound().getattr("panel_title")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.panel_title: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_widget(&self) -> PyResult<ThemeFontStyle<'py>> {
         let x = self.bound().getattr("widget")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.widget: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_tooltip(&self) -> PyResult<ThemeFontStyle<'py>> {
         let x = self.bound().getattr("tooltip")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.tooltip: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

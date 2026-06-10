@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceImageFileformat {
         match &*str {
             "PNG" => Ok(Self::Png),
             "OPENEXR" => Ok(Self::Openexr),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintSurfaceImageFileformat")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceImageFileformat: '{}'", &*str))),
         }
     }
 }

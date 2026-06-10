@@ -22,6 +22,11 @@ impl Clone for GeometryNodeListLengthPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeListLengthPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeListLength<'py> {
+        GeometryNodeListLength(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeListLength<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeListLength";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

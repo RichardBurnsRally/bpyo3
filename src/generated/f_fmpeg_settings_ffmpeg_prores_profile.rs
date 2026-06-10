@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsFfmpegProresProfile {
             "422_HQ" => Ok(Self::N422Hq),
             "4444" => Ok(Self::N4444),
             "4444_XQ" => Ok(Self::N4444Xq),
-            _ => Err(PyValueError::new_err("invalid FFmpegSettingsFfmpegProresProfile")),
+            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsFfmpegProresProfile: '{}'", &*str))),
         }
     }
 }

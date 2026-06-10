@@ -66,7 +66,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WorkspaceObjectModeItems {
             "PAINT_GREASE_PENCIL" => Ok(Self::PaintGreasePencil),
             "VERTEX_GREASE_PENCIL" => Ok(Self::VertexGreasePencil),
             "WEIGHT_GREASE_PENCIL" => Ok(Self::WeightGreasePencil),
-            _ => Err(PyValueError::new_err("invalid WorkspaceObjectModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid WorkspaceObjectModeItems: '{}'", &*str))),
         }
     }
 }

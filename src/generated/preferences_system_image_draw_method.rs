@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemImageDrawMethod {
             "AUTO" => Ok(Self::Auto),
             "2DTEXTURE" => Ok(Self::N2Dtexture),
             "GLSL" => Ok(Self::Glsl),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemImageDrawMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemImageDrawMethod: '{}'", &*str))),
         }
     }
 }

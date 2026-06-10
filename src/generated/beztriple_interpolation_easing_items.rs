@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BeztripleInterpolationEasingItems {
             "EASE_IN" => Ok(Self::EaseIn),
             "EASE_OUT" => Ok(Self::EaseOut),
             "EASE_IN_OUT" => Ok(Self::EaseInOut),
-            _ => Err(PyValueError::new_err("invalid BeztripleInterpolationEasingItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BeztripleInterpolationEasingItems: '{}'", &*str))),
         }
     }
 }

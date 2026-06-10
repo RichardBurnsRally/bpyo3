@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeSampleCurveMode {
         match &*str {
             "FACTOR" => Ok(Self::Factor),
             "LENGTH" => Ok(Self::Length),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeSampleCurveMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeSampleCurveMode: '{}'", &*str))),
         }
     }
 }

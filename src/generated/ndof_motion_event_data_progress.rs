@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NDOFMotionEventDataProgress {
             "STARTING" => Ok(Self::Starting),
             "IN_PROGRESS" => Ok(Self::InProgress),
             "FINISHING" => Ok(Self::Finishing),
-            _ => Err(PyValueError::new_err("invalid NDOFMotionEventDataProgress")),
+            _ => Err(PyValueError::new_err(format!("invalid NDOFMotionEventDataProgress: '{}'", &*str))),
         }
     }
 }

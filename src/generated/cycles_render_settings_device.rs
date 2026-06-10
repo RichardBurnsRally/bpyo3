@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsDevice {
         match &*str {
             "CPU" => Ok(Self::Cpu),
             "GPU" => Ok(Self::Gpu),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsDevice")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDevice: '{}'", &*str))),
         }
     }
 }

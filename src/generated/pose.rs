@@ -22,6 +22,11 @@ impl Clone for PosePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PosePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Pose<'py> {
+        Pose(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Pose<'py> {
     const PYTHON_TYPE: &'static str = "Pose";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -70,6 +75,9 @@ impl<'py> Pose<'py> {
     }
     pub fn get_ik_param(&self) -> PyResult<IKParam<'py>> {
         let x = self.bound().getattr("ik_param")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.ik_param: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_mirror_x(&self) -> PyResult<bool> {
@@ -95,6 +103,9 @@ impl<'py> Pose<'py> {
     }
     pub fn get_animation_visualization(&self) -> PyResult<AnimViz<'py>> {
         let x = self.bound().getattr("animation_visualization")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_visualization: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -22,6 +22,11 @@ impl Clone for FunctionNodeFormatStringPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeFormatStringPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeFormatString<'py> {
+        FunctionNodeFormatString(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeFormatString<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeFormatString";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

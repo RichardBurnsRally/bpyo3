@@ -22,6 +22,11 @@ impl Clone for PaintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PaintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Paint<'py> {
+        Paint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Paint<'py> {
     const PYTHON_TYPE: &'static str = "Paint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -62,10 +67,16 @@ impl<'py> Paint<'py> {
 pub trait IsPaint<'py>: BpyStruct<'py> {
     fn get_brush(&self) -> PyResult<Brush<'py>> {
         let x = self.bound().getattr("brush")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.brush: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_brush_asset_reference(&self) -> PyResult<AssetWeakReference<'py>> {
         let x = self.bound().getattr("brush_asset_reference")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.brush_asset_reference: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_eraser_brush(&self) -> PyResult<Option<Brush<'py>>> {
@@ -77,6 +88,9 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
     }
     fn get_eraser_brush_asset_reference(&self) -> PyResult<AssetWeakReference<'py>> {
         let x = self.bound().getattr("eraser_brush_asset_reference")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.eraser_brush_asset_reference: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_palette(&self) -> PyResult<Option<Palette<'py>>> {
@@ -144,6 +158,9 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
     }
     fn get_cavity_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("cavity_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cavity_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_use_cavity(&self) -> PyResult<bool> {
@@ -204,6 +221,9 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
     }
     fn get_unified_paint_settings(&self) -> PyResult<UnifiedPaintSettings<'py>> {
         let x = self.bound().getattr("unified_paint_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.unified_paint_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

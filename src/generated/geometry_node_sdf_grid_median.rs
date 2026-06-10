@@ -22,6 +22,11 @@ impl Clone for GeometryNodeSDFGridMedianPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeSDFGridMedianPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSDFGridMedian<'py> {
+        GeometryNodeSDFGridMedian(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSDFGridMedian<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridMedian";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

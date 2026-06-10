@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for XrActionMapBindingAxis1Region {
             "ANY" => Ok(Self::Any),
             "POSITIVE" => Ok(Self::Positive),
             "NEGATIVE" => Ok(Self::Negative),
-            _ => Err(PyValueError::new_err("invalid XrActionMapBindingAxis1Region")),
+            _ => Err(PyValueError::new_err(format!("invalid XrActionMapBindingAxis1Region: '{}'", &*str))),
         }
     }
 }

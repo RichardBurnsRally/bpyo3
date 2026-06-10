@@ -22,6 +22,11 @@ impl Clone for ThemeRegionsSidebarsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeRegionsSidebarsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeRegionsSidebars<'py> {
+        ThemeRegionsSidebars(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeRegionsSidebars<'py> {
     const PYTHON_TYPE: &'static str = "ThemeRegionsSidebars";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

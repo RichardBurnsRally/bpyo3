@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UilistLayoutTypeItems {
         match &*str {
             "DEFAULT" => Ok(Self::Default),
             "COMPACT" => Ok(Self::Compact),
-            _ => Err(PyValueError::new_err("invalid UilistLayoutTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid UilistLayoutTypeItems: '{}'", &*str))),
         }
     }
 }

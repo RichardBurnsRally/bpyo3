@@ -207,6 +207,11 @@ impl Clone for KeyframePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KeyframePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Keyframe<'py> {
+        Keyframe(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Keyframe<'py> {
     const PYTHON_TYPE: &'static str = "Keyframe";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

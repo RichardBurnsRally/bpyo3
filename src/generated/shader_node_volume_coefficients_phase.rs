@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVolumeCoefficientsPhase {
             "DRAINE" => Ok(Self::Draine),
             "RAYLEIGH" => Ok(Self::Rayleigh),
             "MIE" => Ok(Self::Mie),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeVolumeCoefficientsPhase")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVolumeCoefficientsPhase: '{}'", &*str))),
         }
     }
 }

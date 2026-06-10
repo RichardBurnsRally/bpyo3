@@ -63,7 +63,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextureTypeItems {
             "STUCCI" => Ok(Self::Stucci),
             "VORONOI" => Ok(Self::Voronoi),
             "WOOD" => Ok(Self::Wood),
-            _ => Err(PyValueError::new_err("invalid TextureTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid TextureTypeItems: '{}'", &*str))),
         }
     }
 }

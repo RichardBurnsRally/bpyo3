@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRAddonPreferencesLanguage {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "EN" => Ok(Self::En),
-            _ => Err(PyValueError::new_err("invalid RBRAddonPreferencesLanguage")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRAddonPreferencesLanguage: '{}'", &*str))),
         }
     }
 }

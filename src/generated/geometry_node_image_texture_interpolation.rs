@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeImageTextureInterpolation {
             "Linear" => Ok(Self::Linear),
             "Closest" => Ok(Self::Closest),
             "Cubic" => Ok(Self::Cubic),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeImageTextureInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeImageTextureInterpolation: '{}'", &*str))),
         }
     }
 }

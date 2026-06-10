@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieStripAlphaMode {
         match &*str {
             "STRAIGHT" => Ok(Self::Straight),
             "PREMUL" => Ok(Self::Premul),
-            _ => Err(PyValueError::new_err("invalid MovieStripAlphaMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieStripAlphaMode: '{}'", &*str))),
         }
     }
 }

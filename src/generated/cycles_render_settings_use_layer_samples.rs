@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsUseLayerSamples {
             "USE" => Ok(Self::Use),
             "BOUNDED" => Ok(Self::Bounded),
             "IGNORE" => Ok(Self::Ignore),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsUseLayerSamples")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsUseLayerSamples: '{}'", &*str))),
         }
     }
 }

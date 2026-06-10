@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsCompositorPrecision {
         match &*str {
             "AUTO" => Ok(Self::Auto),
             "FULL" => Ok(Self::Full),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsCompositorPrecision")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsCompositorPrecision: '{}'", &*str))),
         }
     }
 }

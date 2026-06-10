@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BoneBboneMappingMode {
         match &*str {
             "STRAIGHT" => Ok(Self::Straight),
             "CURVED" => Ok(Self::Curved),
-            _ => Err(PyValueError::new_err("invalid BoneBboneMappingMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BoneBboneMappingMode: '{}'", &*str))),
         }
     }
 }

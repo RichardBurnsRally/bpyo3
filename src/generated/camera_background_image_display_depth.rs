@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraBackgroundImageDisplayDepth {
         match &*str {
             "BACK" => Ok(Self::Back),
             "FRONT" => Ok(Self::Front),
-            _ => Err(PyValueError::new_err("invalid CameraBackgroundImageDisplayDepth")),
+            _ => Err(PyValueError::new_err(format!("invalid CameraBackgroundImageDisplayDepth: '{}'", &*str))),
         }
     }
 }

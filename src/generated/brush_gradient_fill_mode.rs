@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGradientFillMode {
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "RADIAL" => Ok(Self::Radial),
-            _ => Err(PyValueError::new_err("invalid BrushGradientFillMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGradientFillMode: '{}'", &*str))),
         }
     }
 }

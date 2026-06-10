@@ -22,6 +22,11 @@ impl Clone for AreaSpacesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AreaSpacesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AreaSpaces<'py> {
+        AreaSpaces(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AreaSpaces<'py> {
     const PYTHON_TYPE: &'static str = "AreaSpaces";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> AreaSpaces<'py> {
   }
     pub fn get_active(&self) -> PyResult<SomeSpace<'py>> {
         let x = self.bound().getattr("active")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

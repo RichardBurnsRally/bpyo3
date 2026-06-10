@@ -22,6 +22,11 @@ impl Clone for CameraDOFSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CameraDOFSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CameraDOFSettings<'py> {
+        CameraDOFSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CameraDOFSettings<'py> {
     const PYTHON_TYPE: &'static str = "CameraDOFSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

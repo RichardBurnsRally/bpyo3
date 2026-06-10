@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for XrActionMapItemOpMode {
             "PRESS" => Ok(Self::Press),
             "RELEASE" => Ok(Self::Release),
             "MODAL" => Ok(Self::Modal),
-            _ => Err(PyValueError::new_err("invalid XrActionMapItemOpMode")),
+            _ => Err(PyValueError::new_err(format!("invalid XrActionMapItemOpMode: '{}'", &*str))),
         }
     }
 }

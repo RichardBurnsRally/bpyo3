@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for EditBoneInheritScale {
             "AVERAGE" => Ok(Self::Average),
             "NONE" => Ok(Self::None),
             "NONE_LEGACY" => Ok(Self::NoneLegacy),
-            _ => Err(PyValueError::new_err("invalid EditBoneInheritScale")),
+            _ => Err(PyValueError::new_err(format!("invalid EditBoneInheritScale: '{}'", &*str))),
         }
     }
 }

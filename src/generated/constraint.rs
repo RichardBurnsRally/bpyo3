@@ -157,6 +157,11 @@ impl Clone for ConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Constraint<'py> {
+        Constraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Constraint<'py> {
     const PYTHON_TYPE: &'static str = "Constraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -318,98 +323,63 @@ pub enum SomeConstraint<'py> {
     TransformConstraint(TransformConstraint<'py>),
 }
 impl<'py> IsConstraint<'py> for SomeConstraint<'py> {}
+impl<'py> SomeConstraint<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("ActionConstraint", |b| Self::ActionConstraint(ActionConstraint::unchecked_from_bound(b))),
+            ("ArmatureConstraint", |b| Self::ArmatureConstraint(ArmatureConstraint::unchecked_from_bound(b))),
+            ("CameraSolverConstraint", |b| Self::CameraSolverConstraint(CameraSolverConstraint::unchecked_from_bound(b))),
+            ("ChildOfConstraint", |b| Self::ChildOfConstraint(ChildOfConstraint::unchecked_from_bound(b))),
+            ("ClampToConstraint", |b| Self::ClampToConstraint(ClampToConstraint::unchecked_from_bound(b))),
+            ("CopyLocationConstraint", |b| Self::CopyLocationConstraint(CopyLocationConstraint::unchecked_from_bound(b))),
+            ("CopyRotationConstraint", |b| Self::CopyRotationConstraint(CopyRotationConstraint::unchecked_from_bound(b))),
+            ("CopyScaleConstraint", |b| Self::CopyScaleConstraint(CopyScaleConstraint::unchecked_from_bound(b))),
+            ("CopyTransformsConstraint", |b| Self::CopyTransformsConstraint(CopyTransformsConstraint::unchecked_from_bound(b))),
+            ("DampedTrackConstraint", |b| Self::DampedTrackConstraint(DampedTrackConstraint::unchecked_from_bound(b))),
+            ("FloorConstraint", |b| Self::FloorConstraint(FloorConstraint::unchecked_from_bound(b))),
+            ("FollowPathConstraint", |b| Self::FollowPathConstraint(FollowPathConstraint::unchecked_from_bound(b))),
+            ("FollowTrackConstraint", |b| Self::FollowTrackConstraint(FollowTrackConstraint::unchecked_from_bound(b))),
+            ("GeometryAttributeConstraint", |b| Self::GeometryAttributeConstraint(GeometryAttributeConstraint::unchecked_from_bound(b))),
+            ("KinematicConstraint", |b| Self::KinematicConstraint(KinematicConstraint::unchecked_from_bound(b))),
+            ("LimitDistanceConstraint", |b| Self::LimitDistanceConstraint(LimitDistanceConstraint::unchecked_from_bound(b))),
+            ("LimitLocationConstraint", |b| Self::LimitLocationConstraint(LimitLocationConstraint::unchecked_from_bound(b))),
+            ("LimitRotationConstraint", |b| Self::LimitRotationConstraint(LimitRotationConstraint::unchecked_from_bound(b))),
+            ("LimitScaleConstraint", |b| Self::LimitScaleConstraint(LimitScaleConstraint::unchecked_from_bound(b))),
+            ("LockedTrackConstraint", |b| Self::LockedTrackConstraint(LockedTrackConstraint::unchecked_from_bound(b))),
+            ("MaintainVolumeConstraint", |b| Self::MaintainVolumeConstraint(MaintainVolumeConstraint::unchecked_from_bound(b))),
+            ("ObjectSolverConstraint", |b| Self::ObjectSolverConstraint(ObjectSolverConstraint::unchecked_from_bound(b))),
+            ("PivotConstraint", |b| Self::PivotConstraint(PivotConstraint::unchecked_from_bound(b))),
+            ("ShrinkwrapConstraint", |b| Self::ShrinkwrapConstraint(ShrinkwrapConstraint::unchecked_from_bound(b))),
+            ("SplineIKConstraint", |b| Self::SplineIKConstraint(SplineIKConstraint::unchecked_from_bound(b))),
+            ("StretchToConstraint", |b| Self::StretchToConstraint(StretchToConstraint::unchecked_from_bound(b))),
+            ("TrackToConstraint", |b| Self::TrackToConstraint(TrackToConstraint::unchecked_from_bound(b))),
+            ("TransformCacheConstraint", |b| Self::TransformCacheConstraint(TransformCacheConstraint::unchecked_from_bound(b))),
+            ("TransformConstraint", |b| Self::TransformConstraint(TransformConstraint::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeConstraint: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeConstraint<'py> {
     const PYTHON_TYPE: &'static str = "Constraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == ActionConstraint::PYTHON_TYPE {
-            return Self::ActionConstraint(ActionConstraint::unchecked_from_bound(raw));
-        }
-        if typ == ArmatureConstraint::PYTHON_TYPE {
-            return Self::ArmatureConstraint(ArmatureConstraint::unchecked_from_bound(raw));
-        }
-        if typ == CameraSolverConstraint::PYTHON_TYPE {
-            return Self::CameraSolverConstraint(CameraSolverConstraint::unchecked_from_bound(raw));
-        }
-        if typ == ChildOfConstraint::PYTHON_TYPE {
-            return Self::ChildOfConstraint(ChildOfConstraint::unchecked_from_bound(raw));
-        }
-        if typ == ClampToConstraint::PYTHON_TYPE {
-            return Self::ClampToConstraint(ClampToConstraint::unchecked_from_bound(raw));
-        }
-        if typ == CopyLocationConstraint::PYTHON_TYPE {
-            return Self::CopyLocationConstraint(CopyLocationConstraint::unchecked_from_bound(raw));
-        }
-        if typ == CopyRotationConstraint::PYTHON_TYPE {
-            return Self::CopyRotationConstraint(CopyRotationConstraint::unchecked_from_bound(raw));
-        }
-        if typ == CopyScaleConstraint::PYTHON_TYPE {
-            return Self::CopyScaleConstraint(CopyScaleConstraint::unchecked_from_bound(raw));
-        }
-        if typ == CopyTransformsConstraint::PYTHON_TYPE {
-            return Self::CopyTransformsConstraint(CopyTransformsConstraint::unchecked_from_bound(raw));
-        }
-        if typ == DampedTrackConstraint::PYTHON_TYPE {
-            return Self::DampedTrackConstraint(DampedTrackConstraint::unchecked_from_bound(raw));
-        }
-        if typ == FloorConstraint::PYTHON_TYPE {
-            return Self::FloorConstraint(FloorConstraint::unchecked_from_bound(raw));
-        }
-        if typ == FollowPathConstraint::PYTHON_TYPE {
-            return Self::FollowPathConstraint(FollowPathConstraint::unchecked_from_bound(raw));
-        }
-        if typ == FollowTrackConstraint::PYTHON_TYPE {
-            return Self::FollowTrackConstraint(FollowTrackConstraint::unchecked_from_bound(raw));
-        }
-        if typ == GeometryAttributeConstraint::PYTHON_TYPE {
-            return Self::GeometryAttributeConstraint(GeometryAttributeConstraint::unchecked_from_bound(raw));
-        }
-        if typ == KinematicConstraint::PYTHON_TYPE {
-            return Self::KinematicConstraint(KinematicConstraint::unchecked_from_bound(raw));
-        }
-        if typ == LimitDistanceConstraint::PYTHON_TYPE {
-            return Self::LimitDistanceConstraint(LimitDistanceConstraint::unchecked_from_bound(raw));
-        }
-        if typ == LimitLocationConstraint::PYTHON_TYPE {
-            return Self::LimitLocationConstraint(LimitLocationConstraint::unchecked_from_bound(raw));
-        }
-        if typ == LimitRotationConstraint::PYTHON_TYPE {
-            return Self::LimitRotationConstraint(LimitRotationConstraint::unchecked_from_bound(raw));
-        }
-        if typ == LimitScaleConstraint::PYTHON_TYPE {
-            return Self::LimitScaleConstraint(LimitScaleConstraint::unchecked_from_bound(raw));
-        }
-        if typ == LockedTrackConstraint::PYTHON_TYPE {
-            return Self::LockedTrackConstraint(LockedTrackConstraint::unchecked_from_bound(raw));
-        }
-        if typ == MaintainVolumeConstraint::PYTHON_TYPE {
-            return Self::MaintainVolumeConstraint(MaintainVolumeConstraint::unchecked_from_bound(raw));
-        }
-        if typ == ObjectSolverConstraint::PYTHON_TYPE {
-            return Self::ObjectSolverConstraint(ObjectSolverConstraint::unchecked_from_bound(raw));
-        }
-        if typ == PivotConstraint::PYTHON_TYPE {
-            return Self::PivotConstraint(PivotConstraint::unchecked_from_bound(raw));
-        }
-        if typ == ShrinkwrapConstraint::PYTHON_TYPE {
-            return Self::ShrinkwrapConstraint(ShrinkwrapConstraint::unchecked_from_bound(raw));
-        }
-        if typ == SplineIKConstraint::PYTHON_TYPE {
-            return Self::SplineIKConstraint(SplineIKConstraint::unchecked_from_bound(raw));
-        }
-        if typ == StretchToConstraint::PYTHON_TYPE {
-            return Self::StretchToConstraint(StretchToConstraint::unchecked_from_bound(raw));
-        }
-        if typ == TrackToConstraint::PYTHON_TYPE {
-            return Self::TrackToConstraint(TrackToConstraint::unchecked_from_bound(raw));
-        }
-        if typ == TransformCacheConstraint::PYTHON_TYPE {
-            return Self::TransformCacheConstraint(TransformCacheConstraint::unchecked_from_bound(raw));
-        }
-        if typ == TransformConstraint::PYTHON_TYPE {
-            return Self::TransformConstraint(TransformConstraint::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -486,38 +456,6 @@ impl<'py> IntoPyObject<'py> for SomeConstraint<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeConstraint<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "ActionConstraint" => Ok(Self::ActionConstraint(ob.extract()?)),
-            "ArmatureConstraint" => Ok(Self::ArmatureConstraint(ob.extract()?)),
-            "CameraSolverConstraint" => Ok(Self::CameraSolverConstraint(ob.extract()?)),
-            "ChildOfConstraint" => Ok(Self::ChildOfConstraint(ob.extract()?)),
-            "ClampToConstraint" => Ok(Self::ClampToConstraint(ob.extract()?)),
-            "CopyLocationConstraint" => Ok(Self::CopyLocationConstraint(ob.extract()?)),
-            "CopyRotationConstraint" => Ok(Self::CopyRotationConstraint(ob.extract()?)),
-            "CopyScaleConstraint" => Ok(Self::CopyScaleConstraint(ob.extract()?)),
-            "CopyTransformsConstraint" => Ok(Self::CopyTransformsConstraint(ob.extract()?)),
-            "DampedTrackConstraint" => Ok(Self::DampedTrackConstraint(ob.extract()?)),
-            "FloorConstraint" => Ok(Self::FloorConstraint(ob.extract()?)),
-            "FollowPathConstraint" => Ok(Self::FollowPathConstraint(ob.extract()?)),
-            "FollowTrackConstraint" => Ok(Self::FollowTrackConstraint(ob.extract()?)),
-            "GeometryAttributeConstraint" => Ok(Self::GeometryAttributeConstraint(ob.extract()?)),
-            "KinematicConstraint" => Ok(Self::KinematicConstraint(ob.extract()?)),
-            "LimitDistanceConstraint" => Ok(Self::LimitDistanceConstraint(ob.extract()?)),
-            "LimitLocationConstraint" => Ok(Self::LimitLocationConstraint(ob.extract()?)),
-            "LimitRotationConstraint" => Ok(Self::LimitRotationConstraint(ob.extract()?)),
-            "LimitScaleConstraint" => Ok(Self::LimitScaleConstraint(ob.extract()?)),
-            "LockedTrackConstraint" => Ok(Self::LockedTrackConstraint(ob.extract()?)),
-            "MaintainVolumeConstraint" => Ok(Self::MaintainVolumeConstraint(ob.extract()?)),
-            "ObjectSolverConstraint" => Ok(Self::ObjectSolverConstraint(ob.extract()?)),
-            "PivotConstraint" => Ok(Self::PivotConstraint(ob.extract()?)),
-            "ShrinkwrapConstraint" => Ok(Self::ShrinkwrapConstraint(ob.extract()?)),
-            "SplineIKConstraint" => Ok(Self::SplineIKConstraint(ob.extract()?)),
-            "StretchToConstraint" => Ok(Self::StretchToConstraint(ob.extract()?)),
-            "TrackToConstraint" => Ok(Self::TrackToConstraint(ob.extract()?)),
-            "TransformCacheConstraint" => Ok(Self::TransformCacheConstraint(ob.extract()?)),
-            "TransformConstraint" => Ok(Self::TransformConstraint(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid Constraint")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

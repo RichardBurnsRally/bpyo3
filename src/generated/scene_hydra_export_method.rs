@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneHydraExportMethod {
         match &*str {
             "HYDRA" => Ok(Self::Hydra),
             "USD" => Ok(Self::Usd),
-            _ => Err(PyValueError::new_err("invalid SceneHydraExportMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneHydraExportMethod: '{}'", &*str))),
         }
     }
 }

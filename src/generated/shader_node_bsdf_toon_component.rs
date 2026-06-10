@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfToonComponent {
         match &*str {
             "DIFFUSE" => Ok(Self::Diffuse),
             "GLOSSY" => Ok(Self::Glossy),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfToonComponent")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfToonComponent: '{}'", &*str))),
         }
     }
 }

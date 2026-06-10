@@ -208,6 +208,11 @@ impl Clone for CameraBackgroundImagePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CameraBackgroundImagePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CameraBackgroundImage<'py> {
+        CameraBackgroundImage(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CameraBackgroundImage<'py> {
     const PYTHON_TYPE: &'static str = "CameraBackgroundImage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -270,10 +275,16 @@ impl<'py> CameraBackgroundImage<'py> {
     }
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.image_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_clip_user(&self) -> PyResult<MovieClipUser<'py>> {
         let x = self.bound().getattr("clip_user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.clip_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_offset(&self) -> PyResult<[f32; 2]> {

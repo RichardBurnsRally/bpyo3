@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesOverflow {
             "OVERFLOW" => Ok(Self::Overflow),
             "SCALE_TO_FIT" => Ok(Self::ScaleToFit),
             "TRUNCATE" => Ok(Self::Truncate),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeStringToCurvesOverflow")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesOverflow: '{}'", &*str))),
         }
     }
 }

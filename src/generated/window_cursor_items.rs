@@ -105,7 +105,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WindowCursorItems {
             "MUTE" => Ok(Self::Mute),
             "ZOOM_IN" => Ok(Self::ZoomIn),
             "ZOOM_OUT" => Ok(Self::ZoomOut),
-            _ => Err(PyValueError::new_err("invalid WindowCursorItems")),
+            _ => Err(PyValueError::new_err(format!("invalid WindowCursorItems: '{}'", &*str))),
         }
     }
 }

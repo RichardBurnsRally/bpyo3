@@ -73,6 +73,11 @@ impl Clone for RetimingKeyPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RetimingKeyPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RetimingKey<'py> {
+        RetimingKey(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RetimingKey<'py> {
     const PYTHON_TYPE: &'static str = "RetimingKey";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

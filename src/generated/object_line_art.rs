@@ -22,6 +22,11 @@ impl Clone for ObjectLineArtPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ObjectLineArtPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ObjectLineArt<'py> {
+        ObjectLineArt(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ObjectLineArt<'py> {
     const PYTHON_TYPE: &'static str = "ObjectLineArt";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

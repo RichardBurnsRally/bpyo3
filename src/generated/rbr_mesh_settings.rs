@@ -22,6 +22,11 @@ impl Clone for RBRMeshSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRMeshSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRMeshSettings<'py> {
+        RBRMeshSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRMeshSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRMeshSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -109,6 +114,9 @@ impl<'py> RBRMeshSettings<'py> {
     }
     pub fn get_fence(&self) -> PyResult<RBRFenceSettings<'py>> {
         let x = self.bound().getattr("fence")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.fence: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_water_splash_weather(&self) -> PyResult<RBRMeshSettingsWaterSplashWeather> {

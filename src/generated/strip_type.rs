@@ -96,7 +96,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripType {
             "GAUSSIAN_BLUR" => Ok(Self::GaussianBlur),
             "TEXT" => Ok(Self::Text),
             "COLORMIX" => Ok(Self::Colormix),
-            _ => Err(PyValueError::new_err("invalid StripType")),
+            _ => Err(PyValueError::new_err(format!("invalid StripType: '{}'", &*str))),
         }
     }
 }

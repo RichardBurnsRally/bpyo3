@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FmodifierTypeItems {
             "NOISE" => Ok(Self::Noise),
             "LIMITS" => Ok(Self::Limits),
             "STEPPED" => Ok(Self::Stepped),
-            _ => Err(PyValueError::new_err("invalid FmodifierTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid FmodifierTypeItems: '{}'", &*str))),
         }
     }
 }

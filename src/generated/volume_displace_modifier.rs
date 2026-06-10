@@ -22,6 +22,11 @@ impl Clone for VolumeDisplaceModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl VolumeDisplaceModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> VolumeDisplaceModifier<'py> {
+        VolumeDisplaceModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for VolumeDisplaceModifier<'py> {
     const PYTHON_TYPE: &'static str = "VolumeDisplaceModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

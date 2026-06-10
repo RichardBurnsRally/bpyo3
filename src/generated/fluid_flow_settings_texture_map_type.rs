@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidFlowSettingsTextureMapType {
         match &*str {
             "AUTO" => Ok(Self::Auto),
             "UV" => Ok(Self::Uv),
-            _ => Err(PyValueError::new_err("invalid FluidFlowSettingsTextureMapType")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidFlowSettingsTextureMapType: '{}'", &*str))),
         }
     }
 }

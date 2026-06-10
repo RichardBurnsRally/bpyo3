@@ -22,6 +22,11 @@ impl Clone for PaletteColorsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PaletteColorsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PaletteColors<'py> {
+        PaletteColors(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PaletteColors<'py> {
     const PYTHON_TYPE: &'static str = "PaletteColors";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

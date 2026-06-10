@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfHairComponent {
         match &*str {
             "Reflection" => Ok(Self::Reflection),
             "Transmission" => Ok(Self::Transmission),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfHairComponent")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfHairComponent: '{}'", &*str))),
         }
     }
 }

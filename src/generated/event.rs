@@ -22,6 +22,11 @@ impl Clone for EventPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl EventPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Event<'py> {
+        Event(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Event<'py> {
     const PYTHON_TYPE: &'static str = "Event";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -143,10 +148,16 @@ impl<'py> Event<'py> {
     }
     pub fn get_ndof_motion(&self) -> PyResult<NDOFMotionEventData<'py>> {
         let x = self.bound().getattr("ndof_motion")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.ndof_motion: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_xr(&self) -> PyResult<XrEventData<'py>> {
         let x = self.bound().getattr("xr")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.xr: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_shift(&self) -> PyResult<bool> {

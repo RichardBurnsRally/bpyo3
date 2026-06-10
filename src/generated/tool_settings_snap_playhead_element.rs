@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsSnapPlayheadElement {
             "MARKER" => Ok(Self::Marker),
             "KEY" => Ok(Self::Key),
             "Strip" => Ok(Self::Strip),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsSnapPlayheadElement")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapPlayheadElement: '{}'", &*str))),
         }
     }
 }

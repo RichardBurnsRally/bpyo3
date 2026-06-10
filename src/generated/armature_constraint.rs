@@ -22,6 +22,11 @@ impl Clone for ArmatureConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ArmatureConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ArmatureConstraint<'py> {
+        ArmatureConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ArmatureConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ArmatureConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

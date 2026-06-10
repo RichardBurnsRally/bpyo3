@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LinestyleThicknessModifierTypeItems {
             "MATERIAL" => Ok(Self::Material),
             "NOISE" => Ok(Self::Noise),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err("invalid LinestyleThicknessModifierTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid LinestyleThicknessModifierTypeItems: '{}'", &*str))),
         }
     }
 }

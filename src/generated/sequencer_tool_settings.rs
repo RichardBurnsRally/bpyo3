@@ -22,6 +22,11 @@ impl Clone for SequencerToolSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SequencerToolSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SequencerToolSettings<'py> {
+        SequencerToolSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerToolSettings<'py> {
     const PYTHON_TYPE: &'static str = "SequencerToolSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -53,6 +53,11 @@ impl Clone for CollectionChildPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CollectionChildPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CollectionChild<'py> {
+        CollectionChild(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CollectionChild<'py> {
     const PYTHON_TYPE: &'static str = "CollectionChild";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -90,6 +95,9 @@ impl<'py> CollectionChild<'py> {
   }
     pub fn get_light_linking(&self) -> PyResult<CollectionLightLinking<'py>> {
         let x = self.bound().getattr("light_linking")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.light_linking: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -22,6 +22,11 @@ impl Clone for VertexWeightProximityModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl VertexWeightProximityModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> VertexWeightProximityModifier<'py> {
+        VertexWeightProximityModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for VertexWeightProximityModifier<'py> {
     const PYTHON_TYPE: &'static str = "VertexWeightProximityModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -123,6 +128,9 @@ impl<'py> VertexWeightProximityModifier<'py> {
     }
     pub fn get_map_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("map_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.map_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_mask_constant(&self) -> PyResult<f32> {

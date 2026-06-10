@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshCacheModifierInterpolation {
         match &*str {
             "NONE" => Ok(Self::None),
             "LINEAR" => Ok(Self::Linear),
-            _ => Err(PyValueError::new_err("invalid MeshCacheModifierInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierInterpolation: '{}'", &*str))),
         }
     }
 }

@@ -73,6 +73,11 @@ impl Clone for ConstraintTargetBonePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ConstraintTargetBonePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ConstraintTargetBone<'py> {
+        ConstraintTargetBone(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ConstraintTargetBone<'py> {
     const PYTHON_TYPE: &'static str = "ConstraintTargetBone";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

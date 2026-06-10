@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TrackToConstraintUpAxis {
             "UP_X" => Ok(Self::UpX),
             "UP_Y" => Ok(Self::UpY),
             "UP_Z" => Ok(Self::UpZ),
-            _ => Err(PyValueError::new_err("invalid TrackToConstraintUpAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid TrackToConstraintUpAxis: '{}'", &*str))),
         }
     }
 }

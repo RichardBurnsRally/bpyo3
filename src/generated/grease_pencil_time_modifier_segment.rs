@@ -101,6 +101,11 @@ impl Clone for GreasePencilTimeModifierSegmentPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilTimeModifierSegmentPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilTimeModifierSegment<'py> {
+        GreasePencilTimeModifierSegment(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilTimeModifierSegment<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilTimeModifierSegment";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

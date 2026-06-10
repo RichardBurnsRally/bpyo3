@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingDopesheetSortMethod {
             "AVERAGE_ERROR" => Ok(Self::AverageError),
             "START" => Ok(Self::Start),
             "END" => Ok(Self::End),
-            _ => Err(PyValueError::new_err("invalid MovieTrackingDopesheetSortMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingDopesheetSortMethod: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for LineStyleGeometryModifier_BackboneStretcherPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleGeometryModifier_BackboneStretcherPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_BackboneStretcher<'py> {
+        LineStyleGeometryModifier_BackboneStretcher(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_BackboneStretcher<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_BackboneStretcher";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingTrackMotionModel {
             "LocScale" => Ok(Self::Locscale),
             "LocRot" => Ok(Self::Locrot),
             "Loc" => Ok(Self::Loc),
-            _ => Err(PyValueError::new_err("invalid MovieTrackingTrackMotionModel")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingTrackMotionModel: '{}'", &*str))),
         }
     }
 }

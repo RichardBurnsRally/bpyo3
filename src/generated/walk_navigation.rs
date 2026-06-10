@@ -22,6 +22,11 @@ impl Clone for WalkNavigationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WalkNavigationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> WalkNavigation<'py> {
+        WalkNavigation(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for WalkNavigation<'py> {
     const PYTHON_TYPE: &'static str = "WalkNavigation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

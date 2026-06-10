@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsLineThicknessMode {
         match &*str {
             "ABSOLUTE" => Ok(Self::Absolute),
             "RELATIVE" => Ok(Self::Relative),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsLineThicknessMode")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsLineThicknessMode: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for FunctionNodeQuaternionToRotationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeQuaternionToRotationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeQuaternionToRotation<'py> {
+        FunctionNodeQuaternionToRotation(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeQuaternionToRotation<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeQuaternionToRotation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

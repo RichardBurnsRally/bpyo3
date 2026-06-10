@@ -22,6 +22,11 @@ impl Clone for RigidBodyWorldPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RigidBodyWorldPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RigidBodyWorld<'py> {
+        RigidBodyWorld(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RigidBodyWorld<'py> {
     const PYTHON_TYPE: &'static str = "RigidBodyWorld";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -108,10 +113,16 @@ impl<'py> RigidBodyWorld<'py> {
     }
     pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.point_cache: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
         let x = self.bound().getattr("effector_weights")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.effector_weights: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn convex_sweep_test(

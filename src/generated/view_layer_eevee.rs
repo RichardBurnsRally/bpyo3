@@ -22,6 +22,11 @@ impl Clone for ViewLayerEEVEEPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ViewLayerEEVEEPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ViewLayerEEVEE<'py> {
+        ViewLayerEEVEE(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ViewLayerEEVEE<'py> {
     const PYTHON_TYPE: &'static str = "ViewLayerEEVEE";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

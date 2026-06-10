@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetContextProperty {
         match &*str {
             "ACTIVE_SCENE" => Ok(Self::ActiveScene),
             "ACTIVE_VIEW_LAYER" => Ok(Self::ActiveViewLayer),
-            _ => Err(PyValueError::new_err("invalid DriverTargetContextProperty")),
+            _ => Err(PyValueError::new_err(format!("invalid DriverTargetContextProperty: '{}'", &*str))),
         }
     }
 }

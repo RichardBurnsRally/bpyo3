@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveBevelMode {
             "ROUND" => Ok(Self::Round),
             "OBJECT" => Ok(Self::Object),
             "PROFILE" => Ok(Self::Profile),
-            _ => Err(PyValueError::new_err("invalid CurveBevelMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveBevelMode: '{}'", &*str))),
         }
     }
 }

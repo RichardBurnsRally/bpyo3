@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewMiniAxisType {
             "NONE" => Ok(Self::None),
             "MINIMAL" => Ok(Self::Minimal),
             "GIZMO" => Ok(Self::Gizmo),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewMiniAxisType")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewMiniAxisType: '{}'", &*str))),
         }
     }
 }

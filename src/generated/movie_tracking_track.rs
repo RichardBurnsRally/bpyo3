@@ -393,6 +393,11 @@ impl Clone for MovieTrackingTrackPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MovieTrackingTrackPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingTrack<'py> {
+        MovieTrackingTrack(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingTrack<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingTrack";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

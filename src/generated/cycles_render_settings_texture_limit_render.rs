@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsTextureLimitRender {
             "2048" => Ok(Self::N2048),
             "4096" => Ok(Self::N4096),
             "8192" => Ok(Self::N8192),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsTextureLimitRender")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsTextureLimitRender: '{}'", &*str))),
         }
     }
 }

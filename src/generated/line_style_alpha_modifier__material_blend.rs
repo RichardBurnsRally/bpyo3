@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_MaterialBlend {
             "DIFFERENCE" => Ok(Self::Difference),
             "MINIMUM" => Ok(Self::Minimum),
             "MAXIMUM" => Ok(Self::Maximum),
-            _ => Err(PyValueError::new_err("invalid LineStyleAlphaModifier_MaterialBlend")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_MaterialBlend: '{}'", &*str))),
         }
     }
 }

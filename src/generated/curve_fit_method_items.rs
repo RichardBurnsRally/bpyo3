@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveFitMethodItems {
         match &*str {
             "REFIT" => Ok(Self::Refit),
             "SPLIT" => Ok(Self::Split),
-            _ => Err(PyValueError::new_err("invalid CurveFitMethodItems")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveFitMethodItems: '{}'", &*str))),
         }
     }
 }

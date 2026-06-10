@@ -22,6 +22,11 @@ impl Clone for AddonsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AddonsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Addons<'py> {
+        Addons(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Addons<'py> {
     const PYTHON_TYPE: &'static str = "Addons";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

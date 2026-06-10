@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CopyTransformsConstraintMixMode {
             "AFTER_FULL" => Ok(Self::AfterFull),
             "AFTER" => Ok(Self::After),
             "AFTER_SPLIT" => Ok(Self::AfterSplit),
-            _ => Err(PyValueError::new_err("invalid CopyTransformsConstraintMixMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CopyTransformsConstraintMixMode: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingCameraDistortionModel {
             "DIVISION" => Ok(Self::Division),
             "NUKE" => Ok(Self::Nuke),
             "BROWN" => Ok(Self::Brown),
-            _ => Err(PyValueError::new_err("invalid MovieTrackingCameraDistortionModel")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingCameraDistortionModel: '{}'", &*str))),
         }
     }
 }

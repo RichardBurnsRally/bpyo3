@@ -22,6 +22,11 @@ impl Clone for CompositorNodeMovieDistortionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeMovieDistortionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeMovieDistortion<'py> {
+        CompositorNodeMovieDistortion(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeMovieDistortion<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeMovieDistortion";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for SceneDisplayPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SceneDisplayPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SceneDisplay<'py> {
+        SceneDisplay(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SceneDisplay<'py> {
     const PYTHON_TYPE: &'static str = "SceneDisplay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -115,6 +120,9 @@ impl<'py> SceneDisplay<'py> {
     }
     pub fn get_shading(&self) -> PyResult<View3DShading<'py>> {
         let x = self.bound().getattr("shading")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.shading: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -150,6 +150,11 @@ impl Clone for TextPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Text<'py> {
+        Text(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Text<'py> {
     const PYTHON_TYPE: &'static str = "Text";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -225,6 +230,9 @@ impl<'py> Text<'py> {
     }
     pub fn get_current_line(&self) -> PyResult<TextLine<'py>> {
         let x = self.bound().getattr("current_line")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.current_line: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_current_character(&self) -> PyResult<i64> {
@@ -243,6 +251,9 @@ impl<'py> Text<'py> {
     }
     pub fn get_select_end_line(&self) -> PyResult<TextLine<'py>> {
         let x = self.bound().getattr("select_end_line")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.select_end_line: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_select_end_line_index(&self) -> PyResult<i64> {

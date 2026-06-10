@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsType {
         match &*str {
             "EMITTER" => Ok(Self::Emitter),
             "HAIR" => Ok(Self::Hair),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsType")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsType: '{}'", &*str))),
         }
     }
 }

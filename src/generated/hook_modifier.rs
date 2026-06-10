@@ -22,6 +22,11 @@ impl Clone for HookModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl HookModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> HookModifier<'py> {
+        HookModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for HookModifier<'py> {
     const PYTHON_TYPE: &'static str = "HookModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -81,6 +86,9 @@ impl<'py> HookModifier<'py> {
     }
     pub fn get_falloff_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("falloff_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.falloff_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_center(&self) -> PyResult<[f32; 3]> {

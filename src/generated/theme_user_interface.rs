@@ -22,6 +22,11 @@ impl Clone for ThemeUserInterfacePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeUserInterfacePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeUserInterface<'py> {
+        ThemeUserInterface(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeUserInterface<'py> {
     const PYTHON_TYPE: &'static str = "ThemeUserInterface";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,90 +64,156 @@ impl<'py> ThemeUserInterface<'py> {
   }
     pub fn get_wcol_regular(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_regular")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_regular: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_tool(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_tool")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_tool: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_toolbar_item(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_toolbar_item")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_toolbar_item: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_radio(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_radio")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_radio: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_text(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_text")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_text: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_option(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_option")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_option: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_toggle(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_toggle")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_toggle: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_num(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_num")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_num: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_numslider(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_numslider")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_numslider: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_box(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_box")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_box: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_curve(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_menu(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_menu")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_menu: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_pulldown(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_pulldown")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_pulldown: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_menu_back(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_menu_back")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_menu_back: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_pie_menu(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_pie_menu")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_pie_menu: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_tooltip(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_tooltip")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_tooltip: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_menu_item(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_menu_item")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_menu_item: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_scroll(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_scroll")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_scroll: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_progress(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_progress")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_progress: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_list_item(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_list_item")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_list_item: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_state(&self) -> PyResult<ThemeWidgetStateColors<'py>> {
         let x = self.bound().getattr("wcol_state")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_state: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wcol_tab(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_tab")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wcol_tab: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_menu_shadow_fac(&self) -> PyResult<f32> {

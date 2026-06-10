@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceNodeEditorInsertOffsetDirection {
         match &*str {
             "RIGHT" => Ok(Self::Right),
             "LEFT" => Ok(Self::Left),
-            _ => Err(PyValueError::new_err("invalid SpaceNodeEditorInsertOffsetDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceNodeEditorInsertOffsetDirection: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ShaderNodeBumpPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeBumpPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBump<'py> {
+        ShaderNodeBump(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeBump<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeBump";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

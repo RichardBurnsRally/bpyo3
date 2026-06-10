@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CorrectiveSmoothModifierSmoothType {
         match &*str {
             "SIMPLE" => Ok(Self::Simple),
             "LENGTH_WEIGHTED" => Ok(Self::LengthWeighted),
-            _ => Err(PyValueError::new_err("invalid CorrectiveSmoothModifierSmoothType")),
+            _ => Err(PyValueError::new_err(format!("invalid CorrectiveSmoothModifierSmoothType: '{}'", &*str))),
         }
     }
 }

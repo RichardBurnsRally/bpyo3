@@ -78,7 +78,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeColorTag {
             "PATTERN" => Ok(Self::Pattern),
             "INTERFACE" => Ok(Self::Interface),
             "GROUP" => Ok(Self::Group),
-            _ => Err(PyValueError::new_err("invalid NodeColorTag")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeColorTag: '{}'", &*str))),
         }
     }
 }

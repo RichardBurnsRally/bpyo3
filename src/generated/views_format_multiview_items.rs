@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ViewsFormatMultiviewItems {
             "INDIVIDUAL" => Ok(Self::Individual),
             "STEREO_3D" => Ok(Self::Stereo3D),
             "MULTIVIEW" => Ok(Self::Multiview),
-            _ => Err(PyValueError::new_err("invalid ViewsFormatMultiviewItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ViewsFormatMultiviewItems: '{}'", &*str))),
         }
     }
 }

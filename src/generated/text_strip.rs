@@ -22,6 +22,11 @@ impl Clone for TextStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextStrip<'py> {
+        TextStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextStrip<'py> {
     const PYTHON_TYPE: &'static str = "TextStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

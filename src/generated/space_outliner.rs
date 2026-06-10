@@ -22,6 +22,11 @@ impl Clone for SpaceOutlinerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceOutlinerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceOutliner<'py> {
+        SpaceOutliner(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceOutliner<'py> {
     const PYTHON_TYPE: &'static str = "SpaceOutliner";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

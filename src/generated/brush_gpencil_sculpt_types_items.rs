@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSculptTypesItems {
             "TWIST" => Ok(Self::Twist),
             "PINCH" => Ok(Self::Pinch),
             "CLONE" => Ok(Self::Clone),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilSculptTypesItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSculptTypesItems: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerCobbleType {
         match &*str {
             "COBBLE" => Ok(Self::Cobble),
             "SETT" => Ok(Self::Sett),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerCobbleType")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerCobbleType: '{}'", &*str))),
         }
     }
 }

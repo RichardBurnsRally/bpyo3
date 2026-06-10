@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsSnapUvElement {
             "INCREMENT" => Ok(Self::Increment),
             "GRID" => Ok(Self::Grid),
             "VERTEX" => Ok(Self::Vertex),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsSnapUvElement")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapUvElement: '{}'", &*str))),
         }
     }
 }

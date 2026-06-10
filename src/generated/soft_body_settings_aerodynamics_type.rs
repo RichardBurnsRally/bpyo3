@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SoftBodySettingsAerodynamicsType {
         match &*str {
             "SIMPLE" => Ok(Self::Simple),
             "LIFT_FORCE" => Ok(Self::LiftForce),
-            _ => Err(PyValueError::new_err("invalid SoftBodySettingsAerodynamicsType")),
+            _ => Err(PyValueError::new_err(format!("invalid SoftBodySettingsAerodynamicsType: '{}'", &*str))),
         }
     }
 }

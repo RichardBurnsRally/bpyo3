@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsKink {
             "WAVE" => Ok(Self::Wave),
             "BRAID" => Ok(Self::Braid),
             "SPIRAL" => Ok(Self::Spiral),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsKink")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsKink: '{}'", &*str))),
         }
     }
 }

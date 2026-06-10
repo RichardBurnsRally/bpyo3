@@ -22,6 +22,11 @@ impl Clone for CacheFileLayersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CacheFileLayersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CacheFileLayers<'py> {
+        CacheFileLayers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CacheFileLayers<'py> {
     const PYTHON_TYPE: &'static str = "CacheFileLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

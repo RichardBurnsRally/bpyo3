@@ -115,6 +115,11 @@ impl Clone for ShaderFxPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderFxPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderFx<'py> {
+        ShaderFx(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderFx<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFx";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -205,38 +210,43 @@ pub enum SomeShaderFx<'py> {
     ShaderFxWave(ShaderFxWave<'py>),
 }
 impl<'py> IsShaderFx<'py> for SomeShaderFx<'py> {}
+impl<'py> SomeShaderFx<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("ShaderFxBlur", |b| Self::ShaderFxBlur(ShaderFxBlur::unchecked_from_bound(b))),
+            ("ShaderFxColorize", |b| Self::ShaderFxColorize(ShaderFxColorize::unchecked_from_bound(b))),
+            ("ShaderFxFlip", |b| Self::ShaderFxFlip(ShaderFxFlip::unchecked_from_bound(b))),
+            ("ShaderFxGlow", |b| Self::ShaderFxGlow(ShaderFxGlow::unchecked_from_bound(b))),
+            ("ShaderFxPixel", |b| Self::ShaderFxPixel(ShaderFxPixel::unchecked_from_bound(b))),
+            ("ShaderFxRim", |b| Self::ShaderFxRim(ShaderFxRim::unchecked_from_bound(b))),
+            ("ShaderFxShadow", |b| Self::ShaderFxShadow(ShaderFxShadow::unchecked_from_bound(b))),
+            ("ShaderFxSwirl", |b| Self::ShaderFxSwirl(ShaderFxSwirl::unchecked_from_bound(b))),
+            ("ShaderFxWave", |b| Self::ShaderFxWave(ShaderFxWave::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeShaderFx: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeShaderFx<'py> {
     const PYTHON_TYPE: &'static str = "ShaderFx";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == ShaderFxBlur::PYTHON_TYPE {
-            return Self::ShaderFxBlur(ShaderFxBlur::unchecked_from_bound(raw));
-        }
-        if typ == ShaderFxColorize::PYTHON_TYPE {
-            return Self::ShaderFxColorize(ShaderFxColorize::unchecked_from_bound(raw));
-        }
-        if typ == ShaderFxFlip::PYTHON_TYPE {
-            return Self::ShaderFxFlip(ShaderFxFlip::unchecked_from_bound(raw));
-        }
-        if typ == ShaderFxGlow::PYTHON_TYPE {
-            return Self::ShaderFxGlow(ShaderFxGlow::unchecked_from_bound(raw));
-        }
-        if typ == ShaderFxPixel::PYTHON_TYPE {
-            return Self::ShaderFxPixel(ShaderFxPixel::unchecked_from_bound(raw));
-        }
-        if typ == ShaderFxRim::PYTHON_TYPE {
-            return Self::ShaderFxRim(ShaderFxRim::unchecked_from_bound(raw));
-        }
-        if typ == ShaderFxShadow::PYTHON_TYPE {
-            return Self::ShaderFxShadow(ShaderFxShadow::unchecked_from_bound(raw));
-        }
-        if typ == ShaderFxSwirl::PYTHON_TYPE {
-            return Self::ShaderFxSwirl(ShaderFxSwirl::unchecked_from_bound(raw));
-        }
-        if typ == ShaderFxWave::PYTHON_TYPE {
-            return Self::ShaderFxWave(ShaderFxWave::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -273,18 +283,6 @@ impl<'py> IntoPyObject<'py> for SomeShaderFx<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeShaderFx<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "ShaderFxBlur" => Ok(Self::ShaderFxBlur(ob.extract()?)),
-            "ShaderFxColorize" => Ok(Self::ShaderFxColorize(ob.extract()?)),
-            "ShaderFxFlip" => Ok(Self::ShaderFxFlip(ob.extract()?)),
-            "ShaderFxGlow" => Ok(Self::ShaderFxGlow(ob.extract()?)),
-            "ShaderFxPixel" => Ok(Self::ShaderFxPixel(ob.extract()?)),
-            "ShaderFxRim" => Ok(Self::ShaderFxRim(ob.extract()?)),
-            "ShaderFxShadow" => Ok(Self::ShaderFxShadow(ob.extract()?)),
-            "ShaderFxSwirl" => Ok(Self::ShaderFxSwirl(ob.extract()?)),
-            "ShaderFxWave" => Ok(Self::ShaderFxWave(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid ShaderFx")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

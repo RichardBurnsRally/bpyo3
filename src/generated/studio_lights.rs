@@ -22,6 +22,11 @@ impl Clone for StudioLightsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StudioLightsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> StudioLights<'py> {
+        StudioLights(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for StudioLights<'py> {
     const PYTHON_TYPE: &'static str = "StudioLights";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

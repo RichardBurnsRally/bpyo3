@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for KeymapPropvalueItems {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "NONE" => Ok(Self::None),
-            _ => Err(PyValueError::new_err("invalid KeymapPropvalueItems")),
+            _ => Err(PyValueError::new_err(format!("invalid KeymapPropvalueItems: '{}'", &*str))),
         }
     }
 }

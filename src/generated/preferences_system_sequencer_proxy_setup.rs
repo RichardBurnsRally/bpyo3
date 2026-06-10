@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemSequencerProxySetup {
         match &*str {
             "MANUAL" => Ok(Self::Manual),
             "AUTOMATIC" => Ok(Self::Automatic),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemSequencerProxySetup")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemSequencerProxySetup: '{}'", &*str))),
         }
     }
 }

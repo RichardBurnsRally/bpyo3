@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_TangentMappin
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err("invalid LineStyleThicknessModifier_TangentMapping")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_TangentMapping: '{}'", &*str))),
         }
     }
 }

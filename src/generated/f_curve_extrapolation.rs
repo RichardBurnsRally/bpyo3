@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FCurveExtrapolation {
         match &*str {
             "CONSTANT" => Ok(Self::Constant),
             "LINEAR" => Ok(Self::Linear),
-            _ => Err(PyValueError::new_err("invalid FCurveExtrapolation")),
+            _ => Err(PyValueError::new_err(format!("invalid FCurveExtrapolation: '{}'", &*str))),
         }
     }
 }

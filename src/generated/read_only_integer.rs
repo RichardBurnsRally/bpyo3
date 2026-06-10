@@ -63,6 +63,11 @@ impl Clone for ReadOnlyIntegerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ReadOnlyIntegerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ReadOnlyInteger<'py> {
+        ReadOnlyInteger(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ReadOnlyInteger<'py> {
     const PYTHON_TYPE: &'static str = "ReadOnlyInteger";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

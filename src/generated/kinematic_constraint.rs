@@ -22,6 +22,11 @@ impl Clone for KinematicConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KinematicConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> KinematicConstraint<'py> {
+        KinematicConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for KinematicConstraint<'py> {
     const PYTHON_TYPE: &'static str = "KinematicConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

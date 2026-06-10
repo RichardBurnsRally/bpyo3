@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesFilePathsFilePreviewType {
             "AUTO" => Ok(Self::Auto),
             "SCREENSHOT" => Ok(Self::Screenshot),
             "CAMERA" => Ok(Self::Camera),
-            _ => Err(PyValueError::new_err("invalid PreferencesFilePathsFilePreviewType")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesFilePathsFilePreviewType: '{}'", &*str))),
         }
     }
 }

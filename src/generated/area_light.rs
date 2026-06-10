@@ -22,6 +22,11 @@ impl Clone for AreaLightPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AreaLightPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AreaLight<'py> {
+        AreaLight(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AreaLight<'py> {
     const PYTHON_TYPE: &'static str = "AreaLight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

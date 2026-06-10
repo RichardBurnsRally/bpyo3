@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RigidbodyConstraintTypeItems {
             "GENERIC" => Ok(Self::Generic),
             "GENERIC_SPRING" => Ok(Self::GenericSpring),
             "MOTOR" => Ok(Self::Motor),
-            _ => Err(PyValueError::new_err("invalid RigidbodyConstraintTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid RigidbodyConstraintTypeItems: '{}'", &*str))),
         }
     }
 }

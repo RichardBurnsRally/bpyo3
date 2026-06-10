@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for EventValueItems {
             "DOUBLE_CLICK" => Ok(Self::DoubleClick),
             "CLICK_DRAG" => Ok(Self::ClickDrag),
             "NOTHING" => Ok(Self::Nothing),
-            _ => Err(PyValueError::new_err("invalid EventValueItems")),
+            _ => Err(PyValueError::new_err(format!("invalid EventValueItems: '{}'", &*str))),
         }
     }
 }

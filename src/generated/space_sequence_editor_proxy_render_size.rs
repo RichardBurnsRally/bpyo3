@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceSequenceEditorProxyRenderSize {
             "PROXY_50" => Ok(Self::Proxy50),
             "PROXY_75" => Ok(Self::Proxy75),
             "PROXY_100" => Ok(Self::Proxy100),
-            _ => Err(PyValueError::new_err("invalid SpaceSequenceEditorProxyRenderSize")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceSequenceEditorProxyRenderSize: '{}'", &*str))),
         }
     }
 }

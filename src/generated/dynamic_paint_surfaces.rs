@@ -22,6 +22,11 @@ impl Clone for DynamicPaintSurfacesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DynamicPaintSurfacesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DynamicPaintSurfaces<'py> {
+        DynamicPaintSurfaces(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DynamicPaintSurfaces<'py> {
     const PYTHON_TYPE: &'static str = "DynamicPaintSurfaces";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -66,6 +71,9 @@ impl<'py> DynamicPaintSurfaces<'py> {
     }
     pub fn get_active(&self) -> PyResult<DynamicPaintSurface<'py>> {
         let x = self.bound().getattr("active")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

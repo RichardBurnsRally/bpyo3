@@ -22,6 +22,11 @@ impl Clone for ParticleSystemModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ParticleSystemModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleSystemModifier<'py> {
+        ParticleSystemModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleSystemModifier<'py> {
     const PYTHON_TYPE: &'static str = "ParticleSystemModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,6 +65,9 @@ impl<'py> ParticleSystemModifier<'py> {
   }
     pub fn get_particle_system(&self) -> PyResult<ParticleSystem<'py>> {
         let x = self.bound().getattr("particle_system")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.particle_system: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

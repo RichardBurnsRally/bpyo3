@@ -22,6 +22,11 @@ impl Clone for ShaderNodeParticleInfoPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeParticleInfoPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeParticleInfo<'py> {
+        ShaderNodeParticleInfo(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeParticleInfo<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeParticleInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

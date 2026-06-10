@@ -122,6 +122,11 @@ impl Clone for LayerCollectionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LayerCollectionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LayerCollection<'py> {
+        LayerCollection(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LayerCollection<'py> {
     const PYTHON_TYPE: &'static str = "LayerCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -159,6 +164,9 @@ impl<'py> LayerCollection<'py> {
   }
     pub fn get_collection(&self) -> PyResult<Collection<'py>> {
         let x = self.bound().getattr("collection")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_name(&self) -> PyResult<String> {

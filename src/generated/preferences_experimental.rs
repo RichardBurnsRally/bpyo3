@@ -22,6 +22,11 @@ impl Clone for PreferencesExperimentalPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PreferencesExperimentalPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PreferencesExperimental<'py> {
+        PreferencesExperimental(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PreferencesExperimental<'py> {
     const PYTHON_TYPE: &'static str = "PreferencesExperimental";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceSequencerViewTypeItems {
             "SEQUENCER" => Ok(Self::Sequencer),
             "PREVIEW" => Ok(Self::Preview),
             "SEQUENCER_PREVIEW" => Ok(Self::SequencerPreview),
-            _ => Err(PyValueError::new_err("invalid SpaceSequencerViewTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceSequencerViewTypeItems: '{}'", &*str))),
         }
     }
 }

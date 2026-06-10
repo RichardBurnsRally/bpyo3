@@ -22,6 +22,11 @@ impl Clone for StripElementsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StripElementsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> StripElements<'py> {
+        StripElements(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for StripElements<'py> {
     const PYTHON_TYPE: &'static str = "StripElements";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

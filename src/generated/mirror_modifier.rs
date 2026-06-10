@@ -22,6 +22,11 @@ impl Clone for MirrorModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MirrorModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MirrorModifier<'py> {
+        MirrorModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MirrorModifier<'py> {
     const PYTHON_TYPE: &'static str = "MirrorModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

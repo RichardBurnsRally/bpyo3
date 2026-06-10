@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SolidifyModifierNonmanifoldBoundaryMode 
             "NONE" => Ok(Self::None),
             "ROUND" => Ok(Self::Round),
             "FLAT" => Ok(Self::Flat),
-            _ => Err(PyValueError::new_err("invalid SolidifyModifierNonmanifoldBoundaryMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SolidifyModifierNonmanifoldBoundaryMode: '{}'", &*str))),
         }
     }
 }

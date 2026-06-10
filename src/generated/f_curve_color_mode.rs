@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FCurveColorMode {
             "AUTO_RGB" => Ok(Self::AutoRgb),
             "AUTO_YRGB" => Ok(Self::AutoYrgb),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid FCurveColorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid FCurveColorMode: '{}'", &*str))),
         }
     }
 }

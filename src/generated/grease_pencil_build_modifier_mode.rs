@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilBuildModifierMode {
             "SEQUENTIAL" => Ok(Self::Sequential),
             "CONCURRENT" => Ok(Self::Concurrent),
             "ADDITIVE" => Ok(Self::Additive),
-            _ => Err(PyValueError::new_err("invalid GreasePencilBuildModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilBuildModifierMode: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurvePaintSettingsDepthMode {
         match &*str {
             "CURSOR" => Ok(Self::Cursor),
             "SURFACE" => Ok(Self::Surface),
-            _ => Err(PyValueError::new_err("invalid CurvePaintSettingsDepthMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CurvePaintSettingsDepthMode: '{}'", &*str))),
         }
     }
 }

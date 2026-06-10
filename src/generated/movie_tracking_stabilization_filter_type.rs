@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingStabilizationFilterType {
             "NEAREST" => Ok(Self::Nearest),
             "BILINEAR" => Ok(Self::Bilinear),
             "BICUBIC" => Ok(Self::Bicubic),
-            _ => Err(PyValueError::new_err("invalid MovieTrackingStabilizationFilterType")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingStabilizationFilterType: '{}'", &*str))),
         }
     }
 }

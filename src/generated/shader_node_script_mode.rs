@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeScriptMode {
         match &*str {
             "INTERNAL" => Ok(Self::Internal),
             "EXTERNAL" => Ok(Self::External),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeScriptMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeScriptMode: '{}'", &*str))),
         }
     }
 }

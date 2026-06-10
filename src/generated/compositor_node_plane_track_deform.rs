@@ -22,6 +22,11 @@ impl Clone for CompositorNodePlaneTrackDeformPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodePlaneTrackDeformPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodePlaneTrackDeform<'py> {
+        CompositorNodePlaneTrackDeform(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodePlaneTrackDeform<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodePlaneTrackDeform";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

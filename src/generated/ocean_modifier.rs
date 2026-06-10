@@ -22,6 +22,11 @@ impl Clone for OceanModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl OceanModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> OceanModifier<'py> {
+        OceanModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for OceanModifier<'py> {
     const PYTHON_TYPE: &'static str = "OceanModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

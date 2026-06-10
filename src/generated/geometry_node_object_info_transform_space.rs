@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeObjectInfoTransformSpace {
         match &*str {
             "ORIGINAL" => Ok(Self::Original),
             "RELATIVE" => Ok(Self::Relative),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeObjectInfoTransformSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeObjectInfoTransformSpace: '{}'", &*str))),
         }
     }
 }

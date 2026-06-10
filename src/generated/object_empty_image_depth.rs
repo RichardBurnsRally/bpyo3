@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectEmptyImageDepth {
             "DEFAULT" => Ok(Self::Default),
             "FRONT" => Ok(Self::Front),
             "BACK" => Ok(Self::Back),
-            _ => Err(PyValueError::new_err("invalid ObjectEmptyImageDepth")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectEmptyImageDepth: '{}'", &*str))),
         }
     }
 }

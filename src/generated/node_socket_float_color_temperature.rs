@@ -22,6 +22,11 @@ impl Clone for NodeSocketFloatColorTemperaturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketFloatColorTemperaturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketFloatColorTemperature<'py> {
+        NodeSocketFloatColorTemperature(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketFloatColorTemperature<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatColorTemperature";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

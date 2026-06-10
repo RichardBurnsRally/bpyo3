@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RegionActivePanelCategory {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "UNSUPPORTED" => Ok(Self::Unsupported),
-            _ => Err(PyValueError::new_err("invalid RegionActivePanelCategory")),
+            _ => Err(PyValueError::new_err(format!("invalid RegionActivePanelCategory: '{}'", &*str))),
         }
     }
 }

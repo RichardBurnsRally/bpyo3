@@ -22,6 +22,11 @@ impl Clone for EvaluateClosureNodeViewerPathElemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl EvaluateClosureNodeViewerPathElemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> EvaluateClosureNodeViewerPathElem<'py> {
+        EvaluateClosureNodeViewerPathElem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for EvaluateClosureNodeViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "EvaluateClosureNodeViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -74,6 +79,9 @@ impl<'py> EvaluateClosureNodeViewerPathElem<'py> {
     }
     pub fn get_source_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("source_node_tree")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.source_node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

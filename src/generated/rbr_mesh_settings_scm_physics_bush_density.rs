@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsScmPhysicsBushDensity {
             "STRAGGLY" => Ok(Self::Straggly),
             "DENSE" => Ok(Self::Dense),
             "VERY_DENSE" => Ok(Self::VeryDense),
-            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsScmPhysicsBushDensity")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsScmPhysicsBushDensity: '{}'", &*str))),
         }
     }
 }

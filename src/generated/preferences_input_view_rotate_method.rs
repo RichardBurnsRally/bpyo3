@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesInputViewRotateMethod {
         match &*str {
             "TURNTABLE" => Ok(Self::Turntable),
             "TRACKBALL" => Ok(Self::Trackball),
-            _ => Err(PyValueError::new_err("invalid PreferencesInputViewRotateMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputViewRotateMethod: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsGuidingDirectionalSa
             "MIS" => Ok(Self::Mis),
             "RIS" => Ok(Self::Ris),
             "ROUGHNESS" => Ok(Self::Roughness),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsGuidingDirectionalSamplingType")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsGuidingDirectionalSamplingType: '{}'", &*str))),
         }
     }
 }

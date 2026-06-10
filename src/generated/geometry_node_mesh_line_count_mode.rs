@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMeshLineCountMode {
         match &*str {
             "TOTAL" => Ok(Self::Total),
             "RESOLUTION" => Ok(Self::Resolution),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeMeshLineCountMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshLineCountMode: '{}'", &*str))),
         }
     }
 }

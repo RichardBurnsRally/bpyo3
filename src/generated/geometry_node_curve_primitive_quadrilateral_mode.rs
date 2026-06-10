@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurvePrimitiveQuadrilateralM
             "TRAPEZOID" => Ok(Self::Trapezoid),
             "KITE" => Ok(Self::Kite),
             "POINTS" => Ok(Self::Points),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeCurvePrimitiveQuadrilateralMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurvePrimitiveQuadrilateralMode: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ScriptDirectoryCollectionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ScriptDirectoryCollectionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ScriptDirectoryCollection<'py> {
+        ScriptDirectoryCollection(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ScriptDirectoryCollection<'py> {
     const PYTHON_TYPE: &'static str = "ScriptDirectoryCollection";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

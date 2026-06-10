@@ -22,6 +22,11 @@ impl Clone for PreferencesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PreferencesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Preferences<'py> {
+        Preferences(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Preferences<'py> {
     const PYTHON_TYPE: &'static str = "Preferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -96,38 +101,65 @@ impl<'py> Preferences<'py> {
     }
     pub fn get_view(&self) -> PyResult<PreferencesView<'py>> {
         let x = self.bound().getattr("view")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_edit(&self) -> PyResult<PreferencesEdit<'py>> {
         let x = self.bound().getattr("edit")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.edit: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_inputs(&self) -> PyResult<PreferencesInput<'py>> {
         let x = self.bound().getattr("inputs")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.inputs: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_keymap(&self) -> PyResult<PreferencesKeymap<'py>> {
         let x = self.bound().getattr("keymap")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.keymap: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_filepaths(&self) -> PyResult<PreferencesFilePaths<'py>> {
         let x = self.bound().getattr("filepaths")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.filepaths: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_extensions(&self) -> PyResult<PreferencesExtensions<'py>> {
         let x = self.bound().getattr("extensions")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.extensions: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_system(&self) -> PyResult<PreferencesSystem<'py>> {
         let x = self.bound().getattr("system")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.system: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_apps(&self) -> PyResult<PreferencesApps<'py>> {
         let x = self.bound().getattr("apps")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.apps: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_experimental(&self) -> PyResult<PreferencesExperimental<'py>> {
         let x = self.bound().getattr("experimental")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.experimental: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_version(&self) -> PyResult<[i64; 3]> {

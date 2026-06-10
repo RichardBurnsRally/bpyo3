@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushUseLockedSize {
         match &*str {
             "VIEW" => Ok(Self::View),
             "SCENE" => Ok(Self::Scene),
-            _ => Err(PyValueError::new_err("invalid BrushUseLockedSize")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushUseLockedSize: '{}'", &*str))),
         }
     }
 }

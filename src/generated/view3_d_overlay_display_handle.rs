@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DOverlayDisplayHandle {
             "NONE" => Ok(Self::None),
             "SELECTED" => Ok(Self::Selected),
             "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err("invalid View3DOverlayDisplayHandle")),
+            _ => Err(PyValueError::new_err(format!("invalid View3DOverlayDisplayHandle: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeSDFGridBooleanOperation {
             "INTERSECT" => Ok(Self::Intersect),
             "UNION" => Ok(Self::Union),
             "DIFFERENCE" => Ok(Self::Difference),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeSDFGridBooleanOperation")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeSDFGridBooleanOperation: '{}'", &*str))),
         }
     }
 }

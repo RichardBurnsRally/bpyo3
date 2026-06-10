@@ -22,6 +22,11 @@ impl Clone for GeometryNodePointsToVolumePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodePointsToVolumePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodePointsToVolume<'py> {
+        GeometryNodePointsToVolume(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodePointsToVolume<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodePointsToVolume";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

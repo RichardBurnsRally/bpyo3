@@ -22,6 +22,11 @@ impl Clone for SequencerCompositorModifierDataPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SequencerCompositorModifierDataPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SequencerCompositorModifierData<'py> {
+        SequencerCompositorModifierData(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerCompositorModifierData<'py> {
     const PYTHON_TYPE: &'static str = "SequencerCompositorModifierData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

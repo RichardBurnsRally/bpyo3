@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerGravelType {
             "MEDIUM" => Ok(Self::Medium),
             "COARSE" => Ok(Self::Coarse),
             "BR" => Ok(Self::Br),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerGravelType")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerGravelType: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for GeometryNodeGridGradientPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeGridGradientPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGridGradient<'py> {
+        GeometryNodeGridGradient(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGridGradient<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridGradient";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for Stereo3dFormatPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl Stereo3dFormatPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Stereo3dFormat<'py> {
+        Stereo3dFormat(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Stereo3dFormat<'py> {
     const PYTHON_TYPE: &'static str = "Stereo3dFormat";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

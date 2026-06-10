@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeTreeType {
             "TEXTURE" => Ok(Self::Texture),
             "COMPOSITING" => Ok(Self::Compositing),
             "GEOMETRY" => Ok(Self::Geometry),
-            _ => Err(PyValueError::new_err("invalid NodeTreeType")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeTreeType: '{}'", &*str))),
         }
     }
 }

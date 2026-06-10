@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveProfilePreset {
             "CORNICE" => Ok(Self::Cornice),
             "CROWN" => Ok(Self::Crown),
             "STEPS" => Ok(Self::Steps),
-            _ => Err(PyValueError::new_err("invalid CurveProfilePreset")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveProfilePreset: '{}'", &*str))),
         }
     }
 }

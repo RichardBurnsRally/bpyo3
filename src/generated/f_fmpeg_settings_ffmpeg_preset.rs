@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsFfmpegPreset {
             "BEST" => Ok(Self::Best),
             "GOOD" => Ok(Self::Good),
             "REALTIME" => Ok(Self::Realtime),
-            _ => Err(PyValueError::new_err("invalid FFmpegSettingsFfmpegPreset")),
+            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsFfmpegPreset: '{}'", &*str))),
         }
     }
 }

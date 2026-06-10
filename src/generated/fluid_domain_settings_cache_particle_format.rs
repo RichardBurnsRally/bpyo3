@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsCacheParticleFormat {
             "UNI" => Ok(Self::Uni),
             "OPENVDB" => Ok(Self::Openvdb),
             "RAW" => Ok(Self::Raw),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsCacheParticleFormat")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsCacheParticleFormat: '{}'", &*str))),
         }
     }
 }

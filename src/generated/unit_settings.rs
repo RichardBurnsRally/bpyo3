@@ -22,6 +22,11 @@ impl Clone for UnitSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl UnitSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> UnitSettings<'py> {
+        UnitSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for UnitSettings<'py> {
     const PYTHON_TYPE: &'static str = "UnitSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

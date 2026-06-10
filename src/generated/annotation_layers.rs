@@ -22,6 +22,11 @@ impl Clone for AnnotationLayersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AnnotationLayersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AnnotationLayers<'py> {
+        AnnotationLayers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AnnotationLayers<'py> {
     const PYTHON_TYPE: &'static str = "AnnotationLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

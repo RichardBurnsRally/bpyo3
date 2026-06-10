@@ -22,6 +22,11 @@ impl Clone for SpaceFileBrowserPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceFileBrowserPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceFileBrowser<'py> {
+        SpaceFileBrowser(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceFileBrowser<'py> {
     const PYTHON_TYPE: &'static str = "SpaceFileBrowser";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -88,14 +93,23 @@ impl<'py> SpaceFileBrowser<'py> {
     }
     pub fn get_params(&self) -> PyResult<FileSelectParams<'py>> {
         let x = self.bound().getattr("params")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.params: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_operator(&self) -> PyResult<Operator<'py>> {
         let x = self.bound().getattr("active_operator")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active_operator: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_operator(&self) -> PyResult<Operator<'py>> {
         let x = self.bound().getattr("operator")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.operator: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_system_folders(&self) -> PyResult<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>> {

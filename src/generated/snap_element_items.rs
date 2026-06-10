@@ -57,7 +57,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SnapElementItems {
             "EDGE_PERPENDICULAR" => Ok(Self::EdgePerpendicular),
             "FACE_PROJECT" => Ok(Self::FaceProject),
             "FACE_NEAREST" => Ok(Self::FaceNearest),
-            _ => Err(PyValueError::new_err("invalid SnapElementItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SnapElementItems: '{}'", &*str))),
         }
     }
 }

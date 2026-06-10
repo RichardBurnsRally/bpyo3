@@ -22,6 +22,11 @@ impl Clone for NodeSocketVectorVelocityPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketVectorVelocityPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketVectorVelocity<'py> {
+        NodeSocketVectorVelocity(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketVectorVelocity<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketVectorVelocity";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

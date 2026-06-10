@@ -22,6 +22,11 @@ impl Clone for GeometryNodeInputShadeSmoothPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeInputShadeSmoothPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputShadeSmooth<'py> {
+        GeometryNodeInputShadeSmooth(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputShadeSmooth<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputShadeSmooth";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

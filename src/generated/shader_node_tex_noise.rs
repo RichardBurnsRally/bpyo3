@@ -22,6 +22,11 @@ impl Clone for ShaderNodeTexNoisePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeTexNoisePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeTexNoise<'py> {
+        ShaderNodeTexNoise(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeTexNoise<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexNoise";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -62,10 +67,16 @@ impl<'py> ShaderNodeTexNoise<'py> {
   }
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexNoiseNoiseDimensions> {

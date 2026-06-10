@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutProgressType {
         match &*str {
             "BAR" => Ok(Self::Bar),
             "RING" => Ok(Self::Ring),
-            _ => Err(PyValueError::new_err("invalid UILayoutProgressType")),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutProgressType: '{}'", &*str))),
         }
     }
 }

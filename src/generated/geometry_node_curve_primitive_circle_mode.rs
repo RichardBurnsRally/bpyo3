@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurvePrimitiveCircleMode {
         match &*str {
             "POINTS" => Ok(Self::Points),
             "RADIUS" => Ok(Self::Radius),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeCurvePrimitiveCircleMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurvePrimitiveCircleMode: '{}'", &*str))),
         }
     }
 }

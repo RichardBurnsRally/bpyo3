@@ -22,6 +22,11 @@ impl Clone for RepeatZoneViewerPathElemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RepeatZoneViewerPathElemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RepeatZoneViewerPathElem<'py> {
+        RepeatZoneViewerPathElem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RepeatZoneViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "RepeatZoneViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

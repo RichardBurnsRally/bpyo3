@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryAttributeConstraintDataType {
             "VECTOR" => Ok(Self::Vector),
             "QUATERNION" => Ok(Self::Quaternion),
             "FLOAT4X4" => Ok(Self::Float4X4),
-            _ => Err(PyValueError::new_err("invalid GeometryAttributeConstraintDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryAttributeConstraintDataType: '{}'", &*str))),
         }
     }
 }

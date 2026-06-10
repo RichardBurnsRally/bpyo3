@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WeightedNormalModifierMode {
             "FACE_AREA" => Ok(Self::FaceArea),
             "CORNER_ANGLE" => Ok(Self::CornerAngle),
             "FACE_AREA_WITH_ANGLE" => Ok(Self::FaceAreaWithAngle),
-            _ => Err(PyValueError::new_err("invalid WeightedNormalModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid WeightedNormalModifierMode: '{}'", &*str))),
         }
     }
 }

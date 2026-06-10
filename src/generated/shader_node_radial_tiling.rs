@@ -22,6 +22,11 @@ impl Clone for ShaderNodeRadialTilingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeRadialTilingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeRadialTiling<'py> {
+        ShaderNodeRadialTiling(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeRadialTiling<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeRadialTiling";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

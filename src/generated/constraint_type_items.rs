@@ -114,7 +114,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ConstraintTypeItems {
             "GEOMETRY_ATTRIBUTE" => Ok(Self::GeometryAttribute),
             "PIVOT" => Ok(Self::Pivot),
             "SHRINKWRAP" => Ok(Self::Shrinkwrap),
-            _ => Err(PyValueError::new_err("invalid ConstraintTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ConstraintTypeItems: '{}'", &*str))),
         }
     }
 }

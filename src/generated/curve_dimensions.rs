@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveDimensions {
         match &*str {
             "2D" => Ok(Self::N2D),
             "3D" => Ok(Self::N3D),
-            _ => Err(PyValueError::new_err("invalid CurveDimensions")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveDimensions: '{}'", &*str))),
         }
     }
 }

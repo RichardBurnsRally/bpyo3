@@ -22,6 +22,11 @@ impl Clone for wmToolsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl wmToolsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> wmTools<'py> {
+        wmTools(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for wmTools<'py> {
     const PYTHON_TYPE: &'static str = "wmTools";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StudioLightType {
             "STUDIO" => Ok(Self::Studio),
             "WORLD" => Ok(Self::World),
             "MATCAP" => Ok(Self::Matcap),
-            _ => Err(PyValueError::new_err("invalid StudioLightType")),
+            _ => Err(PyValueError::new_err(format!("invalid StudioLightType: '{}'", &*str))),
         }
     }
 }

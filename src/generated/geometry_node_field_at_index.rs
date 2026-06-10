@@ -22,6 +22,11 @@ impl Clone for GeometryNodeFieldAtIndexPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeFieldAtIndexPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeFieldAtIndex<'py> {
+        GeometryNodeFieldAtIndex(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeFieldAtIndex<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldAtIndex";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

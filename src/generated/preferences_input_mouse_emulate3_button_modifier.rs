@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesInputMouseEmulate3ButtonModif
         match &*str {
             "ALT" => Ok(Self::Alt),
             "OSKEY" => Ok(Self::Oskey),
-            _ => Err(PyValueError::new_err("invalid PreferencesInputMouseEmulate3ButtonModifier")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputMouseEmulate3ButtonModifier: '{}'", &*str))),
         }
     }
 }

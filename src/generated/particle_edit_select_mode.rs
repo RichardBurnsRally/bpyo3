@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleEditSelectMode {
             "PATH" => Ok(Self::Path),
             "POINT" => Ok(Self::Point),
             "TIP" => Ok(Self::Tip),
-            _ => Err(PyValueError::new_err("invalid ParticleEditSelectMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleEditSelectMode: '{}'", &*str))),
         }
     }
 }

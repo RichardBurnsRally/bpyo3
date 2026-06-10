@@ -22,6 +22,11 @@ impl Clone for AnimDataDriversPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AnimDataDriversPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AnimDataDrivers<'py> {
+        AnimDataDrivers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AnimDataDrivers<'py> {
     const PYTHON_TYPE: &'static str = "AnimDataDrivers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

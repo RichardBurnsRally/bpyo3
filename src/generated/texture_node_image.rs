@@ -22,6 +22,11 @@ impl Clone for TextureNodeImagePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeImagePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeImage<'py> {
+        TextureNodeImage(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeImage<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeImage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -69,6 +74,9 @@ impl<'py> TextureNodeImage<'py> {
     }
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.image_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

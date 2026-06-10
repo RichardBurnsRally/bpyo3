@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewHeaderAlign {
             "NONE" => Ok(Self::None),
             "TOP" => Ok(Self::Top),
             "BOTTOM" => Ok(Self::Bottom),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewHeaderAlign")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewHeaderAlign: '{}'", &*str))),
         }
     }
 }

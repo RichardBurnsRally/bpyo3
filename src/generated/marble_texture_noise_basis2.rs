@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MarbleTextureNoiseBasis2 {
             "SIN" => Ok(Self::Sin),
             "SAW" => Ok(Self::Saw),
             "TRI" => Ok(Self::Tri),
-            _ => Err(PyValueError::new_err("invalid MarbleTextureNoiseBasis2")),
+            _ => Err(PyValueError::new_err(format!("invalid MarbleTextureNoiseBasis2: '{}'", &*str))),
         }
     }
 }

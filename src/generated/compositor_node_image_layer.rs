@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeImageLayer {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "PLACEHOLDER" => Ok(Self::Placeholder),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeImageLayer")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeImageLayer: '{}'", &*str))),
         }
     }
 }

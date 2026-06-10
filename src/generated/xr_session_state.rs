@@ -22,6 +22,11 @@ impl Clone for XrSessionStatePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl XrSessionStatePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> XrSessionState<'py> {
+        XrSessionState(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for XrSessionState<'py> {
     const PYTHON_TYPE: &'static str = "XrSessionState";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

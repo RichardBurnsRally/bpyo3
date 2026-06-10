@@ -22,6 +22,11 @@ impl Clone for TransformConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TransformConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TransformConstraint<'py> {
+        TransformConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TransformConstraint<'py> {
     const PYTHON_TYPE: &'static str = "TransformConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

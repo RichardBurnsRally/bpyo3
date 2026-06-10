@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleTargetAlliance {
             "FRIEND" => Ok(Self::Friend),
             "NEUTRAL" => Ok(Self::Neutral),
             "ENEMY" => Ok(Self::Enemy),
-            _ => Err(PyValueError::new_err("invalid ParticleTargetAlliance")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleTargetAlliance: '{}'", &*str))),
         }
     }
 }

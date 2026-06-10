@@ -60,7 +60,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeGridDataTypeItems {
             "VECTOR_INT" => Ok(Self::VectorInt),
             "POINTS" => Ok(Self::Points),
             "UNKNOWN" => Ok(Self::Unknown),
-            _ => Err(PyValueError::new_err("invalid VolumeGridDataTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeGridDataTypeItems: '{}'", &*str))),
         }
     }
 }

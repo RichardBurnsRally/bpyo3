@@ -22,6 +22,11 @@ impl Clone for OperatorMousePathPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl OperatorMousePathPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> OperatorMousePath<'py> {
+        OperatorMousePath(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for OperatorMousePath<'py> {
     const PYTHON_TYPE: &'static str = "OperatorMousePath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

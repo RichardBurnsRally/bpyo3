@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for KeyframeHandleTypeItems {
             "VECTOR" => Ok(Self::Vector),
             "AUTO" => Ok(Self::Auto),
             "AUTO_CLAMPED" => Ok(Self::AutoClamped),
-            _ => Err(PyValueError::new_err("invalid KeyframeHandleTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid KeyframeHandleTypeItems: '{}'", &*str))),
         }
     }
 }

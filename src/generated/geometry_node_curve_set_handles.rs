@@ -22,6 +22,11 @@ impl Clone for GeometryNodeCurveSetHandlesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeCurveSetHandlesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurveSetHandles<'py> {
+        GeometryNodeCurveSetHandles(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCurveSetHandles<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurveSetHandles";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

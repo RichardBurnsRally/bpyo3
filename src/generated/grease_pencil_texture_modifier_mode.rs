@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilTextureModifierMode {
             "STROKE" => Ok(Self::Stroke),
             "FILL" => Ok(Self::Fill),
             "STROKE_AND_FILL" => Ok(Self::StrokeAndFill),
-            _ => Err(PyValueError::new_err("invalid GreasePencilTextureModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTextureModifierMode: '{}'", &*str))),
         }
     }
 }

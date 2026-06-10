@@ -22,6 +22,11 @@ impl Clone for RBRFallbackMaterialsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRFallbackMaterialsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRFallbackMaterials<'py> {
+        RBRFallbackMaterials(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRFallbackMaterials<'py> {
     const PYTHON_TYPE: &'static str = "RBRFallbackMaterials";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,38 +65,65 @@ impl<'py> RBRFallbackMaterials<'py> {
   }
     pub fn get_dry_new(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("dry_new")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.dry_new: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_damp_new(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("damp_new")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.damp_new: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wet_new(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("wet_new")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wet_new: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_dry_normal(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("dry_normal")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.dry_normal: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_damp_normal(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("damp_normal")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.damp_normal: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wet_normal(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("wet_normal")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wet_normal: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_dry_worn(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("dry_worn")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.dry_worn: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_damp_worn(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("damp_worn")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.damp_worn: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_wet_worn(&self) -> PyResult<RBRMaterialId<'py>> {
         let x = self.bound().getattr("wet_worn")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.wet_worn: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ShaderNodeVertexColorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeVertexColorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeVertexColor<'py> {
+        ShaderNodeVertexColor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVertexColor<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVertexColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

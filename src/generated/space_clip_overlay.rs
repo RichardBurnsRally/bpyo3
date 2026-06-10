@@ -22,6 +22,11 @@ impl Clone for SpaceClipOverlayPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceClipOverlayPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceClipOverlay<'py> {
+        SpaceClipOverlay(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceClipOverlay<'py> {
     const PYTHON_TYPE: &'static str = "SpaceClipOverlay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesCurveRenderSettingsShape {
             "RIBBONS" => Ok(Self::Ribbons),
             "THICK" => Ok(Self::Thick),
             "THICK_LINEAR" => Ok(Self::ThickLinear),
-            _ => Err(PyValueError::new_err("invalid CyclesCurveRenderSettingsShape")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesCurveRenderSettingsShape: '{}'", &*str))),
         }
     }
 }

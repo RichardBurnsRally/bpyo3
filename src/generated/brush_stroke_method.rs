@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushStrokeMethod {
             "ANCHORED" => Ok(Self::Anchored),
             "LINE" => Ok(Self::Line),
             "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err("invalid BrushStrokeMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushStrokeMethod: '{}'", &*str))),
         }
     }
 }

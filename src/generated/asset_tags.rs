@@ -22,6 +22,11 @@ impl Clone for AssetTagsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AssetTagsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AssetTags<'py> {
+        AssetTags(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AssetTags<'py> {
     const PYTHON_TYPE: &'static str = "AssetTags";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

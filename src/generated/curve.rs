@@ -406,6 +406,11 @@ impl Clone for CurvePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CurvePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Curve<'py> {
+        Curve(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Curve<'py> {
     const PYTHON_TYPE: &'static str = "Curve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -447,6 +452,9 @@ impl<'py> Curve<'py> {
 pub trait IsCurve<'py>: IsID<'py> {
     fn get_shape_keys(&self) -> PyResult<Key<'py>> {
         let x = self.bound().getattr("shape_keys")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.shape_keys: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_splines(&self) -> PyResult<CurveSplines<'py>> {
@@ -511,6 +519,9 @@ pub trait IsCurve<'py>: IsID<'py> {
     }
     fn get_bevel_profile(&self) -> PyResult<CurveProfile<'py>> {
         let x = self.bound().getattr("bevel_profile")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.bevel_profile: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_bevel_resolution(&self) -> PyResult<i64> {
@@ -698,14 +709,23 @@ pub trait IsCurve<'py>: IsID<'py> {
     }
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_cycles(&self) -> PyResult<CyclesMeshSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_rbr_curve_settings(&self) -> PyResult<RBRCurveSettings<'py>> {
         let x = self.bound().getattr("rbr_curve_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.rbr_curve_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn transform(
@@ -753,20 +773,37 @@ pub enum SomeCurve<'py> {
 }
 impl<'py> IsID<'py> for SomeCurve<'py> {}
 impl<'py> IsCurve<'py> for SomeCurve<'py> {}
+impl<'py> SomeCurve<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("Curve", |b| Self::Curve(Curve::unchecked_from_bound(b))),
+            ("SurfaceCurve", |b| Self::SurfaceCurve(SurfaceCurve::unchecked_from_bound(b))),
+            ("TextCurve", |b| Self::TextCurve(TextCurve::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeCurve: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeCurve<'py> {
     const PYTHON_TYPE: &'static str = "Curve";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == Curve::PYTHON_TYPE {
-            return Self::Curve(Curve::unchecked_from_bound(raw));
-        }
-        if typ == SurfaceCurve::PYTHON_TYPE {
-            return Self::SurfaceCurve(SurfaceCurve::unchecked_from_bound(raw));
-        }
-        if typ == TextCurve::PYTHON_TYPE {
-            return Self::TextCurve(TextCurve::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -791,13 +828,7 @@ impl<'py> IntoPyObject<'py> for SomeCurve<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeCurve<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "Curve" => Ok(Self::Curve(ob.extract()?)),
-            "SurfaceCurve" => Ok(Self::SurfaceCurve(ob.extract()?)),
-            "TextCurve" => Ok(Self::TextCurve(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid Curve")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }
 impl<'py> IntoItems<ObjectTypeCurveItems> for Curve<'py> {

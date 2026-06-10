@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVolumeScatterPhase {
             "DRAINE" => Ok(Self::Draine),
             "RAYLEIGH" => Ok(Self::Rayleigh),
             "MIE" => Ok(Self::Mie),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeVolumeScatterPhase")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVolumeScatterPhase: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for AnnotationFramesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AnnotationFramesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AnnotationFrames<'py> {
+        AnnotationFrames(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AnnotationFrames<'py> {
     const PYTHON_TYPE: &'static str = "AnnotationFrames";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

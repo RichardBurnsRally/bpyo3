@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ItascMode {
         match &*str {
             "ANIMATION" => Ok(Self::Animation),
             "SIMULATION" => Ok(Self::Simulation),
-            _ => Err(PyValueError::new_err("invalid ItascMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ItascMode: '{}'", &*str))),
         }
     }
 }

@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_DistanceFromCamer
             "DIFFERENCE" => Ok(Self::Difference),
             "MINIMUM" => Ok(Self::Minimum),
             "MAXIMUM" => Ok(Self::Maximum),
-            _ => Err(PyValueError::new_err("invalid LineStyleAlphaModifier_DistanceFromCameraBlend")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_DistanceFromCameraBlend: '{}'", &*str))),
         }
     }
 }

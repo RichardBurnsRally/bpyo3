@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieClipUserProxyRenderSize {
             "PROXY_75" => Ok(Self::Proxy75),
             "PROXY_100" => Ok(Self::Proxy100),
             "FULL" => Ok(Self::Full),
-            _ => Err(PyValueError::new_err("invalid MovieClipUserProxyRenderSize")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieClipUserProxyRenderSize: '{}'", &*str))),
         }
     }
 }

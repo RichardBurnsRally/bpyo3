@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UnpackMethodItems {
             "WRITE_LOCAL" => Ok(Self::WriteLocal),
             "USE_ORIGINAL" => Ok(Self::UseOriginal),
             "WRITE_ORIGINAL" => Ok(Self::WriteOriginal),
-            _ => Err(PyValueError::new_err("invalid UnpackMethodItems")),
+            _ => Err(PyValueError::new_err(format!("invalid UnpackMethodItems: '{}'", &*str))),
         }
     }
 }

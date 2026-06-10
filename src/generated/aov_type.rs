@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AOVType {
         match &*str {
             "COLOR" => Ok(Self::Color),
             "VALUE" => Ok(Self::Value),
-            _ => Err(PyValueError::new_err("invalid AOVType")),
+            _ => Err(PyValueError::new_err(format!("invalid AOVType: '{}'", &*str))),
         }
     }
 }

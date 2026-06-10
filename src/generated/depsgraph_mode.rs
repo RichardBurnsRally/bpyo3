@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DepsgraphMode {
         match &*str {
             "VIEWPORT" => Ok(Self::Viewport),
             "RENDER" => Ok(Self::Render),
-            _ => Err(PyValueError::new_err("invalid DepsgraphMode")),
+            _ => Err(PyValueError::new_err(format!("invalid DepsgraphMode: '{}'", &*str))),
         }
     }
 }

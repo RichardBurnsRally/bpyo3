@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushMaskTool {
         match &*str {
             "DRAW" => Ok(Self::Draw),
             "SMOOTH" => Ok(Self::Smooth),
-            _ => Err(PyValueError::new_err("invalid BrushMaskTool")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushMaskTool: '{}'", &*str))),
         }
     }
 }

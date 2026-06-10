@@ -22,6 +22,11 @@ impl Clone for ThemeTopBarPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeTopBarPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeTopBar<'py> {
+        ThemeTopBar(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeTopBar<'py> {
     const PYTHON_TYPE: &'static str = "ThemeTopBar";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> ThemeTopBar<'py> {
   }
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

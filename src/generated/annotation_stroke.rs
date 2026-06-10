@@ -53,6 +53,11 @@ impl Clone for AnnotationStrokePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AnnotationStrokePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AnnotationStroke<'py> {
+        AnnotationStroke(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AnnotationStroke<'py> {
     const PYTHON_TYPE: &'static str = "AnnotationStroke";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

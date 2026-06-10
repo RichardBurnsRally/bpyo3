@@ -53,6 +53,11 @@ impl Clone for LineStyleGeometryModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleGeometryModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier<'py> {
+        LineStyleGeometryModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -118,53 +123,48 @@ pub enum SomeLineStyleGeometryModifier<'py> {
 }
 impl<'py> IsLineStyleModifier<'py> for SomeLineStyleGeometryModifier<'py> {}
 impl<'py> IsLineStyleGeometryModifier<'py> for SomeLineStyleGeometryModifier<'py> {}
+impl<'py> SomeLineStyleGeometryModifier<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("LineStyleGeometryModifier_2DOffset", |b| Self::LineStyleGeometryModifier_2DOffset(LineStyleGeometryModifier_2DOffset::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_2DTransform", |b| Self::LineStyleGeometryModifier_2DTransform(LineStyleGeometryModifier_2DTransform::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_BackboneStretcher", |b| Self::LineStyleGeometryModifier_BackboneStretcher(LineStyleGeometryModifier_BackboneStretcher::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_BezierCurve", |b| Self::LineStyleGeometryModifier_BezierCurve(LineStyleGeometryModifier_BezierCurve::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_Blueprint", |b| Self::LineStyleGeometryModifier_Blueprint(LineStyleGeometryModifier_Blueprint::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_GuidingLines", |b| Self::LineStyleGeometryModifier_GuidingLines(LineStyleGeometryModifier_GuidingLines::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_PerlinNoise1D", |b| Self::LineStyleGeometryModifier_PerlinNoise1D(LineStyleGeometryModifier_PerlinNoise1D::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_PerlinNoise2D", |b| Self::LineStyleGeometryModifier_PerlinNoise2D(LineStyleGeometryModifier_PerlinNoise2D::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_Polygonalization", |b| Self::LineStyleGeometryModifier_Polygonalization(LineStyleGeometryModifier_Polygonalization::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_Sampling", |b| Self::LineStyleGeometryModifier_Sampling(LineStyleGeometryModifier_Sampling::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_Simplification", |b| Self::LineStyleGeometryModifier_Simplification(LineStyleGeometryModifier_Simplification::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_SinusDisplacement", |b| Self::LineStyleGeometryModifier_SinusDisplacement(LineStyleGeometryModifier_SinusDisplacement::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_SpatialNoise", |b| Self::LineStyleGeometryModifier_SpatialNoise(LineStyleGeometryModifier_SpatialNoise::unchecked_from_bound(b))),
+            ("LineStyleGeometryModifier_TipRemover", |b| Self::LineStyleGeometryModifier_TipRemover(LineStyleGeometryModifier_TipRemover::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeLineStyleGeometryModifier: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeLineStyleGeometryModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == LineStyleGeometryModifier_2DOffset::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_2DOffset(LineStyleGeometryModifier_2DOffset::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_2DTransform::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_2DTransform(LineStyleGeometryModifier_2DTransform::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_BackboneStretcher::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_BackboneStretcher(LineStyleGeometryModifier_BackboneStretcher::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_BezierCurve::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_BezierCurve(LineStyleGeometryModifier_BezierCurve::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_Blueprint::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_Blueprint(LineStyleGeometryModifier_Blueprint::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_GuidingLines::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_GuidingLines(LineStyleGeometryModifier_GuidingLines::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_PerlinNoise1D::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_PerlinNoise1D(LineStyleGeometryModifier_PerlinNoise1D::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_PerlinNoise2D::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_PerlinNoise2D(LineStyleGeometryModifier_PerlinNoise2D::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_Polygonalization::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_Polygonalization(LineStyleGeometryModifier_Polygonalization::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_Sampling::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_Sampling(LineStyleGeometryModifier_Sampling::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_Simplification::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_Simplification(LineStyleGeometryModifier_Simplification::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_SinusDisplacement::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_SinusDisplacement(LineStyleGeometryModifier_SinusDisplacement::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_SpatialNoise::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_SpatialNoise(LineStyleGeometryModifier_SpatialNoise::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleGeometryModifier_TipRemover::PYTHON_TYPE {
-            return Self::LineStyleGeometryModifier_TipRemover(LineStyleGeometryModifier_TipRemover::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -211,23 +211,6 @@ impl<'py> IntoPyObject<'py> for SomeLineStyleGeometryModifier<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeLineStyleGeometryModifier<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "LineStyleGeometryModifier_2DOffset" => Ok(Self::LineStyleGeometryModifier_2DOffset(ob.extract()?)),
-            "LineStyleGeometryModifier_2DTransform" => Ok(Self::LineStyleGeometryModifier_2DTransform(ob.extract()?)),
-            "LineStyleGeometryModifier_BackboneStretcher" => Ok(Self::LineStyleGeometryModifier_BackboneStretcher(ob.extract()?)),
-            "LineStyleGeometryModifier_BezierCurve" => Ok(Self::LineStyleGeometryModifier_BezierCurve(ob.extract()?)),
-            "LineStyleGeometryModifier_Blueprint" => Ok(Self::LineStyleGeometryModifier_Blueprint(ob.extract()?)),
-            "LineStyleGeometryModifier_GuidingLines" => Ok(Self::LineStyleGeometryModifier_GuidingLines(ob.extract()?)),
-            "LineStyleGeometryModifier_PerlinNoise1D" => Ok(Self::LineStyleGeometryModifier_PerlinNoise1D(ob.extract()?)),
-            "LineStyleGeometryModifier_PerlinNoise2D" => Ok(Self::LineStyleGeometryModifier_PerlinNoise2D(ob.extract()?)),
-            "LineStyleGeometryModifier_Polygonalization" => Ok(Self::LineStyleGeometryModifier_Polygonalization(ob.extract()?)),
-            "LineStyleGeometryModifier_Sampling" => Ok(Self::LineStyleGeometryModifier_Sampling(ob.extract()?)),
-            "LineStyleGeometryModifier_Simplification" => Ok(Self::LineStyleGeometryModifier_Simplification(ob.extract()?)),
-            "LineStyleGeometryModifier_SinusDisplacement" => Ok(Self::LineStyleGeometryModifier_SinusDisplacement(ob.extract()?)),
-            "LineStyleGeometryModifier_SpatialNoise" => Ok(Self::LineStyleGeometryModifier_SpatialNoise(ob.extract()?)),
-            "LineStyleGeometryModifier_TipRemover" => Ok(Self::LineStyleGeometryModifier_TipRemover(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid LineStyleGeometryModifier")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_NoiseMapping {
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err("invalid LineStyleAlphaModifier_NoiseMapping")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_NoiseMapping: '{}'", &*str))),
         }
     }
 }

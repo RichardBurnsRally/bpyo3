@@ -22,6 +22,11 @@ impl Clone for StucciTexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StucciTexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> StucciTexture<'py> {
+        StucciTexture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for StucciTexture<'py> {
     const PYTHON_TYPE: &'static str = "StucciTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

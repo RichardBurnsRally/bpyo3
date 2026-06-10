@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextCurveOverflow {
             "NONE" => Ok(Self::None),
             "SCALE" => Ok(Self::Scale),
             "TRUNCATE" => Ok(Self::Truncate),
-            _ => Err(PyValueError::new_err("invalid TextCurveOverflow")),
+            _ => Err(PyValueError::new_err(format!("invalid TextCurveOverflow: '{}'", &*str))),
         }
     }
 }

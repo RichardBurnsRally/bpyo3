@@ -22,6 +22,11 @@ impl Clone for ScalingPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ScalingPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Scaling<'py> {
+        Scaling(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Scaling<'py> {
     const PYTHON_TYPE: &'static str = "Scaling";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

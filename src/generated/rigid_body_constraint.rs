@@ -22,6 +22,11 @@ impl Clone for RigidBodyConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RigidBodyConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RigidBodyConstraint<'py> {
+        RigidBodyConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RigidBodyConstraint<'py> {
     const PYTHON_TYPE: &'static str = "RigidBodyConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

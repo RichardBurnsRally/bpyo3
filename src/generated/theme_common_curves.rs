@@ -22,6 +22,11 @@ impl Clone for ThemeCommonCurvesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeCommonCurvesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeCommonCurves<'py> {
+        ThemeCommonCurves(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeCommonCurves<'py> {
     const PYTHON_TYPE: &'static str = "ThemeCommonCurves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

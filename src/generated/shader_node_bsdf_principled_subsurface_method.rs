@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfPrincipledSubsurfaceMethod
             "BURLEY" => Ok(Self::Burley),
             "RANDOM_WALK" => Ok(Self::RandomWalk),
             "RANDOM_WALK_SKIN" => Ok(Self::RandomWalkSkin),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfPrincipledSubsurfaceMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfPrincipledSubsurfaceMethod: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for LineStyleGeometryModifier_SpatialNoisePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleGeometryModifier_SpatialNoisePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_SpatialNoise<'py> {
+        LineStyleGeometryModifier_SpatialNoise(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_SpatialNoise<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_SpatialNoise";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

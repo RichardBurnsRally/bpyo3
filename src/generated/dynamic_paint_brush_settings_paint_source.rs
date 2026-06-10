@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintBrushSettingsPaintSource {
             "DISTANCE" => Ok(Self::Distance),
             "VOLUME_DISTANCE" => Ok(Self::VolumeDistance),
             "VOLUME" => Ok(Self::Volume),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintBrushSettingsPaintSource")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintBrushSettingsPaintSource: '{}'", &*str))),
         }
     }
 }

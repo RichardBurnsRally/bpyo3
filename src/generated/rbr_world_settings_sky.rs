@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldSettingsSky {
             "PART_CLOUD" => Ok(Self::PartCloud),
             "LIGHT_CLOUD" => Ok(Self::LightCloud),
             "HEAVY_CLOUD" => Ok(Self::HeavyCloud),
-            _ => Err(PyValueError::new_err("invalid RBRWorldSettingsSky")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRWorldSettingsSky: '{}'", &*str))),
         }
     }
 }

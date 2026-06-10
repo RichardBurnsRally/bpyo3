@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripModifierTypeItems {
             "TONEMAP" => Ok(Self::Tonemap),
             "WHITE_BALANCE" => Ok(Self::WhiteBalance),
             "SOUND_EQUALIZER" => Ok(Self::SoundEqualizer),
-            _ => Err(PyValueError::new_err("invalid StripModifierTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid StripModifierTypeItems: '{}'", &*str))),
         }
     }
 }

@@ -1161,6 +1161,11 @@ impl Clone for ObjectPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ObjectPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Object<'py> {
+        Object(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Object<'py> {
     const PYTHON_TYPE: &'static str = "Object";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -1472,6 +1477,9 @@ impl<'py> Object<'py> {
     }
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.image_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_empty_image_depth(&self) -> PyResult<ObjectEmptyImageDepth> {
@@ -1539,14 +1547,23 @@ impl<'py> Object<'py> {
     }
     pub fn get_field(&self) -> PyResult<FieldSettings<'py>> {
         let x = self.bound().getattr("field")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.field: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_collision(&self) -> PyResult<CollisionSettings<'py>> {
         let x = self.bound().getattr("collision")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.collision: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_soft_body(&self) -> PyResult<SoftBodySettings<'py>> {
         let x = self.bound().getattr("soft_body")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.soft_body: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_particle_systems(&self) -> PyResult<ParticleSystems<'py>> {
@@ -1555,10 +1572,16 @@ impl<'py> Object<'py> {
     }
     pub fn get_rigid_body(&self) -> PyResult<RigidBodyObject<'py>> {
         let x = self.bound().getattr("rigid_body")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.rigid_body: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_rigid_body_constraint(&self) -> PyResult<RigidBodyConstraint<'py>> {
         let x = self.bound().getattr("rigid_body_constraint")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.rigid_body_constraint: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_simulation_cache(&self) -> PyResult<bool> {
@@ -1805,6 +1828,9 @@ impl<'py> Object<'py> {
     }
     pub fn get_pose(&self) -> PyResult<Pose<'py>> {
         let x = self.bound().getattr("pose")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.pose: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_show_only_shape_key(&self) -> PyResult<bool> {
@@ -1823,6 +1849,9 @@ impl<'py> Object<'py> {
     }
     pub fn get_active_shape_key(&self) -> PyResult<ShapeKey<'py>> {
         let x = self.bound().getattr("active_shape_key")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active_shape_key: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_shape_key_index(&self) -> PyResult<i64> {
@@ -1846,10 +1875,16 @@ impl<'py> Object<'py> {
     }
     pub fn get_display(&self) -> PyResult<ObjectDisplay<'py>> {
         let x = self.bound().getattr("display")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.display: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_lineart(&self) -> PyResult<ObjectLineArt<'py>> {
         let x = self.bound().getattr("lineart")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.lineart: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_mesh_mirror_x(&self) -> PyResult<bool> {
@@ -1882,6 +1917,9 @@ impl<'py> Object<'py> {
     }
     pub fn get_light_linking(&self) -> PyResult<ObjectLightLinking<'py>> {
         let x = self.bound().getattr("light_linking")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.light_linking: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_shadow_terminator_normal_offset(&self) -> PyResult<f32> {
@@ -1907,14 +1945,23 @@ impl<'py> Object<'py> {
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_animation_visualization(&self) -> PyResult<AnimViz<'py>> {
         let x = self.bound().getattr("animation_visualization")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_visualization: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_motion_path(&self) -> PyResult<MotionPath<'py>> {
         let x = self.bound().getattr("motion_path")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.motion_path: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_selection_sets(&self) -> PyResult<BpyPropCollection<'py, SelectionSet<'py>>> {
@@ -1930,10 +1977,16 @@ impl<'py> Object<'py> {
     }
     pub fn get_cycles(&self) -> PyResult<CyclesObjectSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_rbr_object_settings(&self) -> PyResult<RBRObjectSettings<'py>> {
         let x = self.bound().getattr("rbr_object_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.rbr_object_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn select_get(

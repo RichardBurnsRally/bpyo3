@@ -22,6 +22,11 @@ impl Clone for CompositorNodeDenoisePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeDenoisePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeDenoise<'py> {
+        CompositorNodeDenoise(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeDenoise<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeDenoise";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

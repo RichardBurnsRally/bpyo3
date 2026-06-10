@@ -115,6 +115,11 @@ impl Clone for LineStyleTextureSlotPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleTextureSlotPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleTextureSlot<'py> {
+        LineStyleTextureSlot(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleTextureSlot<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleTextureSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

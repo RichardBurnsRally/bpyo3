@@ -22,6 +22,11 @@ impl Clone for TextureNodeCoordinatesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeCoordinatesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeCoordinates<'py> {
+        TextureNodeCoordinates(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeCoordinates<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeCoordinates";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

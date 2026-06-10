@@ -22,6 +22,11 @@ impl Clone for GeometryNodeSetSplineResolutionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeSetSplineResolutionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetSplineResolution<'py> {
+        GeometryNodeSetSplineResolution(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSetSplineResolution<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetSplineResolution";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

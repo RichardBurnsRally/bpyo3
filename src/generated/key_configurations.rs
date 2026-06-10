@@ -22,6 +22,11 @@ impl Clone for KeyConfigurationsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KeyConfigurationsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> KeyConfigurations<'py> {
+        KeyConfigurations(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for KeyConfigurations<'py> {
     const PYTHON_TYPE: &'static str = "KeyConfigurations";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -66,14 +71,23 @@ impl<'py> KeyConfigurations<'py> {
     }
     pub fn get_default(&self) -> PyResult<KeyConfig<'py>> {
         let x = self.bound().getattr("default")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.default: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_addon(&self) -> PyResult<KeyConfig<'py>> {
         let x = self.bound().getattr("addon")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.addon: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_user(&self) -> PyResult<KeyConfig<'py>> {
         let x = self.bound().getattr("user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn new(

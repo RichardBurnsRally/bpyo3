@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurvesTypeItems {
             "POLY" => Ok(Self::Poly),
             "BEZIER" => Ok(Self::Bezier),
             "NURBS" => Ok(Self::Nurbs),
-            _ => Err(PyValueError::new_err("invalid CurvesTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid CurvesTypeItems: '{}'", &*str))),
         }
     }
 }

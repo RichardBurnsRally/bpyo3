@@ -90,7 +90,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorMixStripBlendEffect {
             "SATURATION" => Ok(Self::Saturation),
             "COLOR" => Ok(Self::Color),
             "VALUE" => Ok(Self::Value),
-            _ => Err(PyValueError::new_err("invalid ColorMixStripBlendEffect")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorMixStripBlendEffect: '{}'", &*str))),
         }
     }
 }

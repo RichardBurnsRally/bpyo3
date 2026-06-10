@@ -22,6 +22,11 @@ impl Clone for NodeTreeInterfaceSocketVectorAcceleration2DPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeTreeInterfaceSocketVectorAcceleration2DPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketVectorAcceleration2D<'py> {
+        NodeTreeInterfaceSocketVectorAcceleration2D(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketVectorAcceleration2D<'py> {
     const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorAcceleration2D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

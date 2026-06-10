@@ -95,6 +95,11 @@ impl Clone for LibraryPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LibraryPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Library<'py> {
+        Library(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Library<'py> {
     const PYTHON_TYPE: &'static str = "Library";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -140,10 +145,16 @@ impl<'py> Library<'py> {
     }
     pub fn get_parent(&self) -> PyResult<Library<'py>> {
         let x = self.bound().getattr("parent")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_version(&self) -> PyResult<[i64; 3]> {
@@ -167,6 +178,9 @@ impl<'py> Library<'py> {
     }
     pub fn get_archive_parent_library(&self) -> PyResult<Library<'py>> {
         let x = self.bound().getattr("archive_parent_library")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.archive_parent_library: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_archive_libraries(&self) -> PyResult<BpyPropCollection<'py, Library<'py>>> {

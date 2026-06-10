@@ -22,6 +22,11 @@ impl Clone for NodeCompositorFileOutputItemsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeCompositorFileOutputItemsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeCompositorFileOutputItems<'py> {
+        NodeCompositorFileOutputItems(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeCompositorFileOutputItems<'py> {
     const PYTHON_TYPE: &'static str = "NodeCompositorFileOutputItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

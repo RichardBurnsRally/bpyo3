@@ -22,6 +22,11 @@ impl Clone for NodeGeometryForeachGeometryElementGenerationItemsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeGeometryForeachGeometryElementGenerationItemsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeGeometryForeachGeometryElementGenerationItems<'py> {
+        NodeGeometryForeachGeometryElementGenerationItems(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeGeometryForeachGeometryElementGenerationItems<'py> {
     const PYTHON_TYPE: &'static str = "NodeGeometryForeachGeometryElementGenerationItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

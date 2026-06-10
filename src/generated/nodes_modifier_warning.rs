@@ -53,6 +53,11 @@ impl Clone for NodesModifierWarningPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodesModifierWarningPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodesModifierWarning<'py> {
+        NodesModifierWarning(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodesModifierWarning<'py> {
     const PYTHON_TYPE: &'static str = "NodesModifierWarning";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

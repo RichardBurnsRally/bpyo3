@@ -206,6 +206,11 @@ impl Clone for FModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FModifier<'py> {
+        FModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FModifier<'py> {
     const PYTHON_TYPE: &'static str = "FModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -340,32 +345,41 @@ pub enum SomeFModifier<'py> {
     FModifierStepped(FModifierStepped<'py>),
 }
 impl<'py> IsFModifier<'py> for SomeFModifier<'py> {}
+impl<'py> SomeFModifier<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("FModifierCycles", |b| Self::FModifierCycles(FModifierCycles::unchecked_from_bound(b))),
+            ("FModifierEnvelope", |b| Self::FModifierEnvelope(FModifierEnvelope::unchecked_from_bound(b))),
+            ("FModifierFunctionGenerator", |b| Self::FModifierFunctionGenerator(FModifierFunctionGenerator::unchecked_from_bound(b))),
+            ("FModifierGenerator", |b| Self::FModifierGenerator(FModifierGenerator::unchecked_from_bound(b))),
+            ("FModifierLimits", |b| Self::FModifierLimits(FModifierLimits::unchecked_from_bound(b))),
+            ("FModifierNoise", |b| Self::FModifierNoise(FModifierNoise::unchecked_from_bound(b))),
+            ("FModifierStepped", |b| Self::FModifierStepped(FModifierStepped::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeFModifier: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeFModifier<'py> {
     const PYTHON_TYPE: &'static str = "FModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == FModifierCycles::PYTHON_TYPE {
-            return Self::FModifierCycles(FModifierCycles::unchecked_from_bound(raw));
-        }
-        if typ == FModifierEnvelope::PYTHON_TYPE {
-            return Self::FModifierEnvelope(FModifierEnvelope::unchecked_from_bound(raw));
-        }
-        if typ == FModifierFunctionGenerator::PYTHON_TYPE {
-            return Self::FModifierFunctionGenerator(FModifierFunctionGenerator::unchecked_from_bound(raw));
-        }
-        if typ == FModifierGenerator::PYTHON_TYPE {
-            return Self::FModifierGenerator(FModifierGenerator::unchecked_from_bound(raw));
-        }
-        if typ == FModifierLimits::PYTHON_TYPE {
-            return Self::FModifierLimits(FModifierLimits::unchecked_from_bound(raw));
-        }
-        if typ == FModifierNoise::PYTHON_TYPE {
-            return Self::FModifierNoise(FModifierNoise::unchecked_from_bound(raw));
-        }
-        if typ == FModifierStepped::PYTHON_TYPE {
-            return Self::FModifierStepped(FModifierStepped::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -398,17 +412,7 @@ impl<'py> IntoPyObject<'py> for SomeFModifier<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeFModifier<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "FModifierCycles" => Ok(Self::FModifierCycles(ob.extract()?)),
-            "FModifierEnvelope" => Ok(Self::FModifierEnvelope(ob.extract()?)),
-            "FModifierFunctionGenerator" => Ok(Self::FModifierFunctionGenerator(ob.extract()?)),
-            "FModifierGenerator" => Ok(Self::FModifierGenerator(ob.extract()?)),
-            "FModifierLimits" => Ok(Self::FModifierLimits(ob.extract()?)),
-            "FModifierNoise" => Ok(Self::FModifierNoise(ob.extract()?)),
-            "FModifierStepped" => Ok(Self::FModifierStepped(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid FModifier")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }
 impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, FModifier<'py>> {

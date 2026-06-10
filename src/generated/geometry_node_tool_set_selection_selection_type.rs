@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeToolSetSelectionSelectionTyp
         match &*str {
             "BOOLEAN" => Ok(Self::Boolean),
             "FLOAT" => Ok(Self::Float),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeToolSetSelectionSelectionType")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeToolSetSelectionSelectionType: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveFillMode {
             "BACK" => Ok(Self::Back),
             "FRONT" => Ok(Self::Front),
             "HALF" => Ok(Self::Half),
-            _ => Err(PyValueError::new_err("invalid CurveFillMode")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveFillMode: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ShaderNodeMixRGBPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeMixRGBPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeMixRGB<'py> {
+        ShaderNodeMixRGB(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeMixRGB<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeMixRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushUsePressureMasking {
             "NONE" => Ok(Self::None),
             "RAMP" => Ok(Self::Ramp),
             "CUTOFF" => Ok(Self::Cutoff),
-            _ => Err(PyValueError::new_err("invalid BrushUsePressureMasking")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushUsePressureMasking: '{}'", &*str))),
         }
     }
 }

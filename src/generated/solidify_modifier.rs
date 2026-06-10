@@ -22,6 +22,11 @@ impl Clone for SolidifyModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SolidifyModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SolidifyModifier<'py> {
+        SolidifyModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SolidifyModifier<'py> {
     const PYTHON_TYPE: &'static str = "SolidifyModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

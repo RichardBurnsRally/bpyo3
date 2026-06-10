@@ -22,6 +22,11 @@ impl Clone for AddonPreferencesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AddonPreferencesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AddonPreferences<'py> {
+        AddonPreferences(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AddonPreferences<'py> {
     const PYTHON_TYPE: &'static str = "AddonPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -89,20 +94,37 @@ pub enum SomeAddonPreferences<'py> {
     RBRAddonPreferences(RBRAddonPreferences<'py>),
 }
 impl<'py> IsAddonPreferences<'py> for SomeAddonPreferences<'py> {}
+impl<'py> SomeAddonPreferences<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("CyclesPreferences", |b| Self::CyclesPreferences(CyclesPreferences::unchecked_from_bound(b))),
+            ("GLTF_AddonPreferences", |b| Self::GLTF_AddonPreferences(GLTF_AddonPreferences::unchecked_from_bound(b))),
+            ("RBRAddonPreferences", |b| Self::RBRAddonPreferences(RBRAddonPreferences::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeAddonPreferences: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeAddonPreferences<'py> {
     const PYTHON_TYPE: &'static str = "AddonPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == CyclesPreferences::PYTHON_TYPE {
-            return Self::CyclesPreferences(CyclesPreferences::unchecked_from_bound(raw));
-        }
-        if typ == GLTF_AddonPreferences::PYTHON_TYPE {
-            return Self::GLTF_AddonPreferences(GLTF_AddonPreferences::unchecked_from_bound(raw));
-        }
-        if typ == RBRAddonPreferences::PYTHON_TYPE {
-            return Self::RBRAddonPreferences(RBRAddonPreferences::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -127,12 +149,6 @@ impl<'py> IntoPyObject<'py> for SomeAddonPreferences<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeAddonPreferences<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "CyclesPreferences" => Ok(Self::CyclesPreferences(ob.extract()?)),
-            "GLTF_AddonPreferences" => Ok(Self::GLTF_AddonPreferences(ob.extract()?)),
-            "RBRAddonPreferences" => Ok(Self::RBRAddonPreferences(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid AddonPreferences")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

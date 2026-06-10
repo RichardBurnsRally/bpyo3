@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DriverVariableType {
             "ROTATION_DIFF" => Ok(Self::RotationDiff),
             "LOC_DIFF" => Ok(Self::LocDiff),
             "CONTEXT_PROP" => Ok(Self::ContextProp),
-            _ => Err(PyValueError::new_err("invalid DriverVariableType")),
+            _ => Err(PyValueError::new_err(format!("invalid DriverVariableType: '{}'", &*str))),
         }
     }
 }

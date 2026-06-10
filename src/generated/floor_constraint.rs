@@ -22,6 +22,11 @@ impl Clone for FloorConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FloorConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FloorConstraint<'py> {
+        FloorConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FloorConstraint<'py> {
     const PYTHON_TYPE: &'static str = "FloorConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

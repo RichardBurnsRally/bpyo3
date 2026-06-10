@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsThreadsMode {
         match &*str {
             "AUTO" => Ok(Self::Auto),
             "FIXED" => Ok(Self::Fixed),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsThreadsMode")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsThreadsMode: '{}'", &*str))),
         }
     }
 }

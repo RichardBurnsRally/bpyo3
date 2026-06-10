@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeFloatToIntItems {
             "FLOOR" => Ok(Self::Floor),
             "CEILING" => Ok(Self::Ceiling),
             "TRUNCATE" => Ok(Self::Truncate),
-            _ => Err(PyValueError::new_err("invalid NodeFloatToIntItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeFloatToIntItems: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsReactEvent {
             "DEATH" => Ok(Self::Death),
             "COLLIDE" => Ok(Self::Collide),
             "NEAR" => Ok(Self::Near),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsReactEvent")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsReactEvent: '{}'", &*str))),
         }
     }
 }

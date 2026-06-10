@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraPanoramaType {
             "FISHEYE_EQUISOLID" => Ok(Self::FisheyeEquisolid),
             "FISHEYE_LENS_POLYNOMIAL" => Ok(Self::FisheyeLensPolynomial),
             "CENTRAL_CYLINDRICAL" => Ok(Self::CentralCylindrical),
-            _ => Err(PyValueError::new_err("invalid CameraPanoramaType")),
+            _ => Err(PyValueError::new_err(format!("invalid CameraPanoramaType: '{}'", &*str))),
         }
     }
 }

@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshSequenceCacheModifierReadData {
             "UV" => Ok(Self::Uv),
             "COLOR" => Ok(Self::Color),
             "ATTRIBUTES" => Ok(Self::Attributes),
-            _ => Err(PyValueError::new_err("invalid MeshSequenceCacheModifierReadData")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshSequenceCacheModifierReadData: '{}'", &*str))),
         }
     }
 }

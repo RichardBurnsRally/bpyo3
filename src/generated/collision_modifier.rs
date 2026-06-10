@@ -22,6 +22,11 @@ impl Clone for CollisionModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CollisionModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CollisionModifier<'py> {
+        CollisionModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CollisionModifier<'py> {
     const PYTHON_TYPE: &'static str = "CollisionModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,6 +65,9 @@ impl<'py> CollisionModifier<'py> {
   }
     pub fn get_settings(&self) -> PyResult<CollisionSettings<'py>> {
         let x = self.bound().getattr("settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutAlignment {
             "LEFT" => Ok(Self::Left),
             "CENTER" => Ok(Self::Center),
             "RIGHT" => Ok(Self::Right),
-            _ => Err(PyValueError::new_err("invalid UILayoutAlignment")),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutAlignment: '{}'", &*str))),
         }
     }
 }

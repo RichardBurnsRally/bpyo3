@@ -22,6 +22,11 @@ impl Clone for MeshCacheModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MeshCacheModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MeshCacheModifier<'py> {
+        MeshCacheModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MeshCacheModifier<'py> {
     const PYTHON_TYPE: &'static str = "MeshCacheModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

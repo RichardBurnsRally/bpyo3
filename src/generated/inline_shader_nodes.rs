@@ -22,6 +22,11 @@ impl Clone for InlineShaderNodesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl InlineShaderNodesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> InlineShaderNodes<'py> {
+        InlineShaderNodes(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for InlineShaderNodes<'py> {
     const PYTHON_TYPE: &'static str = "InlineShaderNodes";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> InlineShaderNodes<'py> {
   }
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

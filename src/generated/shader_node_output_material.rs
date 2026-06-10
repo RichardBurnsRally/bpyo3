@@ -22,6 +22,11 @@ impl Clone for ShaderNodeOutputMaterialPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeOutputMaterialPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeOutputMaterial<'py> {
+        ShaderNodeOutputMaterial(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeOutputMaterial<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputMaterial";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceDopeSheetEditorMode {
             "MASK" => Ok(Self::Mask),
             "CACHEFILE" => Ok(Self::Cachefile),
             "TIMELINE" => Ok(Self::Timeline),
-            _ => Err(PyValueError::new_err("invalid SpaceDopeSheetEditorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceDopeSheetEditorMode: '{}'", &*str))),
         }
     }
 }

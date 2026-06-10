@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialVolumeIntersectionMethod {
         match &*str {
             "FAST" => Ok(Self::Fast),
             "ACCURATE" => Ok(Self::Accurate),
-            _ => Err(PyValueError::new_err("invalid MaterialVolumeIntersectionMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialVolumeIntersectionMethod: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsGridlinesColorField {
             "NONE" => Ok(Self::None),
             "FLAGS" => Ok(Self::Flags),
             "RANGE" => Ok(Self::Range),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsGridlinesColorField")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsGridlinesColorField: '{}'", &*str))),
         }
     }
 }

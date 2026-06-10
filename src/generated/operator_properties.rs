@@ -22,6 +22,11 @@ impl Clone for OperatorPropertiesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl OperatorPropertiesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> OperatorProperties<'py> {
+        OperatorProperties(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for OperatorProperties<'py> {
     const PYTHON_TYPE: &'static str = "OperatorProperties";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for RBRSceneSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRSceneSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRSceneSettings<'py> {
+        RBRSceneSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRSceneSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRSceneSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

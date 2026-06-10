@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushDirection {
         match &*str {
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
-            _ => Err(PyValueError::new_err("invalid BrushDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushDirection: '{}'", &*str))),
         }
     }
 }

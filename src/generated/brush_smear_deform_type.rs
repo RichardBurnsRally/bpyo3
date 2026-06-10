@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushSmearDeformType {
             "DRAG" => Ok(Self::Drag),
             "PINCH" => Ok(Self::Pinch),
             "EXPAND" => Ok(Self::Expand),
-            _ => Err(PyValueError::new_err("invalid BrushSmearDeformType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushSmearDeformType: '{}'", &*str))),
         }
     }
 }

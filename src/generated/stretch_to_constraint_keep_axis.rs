@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StretchToConstraintKeepAxis {
             "PLANE_X" => Ok(Self::PlaneX),
             "PLANE_Z" => Ok(Self::PlaneZ),
             "SWING_Y" => Ok(Self::SwingY),
-            _ => Err(PyValueError::new_err("invalid StretchToConstraintKeepAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid StretchToConstraintKeepAxis: '{}'", &*str))),
         }
     }
 }

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripTransformFilter {
             "CUBIC_MITCHELL" => Ok(Self::CubicMitchell),
             "CUBIC_BSPLINE" => Ok(Self::CubicBspline),
             "BOX" => Ok(Self::Box),
-            _ => Err(PyValueError::new_err("invalid StripTransformFilter")),
+            _ => Err(PyValueError::new_err(format!("invalid StripTransformFilter: '{}'", &*str))),
         }
     }
 }

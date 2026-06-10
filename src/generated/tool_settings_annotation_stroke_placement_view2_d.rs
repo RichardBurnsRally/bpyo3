@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsAnnotationStrokePlacementVie
         match &*str {
             "IMAGE" => Ok(Self::Image),
             "VIEW" => Ok(Self::View),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsAnnotationStrokePlacementView2D")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsAnnotationStrokePlacementView2D: '{}'", &*str))),
         }
     }
 }

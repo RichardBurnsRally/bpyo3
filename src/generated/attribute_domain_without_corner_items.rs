@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeDomainWithoutCornerItems {
             "CURVE" => Ok(Self::Curve),
             "INSTANCE" => Ok(Self::Instance),
             "LAYER" => Ok(Self::Layer),
-            _ => Err(PyValueError::new_err("invalid AttributeDomainWithoutCornerItems")),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeDomainWithoutCornerItems: '{}'", &*str))),
         }
     }
 }

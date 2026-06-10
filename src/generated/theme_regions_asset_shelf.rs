@@ -22,6 +22,11 @@ impl Clone for ThemeRegionsAssetShelfPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeRegionsAssetShelfPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeRegionsAssetShelf<'py> {
+        ThemeRegionsAssetShelf(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeRegionsAssetShelf<'py> {
     const PYTHON_TYPE: &'static str = "ThemeRegionsAssetShelf";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

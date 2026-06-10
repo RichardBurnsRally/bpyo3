@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleThicknessPosition {
             "INSIDE" => Ok(Self::Inside),
             "OUTSIDE" => Ok(Self::Outside),
             "RELATIVE" => Ok(Self::Relative),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineStyleThicknessPosition")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleThicknessPosition: '{}'", &*str))),
         }
     }
 }

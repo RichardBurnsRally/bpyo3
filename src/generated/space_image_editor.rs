@@ -22,6 +22,11 @@ impl Clone for SpaceImageEditorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceImageEditorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceImageEditor<'py> {
+        SpaceImageEditor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceImageEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceImageEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -102,10 +107,16 @@ impl<'py> SpaceImageEditor<'py> {
     }
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.image_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_scopes(&self) -> PyResult<Scopes<'py>> {
         let x = self.bound().getattr("scopes")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.scopes: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_image_pin(&self) -> PyResult<bool> {
@@ -117,6 +128,9 @@ impl<'py> SpaceImageEditor<'py> {
     }
     pub fn get_sample_histogram(&self) -> PyResult<Histogram<'py>> {
         let x = self.bound().getattr("sample_histogram")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.sample_histogram: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_zoom(&self) -> PyResult<[f32; 2]> {
@@ -167,6 +181,9 @@ impl<'py> SpaceImageEditor<'py> {
     }
     pub fn get_uv_editor(&self) -> PyResult<SpaceUVEditor<'py>> {
         let x = self.bound().getattr("uv_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.uv_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_mode(&self) -> PyResult<SpaceImageModeAllItems> {
@@ -243,6 +260,9 @@ impl<'py> SpaceImageEditor<'py> {
     }
     pub fn get_overlay(&self) -> PyResult<SpaceImageOverlay<'py>> {
         let x = self.bound().getattr("overlay")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {

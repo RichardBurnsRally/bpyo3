@@ -22,6 +22,11 @@ impl Clone for SequencerTimelineOverlayPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SequencerTimelineOverlayPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SequencerTimelineOverlay<'py> {
+        SequencerTimelineOverlay(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerTimelineOverlay<'py> {
     const PYTHON_TYPE: &'static str = "SequencerTimelineOverlay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

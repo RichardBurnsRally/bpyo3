@@ -60,7 +60,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetTransformType {
             "SCALE_Y" => Ok(Self::ScaleY),
             "SCALE_Z" => Ok(Self::ScaleZ),
             "SCALE_AVG" => Ok(Self::ScaleAvg),
-            _ => Err(PyValueError::new_err("invalid DriverTargetTransformType")),
+            _ => Err(PyValueError::new_err(format!("invalid DriverTargetTransformType: '{}'", &*str))),
         }
     }
 }

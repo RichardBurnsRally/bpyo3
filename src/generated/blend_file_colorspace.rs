@@ -22,6 +22,11 @@ impl Clone for BlendFileColorspacePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendFileColorspacePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendFileColorspace<'py> {
+        BlendFileColorspace(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendFileColorspace<'py> {
     const PYTHON_TYPE: &'static str = "BlendFileColorspace";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

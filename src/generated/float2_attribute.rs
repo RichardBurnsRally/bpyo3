@@ -22,6 +22,11 @@ impl Clone for Float2AttributePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl Float2AttributePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Float2Attribute<'py> {
+        Float2Attribute(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Float2Attribute<'py> {
     const PYTHON_TYPE: &'static str = "Float2Attribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

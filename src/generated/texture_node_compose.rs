@@ -22,6 +22,11 @@ impl Clone for TextureNodeComposePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeComposePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeCompose<'py> {
+        TextureNodeCompose(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeCompose<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeCompose";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

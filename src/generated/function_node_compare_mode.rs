@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeCompareMode {
             "AVERAGE" => Ok(Self::Average),
             "DOT_PRODUCT" => Ok(Self::DotProduct),
             "DIRECTION" => Ok(Self::Direction),
-            _ => Err(PyValueError::new_err("invalid FunctionNodeCompareMode")),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeCompareMode: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleBrushPuffMode {
         match &*str {
             "ADD" => Ok(Self::Add),
             "SUB" => Ok(Self::Sub),
-            _ => Err(PyValueError::new_err("invalid ParticleBrushPuffMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleBrushPuffMode: '{}'", &*str))),
         }
     }
 }

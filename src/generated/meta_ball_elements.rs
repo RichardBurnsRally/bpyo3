@@ -22,6 +22,11 @@ impl Clone for MetaBallElementsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MetaBallElementsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MetaBallElements<'py> {
+        MetaBallElements(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MetaBallElements<'py> {
     const PYTHON_TYPE: &'static str = "MetaBallElements";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> MetaBallElements<'py> {
   }
     pub fn get_active(&self) -> PyResult<MetaElement<'py>> {
         let x = self.bound().getattr("active")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn new(

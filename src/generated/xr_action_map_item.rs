@@ -171,6 +171,11 @@ impl Clone for XrActionMapItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl XrActionMapItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> XrActionMapItem<'py> {
+        XrActionMapItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for XrActionMapItem<'py> {
     const PYTHON_TYPE: &'static str = "XrActionMapItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -237,6 +242,9 @@ impl<'py> XrActionMapItem<'py> {
     }
     pub fn get_op_properties(&self) -> PyResult<OperatorProperties<'py>> {
         let x = self.bound().getattr("op_properties")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.op_properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_op_mode(&self) -> PyResult<XrActionMapItemOpMode> {

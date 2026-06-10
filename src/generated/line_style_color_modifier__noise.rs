@@ -22,6 +22,11 @@ impl Clone for LineStyleColorModifier_NoisePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleColorModifier_NoisePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleColorModifier_Noise<'py> {
+        LineStyleColorModifier_Noise(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifier_Noise<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_Noise";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -93,6 +98,9 @@ impl<'py> LineStyleColorModifier_Noise<'py> {
     }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_amplitude(&self) -> PyResult<f32> {

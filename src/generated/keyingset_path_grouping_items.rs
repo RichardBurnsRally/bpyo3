@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for KeyingsetPathGroupingItems {
             "NAMED" => Ok(Self::Named),
             "NONE" => Ok(Self::None),
             "KEYINGSET" => Ok(Self::Keyingset),
-            _ => Err(PyValueError::new_err("invalid KeyingsetPathGroupingItems")),
+            _ => Err(PyValueError::new_err(format!("invalid KeyingsetPathGroupingItems: '{}'", &*str))),
         }
     }
 }

@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeCompareOperationItems {
             "NOT_EQUAL" => Ok(Self::NotEqual),
             "BRIGHTER" => Ok(Self::Brighter),
             "DARKER" => Ok(Self::Darker),
-            _ => Err(PyValueError::new_err("invalid NodeCompareOperationItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeCompareOperationItems: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorRampHueInterpolation {
             "FAR" => Ok(Self::Far),
             "CW" => Ok(Self::Cw),
             "CCW" => Ok(Self::Ccw),
-            _ => Err(PyValueError::new_err("invalid ColorRampHueInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorRampHueInterpolation: '{}'", &*str))),
         }
     }
 }

@@ -57,7 +57,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushCurvePresetItems {
             "POW4" => Ok(Self::Pow4),
             "INVSQUARE" => Ok(Self::Invsquare),
             "CONSTANT" => Ok(Self::Constant),
-            _ => Err(PyValueError::new_err("invalid BrushCurvePresetItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushCurvePresetItems: '{}'", &*str))),
         }
     }
 }

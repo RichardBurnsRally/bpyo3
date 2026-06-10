@@ -268,6 +268,11 @@ impl Clone for AnnotationLayerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AnnotationLayerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AnnotationLayer<'py> {
+        AnnotationLayer(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AnnotationLayer<'py> {
     const PYTHON_TYPE: &'static str = "AnnotationLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -316,6 +321,9 @@ impl<'py> AnnotationLayer<'py> {
     }
     pub fn get_active_frame(&self) -> PyResult<AnnotationFrame<'py>> {
         let x = self.bound().getattr("active_frame")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active_frame: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_annotation_opacity(&self) -> PyResult<f32> {

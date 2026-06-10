@@ -22,6 +22,11 @@ impl Clone for IDOverrideLibraryPropertyOperationsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IDOverrideLibraryPropertyOperationsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> IDOverrideLibraryPropertyOperations<'py> {
+        IDOverrideLibraryPropertyOperations(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for IDOverrideLibraryPropertyOperations<'py> {
     const PYTHON_TYPE: &'static str = "IDOverrideLibraryPropertyOperations";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

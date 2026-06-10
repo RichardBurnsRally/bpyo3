@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WaveModifierTextureCoords {
             "GLOBAL" => Ok(Self::Global),
             "OBJECT" => Ok(Self::Object),
             "UV" => Ok(Self::Uv),
-            _ => Err(PyValueError::new_err("invalid WaveModifierTextureCoords")),
+            _ => Err(PyValueError::new_err(format!("invalid WaveModifierTextureCoords: '{}'", &*str))),
         }
     }
 }

@@ -75,6 +75,11 @@ impl Clone for ShapeKeyPointPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShapeKeyPointPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShapeKeyPoint<'py> {
+        ShapeKeyPoint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShapeKeyPoint<'py> {
     const PYTHON_TYPE: &'static str = "ShapeKeyPoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -705,6 +705,11 @@ impl Clone for CameraPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CameraPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Camera<'py> {
+        Camera(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Camera<'py> {
     const PYTHON_TYPE: &'static str = "Camera";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -848,6 +853,9 @@ impl<'py> Camera<'py> {
     }
     pub fn get_stereo(&self) -> PyResult<CameraStereoData<'py>> {
         let x = self.bound().getattr("stereo")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.stereo: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_show_limits(&self) -> PyResult<bool> {
@@ -1132,6 +1140,9 @@ impl<'py> Camera<'py> {
     }
     pub fn get_dof(&self) -> PyResult<CameraDOFSettings<'py>> {
         let x = self.bound().getattr("dof")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.dof: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_background_images(&self) -> PyResult<CameraBackgroundImages<'py>> {
@@ -1140,14 +1151,23 @@ impl<'py> Camera<'py> {
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_cycles_custom(&self) -> PyResult<CyclesCustomCameraSettings<'py>> {
         let x = self.bound().getattr("cycles_custom")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles_custom: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_rbr_camera_settings(&self) -> PyResult<RBRCameraSettings<'py>> {
         let x = self.bound().getattr("rbr_camera_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.rbr_camera_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn view_frame(

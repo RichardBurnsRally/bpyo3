@@ -192,6 +192,11 @@ impl Clone for ModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Modifier<'py> {
+        Modifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Modifier<'py> {
     const PYTHON_TYPE: &'static str = "Modifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -396,260 +401,117 @@ pub enum SomeModifier<'py> {
     WireframeModifier(WireframeModifier<'py>),
 }
 impl<'py> IsModifier<'py> for SomeModifier<'py> {}
+impl<'py> SomeModifier<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("ArmatureModifier", |b| Self::ArmatureModifier(ArmatureModifier::unchecked_from_bound(b))),
+            ("ArrayModifier", |b| Self::ArrayModifier(ArrayModifier::unchecked_from_bound(b))),
+            ("BevelModifier", |b| Self::BevelModifier(BevelModifier::unchecked_from_bound(b))),
+            ("BooleanModifier", |b| Self::BooleanModifier(BooleanModifier::unchecked_from_bound(b))),
+            ("BuildModifier", |b| Self::BuildModifier(BuildModifier::unchecked_from_bound(b))),
+            ("CastModifier", |b| Self::CastModifier(CastModifier::unchecked_from_bound(b))),
+            ("ClothModifier", |b| Self::ClothModifier(ClothModifier::unchecked_from_bound(b))),
+            ("CollisionModifier", |b| Self::CollisionModifier(CollisionModifier::unchecked_from_bound(b))),
+            ("CorrectiveSmoothModifier", |b| Self::CorrectiveSmoothModifier(CorrectiveSmoothModifier::unchecked_from_bound(b))),
+            ("CurveModifier", |b| Self::CurveModifier(CurveModifier::unchecked_from_bound(b))),
+            ("DataTransferModifier", |b| Self::DataTransferModifier(DataTransferModifier::unchecked_from_bound(b))),
+            ("DecimateModifier", |b| Self::DecimateModifier(DecimateModifier::unchecked_from_bound(b))),
+            ("DisplaceModifier", |b| Self::DisplaceModifier(DisplaceModifier::unchecked_from_bound(b))),
+            ("DynamicPaintModifier", |b| Self::DynamicPaintModifier(DynamicPaintModifier::unchecked_from_bound(b))),
+            ("EdgeSplitModifier", |b| Self::EdgeSplitModifier(EdgeSplitModifier::unchecked_from_bound(b))),
+            ("ExplodeModifier", |b| Self::ExplodeModifier(ExplodeModifier::unchecked_from_bound(b))),
+            ("FluidModifier", |b| Self::FluidModifier(FluidModifier::unchecked_from_bound(b))),
+            ("GreasePencilArmatureModifier", |b| Self::GreasePencilArmatureModifier(GreasePencilArmatureModifier::unchecked_from_bound(b))),
+            ("GreasePencilArrayModifier", |b| Self::GreasePencilArrayModifier(GreasePencilArrayModifier::unchecked_from_bound(b))),
+            ("GreasePencilBuildModifier", |b| Self::GreasePencilBuildModifier(GreasePencilBuildModifier::unchecked_from_bound(b))),
+            ("GreasePencilColorModifier", |b| Self::GreasePencilColorModifier(GreasePencilColorModifier::unchecked_from_bound(b))),
+            ("GreasePencilDashModifierData", |b| Self::GreasePencilDashModifierData(GreasePencilDashModifierData::unchecked_from_bound(b))),
+            ("GreasePencilEnvelopeModifier", |b| Self::GreasePencilEnvelopeModifier(GreasePencilEnvelopeModifier::unchecked_from_bound(b))),
+            ("GreasePencilHookModifier", |b| Self::GreasePencilHookModifier(GreasePencilHookModifier::unchecked_from_bound(b))),
+            ("GreasePencilLatticeModifier", |b| Self::GreasePencilLatticeModifier(GreasePencilLatticeModifier::unchecked_from_bound(b))),
+            ("GreasePencilLengthModifier", |b| Self::GreasePencilLengthModifier(GreasePencilLengthModifier::unchecked_from_bound(b))),
+            ("GreasePencilLineartModifier", |b| Self::GreasePencilLineartModifier(GreasePencilLineartModifier::unchecked_from_bound(b))),
+            ("GreasePencilMirrorModifier", |b| Self::GreasePencilMirrorModifier(GreasePencilMirrorModifier::unchecked_from_bound(b))),
+            ("GreasePencilMultiplyModifier", |b| Self::GreasePencilMultiplyModifier(GreasePencilMultiplyModifier::unchecked_from_bound(b))),
+            ("GreasePencilNoiseModifier", |b| Self::GreasePencilNoiseModifier(GreasePencilNoiseModifier::unchecked_from_bound(b))),
+            ("GreasePencilOffsetModifier", |b| Self::GreasePencilOffsetModifier(GreasePencilOffsetModifier::unchecked_from_bound(b))),
+            ("GreasePencilOpacityModifier", |b| Self::GreasePencilOpacityModifier(GreasePencilOpacityModifier::unchecked_from_bound(b))),
+            ("GreasePencilOutlineModifier", |b| Self::GreasePencilOutlineModifier(GreasePencilOutlineModifier::unchecked_from_bound(b))),
+            ("GreasePencilShrinkwrapModifier", |b| Self::GreasePencilShrinkwrapModifier(GreasePencilShrinkwrapModifier::unchecked_from_bound(b))),
+            ("GreasePencilSimplifyModifier", |b| Self::GreasePencilSimplifyModifier(GreasePencilSimplifyModifier::unchecked_from_bound(b))),
+            ("GreasePencilSmoothModifier", |b| Self::GreasePencilSmoothModifier(GreasePencilSmoothModifier::unchecked_from_bound(b))),
+            ("GreasePencilSubdivModifier", |b| Self::GreasePencilSubdivModifier(GreasePencilSubdivModifier::unchecked_from_bound(b))),
+            ("GreasePencilTextureModifier", |b| Self::GreasePencilTextureModifier(GreasePencilTextureModifier::unchecked_from_bound(b))),
+            ("GreasePencilThickModifierData", |b| Self::GreasePencilThickModifierData(GreasePencilThickModifierData::unchecked_from_bound(b))),
+            ("GreasePencilTimeModifier", |b| Self::GreasePencilTimeModifier(GreasePencilTimeModifier::unchecked_from_bound(b))),
+            ("GreasePencilTintModifier", |b| Self::GreasePencilTintModifier(GreasePencilTintModifier::unchecked_from_bound(b))),
+            ("GreasePencilWeightAngleModifier", |b| Self::GreasePencilWeightAngleModifier(GreasePencilWeightAngleModifier::unchecked_from_bound(b))),
+            ("GreasePencilWeightProximityModifier", |b| Self::GreasePencilWeightProximityModifier(GreasePencilWeightProximityModifier::unchecked_from_bound(b))),
+            ("HookModifier", |b| Self::HookModifier(HookModifier::unchecked_from_bound(b))),
+            ("LaplacianDeformModifier", |b| Self::LaplacianDeformModifier(LaplacianDeformModifier::unchecked_from_bound(b))),
+            ("LaplacianSmoothModifier", |b| Self::LaplacianSmoothModifier(LaplacianSmoothModifier::unchecked_from_bound(b))),
+            ("LatticeModifier", |b| Self::LatticeModifier(LatticeModifier::unchecked_from_bound(b))),
+            ("MaskModifier", |b| Self::MaskModifier(MaskModifier::unchecked_from_bound(b))),
+            ("MeshCacheModifier", |b| Self::MeshCacheModifier(MeshCacheModifier::unchecked_from_bound(b))),
+            ("MeshDeformModifier", |b| Self::MeshDeformModifier(MeshDeformModifier::unchecked_from_bound(b))),
+            ("MeshSequenceCacheModifier", |b| Self::MeshSequenceCacheModifier(MeshSequenceCacheModifier::unchecked_from_bound(b))),
+            ("MeshToVolumeModifier", |b| Self::MeshToVolumeModifier(MeshToVolumeModifier::unchecked_from_bound(b))),
+            ("MirrorModifier", |b| Self::MirrorModifier(MirrorModifier::unchecked_from_bound(b))),
+            ("MultiresModifier", |b| Self::MultiresModifier(MultiresModifier::unchecked_from_bound(b))),
+            ("NodesModifier", |b| Self::NodesModifier(NodesModifier::unchecked_from_bound(b))),
+            ("NormalEditModifier", |b| Self::NormalEditModifier(NormalEditModifier::unchecked_from_bound(b))),
+            ("OceanModifier", |b| Self::OceanModifier(OceanModifier::unchecked_from_bound(b))),
+            ("ParticleInstanceModifier", |b| Self::ParticleInstanceModifier(ParticleInstanceModifier::unchecked_from_bound(b))),
+            ("ParticleSystemModifier", |b| Self::ParticleSystemModifier(ParticleSystemModifier::unchecked_from_bound(b))),
+            ("RemeshModifier", |b| Self::RemeshModifier(RemeshModifier::unchecked_from_bound(b))),
+            ("ScrewModifier", |b| Self::ScrewModifier(ScrewModifier::unchecked_from_bound(b))),
+            ("ShrinkwrapModifier", |b| Self::ShrinkwrapModifier(ShrinkwrapModifier::unchecked_from_bound(b))),
+            ("SimpleDeformModifier", |b| Self::SimpleDeformModifier(SimpleDeformModifier::unchecked_from_bound(b))),
+            ("SkinModifier", |b| Self::SkinModifier(SkinModifier::unchecked_from_bound(b))),
+            ("SmoothModifier", |b| Self::SmoothModifier(SmoothModifier::unchecked_from_bound(b))),
+            ("SoftBodyModifier", |b| Self::SoftBodyModifier(SoftBodyModifier::unchecked_from_bound(b))),
+            ("SolidifyModifier", |b| Self::SolidifyModifier(SolidifyModifier::unchecked_from_bound(b))),
+            ("SubsurfModifier", |b| Self::SubsurfModifier(SubsurfModifier::unchecked_from_bound(b))),
+            ("SurfaceDeformModifier", |b| Self::SurfaceDeformModifier(SurfaceDeformModifier::unchecked_from_bound(b))),
+            ("SurfaceModifier", |b| Self::SurfaceModifier(SurfaceModifier::unchecked_from_bound(b))),
+            ("TriangulateModifier", |b| Self::TriangulateModifier(TriangulateModifier::unchecked_from_bound(b))),
+            ("UVProjectModifier", |b| Self::UVProjectModifier(UVProjectModifier::unchecked_from_bound(b))),
+            ("UVWarpModifier", |b| Self::UVWarpModifier(UVWarpModifier::unchecked_from_bound(b))),
+            ("VertexWeightEditModifier", |b| Self::VertexWeightEditModifier(VertexWeightEditModifier::unchecked_from_bound(b))),
+            ("VertexWeightMixModifier", |b| Self::VertexWeightMixModifier(VertexWeightMixModifier::unchecked_from_bound(b))),
+            ("VertexWeightProximityModifier", |b| Self::VertexWeightProximityModifier(VertexWeightProximityModifier::unchecked_from_bound(b))),
+            ("VolumeDisplaceModifier", |b| Self::VolumeDisplaceModifier(VolumeDisplaceModifier::unchecked_from_bound(b))),
+            ("VolumeToMeshModifier", |b| Self::VolumeToMeshModifier(VolumeToMeshModifier::unchecked_from_bound(b))),
+            ("WarpModifier", |b| Self::WarpModifier(WarpModifier::unchecked_from_bound(b))),
+            ("WaveModifier", |b| Self::WaveModifier(WaveModifier::unchecked_from_bound(b))),
+            ("WeightedNormalModifier", |b| Self::WeightedNormalModifier(WeightedNormalModifier::unchecked_from_bound(b))),
+            ("WeldModifier", |b| Self::WeldModifier(WeldModifier::unchecked_from_bound(b))),
+            ("WireframeModifier", |b| Self::WireframeModifier(WireframeModifier::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeModifier: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeModifier<'py> {
     const PYTHON_TYPE: &'static str = "Modifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == ArmatureModifier::PYTHON_TYPE {
-            return Self::ArmatureModifier(ArmatureModifier::unchecked_from_bound(raw));
-        }
-        if typ == ArrayModifier::PYTHON_TYPE {
-            return Self::ArrayModifier(ArrayModifier::unchecked_from_bound(raw));
-        }
-        if typ == BevelModifier::PYTHON_TYPE {
-            return Self::BevelModifier(BevelModifier::unchecked_from_bound(raw));
-        }
-        if typ == BooleanModifier::PYTHON_TYPE {
-            return Self::BooleanModifier(BooleanModifier::unchecked_from_bound(raw));
-        }
-        if typ == BuildModifier::PYTHON_TYPE {
-            return Self::BuildModifier(BuildModifier::unchecked_from_bound(raw));
-        }
-        if typ == CastModifier::PYTHON_TYPE {
-            return Self::CastModifier(CastModifier::unchecked_from_bound(raw));
-        }
-        if typ == ClothModifier::PYTHON_TYPE {
-            return Self::ClothModifier(ClothModifier::unchecked_from_bound(raw));
-        }
-        if typ == CollisionModifier::PYTHON_TYPE {
-            return Self::CollisionModifier(CollisionModifier::unchecked_from_bound(raw));
-        }
-        if typ == CorrectiveSmoothModifier::PYTHON_TYPE {
-            return Self::CorrectiveSmoothModifier(CorrectiveSmoothModifier::unchecked_from_bound(raw));
-        }
-        if typ == CurveModifier::PYTHON_TYPE {
-            return Self::CurveModifier(CurveModifier::unchecked_from_bound(raw));
-        }
-        if typ == DataTransferModifier::PYTHON_TYPE {
-            return Self::DataTransferModifier(DataTransferModifier::unchecked_from_bound(raw));
-        }
-        if typ == DecimateModifier::PYTHON_TYPE {
-            return Self::DecimateModifier(DecimateModifier::unchecked_from_bound(raw));
-        }
-        if typ == DisplaceModifier::PYTHON_TYPE {
-            return Self::DisplaceModifier(DisplaceModifier::unchecked_from_bound(raw));
-        }
-        if typ == DynamicPaintModifier::PYTHON_TYPE {
-            return Self::DynamicPaintModifier(DynamicPaintModifier::unchecked_from_bound(raw));
-        }
-        if typ == EdgeSplitModifier::PYTHON_TYPE {
-            return Self::EdgeSplitModifier(EdgeSplitModifier::unchecked_from_bound(raw));
-        }
-        if typ == ExplodeModifier::PYTHON_TYPE {
-            return Self::ExplodeModifier(ExplodeModifier::unchecked_from_bound(raw));
-        }
-        if typ == FluidModifier::PYTHON_TYPE {
-            return Self::FluidModifier(FluidModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilArmatureModifier::PYTHON_TYPE {
-            return Self::GreasePencilArmatureModifier(GreasePencilArmatureModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilArrayModifier::PYTHON_TYPE {
-            return Self::GreasePencilArrayModifier(GreasePencilArrayModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilBuildModifier::PYTHON_TYPE {
-            return Self::GreasePencilBuildModifier(GreasePencilBuildModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilColorModifier::PYTHON_TYPE {
-            return Self::GreasePencilColorModifier(GreasePencilColorModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilDashModifierData::PYTHON_TYPE {
-            return Self::GreasePencilDashModifierData(GreasePencilDashModifierData::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilEnvelopeModifier::PYTHON_TYPE {
-            return Self::GreasePencilEnvelopeModifier(GreasePencilEnvelopeModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilHookModifier::PYTHON_TYPE {
-            return Self::GreasePencilHookModifier(GreasePencilHookModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilLatticeModifier::PYTHON_TYPE {
-            return Self::GreasePencilLatticeModifier(GreasePencilLatticeModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilLengthModifier::PYTHON_TYPE {
-            return Self::GreasePencilLengthModifier(GreasePencilLengthModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilLineartModifier::PYTHON_TYPE {
-            return Self::GreasePencilLineartModifier(GreasePencilLineartModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilMirrorModifier::PYTHON_TYPE {
-            return Self::GreasePencilMirrorModifier(GreasePencilMirrorModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilMultiplyModifier::PYTHON_TYPE {
-            return Self::GreasePencilMultiplyModifier(GreasePencilMultiplyModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilNoiseModifier::PYTHON_TYPE {
-            return Self::GreasePencilNoiseModifier(GreasePencilNoiseModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilOffsetModifier::PYTHON_TYPE {
-            return Self::GreasePencilOffsetModifier(GreasePencilOffsetModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilOpacityModifier::PYTHON_TYPE {
-            return Self::GreasePencilOpacityModifier(GreasePencilOpacityModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilOutlineModifier::PYTHON_TYPE {
-            return Self::GreasePencilOutlineModifier(GreasePencilOutlineModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilShrinkwrapModifier::PYTHON_TYPE {
-            return Self::GreasePencilShrinkwrapModifier(GreasePencilShrinkwrapModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilSimplifyModifier::PYTHON_TYPE {
-            return Self::GreasePencilSimplifyModifier(GreasePencilSimplifyModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilSmoothModifier::PYTHON_TYPE {
-            return Self::GreasePencilSmoothModifier(GreasePencilSmoothModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilSubdivModifier::PYTHON_TYPE {
-            return Self::GreasePencilSubdivModifier(GreasePencilSubdivModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilTextureModifier::PYTHON_TYPE {
-            return Self::GreasePencilTextureModifier(GreasePencilTextureModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilThickModifierData::PYTHON_TYPE {
-            return Self::GreasePencilThickModifierData(GreasePencilThickModifierData::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilTimeModifier::PYTHON_TYPE {
-            return Self::GreasePencilTimeModifier(GreasePencilTimeModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilTintModifier::PYTHON_TYPE {
-            return Self::GreasePencilTintModifier(GreasePencilTintModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilWeightAngleModifier::PYTHON_TYPE {
-            return Self::GreasePencilWeightAngleModifier(GreasePencilWeightAngleModifier::unchecked_from_bound(raw));
-        }
-        if typ == GreasePencilWeightProximityModifier::PYTHON_TYPE {
-            return Self::GreasePencilWeightProximityModifier(GreasePencilWeightProximityModifier::unchecked_from_bound(raw));
-        }
-        if typ == HookModifier::PYTHON_TYPE {
-            return Self::HookModifier(HookModifier::unchecked_from_bound(raw));
-        }
-        if typ == LaplacianDeformModifier::PYTHON_TYPE {
-            return Self::LaplacianDeformModifier(LaplacianDeformModifier::unchecked_from_bound(raw));
-        }
-        if typ == LaplacianSmoothModifier::PYTHON_TYPE {
-            return Self::LaplacianSmoothModifier(LaplacianSmoothModifier::unchecked_from_bound(raw));
-        }
-        if typ == LatticeModifier::PYTHON_TYPE {
-            return Self::LatticeModifier(LatticeModifier::unchecked_from_bound(raw));
-        }
-        if typ == MaskModifier::PYTHON_TYPE {
-            return Self::MaskModifier(MaskModifier::unchecked_from_bound(raw));
-        }
-        if typ == MeshCacheModifier::PYTHON_TYPE {
-            return Self::MeshCacheModifier(MeshCacheModifier::unchecked_from_bound(raw));
-        }
-        if typ == MeshDeformModifier::PYTHON_TYPE {
-            return Self::MeshDeformModifier(MeshDeformModifier::unchecked_from_bound(raw));
-        }
-        if typ == MeshSequenceCacheModifier::PYTHON_TYPE {
-            return Self::MeshSequenceCacheModifier(MeshSequenceCacheModifier::unchecked_from_bound(raw));
-        }
-        if typ == MeshToVolumeModifier::PYTHON_TYPE {
-            return Self::MeshToVolumeModifier(MeshToVolumeModifier::unchecked_from_bound(raw));
-        }
-        if typ == MirrorModifier::PYTHON_TYPE {
-            return Self::MirrorModifier(MirrorModifier::unchecked_from_bound(raw));
-        }
-        if typ == MultiresModifier::PYTHON_TYPE {
-            return Self::MultiresModifier(MultiresModifier::unchecked_from_bound(raw));
-        }
-        if typ == NodesModifier::PYTHON_TYPE {
-            return Self::NodesModifier(NodesModifier::unchecked_from_bound(raw));
-        }
-        if typ == NormalEditModifier::PYTHON_TYPE {
-            return Self::NormalEditModifier(NormalEditModifier::unchecked_from_bound(raw));
-        }
-        if typ == OceanModifier::PYTHON_TYPE {
-            return Self::OceanModifier(OceanModifier::unchecked_from_bound(raw));
-        }
-        if typ == ParticleInstanceModifier::PYTHON_TYPE {
-            return Self::ParticleInstanceModifier(ParticleInstanceModifier::unchecked_from_bound(raw));
-        }
-        if typ == ParticleSystemModifier::PYTHON_TYPE {
-            return Self::ParticleSystemModifier(ParticleSystemModifier::unchecked_from_bound(raw));
-        }
-        if typ == RemeshModifier::PYTHON_TYPE {
-            return Self::RemeshModifier(RemeshModifier::unchecked_from_bound(raw));
-        }
-        if typ == ScrewModifier::PYTHON_TYPE {
-            return Self::ScrewModifier(ScrewModifier::unchecked_from_bound(raw));
-        }
-        if typ == ShrinkwrapModifier::PYTHON_TYPE {
-            return Self::ShrinkwrapModifier(ShrinkwrapModifier::unchecked_from_bound(raw));
-        }
-        if typ == SimpleDeformModifier::PYTHON_TYPE {
-            return Self::SimpleDeformModifier(SimpleDeformModifier::unchecked_from_bound(raw));
-        }
-        if typ == SkinModifier::PYTHON_TYPE {
-            return Self::SkinModifier(SkinModifier::unchecked_from_bound(raw));
-        }
-        if typ == SmoothModifier::PYTHON_TYPE {
-            return Self::SmoothModifier(SmoothModifier::unchecked_from_bound(raw));
-        }
-        if typ == SoftBodyModifier::PYTHON_TYPE {
-            return Self::SoftBodyModifier(SoftBodyModifier::unchecked_from_bound(raw));
-        }
-        if typ == SolidifyModifier::PYTHON_TYPE {
-            return Self::SolidifyModifier(SolidifyModifier::unchecked_from_bound(raw));
-        }
-        if typ == SubsurfModifier::PYTHON_TYPE {
-            return Self::SubsurfModifier(SubsurfModifier::unchecked_from_bound(raw));
-        }
-        if typ == SurfaceDeformModifier::PYTHON_TYPE {
-            return Self::SurfaceDeformModifier(SurfaceDeformModifier::unchecked_from_bound(raw));
-        }
-        if typ == SurfaceModifier::PYTHON_TYPE {
-            return Self::SurfaceModifier(SurfaceModifier::unchecked_from_bound(raw));
-        }
-        if typ == TriangulateModifier::PYTHON_TYPE {
-            return Self::TriangulateModifier(TriangulateModifier::unchecked_from_bound(raw));
-        }
-        if typ == UVProjectModifier::PYTHON_TYPE {
-            return Self::UVProjectModifier(UVProjectModifier::unchecked_from_bound(raw));
-        }
-        if typ == UVWarpModifier::PYTHON_TYPE {
-            return Self::UVWarpModifier(UVWarpModifier::unchecked_from_bound(raw));
-        }
-        if typ == VertexWeightEditModifier::PYTHON_TYPE {
-            return Self::VertexWeightEditModifier(VertexWeightEditModifier::unchecked_from_bound(raw));
-        }
-        if typ == VertexWeightMixModifier::PYTHON_TYPE {
-            return Self::VertexWeightMixModifier(VertexWeightMixModifier::unchecked_from_bound(raw));
-        }
-        if typ == VertexWeightProximityModifier::PYTHON_TYPE {
-            return Self::VertexWeightProximityModifier(VertexWeightProximityModifier::unchecked_from_bound(raw));
-        }
-        if typ == VolumeDisplaceModifier::PYTHON_TYPE {
-            return Self::VolumeDisplaceModifier(VolumeDisplaceModifier::unchecked_from_bound(raw));
-        }
-        if typ == VolumeToMeshModifier::PYTHON_TYPE {
-            return Self::VolumeToMeshModifier(VolumeToMeshModifier::unchecked_from_bound(raw));
-        }
-        if typ == WarpModifier::PYTHON_TYPE {
-            return Self::WarpModifier(WarpModifier::unchecked_from_bound(raw));
-        }
-        if typ == WaveModifier::PYTHON_TYPE {
-            return Self::WaveModifier(WaveModifier::unchecked_from_bound(raw));
-        }
-        if typ == WeightedNormalModifier::PYTHON_TYPE {
-            return Self::WeightedNormalModifier(WeightedNormalModifier::unchecked_from_bound(raw));
-        }
-        if typ == WeldModifier::PYTHON_TYPE {
-            return Self::WeldModifier(WeldModifier::unchecked_from_bound(raw));
-        }
-        if typ == WireframeModifier::PYTHON_TYPE {
-            return Self::WireframeModifier(WireframeModifier::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -834,92 +696,6 @@ impl<'py> IntoPyObject<'py> for SomeModifier<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeModifier<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "ArmatureModifier" => Ok(Self::ArmatureModifier(ob.extract()?)),
-            "ArrayModifier" => Ok(Self::ArrayModifier(ob.extract()?)),
-            "BevelModifier" => Ok(Self::BevelModifier(ob.extract()?)),
-            "BooleanModifier" => Ok(Self::BooleanModifier(ob.extract()?)),
-            "BuildModifier" => Ok(Self::BuildModifier(ob.extract()?)),
-            "CastModifier" => Ok(Self::CastModifier(ob.extract()?)),
-            "ClothModifier" => Ok(Self::ClothModifier(ob.extract()?)),
-            "CollisionModifier" => Ok(Self::CollisionModifier(ob.extract()?)),
-            "CorrectiveSmoothModifier" => Ok(Self::CorrectiveSmoothModifier(ob.extract()?)),
-            "CurveModifier" => Ok(Self::CurveModifier(ob.extract()?)),
-            "DataTransferModifier" => Ok(Self::DataTransferModifier(ob.extract()?)),
-            "DecimateModifier" => Ok(Self::DecimateModifier(ob.extract()?)),
-            "DisplaceModifier" => Ok(Self::DisplaceModifier(ob.extract()?)),
-            "DynamicPaintModifier" => Ok(Self::DynamicPaintModifier(ob.extract()?)),
-            "EdgeSplitModifier" => Ok(Self::EdgeSplitModifier(ob.extract()?)),
-            "ExplodeModifier" => Ok(Self::ExplodeModifier(ob.extract()?)),
-            "FluidModifier" => Ok(Self::FluidModifier(ob.extract()?)),
-            "GreasePencilArmatureModifier" => Ok(Self::GreasePencilArmatureModifier(ob.extract()?)),
-            "GreasePencilArrayModifier" => Ok(Self::GreasePencilArrayModifier(ob.extract()?)),
-            "GreasePencilBuildModifier" => Ok(Self::GreasePencilBuildModifier(ob.extract()?)),
-            "GreasePencilColorModifier" => Ok(Self::GreasePencilColorModifier(ob.extract()?)),
-            "GreasePencilDashModifierData" => Ok(Self::GreasePencilDashModifierData(ob.extract()?)),
-            "GreasePencilEnvelopeModifier" => Ok(Self::GreasePencilEnvelopeModifier(ob.extract()?)),
-            "GreasePencilHookModifier" => Ok(Self::GreasePencilHookModifier(ob.extract()?)),
-            "GreasePencilLatticeModifier" => Ok(Self::GreasePencilLatticeModifier(ob.extract()?)),
-            "GreasePencilLengthModifier" => Ok(Self::GreasePencilLengthModifier(ob.extract()?)),
-            "GreasePencilLineartModifier" => Ok(Self::GreasePencilLineartModifier(ob.extract()?)),
-            "GreasePencilMirrorModifier" => Ok(Self::GreasePencilMirrorModifier(ob.extract()?)),
-            "GreasePencilMultiplyModifier" => Ok(Self::GreasePencilMultiplyModifier(ob.extract()?)),
-            "GreasePencilNoiseModifier" => Ok(Self::GreasePencilNoiseModifier(ob.extract()?)),
-            "GreasePencilOffsetModifier" => Ok(Self::GreasePencilOffsetModifier(ob.extract()?)),
-            "GreasePencilOpacityModifier" => Ok(Self::GreasePencilOpacityModifier(ob.extract()?)),
-            "GreasePencilOutlineModifier" => Ok(Self::GreasePencilOutlineModifier(ob.extract()?)),
-            "GreasePencilShrinkwrapModifier" => Ok(Self::GreasePencilShrinkwrapModifier(ob.extract()?)),
-            "GreasePencilSimplifyModifier" => Ok(Self::GreasePencilSimplifyModifier(ob.extract()?)),
-            "GreasePencilSmoothModifier" => Ok(Self::GreasePencilSmoothModifier(ob.extract()?)),
-            "GreasePencilSubdivModifier" => Ok(Self::GreasePencilSubdivModifier(ob.extract()?)),
-            "GreasePencilTextureModifier" => Ok(Self::GreasePencilTextureModifier(ob.extract()?)),
-            "GreasePencilThickModifierData" => Ok(Self::GreasePencilThickModifierData(ob.extract()?)),
-            "GreasePencilTimeModifier" => Ok(Self::GreasePencilTimeModifier(ob.extract()?)),
-            "GreasePencilTintModifier" => Ok(Self::GreasePencilTintModifier(ob.extract()?)),
-            "GreasePencilWeightAngleModifier" => Ok(Self::GreasePencilWeightAngleModifier(ob.extract()?)),
-            "GreasePencilWeightProximityModifier" => Ok(Self::GreasePencilWeightProximityModifier(ob.extract()?)),
-            "HookModifier" => Ok(Self::HookModifier(ob.extract()?)),
-            "LaplacianDeformModifier" => Ok(Self::LaplacianDeformModifier(ob.extract()?)),
-            "LaplacianSmoothModifier" => Ok(Self::LaplacianSmoothModifier(ob.extract()?)),
-            "LatticeModifier" => Ok(Self::LatticeModifier(ob.extract()?)),
-            "MaskModifier" => Ok(Self::MaskModifier(ob.extract()?)),
-            "MeshCacheModifier" => Ok(Self::MeshCacheModifier(ob.extract()?)),
-            "MeshDeformModifier" => Ok(Self::MeshDeformModifier(ob.extract()?)),
-            "MeshSequenceCacheModifier" => Ok(Self::MeshSequenceCacheModifier(ob.extract()?)),
-            "MeshToVolumeModifier" => Ok(Self::MeshToVolumeModifier(ob.extract()?)),
-            "MirrorModifier" => Ok(Self::MirrorModifier(ob.extract()?)),
-            "MultiresModifier" => Ok(Self::MultiresModifier(ob.extract()?)),
-            "NodesModifier" => Ok(Self::NodesModifier(ob.extract()?)),
-            "NormalEditModifier" => Ok(Self::NormalEditModifier(ob.extract()?)),
-            "OceanModifier" => Ok(Self::OceanModifier(ob.extract()?)),
-            "ParticleInstanceModifier" => Ok(Self::ParticleInstanceModifier(ob.extract()?)),
-            "ParticleSystemModifier" => Ok(Self::ParticleSystemModifier(ob.extract()?)),
-            "RemeshModifier" => Ok(Self::RemeshModifier(ob.extract()?)),
-            "ScrewModifier" => Ok(Self::ScrewModifier(ob.extract()?)),
-            "ShrinkwrapModifier" => Ok(Self::ShrinkwrapModifier(ob.extract()?)),
-            "SimpleDeformModifier" => Ok(Self::SimpleDeformModifier(ob.extract()?)),
-            "SkinModifier" => Ok(Self::SkinModifier(ob.extract()?)),
-            "SmoothModifier" => Ok(Self::SmoothModifier(ob.extract()?)),
-            "SoftBodyModifier" => Ok(Self::SoftBodyModifier(ob.extract()?)),
-            "SolidifyModifier" => Ok(Self::SolidifyModifier(ob.extract()?)),
-            "SubsurfModifier" => Ok(Self::SubsurfModifier(ob.extract()?)),
-            "SurfaceDeformModifier" => Ok(Self::SurfaceDeformModifier(ob.extract()?)),
-            "SurfaceModifier" => Ok(Self::SurfaceModifier(ob.extract()?)),
-            "TriangulateModifier" => Ok(Self::TriangulateModifier(ob.extract()?)),
-            "UVProjectModifier" => Ok(Self::UVProjectModifier(ob.extract()?)),
-            "UVWarpModifier" => Ok(Self::UVWarpModifier(ob.extract()?)),
-            "VertexWeightEditModifier" => Ok(Self::VertexWeightEditModifier(ob.extract()?)),
-            "VertexWeightMixModifier" => Ok(Self::VertexWeightMixModifier(ob.extract()?)),
-            "VertexWeightProximityModifier" => Ok(Self::VertexWeightProximityModifier(ob.extract()?)),
-            "VolumeDisplaceModifier" => Ok(Self::VolumeDisplaceModifier(ob.extract()?)),
-            "VolumeToMeshModifier" => Ok(Self::VolumeToMeshModifier(ob.extract()?)),
-            "WarpModifier" => Ok(Self::WarpModifier(ob.extract()?)),
-            "WaveModifier" => Ok(Self::WaveModifier(ob.extract()?)),
-            "WeightedNormalModifier" => Ok(Self::WeightedNormalModifier(ob.extract()?)),
-            "WeldModifier" => Ok(Self::WeldModifier(ob.extract()?)),
-            "WireframeModifier" => Ok(Self::WireframeModifier(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid Modifier")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

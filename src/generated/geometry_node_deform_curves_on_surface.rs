@@ -22,6 +22,11 @@ impl Clone for GeometryNodeDeformCurvesOnSurfacePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeDeformCurvesOnSurfacePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeDeformCurvesOnSurface<'py> {
+        GeometryNodeDeformCurvesOnSurface(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeDeformCurvesOnSurface<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeDeformCurvesOnSurface";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

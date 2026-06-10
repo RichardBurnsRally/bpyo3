@@ -22,6 +22,11 @@ impl Clone for wmOwnerIDsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl wmOwnerIDsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> wmOwnerIDs<'py> {
+        wmOwnerIDs(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for wmOwnerIDs<'py> {
     const PYTHON_TYPE: &'static str = "wmOwnerIDs";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

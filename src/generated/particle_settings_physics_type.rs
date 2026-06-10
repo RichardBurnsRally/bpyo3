@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsPhysicsType {
             "KEYED" => Ok(Self::Keyed),
             "BOIDS" => Ok(Self::Boids),
             "FLUID" => Ok(Self::Fluid),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsPhysicsType")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsPhysicsType: '{}'", &*str))),
         }
     }
 }

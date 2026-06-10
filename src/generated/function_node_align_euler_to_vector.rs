@@ -22,6 +22,11 @@ impl Clone for FunctionNodeAlignEulerToVectorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeAlignEulerToVectorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeAlignEulerToVector<'py> {
+        FunctionNodeAlignEulerToVector(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeAlignEulerToVector<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeAlignEulerToVector";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

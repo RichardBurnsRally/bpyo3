@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilDrawingType {
         match &*str {
             "DRAWING" => Ok(Self::Drawing),
             "REFERENCE" => Ok(Self::Reference),
-            _ => Err(PyValueError::new_err("invalid GreasePencilDrawingType")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilDrawingType: '{}'", &*str))),
         }
     }
 }

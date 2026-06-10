@@ -75,7 +75,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripsMetaNewEffectType {
             "GAUSSIAN_BLUR" => Ok(Self::GaussianBlur),
             "TEXT" => Ok(Self::Text),
             "COLORMIX" => Ok(Self::Colormix),
-            _ => Err(PyValueError::new_err("invalid StripsMetaNewEffectType")),
+            _ => Err(PyValueError::new_err(format!("invalid StripsMetaNewEffectType: '{}'", &*str))),
         }
     }
 }

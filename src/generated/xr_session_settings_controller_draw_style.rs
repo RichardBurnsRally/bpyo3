@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for XrSessionSettingsControllerDrawStyle {
             "LIGHT" => Ok(Self::Light),
             "DARK_RAY" => Ok(Self::DarkRay),
             "LIGHT_RAY" => Ok(Self::LightRay),
-            _ => Err(PyValueError::new_err("invalid XrSessionSettingsControllerDrawStyle")),
+            _ => Err(PyValueError::new_err(format!("invalid XrSessionSettingsControllerDrawStyle: '{}'", &*str))),
         }
     }
 }

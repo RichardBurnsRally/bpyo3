@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MetaelemTypeItems {
             "PLANE" => Ok(Self::Plane),
             "ELLIPSOID" => Ok(Self::Ellipsoid),
             "CUBE" => Ok(Self::Cube),
-            _ => Err(PyValueError::new_err("invalid MetaelemTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid MetaelemTypeItems: '{}'", &*str))),
         }
     }
 }

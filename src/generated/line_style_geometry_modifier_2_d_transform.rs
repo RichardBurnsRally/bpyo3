@@ -22,6 +22,11 @@ impl Clone for LineStyleGeometryModifier_2DTransformPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleGeometryModifier_2DTransformPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_2DTransform<'py> {
+        LineStyleGeometryModifier_2DTransform(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_2DTransform<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_2DTransform";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierLimitMethod {
             "ANGLE" => Ok(Self::Angle),
             "WEIGHT" => Ok(Self::Weight),
             "VGROUP" => Ok(Self::Vgroup),
-            _ => Err(PyValueError::new_err("invalid BevelModifierLimitMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierLimitMethod: '{}'", &*str))),
         }
     }
 }

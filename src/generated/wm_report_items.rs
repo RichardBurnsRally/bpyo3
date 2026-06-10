@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WmReportItems {
             "ERROR_INVALID_INPUT" => Ok(Self::ErrorInvalidInput),
             "ERROR_INVALID_CONTEXT" => Ok(Self::ErrorInvalidContext),
             "ERROR_OUT_OF_MEMORY" => Ok(Self::ErrorOutOfMemory),
-            _ => Err(PyValueError::new_err("invalid WmReportItems")),
+            _ => Err(PyValueError::new_err(format!("invalid WmReportItems: '{}'", &*str))),
         }
     }
 }

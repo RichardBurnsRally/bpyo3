@@ -201,6 +201,11 @@ impl Clone for WorldPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WorldPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> World<'py> {
+        World(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for World<'py> {
     const PYTHON_TYPE: &'static str = "World";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -239,6 +244,9 @@ impl<'py> World<'py> {
   }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_eevee_finite_volume(&self) -> PyResult<bool> {
@@ -257,14 +265,23 @@ impl<'py> World<'py> {
     }
     pub fn get_light_settings(&self) -> PyResult<WorldLighting<'py>> {
         let x = self.bound().getattr("light_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.light_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_mist_settings(&self) -> PyResult<WorldMistSettings<'py>> {
         let x = self.bound().getattr("mist_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.mist_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_nodes(&self) -> PyResult<bool> {
@@ -339,14 +356,23 @@ impl<'py> World<'py> {
     }
     pub fn get_cycles(&self) -> PyResult<CyclesWorldSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_cycles_visibility(&self) -> PyResult<CyclesVisibilitySettings<'py>> {
         let x = self.bound().getattr("cycles_visibility")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles_visibility: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_rbr_world_settings(&self) -> PyResult<RBRWorldSettings<'py>> {
         let x = self.bound().getattr("rbr_world_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.rbr_world_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn inline_shader_nodes(

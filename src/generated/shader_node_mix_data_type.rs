@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeMixDataType {
             "VECTOR" => Ok(Self::Vector),
             "RGBA" => Ok(Self::Rgba),
             "ROTATION" => Ok(Self::Rotation),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeMixDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeMixDataType: '{}'", &*str))),
         }
     }
 }

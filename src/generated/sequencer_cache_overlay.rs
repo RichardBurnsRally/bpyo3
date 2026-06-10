@@ -22,6 +22,11 @@ impl Clone for SequencerCacheOverlayPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SequencerCacheOverlayPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SequencerCacheOverlay<'py> {
+        SequencerCacheOverlay(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SequencerCacheOverlay<'py> {
     const PYTHON_TYPE: &'static str = "SequencerCacheOverlay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

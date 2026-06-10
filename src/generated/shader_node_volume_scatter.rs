@@ -22,6 +22,11 @@ impl Clone for ShaderNodeVolumeScatterPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeVolumeScatterPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeVolumeScatter<'py> {
+        ShaderNodeVolumeScatter(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVolumeScatter<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumeScatter";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

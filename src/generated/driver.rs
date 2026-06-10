@@ -22,6 +22,11 @@ impl Clone for DriverPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DriverPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Driver<'py> {
+        Driver(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Driver<'py> {
     const PYTHON_TYPE: &'static str = "Driver";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

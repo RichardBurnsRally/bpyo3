@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraSensorFit {
             "AUTO" => Ok(Self::Auto),
             "HORIZONTAL" => Ok(Self::Horizontal),
             "VERTICAL" => Ok(Self::Vertical),
-            _ => Err(PyValueError::new_err("invalid CameraSensorFit")),
+            _ => Err(PyValueError::new_err(format!("invalid CameraSensorFit: '{}'", &*str))),
         }
     }
 }

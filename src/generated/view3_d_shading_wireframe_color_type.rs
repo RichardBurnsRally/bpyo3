@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingWireframeColorType {
             "THEME" => Ok(Self::Theme),
             "OBJECT" => Ok(Self::Object),
             "RANDOM" => Ok(Self::Random),
-            _ => Err(PyValueError::new_err("invalid View3DShadingWireframeColorType")),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingWireframeColorType: '{}'", &*str))),
         }
     }
 }

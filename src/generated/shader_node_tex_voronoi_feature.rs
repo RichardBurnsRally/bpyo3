@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexVoronoiFeature {
             "SMOOTH_F1" => Ok(Self::SmoothF1),
             "DISTANCE_TO_EDGE" => Ok(Self::DistanceToEdge),
             "N_SPHERE_RADIUS" => Ok(Self::NSphereRadius),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexVoronoiFeature")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexVoronoiFeature: '{}'", &*str))),
         }
     }
 }

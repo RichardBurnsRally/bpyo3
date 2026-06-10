@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsDistribution {
             "JIT" => Ok(Self::Jit),
             "RAND" => Ok(Self::Rand),
             "GRID" => Ok(Self::Grid),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsDistribution")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsDistribution: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ItascPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ItascPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Itasc<'py> {
+        Itasc(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Itasc<'py> {
     const PYTHON_TYPE: &'static str = "Itasc";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

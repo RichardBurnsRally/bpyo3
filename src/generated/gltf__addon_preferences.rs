@@ -22,6 +22,11 @@ impl Clone for GLTF_AddonPreferencesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GLTF_AddonPreferencesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GLTF_AddonPreferences<'py> {
+        GLTF_AddonPreferences(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GLTF_AddonPreferences<'py> {
     const PYTHON_TYPE: &'static str = "GLTF_AddonPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

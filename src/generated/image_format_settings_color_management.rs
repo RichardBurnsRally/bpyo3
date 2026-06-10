@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageFormatSettingsColorManagement {
         match &*str {
             "FOLLOW_SCENE" => Ok(Self::FollowScene),
             "OVERRIDE" => Ok(Self::Override),
-            _ => Err(PyValueError::new_err("invalid ImageFormatSettingsColorManagement")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageFormatSettingsColorManagement: '{}'", &*str))),
         }
     }
 }

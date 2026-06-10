@@ -22,6 +22,11 @@ impl Clone for DataTransferModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DataTransferModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DataTransferModifier<'py> {
+        DataTransferModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DataTransferModifier<'py> {
     const PYTHON_TYPE: &'static str = "DataTransferModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMeshBooleanSolver {
             "EXACT" => Ok(Self::Exact),
             "FLOAT" => Ok(Self::Float),
             "MANIFOLD" => Ok(Self::Manifold),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeMeshBooleanSolver")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshBooleanSolver: '{}'", &*str))),
         }
     }
 }

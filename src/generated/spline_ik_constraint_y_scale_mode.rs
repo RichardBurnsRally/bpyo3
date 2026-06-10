@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SplineIKConstraintYScaleMode {
             "NONE" => Ok(Self::None),
             "FIT_CURVE" => Ok(Self::FitCurve),
             "BONE_ORIGINAL" => Ok(Self::BoneOriginal),
-            _ => Err(PyValueError::new_err("invalid SplineIKConstraintYScaleMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SplineIKConstraintYScaleMode: '{}'", &*str))),
         }
     }
 }

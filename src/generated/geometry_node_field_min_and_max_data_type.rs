@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeFieldMinAndMaxDataType {
             "FLOAT" => Ok(Self::Float),
             "INT" => Ok(Self::Int),
             "FLOAT_VECTOR" => Ok(Self::FloatVector),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeFieldMinAndMaxDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeFieldMinAndMaxDataType: '{}'", &*str))),
         }
     }
 }

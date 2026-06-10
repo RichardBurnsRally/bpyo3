@@ -87,7 +87,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpacePropertiesContext {
             "SHADERFX" => Ok(Self::Shaderfx),
             "STRIP" => Ok(Self::Strip),
             "STRIP_MODIFIER" => Ok(Self::StripModifier),
-            _ => Err(PyValueError::new_err("invalid SpacePropertiesContext")),
+            _ => Err(PyValueError::new_err(format!("invalid SpacePropertiesContext: '{}'", &*str))),
         }
     }
 }

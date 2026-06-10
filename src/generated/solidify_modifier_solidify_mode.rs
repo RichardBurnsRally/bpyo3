@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SolidifyModifierSolidifyMode {
         match &*str {
             "EXTRUDE" => Ok(Self::Extrude),
             "NON_MANIFOLD" => Ok(Self::NonManifold),
-            _ => Err(PyValueError::new_err("invalid SolidifyModifierSolidifyMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SolidifyModifierSolidifyMode: '{}'", &*str))),
         }
     }
 }

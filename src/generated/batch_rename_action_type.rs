@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BatchRenameActionType {
             "SET" => Ok(Self::Set),
             "STRIP" => Ok(Self::Strip),
             "CASE" => Ok(Self::Case),
-            _ => Err(PyValueError::new_err("invalid BatchRenameActionType")),
+            _ => Err(PyValueError::new_err(format!("invalid BatchRenameActionType: '{}'", &*str))),
         }
     }
 }

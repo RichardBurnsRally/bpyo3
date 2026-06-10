@@ -22,6 +22,11 @@ impl Clone for TextureNodeCombineColorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeCombineColorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeCombineColor<'py> {
+        TextureNodeCombineColor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeCombineColor<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeCombineColor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

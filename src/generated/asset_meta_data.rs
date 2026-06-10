@@ -22,6 +22,11 @@ impl Clone for AssetMetaDataPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AssetMetaDataPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AssetMetaData<'py> {
+        AssetMetaData(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AssetMetaData<'py> {
     const PYTHON_TYPE: &'static str = "AssetMetaData";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

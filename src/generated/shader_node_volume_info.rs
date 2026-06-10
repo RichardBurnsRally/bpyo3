@@ -22,6 +22,11 @@ impl Clone for ShaderNodeVolumeInfoPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeVolumeInfoPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeVolumeInfo<'py> {
+        ShaderNodeVolumeInfo(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVolumeInfo<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVolumeInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

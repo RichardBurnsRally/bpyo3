@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeTreeInterfaceSocketInOut {
         match &*str {
             "INPUT" => Ok(Self::Input),
             "OUTPUT" => Ok(Self::Output),
-            _ => Err(PyValueError::new_err("invalid NodeTreeInterfaceSocketInOut")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeTreeInterfaceSocketInOut: '{}'", &*str))),
         }
     }
 }

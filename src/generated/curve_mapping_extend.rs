@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveMappingExtend {
         match &*str {
             "HORIZONTAL" => Ok(Self::Horizontal),
             "EXTRAPOLATED" => Ok(Self::Extrapolated),
-            _ => Err(PyValueError::new_err("invalid CurveMappingExtend")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveMappingExtend: '{}'", &*str))),
         }
     }
 }

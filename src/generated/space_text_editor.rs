@@ -22,6 +22,11 @@ impl Clone for SpaceTextEditorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceTextEditorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceTextEditor<'py> {
+        SpaceTextEditor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceTextEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceTextEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

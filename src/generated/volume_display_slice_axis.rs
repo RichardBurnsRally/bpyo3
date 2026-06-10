@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeDisplaySliceAxis {
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err("invalid VolumeDisplaySliceAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplaySliceAxis: '{}'", &*str))),
         }
     }
 }

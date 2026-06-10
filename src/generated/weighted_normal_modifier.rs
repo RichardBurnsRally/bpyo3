@@ -22,6 +22,11 @@ impl Clone for WeightedNormalModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WeightedNormalModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> WeightedNormalModifier<'py> {
+        WeightedNormalModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for WeightedNormalModifier<'py> {
     const PYTHON_TYPE: &'static str = "WeightedNormalModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

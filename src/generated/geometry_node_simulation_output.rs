@@ -22,6 +22,11 @@ impl Clone for GeometryNodeSimulationOutputPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeSimulationOutputPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSimulationOutput<'py> {
+        GeometryNodeSimulationOutput(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSimulationOutput<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSimulationOutput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

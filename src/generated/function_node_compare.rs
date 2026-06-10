@@ -22,6 +22,11 @@ impl Clone for FunctionNodeComparePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeComparePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeCompare<'py> {
+        FunctionNodeCompare(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeCompare<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeCompare";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

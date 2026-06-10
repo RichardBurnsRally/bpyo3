@@ -153,6 +153,11 @@ impl Clone for UDIMTilePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl UDIMTilePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> UDIMTile<'py> {
+        UDIMTile(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for UDIMTile<'py> {
     const PYTHON_TYPE: &'static str = "UDIMTile";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

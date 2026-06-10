@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeDomainItems {
             "CURVE" => Ok(Self::Curve),
             "INSTANCE" => Ok(Self::Instance),
             "LAYER" => Ok(Self::Layer),
-            _ => Err(PyValueError::new_err("invalid AttributeDomainItems")),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeDomainItems: '{}'", &*str))),
         }
     }
 }

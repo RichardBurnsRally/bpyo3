@@ -22,6 +22,11 @@ impl Clone for KeyingSetsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KeyingSetsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> KeyingSets<'py> {
+        KeyingSets(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for KeyingSets<'py> {
     const PYTHON_TYPE: &'static str = "KeyingSets";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

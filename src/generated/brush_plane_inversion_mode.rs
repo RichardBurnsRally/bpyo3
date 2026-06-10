@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushPlaneInversionMode {
         match &*str {
             "INVERT_DISPLACEMENT" => Ok(Self::InvertDisplacement),
             "SWAP_DEPTH_AND_HEIGHT" => Ok(Self::SwapDepthAndHeight),
-            _ => Err(PyValueError::new_err("invalid BrushPlaneInversionMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushPlaneInversionMode: '{}'", &*str))),
         }
     }
 }

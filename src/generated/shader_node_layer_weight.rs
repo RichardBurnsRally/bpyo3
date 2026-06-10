@@ -22,6 +22,11 @@ impl Clone for ShaderNodeLayerWeightPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeLayerWeightPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeLayerWeight<'py> {
+        ShaderNodeLayerWeight(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeLayerWeight<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeLayerWeight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

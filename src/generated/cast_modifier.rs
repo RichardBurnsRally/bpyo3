@@ -22,6 +22,11 @@ impl Clone for CastModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CastModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CastModifier<'py> {
+        CastModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CastModifier<'py> {
     const PYTHON_TYPE: &'static str = "CastModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

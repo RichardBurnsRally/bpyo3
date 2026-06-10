@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialGPencilStyleAlignmentMode {
             "PATH" => Ok(Self::Path),
             "OBJECT" => Ok(Self::Object),
             "FIXED" => Ok(Self::Fixed),
-            _ => Err(PyValueError::new_err("invalid MaterialGPencilStyleAlignmentMode")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialGPencilStyleAlignmentMode: '{}'", &*str))),
         }
     }
 }

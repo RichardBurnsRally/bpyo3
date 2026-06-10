@@ -22,6 +22,11 @@ impl Clone for MaterialGPencilStylePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaterialGPencilStylePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MaterialGPencilStyle<'py> {
+        MaterialGPencilStyle(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MaterialGPencilStyle<'py> {
     const PYTHON_TYPE: &'static str = "MaterialGPencilStyle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -217,6 +217,11 @@ impl Clone for MetaElementPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MetaElementPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MetaElement<'py> {
+        MetaElement(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MetaElement<'py> {
     const PYTHON_TYPE: &'static str = "MetaElement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

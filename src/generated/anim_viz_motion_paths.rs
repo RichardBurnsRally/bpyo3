@@ -22,6 +22,11 @@ impl Clone for AnimVizMotionPathsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AnimVizMotionPathsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AnimVizMotionPaths<'py> {
+        AnimVizMotionPaths(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AnimVizMotionPaths<'py> {
     const PYTHON_TYPE: &'static str = "AnimVizMotionPaths";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

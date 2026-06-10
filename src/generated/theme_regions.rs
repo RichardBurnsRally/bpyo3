@@ -22,6 +22,11 @@ impl Clone for ThemeRegionsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeRegionsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeRegions<'py> {
+        ThemeRegions(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeRegions<'py> {
     const PYTHON_TYPE: &'static str = "ThemeRegions";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,18 +64,30 @@ impl<'py> ThemeRegions<'py> {
   }
     pub fn get_asset_shelf(&self) -> PyResult<ThemeRegionsAssetShelf<'py>> {
         let x = self.bound().getattr("asset_shelf")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.asset_shelf: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_channels(&self) -> PyResult<ThemeRegionsChannels<'py>> {
         let x = self.bound().getattr("channels")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.channels: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_scrubbing(&self) -> PyResult<ThemeRegionsScrubbing<'py>> {
         let x = self.bound().getattr("scrubbing")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.scrubbing: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_sidebars(&self) -> PyResult<ThemeRegionsSidebars<'py>> {
         let x = self.bound().getattr("sidebars")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.sidebars: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

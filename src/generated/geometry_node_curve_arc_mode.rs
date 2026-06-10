@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurveArcMode {
         match &*str {
             "POINTS" => Ok(Self::Points),
             "RADIUS" => Ok(Self::Radius),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeCurveArcMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurveArcMode: '{}'", &*str))),
         }
     }
 }

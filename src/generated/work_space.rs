@@ -115,6 +115,11 @@ impl Clone for WorkSpacePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WorkSpacePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> WorkSpace<'py> {
+        WorkSpace(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for WorkSpace<'py> {
     const PYTHON_TYPE: &'static str = "WorkSpace";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

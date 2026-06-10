@@ -22,6 +22,11 @@ impl Clone for LineStyleColorModifier_DistanceFromObjectPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleColorModifier_DistanceFromObjectPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleColorModifier_DistanceFromObject<'py> {
+        LineStyleColorModifier_DistanceFromObject(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifier_DistanceFromObject<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier_DistanceFromObject";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -93,6 +98,9 @@ impl<'py> LineStyleColorModifier_DistanceFromObject<'py> {
     }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_range_min(&self) -> PyResult<f32> {

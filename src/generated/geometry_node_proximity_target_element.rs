@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeProximityTargetElement {
             "POINTS" => Ok(Self::Points),
             "EDGES" => Ok(Self::Edges),
             "FACES" => Ok(Self::Faces),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeProximityTargetElement")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeProximityTargetElement: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for SplineIKConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SplineIKConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SplineIKConstraint<'py> {
+        SplineIKConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SplineIKConstraint<'py> {
     const PYTHON_TYPE: &'static str = "SplineIKConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

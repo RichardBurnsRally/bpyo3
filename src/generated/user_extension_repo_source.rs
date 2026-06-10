@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UserExtensionRepoSource {
         match &*str {
             "USER" => Ok(Self::User),
             "SYSTEM" => Ok(Self::System),
-            _ => Err(PyValueError::new_err("invalid UserExtensionRepoSource")),
+            _ => Err(PyValueError::new_err(format!("invalid UserExtensionRepoSource: '{}'", &*str))),
         }
     }
 }

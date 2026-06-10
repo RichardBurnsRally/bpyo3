@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingSettingsDefaultPatternMatch
         match &*str {
             "KEYFRAME" => Ok(Self::Keyframe),
             "PREV_FRAME" => Ok(Self::PrevFrame),
-            _ => Err(PyValueError::new_err("invalid MovieTrackingSettingsDefaultPatternMatch")),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingSettingsDefaultPatternMatch: '{}'", &*str))),
         }
     }
 }

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutTemplateCurveMappingType {
             "VECTOR" => Ok(Self::Vector),
             "COLOR" => Ok(Self::Color),
             "HUE" => Ok(Self::Hue),
-            _ => Err(PyValueError::new_err("invalid UILayoutTemplateCurveMappingType")),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutTemplateCurveMappingType: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexWaveWaveProfile {
             "SIN" => Ok(Self::Sin),
             "SAW" => Ok(Self::Saw),
             "TRI" => Ok(Self::Tri),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexWaveWaveProfile")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexWaveWaveProfile: '{}'", &*str))),
         }
     }
 }

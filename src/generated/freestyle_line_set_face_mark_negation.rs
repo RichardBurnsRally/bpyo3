@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineSetFaceMarkNegation {
         match &*str {
             "INCLUSIVE" => Ok(Self::Inclusive),
             "EXCLUSIVE" => Ok(Self::Exclusive),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineSetFaceMarkNegation")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetFaceMarkNegation: '{}'", &*str))),
         }
     }
 }

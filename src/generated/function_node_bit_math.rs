@@ -22,6 +22,11 @@ impl Clone for FunctionNodeBitMathPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeBitMathPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeBitMath<'py> {
+        FunctionNodeBitMath(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeBitMath<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeBitMath";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

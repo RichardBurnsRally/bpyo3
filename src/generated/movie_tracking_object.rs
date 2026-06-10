@@ -108,6 +108,11 @@ impl Clone for MovieTrackingObjectPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MovieTrackingObjectPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingObject<'py> {
+        MovieTrackingObject(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MovieTrackingObject<'py> {
     const PYTHON_TYPE: &'static str = "MovieTrackingObject";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -164,6 +169,9 @@ impl<'py> MovieTrackingObject<'py> {
     }
     pub fn get_reconstruction(&self) -> PyResult<MovieTrackingReconstruction<'py>> {
         let x = self.bound().getattr("reconstruction")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.reconstruction: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_scale(&self) -> PyResult<f32> {

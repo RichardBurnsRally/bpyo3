@@ -22,6 +22,11 @@ impl Clone for BlendDataHairCurvesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataHairCurvesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataHairCurves<'py> {
+        BlendDataHairCurves(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataHairCurves<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataHairCurves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

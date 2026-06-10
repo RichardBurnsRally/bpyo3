@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TexMappingMappingZ {
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err("invalid TexMappingMappingZ")),
+            _ => Err(PyValueError::new_err(format!("invalid TexMappingMappingZ: '{}'", &*str))),
         }
     }
 }

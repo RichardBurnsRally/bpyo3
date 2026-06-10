@@ -22,6 +22,11 @@ impl Clone for GeometryNodeGizmoDialPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeGizmoDialPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGizmoDial<'py> {
+        GeometryNodeGizmoDial(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGizmoDial<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGizmoDial";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

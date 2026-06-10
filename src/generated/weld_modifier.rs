@@ -22,6 +22,11 @@ impl Clone for WeldModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WeldModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> WeldModifier<'py> {
+        WeldModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for WeldModifier<'py> {
     const PYTHON_TYPE: &'static str = "WeldModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

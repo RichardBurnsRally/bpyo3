@@ -53,6 +53,11 @@ impl Clone for PropertyGroupPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PropertyGroupPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PropertyGroup<'py> {
+        PropertyGroup(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PropertyGroup<'py> {
     const PYTHON_TYPE: &'static str = "PropertyGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -158,134 +163,75 @@ pub enum SomePropertyGroup<'py> {
     SelectionSet(SelectionSet<'py>),
 }
 impl<'py> IsPropertyGroup<'py> for SomePropertyGroup<'py> {}
+impl<'py> SomePropertyGroup<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("BatchRenameAction", |b| Self::BatchRenameAction(BatchRenameAction::unchecked_from_bound(b))),
+            ("BlExtDummyGroup", |b| Self::BlExtDummyGroup(BlExtDummyGroup::unchecked_from_bound(b))),
+            ("CyclesCurveRenderSettings", |b| Self::CyclesCurveRenderSettings(CyclesCurveRenderSettings::unchecked_from_bound(b))),
+            ("CyclesCustomCameraSettings", |b| Self::CyclesCustomCameraSettings(CyclesCustomCameraSettings::unchecked_from_bound(b))),
+            ("CyclesDeviceSettings", |b| Self::CyclesDeviceSettings(CyclesDeviceSettings::unchecked_from_bound(b))),
+            ("CyclesLightSettings", |b| Self::CyclesLightSettings(CyclesLightSettings::unchecked_from_bound(b))),
+            ("CyclesMaterialSettings", |b| Self::CyclesMaterialSettings(CyclesMaterialSettings::unchecked_from_bound(b))),
+            ("CyclesMeshSettings", |b| Self::CyclesMeshSettings(CyclesMeshSettings::unchecked_from_bound(b))),
+            ("CyclesObjectSettings", |b| Self::CyclesObjectSettings(CyclesObjectSettings::unchecked_from_bound(b))),
+            ("CyclesRenderLayerSettings", |b| Self::CyclesRenderLayerSettings(CyclesRenderLayerSettings::unchecked_from_bound(b))),
+            ("CyclesRenderSettings", |b| Self::CyclesRenderSettings(CyclesRenderSettings::unchecked_from_bound(b))),
+            ("CyclesView3DShadingSettings", |b| Self::CyclesView3DShadingSettings(CyclesView3DShadingSettings::unchecked_from_bound(b))),
+            ("CyclesVisibilitySettings", |b| Self::CyclesVisibilitySettings(CyclesVisibilitySettings::unchecked_from_bound(b))),
+            ("CyclesWorldSettings", |b| Self::CyclesWorldSettings(CyclesWorldSettings::unchecked_from_bound(b))),
+            ("GLTF2_filter_action", |b| Self::GLTF2_filter_action(GLTF2_filter_action::unchecked_from_bound(b))),
+            ("NodeSetting", |b| Self::NodeSetting(NodeSetting::unchecked_from_bound(b))),
+            ("OperatorFileListElement", |b| Self::OperatorFileListElement(OperatorFileListElement::unchecked_from_bound(b))),
+            ("OperatorMousePath", |b| Self::OperatorMousePath(OperatorMousePath::unchecked_from_bound(b))),
+            ("OperatorStrokeElement", |b| Self::OperatorStrokeElement(OperatorStrokeElement::unchecked_from_bound(b))),
+            ("RBRCameraSettings", |b| Self::RBRCameraSettings(RBRCameraSettings::unchecked_from_bound(b))),
+            ("RBRContainerObject", |b| Self::RBRContainerObject(RBRContainerObject::unchecked_from_bound(b))),
+            ("RBRCurveSettings", |b| Self::RBRCurveSettings(RBRCurveSettings::unchecked_from_bound(b))),
+            ("RBRExportDirectory", |b| Self::RBRExportDirectory(RBRExportDirectory::unchecked_from_bound(b))),
+            ("RBRExportMessage", |b| Self::RBRExportMessage(RBRExportMessage::unchecked_from_bound(b))),
+            ("RBRFallbackMaterials", |b| Self::RBRFallbackMaterials(RBRFallbackMaterials::unchecked_from_bound(b))),
+            ("RBRFenceSettings", |b| Self::RBRFenceSettings(RBRFenceSettings::unchecked_from_bound(b))),
+            ("RBRMaterialId", |b| Self::RBRMaterialId(RBRMaterialId::unchecked_from_bound(b))),
+            ("RBRMaterialMap", |b| Self::RBRMaterialMap(RBRMaterialMap::unchecked_from_bound(b))),
+            ("RBRMaterialMapRow", |b| Self::RBRMaterialMapRow(RBRMaterialMapRow::unchecked_from_bound(b))),
+            ("RBRMaterialMaps", |b| Self::RBRMaterialMaps(RBRMaterialMaps::unchecked_from_bound(b))),
+            ("RBRMaterialPicker", |b| Self::RBRMaterialPicker(RBRMaterialPicker::unchecked_from_bound(b))),
+            ("RBRMeshSettings", |b| Self::RBRMeshSettings(RBRMeshSettings::unchecked_from_bound(b))),
+            ("RBRObjectSettings", |b| Self::RBRObjectSettings(RBRObjectSettings::unchecked_from_bound(b))),
+            ("RBRPacenoteDefinition", |b| Self::RBRPacenoteDefinition(RBRPacenoteDefinition::unchecked_from_bound(b))),
+            ("RBRPropertyNodePointer", |b| Self::RBRPropertyNodePointer(RBRPropertyNodePointer::unchecked_from_bound(b))),
+            ("RBRSceneSettings", |b| Self::RBRSceneSettings(RBRSceneSettings::unchecked_from_bound(b))),
+            ("RBRWorldSettings", |b| Self::RBRWorldSettings(RBRWorldSettings::unchecked_from_bound(b))),
+            ("RBRWorldWeatherPtr", |b| Self::RBRWorldWeatherPtr(RBRWorldWeatherPtr::unchecked_from_bound(b))),
+            ("SelectedUvElement", |b| Self::SelectedUvElement(SelectedUvElement::unchecked_from_bound(b))),
+            ("SelectionEntry", |b| Self::SelectionEntry(SelectionEntry::unchecked_from_bound(b))),
+            ("SelectionSet", |b| Self::SelectionSet(SelectionSet::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomePropertyGroup: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomePropertyGroup<'py> {
     const PYTHON_TYPE: &'static str = "PropertyGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == BatchRenameAction::PYTHON_TYPE {
-            return Self::BatchRenameAction(BatchRenameAction::unchecked_from_bound(raw));
-        }
-        if typ == BlExtDummyGroup::PYTHON_TYPE {
-            return Self::BlExtDummyGroup(BlExtDummyGroup::unchecked_from_bound(raw));
-        }
-        if typ == CyclesCurveRenderSettings::PYTHON_TYPE {
-            return Self::CyclesCurveRenderSettings(CyclesCurveRenderSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesCustomCameraSettings::PYTHON_TYPE {
-            return Self::CyclesCustomCameraSettings(CyclesCustomCameraSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesDeviceSettings::PYTHON_TYPE {
-            return Self::CyclesDeviceSettings(CyclesDeviceSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesLightSettings::PYTHON_TYPE {
-            return Self::CyclesLightSettings(CyclesLightSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesMaterialSettings::PYTHON_TYPE {
-            return Self::CyclesMaterialSettings(CyclesMaterialSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesMeshSettings::PYTHON_TYPE {
-            return Self::CyclesMeshSettings(CyclesMeshSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesObjectSettings::PYTHON_TYPE {
-            return Self::CyclesObjectSettings(CyclesObjectSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesRenderLayerSettings::PYTHON_TYPE {
-            return Self::CyclesRenderLayerSettings(CyclesRenderLayerSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesRenderSettings::PYTHON_TYPE {
-            return Self::CyclesRenderSettings(CyclesRenderSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesView3DShadingSettings::PYTHON_TYPE {
-            return Self::CyclesView3DShadingSettings(CyclesView3DShadingSettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesVisibilitySettings::PYTHON_TYPE {
-            return Self::CyclesVisibilitySettings(CyclesVisibilitySettings::unchecked_from_bound(raw));
-        }
-        if typ == CyclesWorldSettings::PYTHON_TYPE {
-            return Self::CyclesWorldSettings(CyclesWorldSettings::unchecked_from_bound(raw));
-        }
-        if typ == GLTF2_filter_action::PYTHON_TYPE {
-            return Self::GLTF2_filter_action(GLTF2_filter_action::unchecked_from_bound(raw));
-        }
-        if typ == NodeSetting::PYTHON_TYPE {
-            return Self::NodeSetting(NodeSetting::unchecked_from_bound(raw));
-        }
-        if typ == OperatorFileListElement::PYTHON_TYPE {
-            return Self::OperatorFileListElement(OperatorFileListElement::unchecked_from_bound(raw));
-        }
-        if typ == OperatorMousePath::PYTHON_TYPE {
-            return Self::OperatorMousePath(OperatorMousePath::unchecked_from_bound(raw));
-        }
-        if typ == OperatorStrokeElement::PYTHON_TYPE {
-            return Self::OperatorStrokeElement(OperatorStrokeElement::unchecked_from_bound(raw));
-        }
-        if typ == RBRCameraSettings::PYTHON_TYPE {
-            return Self::RBRCameraSettings(RBRCameraSettings::unchecked_from_bound(raw));
-        }
-        if typ == RBRContainerObject::PYTHON_TYPE {
-            return Self::RBRContainerObject(RBRContainerObject::unchecked_from_bound(raw));
-        }
-        if typ == RBRCurveSettings::PYTHON_TYPE {
-            return Self::RBRCurveSettings(RBRCurveSettings::unchecked_from_bound(raw));
-        }
-        if typ == RBRExportDirectory::PYTHON_TYPE {
-            return Self::RBRExportDirectory(RBRExportDirectory::unchecked_from_bound(raw));
-        }
-        if typ == RBRExportMessage::PYTHON_TYPE {
-            return Self::RBRExportMessage(RBRExportMessage::unchecked_from_bound(raw));
-        }
-        if typ == RBRFallbackMaterials::PYTHON_TYPE {
-            return Self::RBRFallbackMaterials(RBRFallbackMaterials::unchecked_from_bound(raw));
-        }
-        if typ == RBRFenceSettings::PYTHON_TYPE {
-            return Self::RBRFenceSettings(RBRFenceSettings::unchecked_from_bound(raw));
-        }
-        if typ == RBRMaterialId::PYTHON_TYPE {
-            return Self::RBRMaterialId(RBRMaterialId::unchecked_from_bound(raw));
-        }
-        if typ == RBRMaterialMap::PYTHON_TYPE {
-            return Self::RBRMaterialMap(RBRMaterialMap::unchecked_from_bound(raw));
-        }
-        if typ == RBRMaterialMapRow::PYTHON_TYPE {
-            return Self::RBRMaterialMapRow(RBRMaterialMapRow::unchecked_from_bound(raw));
-        }
-        if typ == RBRMaterialMaps::PYTHON_TYPE {
-            return Self::RBRMaterialMaps(RBRMaterialMaps::unchecked_from_bound(raw));
-        }
-        if typ == RBRMaterialPicker::PYTHON_TYPE {
-            return Self::RBRMaterialPicker(RBRMaterialPicker::unchecked_from_bound(raw));
-        }
-        if typ == RBRMeshSettings::PYTHON_TYPE {
-            return Self::RBRMeshSettings(RBRMeshSettings::unchecked_from_bound(raw));
-        }
-        if typ == RBRObjectSettings::PYTHON_TYPE {
-            return Self::RBRObjectSettings(RBRObjectSettings::unchecked_from_bound(raw));
-        }
-        if typ == RBRPacenoteDefinition::PYTHON_TYPE {
-            return Self::RBRPacenoteDefinition(RBRPacenoteDefinition::unchecked_from_bound(raw));
-        }
-        if typ == RBRPropertyNodePointer::PYTHON_TYPE {
-            return Self::RBRPropertyNodePointer(RBRPropertyNodePointer::unchecked_from_bound(raw));
-        }
-        if typ == RBRSceneSettings::PYTHON_TYPE {
-            return Self::RBRSceneSettings(RBRSceneSettings::unchecked_from_bound(raw));
-        }
-        if typ == RBRWorldSettings::PYTHON_TYPE {
-            return Self::RBRWorldSettings(RBRWorldSettings::unchecked_from_bound(raw));
-        }
-        if typ == RBRWorldWeatherPtr::PYTHON_TYPE {
-            return Self::RBRWorldWeatherPtr(RBRWorldWeatherPtr::unchecked_from_bound(raw));
-        }
-        if typ == SelectedUvElement::PYTHON_TYPE {
-            return Self::SelectedUvElement(SelectedUvElement::unchecked_from_bound(raw));
-        }
-        if typ == SelectionEntry::PYTHON_TYPE {
-            return Self::SelectionEntry(SelectionEntry::unchecked_from_bound(raw));
-        }
-        if typ == SelectionSet::PYTHON_TYPE {
-            return Self::SelectionSet(SelectionSet::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -386,50 +332,6 @@ impl<'py> IntoPyObject<'py> for SomePropertyGroup<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomePropertyGroup<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "BatchRenameAction" => Ok(Self::BatchRenameAction(ob.extract()?)),
-            "BlExtDummyGroup" => Ok(Self::BlExtDummyGroup(ob.extract()?)),
-            "CyclesCurveRenderSettings" => Ok(Self::CyclesCurveRenderSettings(ob.extract()?)),
-            "CyclesCustomCameraSettings" => Ok(Self::CyclesCustomCameraSettings(ob.extract()?)),
-            "CyclesDeviceSettings" => Ok(Self::CyclesDeviceSettings(ob.extract()?)),
-            "CyclesLightSettings" => Ok(Self::CyclesLightSettings(ob.extract()?)),
-            "CyclesMaterialSettings" => Ok(Self::CyclesMaterialSettings(ob.extract()?)),
-            "CyclesMeshSettings" => Ok(Self::CyclesMeshSettings(ob.extract()?)),
-            "CyclesObjectSettings" => Ok(Self::CyclesObjectSettings(ob.extract()?)),
-            "CyclesRenderLayerSettings" => Ok(Self::CyclesRenderLayerSettings(ob.extract()?)),
-            "CyclesRenderSettings" => Ok(Self::CyclesRenderSettings(ob.extract()?)),
-            "CyclesView3DShadingSettings" => Ok(Self::CyclesView3DShadingSettings(ob.extract()?)),
-            "CyclesVisibilitySettings" => Ok(Self::CyclesVisibilitySettings(ob.extract()?)),
-            "CyclesWorldSettings" => Ok(Self::CyclesWorldSettings(ob.extract()?)),
-            "GLTF2_filter_action" => Ok(Self::GLTF2_filter_action(ob.extract()?)),
-            "NodeSetting" => Ok(Self::NodeSetting(ob.extract()?)),
-            "OperatorFileListElement" => Ok(Self::OperatorFileListElement(ob.extract()?)),
-            "OperatorMousePath" => Ok(Self::OperatorMousePath(ob.extract()?)),
-            "OperatorStrokeElement" => Ok(Self::OperatorStrokeElement(ob.extract()?)),
-            "RBRCameraSettings" => Ok(Self::RBRCameraSettings(ob.extract()?)),
-            "RBRContainerObject" => Ok(Self::RBRContainerObject(ob.extract()?)),
-            "RBRCurveSettings" => Ok(Self::RBRCurveSettings(ob.extract()?)),
-            "RBRExportDirectory" => Ok(Self::RBRExportDirectory(ob.extract()?)),
-            "RBRExportMessage" => Ok(Self::RBRExportMessage(ob.extract()?)),
-            "RBRFallbackMaterials" => Ok(Self::RBRFallbackMaterials(ob.extract()?)),
-            "RBRFenceSettings" => Ok(Self::RBRFenceSettings(ob.extract()?)),
-            "RBRMaterialId" => Ok(Self::RBRMaterialId(ob.extract()?)),
-            "RBRMaterialMap" => Ok(Self::RBRMaterialMap(ob.extract()?)),
-            "RBRMaterialMapRow" => Ok(Self::RBRMaterialMapRow(ob.extract()?)),
-            "RBRMaterialMaps" => Ok(Self::RBRMaterialMaps(ob.extract()?)),
-            "RBRMaterialPicker" => Ok(Self::RBRMaterialPicker(ob.extract()?)),
-            "RBRMeshSettings" => Ok(Self::RBRMeshSettings(ob.extract()?)),
-            "RBRObjectSettings" => Ok(Self::RBRObjectSettings(ob.extract()?)),
-            "RBRPacenoteDefinition" => Ok(Self::RBRPacenoteDefinition(ob.extract()?)),
-            "RBRPropertyNodePointer" => Ok(Self::RBRPropertyNodePointer(ob.extract()?)),
-            "RBRSceneSettings" => Ok(Self::RBRSceneSettings(ob.extract()?)),
-            "RBRWorldSettings" => Ok(Self::RBRWorldSettings(ob.extract()?)),
-            "RBRWorldWeatherPtr" => Ok(Self::RBRWorldWeatherPtr(ob.extract()?)),
-            "SelectedUvElement" => Ok(Self::SelectedUvElement(ob.extract()?)),
-            "SelectionEntry" => Ok(Self::SelectionEntry(ob.extract()?)),
-            "SelectionSet" => Ok(Self::SelectionSet(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid PropertyGroup")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

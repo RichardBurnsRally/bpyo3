@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectEmptyDrawtypeItems {
             "SPHERE" => Ok(Self::Sphere),
             "CONE" => Ok(Self::Cone),
             "IMAGE" => Ok(Self::Image),
-            _ => Err(PyValueError::new_err("invalid ObjectEmptyDrawtypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectEmptyDrawtypeItems: '{}'", &*str))),
         }
     }
 }

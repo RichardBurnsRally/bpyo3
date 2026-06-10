@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilLayerGroupColorTag {
             "COLOR6" => Ok(Self::Color6),
             "COLOR7" => Ok(Self::Color7),
             "COLOR8" => Ok(Self::Color8),
-            _ => Err(PyValueError::new_err("invalid GreasePencilLayerGroupColorTag")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilLayerGroupColorTag: '{}'", &*str))),
         }
     }
 }

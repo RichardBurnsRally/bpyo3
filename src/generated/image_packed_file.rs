@@ -70,6 +70,11 @@ impl Clone for ImagePackedFilePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ImagePackedFilePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ImagePackedFile<'py> {
+        ImagePackedFile(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ImagePackedFile<'py> {
     const PYTHON_TYPE: &'static str = "ImagePackedFile";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -107,6 +112,9 @@ impl<'py> ImagePackedFile<'py> {
   }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
         let x = self.bound().getattr("packed_file")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_filepath(&self) -> PyResult<String> {

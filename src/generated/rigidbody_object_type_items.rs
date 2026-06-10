@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RigidbodyObjectTypeItems {
         match &*str {
             "ACTIVE" => Ok(Self::Active),
             "PASSIVE" => Ok(Self::Passive),
-            _ => Err(PyValueError::new_err("invalid RigidbodyObjectTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid RigidbodyObjectTypeItems: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ThemeGradientColorsBackgroundType {
             "SINGLE_COLOR" => Ok(Self::SingleColor),
             "LINEAR" => Ok(Self::Linear),
             "RADIAL" => Ok(Self::Radial),
-            _ => Err(PyValueError::new_err("invalid ThemeGradientColorsBackgroundType")),
+            _ => Err(PyValueError::new_err(format!("invalid ThemeGradientColorsBackgroundType: '{}'", &*str))),
         }
     }
 }

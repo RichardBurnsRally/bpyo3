@@ -72,7 +72,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_MaterialMater
             "SPEC_B" => Ok(Self::SpecB),
             "SPEC_HARD" => Ok(Self::SpecHard),
             "ALPHA" => Ok(Self::Alpha),
-            _ => Err(PyValueError::new_err("invalid LineStyleThicknessModifier_MaterialMaterialAttribute")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_MaterialMaterialAttribute: '{}'", &*str))),
         }
     }
 }

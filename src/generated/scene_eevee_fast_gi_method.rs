@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEFastGiMethod {
         match &*str {
             "AMBIENT_OCCLUSION_ONLY" => Ok(Self::AmbientOcclusionOnly),
             "GLOBAL_ILLUMINATION" => Ok(Self::GlobalIllumination),
-            _ => Err(PyValueError::new_err("invalid SceneEEVEEFastGiMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEFastGiMethod: '{}'", &*str))),
         }
     }
 }

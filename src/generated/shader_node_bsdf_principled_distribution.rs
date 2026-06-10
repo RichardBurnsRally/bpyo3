@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfPrincipledDistribution {
         match &*str {
             "GGX" => Ok(Self::Ggx),
             "MULTI_GGX" => Ok(Self::MultiGgx),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfPrincipledDistribution")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfPrincipledDistribution: '{}'", &*str))),
         }
     }
 }

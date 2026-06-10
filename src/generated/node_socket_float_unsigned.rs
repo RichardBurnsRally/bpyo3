@@ -22,6 +22,11 @@ impl Clone for NodeSocketFloatUnsignedPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketFloatUnsignedPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketFloatUnsigned<'py> {
+        NodeSocketFloatUnsigned(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketFloatUnsigned<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatUnsigned";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

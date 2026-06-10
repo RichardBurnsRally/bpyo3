@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LockedTrackConstraintLockAxis {
             "LOCK_X" => Ok(Self::LockX),
             "LOCK_Y" => Ok(Self::LockY),
             "LOCK_Z" => Ok(Self::LockZ),
-            _ => Err(PyValueError::new_err("invalid LockedTrackConstraintLockAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid LockedTrackConstraintLockAxis: '{}'", &*str))),
         }
     }
 }

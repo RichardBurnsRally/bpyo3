@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsHighresSampling {
             "FULLSAMPLE" => Ok(Self::Fullsample),
             "LINEAR" => Ok(Self::Linear),
             "NEAREST" => Ok(Self::Nearest),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsHighresSampling")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsHighresSampling: '{}'", &*str))),
         }
     }
 }

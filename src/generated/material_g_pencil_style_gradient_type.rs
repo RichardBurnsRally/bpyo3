@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialGPencilStyleGradientType {
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "RADIAL" => Ok(Self::Radial),
-            _ => Err(PyValueError::new_err("invalid MaterialGPencilStyleGradientType")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialGPencilStyleGradientType: '{}'", &*str))),
         }
     }
 }

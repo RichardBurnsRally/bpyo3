@@ -22,6 +22,11 @@ impl Clone for ThemeSpaceGenericPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeSpaceGenericPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeSpaceGeneric<'py> {
+        ThemeSpaceGeneric(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeSpaceGeneric<'py> {
     const PYTHON_TYPE: &'static str = "ThemeSpaceGeneric";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

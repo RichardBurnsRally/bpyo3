@@ -22,6 +22,11 @@ impl Clone for NodeSeparateBundleItemsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSeparateBundleItemsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSeparateBundleItems<'py> {
+        NodeSeparateBundleItems(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSeparateBundleItems<'py> {
     const PYTHON_TYPE: &'static str = "NodeSeparateBundleItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

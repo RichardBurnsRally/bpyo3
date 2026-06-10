@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesEditMaterialLink {
         match &*str {
             "OBDATA" => Ok(Self::Obdata),
             "OBJECT" => Ok(Self::Object),
-            _ => Err(PyValueError::new_err("invalid PreferencesEditMaterialLink")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesEditMaterialLink: '{}'", &*str))),
         }
     }
 }

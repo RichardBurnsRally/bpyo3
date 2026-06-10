@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for Stereo3DInterlaceTypeItems {
             "ROW_INTERLEAVED" => Ok(Self::RowInterleaved),
             "COLUMN_INTERLEAVED" => Ok(Self::ColumnInterleaved),
             "CHECKERBOARD_INTERLEAVED" => Ok(Self::CheckerboardInterleaved),
-            _ => Err(PyValueError::new_err("invalid Stereo3DInterlaceTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid Stereo3DInterlaceTypeItems: '{}'", &*str))),
         }
     }
 }

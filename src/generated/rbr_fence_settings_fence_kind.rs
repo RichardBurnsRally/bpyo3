@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRFenceSettingsFenceKind {
             "TAPE" => Ok(Self::Tape),
             "NET" => Ok(Self::Net),
             "BARBED_WIRE" => Ok(Self::BarbedWire),
-            _ => Err(PyValueError::new_err("invalid RBRFenceSettingsFenceKind")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRFenceSettingsFenceKind: '{}'", &*str))),
         }
     }
 }

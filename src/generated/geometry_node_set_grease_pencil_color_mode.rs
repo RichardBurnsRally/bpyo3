@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeSetGreasePencilColorMode {
         match &*str {
             "STROKE" => Ok(Self::Stroke),
             "FILL" => Ok(Self::Fill),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeSetGreasePencilColorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeSetGreasePencilColorMode: '{}'", &*str))),
         }
     }
 }

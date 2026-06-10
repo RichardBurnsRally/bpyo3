@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceSequenceEditorPreviewChannels {
         match &*str {
             "COLOR_ALPHA" => Ok(Self::ColorAlpha),
             "COLOR" => Ok(Self::Color),
-            _ => Err(PyValueError::new_err("invalid SpaceSequenceEditorPreviewChannels")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceSequenceEditorPreviewChannels: '{}'", &*str))),
         }
     }
 }

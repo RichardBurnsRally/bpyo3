@@ -22,6 +22,11 @@ impl Clone for GeometryNodeCurvePrimitiveBezierSegmentPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeCurvePrimitiveBezierSegmentPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurvePrimitiveBezierSegment<'py> {
+        GeometryNodeCurvePrimitiveBezierSegment(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeCurvePrimitiveBezierSegment";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

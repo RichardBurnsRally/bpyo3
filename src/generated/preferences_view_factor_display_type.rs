@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewFactorDisplayType {
         match &*str {
             "FACTOR" => Ok(Self::Factor),
             "PERCENTAGE" => Ok(Self::Percentage),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewFactorDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewFactorDisplayType: '{}'", &*str))),
         }
     }
 }

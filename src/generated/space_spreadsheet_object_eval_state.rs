@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceSpreadsheetObjectEvalState {
             "EVALUATED" => Ok(Self::Evaluated),
             "ORIGINAL" => Ok(Self::Original),
             "VIEWER_NODE" => Ok(Self::ViewerNode),
-            _ => Err(PyValueError::new_err("invalid SpaceSpreadsheetObjectEvalState")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceSpreadsheetObjectEvalState: '{}'", &*str))),
         }
     }
 }

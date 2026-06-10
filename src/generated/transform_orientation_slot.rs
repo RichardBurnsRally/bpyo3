@@ -73,6 +73,11 @@ impl Clone for TransformOrientationSlotPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TransformOrientationSlotPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TransformOrientationSlot<'py> {
+        TransformOrientationSlot(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TransformOrientationSlot<'py> {
     const PYTHON_TYPE: &'static str = "TransformOrientationSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -117,6 +122,9 @@ impl<'py> TransformOrientationSlot<'py> {
     }
     pub fn get_custom_orientation(&self) -> PyResult<TransformOrientation<'py>> {
         let x = self.bound().getattr("custom_orientation")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.custom_orientation: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use(&self) -> PyResult<bool> {

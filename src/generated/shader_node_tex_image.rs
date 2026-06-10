@@ -22,6 +22,11 @@ impl Clone for ShaderNodeTexImagePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeTexImagePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeTexImage<'py> {
+        ShaderNodeTexImage(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeTexImage<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeTexImage";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -69,10 +74,16 @@ impl<'py> ShaderNodeTexImage<'py> {
     }
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_projection(&self) -> PyResult<ShaderNodeTexImageProjection> {
@@ -105,6 +116,9 @@ impl<'py> ShaderNodeTexImage<'py> {
     }
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.image_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

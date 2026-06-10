@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveBevelFactorMappingStart {
             "RESOLUTION" => Ok(Self::Resolution),
             "SEGMENTS" => Ok(Self::Segments),
             "SPLINE" => Ok(Self::Spline),
-            _ => Err(PyValueError::new_err("invalid CurveBevelFactorMappingStart")),
+            _ => Err(PyValueError::new_err(format!("invalid CurveBevelFactorMappingStart: '{}'", &*str))),
         }
     }
 }

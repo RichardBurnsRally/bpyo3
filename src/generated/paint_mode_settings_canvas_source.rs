@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PaintModeSettingsCanvasSource {
             "COLOR_ATTRIBUTE" => Ok(Self::ColorAttribute),
             "MATERIAL" => Ok(Self::Material),
             "IMAGE" => Ok(Self::Image),
-            _ => Err(PyValueError::new_err("invalid PaintModeSettingsCanvasSource")),
+            _ => Err(PyValueError::new_err(format!("invalid PaintModeSettingsCanvasSource: '{}'", &*str))),
         }
     }
 }

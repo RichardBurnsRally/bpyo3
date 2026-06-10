@@ -589,6 +589,11 @@ impl Clone for BonePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BonePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Bone<'py> {
+        Bone(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Bone<'py> {
     const PYTHON_TYPE: &'static str = "Bone";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -626,6 +631,9 @@ impl<'py> Bone<'py> {
   }
     pub fn get_parent(&self) -> PyResult<Bone<'py>> {
         let x = self.bound().getattr("parent")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_children(&self) -> PyResult<BpyPropCollection<'py, Bone<'py>>> {
@@ -645,6 +653,9 @@ impl<'py> Bone<'py> {
     }
     pub fn get_color(&self) -> PyResult<BoneColor<'py>> {
         let x = self.bound().getattr("color")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_display_type(&self) -> PyResult<BoneDisplayType> {

@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshStatVisType {
             "INTERSECT" => Ok(Self::Intersect),
             "DISTORT" => Ok(Self::Distort),
             "SHARP" => Ok(Self::Sharp),
-            _ => Err(PyValueError::new_err("invalid MeshStatVisType")),
+            _ => Err(PyValueError::new_err(format!("invalid MeshStatVisType: '{}'", &*str))),
         }
     }
 }

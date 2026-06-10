@@ -199,6 +199,11 @@ impl Clone for TexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Texture<'py> {
+        Texture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Texture<'py> {
     const PYTHON_TYPE: &'static str = "Texture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -261,6 +266,9 @@ pub trait IsTexture<'py>: IsID<'py> {
     }
     fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_intensity(&self) -> PyResult<f32> {
@@ -321,10 +329,16 @@ pub trait IsTexture<'py>: IsID<'py> {
     }
     fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     fn evaluate(
@@ -355,44 +369,45 @@ pub enum SomeTexture<'py> {
 }
 impl<'py> IsID<'py> for SomeTexture<'py> {}
 impl<'py> IsTexture<'py> for SomeTexture<'py> {}
+impl<'py> SomeTexture<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("BlendTexture", |b| Self::BlendTexture(BlendTexture::unchecked_from_bound(b))),
+            ("CloudsTexture", |b| Self::CloudsTexture(CloudsTexture::unchecked_from_bound(b))),
+            ("DistortedNoiseTexture", |b| Self::DistortedNoiseTexture(DistortedNoiseTexture::unchecked_from_bound(b))),
+            ("ImageTexture", |b| Self::ImageTexture(ImageTexture::unchecked_from_bound(b))),
+            ("MagicTexture", |b| Self::MagicTexture(MagicTexture::unchecked_from_bound(b))),
+            ("MarbleTexture", |b| Self::MarbleTexture(MarbleTexture::unchecked_from_bound(b))),
+            ("MusgraveTexture", |b| Self::MusgraveTexture(MusgraveTexture::unchecked_from_bound(b))),
+            ("NoiseTexture", |b| Self::NoiseTexture(NoiseTexture::unchecked_from_bound(b))),
+            ("StucciTexture", |b| Self::StucciTexture(StucciTexture::unchecked_from_bound(b))),
+            ("VoronoiTexture", |b| Self::VoronoiTexture(VoronoiTexture::unchecked_from_bound(b))),
+            ("WoodTexture", |b| Self::WoodTexture(WoodTexture::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeTexture: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeTexture<'py> {
     const PYTHON_TYPE: &'static str = "Texture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == BlendTexture::PYTHON_TYPE {
-            return Self::BlendTexture(BlendTexture::unchecked_from_bound(raw));
-        }
-        if typ == CloudsTexture::PYTHON_TYPE {
-            return Self::CloudsTexture(CloudsTexture::unchecked_from_bound(raw));
-        }
-        if typ == DistortedNoiseTexture::PYTHON_TYPE {
-            return Self::DistortedNoiseTexture(DistortedNoiseTexture::unchecked_from_bound(raw));
-        }
-        if typ == ImageTexture::PYTHON_TYPE {
-            return Self::ImageTexture(ImageTexture::unchecked_from_bound(raw));
-        }
-        if typ == MagicTexture::PYTHON_TYPE {
-            return Self::MagicTexture(MagicTexture::unchecked_from_bound(raw));
-        }
-        if typ == MarbleTexture::PYTHON_TYPE {
-            return Self::MarbleTexture(MarbleTexture::unchecked_from_bound(raw));
-        }
-        if typ == MusgraveTexture::PYTHON_TYPE {
-            return Self::MusgraveTexture(MusgraveTexture::unchecked_from_bound(raw));
-        }
-        if typ == NoiseTexture::PYTHON_TYPE {
-            return Self::NoiseTexture(NoiseTexture::unchecked_from_bound(raw));
-        }
-        if typ == StucciTexture::PYTHON_TYPE {
-            return Self::StucciTexture(StucciTexture::unchecked_from_bound(raw));
-        }
-        if typ == VoronoiTexture::PYTHON_TYPE {
-            return Self::VoronoiTexture(VoronoiTexture::unchecked_from_bound(raw));
-        }
-        if typ == WoodTexture::PYTHON_TYPE {
-            return Self::WoodTexture(WoodTexture::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -433,20 +448,6 @@ impl<'py> IntoPyObject<'py> for SomeTexture<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeTexture<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "BlendTexture" => Ok(Self::BlendTexture(ob.extract()?)),
-            "CloudsTexture" => Ok(Self::CloudsTexture(ob.extract()?)),
-            "DistortedNoiseTexture" => Ok(Self::DistortedNoiseTexture(ob.extract()?)),
-            "ImageTexture" => Ok(Self::ImageTexture(ob.extract()?)),
-            "MagicTexture" => Ok(Self::MagicTexture(ob.extract()?)),
-            "MarbleTexture" => Ok(Self::MarbleTexture(ob.extract()?)),
-            "MusgraveTexture" => Ok(Self::MusgraveTexture(ob.extract()?)),
-            "NoiseTexture" => Ok(Self::NoiseTexture(ob.extract()?)),
-            "StucciTexture" => Ok(Self::StucciTexture(ob.extract()?)),
-            "VoronoiTexture" => Ok(Self::VoronoiTexture(ob.extract()?)),
-            "WoodTexture" => Ok(Self::WoodTexture(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid Texture")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

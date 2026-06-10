@@ -22,6 +22,11 @@ impl Clone for LineStyleGeometryModifier_PerlinNoise2DPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleGeometryModifier_PerlinNoise2DPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_PerlinNoise2D<'py> {
+        LineStyleGeometryModifier_PerlinNoise2D(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_PerlinNoise2D<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_PerlinNoise2D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

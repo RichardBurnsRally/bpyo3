@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushPoseOriginType {
             "TOPOLOGY" => Ok(Self::Topology),
             "FACE_SETS" => Ok(Self::FaceSets),
             "FACE_SETS_FK" => Ok(Self::FaceSetsFk),
-            _ => Err(PyValueError::new_err("invalid BrushPoseOriginType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushPoseOriginType: '{}'", &*str))),
         }
     }
 }

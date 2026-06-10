@@ -60,7 +60,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushCurvesSculptBrushTypeItems {
             "PUFF" => Ok(Self::Puff),
             "SMOOTH" => Ok(Self::Smooth),
             "SLIDE" => Ok(Self::Slide),
-            _ => Err(PyValueError::new_err("invalid BrushCurvesSculptBrushTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushCurvesSculptBrushTypeItems: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for CompositorNodeTranslatePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeTranslatePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeTranslate<'py> {
+        CompositorNodeTranslate(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeTranslate<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeTranslate";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

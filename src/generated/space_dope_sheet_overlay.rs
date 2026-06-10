@@ -22,6 +22,11 @@ impl Clone for SpaceDopeSheetOverlayPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceDopeSheetOverlayPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceDopeSheetOverlay<'py> {
+        SpaceDopeSheetOverlay(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceDopeSheetOverlay<'py> {
     const PYTHON_TYPE: &'static str = "SpaceDopeSheetOverlay";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for CompositorNodeLensdistPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeLensdistPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeLensdist<'py> {
+        CompositorNodeLensdist(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeLensdist<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeLensdist";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

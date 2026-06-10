@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeImageView {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeImageView")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeImageView: '{}'", &*str))),
         }
     }
 }

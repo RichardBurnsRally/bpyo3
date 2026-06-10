@@ -22,6 +22,11 @@ impl Clone for ColorRampPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ColorRampPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ColorRamp<'py> {
+        ColorRamp(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ColorRamp<'py> {
     const PYTHON_TYPE: &'static str = "ColorRamp";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

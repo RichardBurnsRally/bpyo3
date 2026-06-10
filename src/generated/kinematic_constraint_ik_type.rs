@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for KinematicConstraintIkType {
         match &*str {
             "COPY_POSE" => Ok(Self::CopyPose),
             "DISTANCE" => Ok(Self::Distance),
-            _ => Err(PyValueError::new_err("invalid KinematicConstraintIkType")),
+            _ => Err(PyValueError::new_err(format!("invalid KinematicConstraintIkType: '{}'", &*str))),
         }
     }
 }

@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageType {
             "UV_TEST" => Ok(Self::UvTest),
             "RENDER_RESULT" => Ok(Self::RenderResult),
             "COMPOSITING" => Ok(Self::Compositing),
-            _ => Err(PyValueError::new_err("invalid ImageType")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageType: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for SpaceUVEditorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceUVEditorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceUVEditor<'py> {
+        SpaceUVEditor(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceUVEditor<'py> {
     const PYTHON_TYPE: &'static str = "SpaceUVEditor";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

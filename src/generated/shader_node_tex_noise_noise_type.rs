@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexNoiseNoiseType {
             "HYBRID_MULTIFRACTAL" => Ok(Self::HybridMultifractal),
             "FBM" => Ok(Self::Fbm),
             "HETERO_TERRAIN" => Ok(Self::HeteroTerrain),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexNoiseNoiseType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexNoiseNoiseType: '{}'", &*str))),
         }
     }
 }

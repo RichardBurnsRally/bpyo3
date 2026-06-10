@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TransformConstraintMapTo {
             "LOCATION" => Ok(Self::Location),
             "ROTATION" => Ok(Self::Rotation),
             "SCALE" => Ok(Self::Scale),
-            _ => Err(PyValueError::new_err("invalid TransformConstraintMapTo")),
+            _ => Err(PyValueError::new_err(format!("invalid TransformConstraintMapTo: '{}'", &*str))),
         }
     }
 }

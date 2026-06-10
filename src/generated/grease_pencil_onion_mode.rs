@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilOnionMode {
             "ABSOLUTE" => Ok(Self::Absolute),
             "RELATIVE" => Ok(Self::Relative),
             "SELECTED" => Ok(Self::Selected),
-            _ => Err(PyValueError::new_err("invalid GreasePencilOnionMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilOnionMode: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ShaderNodeHueSaturationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeHueSaturationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeHueSaturation<'py> {
+        ShaderNodeHueSaturation(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeHueSaturation<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeHueSaturation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -53,6 +53,11 @@ impl Clone for UnknownTypePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl UnknownTypePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> UnknownType<'py> {
+        UnknownType(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for UnknownType<'py> {
     const PYTHON_TYPE: &'static str = "UnknownType";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

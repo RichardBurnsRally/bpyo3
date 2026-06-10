@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StrokeDepthOrderItems {
         match &*str {
             "2D" => Ok(Self::N2D),
             "3D" => Ok(Self::N3D),
-            _ => Err(PyValueError::new_err("invalid StrokeDepthOrderItems")),
+            _ => Err(PyValueError::new_err(format!("invalid StrokeDepthOrderItems: '{}'", &*str))),
         }
     }
 }

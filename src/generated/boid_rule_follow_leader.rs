@@ -22,6 +22,11 @@ impl Clone for BoidRuleFollowLeaderPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoidRuleFollowLeaderPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoidRuleFollowLeader<'py> {
+        BoidRuleFollowLeader(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoidRuleFollowLeader<'py> {
     const PYTHON_TYPE: &'static str = "BoidRuleFollowLeader";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

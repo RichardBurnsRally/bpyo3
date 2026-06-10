@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NlaStripBlendType {
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
             "MULTIPLY" => Ok(Self::Multiply),
-            _ => Err(PyValueError::new_err("invalid NlaStripBlendType")),
+            _ => Err(PyValueError::new_err(format!("invalid NlaStripBlendType: '{}'", &*str))),
         }
     }
 }

@@ -75,7 +75,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextureSlotBlendType {
             "SATURATION" => Ok(Self::Saturation),
             "COLOR" => Ok(Self::Color),
             "VALUE" => Ok(Self::Value),
-            _ => Err(PyValueError::new_err("invalid TextureSlotBlendType")),
+            _ => Err(PyValueError::new_err(format!("invalid TextureSlotBlendType: '{}'", &*str))),
         }
     }
 }

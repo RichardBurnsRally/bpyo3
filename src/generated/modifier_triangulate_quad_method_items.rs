@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ModifierTriangulateQuadMethodItems {
             "FIXED_ALTERNATE" => Ok(Self::FixedAlternate),
             "SHORTEST_DIAGONAL" => Ok(Self::ShortestDiagonal),
             "LONGEST_DIAGONAL" => Ok(Self::LongestDiagonal),
-            _ => Err(PyValueError::new_err("invalid ModifierTriangulateQuadMethodItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ModifierTriangulateQuadMethodItems: '{}'", &*str))),
         }
     }
 }

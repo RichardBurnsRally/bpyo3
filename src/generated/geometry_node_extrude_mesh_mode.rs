@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeExtrudeMeshMode {
             "VERTICES" => Ok(Self::Vertices),
             "EDGES" => Ok(Self::Edges),
             "FACES" => Ok(Self::Faces),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeExtrudeMeshMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeExtrudeMeshMode: '{}'", &*str))),
         }
     }
 }

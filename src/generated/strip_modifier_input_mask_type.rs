@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripModifierInputMaskType {
         match &*str {
             "STRIP" => Ok(Self::Strip),
             "ID" => Ok(Self::Id),
-            _ => Err(PyValueError::new_err("invalid StripModifierInputMaskType")),
+            _ => Err(PyValueError::new_err(format!("invalid StripModifierInputMaskType: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for ContextPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ContextPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Context<'py> {
+        Context(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Context<'py> {
     const PYTHON_TYPE: &'static str = "Context";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,58 +64,100 @@ impl<'py> Context<'py> {
   }
     pub fn get_window_manager(&self) -> PyResult<WindowManager<'py>> {
         let x = self.bound().getattr("window_manager")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.window_manager: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_window(&self) -> PyResult<Window<'py>> {
         let x = self.bound().getattr("window")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.window: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
         let x = self.bound().getattr("workspace")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.workspace: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_screen(&self) -> PyResult<Screen<'py>> {
         let x = self.bound().getattr("screen")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.screen: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_area(&self) -> PyResult<Area<'py>> {
         let x = self.bound().getattr("area")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.area: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_space_data(&self) -> PyResult<SomeSpace<'py>> {
         let x = self.bound().getattr("space_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.space_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_region(&self) -> PyResult<Region<'py>> {
         let x = self.bound().getattr("region")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.region: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_region_popup(&self) -> PyResult<Region<'py>> {
         let x = self.bound().getattr("region_popup")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.region_popup: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_region_data(&self) -> PyResult<RegionView3D<'py>> {
         let x = self.bound().getattr("region_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.region_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_gizmo_group(&self) -> PyResult<GizmoGroup<'py>> {
         let x = self.bound().getattr("gizmo_group")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.gizmo_group: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_asset(&self) -> PyResult<AssetRepresentation<'py>> {
         let x = self.bound().getattr("asset")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.asset: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_blend_data(&self) -> PyResult<BlendData<'py>> {
         let x = self.bound().getattr("blend_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.blend_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_scene(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.scene: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view_layer: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_engine(&self) -> PyResult<String> {
@@ -119,18 +166,30 @@ impl<'py> Context<'py> {
     }
     pub fn get_collection(&self) -> PyResult<Collection<'py>> {
         let x = self.bound().getattr("collection")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
         let x = self.bound().getattr("layer_collection")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.layer_collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_tool_settings(&self) -> PyResult<ToolSettings<'py>> {
         let x = self.bound().getattr("tool_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.tool_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_preferences(&self) -> PyResult<Preferences<'py>> {
         let x = self.bound().getattr("preferences")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.preferences: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_mode(&self) -> PyResult<ContextModeItems> {

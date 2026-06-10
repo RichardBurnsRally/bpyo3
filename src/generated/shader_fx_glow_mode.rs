@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderFxGlowMode {
         match &*str {
             "LUMINANCE" => Ok(Self::Luminance),
             "COLOR" => Ok(Self::Color),
-            _ => Err(PyValueError::new_err("invalid ShaderFxGlowMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderFxGlowMode: '{}'", &*str))),
         }
     }
 }

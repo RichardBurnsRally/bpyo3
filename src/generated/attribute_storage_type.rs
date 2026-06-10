@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeStorageType {
         match &*str {
             "ARRAY" => Ok(Self::Array),
             "SINGLE" => Ok(Self::Single),
-            _ => Err(PyValueError::new_err("invalid AttributeStorageType")),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeStorageType: '{}'", &*str))),
         }
     }
 }

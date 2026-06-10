@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IDOverrideLibraryPropertyOperationFlag {
             "LOCKED" => Ok(Self::Locked),
             "IDPOINTER_MATCH_REFERENCE" => Ok(Self::IdpointerMatchReference),
             "IDPOINTER_ITEM_USE_ID" => Ok(Self::IdpointerItemUseId),
-            _ => Err(PyValueError::new_err("invalid IDOverrideLibraryPropertyOperationFlag")),
+            _ => Err(PyValueError::new_err(format!("invalid IDOverrideLibraryPropertyOperationFlag: '{}'", &*str))),
         }
     }
 }

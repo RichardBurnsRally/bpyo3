@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsDebugBvhLayout {
         match &*str {
             "BVH2" => Ok(Self::Bvh2),
             "EMBREE" => Ok(Self::Embree),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsDebugBvhLayout")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDebugBvhLayout: '{}'", &*str))),
         }
     }
 }

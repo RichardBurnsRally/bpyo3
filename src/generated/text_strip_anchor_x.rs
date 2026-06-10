@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextStripAnchorX {
             "LEFT" => Ok(Self::Left),
             "CENTER" => Ok(Self::Center),
             "RIGHT" => Ok(Self::Right),
-            _ => Err(PyValueError::new_err("invalid TextStripAnchorX")),
+            _ => Err(PyValueError::new_err(format!("invalid TextStripAnchorX: '{}'", &*str))),
         }
     }
 }

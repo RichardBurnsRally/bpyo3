@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneStripSceneInput {
         match &*str {
             "CAMERA" => Ok(Self::Camera),
             "SEQUENCER" => Ok(Self::Sequencer),
-            _ => Err(PyValueError::new_err("invalid SceneStripSceneInput")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneStripSceneInput: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for DynamicPaintBrushSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DynamicPaintBrushSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DynamicPaintBrushSettings<'py> {
+        DynamicPaintBrushSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DynamicPaintBrushSettings<'py> {
     const PYTHON_TYPE: &'static str = "DynamicPaintBrushSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -241,10 +246,16 @@ impl<'py> DynamicPaintBrushSettings<'py> {
     }
     pub fn get_paint_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("paint_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.paint_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_velocity_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("velocity_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.velocity_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ScopesWaveformMode {
             "YCBCR709" => Ok(Self::Ycbcr709),
             "YCBCRJPG" => Ok(Self::Ycbcrjpg),
             "RGB" => Ok(Self::Rgb),
-            _ => Err(PyValueError::new_err("invalid ScopesWaveformMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ScopesWaveformMode: '{}'", &*str))),
         }
     }
 }

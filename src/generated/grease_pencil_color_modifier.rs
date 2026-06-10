@@ -22,6 +22,11 @@ impl Clone for GreasePencilColorModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GreasePencilColorModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilColorModifier<'py> {
+        GreasePencilColorModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GreasePencilColorModifier<'py> {
     const PYTHON_TYPE: &'static str = "GreasePencilColorModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -144,6 +149,9 @@ impl<'py> GreasePencilColorModifier<'py> {
     }
     pub fn get_custom_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("custom_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.custom_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_open_influence_panel(&self) -> PyResult<bool> {

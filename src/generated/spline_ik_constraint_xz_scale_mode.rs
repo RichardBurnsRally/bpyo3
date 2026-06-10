@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SplineIKConstraintXzScaleMode {
             "BONE_ORIGINAL" => Ok(Self::BoneOriginal),
             "INVERSE_PRESERVE" => Ok(Self::InversePreserve),
             "VOLUME_PRESERVE" => Ok(Self::VolumePreserve),
-            _ => Err(PyValueError::new_err("invalid SplineIKConstraintXzScaleMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SplineIKConstraintXzScaleMode: '{}'", &*str))),
         }
     }
 }

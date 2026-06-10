@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEShadowPoolSize {
             "256" => Ok(Self::N256),
             "512" => Ok(Self::N512),
             "1024" => Ok(Self::N1024),
-            _ => Err(PyValueError::new_err("invalid SceneEEVEEShadowPoolSize")),
+            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEShadowPoolSize: '{}'", &*str))),
         }
     }
 }

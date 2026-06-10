@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BatchRenameActionStripChars {
             "SPACE" => Ok(Self::Space),
             "DIGIT" => Ok(Self::Digit),
             "PUNCT" => Ok(Self::Punct),
-            _ => Err(PyValueError::new_err("invalid BatchRenameActionStripChars")),
+            _ => Err(PyValueError::new_err(format!("invalid BatchRenameActionStripChars: '{}'", &*str))),
         }
     }
 }

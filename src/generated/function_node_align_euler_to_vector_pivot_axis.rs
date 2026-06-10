@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeAlignEulerToVectorPivotAxis 
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err("invalid FunctionNodeAlignEulerToVectorPivotAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeAlignEulerToVectorPivotAxis: '{}'", &*str))),
         }
     }
 }

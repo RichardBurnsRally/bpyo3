@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsConstantRateFactor {
             "LOW" => Ok(Self::Low),
             "VERYLOW" => Ok(Self::Verylow),
             "LOWEST" => Ok(Self::Lowest),
-            _ => Err(PyValueError::new_err("invalid FFmpegSettingsConstantRateFactor")),
+            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsConstantRateFactor: '{}'", &*str))),
         }
     }
 }

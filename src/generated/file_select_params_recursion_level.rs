@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FileSelectParamsRecursionLevel {
             "ALL_1" => Ok(Self::All1),
             "ALL_2" => Ok(Self::All2),
             "ALL_3" => Ok(Self::All3),
-            _ => Err(PyValueError::new_err("invalid FileSelectParamsRecursionLevel")),
+            _ => Err(PyValueError::new_err(format!("invalid FileSelectParamsRecursionLevel: '{}'", &*str))),
         }
     }
 }

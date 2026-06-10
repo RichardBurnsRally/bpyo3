@@ -57,7 +57,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ExrCodecItems {
             "PXR24" => Ok(Self::Pxr24),
             "B44" => Ok(Self::B44),
             "B44A" => Ok(Self::B44A),
-            _ => Err(PyValueError::new_err("invalid ExrCodecItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ExrCodecItems: '{}'", &*str))),
         }
     }
 }

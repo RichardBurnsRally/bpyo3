@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsInteractiveObjectPhysics 
             "LOG_POLE" => Ok(Self::LogPole),
             "WOODEN_FENCE_BAR" => Ok(Self::WoodenFenceBar),
             "WOODEN_FENCE_POLE" => Ok(Self::WoodenFencePole),
-            _ => Err(PyValueError::new_err("invalid RBRMeshSettingsInteractiveObjectPhysics")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsInteractiveObjectPhysics: '{}'", &*str))),
         }
     }
 }

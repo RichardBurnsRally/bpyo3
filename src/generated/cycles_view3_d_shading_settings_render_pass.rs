@@ -96,7 +96,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesView3DShadingSettingsRenderPass {
             "DENOISING_ALBEDO" => Ok(Self::DenoisingAlbedo),
             "DENOISING_NORMAL" => Ok(Self::DenoisingNormal),
             "SAMPLE_COUNT" => Ok(Self::SampleCount),
-            _ => Err(PyValueError::new_err("invalid CyclesView3DShadingSettingsRenderPass")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesView3DShadingSettingsRenderPass: '{}'", &*str))),
         }
     }
 }

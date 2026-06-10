@@ -109,6 +109,11 @@ impl Clone for NodeCompositorFileOutputItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeCompositorFileOutputItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeCompositorFileOutputItem<'py> {
+        NodeCompositorFileOutputItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeCompositorFileOutputItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeCompositorFileOutputItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -185,6 +190,9 @@ impl<'py> NodeCompositorFileOutputItem<'py> {
     }
     pub fn get_format(&self) -> PyResult<ImageFormatSettings<'py>> {
         let x = self.bound().getattr("format")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

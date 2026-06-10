@@ -22,6 +22,11 @@ impl Clone for RBRFenceSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRFenceSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRFenceSettings<'py> {
+        RBRFenceSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRFenceSettings<'py> {
     const PYTHON_TYPE: &'static str = "RBRFenceSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

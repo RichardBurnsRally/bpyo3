@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushClothSimulationAreaType {
             "LOCAL" => Ok(Self::Local),
             "GLOBAL" => Ok(Self::Global),
             "DYNAMIC" => Ok(Self::Dynamic),
-            _ => Err(PyValueError::new_err("invalid BrushClothSimulationAreaType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushClothSimulationAreaType: '{}'", &*str))),
         }
     }
 }

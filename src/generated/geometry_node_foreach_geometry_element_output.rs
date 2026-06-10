@@ -22,6 +22,11 @@ impl Clone for GeometryNodeForeachGeometryElementOutputPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeForeachGeometryElementOutputPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeForeachGeometryElementOutput<'py> {
+        GeometryNodeForeachGeometryElementOutput(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeForeachGeometryElementOutput<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeForeachGeometryElementOutput";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

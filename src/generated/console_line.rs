@@ -73,6 +73,11 @@ impl Clone for ConsoleLinePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ConsoleLinePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ConsoleLine<'py> {
+        ConsoleLine(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ConsoleLine<'py> {
     const PYTHON_TYPE: &'static str = "ConsoleLine";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

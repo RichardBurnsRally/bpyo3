@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TransformConstraintToEulerOrder {
             "YZX" => Ok(Self::Yzx),
             "ZXY" => Ok(Self::Zxy),
             "ZYX" => Ok(Self::Zyx),
-            _ => Err(PyValueError::new_err("invalid TransformConstraintToEulerOrder")),
+            _ => Err(PyValueError::new_err(format!("invalid TransformConstraintToEulerOrder: '{}'", &*str))),
         }
     }
 }

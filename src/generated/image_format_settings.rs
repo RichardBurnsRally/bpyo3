@@ -22,6 +22,11 @@ impl Clone for ImageFormatSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ImageFormatSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ImageFormatSettings<'py> {
+        ImageFormatSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ImageFormatSettings<'py> {
     const PYTHON_TYPE: &'static str = "ImageFormatSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -192,6 +197,9 @@ impl<'py> ImageFormatSettings<'py> {
     }
     pub fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
         let x = self.bound().getattr("stereo_3d_format")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.stereo_3d_format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_color_management(&self) -> PyResult<ImageFormatSettingsColorManagement> {
@@ -203,14 +211,23 @@ impl<'py> ImageFormatSettings<'py> {
     }
     pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
         let x = self.bound().getattr("view_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
         let x = self.bound().getattr("display_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.display_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_linear_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
         let x = self.bound().getattr("linear_colorspace_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.linear_colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_has_linear_colorspace(&self) -> PyResult<bool> {

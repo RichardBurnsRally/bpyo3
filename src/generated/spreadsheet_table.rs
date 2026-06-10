@@ -53,6 +53,11 @@ impl Clone for SpreadsheetTablePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpreadsheetTablePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpreadsheetTable<'py> {
+        SpreadsheetTable(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetTable<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetTable";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -90,6 +95,9 @@ impl<'py> SpreadsheetTable<'py> {
   }
     pub fn get_id(&self) -> PyResult<SpreadsheetTableID<'py>> {
         let x = self.bound().getattr("id")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_columns(&self) -> PyResult<BpyPropCollection<'py, SpreadsheetColumn<'py>>> {

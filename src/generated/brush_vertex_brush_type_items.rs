@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushVertexBrushTypeItems {
             "BLUR" => Ok(Self::Blur),
             "AVERAGE" => Ok(Self::Average),
             "SMEAR" => Ok(Self::Smear),
-            _ => Err(PyValueError::new_err("invalid BrushVertexBrushTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushVertexBrushTypeItems: '{}'", &*str))),
         }
     }
 }

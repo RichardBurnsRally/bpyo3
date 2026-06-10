@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsDenoisingQuality {
             "HIGH" => Ok(Self::High),
             "BALANCED" => Ok(Self::Balanced),
             "FAST" => Ok(Self::Fast),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsDenoisingQuality")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDenoisingQuality: '{}'", &*str))),
         }
     }
 }

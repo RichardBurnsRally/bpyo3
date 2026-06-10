@@ -22,6 +22,11 @@ impl Clone for NodeFramePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeFramePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeFrame<'py> {
+        NodeFrame(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeFrame<'py> {
     const PYTHON_TYPE: &'static str = "NodeFrame";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

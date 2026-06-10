@@ -257,6 +257,11 @@ impl Clone for ParticlePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ParticlePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Particle<'py> {
+        Particle(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Particle<'py> {
     const PYTHON_TYPE: &'static str = "Particle";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeBitMathOperation {
             "NOT" => Ok(Self::Not),
             "SHIFT" => Ok(Self::Shift),
             "ROTATE" => Ok(Self::Rotate),
-            _ => Err(PyValueError::new_err("invalid FunctionNodeBitMathOperation")),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeBitMathOperation: '{}'", &*str))),
         }
     }
 }

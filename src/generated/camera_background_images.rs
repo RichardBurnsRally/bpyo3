@@ -22,6 +22,11 @@ impl Clone for CameraBackgroundImagesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CameraBackgroundImagesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CameraBackgroundImages<'py> {
+        CameraBackgroundImages(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CameraBackgroundImages<'py> {
     const PYTHON_TYPE: &'static str = "CameraBackgroundImages";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

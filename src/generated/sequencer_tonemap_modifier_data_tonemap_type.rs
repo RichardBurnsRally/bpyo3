@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SequencerTonemapModifierDataTonemapType 
         match &*str {
             "RD_PHOTORECEPTOR" => Ok(Self::RdPhotoreceptor),
             "RH_SIMPLE" => Ok(Self::RhSimple),
-            _ => Err(PyValueError::new_err("invalid SequencerTonemapModifierDataTonemapType")),
+            _ => Err(PyValueError::new_err(format!("invalid SequencerTonemapModifierDataTonemapType: '{}'", &*str))),
         }
     }
 }

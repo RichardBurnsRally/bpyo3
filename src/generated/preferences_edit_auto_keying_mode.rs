@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesEditAutoKeyingMode {
         match &*str {
             "ADD_REPLACE_KEYS" => Ok(Self::AddReplaceKeys),
             "REPLACE_KEYS" => Ok(Self::ReplaceKeys),
-            _ => Err(PyValueError::new_err("invalid PreferencesEditAutoKeyingMode")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesEditAutoKeyingMode: '{}'", &*str))),
         }
     }
 }

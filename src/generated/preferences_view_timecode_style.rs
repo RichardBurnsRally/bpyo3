@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewTimecodeStyle {
             "SMPTE_COMPACT" => Ok(Self::SmpteCompact),
             "MILLISECONDS" => Ok(Self::Milliseconds),
             "SECONDS_ONLY" => Ok(Self::SecondsOnly),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewTimecodeStyle")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewTimecodeStyle: '{}'", &*str))),
         }
     }
 }

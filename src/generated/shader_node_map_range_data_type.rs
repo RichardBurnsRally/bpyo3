@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeMapRangeDataType {
         match &*str {
             "FLOAT" => Ok(Self::Float),
             "FLOAT_VECTOR" => Ok(Self::FloatVector),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeMapRangeDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeMapRangeDataType: '{}'", &*str))),
         }
     }
 }

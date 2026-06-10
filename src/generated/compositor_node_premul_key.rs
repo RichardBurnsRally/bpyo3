@@ -22,6 +22,11 @@ impl Clone for CompositorNodePremulKeyPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodePremulKeyPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodePremulKey<'py> {
+        CompositorNodePremulKey(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodePremulKey<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodePremulKey";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

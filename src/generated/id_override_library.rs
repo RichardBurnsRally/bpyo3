@@ -22,6 +22,11 @@ impl Clone for IDOverrideLibraryPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IDOverrideLibraryPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> IDOverrideLibrary<'py> {
+        IDOverrideLibrary(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for IDOverrideLibrary<'py> {
     const PYTHON_TYPE: &'static str = "IDOverrideLibrary";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,10 +64,16 @@ impl<'py> IDOverrideLibrary<'py> {
   }
     pub fn get_reference(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("reference")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.reference: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_hierarchy_root(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("hierarchy_root")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.hierarchy_root: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_is_in_hierarchy(&self) -> PyResult<bool> {

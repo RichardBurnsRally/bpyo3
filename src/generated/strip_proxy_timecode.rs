@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripProxyTimecode {
             "NONE" => Ok(Self::None),
             "RECORD_RUN" => Ok(Self::RecordRun),
             "RECORD_RUN_NO_GAPS" => Ok(Self::RecordRunNoGaps),
-            _ => Err(PyValueError::new_err("invalid StripProxyTimecode")),
+            _ => Err(PyValueError::new_err(format!("invalid StripProxyTimecode: '{}'", &*str))),
         }
     }
 }

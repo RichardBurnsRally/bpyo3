@@ -22,6 +22,11 @@ impl Clone for ChannelDriverVariablesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ChannelDriverVariablesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ChannelDriverVariables<'py> {
+        ChannelDriverVariables(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ChannelDriverVariables<'py> {
     const PYTHON_TYPE: &'static str = "ChannelDriverVariables";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

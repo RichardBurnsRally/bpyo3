@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeOutputLineStyleTarget {
             "ALL" => Ok(Self::All),
             "EEVEE" => Ok(Self::Eevee),
             "CYCLES" => Ok(Self::Cycles),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeOutputLineStyleTarget")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeOutputLineStyleTarget: '{}'", &*str))),
         }
     }
 }

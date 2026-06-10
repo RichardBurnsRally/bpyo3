@@ -22,6 +22,11 @@ impl Clone for Short2AttributePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl Short2AttributePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Short2Attribute<'py> {
+        Short2Attribute(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Short2Attribute<'py> {
     const PYTHON_TYPE: &'static str = "Short2Attribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

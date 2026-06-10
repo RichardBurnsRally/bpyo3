@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsFillDrawMode {
             "BOTH" => Ok(Self::Both),
             "STROKE" => Ok(Self::Stroke),
             "CONTROL" => Ok(Self::Control),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilSettingsFillDrawMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsFillDrawMode: '{}'", &*str))),
         }
     }
 }

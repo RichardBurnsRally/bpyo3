@@ -84,7 +84,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketTypeItems {
             "MENU" => Ok(Self::Menu),
             "BUNDLE" => Ok(Self::Bundle),
             "CLOSURE" => Ok(Self::Closure),
-            _ => Err(PyValueError::new_err("invalid NodeSocketTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeSocketTypeItems: '{}'", &*str))),
         }
     }
 }

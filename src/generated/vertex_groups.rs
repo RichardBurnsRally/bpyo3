@@ -22,6 +22,11 @@ impl Clone for VertexGroupsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl VertexGroupsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> VertexGroups<'py> {
+        VertexGroups(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for VertexGroups<'py> {
     const PYTHON_TYPE: &'static str = "VertexGroups";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

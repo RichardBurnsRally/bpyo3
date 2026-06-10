@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushWeightBrushTypeItems {
             "BLUR" => Ok(Self::Blur),
             "AVERAGE" => Ok(Self::Average),
             "SMEAR" => Ok(Self::Smear),
-            _ => Err(PyValueError::new_err("invalid BrushWeightBrushTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushWeightBrushTypeItems: '{}'", &*str))),
         }
     }
 }

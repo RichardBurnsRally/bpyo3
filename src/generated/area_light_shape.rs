@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AreaLightShape {
             "RECTANGLE" => Ok(Self::Rectangle),
             "DISK" => Ok(Self::Disk),
             "ELLIPSE" => Ok(Self::Ellipse),
-            _ => Err(PyValueError::new_err("invalid AreaLightShape")),
+            _ => Err(PyValueError::new_err(format!("invalid AreaLightShape: '{}'", &*str))),
         }
     }
 }

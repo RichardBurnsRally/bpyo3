@@ -70,6 +70,11 @@ impl Clone for IDOverrideLibraryPropertyOperationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IDOverrideLibraryPropertyOperationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> IDOverrideLibraryPropertyOperation<'py> {
+        IDOverrideLibraryPropertyOperation(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for IDOverrideLibraryPropertyOperation<'py> {
     const PYTHON_TYPE: &'static str = "IDOverrideLibraryPropertyOperation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -123,10 +128,16 @@ impl<'py> IDOverrideLibraryPropertyOperation<'py> {
     }
     pub fn get_subitem_reference_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("subitem_reference_id")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.subitem_reference_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_subitem_local_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("subitem_local_id")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.subitem_local_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_subitem_reference_index(&self) -> PyResult<i64> {

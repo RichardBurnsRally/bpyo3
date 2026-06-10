@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeFieldAverageDataType {
         match &*str {
             "FLOAT" => Ok(Self::Float),
             "FLOAT_VECTOR" => Ok(Self::FloatVector),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeFieldAverageDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeFieldAverageDataType: '{}'", &*str))),
         }
     }
 }

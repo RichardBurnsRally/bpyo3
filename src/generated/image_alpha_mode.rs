@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageAlphaMode {
             "PREMUL" => Ok(Self::Premul),
             "CHANNEL_PACKED" => Ok(Self::ChannelPacked),
             "NONE" => Ok(Self::None),
-            _ => Err(PyValueError::new_err("invalid ImageAlphaMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageAlphaMode: '{}'", &*str))),
         }
     }
 }

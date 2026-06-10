@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FileAssetSelectParamsImportMethod {
             "APPEND" => Ok(Self::Append),
             "APPEND_REUSE" => Ok(Self::AppendReuse),
             "PACK" => Ok(Self::Pack),
-            _ => Err(PyValueError::new_err("invalid FileAssetSelectParamsImportMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid FileAssetSelectParamsImportMethod: '{}'", &*str))),
         }
     }
 }

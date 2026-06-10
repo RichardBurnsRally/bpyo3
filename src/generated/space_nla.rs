@@ -22,6 +22,11 @@ impl Clone for SpaceNLAPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpaceNLAPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceNLA<'py> {
+        SpaceNLA(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpaceNLA<'py> {
     const PYTHON_TYPE: &'static str = "SpaceNLA";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -123,6 +128,9 @@ impl<'py> SpaceNLA<'py> {
     }
     pub fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
         let x = self.bound().getattr("dopesheet")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.dopesheet: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

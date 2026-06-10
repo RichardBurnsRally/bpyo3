@@ -22,6 +22,11 @@ impl Clone for GeometryNodeInputMeshFaceAreaPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeInputMeshFaceAreaPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputMeshFaceArea<'py> {
+        GeometryNodeInputMeshFaceArea(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputMeshFaceArea<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshFaceArea";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

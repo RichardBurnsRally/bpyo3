@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsAngularVelocityMode {
             "GLOBAL_Y" => Ok(Self::GlobalY),
             "GLOBAL_Z" => Ok(Self::GlobalZ),
             "RAND" => Ok(Self::Rand),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsAngularVelocityMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsAngularVelocityMode: '{}'", &*str))),
         }
     }
 }

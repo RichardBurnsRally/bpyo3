@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsGridlinesCellFilter {
             "EMPTY" => Ok(Self::Empty),
             "INFLOW" => Ok(Self::Inflow),
             "OUTFLOW" => Ok(Self::Outflow),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsGridlinesCellFilter")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsGridlinesCellFilter: '{}'", &*str))),
         }
     }
 }

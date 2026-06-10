@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesEditObjectAlign {
             "WORLD" => Ok(Self::World),
             "VIEW" => Ok(Self::View),
             "CURSOR" => Ok(Self::Cursor),
-            _ => Err(PyValueError::new_err("invalid PreferencesEditObjectAlign")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesEditObjectAlign: '{}'", &*str))),
         }
     }
 }

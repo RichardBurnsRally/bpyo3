@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorManagedViewSettingsViewTransform {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "Standard" => Ok(Self::Standard),
-            _ => Err(PyValueError::new_err("invalid ColorManagedViewSettingsViewTransform")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorManagedViewSettingsViewTransform: '{}'", &*str))),
         }
     }
 }

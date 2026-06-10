@@ -64,6 +64,11 @@ impl Clone for FloatVectorValueReadOnlyPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FloatVectorValueReadOnlyPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FloatVectorValueReadOnly<'py> {
+        FloatVectorValueReadOnly(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FloatVectorValueReadOnly<'py> {
     const PYTHON_TYPE: &'static str = "FloatVectorValueReadOnly";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

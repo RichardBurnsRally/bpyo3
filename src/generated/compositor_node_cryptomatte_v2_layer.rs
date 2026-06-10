@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCryptomatteV2Layer {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "PLACEHOLDER" => Ok(Self::Placeholder),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeCryptomatteV2Layer")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCryptomatteV2Layer: '{}'", &*str))),
         }
     }
 }

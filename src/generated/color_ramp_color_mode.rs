@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorRampColorMode {
             "RGB" => Ok(Self::Rgb),
             "HSV" => Ok(Self::Hsv),
             "HSL" => Ok(Self::Hsl),
-            _ => Err(PyValueError::new_err("invalid ColorRampColorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorRampColorMode: '{}'", &*str))),
         }
     }
 }

@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushClothDeformType {
             "GRAB" => Ok(Self::Grab),
             "EXPAND" => Ok(Self::Expand),
             "SNAKE_HOOK" => Ok(Self::SnakeHook),
-            _ => Err(PyValueError::new_err("invalid BrushClothDeformType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushClothDeformType: '{}'", &*str))),
         }
     }
 }

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketStructureTypeItems {
             "GRID" => Ok(Self::Grid),
             "LIST" => Ok(Self::List),
             "SINGLE" => Ok(Self::Single),
-            _ => Err(PyValueError::new_err("invalid NodeSocketStructureTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeSocketStructureTypeItems: '{}'", &*str))),
         }
     }
 }

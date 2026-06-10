@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerSceneryType {
             "TREE" => Ok(Self::Tree),
             "ROCK" => Ok(Self::Rock),
             "METAL" => Ok(Self::Metal),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerSceneryType")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerSceneryType: '{}'", &*str))),
         }
     }
 }

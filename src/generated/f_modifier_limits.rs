@@ -22,6 +22,11 @@ impl Clone for FModifierLimitsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FModifierLimitsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FModifierLimits<'py> {
+        FModifierLimits(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierLimits<'py> {
     const PYTHON_TYPE: &'static str = "FModifierLimits";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

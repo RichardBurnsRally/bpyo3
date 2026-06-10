@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioSampleRate {
             "RATE_48000" => Ok(Self::Rate48000),
             "RATE_96000" => Ok(Self::Rate96000),
             "RATE_192000" => Ok(Self::Rate192000),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemAudioSampleRate")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAudioSampleRate: '{}'", &*str))),
         }
     }
 }

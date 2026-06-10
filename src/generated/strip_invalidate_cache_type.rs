@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripInvalidateCacheType {
         match &*str {
             "RAW" => Ok(Self::Raw),
             "COMPOSITE" => Ok(Self::Composite),
-            _ => Err(PyValueError::new_err("invalid StripInvalidateCacheType")),
+            _ => Err(PyValueError::new_err(format!("invalid StripInvalidateCacheType: '{}'", &*str))),
         }
     }
 }

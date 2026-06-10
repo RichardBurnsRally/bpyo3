@@ -122,6 +122,11 @@ impl Clone for WindowManagerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl WindowManagerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> WindowManager<'py> {
+        WindowManager(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for WindowManager<'py> {
     const PYTHON_TYPE: &'static str = "WindowManager";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -172,10 +177,16 @@ impl<'py> WindowManager<'py> {
     }
     pub fn get_xr_session_settings(&self) -> PyResult<XrSessionSettings<'py>> {
         let x = self.bound().getattr("xr_session_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.xr_session_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_xr_session_state(&self) -> PyResult<XrSessionState<'py>> {
         let x = self.bound().getattr("xr_session_state")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.xr_session_state: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_extensions_updates(&self) -> PyResult<i64> {

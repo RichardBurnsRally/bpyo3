@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BakeSettingsDisplacementSpace {
         match &*str {
             "OBJECT" => Ok(Self::Object),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err("invalid BakeSettingsDisplacementSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid BakeSettingsDisplacementSpace: '{}'", &*str))),
         }
     }
 }

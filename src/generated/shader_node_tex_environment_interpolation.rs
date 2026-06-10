@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexEnvironmentInterpolation {
             "Closest" => Ok(Self::Closest),
             "Cubic" => Ok(Self::Cubic),
             "Smart" => Ok(Self::Smart),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexEnvironmentInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexEnvironmentInterpolation: '{}'", &*str))),
         }
     }
 }

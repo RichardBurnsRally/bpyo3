@@ -22,6 +22,11 @@ impl Clone for ThemeDopeSheetPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeDopeSheetPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeDopeSheet<'py> {
+        ThemeDopeSheet(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeDopeSheet<'py> {
     const PYTHON_TYPE: &'static str = "ThemeDopeSheet";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> ThemeDopeSheet<'py> {
   }
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_grid(&self) -> PyResult<[f32; 3]> {

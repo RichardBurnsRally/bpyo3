@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceNodeEditorBackdropChannels {
             "RED" => Ok(Self::Red),
             "GREEN" => Ok(Self::Green),
             "BLUE" => Ok(Self::Blue),
-            _ => Err(PyValueError::new_err("invalid SpaceNodeEditorBackdropChannels")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceNodeEditorBackdropChannels: '{}'", &*str))),
         }
     }
 }

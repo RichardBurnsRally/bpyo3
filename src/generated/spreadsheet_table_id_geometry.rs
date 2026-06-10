@@ -22,6 +22,11 @@ impl Clone for SpreadsheetTableIDGeometryPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpreadsheetTableIDGeometryPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpreadsheetTableIDGeometry<'py> {
+        SpreadsheetTableIDGeometry(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetTableIDGeometry<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetTableIDGeometry";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -71,6 +76,9 @@ impl<'py> SpreadsheetTableIDGeometry<'py> {
     }
     pub fn get_viewer_path(&self) -> PyResult<ViewerPath<'py>> {
         let x = self.bound().getattr("viewer_path")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.viewer_path: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_layer_index(&self) -> PyResult<i64> {

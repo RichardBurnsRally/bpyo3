@@ -22,6 +22,11 @@ impl Clone for ShaderNodeOutputLightPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeOutputLightPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeOutputLight<'py> {
+        ShaderNodeOutputLight(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeOutputLight<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeOutputLight";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -57,7 +57,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripColorItems {
             "COLOR_07" => Ok(Self::Color07),
             "COLOR_08" => Ok(Self::Color08),
             "COLOR_09" => Ok(Self::Color09),
-            _ => Err(PyValueError::new_err("invalid StripColorItems")),
+            _ => Err(PyValueError::new_err(format!("invalid StripColorItems: '{}'", &*str))),
         }
     }
 }

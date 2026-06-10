@@ -22,6 +22,11 @@ impl Clone for LineStyleThicknessModifier_NoisePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleThicknessModifier_NoisePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleThicknessModifier_Noise<'py> {
+        LineStyleThicknessModifier_Noise(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleThicknessModifier_Noise<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Noise";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeDomainPointEdgeFaceCurveItems {
             "EDGE" => Ok(Self::Edge),
             "FACE" => Ok(Self::Face),
             "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err("invalid AttributeDomainPointEdgeFaceCurveItems")),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeDomainPointEdgeFaceCurveItems: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for LineStyleGeometryModifier_SinusDisplacementPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleGeometryModifier_SinusDisplacementPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_SinusDisplacement<'py> {
+        LineStyleGeometryModifier_SinusDisplacement(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_SinusDisplacement<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_SinusDisplacement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

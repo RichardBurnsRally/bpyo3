@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShapeKeyInterpolation {
             "KEY_CARDINAL" => Ok(Self::KeyCardinal),
             "KEY_CATMULL_ROM" => Ok(Self::KeyCatmullRom),
             "KEY_BSPLINE" => Ok(Self::KeyBspline),
-            _ => Err(PyValueError::new_err("invalid ShapeKeyInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid ShapeKeyInterpolation: '{}'", &*str))),
         }
     }
 }

@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpreadsheetTableIDType {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "GEOMETRY" => Ok(Self::Geometry),
-            _ => Err(PyValueError::new_err("invalid SpreadsheetTableIDType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpreadsheetTableIDType: '{}'", &*str))),
         }
     }
 }

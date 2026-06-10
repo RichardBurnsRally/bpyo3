@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for OceanModifierGeometryMode {
         match &*str {
             "GENERATE" => Ok(Self::Generate),
             "DISPLACE" => Ok(Self::Displace),
-            _ => Err(PyValueError::new_err("invalid OceanModifierGeometryMode")),
+            _ => Err(PyValueError::new_err(format!("invalid OceanModifierGeometryMode: '{}'", &*str))),
         }
     }
 }

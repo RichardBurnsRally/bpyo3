@@ -22,6 +22,11 @@ impl Clone for GeometryNodeGridCurlPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeGridCurlPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGridCurl<'py> {
+        GeometryNodeGridCurl(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeGridCurl<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeGridCurl";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

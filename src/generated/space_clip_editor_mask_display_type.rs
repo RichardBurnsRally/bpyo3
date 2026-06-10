@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceClipEditorMaskDisplayType {
             "DASH" => Ok(Self::Dash),
             "BLACK" => Ok(Self::Black),
             "WHITE" => Ok(Self::White),
-            _ => Err(PyValueError::new_err("invalid SpaceClipEditorMaskDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceClipEditorMaskDisplayType: '{}'", &*str))),
         }
     }
 }

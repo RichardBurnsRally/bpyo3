@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushFalloffShape {
         match &*str {
             "SPHERE" => Ok(Self::Sphere),
             "PROJECTED" => Ok(Self::Projected),
-            _ => Err(PyValueError::new_err("invalid BrushFalloffShape")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushFalloffShape: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilWeightAngleModifierAxis {
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err("invalid GreasePencilWeightAngleModifierAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilWeightAngleModifierAxis: '{}'", &*str))),
         }
     }
 }

@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SoftBodySettingsCollisionType {
             "MINIMAL" => Ok(Self::Minimal),
             "MAXIMAL" => Ok(Self::Maximal),
             "MINMAX" => Ok(Self::Minmax),
-            _ => Err(PyValueError::new_err("invalid SoftBodySettingsCollisionType")),
+            _ => Err(PyValueError::new_err(format!("invalid SoftBodySettingsCollisionType: '{}'", &*str))),
         }
     }
 }

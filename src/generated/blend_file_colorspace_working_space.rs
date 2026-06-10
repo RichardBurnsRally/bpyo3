@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BlendFileColorspaceWorkingSpace {
             "Linear Rec.709" => Ok(Self::LinearRec709),
             "Linear Rec.2020" => Ok(Self::LinearRec2020),
             "ACEScg" => Ok(Self::Acescg),
-            _ => Err(PyValueError::new_err("invalid BlendFileColorspaceWorkingSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid BlendFileColorspaceWorkingSpace: '{}'", &*str))),
         }
     }
 }

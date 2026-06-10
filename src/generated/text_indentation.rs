@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextIndentation {
         match &*str {
             "TABS" => Ok(Self::Tabs),
             "SPACES" => Ok(Self::Spaces),
-            _ => Err(PyValueError::new_err("invalid TextIndentation")),
+            _ => Err(PyValueError::new_err(format!("invalid TextIndentation: '{}'", &*str))),
         }
     }
 }

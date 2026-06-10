@@ -22,6 +22,11 @@ impl Clone for SimpleDeformModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SimpleDeformModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SimpleDeformModifier<'py> {
+        SimpleDeformModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SimpleDeformModifier<'py> {
     const PYTHON_TYPE: &'static str = "SimpleDeformModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

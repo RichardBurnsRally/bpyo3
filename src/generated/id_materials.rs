@@ -22,6 +22,11 @@ impl Clone for IDMaterialsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IDMaterialsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> IDMaterials<'py> {
+        IDMaterials(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for IDMaterials<'py> {
     const PYTHON_TYPE: &'static str = "IDMaterials";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

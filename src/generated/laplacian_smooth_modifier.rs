@@ -22,6 +22,11 @@ impl Clone for LaplacianSmoothModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LaplacianSmoothModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LaplacianSmoothModifier<'py> {
+        LaplacianSmoothModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LaplacianSmoothModifier<'py> {
     const PYTHON_TYPE: &'static str = "LaplacianSmoothModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

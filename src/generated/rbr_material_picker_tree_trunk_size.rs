@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerTreeTrunkSize {
             "SMALL" => Ok(Self::Small),
             "MEDIUM" => Ok(Self::Medium),
             "LARGE" => Ok(Self::Large),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerTreeTrunkSize")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerTreeTrunkSize: '{}'", &*str))),
         }
     }
 }

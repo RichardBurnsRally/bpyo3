@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeRotateRotationRotationSpace 
         match &*str {
             "GLOBAL" => Ok(Self::Global),
             "LOCAL" => Ok(Self::Local),
-            _ => Err(PyValueError::new_err("invalid FunctionNodeRotateRotationRotationSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeRotateRotationRotationSpace: '{}'", &*str))),
         }
     }
 }

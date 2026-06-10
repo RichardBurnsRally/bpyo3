@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShrinkwrapConstraintCullFace {
             "OFF" => Ok(Self::Off),
             "FRONT" => Ok(Self::Front),
             "BACK" => Ok(Self::Back),
-            _ => Err(PyValueError::new_err("invalid ShrinkwrapConstraintCullFace")),
+            _ => Err(PyValueError::new_err(format!("invalid ShrinkwrapConstraintCullFace: '{}'", &*str))),
         }
     }
 }

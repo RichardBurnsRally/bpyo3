@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutTemplateGreasepencilColorFilter 
         match &*str {
             "ALL" => Ok(Self::All),
             "AVAILABLE" => Ok(Self::Available),
-            _ => Err(PyValueError::new_err("invalid UILayoutTemplateGreasepencilColorFilter")),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutTemplateGreasepencilColorFilter: '{}'", &*str))),
         }
     }
 }

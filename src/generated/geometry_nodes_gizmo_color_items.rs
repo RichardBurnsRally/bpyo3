@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodesGizmoColorItems {
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err("invalid GeometryNodesGizmoColorItems")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodesGizmoColorItems: '{}'", &*str))),
         }
     }
 }

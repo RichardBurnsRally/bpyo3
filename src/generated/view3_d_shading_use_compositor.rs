@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingUseCompositor {
             "DISABLED" => Ok(Self::Disabled),
             "CAMERA" => Ok(Self::Camera),
             "ALWAYS" => Ok(Self::Always),
-            _ => Err(PyValueError::new_err("invalid View3DShadingUseCompositor")),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingUseCompositor: '{}'", &*str))),
         }
     }
 }

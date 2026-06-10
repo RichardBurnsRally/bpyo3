@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SequenceEditorProxyStorage {
         match &*str {
             "PER_STRIP" => Ok(Self::PerStrip),
             "PROJECT" => Ok(Self::Project),
-            _ => Err(PyValueError::new_err("invalid SequenceEditorProxyStorage")),
+            _ => Err(PyValueError::new_err(format!("invalid SequenceEditorProxyStorage: '{}'", &*str))),
         }
     }
 }

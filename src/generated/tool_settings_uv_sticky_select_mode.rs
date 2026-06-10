@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsUvStickySelectMode {
             "DISABLED" => Ok(Self::Disabled),
             "SHARED_LOCATION" => Ok(Self::SharedLocation),
             "SHARED_VERTEX" => Ok(Self::SharedVertex),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsUvStickySelectMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsUvStickySelectMode: '{}'", &*str))),
         }
     }
 }

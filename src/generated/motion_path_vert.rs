@@ -89,6 +89,11 @@ impl Clone for MotionPathVertPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MotionPathVertPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MotionPathVert<'py> {
+        MotionPathVert(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MotionPathVert<'py> {
     const PYTHON_TYPE: &'static str = "MotionPathVert";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

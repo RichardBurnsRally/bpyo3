@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewViewFrameType {
             "KEEP_RANGE" => Ok(Self::KeepRange),
             "SECONDS" => Ok(Self::Seconds),
             "KEYFRAMES" => Ok(Self::Keyframes),
-            _ => Err(PyValueError::new_err("invalid PreferencesViewViewFrameType")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewViewFrameType: '{}'", &*str))),
         }
     }
 }

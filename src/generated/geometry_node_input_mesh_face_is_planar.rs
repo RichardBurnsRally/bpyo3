@@ -22,6 +22,11 @@ impl Clone for GeometryNodeInputMeshFaceIsPlanarPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeInputMeshFaceIsPlanarPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputMeshFaceIsPlanar<'py> {
+        GeometryNodeInputMeshFaceIsPlanar(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeInputMeshFaceIsPlanar<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshFaceIsPlanar";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceFileBrowseModeItems {
         match &*str {
             "FILES" => Ok(Self::Files),
             "ASSETS" => Ok(Self::Assets),
-            _ => Err(PyValueError::new_err("invalid SpaceFileBrowseModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceFileBrowseModeItems: '{}'", &*str))),
         }
     }
 }

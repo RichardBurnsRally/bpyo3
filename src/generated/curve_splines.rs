@@ -22,6 +22,11 @@ impl Clone for CurveSplinesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CurveSplinesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CurveSplines<'py> {
+        CurveSplines(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CurveSplines<'py> {
     const PYTHON_TYPE: &'static str = "CurveSplines";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

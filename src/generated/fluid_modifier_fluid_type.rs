@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidModifierFluidType {
             "DOMAIN" => Ok(Self::Domain),
             "FLOW" => Ok(Self::Flow),
             "EFFECTOR" => Ok(Self::Effector),
-            _ => Err(PyValueError::new_err("invalid FluidModifierFluidType")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidModifierFluidType: '{}'", &*str))),
         }
     }
 }

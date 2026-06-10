@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SubsurfModifierAdaptiveSpace {
         match &*str {
             "PIXEL" => Ok(Self::Pixel),
             "OBJECT" => Ok(Self::Object),
-            _ => Err(PyValueError::new_err("invalid SubsurfModifierAdaptiveSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid SubsurfModifierAdaptiveSpace: '{}'", &*str))),
         }
     }
 }

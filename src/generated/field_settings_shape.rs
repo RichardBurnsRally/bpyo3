@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsShape {
             "PLANE" => Ok(Self::Plane),
             "SURFACE" => Ok(Self::Surface),
             "POINTS" => Ok(Self::Points),
-            _ => Err(PyValueError::new_err("invalid FieldSettingsShape")),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsShape: '{}'", &*str))),
         }
     }
 }

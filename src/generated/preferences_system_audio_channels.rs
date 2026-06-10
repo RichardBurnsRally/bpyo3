@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioChannels {
             "SURROUND4" => Ok(Self::Surround4),
             "SURROUND51" => Ok(Self::Surround51),
             "SURROUND71" => Ok(Self::Surround71),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemAudioChannels")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAudioChannels: '{}'", &*str))),
         }
     }
 }

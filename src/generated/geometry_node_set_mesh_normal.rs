@@ -22,6 +22,11 @@ impl Clone for GeometryNodeSetMeshNormalPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeSetMeshNormalPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetMeshNormal<'py> {
+        GeometryNodeSetMeshNormal(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeSetMeshNormal<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeSetMeshNormal";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

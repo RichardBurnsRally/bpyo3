@@ -22,6 +22,11 @@ impl Clone for NodeSocketFloatDistancePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeSocketFloatDistancePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketFloatDistance<'py> {
+        NodeSocketFloatDistance(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeSocketFloatDistance<'py> {
     const PYTHON_TYPE: &'static str = "NodeSocketFloatDistance";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

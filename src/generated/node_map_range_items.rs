@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeMapRangeItems {
             "STEPPED" => Ok(Self::Stepped),
             "SMOOTHSTEP" => Ok(Self::Smoothstep),
             "SMOOTHERSTEP" => Ok(Self::Smootherstep),
-            _ => Err(PyValueError::new_err("invalid NodeMapRangeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeMapRangeItems: '{}'", &*str))),
         }
     }
 }

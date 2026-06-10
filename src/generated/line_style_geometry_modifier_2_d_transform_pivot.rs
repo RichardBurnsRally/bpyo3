@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleGeometryModifier_2DTransformPiv
             "END" => Ok(Self::End),
             "PARAM" => Ok(Self::Param),
             "ABSOLUTE" => Ok(Self::Absolute),
-            _ => Err(PyValueError::new_err("invalid LineStyleGeometryModifier_2DTransformPivot")),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleGeometryModifier_2DTransformPivot: '{}'", &*str))),
         }
     }
 }

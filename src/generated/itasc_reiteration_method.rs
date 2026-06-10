@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ItascReiterationMethod {
             "NEVER" => Ok(Self::Never),
             "INITIAL" => Ok(Self::Initial),
             "ALWAYS" => Ok(Self::Always),
-            _ => Err(PyValueError::new_err("invalid ItascReiterationMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid ItascReiterationMethod: '{}'", &*str))),
         }
     }
 }

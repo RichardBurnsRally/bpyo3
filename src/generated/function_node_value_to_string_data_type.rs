@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeValueToStringDataType {
         match &*str {
             "FLOAT" => Ok(Self::Float),
             "INT" => Ok(Self::Int),
-            _ => Err(PyValueError::new_err("invalid FunctionNodeValueToStringDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeValueToStringDataType: '{}'", &*str))),
         }
     }
 }

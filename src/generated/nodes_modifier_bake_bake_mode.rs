@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodesModifierBakeBakeMode {
         match &*str {
             "ANIMATION" => Ok(Self::Animation),
             "STILL" => Ok(Self::Still),
-            _ => Err(PyValueError::new_err("invalid NodesModifierBakeBakeMode")),
+            _ => Err(PyValueError::new_err(format!("invalid NodesModifierBakeBakeMode: '{}'", &*str))),
         }
     }
 }

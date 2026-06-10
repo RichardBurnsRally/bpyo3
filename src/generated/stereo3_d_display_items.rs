@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for Stereo3DDisplayItems {
             "TIMESEQUENTIAL" => Ok(Self::Timesequential),
             "SIDEBYSIDE" => Ok(Self::Sidebyside),
             "TOPBOTTOM" => Ok(Self::Topbottom),
-            _ => Err(PyValueError::new_err("invalid Stereo3DDisplayItems")),
+            _ => Err(PyValueError::new_err(format!("invalid Stereo3DDisplayItems: '{}'", &*str))),
         }
     }
 }

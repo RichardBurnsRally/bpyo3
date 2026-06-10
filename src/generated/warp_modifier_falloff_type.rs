@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WarpModifierFalloffType {
             "SHARP" => Ok(Self::Sharp),
             "LINEAR" => Ok(Self::Linear),
             "CONSTANT" => Ok(Self::Constant),
-            _ => Err(PyValueError::new_err("invalid WarpModifierFalloffType")),
+            _ => Err(PyValueError::new_err(format!("invalid WarpModifierFalloffType: '{}'", &*str))),
         }
     }
 }

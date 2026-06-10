@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsDebugBvhType {
         match &*str {
             "DYNAMIC_BVH" => Ok(Self::DynamicBvh),
             "STATIC_BVH" => Ok(Self::StaticBvh),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsDebugBvhType")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDebugBvhType: '{}'", &*str))),
         }
     }
 }

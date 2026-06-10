@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsFillLayerMode {
             "BELOW" => Ok(Self::Below),
             "ALL_ABOVE" => Ok(Self::AllAbove),
             "ALL_BELOW" => Ok(Self::AllBelow),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilSettingsFillLayerMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsFillLayerMode: '{}'", &*str))),
         }
     }
 }

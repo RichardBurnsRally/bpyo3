@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryAttributeConstraintDomain {
             "FACE_CORNER" => Ok(Self::FaceCorner),
             "CURVE" => Ok(Self::Curve),
             "INSTANCE" => Ok(Self::Instance),
-            _ => Err(PyValueError::new_err("invalid GeometryAttributeConstraintDomain")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryAttributeConstraintDomain: '{}'", &*str))),
         }
     }
 }

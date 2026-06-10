@@ -73,6 +73,11 @@ impl Clone for CollectionExportPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CollectionExportPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CollectionExport<'py> {
+        CollectionExport(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CollectionExport<'py> {
     const PYTHON_TYPE: &'static str = "CollectionExport";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -124,6 +129,9 @@ impl<'py> CollectionExport<'py> {
     }
     pub fn get_export_properties(&self) -> PyResult<SomePropertyGroup<'py>> {
         let x = self.bound().getattr("export_properties")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.export_properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_filepath(&self) -> PyResult<String> {

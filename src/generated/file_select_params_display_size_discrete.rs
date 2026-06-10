@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FileSelectParamsDisplaySizeDiscrete {
             "NORMAL" => Ok(Self::Normal),
             "BIG" => Ok(Self::Big),
             "LARGE" => Ok(Self::Large),
-            _ => Err(PyValueError::new_err("invalid FileSelectParamsDisplaySizeDiscrete")),
+            _ => Err(PyValueError::new_err(format!("invalid FileSelectParamsDisplaySizeDiscrete: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BooleanModifierDebugOptions {
             "SEPARATE" => Ok(Self::Separate),
             "NO_DISSOLVE" => Ok(Self::NoDissolve),
             "NO_CONNECT_REGIONS" => Ok(Self::NoConnectRegions),
-            _ => Err(PyValueError::new_err("invalid BooleanModifierDebugOptions")),
+            _ => Err(PyValueError::new_err(format!("invalid BooleanModifierDebugOptions: '{}'", &*str))),
         }
     }
 }

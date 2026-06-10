@@ -411,6 +411,11 @@ impl Clone for ScenePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ScenePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Scene<'py> {
+        Scene(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Scene<'py> {
     const PYTHON_TYPE: &'static str = "Scene";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -583,6 +588,9 @@ impl<'py> Scene<'py> {
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_is_nla_tweakmode(&self) -> PyResult<bool> {
@@ -636,6 +644,9 @@ impl<'py> Scene<'py> {
     }
     pub fn get_sequence_editor(&self) -> PyResult<SequenceEditor<'py>> {
         let x = self.bound().getattr("sequence_editor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.sequence_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_keying_sets(&self) -> PyResult<KeyingSets<'py>> {
@@ -648,14 +659,23 @@ impl<'py> Scene<'py> {
     }
     pub fn get_rigidbody_world(&self) -> PyResult<RigidBodyWorld<'py>> {
         let x = self.bound().getattr("rigidbody_world")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.rigidbody_world: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_tool_settings(&self) -> PyResult<ToolSettings<'py>> {
         let x = self.bound().getattr("tool_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.tool_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_unit_settings(&self) -> PyResult<UnitSettings<'py>> {
         let x = self.bound().getattr("unit_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.unit_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_gravity(&self) -> PyResult<[f32; 3]> {
@@ -674,10 +694,16 @@ impl<'py> Scene<'py> {
     }
     pub fn get_render(&self) -> PyResult<RenderSettings<'py>> {
         let x = self.bound().getattr("render")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.render: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_safe_areas(&self) -> PyResult<DisplaySafeAreas<'py>> {
         let x = self.bound().getattr("safe_areas")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.safe_areas: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_timeline_markers(&self) -> PyResult<TimelineMarkers<'py>> {
@@ -690,6 +716,9 @@ impl<'py> Scene<'py> {
     }
     pub fn get_cursor(&self) -> PyResult<View3DCursor<'py>> {
         let x = self.bound().getattr("cursor")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cursor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_audio(&self) -> PyResult<bool> {
@@ -750,14 +779,23 @@ impl<'py> Scene<'py> {
     }
     pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
         let x = self.bound().getattr("view_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
         let x = self.bound().getattr("display_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.display_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_sequencer_colorspace_settings(&self) -> PyResult<ColorManagedSequencerColorspaceSettings<'py>> {
         let x = self.bound().getattr("sequencer_colorspace_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.sequencer_colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_view_layers(&self) -> PyResult<ViewLayers<'py>> {
@@ -766,34 +804,58 @@ impl<'py> Scene<'py> {
     }
     pub fn get_collection(&self) -> PyResult<Collection<'py>> {
         let x = self.bound().getattr("collection")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_display(&self) -> PyResult<SceneDisplay<'py>> {
         let x = self.bound().getattr("display")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.display: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_eevee(&self) -> PyResult<SceneEEVEE<'py>> {
         let x = self.bound().getattr("eevee")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.eevee: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_grease_pencil_settings(&self) -> PyResult<SceneGpencil<'py>> {
         let x = self.bound().getattr("grease_pencil_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.grease_pencil_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_hydra(&self) -> PyResult<SceneHydra<'py>> {
         let x = self.bound().getattr("hydra")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.hydra: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_cycles(&self) -> PyResult<CyclesRenderSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_cycles_curves(&self) -> PyResult<CyclesCurveRenderSettings<'py>> {
         let x = self.bound().getattr("cycles_curves")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles_curves: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_rbr_scene_settings(&self) -> PyResult<RBRSceneSettings<'py>> {
         let x = self.bound().getattr("rbr_scene_settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.rbr_scene_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_rbr_addon_version(&self) -> PyResult<String> {

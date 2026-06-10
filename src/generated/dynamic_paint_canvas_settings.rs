@@ -22,6 +22,11 @@ impl Clone for DynamicPaintCanvasSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DynamicPaintCanvasSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> DynamicPaintCanvasSettings<'py> {
+        DynamicPaintCanvasSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for DynamicPaintCanvasSettings<'py> {
     const PYTHON_TYPE: &'static str = "DynamicPaintCanvasSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

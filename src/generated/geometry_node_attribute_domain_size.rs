@@ -22,6 +22,11 @@ impl Clone for GeometryNodeAttributeDomainSizePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeAttributeDomainSizePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeAttributeDomainSize<'py> {
+        GeometryNodeAttributeDomainSize(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeAttributeDomainSize<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeAttributeDomainSize";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

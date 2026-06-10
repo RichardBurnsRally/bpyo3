@@ -22,6 +22,11 @@ impl Clone for ObjectConstraintsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ObjectConstraintsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ObjectConstraints<'py> {
+        ObjectConstraints(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ObjectConstraints<'py> {
     const PYTHON_TYPE: &'static str = "ObjectConstraints";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -77,6 +77,11 @@ impl Clone for StripElementPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StripElementPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> StripElement<'py> {
+        StripElement(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for StripElement<'py> {
     const PYTHON_TYPE: &'static str = "StripElement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilOffsetModifierOffsetMode {
             "LAYER" => Ok(Self::Layer),
             "STROKE" => Ok(Self::Stroke),
             "MATERIAL" => Ok(Self::Material),
-            _ => Err(PyValueError::new_err("invalid GreasePencilOffsetModifierOffsetMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilOffsetModifierOffsetMode: '{}'", &*str))),
         }
     }
 }

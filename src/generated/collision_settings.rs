@@ -22,6 +22,11 @@ impl Clone for CollisionSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CollisionSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CollisionSettings<'py> {
+        CollisionSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CollisionSettings<'py> {
     const PYTHON_TYPE: &'static str = "CollisionSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

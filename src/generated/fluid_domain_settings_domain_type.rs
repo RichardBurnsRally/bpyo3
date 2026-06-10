@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsDomainType {
         match &*str {
             "GAS" => Ok(Self::Gas),
             "LIQUID" => Ok(Self::Liquid),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsDomainType")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsDomainType: '{}'", &*str))),
         }
     }
 }

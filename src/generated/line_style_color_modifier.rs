@@ -53,6 +53,11 @@ impl Clone for LineStyleColorModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleColorModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleColorModifier<'py> {
+        LineStyleColorModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -112,35 +117,42 @@ pub enum SomeLineStyleColorModifier<'py> {
 }
 impl<'py> IsLineStyleModifier<'py> for SomeLineStyleColorModifier<'py> {}
 impl<'py> IsLineStyleColorModifier<'py> for SomeLineStyleColorModifier<'py> {}
+impl<'py> SomeLineStyleColorModifier<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("LineStyleColorModifier_AlongStroke", |b| Self::LineStyleColorModifier_AlongStroke(LineStyleColorModifier_AlongStroke::unchecked_from_bound(b))),
+            ("LineStyleColorModifier_CreaseAngle", |b| Self::LineStyleColorModifier_CreaseAngle(LineStyleColorModifier_CreaseAngle::unchecked_from_bound(b))),
+            ("LineStyleColorModifier_Curvature_3D", |b| Self::LineStyleColorModifier_Curvature_3D(LineStyleColorModifier_Curvature_3D::unchecked_from_bound(b))),
+            ("LineStyleColorModifier_DistanceFromCamera", |b| Self::LineStyleColorModifier_DistanceFromCamera(LineStyleColorModifier_DistanceFromCamera::unchecked_from_bound(b))),
+            ("LineStyleColorModifier_DistanceFromObject", |b| Self::LineStyleColorModifier_DistanceFromObject(LineStyleColorModifier_DistanceFromObject::unchecked_from_bound(b))),
+            ("LineStyleColorModifier_Material", |b| Self::LineStyleColorModifier_Material(LineStyleColorModifier_Material::unchecked_from_bound(b))),
+            ("LineStyleColorModifier_Noise", |b| Self::LineStyleColorModifier_Noise(LineStyleColorModifier_Noise::unchecked_from_bound(b))),
+            ("LineStyleColorModifier_Tangent", |b| Self::LineStyleColorModifier_Tangent(LineStyleColorModifier_Tangent::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeLineStyleColorModifier: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeLineStyleColorModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == LineStyleColorModifier_AlongStroke::PYTHON_TYPE {
-            return Self::LineStyleColorModifier_AlongStroke(LineStyleColorModifier_AlongStroke::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleColorModifier_CreaseAngle::PYTHON_TYPE {
-            return Self::LineStyleColorModifier_CreaseAngle(LineStyleColorModifier_CreaseAngle::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleColorModifier_Curvature_3D::PYTHON_TYPE {
-            return Self::LineStyleColorModifier_Curvature_3D(LineStyleColorModifier_Curvature_3D::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleColorModifier_DistanceFromCamera::PYTHON_TYPE {
-            return Self::LineStyleColorModifier_DistanceFromCamera(LineStyleColorModifier_DistanceFromCamera::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleColorModifier_DistanceFromObject::PYTHON_TYPE {
-            return Self::LineStyleColorModifier_DistanceFromObject(LineStyleColorModifier_DistanceFromObject::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleColorModifier_Material::PYTHON_TYPE {
-            return Self::LineStyleColorModifier_Material(LineStyleColorModifier_Material::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleColorModifier_Noise::PYTHON_TYPE {
-            return Self::LineStyleColorModifier_Noise(LineStyleColorModifier_Noise::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleColorModifier_Tangent::PYTHON_TYPE {
-            return Self::LineStyleColorModifier_Tangent(LineStyleColorModifier_Tangent::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -175,17 +187,6 @@ impl<'py> IntoPyObject<'py> for SomeLineStyleColorModifier<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeLineStyleColorModifier<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "LineStyleColorModifier_AlongStroke" => Ok(Self::LineStyleColorModifier_AlongStroke(ob.extract()?)),
-            "LineStyleColorModifier_CreaseAngle" => Ok(Self::LineStyleColorModifier_CreaseAngle(ob.extract()?)),
-            "LineStyleColorModifier_Curvature_3D" => Ok(Self::LineStyleColorModifier_Curvature_3D(ob.extract()?)),
-            "LineStyleColorModifier_DistanceFromCamera" => Ok(Self::LineStyleColorModifier_DistanceFromCamera(ob.extract()?)),
-            "LineStyleColorModifier_DistanceFromObject" => Ok(Self::LineStyleColorModifier_DistanceFromObject(ob.extract()?)),
-            "LineStyleColorModifier_Material" => Ok(Self::LineStyleColorModifier_Material(ob.extract()?)),
-            "LineStyleColorModifier_Noise" => Ok(Self::LineStyleColorModifier_Noise(ob.extract()?)),
-            "LineStyleColorModifier_Tangent" => Ok(Self::LineStyleColorModifier_Tangent(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid LineStyleColorModifier")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

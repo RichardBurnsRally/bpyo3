@@ -53,6 +53,11 @@ impl Clone for CurveMapPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CurveMapPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CurveMap<'py> {
+        CurveMap(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CurveMap<'py> {
     const PYTHON_TYPE: &'static str = "CurveMap";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerWetness {
             "DRY" => Ok(Self::Dry),
             "DAMP" => Ok(Self::Damp),
             "WET" => Ok(Self::Wet),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerWetness")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerWetness: '{}'", &*str))),
         }
     }
 }

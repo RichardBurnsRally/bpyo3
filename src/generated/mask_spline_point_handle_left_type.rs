@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskSplinePointHandleLeftType {
             "ALIGNED" => Ok(Self::Aligned),
             "ALIGNED_DOUBLESIDE" => Ok(Self::AlignedDoubleside),
             "FREE" => Ok(Self::Free),
-            _ => Err(PyValueError::new_err("invalid MaskSplinePointHandleLeftType")),
+            _ => Err(PyValueError::new_err(format!("invalid MaskSplinePointHandleLeftType: '{}'", &*str))),
         }
     }
 }

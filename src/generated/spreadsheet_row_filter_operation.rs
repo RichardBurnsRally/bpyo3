@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpreadsheetRowFilterOperation {
             "EQUAL" => Ok(Self::Equal),
             "GREATER" => Ok(Self::Greater),
             "LESS" => Ok(Self::Less),
-            _ => Err(PyValueError::new_err("invalid SpreadsheetRowFilterOperation")),
+            _ => Err(PyValueError::new_err(format!("invalid SpreadsheetRowFilterOperation: '{}'", &*str))),
         }
     }
 }

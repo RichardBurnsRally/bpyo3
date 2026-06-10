@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsFillDirection {
         match &*str {
             "NORMAL" => Ok(Self::Normal),
             "INVERT" => Ok(Self::Invert),
-            _ => Err(PyValueError::new_err("invalid BrushGpencilSettingsFillDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsFillDirection: '{}'", &*str))),
         }
     }
 }

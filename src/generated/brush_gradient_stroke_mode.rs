@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGradientStrokeMode {
             "PRESSURE" => Ok(Self::Pressure),
             "SPACING_REPEAT" => Ok(Self::SpacingRepeat),
             "SPACING_CLAMP" => Ok(Self::SpacingClamp),
-            _ => Err(PyValueError::new_err("invalid BrushGradientStrokeMode")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGradientStrokeMode: '{}'", &*str))),
         }
     }
 }

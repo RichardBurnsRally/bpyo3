@@ -22,6 +22,11 @@ impl Clone for BlendDataMasksPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataMasksPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataMasks<'py> {
+        BlendDataMasks(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataMasks<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataMasks";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

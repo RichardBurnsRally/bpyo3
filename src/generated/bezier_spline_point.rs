@@ -205,6 +205,11 @@ impl Clone for BezierSplinePointPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BezierSplinePointPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BezierSplinePoint<'py> {
+        BezierSplinePoint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BezierSplinePoint<'py> {
     const PYTHON_TYPE: &'static str = "BezierSplinePoint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

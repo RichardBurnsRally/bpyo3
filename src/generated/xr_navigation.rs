@@ -22,6 +22,11 @@ impl Clone for XrNavigationPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl XrNavigationPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> XrNavigation<'py> {
+        XrNavigation(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for XrNavigation<'py> {
     const PYTHON_TYPE: &'static str = "XrNavigation";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

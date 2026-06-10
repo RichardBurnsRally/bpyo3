@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskSplineWeightInterpolation {
         match &*str {
             "LINEAR" => Ok(Self::Linear),
             "EASE" => Ok(Self::Ease),
-            _ => Err(PyValueError::new_err("invalid MaskSplineWeightInterpolation")),
+            _ => Err(PyValueError::new_err(format!("invalid MaskSplineWeightInterpolation: '{}'", &*str))),
         }
     }
 }

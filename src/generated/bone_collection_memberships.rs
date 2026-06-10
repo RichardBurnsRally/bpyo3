@@ -22,6 +22,11 @@ impl Clone for BoneCollectionMembershipsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoneCollectionMembershipsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoneCollectionMemberships<'py> {
+        BoneCollectionMemberships(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoneCollectionMemberships<'py> {
     const PYTHON_TYPE: &'static str = "BoneCollectionMemberships";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

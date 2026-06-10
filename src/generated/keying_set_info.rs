@@ -22,6 +22,11 @@ impl Clone for KeyingSetInfoPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KeyingSetInfoPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> KeyingSetInfo<'py> {
+        KeyingSetInfo(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for KeyingSetInfo<'py> {
     const PYTHON_TYPE: &'static str = "KeyingSetInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -142,35 +147,42 @@ pub enum SomeKeyingSetInfo<'py> {
     WholeCharacterSelected(WholeCharacterSelected<'py>),
 }
 impl<'py> IsKeyingSetInfo<'py> for SomeKeyingSetInfo<'py> {}
+impl<'py> SomeKeyingSetInfo<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("Available", |b| Self::Available(Available::unchecked_from_bound(b))),
+            ("LocRotScale", |b| Self::LocRotScale(LocRotScale::unchecked_from_bound(b))),
+            ("LocRotScaleCProp", |b| Self::LocRotScaleCProp(LocRotScaleCProp::unchecked_from_bound(b))),
+            ("Location", |b| Self::Location(Location::unchecked_from_bound(b))),
+            ("Rotation", |b| Self::Rotation(Rotation::unchecked_from_bound(b))),
+            ("Scaling", |b| Self::Scaling(Scaling::unchecked_from_bound(b))),
+            ("WholeCharacter", |b| Self::WholeCharacter(WholeCharacter::unchecked_from_bound(b))),
+            ("WholeCharacterSelected", |b| Self::WholeCharacterSelected(WholeCharacterSelected::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeKeyingSetInfo: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeKeyingSetInfo<'py> {
     const PYTHON_TYPE: &'static str = "KeyingSetInfo";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == Available::PYTHON_TYPE {
-            return Self::Available(Available::unchecked_from_bound(raw));
-        }
-        if typ == LocRotScale::PYTHON_TYPE {
-            return Self::LocRotScale(LocRotScale::unchecked_from_bound(raw));
-        }
-        if typ == LocRotScaleCProp::PYTHON_TYPE {
-            return Self::LocRotScaleCProp(LocRotScaleCProp::unchecked_from_bound(raw));
-        }
-        if typ == Location::PYTHON_TYPE {
-            return Self::Location(Location::unchecked_from_bound(raw));
-        }
-        if typ == Rotation::PYTHON_TYPE {
-            return Self::Rotation(Rotation::unchecked_from_bound(raw));
-        }
-        if typ == Scaling::PYTHON_TYPE {
-            return Self::Scaling(Scaling::unchecked_from_bound(raw));
-        }
-        if typ == WholeCharacter::PYTHON_TYPE {
-            return Self::WholeCharacter(WholeCharacter::unchecked_from_bound(raw));
-        }
-        if typ == WholeCharacterSelected::PYTHON_TYPE {
-            return Self::WholeCharacterSelected(WholeCharacterSelected::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -205,17 +217,6 @@ impl<'py> IntoPyObject<'py> for SomeKeyingSetInfo<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeKeyingSetInfo<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "Available" => Ok(Self::Available(ob.extract()?)),
-            "LocRotScale" => Ok(Self::LocRotScale(ob.extract()?)),
-            "LocRotScaleCProp" => Ok(Self::LocRotScaleCProp(ob.extract()?)),
-            "Location" => Ok(Self::Location(ob.extract()?)),
-            "Rotation" => Ok(Self::Rotation(ob.extract()?)),
-            "Scaling" => Ok(Self::Scaling(ob.extract()?)),
-            "WholeCharacter" => Ok(Self::WholeCharacter(ob.extract()?)),
-            "WholeCharacterSelected" => Ok(Self::WholeCharacterSelected(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid KeyingSetInfo")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

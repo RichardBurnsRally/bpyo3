@@ -22,6 +22,11 @@ impl Clone for CompositorNodeMaskPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeMaskPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeMask<'py> {
+        CompositorNodeMask(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeMask<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeMask";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

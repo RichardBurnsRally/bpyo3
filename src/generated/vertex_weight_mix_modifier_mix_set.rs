@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightMixModifierMixSet {
             "B" => Ok(Self::B),
             "OR" => Ok(Self::Or),
             "AND" => Ok(Self::And),
-            _ => Err(PyValueError::new_err("invalid VertexWeightMixModifierMixSet")),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightMixModifierMixSet: '{}'", &*str))),
         }
     }
 }

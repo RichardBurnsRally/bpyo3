@@ -22,6 +22,11 @@ impl Clone for GeometryNodeToolMousePositionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeToolMousePositionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeToolMousePosition<'py> {
+        GeometryNodeToolMousePosition(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeToolMousePosition<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeToolMousePosition";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

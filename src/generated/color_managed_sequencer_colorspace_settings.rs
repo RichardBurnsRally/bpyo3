@@ -22,6 +22,11 @@ impl Clone for ColorManagedSequencerColorspaceSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ColorManagedSequencerColorspaceSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ColorManagedSequencerColorspaceSettings<'py> {
+        ColorManagedSequencerColorspaceSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ColorManagedSequencerColorspaceSettings<'py> {
     const PYTHON_TYPE: &'static str = "ColorManagedSequencerColorspaceSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

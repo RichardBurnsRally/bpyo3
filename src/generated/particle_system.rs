@@ -360,6 +360,11 @@ impl Clone for ParticleSystemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ParticleSystemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleSystem<'py> {
+        ParticleSystem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleSystem<'py> {
     const PYTHON_TYPE: &'static str = "ParticleSystem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -404,6 +409,9 @@ impl<'py> ParticleSystem<'py> {
     }
     pub fn get_settings(&self) -> PyResult<ParticleSettings<'py>> {
         let x = self.bound().getattr("settings")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_settings(&self, v: &ParticleSettings<'py>) -> PyResult<()> {
@@ -444,6 +452,9 @@ impl<'py> ParticleSystem<'py> {
     }
     pub fn get_cloth(&self) -> PyResult<ClothModifier<'py>> {
         let x = self.bound().getattr("cloth")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cloth: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_reactor_target_object(&self) -> PyResult<Option<Object<'py>>> {
@@ -473,6 +484,9 @@ impl<'py> ParticleSystem<'py> {
     }
     pub fn get_active_particle_target(&self) -> PyResult<ParticleTarget<'py>> {
         let x = self.bound().getattr("active_particle_target")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active_particle_target: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_particle_target_index(&self) -> PyResult<i64> {
@@ -666,6 +680,9 @@ impl<'py> ParticleSystem<'py> {
     }
     pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
         let x = self.bound().getattr("point_cache")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.point_cache: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_has_multiple_caches(&self) -> PyResult<bool> {

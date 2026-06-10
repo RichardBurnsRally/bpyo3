@@ -22,6 +22,11 @@ impl Clone for BoidRuleAvoidCollisionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoidRuleAvoidCollisionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoidRuleAvoidCollision<'py> {
+        BoidRuleAvoidCollision(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoidRuleAvoidCollision<'py> {
     const PYTHON_TYPE: &'static str = "BoidRuleAvoidCollision";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

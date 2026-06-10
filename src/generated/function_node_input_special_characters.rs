@@ -22,6 +22,11 @@ impl Clone for FunctionNodeInputSpecialCharactersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeInputSpecialCharactersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeInputSpecialCharacters<'py> {
+        FunctionNodeInputSpecialCharacters(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeInputSpecialCharacters<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeInputSpecialCharacters";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

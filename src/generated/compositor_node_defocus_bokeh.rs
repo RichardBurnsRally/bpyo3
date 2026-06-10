@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeDefocusBokeh {
             "SQUARE" => Ok(Self::Square),
             "TRIANGLE" => Ok(Self::Triangle),
             "CIRCLE" => Ok(Self::Circle),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeDefocusBokeh")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeDefocusBokeh: '{}'", &*str))),
         }
     }
 }

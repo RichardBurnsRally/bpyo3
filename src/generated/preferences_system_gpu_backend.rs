@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemGpuBackend {
             "OPENGL" => Ok(Self::Opengl),
             "METAL" => Ok(Self::Metal),
             "VULKAN" => Ok(Self::Vulkan),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemGpuBackend")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemGpuBackend: '{}'", &*str))),
         }
     }
 }

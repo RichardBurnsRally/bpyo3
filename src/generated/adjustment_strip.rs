@@ -22,6 +22,11 @@ impl Clone for AdjustmentStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AdjustmentStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AdjustmentStrip<'py> {
+        AdjustmentStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AdjustmentStrip<'py> {
     const PYTHON_TYPE: &'static str = "AdjustmentStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

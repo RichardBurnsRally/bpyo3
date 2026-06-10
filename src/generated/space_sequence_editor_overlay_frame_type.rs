@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceSequenceEditorOverlayFrameType {
             "RECTANGLE" => Ok(Self::Rectangle),
             "REFERENCE" => Ok(Self::Reference),
             "CURRENT" => Ok(Self::Current),
-            _ => Err(PyValueError::new_err("invalid SpaceSequenceEditorOverlayFrameType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceSequenceEditorOverlayFrameType: '{}'", &*str))),
         }
     }
 }

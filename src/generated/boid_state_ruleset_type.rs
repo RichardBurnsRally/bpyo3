@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BoidStateRulesetType {
             "FUZZY" => Ok(Self::Fuzzy),
             "RANDOM" => Ok(Self::Random),
             "AVERAGE" => Ok(Self::Average),
-            _ => Err(PyValueError::new_err("invalid BoidStateRulesetType")),
+            _ => Err(PyValueError::new_err(format!("invalid BoidStateRulesetType: '{}'", &*str))),
         }
     }
 }

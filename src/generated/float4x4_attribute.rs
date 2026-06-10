@@ -22,6 +22,11 @@ impl Clone for Float4x4AttributePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl Float4x4AttributePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Float4x4Attribute<'py> {
+        Float4x4Attribute(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Float4x4Attribute<'py> {
     const PYTHON_TYPE: &'static str = "Float4x4Attribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

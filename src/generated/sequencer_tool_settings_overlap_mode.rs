@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SequencerToolSettingsOverlapMode {
             "EXPAND" => Ok(Self::Expand),
             "OVERWRITE" => Ok(Self::Overwrite),
             "SHUFFLE" => Ok(Self::Shuffle),
-            _ => Err(PyValueError::new_err("invalid SequencerToolSettingsOverlapMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SequencerToolSettingsOverlapMode: '{}'", &*str))),
         }
     }
 }

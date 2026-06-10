@@ -267,6 +267,11 @@ impl Clone for RegionView3DPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RegionView3DPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RegionView3D<'py> {
+        RegionView3D(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RegionView3D<'py> {
     const PYTHON_TYPE: &'static str = "RegionView3D";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

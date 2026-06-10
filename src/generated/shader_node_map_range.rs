@@ -22,6 +22,11 @@ impl Clone for ShaderNodeMapRangePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeMapRangePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeMapRange<'py> {
+        ShaderNodeMapRange(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeMapRange<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeMapRange";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

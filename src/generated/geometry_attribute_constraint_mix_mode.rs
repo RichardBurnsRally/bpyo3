@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryAttributeConstraintMixMode {
             "BEFORE_SPLIT" => Ok(Self::BeforeSplit),
             "AFTER_FULL" => Ok(Self::AfterFull),
             "AFTER_SPLIT" => Ok(Self::AfterSplit),
-            _ => Err(PyValueError::new_err("invalid GeometryAttributeConstraintMixMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryAttributeConstraintMixMode: '{}'", &*str))),
         }
     }
 }

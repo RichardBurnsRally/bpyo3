@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ArmaturePosePosition {
         match &*str {
             "POSE" => Ok(Self::Pose),
             "REST" => Ok(Self::Rest),
-            _ => Err(PyValueError::new_err("invalid ArmaturePosePosition")),
+            _ => Err(PyValueError::new_err(format!("invalid ArmaturePosePosition: '{}'", &*str))),
         }
     }
 }

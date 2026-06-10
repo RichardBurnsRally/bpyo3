@@ -22,6 +22,11 @@ impl Clone for LimitDistanceConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LimitDistanceConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LimitDistanceConstraint<'py> {
+        LimitDistanceConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LimitDistanceConstraint<'py> {
     const PYTHON_TYPE: &'static str = "LimitDistanceConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

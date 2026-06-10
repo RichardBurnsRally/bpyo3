@@ -73,6 +73,11 @@ impl Clone for BlExtDummyGroupPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlExtDummyGroupPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlExtDummyGroup<'py> {
+        BlExtDummyGroup(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlExtDummyGroup<'py> {
     const PYTHON_TYPE: &'static str = "BlExtDummyGroup";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

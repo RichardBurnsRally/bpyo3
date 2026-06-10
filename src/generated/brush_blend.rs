@@ -99,7 +99,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushBlend {
             "LUMINOSITY" => Ok(Self::Luminosity),
             "ERASE_ALPHA" => Ok(Self::EraseAlpha),
             "ADD_ALPHA" => Ok(Self::AddAlpha),
-            _ => Err(PyValueError::new_err("invalid BrushBlend")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushBlend: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceClipEditorView {
             "CLIP" => Ok(Self::Clip),
             "GRAPH" => Ok(Self::Graph),
             "DOPESHEET" => Ok(Self::Dopesheet),
-            _ => Err(PyValueError::new_err("invalid SpaceClipEditorView")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceClipEditorView: '{}'", &*str))),
         }
     }
 }

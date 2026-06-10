@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TransformConstraintMixModeRot {
             "ADD" => Ok(Self::Add),
             "BEFORE" => Ok(Self::Before),
             "AFTER" => Ok(Self::After),
-            _ => Err(PyValueError::new_err("invalid TransformConstraintMixModeRot")),
+            _ => Err(PyValueError::new_err(format!("invalid TransformConstraintMixModeRot: '{}'", &*str))),
         }
     }
 }

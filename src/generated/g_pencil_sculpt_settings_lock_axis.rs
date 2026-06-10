@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GPencilSculptSettingsLockAxis {
             "AXIS_X" => Ok(Self::AxisX),
             "AXIS_Z" => Ok(Self::AxisZ),
             "CURSOR" => Ok(Self::Cursor),
-            _ => Err(PyValueError::new_err("invalid GPencilSculptSettingsLockAxis")),
+            _ => Err(PyValueError::new_err(format!("invalid GPencilSculptSettingsLockAxis: '{}'", &*str))),
         }
     }
 }

@@ -22,6 +22,11 @@ impl Clone for DepsgraphPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl DepsgraphPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Depsgraph<'py> {
+        Depsgraph(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Depsgraph<'py> {
     const PYTHON_TYPE: &'static str = "Depsgraph";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -63,18 +68,30 @@ impl<'py> Depsgraph<'py> {
     }
     pub fn get_scene(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.scene: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view_layer: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_scene_eval(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene_eval")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.scene_eval: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_view_layer_eval(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer_eval")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.view_layer_eval: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_ids(&self) -> PyResult<BpyPropCollection<'py, SomeID<'py>>> {

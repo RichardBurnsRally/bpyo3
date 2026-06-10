@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioDevice {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "None" => Ok(Self::None),
-            _ => Err(PyValueError::new_err("invalid PreferencesSystemAudioDevice")),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAudioDevice: '{}'", &*str))),
         }
     }
 }

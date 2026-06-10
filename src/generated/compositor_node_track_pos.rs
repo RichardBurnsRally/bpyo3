@@ -22,6 +22,11 @@ impl Clone for CompositorNodeTrackPosPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeTrackPosPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeTrackPos<'py> {
+        CompositorNodeTrackPos(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeTrackPos<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeTrackPos";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

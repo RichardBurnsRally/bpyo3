@@ -22,6 +22,11 @@ impl Clone for MeshDeformModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MeshDeformModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MeshDeformModifier<'py> {
+        MeshDeformModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MeshDeformModifier<'py> {
     const PYTHON_TYPE: &'static str = "MeshDeformModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

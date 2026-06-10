@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DtMethodPolyItems {
             "NEAREST" => Ok(Self::Nearest),
             "NORMAL" => Ok(Self::Normal),
             "POLYINTERP_PNORPROJ" => Ok(Self::PolyinterpPnorproj),
-            _ => Err(PyValueError::new_err("invalid DtMethodPolyItems")),
+            _ => Err(PyValueError::new_err(format!("invalid DtMethodPolyItems: '{}'", &*str))),
         }
     }
 }

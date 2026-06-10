@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TransformConstraintMixModeScale {
         match &*str {
             "REPLACE" => Ok(Self::Replace),
             "MULTIPLY" => Ok(Self::Multiply),
-            _ => Err(PyValueError::new_err("invalid TransformConstraintMixModeScale")),
+            _ => Err(PyValueError::new_err(format!("invalid TransformConstraintMixModeScale: '{}'", &*str))),
         }
     }
 }

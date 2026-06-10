@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerTreeType {
             "TREE" => Ok(Self::Tree),
             "STUMP" => Ok(Self::Stump),
             "TRUNK" => Ok(Self::Trunk),
-            _ => Err(PyValueError::new_err("invalid RBRMaterialPickerTreeType")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerTreeType: '{}'", &*str))),
         }
     }
 }

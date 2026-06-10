@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushElasticDeformType {
             "GRAB_TRISCALE" => Ok(Self::GrabTriscale),
             "SCALE" => Ok(Self::Scale),
             "TWIST" => Ok(Self::Twist),
-            _ => Err(PyValueError::new_err("invalid BrushElasticDeformType")),
+            _ => Err(PyValueError::new_err(format!("invalid BrushElasticDeformType: '{}'", &*str))),
         }
     }
 }

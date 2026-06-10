@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintBrushSettingsRayDirection {
             "CANVAS" => Ok(Self::Canvas),
             "BRUSH" => Ok(Self::Brush),
             "Z_AXIS" => Ok(Self::ZAxis),
-            _ => Err(PyValueError::new_err("invalid DynamicPaintBrushSettingsRayDirection")),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintBrushSettingsRayDirection: '{}'", &*str))),
         }
     }
 }

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsPreviewDenoisingPref
             "NONE" => Ok(Self::None),
             "FAST" => Ok(Self::Fast),
             "ACCURATE" => Ok(Self::Accurate),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsPreviewDenoisingPrefilter")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsPreviewDenoisingPrefilter: '{}'", &*str))),
         }
     }
 }

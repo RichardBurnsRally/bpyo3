@@ -22,6 +22,11 @@ impl Clone for GeometryNodeTreePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeTreePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeTree<'py> {
+        GeometryNodeTree(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeTree<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeTree";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -145,6 +150,9 @@ impl<'py> GeometryNodeTree<'py> {
     }
     pub fn get_nodes(&self) -> PyResult<GeometryNodes<'py>> {
         let x = self.bound().getattr("nodes")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.nodes: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

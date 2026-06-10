@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FModifierGeneratorMode {
         match &*str {
             "POLYNOMIAL" => Ok(Self::Polynomial),
             "POLYNOMIAL_FACTORISED" => Ok(Self::PolynomialFactorised),
-            _ => Err(PyValueError::new_err("invalid FModifierGeneratorMode")),
+            _ => Err(PyValueError::new_err(format!("invalid FModifierGeneratorMode: '{}'", &*str))),
         }
     }
 }

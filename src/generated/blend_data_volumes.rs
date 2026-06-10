@@ -22,6 +22,11 @@ impl Clone for BlendDataVolumesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataVolumesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataVolumes<'py> {
+        BlendDataVolumes(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataVolumes<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataVolumes";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

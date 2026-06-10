@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BakeSettingsType {
             "NORMALS" => Ok(Self::Normals),
             "DISPLACEMENT" => Ok(Self::Displacement),
             "VECTOR_DISPLACEMENT" => Ok(Self::VectorDisplacement),
-            _ => Err(PyValueError::new_err("invalid BakeSettingsType")),
+            _ => Err(PyValueError::new_err(format!("invalid BakeSettingsType: '{}'", &*str))),
         }
     }
 }

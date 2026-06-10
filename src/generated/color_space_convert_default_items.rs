@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ColorSpaceConvertDefaultItems {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "NONE" => Ok(Self::None),
-            _ => Err(PyValueError::new_err("invalid ColorSpaceConvertDefaultItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ColorSpaceConvertDefaultItems: '{}'", &*str))),
         }
     }
 }

@@ -237,6 +237,11 @@ impl Clone for SpreadsheetRowFilterPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpreadsheetRowFilterPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpreadsheetRowFilter<'py> {
+        SpreadsheetRowFilter(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetRowFilter<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetRowFilter";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

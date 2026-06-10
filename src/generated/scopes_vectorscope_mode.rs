@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ScopesVectorscopeMode {
         match &*str {
             "LUMA" => Ok(Self::Luma),
             "RGB" => Ok(Self::Rgb),
-            _ => Err(PyValueError::new_err("invalid ScopesVectorscopeMode")),
+            _ => Err(PyValueError::new_err(format!("invalid ScopesVectorscopeMode: '{}'", &*str))),
         }
     }
 }

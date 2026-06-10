@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceUVEditorPixelRoundMode {
             "DISABLED" => Ok(Self::Disabled),
             "CORNER" => Ok(Self::Corner),
             "CENTER" => Ok(Self::Center),
-            _ => Err(PyValueError::new_err("invalid SpaceUVEditorPixelRoundMode")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceUVEditorPixelRoundMode: '{}'", &*str))),
         }
     }
 }

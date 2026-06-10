@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ArmatureDisplayType {
             "BBONE" => Ok(Self::Bbone),
             "ENVELOPE" => Ok(Self::Envelope),
             "WIRE" => Ok(Self::Wire),
-            _ => Err(PyValueError::new_err("invalid ArmatureDisplayType")),
+            _ => Err(PyValueError::new_err(format!("invalid ArmatureDisplayType: '{}'", &*str))),
         }
     }
 }

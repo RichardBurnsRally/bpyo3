@@ -22,6 +22,11 @@ impl Clone for GeometryNodeImportCSVPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeImportCSVPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeImportCSV<'py> {
+        GeometryNodeImportCSV(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeImportCSV<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeImportCSV";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

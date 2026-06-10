@@ -53,6 +53,11 @@ impl Clone for LineStyleAlphaModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleAlphaModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleAlphaModifier<'py> {
+        LineStyleAlphaModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleAlphaModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -112,35 +117,42 @@ pub enum SomeLineStyleAlphaModifier<'py> {
 }
 impl<'py> IsLineStyleModifier<'py> for SomeLineStyleAlphaModifier<'py> {}
 impl<'py> IsLineStyleAlphaModifier<'py> for SomeLineStyleAlphaModifier<'py> {}
+impl<'py> SomeLineStyleAlphaModifier<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("LineStyleAlphaModifier_AlongStroke", |b| Self::LineStyleAlphaModifier_AlongStroke(LineStyleAlphaModifier_AlongStroke::unchecked_from_bound(b))),
+            ("LineStyleAlphaModifier_CreaseAngle", |b| Self::LineStyleAlphaModifier_CreaseAngle(LineStyleAlphaModifier_CreaseAngle::unchecked_from_bound(b))),
+            ("LineStyleAlphaModifier_Curvature_3D", |b| Self::LineStyleAlphaModifier_Curvature_3D(LineStyleAlphaModifier_Curvature_3D::unchecked_from_bound(b))),
+            ("LineStyleAlphaModifier_DistanceFromCamera", |b| Self::LineStyleAlphaModifier_DistanceFromCamera(LineStyleAlphaModifier_DistanceFromCamera::unchecked_from_bound(b))),
+            ("LineStyleAlphaModifier_DistanceFromObject", |b| Self::LineStyleAlphaModifier_DistanceFromObject(LineStyleAlphaModifier_DistanceFromObject::unchecked_from_bound(b))),
+            ("LineStyleAlphaModifier_Material", |b| Self::LineStyleAlphaModifier_Material(LineStyleAlphaModifier_Material::unchecked_from_bound(b))),
+            ("LineStyleAlphaModifier_Noise", |b| Self::LineStyleAlphaModifier_Noise(LineStyleAlphaModifier_Noise::unchecked_from_bound(b))),
+            ("LineStyleAlphaModifier_Tangent", |b| Self::LineStyleAlphaModifier_Tangent(LineStyleAlphaModifier_Tangent::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeLineStyleAlphaModifier: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeLineStyleAlphaModifier<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == LineStyleAlphaModifier_AlongStroke::PYTHON_TYPE {
-            return Self::LineStyleAlphaModifier_AlongStroke(LineStyleAlphaModifier_AlongStroke::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleAlphaModifier_CreaseAngle::PYTHON_TYPE {
-            return Self::LineStyleAlphaModifier_CreaseAngle(LineStyleAlphaModifier_CreaseAngle::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleAlphaModifier_Curvature_3D::PYTHON_TYPE {
-            return Self::LineStyleAlphaModifier_Curvature_3D(LineStyleAlphaModifier_Curvature_3D::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleAlphaModifier_DistanceFromCamera::PYTHON_TYPE {
-            return Self::LineStyleAlphaModifier_DistanceFromCamera(LineStyleAlphaModifier_DistanceFromCamera::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleAlphaModifier_DistanceFromObject::PYTHON_TYPE {
-            return Self::LineStyleAlphaModifier_DistanceFromObject(LineStyleAlphaModifier_DistanceFromObject::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleAlphaModifier_Material::PYTHON_TYPE {
-            return Self::LineStyleAlphaModifier_Material(LineStyleAlphaModifier_Material::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleAlphaModifier_Noise::PYTHON_TYPE {
-            return Self::LineStyleAlphaModifier_Noise(LineStyleAlphaModifier_Noise::unchecked_from_bound(raw));
-        }
-        if typ == LineStyleAlphaModifier_Tangent::PYTHON_TYPE {
-            return Self::LineStyleAlphaModifier_Tangent(LineStyleAlphaModifier_Tangent::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -175,17 +187,6 @@ impl<'py> IntoPyObject<'py> for SomeLineStyleAlphaModifier<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeLineStyleAlphaModifier<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "LineStyleAlphaModifier_AlongStroke" => Ok(Self::LineStyleAlphaModifier_AlongStroke(ob.extract()?)),
-            "LineStyleAlphaModifier_CreaseAngle" => Ok(Self::LineStyleAlphaModifier_CreaseAngle(ob.extract()?)),
-            "LineStyleAlphaModifier_Curvature_3D" => Ok(Self::LineStyleAlphaModifier_Curvature_3D(ob.extract()?)),
-            "LineStyleAlphaModifier_DistanceFromCamera" => Ok(Self::LineStyleAlphaModifier_DistanceFromCamera(ob.extract()?)),
-            "LineStyleAlphaModifier_DistanceFromObject" => Ok(Self::LineStyleAlphaModifier_DistanceFromObject(ob.extract()?)),
-            "LineStyleAlphaModifier_Material" => Ok(Self::LineStyleAlphaModifier_Material(ob.extract()?)),
-            "LineStyleAlphaModifier_Noise" => Ok(Self::LineStyleAlphaModifier_Noise(ob.extract()?)),
-            "LineStyleAlphaModifier_Tangent" => Ok(Self::LineStyleAlphaModifier_Tangent(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid LineStyleAlphaModifier")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

@@ -22,6 +22,11 @@ impl Clone for CyclesView3DShadingSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CyclesView3DShadingSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CyclesView3DShadingSettings<'py> {
+        CyclesView3DShadingSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CyclesView3DShadingSettings<'py> {
     const PYTHON_TYPE: &'static str = "CyclesView3DShadingSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

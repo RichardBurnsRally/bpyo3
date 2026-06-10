@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsViewsFormat {
         match &*str {
             "STEREO_3D" => Ok(Self::Stereo3D),
             "MULTIVIEW" => Ok(Self::Multiview),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsViewsFormat")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsViewsFormat: '{}'", &*str))),
         }
     }
 }

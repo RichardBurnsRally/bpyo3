@@ -22,6 +22,11 @@ impl Clone for BlendDataMetaBallsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendDataMetaBallsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataMetaBalls<'py> {
+        BlendDataMetaBalls(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendDataMetaBalls<'py> {
     const PYTHON_TYPE: &'static str = "BlendDataMetaBalls";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierProfileType {
         match &*str {
             "SUPERELLIPSE" => Ok(Self::Superellipse),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err("invalid BevelModifierProfileType")),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierProfileType: '{}'", &*str))),
         }
     }
 }

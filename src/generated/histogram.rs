@@ -22,6 +22,11 @@ impl Clone for HistogramPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl HistogramPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Histogram<'py> {
+        Histogram(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Histogram<'py> {
     const PYTHON_TYPE: &'static str = "Histogram";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for OperatorFileListElementPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl OperatorFileListElementPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> OperatorFileListElement<'py> {
+        OperatorFileListElement(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for OperatorFileListElement<'py> {
     const PYTHON_TYPE: &'static str = "OperatorFileListElement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

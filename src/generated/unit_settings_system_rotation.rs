@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UnitSettingsSystemRotation {
         match &*str {
             "DEGREES" => Ok(Self::Degrees),
             "RADIANS" => Ok(Self::Radians),
-            _ => Err(PyValueError::new_err("invalid UnitSettingsSystemRotation")),
+            _ => Err(PyValueError::new_err(format!("invalid UnitSettingsSystemRotation: '{}'", &*str))),
         }
     }
 }

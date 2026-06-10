@@ -22,6 +22,11 @@ impl Clone for CompositorNodeRGBPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeRGBPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeRGB<'py> {
+        CompositorNodeRGB(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeRGB<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

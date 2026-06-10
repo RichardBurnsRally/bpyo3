@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsTextureSlotMapping {
             "CUBE" => Ok(Self::Cube),
             "TUBE" => Ok(Self::Tube),
             "SPHERE" => Ok(Self::Sphere),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsTextureSlotMapping")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsTextureSlotMapping: '{}'", &*str))),
         }
     }
 }

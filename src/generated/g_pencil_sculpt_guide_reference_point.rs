@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GPencilSculptGuideReferencePoint {
             "CURSOR" => Ok(Self::Cursor),
             "CUSTOM" => Ok(Self::Custom),
             "OBJECT" => Ok(Self::Object),
-            _ => Err(PyValueError::new_err("invalid GPencilSculptGuideReferencePoint")),
+            _ => Err(PyValueError::new_err(format!("invalid GPencilSculptGuideReferencePoint: '{}'", &*str))),
         }
     }
 }

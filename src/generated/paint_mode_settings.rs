@@ -22,6 +22,11 @@ impl Clone for PaintModeSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl PaintModeSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> PaintModeSettings<'py> {
+        PaintModeSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for PaintModeSettings<'py> {
     const PYTHON_TYPE: &'static str = "PaintModeSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

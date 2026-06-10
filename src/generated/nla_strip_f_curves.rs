@@ -22,6 +22,11 @@ impl Clone for NlaStripFCurvesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NlaStripFCurvesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NlaStripFCurves<'py> {
+        NlaStripFCurves(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NlaStripFCurves<'py> {
     const PYTHON_TYPE: &'static str = "NlaStripFCurves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

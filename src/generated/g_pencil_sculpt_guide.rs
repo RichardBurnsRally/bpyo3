@@ -22,6 +22,11 @@ impl Clone for GPencilSculptGuidePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GPencilSculptGuidePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GPencilSculptGuide<'py> {
+        GPencilSculptGuide(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GPencilSculptGuide<'py> {
     const PYTHON_TYPE: &'static str = "GPencilSculptGuide";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

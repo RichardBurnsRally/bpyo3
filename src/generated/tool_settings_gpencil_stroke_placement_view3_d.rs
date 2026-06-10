@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsGpencilStrokePlacementView3D
             "CURSOR" => Ok(Self::Cursor),
             "SURFACE" => Ok(Self::Surface),
             "STROKE" => Ok(Self::Stroke),
-            _ => Err(PyValueError::new_err("invalid ToolSettingsGpencilStrokePlacementView3D")),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsGpencilStrokePlacementView3D: '{}'", &*str))),
         }
     }
 }

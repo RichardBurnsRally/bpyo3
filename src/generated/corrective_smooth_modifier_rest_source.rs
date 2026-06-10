@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CorrectiveSmoothModifierRestSource {
         match &*str {
             "ORCO" => Ok(Self::Orco),
             "BIND" => Ok(Self::Bind),
-            _ => Err(PyValueError::new_err("invalid CorrectiveSmoothModifierRestSource")),
+            _ => Err(PyValueError::new_err(format!("invalid CorrectiveSmoothModifierRestSource: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialGPencilStyleStrokeStyle {
         match &*str {
             "SOLID" => Ok(Self::Solid),
             "TEXTURE" => Ok(Self::Texture),
-            _ => Err(PyValueError::new_err("invalid MaterialGPencilStyleStrokeStyle")),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialGPencilStyleStrokeStyle: '{}'", &*str))),
         }
     }
 }

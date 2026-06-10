@@ -22,6 +22,11 @@ impl Clone for ActionLayersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ActionLayersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ActionLayers<'py> {
+        ActionLayers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ActionLayers<'py> {
     const PYTHON_TYPE: &'static str = "ActionLayers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

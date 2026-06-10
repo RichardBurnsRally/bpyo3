@@ -22,6 +22,11 @@ impl Clone for NodeLinksPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeLinksPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeLinks<'py> {
+        NodeLinks(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeLinks<'py> {
     const PYTHON_TYPE: &'static str = "NodeLinks";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SymmetrizeDirectionItems {
             "POSITIVE_Y" => Ok(Self::PositiveY),
             "NEGATIVE_Z" => Ok(Self::NegativeZ),
             "POSITIVE_Z" => Ok(Self::PositiveZ),
-            _ => Err(PyValueError::new_err("invalid SymmetrizeDirectionItems")),
+            _ => Err(PyValueError::new_err(format!("invalid SymmetrizeDirectionItems: '{}'", &*str))),
         }
     }
 }

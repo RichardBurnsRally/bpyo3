@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierMiterOuter {
             "MITER_SHARP" => Ok(Self::MiterSharp),
             "MITER_PATCH" => Ok(Self::MiterPatch),
             "MITER_ARC" => Ok(Self::MiterArc),
-            _ => Err(PyValueError::new_err("invalid BevelModifierMiterOuter")),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierMiterOuter: '{}'", &*str))),
         }
     }
 }

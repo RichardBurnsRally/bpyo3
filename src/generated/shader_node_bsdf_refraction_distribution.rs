@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfRefractionDistribution {
         match &*str {
             "BECKMANN" => Ok(Self::Beckmann),
             "GGX" => Ok(Self::Ggx),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeBsdfRefractionDistribution")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfRefractionDistribution: '{}'", &*str))),
         }
     }
 }

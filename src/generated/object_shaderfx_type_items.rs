@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectShaderfxTypeItems {
             "FX_SHADOW" => Ok(Self::FxShadow),
             "FX_SWIRL" => Ok(Self::FxSwirl),
             "FX_WAVE" => Ok(Self::FxWave),
-            _ => Err(PyValueError::new_err("invalid ObjectShaderfxTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectShaderfxTypeItems: '{}'", &*str))),
         }
     }
 }

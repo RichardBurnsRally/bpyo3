@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NormalEditModifierMode {
         match &*str {
             "RADIAL" => Ok(Self::Radial),
             "DIRECTIONAL" => Ok(Self::Directional),
-            _ => Err(PyValueError::new_err("invalid NormalEditModifierMode")),
+            _ => Err(PyValueError::new_err(format!("invalid NormalEditModifierMode: '{}'", &*str))),
         }
     }
 }

@@ -101,6 +101,11 @@ impl Clone for RBRPacenoteDefinitionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRPacenoteDefinitionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRPacenoteDefinition<'py> {
+        RBRPacenoteDefinition(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRPacenoteDefinition<'py> {
     const PYTHON_TYPE: &'static str = "RBRPacenoteDefinition";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

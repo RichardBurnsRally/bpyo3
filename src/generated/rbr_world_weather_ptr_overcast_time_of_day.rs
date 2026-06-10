@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldWeatherPtrOvercastTimeOfDay {
             "MORNING" => Ok(Self::Morning),
             "NOON" => Ok(Self::Noon),
             "EVENING" => Ok(Self::Evening),
-            _ => Err(PyValueError::new_err("invalid RBRWorldWeatherPtrOvercastTimeOfDay")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRWorldWeatherPtrOvercastTimeOfDay: '{}'", &*str))),
         }
     }
 }

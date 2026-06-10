@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsChildType {
             "NONE" => Ok(Self::None),
             "SIMPLE" => Ok(Self::Simple),
             "INTERPOLATED" => Ok(Self::Interpolated),
-            _ => Err(PyValueError::new_err("invalid ParticleSettingsChildType")),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsChildType: '{}'", &*str))),
         }
     }
 }

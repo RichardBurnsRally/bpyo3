@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LimitDistanceConstraintLimitMode {
             "LIMITDIST_INSIDE" => Ok(Self::LimitdistInside),
             "LIMITDIST_OUTSIDE" => Ok(Self::LimitdistOutside),
             "LIMITDIST_ONSURFACE" => Ok(Self::LimitdistOnsurface),
-            _ => Err(PyValueError::new_err("invalid LimitDistanceConstraintLimitMode")),
+            _ => Err(PyValueError::new_err(format!("invalid LimitDistanceConstraintLimitMode: '{}'", &*str))),
         }
     }
 }

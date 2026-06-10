@@ -105,7 +105,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripBlendType {
             "ALPHA_OVER" => Ok(Self::AlphaOver),
             "ALPHA_UNDER" => Ok(Self::AlphaUnder),
             "GAMMA_CROSS" => Ok(Self::GammaCross),
-            _ => Err(PyValueError::new_err("invalid StripBlendType")),
+            _ => Err(PyValueError::new_err(format!("invalid StripBlendType: '{}'", &*str))),
         }
     }
 }

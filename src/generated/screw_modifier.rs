@@ -22,6 +22,11 @@ impl Clone for ScrewModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ScrewModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ScrewModifier<'py> {
+        ScrewModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ScrewModifier<'py> {
     const PYTHON_TYPE: &'static str = "ScrewModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

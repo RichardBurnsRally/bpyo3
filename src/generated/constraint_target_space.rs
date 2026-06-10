@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ConstraintTargetSpace {
             "LOCAL_WITH_PARENT" => Ok(Self::LocalWithParent),
             "LOCAL" => Ok(Self::Local),
             "LOCAL_OWNER_ORIENT" => Ok(Self::LocalOwnerOrient),
-            _ => Err(PyValueError::new_err("invalid ConstraintTargetSpace")),
+            _ => Err(PyValueError::new_err(format!("invalid ConstraintTargetSpace: '{}'", &*str))),
         }
     }
 }

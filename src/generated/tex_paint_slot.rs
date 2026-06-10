@@ -70,6 +70,11 @@ impl Clone for TexPaintSlotPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TexPaintSlotPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TexPaintSlot<'py> {
+        TexPaintSlot(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TexPaintSlot<'py> {
     const PYTHON_TYPE: &'static str = "TexPaintSlot";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

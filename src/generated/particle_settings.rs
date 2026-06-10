@@ -1958,6 +1958,11 @@ impl Clone for ParticleSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ParticleSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleSettings<'py> {
+        ParticleSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ParticleSettings<'py> {
     const PYTHON_TYPE: &'static str = "ParticleSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -2798,6 +2803,9 @@ impl<'py> ParticleSettings<'py> {
     }
     pub fn get_clump_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("clump_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.clump_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_clump_noise(&self) -> PyResult<bool> {
@@ -2928,6 +2936,9 @@ impl<'py> ParticleSettings<'py> {
     }
     pub fn get_roughness_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("roughness_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.roughness_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_child_length(&self) -> PyResult<f32> {
@@ -3034,6 +3045,9 @@ impl<'py> ParticleSettings<'py> {
     }
     pub fn get_active_instanceweight(&self) -> PyResult<ParticleDupliWeight<'py>> {
         let x = self.bound().getattr("active_instanceweight")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.active_instanceweight: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_active_instanceweight_index(&self) -> PyResult<i64> {
@@ -3052,26 +3066,44 @@ impl<'py> ParticleSettings<'py> {
     }
     pub fn get_boids(&self) -> PyResult<BoidSettings<'py>> {
         let x = self.bound().getattr("boids")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.boids: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_fluid(&self) -> PyResult<SPHFluidSettings<'py>> {
         let x = self.bound().getattr("fluid")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.fluid: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
         let x = self.bound().getattr("effector_weights")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.effector_weights: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_force_field_1(&self) -> PyResult<FieldSettings<'py>> {
         let x = self.bound().getattr("force_field_1")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.force_field_1: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_force_field_2(&self) -> PyResult<FieldSettings<'py>> {
         let x = self.bound().getattr("force_field_2")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.force_field_2: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_twist(&self) -> PyResult<f32> {
@@ -3090,6 +3122,9 @@ impl<'py> ParticleSettings<'py> {
     }
     pub fn get_twist_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("twist_curve")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.twist_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_close_tip(&self) -> PyResult<bool> {

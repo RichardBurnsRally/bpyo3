@@ -22,6 +22,11 @@ impl Clone for TextureNodeValToRGBPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeValToRGBPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeValToRGB<'py> {
+        TextureNodeValToRGB(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeValToRGB<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeValToRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -62,6 +67,9 @@ impl<'py> TextureNodeValToRGB<'py> {
   }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -22,6 +22,11 @@ impl Clone for IDViewerPathElemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl IDViewerPathElemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> IDViewerPathElem<'py> {
+        IDViewerPathElem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for IDViewerPathElem<'py> {
     const PYTHON_TYPE: &'static str = "IDViewerPathElem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -60,6 +65,9 @@ impl<'py> IDViewerPathElem<'py> {
   }
     pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

@@ -22,6 +22,11 @@ impl Clone for TextureNodeInvertPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl TextureNodeInvertPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeInvert<'py> {
+        TextureNodeInvert(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for TextureNodeInvert<'py> {
     const PYTHON_TYPE: &'static str = "TextureNodeInvert";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

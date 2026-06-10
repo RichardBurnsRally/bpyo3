@@ -22,6 +22,11 @@ impl Clone for LineStyleColorModifiersPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LineStyleColorModifiersPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleColorModifiers<'py> {
+        LineStyleColorModifiers(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LineStyleColorModifiers<'py> {
     const PYTHON_TYPE: &'static str = "LineStyleColorModifiers";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ItascSolver {
         match &*str {
             "SDLS" => Ok(Self::Sdls),
             "DLS" => Ok(Self::Dls),
-            _ => Err(PyValueError::new_err("invalid ItascSolver")),
+            _ => Err(PyValueError::new_err(format!("invalid ItascSolver: '{}'", &*str))),
         }
     }
 }

@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineSetEdgeTypeCombination {
         match &*str {
             "OR" => Ok(Self::Or),
             "AND" => Ok(Self::And),
-            _ => Err(PyValueError::new_err("invalid FreestyleLineSetEdgeTypeCombination")),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetEdgeTypeCombination: '{}'", &*str))),
         }
     }
 }

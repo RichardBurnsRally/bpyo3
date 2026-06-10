@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceUVEditorDisplayStretchType {
         match &*str {
             "ANGLE" => Ok(Self::Angle),
             "AREA" => Ok(Self::Area),
-            _ => Err(PyValueError::new_err("invalid SpaceUVEditorDisplayStretchType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceUVEditorDisplayStretchType: '{}'", &*str))),
         }
     }
 }

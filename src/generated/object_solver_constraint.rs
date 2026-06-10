@@ -22,6 +22,11 @@ impl Clone for ObjectSolverConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ObjectSolverConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ObjectSolverConstraint<'py> {
+        ObjectSolverConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ObjectSolverConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ObjectSolverConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

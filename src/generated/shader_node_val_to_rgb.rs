@@ -22,6 +22,11 @@ impl Clone for ShaderNodeValToRGBPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeValToRGBPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeValToRGB<'py> {
+        ShaderNodeValToRGB(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeValToRGB<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeValToRGB";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -62,6 +67,9 @@ impl<'py> ShaderNodeValToRGB<'py> {
   }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

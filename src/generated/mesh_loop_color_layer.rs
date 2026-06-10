@@ -87,6 +87,11 @@ impl Clone for MeshLoopColorLayerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MeshLoopColorLayerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MeshLoopColorLayer<'py> {
+        MeshLoopColorLayer(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MeshLoopColorLayer<'py> {
     const PYTHON_TYPE: &'static str = "MeshLoopColorLayer";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for SpeedControlStripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpeedControlStripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpeedControlStrip<'py> {
+        SpeedControlStrip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpeedControlStrip<'py> {
     const PYTHON_TYPE: &'static str = "SpeedControlStrip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -65,6 +70,9 @@ impl<'py> SpeedControlStrip<'py> {
     }
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.input_1: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>

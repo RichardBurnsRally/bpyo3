@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageFormatSettingsTiffCodec {
             "DEFLATE" => Ok(Self::Deflate),
             "LZW" => Ok(Self::Lzw),
             "PACKBITS" => Ok(Self::Packbits),
-            _ => Err(PyValueError::new_err("invalid ImageFormatSettingsTiffCodec")),
+            _ => Err(PyValueError::new_err(format!("invalid ImageFormatSettingsTiffCodec: '{}'", &*str))),
         }
     }
 }

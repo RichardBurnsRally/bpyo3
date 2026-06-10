@@ -87,6 +87,11 @@ impl Clone for BoidRulePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoidRulePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoidRule<'py> {
+        BoidRule(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoidRule<'py> {
     const PYTHON_TYPE: &'static str = "BoidRule";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -160,29 +165,40 @@ pub enum SomeBoidRule<'py> {
     BoidRuleGoal(BoidRuleGoal<'py>),
 }
 impl<'py> IsBoidRule<'py> for SomeBoidRule<'py> {}
+impl<'py> SomeBoidRule<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("BoidRuleAverageSpeed", |b| Self::BoidRuleAverageSpeed(BoidRuleAverageSpeed::unchecked_from_bound(b))),
+            ("BoidRuleAvoid", |b| Self::BoidRuleAvoid(BoidRuleAvoid::unchecked_from_bound(b))),
+            ("BoidRuleAvoidCollision", |b| Self::BoidRuleAvoidCollision(BoidRuleAvoidCollision::unchecked_from_bound(b))),
+            ("BoidRuleFight", |b| Self::BoidRuleFight(BoidRuleFight::unchecked_from_bound(b))),
+            ("BoidRuleFollowLeader", |b| Self::BoidRuleFollowLeader(BoidRuleFollowLeader::unchecked_from_bound(b))),
+            ("BoidRuleGoal", |b| Self::BoidRuleGoal(BoidRuleGoal::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeBoidRule: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeBoidRule<'py> {
     const PYTHON_TYPE: &'static str = "BoidRule";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == BoidRuleAverageSpeed::PYTHON_TYPE {
-            return Self::BoidRuleAverageSpeed(BoidRuleAverageSpeed::unchecked_from_bound(raw));
-        }
-        if typ == BoidRuleAvoid::PYTHON_TYPE {
-            return Self::BoidRuleAvoid(BoidRuleAvoid::unchecked_from_bound(raw));
-        }
-        if typ == BoidRuleAvoidCollision::PYTHON_TYPE {
-            return Self::BoidRuleAvoidCollision(BoidRuleAvoidCollision::unchecked_from_bound(raw));
-        }
-        if typ == BoidRuleFight::PYTHON_TYPE {
-            return Self::BoidRuleFight(BoidRuleFight::unchecked_from_bound(raw));
-        }
-        if typ == BoidRuleFollowLeader::PYTHON_TYPE {
-            return Self::BoidRuleFollowLeader(BoidRuleFollowLeader::unchecked_from_bound(raw));
-        }
-        if typ == BoidRuleGoal::PYTHON_TYPE {
-            return Self::BoidRuleGoal(BoidRuleGoal::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -213,16 +229,7 @@ impl<'py> IntoPyObject<'py> for SomeBoidRule<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeBoidRule<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "BoidRuleAverageSpeed" => Ok(Self::BoidRuleAverageSpeed(ob.extract()?)),
-            "BoidRuleAvoid" => Ok(Self::BoidRuleAvoid(ob.extract()?)),
-            "BoidRuleAvoidCollision" => Ok(Self::BoidRuleAvoidCollision(ob.extract()?)),
-            "BoidRuleFight" => Ok(Self::BoidRuleFight(ob.extract()?)),
-            "BoidRuleFollowLeader" => Ok(Self::BoidRuleFollowLeader(ob.extract()?)),
-            "BoidRuleGoal" => Ok(Self::BoidRuleGoal(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid BoidRule")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }
 impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, BoidRule<'py>> {

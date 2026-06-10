@@ -75,6 +75,11 @@ impl Clone for FloatVectorAttributeValuePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FloatVectorAttributeValuePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FloatVectorAttributeValue<'py> {
+        FloatVectorAttributeValue(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FloatVectorAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "FloatVectorAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -73,6 +73,11 @@ impl Clone for BoolAttributeValuePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoolAttributeValuePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoolAttributeValue<'py> {
+        BoolAttributeValue(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoolAttributeValue<'py> {
     const PYTHON_TYPE: &'static str = "BoolAttributeValue";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

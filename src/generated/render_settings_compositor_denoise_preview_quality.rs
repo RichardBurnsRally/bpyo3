@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsCompositorDenoisePreviewQu
             "HIGH" => Ok(Self::High),
             "BALANCED" => Ok(Self::Balanced),
             "FAST" => Ok(Self::Fast),
-            _ => Err(PyValueError::new_err("invalid RenderSettingsCompositorDenoisePreviewQuality")),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsCompositorDenoisePreviewQuality: '{}'", &*str))),
         }
     }
 }

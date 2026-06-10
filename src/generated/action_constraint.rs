@@ -22,6 +22,11 @@ impl Clone for ActionConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ActionConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ActionConstraint<'py> {
+        ActionConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ActionConstraint<'py> {
     const PYTHON_TYPE: &'static str = "ActionConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

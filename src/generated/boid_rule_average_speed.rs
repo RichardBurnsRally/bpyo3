@@ -22,6 +22,11 @@ impl Clone for BoidRuleAverageSpeedPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BoidRuleAverageSpeedPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BoidRuleAverageSpeed<'py> {
+        BoidRuleAverageSpeed(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BoidRuleAverageSpeed<'py> {
     const PYTHON_TYPE: &'static str = "BoidRuleAverageSpeed";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsTextureMode {
             "CURL" => Ok(Self::Curl),
             "GRADIENT" => Ok(Self::Gradient),
             "RGB" => Ok(Self::Rgb),
-            _ => Err(PyValueError::new_err("invalid FieldSettingsTextureMode")),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsTextureMode: '{}'", &*str))),
         }
     }
 }

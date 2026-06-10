@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRSceneSettingsActiveSurfaceAge {
             "NEW" => Ok(Self::New),
             "NORMAL" => Ok(Self::Normal),
             "WORN" => Ok(Self::Worn),
-            _ => Err(PyValueError::new_err("invalid RBRSceneSettingsActiveSurfaceAge")),
+            _ => Err(PyValueError::new_err(format!("invalid RBRSceneSettingsActiveSurfaceAge: '{}'", &*str))),
         }
     }
 }

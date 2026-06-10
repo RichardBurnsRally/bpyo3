@@ -22,6 +22,11 @@ impl Clone for SpreadsheetColumnIDPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl SpreadsheetColumnIDPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> SpreadsheetColumnID<'py> {
+        SpreadsheetColumnID(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for SpreadsheetColumnID<'py> {
     const PYTHON_TYPE: &'static str = "SpreadsheetColumnID";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

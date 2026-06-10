@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeDistributePointsOnFacesDistr
         match &*str {
             "RANDOM" => Ok(Self::Random),
             "POISSON" => Ok(Self::Poisson),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeDistributePointsOnFacesDistributeMethod")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDistributePointsOnFacesDistributeMethod: '{}'", &*str))),
         }
     }
 }

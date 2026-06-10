@@ -22,6 +22,11 @@ impl Clone for FunctionNodeFindInStringPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeFindInStringPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeFindInString<'py> {
+        FunctionNodeFindInString(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeFindInString<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeFindInString";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

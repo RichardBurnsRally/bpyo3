@@ -22,6 +22,11 @@ impl Clone for BrushCurvesSculptSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BrushCurvesSculptSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BrushCurvesSculptSettings<'py> {
+        BrushCurvesSculptSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BrushCurvesSculptSettings<'py> {
     const PYTHON_TYPE: &'static str = "BrushCurvesSculptSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -150,6 +155,9 @@ impl<'py> BrushCurvesSculptSettings<'py> {
     }
     pub fn get_curve_parameter_falloff(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_parameter_falloff")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_parameter_falloff: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }

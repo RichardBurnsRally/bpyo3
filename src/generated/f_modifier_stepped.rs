@@ -22,6 +22,11 @@ impl Clone for FModifierSteppedPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FModifierSteppedPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FModifierStepped<'py> {
+        FModifierStepped(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FModifierStepped<'py> {
     const PYTHON_TYPE: &'static str = "FModifierStepped";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

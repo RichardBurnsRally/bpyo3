@@ -304,6 +304,11 @@ impl Clone for StripPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StripPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Strip<'py> {
+        Strip(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Strip<'py> {
     const PYTHON_TYPE: &'static str = "Strip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -617,80 +622,57 @@ pub enum SomeStrip<'py> {
     WipeStrip(WipeStrip<'py>),
 }
 impl<'py> IsStrip<'py> for SomeStrip<'py> {}
+impl<'py> SomeStrip<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("AddStrip", |b| Self::AddStrip(AddStrip::unchecked_from_bound(b))),
+            ("AdjustmentStrip", |b| Self::AdjustmentStrip(AdjustmentStrip::unchecked_from_bound(b))),
+            ("AlphaOverStrip", |b| Self::AlphaOverStrip(AlphaOverStrip::unchecked_from_bound(b))),
+            ("AlphaUnderStrip", |b| Self::AlphaUnderStrip(AlphaUnderStrip::unchecked_from_bound(b))),
+            ("ColorMixStrip", |b| Self::ColorMixStrip(ColorMixStrip::unchecked_from_bound(b))),
+            ("ColorStrip", |b| Self::ColorStrip(ColorStrip::unchecked_from_bound(b))),
+            ("CrossStrip", |b| Self::CrossStrip(CrossStrip::unchecked_from_bound(b))),
+            ("GammaCrossStrip", |b| Self::GammaCrossStrip(GammaCrossStrip::unchecked_from_bound(b))),
+            ("GaussianBlurStrip", |b| Self::GaussianBlurStrip(GaussianBlurStrip::unchecked_from_bound(b))),
+            ("GlowStrip", |b| Self::GlowStrip(GlowStrip::unchecked_from_bound(b))),
+            ("ImageStrip", |b| Self::ImageStrip(ImageStrip::unchecked_from_bound(b))),
+            ("MaskStrip", |b| Self::MaskStrip(MaskStrip::unchecked_from_bound(b))),
+            ("MetaStrip", |b| Self::MetaStrip(MetaStrip::unchecked_from_bound(b))),
+            ("MovieClipStrip", |b| Self::MovieClipStrip(MovieClipStrip::unchecked_from_bound(b))),
+            ("MovieStrip", |b| Self::MovieStrip(MovieStrip::unchecked_from_bound(b))),
+            ("MulticamStrip", |b| Self::MulticamStrip(MulticamStrip::unchecked_from_bound(b))),
+            ("MultiplyStrip", |b| Self::MultiplyStrip(MultiplyStrip::unchecked_from_bound(b))),
+            ("SceneStrip", |b| Self::SceneStrip(SceneStrip::unchecked_from_bound(b))),
+            ("SoundStrip", |b| Self::SoundStrip(SoundStrip::unchecked_from_bound(b))),
+            ("SpeedControlStrip", |b| Self::SpeedControlStrip(SpeedControlStrip::unchecked_from_bound(b))),
+            ("SubtractStrip", |b| Self::SubtractStrip(SubtractStrip::unchecked_from_bound(b))),
+            ("TextStrip", |b| Self::TextStrip(TextStrip::unchecked_from_bound(b))),
+            ("WipeStrip", |b| Self::WipeStrip(WipeStrip::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeStrip: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeStrip<'py> {
     const PYTHON_TYPE: &'static str = "Strip";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == AddStrip::PYTHON_TYPE {
-            return Self::AddStrip(AddStrip::unchecked_from_bound(raw));
-        }
-        if typ == AdjustmentStrip::PYTHON_TYPE {
-            return Self::AdjustmentStrip(AdjustmentStrip::unchecked_from_bound(raw));
-        }
-        if typ == AlphaOverStrip::PYTHON_TYPE {
-            return Self::AlphaOverStrip(AlphaOverStrip::unchecked_from_bound(raw));
-        }
-        if typ == AlphaUnderStrip::PYTHON_TYPE {
-            return Self::AlphaUnderStrip(AlphaUnderStrip::unchecked_from_bound(raw));
-        }
-        if typ == ColorMixStrip::PYTHON_TYPE {
-            return Self::ColorMixStrip(ColorMixStrip::unchecked_from_bound(raw));
-        }
-        if typ == ColorStrip::PYTHON_TYPE {
-            return Self::ColorStrip(ColorStrip::unchecked_from_bound(raw));
-        }
-        if typ == CrossStrip::PYTHON_TYPE {
-            return Self::CrossStrip(CrossStrip::unchecked_from_bound(raw));
-        }
-        if typ == GammaCrossStrip::PYTHON_TYPE {
-            return Self::GammaCrossStrip(GammaCrossStrip::unchecked_from_bound(raw));
-        }
-        if typ == GaussianBlurStrip::PYTHON_TYPE {
-            return Self::GaussianBlurStrip(GaussianBlurStrip::unchecked_from_bound(raw));
-        }
-        if typ == GlowStrip::PYTHON_TYPE {
-            return Self::GlowStrip(GlowStrip::unchecked_from_bound(raw));
-        }
-        if typ == ImageStrip::PYTHON_TYPE {
-            return Self::ImageStrip(ImageStrip::unchecked_from_bound(raw));
-        }
-        if typ == MaskStrip::PYTHON_TYPE {
-            return Self::MaskStrip(MaskStrip::unchecked_from_bound(raw));
-        }
-        if typ == MetaStrip::PYTHON_TYPE {
-            return Self::MetaStrip(MetaStrip::unchecked_from_bound(raw));
-        }
-        if typ == MovieClipStrip::PYTHON_TYPE {
-            return Self::MovieClipStrip(MovieClipStrip::unchecked_from_bound(raw));
-        }
-        if typ == MovieStrip::PYTHON_TYPE {
-            return Self::MovieStrip(MovieStrip::unchecked_from_bound(raw));
-        }
-        if typ == MulticamStrip::PYTHON_TYPE {
-            return Self::MulticamStrip(MulticamStrip::unchecked_from_bound(raw));
-        }
-        if typ == MultiplyStrip::PYTHON_TYPE {
-            return Self::MultiplyStrip(MultiplyStrip::unchecked_from_bound(raw));
-        }
-        if typ == SceneStrip::PYTHON_TYPE {
-            return Self::SceneStrip(SceneStrip::unchecked_from_bound(raw));
-        }
-        if typ == SoundStrip::PYTHON_TYPE {
-            return Self::SoundStrip(SoundStrip::unchecked_from_bound(raw));
-        }
-        if typ == SpeedControlStrip::PYTHON_TYPE {
-            return Self::SpeedControlStrip(SpeedControlStrip::unchecked_from_bound(raw));
-        }
-        if typ == SubtractStrip::PYTHON_TYPE {
-            return Self::SubtractStrip(SubtractStrip::unchecked_from_bound(raw));
-        }
-        if typ == TextStrip::PYTHON_TYPE {
-            return Self::TextStrip(TextStrip::unchecked_from_bound(raw));
-        }
-        if typ == WipeStrip::PYTHON_TYPE {
-            return Self::WipeStrip(WipeStrip::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -755,33 +737,7 @@ impl<'py> IntoPyObject<'py> for SomeStrip<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeStrip<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "AddStrip" => Ok(Self::AddStrip(ob.extract()?)),
-            "AdjustmentStrip" => Ok(Self::AdjustmentStrip(ob.extract()?)),
-            "AlphaOverStrip" => Ok(Self::AlphaOverStrip(ob.extract()?)),
-            "AlphaUnderStrip" => Ok(Self::AlphaUnderStrip(ob.extract()?)),
-            "ColorMixStrip" => Ok(Self::ColorMixStrip(ob.extract()?)),
-            "ColorStrip" => Ok(Self::ColorStrip(ob.extract()?)),
-            "CrossStrip" => Ok(Self::CrossStrip(ob.extract()?)),
-            "GammaCrossStrip" => Ok(Self::GammaCrossStrip(ob.extract()?)),
-            "GaussianBlurStrip" => Ok(Self::GaussianBlurStrip(ob.extract()?)),
-            "GlowStrip" => Ok(Self::GlowStrip(ob.extract()?)),
-            "ImageStrip" => Ok(Self::ImageStrip(ob.extract()?)),
-            "MaskStrip" => Ok(Self::MaskStrip(ob.extract()?)),
-            "MetaStrip" => Ok(Self::MetaStrip(ob.extract()?)),
-            "MovieClipStrip" => Ok(Self::MovieClipStrip(ob.extract()?)),
-            "MovieStrip" => Ok(Self::MovieStrip(ob.extract()?)),
-            "MulticamStrip" => Ok(Self::MulticamStrip(ob.extract()?)),
-            "MultiplyStrip" => Ok(Self::MultiplyStrip(ob.extract()?)),
-            "SceneStrip" => Ok(Self::SceneStrip(ob.extract()?)),
-            "SoundStrip" => Ok(Self::SoundStrip(ob.extract()?)),
-            "SpeedControlStrip" => Ok(Self::SpeedControlStrip(ob.extract()?)),
-            "SubtractStrip" => Ok(Self::SubtractStrip(ob.extract()?)),
-            "TextStrip" => Ok(Self::TextStrip(ob.extract()?)),
-            "WipeStrip" => Ok(Self::WipeStrip(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid Strip")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }
 impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Strip<'py>> {

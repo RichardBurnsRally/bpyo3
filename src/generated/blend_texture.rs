@@ -22,6 +22,11 @@ impl Clone for BlendTexturePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl BlendTexturePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> BlendTexture<'py> {
+        BlendTexture(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for BlendTexture<'py> {
     const PYTHON_TYPE: &'static str = "BlendTexture";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

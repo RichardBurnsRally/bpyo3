@@ -63,7 +63,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for OperatorContextItems {
             "EXEC_REGION_PREVIEW" => Ok(Self::ExecRegionPreview),
             "EXEC_AREA" => Ok(Self::ExecArea),
             "EXEC_SCREEN" => Ok(Self::ExecScreen),
-            _ => Err(PyValueError::new_err("invalid OperatorContextItems")),
+            _ => Err(PyValueError::new_err(format!("invalid OperatorContextItems: '{}'", &*str))),
         }
     }
 }

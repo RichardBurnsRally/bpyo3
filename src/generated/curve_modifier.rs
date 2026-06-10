@@ -22,6 +22,11 @@ impl Clone for CurveModifierPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CurveModifierPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CurveModifier<'py> {
+        CurveModifier(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CurveModifier<'py> {
     const PYTHON_TYPE: &'static str = "CurveModifier";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

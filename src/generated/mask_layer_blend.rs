@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskLayerBlend {
             "MUL" => Ok(Self::Mul),
             "REPLACE" => Ok(Self::Replace),
             "DIFFERENCE" => Ok(Self::Difference),
-            _ => Err(PyValueError::new_err("invalid MaskLayerBlend")),
+            _ => Err(PyValueError::new_err(format!("invalid MaskLayerBlend: '{}'", &*str))),
         }
     }
 }

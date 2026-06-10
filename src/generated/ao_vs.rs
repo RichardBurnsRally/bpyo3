@@ -22,6 +22,11 @@ impl Clone for AOVsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AOVsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> AOVs<'py> {
+        AOVs(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for AOVs<'py> {
     const PYTHON_TYPE: &'static str = "AOVs";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -70,6 +70,11 @@ impl Clone for AttributePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl AttributePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Attribute<'py> {
+        Attribute(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Attribute<'py> {
     const PYTHON_TYPE: &'static str = "Attribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -152,50 +157,47 @@ pub enum SomeAttribute<'py> {
     StringAttribute(StringAttribute<'py>),
 }
 impl<'py> IsAttribute<'py> for SomeAttribute<'py> {}
+impl<'py> SomeAttribute<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("BoolAttribute", |b| Self::BoolAttribute(BoolAttribute::unchecked_from_bound(b))),
+            ("ByteColorAttribute", |b| Self::ByteColorAttribute(ByteColorAttribute::unchecked_from_bound(b))),
+            ("ByteIntAttribute", |b| Self::ByteIntAttribute(ByteIntAttribute::unchecked_from_bound(b))),
+            ("Float2Attribute", |b| Self::Float2Attribute(Float2Attribute::unchecked_from_bound(b))),
+            ("Float4x4Attribute", |b| Self::Float4x4Attribute(Float4x4Attribute::unchecked_from_bound(b))),
+            ("FloatAttribute", |b| Self::FloatAttribute(FloatAttribute::unchecked_from_bound(b))),
+            ("FloatColorAttribute", |b| Self::FloatColorAttribute(FloatColorAttribute::unchecked_from_bound(b))),
+            ("FloatVectorAttribute", |b| Self::FloatVectorAttribute(FloatVectorAttribute::unchecked_from_bound(b))),
+            ("Int2Attribute", |b| Self::Int2Attribute(Int2Attribute::unchecked_from_bound(b))),
+            ("IntAttribute", |b| Self::IntAttribute(IntAttribute::unchecked_from_bound(b))),
+            ("QuaternionAttribute", |b| Self::QuaternionAttribute(QuaternionAttribute::unchecked_from_bound(b))),
+            ("Short2Attribute", |b| Self::Short2Attribute(Short2Attribute::unchecked_from_bound(b))),
+            ("StringAttribute", |b| Self::StringAttribute(StringAttribute::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeAttribute: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeAttribute<'py> {
     const PYTHON_TYPE: &'static str = "Attribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == BoolAttribute::PYTHON_TYPE {
-            return Self::BoolAttribute(BoolAttribute::unchecked_from_bound(raw));
-        }
-        if typ == ByteColorAttribute::PYTHON_TYPE {
-            return Self::ByteColorAttribute(ByteColorAttribute::unchecked_from_bound(raw));
-        }
-        if typ == ByteIntAttribute::PYTHON_TYPE {
-            return Self::ByteIntAttribute(ByteIntAttribute::unchecked_from_bound(raw));
-        }
-        if typ == Float2Attribute::PYTHON_TYPE {
-            return Self::Float2Attribute(Float2Attribute::unchecked_from_bound(raw));
-        }
-        if typ == Float4x4Attribute::PYTHON_TYPE {
-            return Self::Float4x4Attribute(Float4x4Attribute::unchecked_from_bound(raw));
-        }
-        if typ == FloatAttribute::PYTHON_TYPE {
-            return Self::FloatAttribute(FloatAttribute::unchecked_from_bound(raw));
-        }
-        if typ == FloatColorAttribute::PYTHON_TYPE {
-            return Self::FloatColorAttribute(FloatColorAttribute::unchecked_from_bound(raw));
-        }
-        if typ == FloatVectorAttribute::PYTHON_TYPE {
-            return Self::FloatVectorAttribute(FloatVectorAttribute::unchecked_from_bound(raw));
-        }
-        if typ == Int2Attribute::PYTHON_TYPE {
-            return Self::Int2Attribute(Int2Attribute::unchecked_from_bound(raw));
-        }
-        if typ == IntAttribute::PYTHON_TYPE {
-            return Self::IntAttribute(IntAttribute::unchecked_from_bound(raw));
-        }
-        if typ == QuaternionAttribute::PYTHON_TYPE {
-            return Self::QuaternionAttribute(QuaternionAttribute::unchecked_from_bound(raw));
-        }
-        if typ == Short2Attribute::PYTHON_TYPE {
-            return Self::Short2Attribute(Short2Attribute::unchecked_from_bound(raw));
-        }
-        if typ == StringAttribute::PYTHON_TYPE {
-            return Self::StringAttribute(StringAttribute::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -240,22 +242,6 @@ impl<'py> IntoPyObject<'py> for SomeAttribute<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeAttribute<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "BoolAttribute" => Ok(Self::BoolAttribute(ob.extract()?)),
-            "ByteColorAttribute" => Ok(Self::ByteColorAttribute(ob.extract()?)),
-            "ByteIntAttribute" => Ok(Self::ByteIntAttribute(ob.extract()?)),
-            "Float2Attribute" => Ok(Self::Float2Attribute(ob.extract()?)),
-            "Float4x4Attribute" => Ok(Self::Float4x4Attribute(ob.extract()?)),
-            "FloatAttribute" => Ok(Self::FloatAttribute(ob.extract()?)),
-            "FloatColorAttribute" => Ok(Self::FloatColorAttribute(ob.extract()?)),
-            "FloatVectorAttribute" => Ok(Self::FloatVectorAttribute(ob.extract()?)),
-            "Int2Attribute" => Ok(Self::Int2Attribute(ob.extract()?)),
-            "IntAttribute" => Ok(Self::IntAttribute(ob.extract()?)),
-            "QuaternionAttribute" => Ok(Self::QuaternionAttribute(ob.extract()?)),
-            "Short2Attribute" => Ok(Self::Short2Attribute(ob.extract()?)),
-            "StringAttribute" => Ok(Self::StringAttribute(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid Attribute")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

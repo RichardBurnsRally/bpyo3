@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCryptomatteV2Source {
         match &*str {
             "RENDER" => Ok(Self::Render),
             "IMAGE" => Ok(Self::Image),
-            _ => Err(PyValueError::new_err("invalid CompositorNodeCryptomatteV2Source")),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCryptomatteV2Source: '{}'", &*str))),
         }
     }
 }

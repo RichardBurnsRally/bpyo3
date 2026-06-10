@@ -22,6 +22,11 @@ impl Clone for RaytraceEEVEEPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RaytraceEEVEEPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RaytraceEEVEE<'py> {
+        RaytraceEEVEE(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RaytraceEEVEE<'py> {
     const PYTHON_TYPE: &'static str = "RaytraceEEVEE";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

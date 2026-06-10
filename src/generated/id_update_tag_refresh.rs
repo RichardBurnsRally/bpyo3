@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IDUpdateTagRefresh {
             "OBJECT" => Ok(Self::Object),
             "DATA" => Ok(Self::Data),
             "TIME" => Ok(Self::Time),
-            _ => Err(PyValueError::new_err("invalid IDUpdateTagRefresh")),
+            _ => Err(PyValueError::new_err(format!("invalid IDUpdateTagRefresh: '{}'", &*str))),
         }
     }
 }

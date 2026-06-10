@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeGeometryMeshCircleFillTypeItems {
             "NONE" => Ok(Self::None),
             "NGON" => Ok(Self::Ngon),
             "TRIANGLE_FAN" => Ok(Self::TriangleFan),
-            _ => Err(PyValueError::new_err("invalid NodeGeometryMeshCircleFillTypeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid NodeGeometryMeshCircleFillTypeItems: '{}'", &*str))),
         }
     }
 }

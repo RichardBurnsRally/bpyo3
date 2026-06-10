@@ -71,6 +71,11 @@ impl Clone for GeometryNodeFieldToGridItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeFieldToGridItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeFieldToGridItem<'py> {
+        GeometryNodeFieldToGridItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeFieldToGridItem<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeFieldToGridItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UnitSettingsSystem {
             "NONE" => Ok(Self::None),
             "METRIC" => Ok(Self::Metric),
             "IMPERIAL" => Ok(Self::Imperial),
-            _ => Err(PyValueError::new_err("invalid UnitSettingsSystem")),
+            _ => Err(PyValueError::new_err(format!("invalid UnitSettingsSystem: '{}'", &*str))),
         }
     }
 }

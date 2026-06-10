@@ -276,6 +276,11 @@ impl Clone for KeyMapItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl KeyMapItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> KeyMapItem<'py> {
+        KeyMapItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for KeyMapItem<'py> {
     const PYTHON_TYPE: &'static str = "KeyMapItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -324,6 +329,9 @@ impl<'py> KeyMapItem<'py> {
     }
     pub fn get_properties(&self) -> PyResult<OperatorProperties<'py>> {
         let x = self.bound().getattr("properties")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_map_type(&self) -> PyResult<KeyMapItemMapType> {

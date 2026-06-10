@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectRotationModeItems {
             "ZXY" => Ok(Self::Zxy),
             "ZYX" => Ok(Self::Zyx),
             "AXIS_ANGLE" => Ok(Self::AxisAngle),
-            _ => Err(PyValueError::new_err("invalid ObjectRotationModeItems")),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectRotationModeItems: '{}'", &*str))),
         }
     }
 }

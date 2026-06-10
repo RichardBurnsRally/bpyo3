@@ -22,6 +22,11 @@ impl Clone for ShaderNodeAmbientOcclusionPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeAmbientOcclusionPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeAmbientOcclusion<'py> {
+        ShaderNodeAmbientOcclusion(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeAmbientOcclusion<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeAmbientOcclusion";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

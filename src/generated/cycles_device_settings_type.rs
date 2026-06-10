@@ -45,7 +45,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesDeviceSettingsType {
             "HIP" => Ok(Self::Hip),
             "METAL" => Ok(Self::Metal),
             "ONEAPI" => Ok(Self::Oneapi),
-            _ => Err(PyValueError::new_err("invalid CyclesDeviceSettingsType")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesDeviceSettingsType: '{}'", &*str))),
         }
     }
 }

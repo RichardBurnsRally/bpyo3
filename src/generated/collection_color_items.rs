@@ -54,7 +54,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CollectionColorItems {
             "COLOR_06" => Ok(Self::Color06),
             "COLOR_07" => Ok(Self::Color07),
             "COLOR_08" => Ok(Self::Color08),
-            _ => Err(PyValueError::new_err("invalid CollectionColorItems")),
+            _ => Err(PyValueError::new_err(format!("invalid CollectionColorItems: '{}'", &*str))),
         }
     }
 }

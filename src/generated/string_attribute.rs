@@ -22,6 +22,11 @@ impl Clone for StringAttributePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl StringAttributePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> StringAttribute<'py> {
+        StringAttribute(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for StringAttribute<'py> {
     const PYTHON_TYPE: &'static str = "StringAttribute";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

@@ -22,6 +22,11 @@ impl Clone for RBRAddonPreferencesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl RBRAddonPreferencesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> RBRAddonPreferences<'py> {
+        RBRAddonPreferences(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for RBRAddonPreferences<'py> {
     const PYTHON_TYPE: &'static str = "RBRAddonPreferences";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

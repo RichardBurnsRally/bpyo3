@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DataTransferModifierDataTypesVerts {
             "VGROUP_WEIGHTS" => Ok(Self::VgroupWeights),
             "BEVEL_WEIGHT_VERT" => Ok(Self::BevelWeightVert),
             "COLOR_VERTEX" => Ok(Self::ColorVertex),
-            _ => Err(PyValueError::new_err("invalid DataTransferModifierDataTypesVerts")),
+            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesVerts: '{}'", &*str))),
         }
     }
 }

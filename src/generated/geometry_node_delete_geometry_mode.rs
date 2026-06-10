@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeDeleteGeometryMode {
             "ALL" => Ok(Self::All),
             "EDGE_FACE" => Ok(Self::EdgeFace),
             "ONLY_FACE" => Ok(Self::OnlyFace),
-            _ => Err(PyValueError::new_err("invalid GeometryNodeDeleteGeometryMode")),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDeleteGeometryMode: '{}'", &*str))),
         }
     }
 }

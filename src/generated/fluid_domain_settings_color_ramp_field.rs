@@ -30,7 +30,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsColorRampField {
         let str = ob.extract::<PyBackedStr>()?;
         match &*str {
             "NONE" => Ok(Self::None),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsColorRampField")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsColorRampField: '{}'", &*str))),
         }
     }
 }

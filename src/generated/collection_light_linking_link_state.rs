@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CollectionLightLinkingLinkState {
         match &*str {
             "INCLUDE" => Ok(Self::Include),
             "EXCLUDE" => Ok(Self::Exclude),
-            _ => Err(PyValueError::new_err("invalid CollectionLightLinkingLinkState")),
+            _ => Err(PyValueError::new_err(format!("invalid CollectionLightLinkingLinkState: '{}'", &*str))),
         }
     }
 }

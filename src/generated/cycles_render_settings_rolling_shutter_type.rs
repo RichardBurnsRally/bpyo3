@@ -33,7 +33,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsRollingShutterType {
         match &*str {
             "NONE" => Ok(Self::None),
             "TOP" => Ok(Self::Top),
-            _ => Err(PyValueError::new_err("invalid CyclesRenderSettingsRollingShutterType")),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsRollingShutterType: '{}'", &*str))),
         }
     }
 }

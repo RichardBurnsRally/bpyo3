@@ -22,6 +22,11 @@ impl Clone for XrSessionSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl XrSessionSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> XrSessionSettings<'py> {
+        XrSessionSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for XrSessionSettings<'py> {
     const PYTHON_TYPE: &'static str = "XrSessionSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> XrSessionSettings<'py> {
   }
     pub fn get_shading(&self) -> PyResult<View3DShading<'py>> {
         let x = self.bound().getattr("shading")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.shading: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_base_pose_type(&self) -> PyResult<XrSessionSettingsBasePoseType> {

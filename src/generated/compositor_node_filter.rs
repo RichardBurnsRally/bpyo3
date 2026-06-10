@@ -22,6 +22,11 @@ impl Clone for CompositorNodeFilterPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl CompositorNodeFilterPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeFilter<'py> {
+        CompositorNodeFilter(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for CompositorNodeFilter<'py> {
     const PYTHON_TYPE: &'static str = "CompositorNodeFilter";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

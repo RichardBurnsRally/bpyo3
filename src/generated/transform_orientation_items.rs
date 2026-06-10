@@ -48,7 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TransformOrientationItems {
             "VIEW" => Ok(Self::View),
             "CURSOR" => Ok(Self::Cursor),
             "PARENT" => Ok(Self::Parent),
-            _ => Err(PyValueError::new_err("invalid TransformOrientationItems")),
+            _ => Err(PyValueError::new_err(format!("invalid TransformOrientationItems: '{}'", &*str))),
         }
     }
 }

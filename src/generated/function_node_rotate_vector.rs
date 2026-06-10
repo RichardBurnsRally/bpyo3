@@ -22,6 +22,11 @@ impl Clone for FunctionNodeRotateVectorPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FunctionNodeRotateVectorPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeRotateVector<'py> {
+        FunctionNodeRotateVector(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FunctionNodeRotateVector<'py> {
     const PYTHON_TYPE: &'static str = "FunctionNodeRotateVector";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

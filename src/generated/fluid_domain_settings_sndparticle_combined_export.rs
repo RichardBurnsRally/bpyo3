@@ -42,7 +42,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsSndparticleCombinedEx
             "SPRAY_BUBBLES" => Ok(Self::SprayBubbles),
             "FOAM_BUBBLES" => Ok(Self::FoamBubbles),
             "SPRAY_FOAM_BUBBLES" => Ok(Self::SprayFoamBubbles),
-            _ => Err(PyValueError::new_err("invalid FluidDomainSettingsSndparticleCombinedExport")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsSndparticleCombinedExport: '{}'", &*str))),
         }
     }
 }

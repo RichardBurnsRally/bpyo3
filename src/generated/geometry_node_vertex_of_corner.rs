@@ -22,6 +22,11 @@ impl Clone for GeometryNodeVertexOfCornerPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl GeometryNodeVertexOfCornerPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeVertexOfCorner<'py> {
+        GeometryNodeVertexOfCorner(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for GeometryNodeVertexOfCorner<'py> {
     const PYTHON_TYPE: &'static str = "GeometryNodeVertexOfCorner";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

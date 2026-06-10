@@ -22,6 +22,11 @@ impl Clone for FFmpegSettingsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl FFmpegSettingsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> FFmpegSettings<'py> {
+        FFmpegSettings(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for FFmpegSettings<'py> {
     const PYTHON_TYPE: &'static str = "FFmpegSettings";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

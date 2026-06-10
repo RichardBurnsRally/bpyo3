@@ -22,6 +22,11 @@ impl Clone for ActionChannelbagFCurvesPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ActionChannelbagFCurvesPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ActionChannelbagFCurves<'py> {
+        ActionChannelbagFCurves(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ActionChannelbagFCurves<'py> {
     const PYTHON_TYPE: &'static str = "ActionChannelbagFCurves";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

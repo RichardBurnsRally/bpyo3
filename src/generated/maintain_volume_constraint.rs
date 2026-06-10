@@ -22,6 +22,11 @@ impl Clone for MaintainVolumeConstraintPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaintainVolumeConstraintPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> MaintainVolumeConstraint<'py> {
+        MaintainVolumeConstraint(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for MaintainVolumeConstraint<'py> {
     const PYTHON_TYPE: &'static str = "MaintainVolumeConstraint";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

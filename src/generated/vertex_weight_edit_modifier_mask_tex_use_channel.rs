@@ -51,7 +51,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightEditModifierMaskTexUseChanne
             "SAT" => Ok(Self::Sat),
             "VAL" => Ok(Self::Val),
             "ALPHA" => Ok(Self::Alpha),
-            _ => Err(PyValueError::new_err("invalid VertexWeightEditModifierMaskTexUseChannel")),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightEditModifierMaskTexUseChannel: '{}'", &*str))),
         }
     }
 }

@@ -53,6 +53,11 @@ impl Clone for NodeEnumItemPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeEnumItemPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeEnumItem<'py> {
+        NodeEnumItem(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeEnumItem<'py> {
     const PYTHON_TYPE: &'static str = "NodeEnumItem";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

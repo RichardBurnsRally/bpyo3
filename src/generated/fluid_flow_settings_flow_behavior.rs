@@ -36,7 +36,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidFlowSettingsFlowBehavior {
             "INFLOW" => Ok(Self::Inflow),
             "OUTFLOW" => Ok(Self::Outflow),
             "GEOMETRY" => Ok(Self::Geometry),
-            _ => Err(PyValueError::new_err("invalid FluidFlowSettingsFlowBehavior")),
+            _ => Err(PyValueError::new_err(format!("invalid FluidFlowSettingsFlowBehavior: '{}'", &*str))),
         }
     }
 }

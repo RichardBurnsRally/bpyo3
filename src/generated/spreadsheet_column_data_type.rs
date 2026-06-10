@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpreadsheetColumnDataType {
             "FLOAT" => Ok(Self::Float),
             "BOOLEAN" => Ok(Self::Boolean),
             "INSTANCES" => Ok(Self::Instances),
-            _ => Err(PyValueError::new_err("invalid SpreadsheetColumnDataType")),
+            _ => Err(PyValueError::new_err(format!("invalid SpreadsheetColumnDataType: '{}'", &*str))),
         }
     }
 }

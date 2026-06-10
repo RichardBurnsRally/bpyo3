@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexImageExtension {
             "EXTEND" => Ok(Self::Extend),
             "CLIP" => Ok(Self::Clip),
             "MIRROR" => Ok(Self::Mirror),
-            _ => Err(PyValueError::new_err("invalid ShaderNodeTexImageExtension")),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexImageExtension: '{}'", &*str))),
         }
     }
 }

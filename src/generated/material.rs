@@ -422,6 +422,11 @@ impl Clone for MaterialPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl MaterialPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> Material<'py> {
+        Material(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for Material<'py> {
     const PYTHON_TYPE: &'static str = "Material";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -607,6 +612,9 @@ impl<'py> Material<'py> {
     }
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_use_nodes(&self) -> PyResult<bool> {
@@ -618,6 +626,9 @@ impl<'py> Material<'py> {
     }
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_texture_paint_images(&self) -> PyResult<BpyPropCollection<'py, Image<'py>>> {
@@ -693,6 +704,9 @@ impl<'py> Material<'py> {
     }
     pub fn get_grease_pencil(&self) -> PyResult<MaterialGPencilStyle<'py>> {
         let x = self.bound().getattr("grease_pencil")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.grease_pencil: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_is_grease_pencil(&self) -> PyResult<bool> {
@@ -701,10 +715,16 @@ impl<'py> Material<'py> {
     }
     pub fn get_lineart(&self) -> PyResult<MaterialLineArt<'py>> {
         let x = self.bound().getattr("lineart")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.lineart: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_cycles(&self) -> PyResult<CyclesMaterialSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn inline_shader_nodes(

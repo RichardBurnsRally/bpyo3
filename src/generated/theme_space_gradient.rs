@@ -22,6 +22,11 @@ impl Clone for ThemeSpaceGradientPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ThemeSpaceGradientPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeSpaceGradient<'py> {
+        ThemeSpaceGradient(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ThemeSpaceGradient<'py> {
     const PYTHON_TYPE: &'static str = "ThemeSpaceGradient";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -59,6 +64,9 @@ impl<'py> ThemeSpaceGradient<'py> {
   }
     pub fn get_gradients(&self) -> PyResult<ThemeGradientColors<'py>> {
         let x = self.bound().getattr("gradients")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.gradients: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     pub fn get_title(&self) -> PyResult<[f32; 3]> {

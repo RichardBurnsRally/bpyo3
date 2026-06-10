@@ -22,6 +22,11 @@ impl Clone for ShaderNodeVectorDisplacementPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl ShaderNodeVectorDisplacementPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeVectorDisplacement<'py> {
+        ShaderNodeVectorDisplacement(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for ShaderNodeVectorDisplacement<'py> {
     const PYTHON_TYPE: &'static str = "ShaderNodeVectorDisplacement";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

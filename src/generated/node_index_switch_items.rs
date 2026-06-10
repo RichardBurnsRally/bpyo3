@@ -22,6 +22,11 @@ impl Clone for NodeIndexSwitchItemsPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl NodeIndexSwitchItemsPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> NodeIndexSwitchItems<'py> {
+        NodeIndexSwitchItems(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for NodeIndexSwitchItems<'py> {
     const PYTHON_TYPE: &'static str = "NodeIndexSwitchItems";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {

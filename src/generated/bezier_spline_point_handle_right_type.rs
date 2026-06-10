@@ -39,7 +39,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BezierSplinePointHandleRightType {
             "VECTOR" => Ok(Self::Vector),
             "ALIGNED" => Ok(Self::Aligned),
             "AUTO" => Ok(Self::Auto),
-            _ => Err(PyValueError::new_err("invalid BezierSplinePointHandleRightType")),
+            _ => Err(PyValueError::new_err(format!("invalid BezierSplinePointHandleRightType: '{}'", &*str))),
         }
     }
 }

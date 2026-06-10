@@ -213,6 +213,11 @@ impl Clone for LightProbePy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl LightProbePy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> LightProbe<'py> {
+        LightProbe(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for LightProbe<'py> {
     const PYTHON_TYPE: &'static str = "LightProbe";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
@@ -342,6 +347,9 @@ pub trait IsLightProbe<'py>: IsID<'py> {
     }
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
 }
@@ -352,20 +360,37 @@ pub enum SomeLightProbe<'py> {
 }
 impl<'py> IsID<'py> for SomeLightProbe<'py> {}
 impl<'py> IsLightProbe<'py> for SomeLightProbe<'py> {}
+impl<'py> SomeLightProbe<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("LightProbePlane", |b| Self::LightProbePlane(LightProbePlane::unchecked_from_bound(b))),
+            ("LightProbeSphere", |b| Self::LightProbeSphere(LightProbeSphere::unchecked_from_bound(b))),
+            ("LightProbeVolume", |b| Self::LightProbeVolume(LightProbeVolume::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Err(PyValueError::new_err(format!("SomeLightProbe: unhandled python type '{typ}'")))
+    }
+}
 impl<'py> BpyStruct<'py> for SomeLightProbe<'py> {
     const PYTHON_TYPE: &'static str = "LightProbe";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        let typ: String = raw.get_type().name().unwrap().extract().unwrap();
-        if typ == LightProbePlane::PYTHON_TYPE {
-            return Self::LightProbePlane(LightProbePlane::unchecked_from_bound(raw));
-        }
-        if typ == LightProbeSphere::PYTHON_TYPE {
-            return Self::LightProbeSphere(LightProbeSphere::unchecked_from_bound(raw));
-        }
-        if typ == LightProbeVolume::PYTHON_TYPE {
-            return Self::LightProbeVolume(LightProbeVolume::unchecked_from_bound(raw));
-        }
-        panic!();
+        Self::from_bound_checked(raw).unwrap()
     }
     fn bound(&self) -> &Bound<'py, PyAny> {
         match self {
@@ -390,12 +415,6 @@ impl<'py> IntoPyObject<'py> for SomeLightProbe<'py> {
 impl<'py> FromPyObject<'_, 'py> for SomeLightProbe<'py> {
     type Error = PyErr;
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        let ty = ob.get_type();
-        match ty.name()?.extract::<String>()?.as_ref() {
-            "LightProbePlane" => Ok(Self::LightProbePlane(ob.extract()?)),
-            "LightProbeSphere" => Ok(Self::LightProbeSphere(ob.extract()?)),
-            "LightProbeVolume" => Ok(Self::LightProbeVolume(ob.extract()?)),
-            _ => Err(PyValueError::new_err("invalid LightProbe")),
-        }
+        Self::from_bound_checked(ob.to_owned())
     }
 }

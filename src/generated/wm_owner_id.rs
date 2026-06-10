@@ -53,6 +53,11 @@ impl Clone for wmOwnerIDPy {
         Python::attach(|py| Self(self.0.clone_ref(py)))
     }
 }
+impl wmOwnerIDPy {
+    pub fn bind<'py>(&self, py: Python<'py>) -> wmOwnerID<'py> {
+        wmOwnerID(self.0.bind(py).clone())
+    }
+}
 impl<'py> BpyStruct<'py> for wmOwnerID<'py> {
     const PYTHON_TYPE: &'static str = "wmOwnerID";
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
