@@ -104,21 +104,21 @@ impl BpyPropCollectionTarget for GetBezierSplinePointTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetBezierSplinePointTarget::HandleLeft: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Co(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetBezierSplinePointTarget::Co: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::HandleRight(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetBezierSplinePointTarget::HandleRight: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Tilt(v) => {
@@ -208,21 +208,21 @@ impl BpyPropCollectionTarget for SetBezierSplinePointTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetBezierSplinePointTarget::HandleLeft: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Co(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetBezierSplinePointTarget::Co: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::HandleRight(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetBezierSplinePointTarget::HandleRight: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Tilt(v) => {

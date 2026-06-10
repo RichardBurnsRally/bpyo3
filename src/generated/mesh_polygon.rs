@@ -124,14 +124,14 @@ impl BpyPropCollectionTarget for GetMeshPolygonTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshPolygonTarget::Normal: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Center(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshPolygonTarget::Center: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Area(v) => {

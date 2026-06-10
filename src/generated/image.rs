@@ -174,14 +174,14 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::GeneratedColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DisplayAspect(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::DisplayAspect: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::HasData(v) => {
@@ -202,14 +202,14 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::Size: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Resolution(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::Resolution: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::FrameDuration(v) => {
@@ -338,21 +338,21 @@ impl BpyPropCollectionTarget for SetImageTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetImageTarget::GeneratedColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DisplayAspect(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetImageTarget::DisplayAspect: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Resolution(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetImageTarget::Resolution: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Pixels(v) => {

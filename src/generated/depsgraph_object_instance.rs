@@ -81,7 +81,7 @@ impl BpyPropCollectionTarget for GetDepsgraphObjectInstanceTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::PersistentId: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<8>().collect();
+                *v = raw.chunks_exact(8).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::RandomId(v) => {
@@ -95,21 +95,22 @@ impl BpyPropCollectionTarget for GetDepsgraphObjectInstanceTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::MatrixWorld: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Orco(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::Orco: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Uv(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::Uv: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }

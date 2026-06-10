@@ -105,21 +105,21 @@ impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueFloat2: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueFloat3(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueFloat3: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueColor(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Threshold(v) => {
@@ -147,14 +147,14 @@ impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueInt2: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueInt3(v) => {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueInt3: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueBoolean(v) => {
@@ -227,21 +227,21 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueFloat2: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueFloat3(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueFloat3: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueColor(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Threshold(v) => {
@@ -269,14 +269,14 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueInt2: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueInt3(v) => {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueInt3: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueBoolean(v) => {

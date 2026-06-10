@@ -72,21 +72,21 @@ impl BpyPropCollectionTarget for GetMaskSplinePointTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaskSplinePointTarget::HandleLeft: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Co(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaskSplinePointTarget::Co: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::HandleRight(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaskSplinePointTarget::HandleRight: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Weight(v) => {
@@ -167,21 +167,21 @@ impl BpyPropCollectionTarget for SetMaskSplinePointTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaskSplinePointTarget::HandleLeft: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Co(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaskSplinePointTarget::Co: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::HandleRight(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaskSplinePointTarget::HandleRight: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Weight(v) => {

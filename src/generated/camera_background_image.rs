@@ -86,7 +86,7 @@ impl BpyPropCollectionTarget for GetCameraBackgroundImageTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetCameraBackgroundImageTarget::Offset: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Scale(v) => {
@@ -190,7 +190,7 @@ impl BpyPropCollectionTarget for SetCameraBackgroundImageTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetCameraBackgroundImageTarget::Offset: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Scale(v) => {

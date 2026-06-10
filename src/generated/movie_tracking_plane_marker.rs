@@ -55,7 +55,8 @@ impl BpyPropCollectionTarget for GetMovieTrackingPlaneMarkerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingPlaneMarkerTarget::Corners: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 2]> = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Mute(v) => {
@@ -96,7 +97,8 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneMarkerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingPlaneMarkerTarget::Corners: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 2]> = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Mute(v) => {

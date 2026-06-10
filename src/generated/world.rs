@@ -83,7 +83,7 @@ impl BpyPropCollectionTarget for GetWorldTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetWorldTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseNodes(v) => {
@@ -187,7 +187,7 @@ impl BpyPropCollectionTarget for SetWorldTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetWorldTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseNodes(v) => {

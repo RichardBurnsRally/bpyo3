@@ -54,7 +54,7 @@ impl BpyPropCollectionTarget for GetNodeTreeTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodeTreeTarget::ViewCenter: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::BlUseGroupInterface(v) => {

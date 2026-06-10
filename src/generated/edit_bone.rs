@@ -211,14 +211,14 @@ impl BpyPropCollectionTarget for GetEditBoneTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetEditBoneTarget::Head: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Tail(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetEditBoneTarget::Tail: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Length(v) => {
@@ -344,7 +344,7 @@ impl BpyPropCollectionTarget for GetEditBoneTarget {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetEditBoneTarget::BboneHandleUseScaleStart: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::BboneHandleUseEaseStart(v) => {
@@ -358,7 +358,7 @@ impl BpyPropCollectionTarget for GetEditBoneTarget {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetEditBoneTarget::BboneHandleUseScaleEnd: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::BboneHandleUseEaseEnd(v) => {
@@ -442,14 +442,14 @@ impl BpyPropCollectionTarget for GetEditBoneTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetEditBoneTarget::BboneScalein: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::BboneScaleout(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetEditBoneTarget::BboneScaleout: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Hide(v) => {
@@ -491,7 +491,8 @@ impl BpyPropCollectionTarget for GetEditBoneTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetEditBoneTarget::Matrix: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }
@@ -603,14 +604,14 @@ impl BpyPropCollectionTarget for SetEditBoneTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetEditBoneTarget::Head: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Tail(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetEditBoneTarget::Tail: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Length(v) => {
@@ -736,7 +737,7 @@ impl BpyPropCollectionTarget for SetEditBoneTarget {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetEditBoneTarget::BboneHandleUseScaleStart: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::BboneHandleUseEaseStart(v) => {
@@ -750,7 +751,7 @@ impl BpyPropCollectionTarget for SetEditBoneTarget {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetEditBoneTarget::BboneHandleUseScaleEnd: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::BboneHandleUseEaseEnd(v) => {
@@ -834,14 +835,14 @@ impl BpyPropCollectionTarget for SetEditBoneTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetEditBoneTarget::BboneScalein: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::BboneScaleout(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetEditBoneTarget::BboneScaleout: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Hide(v) => {
@@ -883,7 +884,8 @@ impl BpyPropCollectionTarget for SetEditBoneTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetEditBoneTarget::Matrix: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }

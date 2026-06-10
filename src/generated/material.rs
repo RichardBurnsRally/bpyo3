@@ -265,14 +265,14 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::DiffuseColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::SpecularColor(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::SpecularColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Roughness(v) => {
@@ -300,7 +300,7 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::LineColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LinePriority(v) => {
@@ -511,14 +511,14 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::DiffuseColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::SpecularColor(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::SpecularColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Roughness(v) => {
@@ -546,7 +546,7 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::LineColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LinePriority(v) => {

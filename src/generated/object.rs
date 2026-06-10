@@ -339,14 +339,15 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::BoundBox: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().array_chunks::<8>().collect();
+                let raw: Vec<[f32; 3]> = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(8).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ParentVertices(v) => {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::ParentVertices: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseParentFinalIndices(v) => {
@@ -374,84 +375,84 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::Location: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::RotationQuaternion(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::RotationQuaternion: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::RotationAxisAngle(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::RotationAxisAngle: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::RotationEuler(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::RotationEuler: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Scale(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::Scale: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Dimensions(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::Dimensions: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DeltaLocation(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::DeltaLocation: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DeltaRotationEuler(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::DeltaRotationEuler: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DeltaRotationQuaternion(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::DeltaRotationQuaternion: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DeltaScale(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::DeltaScale: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LockLocation(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::LockLocation: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LockRotation(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::LockRotation: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LockRotationW(v) => {
@@ -472,35 +473,39 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::LockScale: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::MatrixWorld(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::MatrixWorld: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::MatrixLocal(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::MatrixLocal: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::MatrixBasis(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::MatrixBasis: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::MatrixParentInverse(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::MatrixParentInverse: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::EmptyDisplaySize(v) => {
@@ -514,7 +519,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::EmptyImageOffset: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ShowEmptyImagePerspective(v) => {
@@ -563,7 +568,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseSimulationCache(v) => {
@@ -1036,7 +1041,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::ParentVertices: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseParentFinalIndices(v) => {
@@ -1064,84 +1069,84 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::Location: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::RotationQuaternion(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::RotationQuaternion: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::RotationAxisAngle(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::RotationAxisAngle: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::RotationEuler(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::RotationEuler: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Scale(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::Scale: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Dimensions(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::Dimensions: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DeltaLocation(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::DeltaLocation: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DeltaRotationEuler(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::DeltaRotationEuler: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DeltaRotationQuaternion(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::DeltaRotationQuaternion: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::DeltaScale(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::DeltaScale: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LockLocation(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::LockLocation: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LockRotation(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::LockRotation: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LockRotationW(v) => {
@@ -1162,35 +1167,39 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::LockScale: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::MatrixWorld(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::MatrixWorld: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::MatrixLocal(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::MatrixLocal: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::MatrixBasis(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::MatrixBasis: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::MatrixParentInverse(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::MatrixParentInverse: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 4]> = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::EmptyDisplaySize(v) => {
@@ -1204,7 +1213,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::EmptyImageOffset: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ShowEmptyImagePerspective(v) => {
@@ -1253,7 +1262,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseSimulationCache(v) => {

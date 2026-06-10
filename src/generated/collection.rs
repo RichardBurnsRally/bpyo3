@@ -72,7 +72,7 @@ impl BpyPropCollectionTarget for GetCollectionTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetCollectionTarget::InstanceOffset: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ActiveExporterIndex(v) => {
@@ -114,7 +114,7 @@ impl BpyPropCollectionTarget for GetCollectionTarget {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetCollectionTarget::LineartIntersectionMask: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<8>().collect();
+                *v = raw.chunks_exact(8).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LineartIntersectionPriority(v) => {
@@ -167,7 +167,7 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetCollectionTarget::InstanceOffset: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ActiveExporterIndex(v) => {
@@ -209,7 +209,7 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetCollectionTarget::LineartIntersectionMask: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<8>().collect();
+                *v = raw.chunks_exact(8).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::LineartIntersectionPriority(v) => {

@@ -2,8 +2,6 @@
 #![allow(non_snake_case)]
 #![allow(unused_parens)]
 #![allow(unused_variables)]
-#![feature(associated_type_defaults)]
-#![feature(iter_array_chunks)]
 
 use pyo3::prelude::*;
 

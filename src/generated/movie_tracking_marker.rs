@@ -67,7 +67,7 @@ impl BpyPropCollectionTarget for GetMovieTrackingMarkerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::Co: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Frame(v) => {
@@ -88,28 +88,30 @@ impl BpyPropCollectionTarget for GetMovieTrackingMarkerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::PatternCorners: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 2]> = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::PatternBoundBox(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::PatternBoundBox: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().array_chunks::<2>().collect();
+                let raw: Vec<[f32; 2]> = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::SearchMin(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::SearchMin: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::SearchMax(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::SearchMax: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::IsKeyed(v) => {
@@ -151,7 +153,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::Co: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Frame(v) => {
@@ -172,21 +174,22 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::PatternCorners: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().array_chunks::<4>().collect();
+                let raw: Vec<[f32; 2]> = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::SearchMin(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::SearchMin: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::SearchMax(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::SearchMax: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::IsKeyed(v) => {

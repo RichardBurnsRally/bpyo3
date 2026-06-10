@@ -807,9 +807,10 @@ class Trait:
                 if x <= 0:
                     writer.write(f"                *v = raw;")
                 elif y == 0:
-                    writer.write(f"                *v = raw.into_iter().array_chunks::<{x}>().collect();")
+                    writer.write(f"                *v = raw.chunks_exact({x}).map(|c| c.try_into().unwrap()).collect();")
                 else:
-                    writer.write(f"                *v = raw.into_iter().array_chunks::<{y}>().array_chunks::<{x}>().collect();")
+                    writer.write(f"                let raw: Vec<[{prim_type.rs_name()}; {y}]> = raw.chunks_exact({y}).map(|c| c.try_into().unwrap()).collect();")
+                    writer.write(f"                *v = raw.chunks_exact({x}).map(|c| c.try_into().unwrap()).collect();")
                 writer.write(f"                Ok(())")
                 writer.write(f"            }},")
             writer.write(f"        }}")

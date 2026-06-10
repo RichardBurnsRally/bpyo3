@@ -217,7 +217,7 @@ impl BpyPropCollectionTarget for GetMovieTrackingTrackTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Bundle: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Hide(v) => {
@@ -273,7 +273,7 @@ impl BpyPropCollectionTarget for GetMovieTrackingTrackTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::AverageError(v) => {
@@ -301,7 +301,7 @@ impl BpyPropCollectionTarget for GetMovieTrackingTrackTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Offset: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }
@@ -492,7 +492,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingTrackTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Weight(v) => {
@@ -513,7 +513,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingTrackTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Offset: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }

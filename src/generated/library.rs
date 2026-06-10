@@ -49,7 +49,7 @@ impl BpyPropCollectionTarget for GetLibraryTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetLibraryTarget::Version: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::NeedsLiboverrideResync(v) => {

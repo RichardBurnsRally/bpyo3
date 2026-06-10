@@ -40,7 +40,7 @@ impl BpyPropCollectionTarget for GetQuaternionAttributeValueTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetQuaternionAttributeValueTarget::Value: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }
@@ -63,7 +63,7 @@ impl BpyPropCollectionTarget for SetQuaternionAttributeValueTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetQuaternionAttributeValueTarget::Value: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }

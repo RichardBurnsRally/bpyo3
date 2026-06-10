@@ -102,7 +102,7 @@ impl BpyPropCollectionTarget for GetAnnotationLayerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetAnnotationLayerTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Thickness(v) => {
@@ -137,14 +137,14 @@ impl BpyPropCollectionTarget for GetAnnotationLayerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOnionBeforeColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::AnnotationOnionAfterColor(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOnionAfterColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::AnnotationOnionUseCustomColor(v) => {
@@ -249,7 +249,7 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetAnnotationLayerTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Thickness(v) => {
@@ -284,14 +284,14 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOnionBeforeColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::AnnotationOnionAfterColor(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOnionAfterColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::AnnotationOnionUseCustomColor(v) => {

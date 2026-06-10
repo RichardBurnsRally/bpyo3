@@ -40,7 +40,7 @@ impl BpyPropCollectionTarget for GetShort2AttributeValueTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetShort2AttributeValueTarget::Value: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }
@@ -63,7 +63,7 @@ impl BpyPropCollectionTarget for SetShort2AttributeValueTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("SetShort2AttributeValueTarget::Value: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }

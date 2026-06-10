@@ -40,7 +40,7 @@ impl BpyPropCollectionTarget for GetFloat2AttributeValueTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetFloat2AttributeValueTarget::Vector: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }
@@ -63,7 +63,7 @@ impl BpyPropCollectionTarget for SetFloat2AttributeValueTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetFloat2AttributeValueTarget::Vector: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
         }

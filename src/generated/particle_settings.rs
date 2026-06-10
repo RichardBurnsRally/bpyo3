@@ -1097,7 +1097,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::ObjectAlignFactor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::AngularVelocityFactor(v) => {
@@ -2326,7 +2326,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::ObjectAlignFactor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::AngularVelocityFactor(v) => {

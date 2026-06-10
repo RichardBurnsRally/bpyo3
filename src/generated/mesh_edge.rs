@@ -62,7 +62,7 @@ impl BpyPropCollectionTarget for GetMeshEdgeTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshEdgeTarget::Vertices: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Select(v) => {
@@ -135,7 +135,7 @@ impl BpyPropCollectionTarget for SetMeshEdgeTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshEdgeTarget::Vertices: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Select(v) => {

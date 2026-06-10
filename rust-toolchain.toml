@@ -1,0 +1,5 @@
+# bpyo3 builds on stable; pin the channel so builds are reproducible
+# across machines (some have a nightly default).
+[toolchain]
+channel = "stable"
+targets = ["aarch64-apple-darwin"]

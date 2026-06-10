@@ -98,7 +98,7 @@ impl BpyPropCollectionTarget for GetSomeLightTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetSomeLightTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Temperature(v) => {
@@ -112,7 +112,7 @@ impl BpyPropCollectionTarget for GetSomeLightTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetSomeLightTarget::TemperatureColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::SpecularFactor(v) => {
@@ -236,7 +236,7 @@ impl BpyPropCollectionTarget for SetSomeLightTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetSomeLightTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Temperature(v) => {

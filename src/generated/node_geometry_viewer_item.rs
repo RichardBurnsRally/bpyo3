@@ -43,7 +43,7 @@ impl BpyPropCollectionTarget for GetNodeGeometryViewerItemTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodeGeometryViewerItemTarget::Color: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::AutoRemove(v) => {

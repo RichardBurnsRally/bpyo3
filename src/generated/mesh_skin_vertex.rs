@@ -48,7 +48,7 @@ impl BpyPropCollectionTarget for GetMeshSkinVertexTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshSkinVertexTarget::Radius: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseRoot(v) => {
@@ -89,7 +89,7 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshSkinVertexTarget::Radius: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<2>().collect();
+                *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseRoot(v) => {

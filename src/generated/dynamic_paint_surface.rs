@@ -267,7 +267,7 @@ impl BpyPropCollectionTarget for GetDynamicPaintSurfaceTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::InitColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseDryLog(v) => {
@@ -612,7 +612,7 @@ impl BpyPropCollectionTarget for SetDynamicPaintSurfaceTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::InitColor: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<4>().collect();
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::UseDryLog(v) => {

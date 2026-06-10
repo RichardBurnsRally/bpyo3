@@ -63,14 +63,14 @@ impl BpyPropCollectionTarget for GetMeshLoopTriangleTarget {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Vertices: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Loops(v) => {
                 let OwnedTargetValues::I64(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Loops: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::PolygonIndex(v) => {
@@ -84,14 +84,15 @@ impl BpyPropCollectionTarget for GetMeshLoopTriangleTarget {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Normal: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::SplitNormals(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::SplitNormals: wrong value kind"));
                 };
-                *v = raw.into_iter().array_chunks::<3>().array_chunks::<3>().collect();
+                let raw: Vec<[f32; 3]> = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Area(v) => {
